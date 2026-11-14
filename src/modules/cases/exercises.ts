@@ -31,7 +31,7 @@ export const POOL_CHOICES: { id: PoolChoice; title: string; hint: string }[] = [
   { id: 'smart', title: 'Умная', hint: 'Сначала ошибки и повторения, потом новые' },
   { id: 'new', title: 'Новые', hint: 'Только то, что ещё не решал' },
   { id: 'errors', title: 'Ошибки', hint: 'Где последний ответ был неверным' },
-  { id: 'due', title: 'Повторение', hint: 'Решённые раньше, у которых подошёл срок' },
+  { id: 'due', title: 'Повторение', hint: 'Всё, что уже решал верно (сначала то, что давно не повторял)' },
   { id: 'all', title: 'Все', hint: 'Случайно из всех, без учёта прогресса' },
 ];
 
@@ -277,11 +277,17 @@ export function poolCounts(bank: ContentBank, settings: SessionSettings, states:
   return c;
 }
 
+/** Попадает ли задание в выбранную группу. «Повторение» — всё, что уже решено верно (с подошедшим сроком и без). */
+function inPool(choice: PoolChoice, p: Pool): boolean {
+  if (choice === 'smart' || choice === 'all') return true;
+  if (choice === 'due') return p === 'due' || p === 'rest';
+  return p === choice;
+}
+
 /** Сколько разных заданий (предложений / клеток) доступно под настройки с учётом группы. */
 export function countAvailable(bank: ContentBank, s: SessionSettings, states: StateMap = new Map()): number {
   const items = new Set<string>();
-  for (const c of candidates(bank, s))
-    if (s.pool === 'smart' || s.pool === 'all' || poolOf(states.get(c.key)) === s.pool) items.add(c.item);
+  for (const c of candidates(bank, s)) if (inPool(s.pool, poolOf(states.get(c.key)))) items.add(c.item);
   return items.size;
 }
 
@@ -302,12 +308,14 @@ export function buildExercises(
   else {
     const groups: Record<Pool, Candidate[]> = { errors: [], due: [], new: [], rest: [] };
     for (const c of cands) groups[poolOf(states.get(c.key))].push(c);
-    if (pool === 'smart') {
-      const rest = [...groups.rest].sort(
-        (a, b) => (states.get(a.key)?.nextDue ?? 0) - (states.get(b.key)?.nextDue ?? 0),
-      );
+    const rest = [...groups.rest].sort(
+      (a, b) => (states.get(a.key)?.nextDue ?? 0) - (states.get(b.key)?.nextDue ?? 0),
+    );
+    if (pool === 'smart')
       picked = [...shuffle(groups.errors, rng), ...shuffle(groups.due, rng), ...shuffle(groups.new, rng), ...rest];
-    } else picked = shuffle(groups[pool], rng);
+    // «Повторение»: всё решённое верно — сначала то, у чего подошёл срок, потом остальное (ближайший срок раньше)
+    else if (pool === 'due') picked = [...shuffle(groups.due, rng), ...rest];
+    else picked = shuffle(groups[pool], rng);
   }
   // одно предложение — один раз за подход, даже если выбрано несколько режимов
   const seen = new Set<string>();

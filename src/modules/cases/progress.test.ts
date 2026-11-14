@@ -77,7 +77,9 @@ describe('подбор по статусам', () => {
     const errs = buildExercises(bank, { ...DEFAULT_SETTINGS, pool: 'errors' }, Math.random, states) as SentenceExercise[];
     expect(errs.map((e) => e.sentence.id)).toEqual([s1.id]);
     const due = buildExercises(bank, { ...DEFAULT_SETTINGS, pool: 'due' }, Math.random, states) as SentenceExercise[];
-    expect(due.map((e) => e.sentence.id)).toEqual([s2.id]);
+    // «Повторение» — всё решённое верно: и с подошедшим сроком (s2), и решённое сегодня (s3), без ошибок
+    expect(due.map((e) => e.sentence.id).sort()).toEqual([s2.id, s3.id].sort());
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pool: 'due' }, states)).toBe(2);
     expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pool: 'new' }, states)).toBe(bank.sentences.length - 3);
     expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pool: 'all' }, states)).toBe(bank.sentences.length);
   });
