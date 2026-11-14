@@ -1,17 +1,184 @@
-import { Link } from 'react-router-dom';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import type { Attempt } from '../../../core/types';
+import { chunkSession } from '../activeSession';
+import { chunks } from '../data';
+import {
+  buildChunkExercises,
+  DEFAULT_CHUNK_SETTINGS,
+  rebuildExercises,
+  type ChunkExercise,
+  type ChunkSettings,
+} from '../exercises';
+import { LADDER } from '../progress';
+import { useChunkProgress } from '../useChunkProgress';
+import { ChunkSession } from './Session';
+import { ChunkSetupForm } from './SetupForm';
+import { ChunkSummary } from './Summary';
 
-/** Заглушка до этапа 11 (SPEC §12.8). */
+const SETTINGS_KEY = 'plapp.chunks.settings';
+
+function loadSettings(): ChunkSettings {
+  try {
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    if (raw) {
+      const s = { ...DEFAULT_CHUNK_SETTINGS, ...(JSON.parse(raw) as Partial<ChunkSettings>) };
+      s.stages = s.stages.filter((m) => LADDER.includes(m));
+      if (!s.stages.length) s.stages = [...LADDER];
+      return s;
+    }
+  } catch {
+    /* по умолчанию */
+  }
+  return DEFAULT_CHUNK_SETTINGS;
+}
+
+function saveSettings(s: ChunkSettings) {
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
+  } catch {
+    /* не критично */
+  }
+}
+
+/** Пресет со страниц (главная — «Тренировать тему»): настройки + сразу начать. */
+export interface ChunkPreset {
+  preset?: Partial<ChunkSettings>;
+  start?: boolean;
+}
+
+type Phase =
+  | { name: 'setup' }
+  | { name: 'session'; exercises: ChunkExercise[]; run: number; startedAt: number; initialAttempts: Attempt[] }
+  | { name: 'summary'; exercises: ChunkExercise[]; attempts: Attempt[] };
+
 export default function ChunksTrain() {
+  const location = useLocation();
+  const nav = (location.state as ChunkPreset | null) ?? {};
+  const [settings, setSettings] = useState<ChunkSettings>(() => ({ ...loadSettings(), ...nav.preset }));
+  const [saved, setSaved] = useState(() => chunkSession.load());
+  const [phase, setPhase] = useState<Phase>(() =>
+    saved && !nav.preset
+      ? { name: 'session', exercises: saved.exercises, run: Date.now(), startedAt: saved.startedAt, initialAttempts: saved.attempts }
+      : { name: 'setup' },
+  );
+  const { states, last, loaded, reload } = useChunkProgress();
+
+  const startWith = useCallback((exercises: ChunkExercise[]) => {
+    const startedAt = Date.now();
+    chunkSession.save({ exercises, attempts: [], startedAt });
+    setSaved(null);
+    setPhase({ name: 'session', exercises, run: startedAt, startedAt, initialAttempts: [] });
+  }, []);
+
+  const start = useCallback(
+    (s: ChunkSettings) => {
+      saveSettings(s);
+      startWith(buildChunkExercises(chunks, s, Math.random, states, last));
+    },
+    [startWith, states, last],
+  );
+
+  const trainTopic = (topicId: string) => {
+    const s = { ...settings, topics: [topicId] };
+    setSettings(s);
+    start(s);
+  };
+
+  // «Тренировать тему» с главной — начать сразу, как только загрузился прогресс
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (!nav.start || !loaded || autoStarted.current) return;
+    autoStarted.current = true;
+    start(settings);
+  }, [nav.start, loaded, start, settings]);
+
+  const progress = useCallback(
+    (attempts: Attempt[]) => {
+      if (phase.name !== 'session') return;
+      chunkSession.save({ exercises: phase.exercises, attempts, startedAt: phase.startedAt });
+    },
+    [phase],
+  );
+
+  const finish = useCallback(
+    (attempts: Attempt[]) => {
+      chunkSession.clear();
+      setPhase((p) => (p.name === 'session' ? { name: 'summary', exercises: p.exercises, attempts } : p));
+      reload();
+    },
+    [reload],
+  );
+
+  if (phase.name === 'session')
+    return (
+      <ChunkSession
+        key={phase.run}
+        exercises={phase.exercises}
+        initialAttempts={phase.initialAttempts}
+        onProgress={progress}
+        onFinish={finish}
+        onQuit={() => {
+          chunkSession.clear();
+          reload();
+          setPhase({ name: 'setup' });
+        }}
+      />
+    );
+
+  if (phase.name === 'summary')
+    return (
+      <ChunkSummary
+        exercises={phase.exercises}
+        attempts={phase.attempts}
+        onRepeatMistakes={(exs) => startWith(rebuildExercises(exs))}
+        onAgain={() => start(settings)}
+        onSetup={() => setPhase({ name: 'setup' })}
+      />
+    );
+
   return (
-    <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-6">
-      <h1 className="text-xl font-semibold">Чанки — в разработке</h1>
-      <p className="max-w-xl text-slate-600">
-        Здесь будут готовые польские фразы, сгруппированные по темам (работа, магазин, кафе…), с лестницей упражнений:
-        знакомство → выбор → пропуск в предложении → перевод с русского. Статистика покажет, какие фразы не даются.
-      </p>
-      <Link to="/train/cases" className="inline-block text-brand-700 hover:underline">
-        Пока — к падежам →
-      </Link>
+    <div className="space-y-6">
+      {saved && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 text-sm">
+          <span>
+            Есть незаконченный подход: отвечено {saved.attempts.length} из {saved.exercises.length}.
+          </span>
+          <span className="flex gap-2">
+            <button
+              onClick={() => {
+                setPhase({
+                  name: 'session',
+                  exercises: saved.exercises,
+                  run: Date.now(),
+                  startedAt: saved.startedAt,
+                  initialAttempts: saved.attempts,
+                });
+                setSaved(null);
+              }}
+              className="rounded-lg bg-brand-600 px-4 py-1.5 font-medium text-white hover:bg-brand-700"
+            >
+              Продолжить
+            </button>
+            <button
+              onClick={() => {
+                chunkSession.clear();
+                setSaved(null);
+              }}
+              className="rounded-lg border border-slate-300 bg-white px-4 py-1.5 hover:border-slate-400"
+            >
+              Сбросить
+            </button>
+          </span>
+        </div>
+      )}
+      <ChunkSetupForm
+        settings={settings}
+        states={states}
+        onChange={setSettings}
+        onStart={() => start(settings)}
+        onTrainTopic={trainTopic}
+      />
     </div>
   );
 }

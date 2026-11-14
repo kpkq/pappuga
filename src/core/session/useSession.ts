@@ -15,6 +15,7 @@ export function useSession<E>(items: E[], initialAttempts: Attempt[] = []) {
   const [index, setIndex] = useState(initialAttempts.length);
   const [attempts, setAttempts] = useState<Attempt[]>(initialAttempts);
   const [current, setCurrent] = useState<Attempt | null>(null);
+  const currentRef = useRef<Attempt | null>(null);
   const shownAt = useRef(performance.now());
   const answered = useRef(false);
 
@@ -32,6 +33,7 @@ export function useSession<E>(items: E[], initialAttempts: Attempt[] = []) {
     };
     // помечаем ответ только когда попытка собрана — если что-то упадёт выше, можно нажать ещё раз
     answered.current = true;
+    currentRef.current = attempt;
     setCurrent(attempt);
     setAttempts((prev) => [...prev, attempt]);
     attemptStore.add(attempt).catch((err) => console.error('Не удалось сохранить попытку', err));
@@ -40,8 +42,20 @@ export function useSession<E>(items: E[], initialAttempts: Attempt[] = []) {
   const next = useCallback(() => {
     if (!answered.current) return;
     answered.current = false;
+    currentRef.current = null;
     setCurrent(null);
     setIndex((i) => i + 1);
+  }, []);
+
+  /** Изменить текущую попытку (до «Дальше») — та же запись, новая не создаётся. */
+  const amend = useCallback((change: (a: Attempt) => Attempt) => {
+    const cur = currentRef.current;
+    if (!cur) return;
+    const updated = { ...change(cur), id: cur.id };
+    currentRef.current = updated;
+    setCurrent(updated);
+    setAttempts((prev) => prev.map((a) => (a.id === updated.id ? updated : a)));
+    attemptStore.put(updated).catch((err) => console.error('Не удалось обновить попытку', err));
   }, []);
 
   return {
@@ -51,6 +65,7 @@ export function useSession<E>(items: E[], initialAttempts: Attempt[] = []) {
     current,
     attempts,
     answer,
+    amend,
     next,
     finished: index >= items.length,
   };

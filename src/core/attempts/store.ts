@@ -4,6 +4,8 @@ import type { Attempt } from '../types';
 /** Хранилище попыток. Интерфейс отделён от реализации, чтобы её можно было заменить. */
 export interface AttemptStore {
   add(attempt: Attempt): Promise<void>;
+  /** Записать попытку поверх существующей с тем же id (например, «Засчитать» после ответа). */
+  put(attempt: Attempt): Promise<void>;
   all(): Promise<Attempt[]>;
   count(): Promise<number>;
   /** Удалить попытки одного модуля (или все, если модуль не указан). */
@@ -28,6 +30,9 @@ const getDb = () => (db ??= new PlappDB());
 export const attemptStore: AttemptStore = {
   async add(attempt) {
     await getDb().attempts.add(attempt);
+  },
+  async put(attempt) {
+    await getDb().attempts.put(attempt);
   },
   all: () => getDb().attempts.orderBy('ts').toArray(),
   count: () => getDb().attempts.count(),

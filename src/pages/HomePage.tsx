@@ -1,12 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { attemptStore } from '../core/attempts/store';
 import { bank, lexemes, rules, sentences } from '../modules/cases/data';
 import { CASES_MODES, DEFAULT_SETTINGS, poolCounts } from '../modules/cases/exercises';
-import { ProgressBar } from '../modules/cases/ui/ProgressBar';
+import { ProgressBar } from '../ui/ProgressBar';
 import { useProgress } from '../modules/cases/useProgress';
 import { loadActiveSession } from '../modules/cases/activeSession';
 import { MODULES, trainPath } from '../modules/registry';
+import { chunkSession } from '../modules/chunks/activeSession';
+import { useChunkProgress } from '../modules/chunks/useChunkProgress';
+import { TopicGrid } from '../modules/chunks/ui/TopicGrid';
+import type { ChunkPreset } from '../modules/chunks/ui/ChunksTrain';
 import { ParrotIcon, Wordmark } from '../ui/Brand';
 
 const MODE_EMOJI: Record<string, string> = {
@@ -34,22 +38,32 @@ export default function HomePage() {
   const production = useMemo(() => poolCounts(bank, { ...DEFAULT_SETTINGS, modes: ['type-form'] }, states), [states]);
   const dueTotal = recognition.errors + recognition.due + production.errors + production.due;
   const [active] = useState(() => loadActiveSession());
+  const [activeChunks] = useState(() => chunkSession.load());
+  const { states: chunkStates } = useChunkProgress();
+  const navigate = useNavigate();
 
   return (
     <div className="space-y-8">
-      {active && (
-        <Link
-          to="/train/cases"
-          className="flex items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 hover:border-brand-500"
-        >
-          <span>
-            <span className="block font-medium">Незаконченный подход · Падежи</span>
-            <span className="text-sm text-slate-600">
-              Отвечено {active.attempts.length} из {active.exercises.length}
-            </span>
-          </span>
-          <span className="rounded-lg bg-brand-600 px-4 py-2 font-medium text-white">Продолжить →</span>
-        </Link>
+      {[
+        { s: active, to: '/train/cases', title: 'Падежи' },
+        { s: activeChunks, to: '/train/chunks', title: 'Чанки' },
+      ].map(
+        ({ s, to, title }) =>
+          s && (
+            <Link
+              key={to}
+              to={to}
+              className="flex items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 hover:border-brand-500"
+            >
+              <span>
+                <span className="block font-medium">Незаконченный подход · {title}</span>
+                <span className="text-sm text-slate-600">
+                  Отвечено {s.attempts.length} из {s.exercises.length}
+                </span>
+              </span>
+              <span className="rounded-lg bg-brand-600 px-4 py-2 font-medium text-white">Продолжить →</span>
+            </Link>
+          ),
       )}
       <section className="relative overflow-hidden rounded-2xl bg-brand-700 px-6 py-8 text-white sm:px-10">
         {/* декоративные «перья» */}
@@ -71,7 +85,7 @@ export default function HomePage() {
             </h1>
             <p className="text-xl font-semibold">Powtarzaj jak papuga — rozumiej jak Polak.</p>
             <p className="max-w-xl text-brand-100">
-              Тренажёр польского: падежи с разбором ошибок по правилам, а скоро — чанки, готовые фразы по темам.
+              Тренажёр польского: падежи с разбором ошибок по правилам и чанки — готовые фразы по темам.
             </p>
             <Link
               to="/train/cases"
@@ -169,6 +183,21 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="font-semibold">Чанки — темы</h2>
+          <Link to="/train/chunks" className="text-sm text-brand-700 hover:underline">
+            Настроить подход →
+          </Link>
+        </div>
+        <TopicGrid
+          states={chunkStates}
+          onTrain={(id) =>
+            navigate('/train/chunks', { state: { preset: { topics: [id] }, start: true } satisfies ChunkPreset })
+          }
+        />
       </section>
 
       {attemptCount !== null && attemptCount > 0 && (

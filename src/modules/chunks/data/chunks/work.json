@@ -1,0 +1,156 @@
+[
+  {
+    "id": "work-001",
+    "topic": "work",
+    "pl": "mam spotkanie",
+    "ru": "у меня встреча",
+    "type": "collocation",
+    "level": "A1",
+    "examples": [
+      { "text": "O dziesiątej {0} z szefem.", "answer": "mam spotkanie", "ru": "В десять у меня встреча с начальником." },
+      { "text": "Jutro {0} z klientem.", "answer": "mamy spotkanie", "ru": "Завтра у нас встреча с клиентом." }
+    ],
+    "distractors": [
+      { "text": "mam spotkaniem", "kind": "case" },
+      { "text": "mam na spotkanie", "kind": "prep" },
+      { "text": "mam spotkaniu", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "По-русски «у меня встреча», а по-польски через mieć: mam spotkanie.",
+    "verified": false
+  },
+  {
+    "id": "work-002",
+    "topic": "work",
+    "pl": "być na urlopie",
+    "ru": "быть в отпуске",
+    "type": "collocation",
+    "level": "A2",
+    "examples": [
+      { "text": "Szef {0} do piątku.", "answer": "jest na urlopie", "ru": "Начальник в отпуске до пятницы." },
+      {
+        "text": "W sierpniu {0}.",
+        "answer": "byłam na urlopie",
+        "accept": ["byłem na urlopie"],
+        "ru": "В августе я была в отпуске."
+      }
+    ],
+    "distractors": [
+      { "text": "być w urlopie", "kind": "prep" },
+      { "text": "być na urlop", "kind": "case" },
+      { "text": "być na urlopem", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "По-русски «в отпуске», а по-польски na + Miejscownik: na urlopie.",
+    "verified": false
+  },
+  {
+    "id": "work-003",
+    "topic": "work",
+    "pl": "pracować z domu",
+    "ru": "работать из дома",
+    "type": "collocation",
+    "level": "A2",
+    "examples": [
+      { "text": "Dziś {0}.", "answer": "pracuję z domu", "ru": "Сегодня я работаю из дома." },
+      { "text": "W piątki {0}.", "answer": "pracujemy z domu", "ru": "По пятницам мы работаем из дома." }
+    ],
+    "distractors": [
+      { "text": "pracować z domem", "kind": "case" },
+      { "text": "pracować od domu", "kind": "prep" },
+      { "text": "pracować ze domu", "kind": "prep" }
+    ],
+    "rules": ["prep_gen"],
+    "verified": false
+  },
+  {
+    "id": "work-004",
+    "topic": "work",
+    "pl": "wziąć wolne",
+    "ru": "взять отгул",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Jutro {0}, bo idę do lekarza.", "answer": "biorę wolne", "ru": "Завтра я беру отгул, потому что иду к врачу." },
+      { "text": "Czy mogę {0} w piątek?", "answer": "wziąć wolne", "ru": "Можно мне взять отгул в пятницу?" }
+    ],
+    "distractors": [
+      { "text": "wziąć wolny", "kind": "other" },
+      { "text": "wziąć wolnego", "kind": "case" },
+      { "text": "wziąć na wolne", "kind": "prep" }
+    ],
+    "note": "wolne — «свободное (время)», прилагательное в роли существительного среднего рода.",
+    "verified": false
+  },
+  {
+    "id": "work-005",
+    "topic": "work",
+    "pl": "chodzi o to, że",
+    "ru": "дело в том, что",
+    "type": "frame",
+    "level": "B1",
+    "examples": [
+      { "text": "{0} projekt jest opóźniony.", "answer": "Chodzi o to, że", "ru": "Дело в том, что проект задерживается." },
+      { "text": "Nie mogę przyjść. {0} jestem chory.", "answer": "Chodzi o to, że", "ru": "Я не могу прийти. Дело в том, что я болен." }
+    ],
+    "distractors": [
+      { "text": "chodzi o tym, że", "kind": "case" },
+      { "text": "chodzi to, że", "kind": "prep" },
+      { "text": "chodzi na to, że", "kind": "prep" }
+    ],
+    "pattern": "chodzi o coś",
+    "rules": ["prep_acc"],
+    "verified": false
+  },
+  {
+    "id": "work-006",
+    "topic": "work",
+    "pl": "wysłać maila",
+    "ru": "отправить письмо (e-mail)",
+    "type": "collocation",
+    "level": "A2",
+    "accept": ["wysłać mail"],
+    "examples": [
+      {
+        "text": "Zaraz {0} do klienta.",
+        "answer": "wyślę maila",
+        "accept": ["wyślę mail"],
+        "ru": "Сейчас отправлю письмо клиенту."
+      },
+      {
+        "text": "Czy możesz {0} do szefa?",
+        "answer": "wysłać maila",
+        "accept": ["wysłać mail"],
+        "ru": "Можешь отправить письмо начальнику?"
+      }
+    ],
+    "distractors": [
+      { "text": "wysłać mailowi", "kind": "case" },
+      { "text": "wysłać do maila", "kind": "prep" },
+      { "text": "wysłać mailu", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "note": "В разговорной речи mail склоняется как одушевлённое: wysłać maila (форма wysłać mail тоже верная).",
+    "verified": false
+  },
+  {
+    "id": "work-007",
+    "topic": "work",
+    "pl": "czym się zajmujesz",
+    "ru": "чем ты занимаешься (по работе)",
+    "type": "phrase",
+    "level": "A2",
+    "examples": [
+      { "text": "{0}? – Jestem programistą.", "answer": "Czym się zajmujesz", "ru": "Чем ты занимаешься? — Я программист." },
+      { "text": "Pani Anno, {0}?", "answer": "czym się pani zajmuje", "ru": "Пани Анна, чем вы занимаетесь?" }
+    ],
+    "distractors": [
+      { "text": "co się zajmujesz", "kind": "case" },
+      { "text": "czego się zajmujesz", "kind": "case" },
+      { "text": "czym zajmujesz", "kind": "other" }
+    ],
+    "pattern": "zajmować się czymś",
+    "rules": ["verb_instr"],
+    "verified": false
+  }
+]

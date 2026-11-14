@@ -24,7 +24,7 @@ export const MODULES: ModuleInfo[] = [
     title: 'Чанки',
     emoji: '💬',
     hint: 'Готовые фразы по темам: работа, магазин, кафе — учишь, как говорят на самом деле',
-    ready: false,
+    ready: true,
   },
 ];
 

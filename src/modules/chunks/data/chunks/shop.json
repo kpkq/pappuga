@@ -1,0 +1,169 @@
+[
+  {
+    "id": "shop-001",
+    "topic": "shop",
+    "pl": "ile to kosztuje",
+    "ru": "сколько это стоит",
+    "type": "phrase",
+    "level": "A1",
+    "examples": [
+      { "text": "Przepraszam, {0}?", "answer": "ile to kosztuje", "ru": "Извините, сколько это стоит?" },
+      { "text": "Ta kurtka jest ładna. {0}?", "answer": "Ile to kosztuje", "ru": "Эта куртка красивая. Сколько это стоит?" }
+    ],
+    "distractors": [
+      { "text": "ile to kosztować", "kind": "other" },
+      { "text": "ile to płaci", "kind": "word" },
+      { "text": "jak to kosztuje", "kind": "word" }
+    ],
+    "verified": false
+  },
+  {
+    "id": "shop-002",
+    "topic": "shop",
+    "pl": "płacę kartą",
+    "ru": "я плачу картой",
+    "type": "collocation",
+    "level": "A1",
+    "examples": [
+      { "text": "{0}, dobrze?", "answer": "Płacę kartą", "ru": "Я плачу картой, хорошо?" },
+      {
+        "text": "Wczoraj {0} w sklepie.",
+        "answer": "płaciłam kartą",
+        "accept": ["płaciłem kartą"],
+        "ru": "Вчера я платила картой в магазине."
+      }
+    ],
+    "distractors": [
+      { "text": "płacę kartę", "kind": "case" },
+      { "text": "płacę na kartę", "kind": "prep" },
+      { "text": "płacę z kartą", "kind": "prep" }
+    ],
+    "pattern": "płacić czymś",
+    "rules": ["tool_instr"],
+    "verified": false
+  },
+  {
+    "id": "shop-003",
+    "topic": "shop",
+    "pl": "czy mogę zapłacić gotówką",
+    "ru": "можно заплатить наличными",
+    "type": "phrase",
+    "level": "A2",
+    "examples": [
+      { "text": "Przepraszam, {0}?", "answer": "czy mogę zapłacić gotówką", "ru": "Извините, можно заплатить наличными?" },
+      { "text": "Terminal nie działa. {0}?", "answer": "Czy mogę zapłacić gotówką", "ru": "Терминал не работает. Можно заплатить наличными?" }
+    ],
+    "distractors": [
+      { "text": "czy mogę zapłacić gotówkę", "kind": "case" },
+      { "text": "czy mogę zapłacić w gotówce", "kind": "prep" },
+      { "text": "czy mogę zapłacić z gotówką", "kind": "prep" }
+    ],
+    "pattern": "płacić / zapłacić czymś",
+    "rules": ["tool_instr"],
+    "verified": false
+  },
+  {
+    "id": "shop-004",
+    "topic": "shop",
+    "pl": "zrobić zakupy",
+    "ru": "сделать покупки",
+    "type": "collocation",
+    "level": "A1",
+    "examples": [
+      { "text": "Po pracy muszę {0}.", "answer": "zrobić zakupy", "ru": "После работы мне нужно сделать покупки." },
+      {
+        "text": "W sobotę {0} na targu.",
+        "answer": "zrobiłam zakupy",
+        "accept": ["zrobiłem zakupy"],
+        "ru": "В субботу я сделала покупки на рынке."
+      }
+    ],
+    "distractors": [
+      { "text": "zrobić zakupów", "kind": "case" },
+      { "text": "zrobić zakupami", "kind": "case" },
+      { "text": "zrobić kupowanie", "kind": "word" }
+    ],
+    "rules": ["direct_object_acc"],
+    "verified": false
+  },
+  {
+    "id": "shop-005",
+    "topic": "shop",
+    "pl": "szukam prezentu",
+    "ru": "я ищу подарок",
+    "type": "collocation",
+    "level": "A2",
+    "examples": [
+      { "text": "Dzień dobry, {0} dla mamy.", "answer": "szukam prezentu", "ru": "Здравствуйте, я ищу подарок для мамы." },
+      { "text": "{0} na urodziny kolegi.", "answer": "Szukamy prezentu", "ru": "Мы ищем подарок на день рождения друга." }
+    ],
+    "distractors": [
+      { "text": "szukam prezent", "kind": "case" },
+      { "text": "szukam prezentem", "kind": "case" },
+      { "text": "szukam za prezentem", "kind": "prep" }
+    ],
+    "pattern": "szukać czegoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "По-русски «ищу подарок» — винительный, а szukać требует Dopełniacz: szukam prezentu.",
+    "verified": false
+  },
+  {
+    "id": "shop-006",
+    "topic": "shop",
+    "pl": "kilogram jabłek",
+    "ru": "килограмм яблок",
+    "type": "collocation",
+    "level": "A1",
+    "examples": [
+      { "text": "Poproszę {0}.", "answer": "kilogram jabłek", "ru": "Килограмм яблок, пожалуйста." },
+      { "text": "Kupiłam {0} i chleb.", "answer": "kilogram jabłek", "ru": "Я купила килограмм яблок и хлеб." }
+    ],
+    "distractors": [
+      { "text": "kilogram jabłka", "kind": "case" },
+      { "text": "kilogram jabłki", "kind": "case" },
+      { "text": "kilogram z jabłek", "kind": "prep" }
+    ],
+    "rules": ["quantity_gen"],
+    "verified": false
+  },
+  {
+    "id": "shop-007",
+    "topic": "shop",
+    "pl": "na promocji",
+    "ru": "по акции, со скидкой",
+    "type": "polyword",
+    "level": "A2",
+    "examples": [
+      { "text": "Ten ser jest {0}.", "answer": "na promocji", "ru": "Этот сыр по акции." },
+      { "text": "Kupiłem kawę, bo była {0}.", "answer": "na promocji", "ru": "Я купил кофе, потому что он был по акции." }
+    ],
+    "distractors": [
+      { "text": "na promocję", "kind": "case" },
+      { "text": "na promocja", "kind": "case" },
+      { "text": "z promocją", "kind": "prep" }
+    ],
+    "rules": ["location_loc"],
+    "note": "Где? — na + Miejscownik. Kupić coś na promocji — купить что-то по акции.",
+    "verified": false
+  },
+  {
+    "id": "shop-008",
+    "topic": "shop",
+    "pl": "nie ma już mleka",
+    "ru": "молока уже нет",
+    "type": "phrase",
+    "level": "A2",
+    "examples": [
+      { "text": "Przepraszam, ale {0}.", "answer": "nie ma już mleka", "ru": "Извините, но молока уже нет." },
+      { "text": "W lodówce {0}.", "answer": "nie ma już mleka", "ru": "В холодильнике уже нет молока." }
+    ],
+    "distractors": [
+      { "text": "nie ma już mleko", "kind": "case" },
+      { "text": "nie jest już mleka", "kind": "word" },
+      { "text": "nie ma już mlekiem", "kind": "case" }
+    ],
+    "pattern": "nie ma czegoś",
+    "rules": ["nie_ma_gen"],
+    "verified": false
+  }
+]

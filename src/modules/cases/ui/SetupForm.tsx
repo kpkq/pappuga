@@ -17,7 +17,7 @@ import {
 import { CASE_LABELS } from '../labels';
 import { SKILL_LABELS, skillOfMode } from '../progress';
 import { CASES, type Case } from '../types';
-import { ProgressBar } from './ProgressBar';
+import { ProgressBar } from '../../../ui/ProgressBar';
 
 const COUNTS = [10, 20, 30];
 

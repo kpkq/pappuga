@@ -1,0 +1,80 @@
+import type { ItemState } from '../../core/srs';
+import type { Attempt } from '../../core/types';
+import type { ChunkMode, Skill } from './types';
+
+/**
+ * Лестница ступеней (SPEC §12.3). «Сборка» (build) встанет между recognize и cloze на этапе 12.
+ * Ступень чанка не хранится: верно → следующая, ошибка → на одну ниже (не ниже первой).
+ */
+export const LADDER: ChunkMode[] = ['recognize', 'cloze', 'produce'];
+
+export const skillOfMode = (mode: string): Skill => (mode === 'recognize' || mode === 'build' ? 'choice' : 'input');
+export const itemKey = (skill: Skill, chunkId: string) => `${skill}|${chunkId}`;
+
+/** Ключ задания для computeStates: навык | id чанка. Чужие модули — мимо. */
+export const attemptKey = (a: Attempt): string | null =>
+  a.module === 'chunks' ? itemKey(skillOfMode(a.mode), a.itemId) : null;
+
+export function nextStage(last?: Pick<Attempt, 'mode' | 'correct'>): ChunkMode {
+  if (!last) return LADDER[0];
+  const i = LADDER.indexOf(last.mode as ChunkMode);
+  if (i < 0) return LADDER[0];
+  return LADDER[last.correct ? Math.min(i + 1, LADDER.length - 1) : Math.max(i - 1, 0)];
+}
+
+/** Последняя попытка по каждому чанку. */
+export function lastAttempts(attempts: Attempt[]): Map<string, Attempt> {
+  const out = new Map<string, Attempt>();
+  for (const a of attempts) {
+    if (a.module !== 'chunks') continue;
+    const prev = out.get(a.itemId);
+    if (!prev || a.ts >= prev.ts) out.set(a.itemId, a);
+  }
+  return out;
+}
+
+export type StateMap = Map<string, ItemState>;
+export type ChunkStatus = 'new' | 'error' | 'learning' | 'known';
+
+/**
+ * Общий статус чанка по двум навыкам:
+ * new — не отвечал; error — самый свежий ответ неверный; known — «ввод» выучен; иначе learning.
+ */
+export function chunkState(chunkId: string, states: StateMap): { status: ChunkStatus; due: boolean; nextDue: number } {
+  const ch = states.get(itemKey('choice', chunkId));
+  const inp = states.get(itemKey('input', chunkId));
+  if (!ch && !inp) return { status: 'new', due: false, nextDue: 0 };
+  const latest = !ch ? inp! : !inp ? ch : ch.lastTs >= inp.lastTs ? ch : inp;
+  const nextDue = Math.min(ch?.nextDue ?? Infinity, inp?.nextDue ?? Infinity);
+  if (latest.status === 'error') return { status: 'error', due: true, nextDue: 0 };
+  return {
+    status: inp?.status === 'known' ? 'known' : 'learning',
+    due: !!(ch?.due || inp?.due),
+    nextDue: Number.isFinite(nextDue) ? nextDue : 0,
+  };
+}
+
+export interface ProgressCounts {
+  total: number;
+  new: number;
+  learning: number;
+  known: number;
+  errors: number;
+  due: number;
+}
+
+export function progressCounts(chunkIds: string[], states: StateMap): ProgressCounts {
+  const c: ProgressCounts = { total: 0, new: 0, learning: 0, known: 0, errors: 0, due: 0 };
+  for (const id of chunkIds) {
+    const st = chunkState(id, states);
+    c.total++;
+    if (st.status === 'new') c.new++;
+    else if (st.status === 'error') c.errors++;
+    else {
+      if (st.status === 'known') c.known++;
+      else c.learning++;
+      if (st.due) c.due++;
+    }
+  }
+  return c;
+}

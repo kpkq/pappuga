@@ -1,0 +1,197 @@
+import { pickOne, shuffle, type Rng } from '../../core/random';
+import type { AttemptDraft } from '../../core/session/useSession';
+import type { Attempt } from '../../core/types';
+import { checkTyped } from './check';
+import { chunkState, LADDER, nextStage, type StateMap } from './progress';
+import { chunkTags, SELF_ACCEPTED } from './tags';
+import type { Chunk, ChunkExample, ChunkMode, ChunkType, DistractorKind, Level } from './types';
+
+export const MODE_INFO: Record<ChunkMode, { title: string; hint: string }> = {
+  recognize: { title: 'Узнавание', hint: 'Перевод → выбери польскую фразу из 4' },
+  cloze: { title: 'Пропуск', hint: 'Впиши фразу в предложение (подсказка — первые буквы)' },
+  produce: { title: 'Продукция', hint: 'Перевод → напиши фразу по-польски сам' },
+};
+
+export type PoolChoice = 'smart' | 'new' | 'errors' | 'due' | 'all';
+export const POOL_CHOICES: { id: PoolChoice; title: string; hint: string }[] = [
+  { id: 'smart', title: 'Умная', hint: 'Сначала ошибки и повторения, потом новые' },
+  { id: 'new', title: 'Новые', hint: 'Только фразы, которых ещё не было' },
+  { id: 'errors', title: 'Ошибки', hint: 'Где последний ответ был неверным' },
+  { id: 'due', title: 'Повторение', hint: 'Всё, что уже отвечал верно (сначала с подошедшим сроком)' },
+  { id: 'all', title: 'Все', hint: 'Случайно, без учёта прогресса' },
+];
+
+export interface ChunkSettings {
+  /** Пусто — все темы */
+  topics: string[];
+  /** Авто: каждый чанк на своей ступени. Иначе — случайная из stages. */
+  auto: boolean;
+  stages: ChunkMode[];
+  count: number;
+  pool: PoolChoice;
+  /** Пусто — все */
+  types: ChunkType[];
+  levels: Level[];
+}
+
+export const DEFAULT_CHUNK_SETTINGS: ChunkSettings = {
+  topics: [],
+  auto: true,
+  stages: [...LADDER],
+  count: 10,
+  pool: 'smart',
+  types: [],
+  levels: [],
+};
+
+interface Base {
+  key: string;
+  chunk: Chunk;
+  /** Перед заданием показать карточку знакомства (чанк новый) */
+  intro: boolean;
+}
+export interface RecognizeExercise extends Base {
+  mode: 'recognize';
+  options: { text: string; kind?: DistractorKind; correct: boolean }[];
+}
+export interface ClozeExercise extends Base {
+  mode: 'cloze';
+  example: ChunkExample;
+}
+export interface ProduceExercise extends Base {
+  mode: 'produce';
+}
+export type ChunkExercise = RecognizeExercise | ClozeExercise | ProduceExercise;
+
+export function makeExercise(chunk: Chunk, mode: ChunkMode, rng: Rng = Math.random, intro = false): ChunkExercise {
+  const base = { key: `${mode}:${chunk.id}`, chunk, intro };
+  if (mode === 'recognize')
+    return {
+      ...base,
+      mode,
+      options: shuffle(
+        [{ text: chunk.pl, correct: true }, ...chunk.distractors.map((d) => ({ text: d.text, kind: d.kind, correct: false }))],
+        rng,
+      ),
+    };
+  if (mode === 'cloze') return { ...base, mode, example: pickOne(chunk.examples, rng) };
+  return { ...base, mode };
+}
+
+export function candidates(chunks: Chunk[], s: ChunkSettings): Chunk[] {
+  return chunks.filter(
+    (c) =>
+      (!s.topics.length || s.topics.includes(c.topic)) &&
+      (!s.types.length || s.types.includes(c.type)) &&
+      (!s.levels.length || s.levels.includes(c.level)),
+  );
+}
+
+type Group = 'errors' | 'due' | 'new' | 'rest';
+const groupOf = (c: Chunk, states: StateMap): Group => {
+  const st = chunkState(c.id, states);
+  if (st.status === 'new') return 'new';
+  if (st.status === 'error') return 'errors';
+  return st.due ? 'due' : 'rest';
+};
+
+function inPool(choice: PoolChoice, g: Group): boolean {
+  if (choice === 'smart' || choice === 'all') return true;
+  if (choice === 'due') return g === 'due' || g === 'rest';
+  return g === choice;
+}
+
+export function countAvailable(chunks: Chunk[], s: ChunkSettings, states: StateMap): number {
+  return candidates(chunks, s).filter((c) => inPool(s.pool, groupOf(c, states))).length;
+}
+
+/** Ступень для чанка: авто — по последнему ответу; вручную — случайная из выбранных. */
+function modeFor(c: Chunk, s: ChunkSettings, last: Map<string, Attempt>, rng: Rng): ChunkMode {
+  if (s.auto || !s.stages.length) return nextStage(last.get(c.id));
+  return pickOne(s.stages, rng);
+}
+
+/** Подбор как у падежей: «Умная» — ошибки → повторение → новые → остальные (срок ближе), потом перемешать. */
+export function buildChunkExercises(
+  chunks: Chunk[],
+  s: ChunkSettings,
+  rng: Rng = Math.random,
+  states: StateMap = new Map(),
+  last: Map<string, Attempt> = new Map(),
+): ChunkExercise[] {
+  const cands = candidates(chunks, s);
+  let picked: Chunk[];
+  if (s.pool === 'all') picked = shuffle(cands, rng);
+  else {
+    const g: Record<Group, Chunk[]> = { errors: [], due: [], new: [], rest: [] };
+    for (const c of cands) g[groupOf(c, states)].push(c);
+    const rest = [...g.rest].sort((a, b) => chunkState(a.id, states).nextDue - chunkState(b.id, states).nextDue);
+    if (s.pool === 'smart')
+      picked = [...shuffle(g.errors, rng), ...shuffle(g.due, rng), ...shuffle(g.new, rng), ...rest];
+    else if (s.pool === 'due') picked = [...shuffle(g.due, rng), ...rest];
+    else picked = shuffle(g[s.pool], rng);
+  }
+  return shuffle(picked.slice(0, s.count), rng).map((c) =>
+    makeExercise(c, modeFor(c, s, last, rng), rng, chunkState(c.id, states).status === 'new'),
+  );
+}
+
+/** «Повторить ошибки»: те же чанки и ступени, без карточек знакомства. */
+export const rebuildExercises = (exs: ChunkExercise[], rng: Rng = Math.random) =>
+  shuffle(exs, rng).map((e) => makeExercise(e.chunk, e.mode, rng, false));
+
+/** Верные ответы для ввода: основной + допустимые. */
+export function acceptedFor(ex: ClozeExercise | ProduceExercise): string[] {
+  if (ex.mode === 'cloze') return [ex.example.answer, ...(ex.example.accept ?? [])];
+  return [ex.chunk.pl, ...(ex.chunk.accept ?? [])];
+}
+
+/** Подсказка для «Пропуска»: первые буквы слов (p… r…). */
+export const firstLetters = (s: string) =>
+  s
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => (/^[\p{L}]/u.test(w) ? `${w[0]}…` : w))
+    .join(' ');
+
+export function gradeRecognize(ex: RecognizeExercise, chosen: RecognizeExercise['options'][number]): AttemptDraft {
+  const tags = chunkTags(ex.chunk, 'recognize');
+  return {
+    module: 'chunks',
+    mode: 'recognize',
+    itemId: ex.chunk.id,
+    correct: chosen.correct,
+    expected: ex.chunk.pl,
+    given: chosen.text,
+    givenCategory: chosen.correct ? undefined : chosen.kind,
+    tags: chosen.correct || !chosen.kind ? tags : [...tags, `error-kind:${chosen.kind}`],
+  };
+}
+
+export function gradeTyped(ex: ClozeExercise | ProduceExercise, given: string): AttemptDraft {
+  const r = checkTyped(acceptedFor(ex), given);
+  const tags = chunkTags(ex.chunk, ex.mode);
+  return {
+    module: 'chunks',
+    mode: ex.mode,
+    itemId: ex.chunk.id,
+    correct: r.correct,
+    expected: r.expected,
+    given: given.trim(),
+    givenCategory: r.errorKind,
+    diacriticOnly: r.diacriticOnly || undefined,
+    tags: r.errorKind ? [...tags, `error-kind:${r.errorKind}`] : tags,
+  };
+}
+
+/** «Я прав — засчитать»: та же попытка становится верной; что введено и тип ошибки сохраняются. */
+export const selfAccept = (a: Attempt): Attempt =>
+  a.tags.includes(SELF_ACCEPTED) ? { ...a, correct: true } : { ...a, correct: true, tags: [...a.tags, SELF_ACCEPTED] };
+
+export const undoSelfAccept = (a: Attempt): Attempt => ({
+  ...a,
+  correct: false,
+  tags: a.tags.filter((t) => t !== SELF_ACCEPTED),
+});
+
+export const isSelfAccepted = (a: Attempt) => a.tags.includes(SELF_ACCEPTED);

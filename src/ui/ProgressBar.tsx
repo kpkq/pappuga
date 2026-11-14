@@ -1,10 +1,18 @@
-import type { PoolCounts } from '../exercises';
+/** Счётчики по статусам — у каждого модуля свои, форма общая. */
+export interface ProgressCounts {
+  total: number;
+  new: number;
+  learning: number;
+  known: number;
+  errors: number;
+  due: number;
+}
 
 /**
  * Полоска прогресса по статусам. Цвета — один оттенок бренда от светлого (изучается)
  * к тёмному (выучено) + ошибки оранжевым (не путать с красным бренда); подписи всегда текстом.
  */
-export function ProgressBar({ counts }: { counts: PoolCounts }) {
+export function ProgressBar({ counts }: { counts: ProgressCounts }) {
   const { total } = counts;
   if (!total) return null;
   const learning = counts.learning;

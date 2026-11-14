@@ -1,0 +1,5 @@
+[
+  { "id": "shop", "title": "Магазин", "order": 1 },
+  { "id": "cafe", "title": "Кафе и ресторан", "order": 2 },
+  { "id": "work", "title": "Работа", "order": 3 }
+]

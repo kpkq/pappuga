@@ -1,0 +1,163 @@
+[
+  {
+    "id": "cafe-001",
+    "topic": "cafe",
+    "pl": "poproszę rachunek",
+    "ru": "счёт, пожалуйста",
+    "type": "phrase",
+    "level": "A1",
+    "accept": ["proszę o rachunek", "poproszę o rachunek"],
+    "examples": [
+      {
+        "text": "Przepraszam, {0}.",
+        "answer": "poproszę rachunek",
+        "accept": ["proszę o rachunek", "poproszę o rachunek"],
+        "ru": "Извините, счёт, пожалуйста."
+      },
+      {
+        "text": "Było pyszne. {0}.",
+        "answer": "Poproszę rachunek",
+        "accept": ["proszę o rachunek", "poproszę o rachunek"],
+        "ru": "Было очень вкусно. Счёт, пожалуйста."
+      }
+    ],
+    "distractors": [
+      { "text": "poproszę rachunku", "kind": "case" },
+      { "text": "poproszę rachunkiem", "kind": "case" },
+      { "text": "poproszę na rachunek", "kind": "prep" }
+    ],
+    "rules": ["direct_object_acc"],
+    "verified": false
+  },
+  {
+    "id": "cafe-002",
+    "topic": "cafe",
+    "pl": "stolik dla dwóch osób",
+    "ru": "столик на двоих",
+    "type": "collocation",
+    "level": "A2",
+    "accept": ["stolik na dwie osoby"],
+    "examples": [
+      {
+        "text": "Poproszę {0}.",
+        "answer": "stolik dla dwóch osób",
+        "accept": ["stolik na dwie osoby"],
+        "ru": "Столик на двоих, пожалуйста."
+      },
+      {
+        "text": "Czy jest wolny {0}?",
+        "answer": "stolik dla dwóch osób",
+        "accept": ["stolik na dwie osoby"],
+        "ru": "Есть свободный столик на двоих?"
+      }
+    ],
+    "distractors": [
+      { "text": "stolik dla dwie osoby", "kind": "case" },
+      { "text": "stolik dla dwóch osobom", "kind": "case" },
+      { "text": "stolik z dwóch osób", "kind": "prep" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "По-русски «на двоих», по-польски чаще dla + Dopełniacz: dla dwóch osób.",
+    "note": "Так тоже говорят: stolik na dwie osoby.",
+    "verified": false
+  },
+  {
+    "id": "cafe-003",
+    "topic": "cafe",
+    "pl": "na wynos",
+    "ru": "с собой (о еде и напитках)",
+    "type": "polyword",
+    "level": "A1",
+    "examples": [
+      { "text": "Kawa {0}, proszę.", "answer": "na wynos", "ru": "Кофе с собой, пожалуйста." },
+      { "text": "Na miejscu czy {0}?", "answer": "na wynos", "ru": "Здесь или с собой?" }
+    ],
+    "distractors": [
+      { "text": "do wynosu", "kind": "prep" },
+      { "text": "na wynosie", "kind": "case" },
+      { "text": "z wynosem", "kind": "prep" }
+    ],
+    "verified": false
+  },
+  {
+    "id": "cafe-004",
+    "topic": "cafe",
+    "pl": "na miejscu",
+    "ru": "здесь, на месте (не с собой)",
+    "type": "polyword",
+    "level": "A1",
+    "examples": [
+      { "text": "Zjem {0}.", "answer": "na miejscu", "ru": "Я поем здесь." },
+      { "text": "Je pani {0} czy na wynos?", "answer": "na miejscu", "ru": "Вы будете есть здесь или с собой?" }
+    ],
+    "distractors": [
+      { "text": "na miejsce", "kind": "case" },
+      { "text": "w miejscu", "kind": "prep" },
+      { "text": "na miejscem", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "verified": false
+  },
+  {
+    "id": "cafe-005",
+    "topic": "cafe",
+    "pl": "kawa z mlekiem",
+    "ru": "кофе с молоком",
+    "type": "collocation",
+    "level": "A1",
+    "examples": [
+      { "text": "Poproszę {0}.", "answer": "kawę z mlekiem", "ru": "Мне кофе с молоком, пожалуйста." },
+      { "text": "Rano zawsze piję {0}.", "answer": "kawę z mlekiem", "ru": "По утрам я всегда пью кофе с молоком." }
+    ],
+    "distractors": [
+      { "text": "kawa z mleko", "kind": "case" },
+      { "text": "kawa z mleka", "kind": "case" },
+      { "text": "kawa ze mlekiem", "kind": "prep" }
+    ],
+    "rules": ["prep_z_instr"],
+    "note": "В предложении kawa часто стоит в Bierniku: poproszę kawę z mlekiem.",
+    "verified": false
+  },
+  {
+    "id": "cafe-006",
+    "topic": "cafe",
+    "pl": "smacznego",
+    "ru": "приятного аппетита",
+    "type": "phrase",
+    "level": "A1",
+    "examples": [
+      { "text": "Proszę, oto pana zupa. {0}!", "answer": "Smacznego", "ru": "Пожалуйста, вот ваш суп. Приятного аппетита!" },
+      { "text": "Obiad na stole. {0}!", "answer": "Smacznego", "ru": "Обед на столе. Приятного аппетита!" }
+    ],
+    "distractors": [
+      { "text": "smaczne", "kind": "word" },
+      { "text": "smacznie", "kind": "word" },
+      { "text": "na smacznego", "kind": "prep" }
+    ],
+    "verified": false
+  },
+  {
+    "id": "cafe-007",
+    "topic": "cafe",
+    "pl": "co pan poleca",
+    "ru": "что вы посоветуете (мужчине)",
+    "type": "phrase",
+    "level": "A2",
+    "accept": ["co pani poleca"],
+    "examples": [
+      {
+        "text": "Nie wiem, co wybrać. {0}?",
+        "answer": "Co pan poleca",
+        "accept": ["co pani poleca"],
+        "ru": "Не знаю, что выбрать. Что вы посоветуете?"
+      }
+    ],
+    "distractors": [
+      { "text": "co pan polecasz", "kind": "other" },
+      { "text": "czego pan poleca", "kind": "case" },
+      { "text": "co panu poleca", "kind": "case" }
+    ],
+    "note": "К женщине — co pani poleca. Глагол в 3-м лице, как при «pan / pani».",
+    "verified": false
+  }
+]

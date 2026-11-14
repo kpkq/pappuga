@@ -11,10 +11,12 @@ export function TypeAnswer({
   disabled,
   state,
   onSubmit,
+  placeholder = 'Введи форму…',
 }: {
   disabled: boolean;
   state?: 'correct' | 'wrong';
   onSubmit: (value: string) => void;
+  placeholder?: string;
 }) {
   const [value, setValue] = useState('');
   const ref = useRef<HTMLInputElement>(null);
@@ -65,7 +67,7 @@ export function TypeAnswer({
           spellCheck={false}
           enterKeyHint="go"
           lang="pl"
-          placeholder="Введи форму…"
+          placeholder={placeholder}
           className={`min-w-0 flex-1 rounded-lg border-2 px-4 py-2.5 text-lg outline-none transition ${border}`}
         />
         <button
