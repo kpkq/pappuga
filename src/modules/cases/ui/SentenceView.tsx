@@ -4,20 +4,31 @@ import type { Sentence } from '../types';
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** Подсвечивает слово-триггер в куске текста, если оно там есть дословно. */
+const isLetter = (ch: string | undefined) => !!ch && /\p{L}/u.test(ch);
+
+/**
+ * Подсвечивает слово-триггер в куске текста, если оно там есть дословно (целым словом).
+ * Без lookbehind в регулярке — его не понимает Safari до 16.4.
+ */
 function withTrigger(text: string, trigger: string | undefined, keyPrefix: string): ReactNode[] {
   if (!trigger) return [text];
-  const re = new RegExp(`(?<!\\p{L})(${escapeRe(trigger)})(?!\\p{L})`, 'giu');
-  const parts = text.split(re);
-  return parts.map((p, i) =>
-    i % 2 === 1 ? (
-      <mark key={`${keyPrefix}-${i}`} className="rounded bg-amber-200 px-0.5">
-        {p}
-      </mark>
-    ) : (
-      p
-    ),
-  );
+  const re = new RegExp(escapeRe(trigger), 'giu');
+  const out: ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(re)) {
+    const start = m.index ?? 0;
+    const end = start + m[0].length;
+    if (isLetter(text[start - 1]) || isLetter(text[end])) continue; // часть другого слова
+    if (start > last) out.push(text.slice(last, start));
+    out.push(
+      <mark key={`${keyPrefix}-${start}`} className="rounded bg-amber-200 px-0.5">
+        {m[0]}
+      </mark>,
+    );
+    last = end;
+  }
+  out.push(text.slice(last));
+  return out;
 }
 
 /**

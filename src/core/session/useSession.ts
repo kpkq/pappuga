@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { attemptStore } from '../attempts/store';
+import { newId } from '../id';
 import type { Attempt } from '../types';
 
 /** То, что модуль знает об ответе. id, время и длительность проставляет ядро. */
@@ -22,13 +23,14 @@ export function useSession<E>(items: E[]) {
 
   const answer = useCallback((draft: AttemptDraft) => {
     if (answered.current) return;
-    answered.current = true;
     const attempt: Attempt = {
       ...draft,
-      id: crypto.randomUUID(),
+      id: newId(),
       ts: Date.now(),
       ms: Math.round(performance.now() - shownAt.current),
     };
+    // помечаем ответ только когда попытка собрана — если что-то упадёт выше, можно нажать ещё раз
+    answered.current = true;
     setCurrent(attempt);
     setAttempts((prev) => [...prev, attempt]);
     attemptStore.add(attempt).catch((err) => console.error('Не удалось сохранить попытку', err));
