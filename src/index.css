@@ -19,3 +19,10 @@
 body {
   @apply bg-slate-50 text-slate-900 antialiased;
 }
+
+/* Телефоны: без задержки касания и зума по двойному тапу на кнопках и ссылках */
+button,
+a,
+[role='checkbox'] {
+  touch-action: manipulation;
+}

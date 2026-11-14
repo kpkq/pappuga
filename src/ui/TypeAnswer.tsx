@@ -1,8 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 const LETTERS = ['ą', 'ć', 'ę', 'ł', 'ń', 'ó', 'ś', 'ź', 'ż'];
 
-/** Поле ввода ответа с кнопками польских букв. Enter — проверить. */
+/** Не отдавать фокус полю при нажатии на кнопку: иначе на телефоне прячется клавиатура,
+ *  страница сдвигается и касание «промахивается» мимо кнопки. */
+const keepFocus = (e: { preventDefault: () => void }) => e.preventDefault();
+
+/** Поле ввода ответа с кнопками польских букв. Enter (и «Ввод» на клавиатуре телефона) — проверить. */
 export function TypeAnswer({
   disabled,
   state,
@@ -22,9 +26,10 @@ export function TypeAnswer({
   const insert = (ch: string) => {
     const el = ref.current;
     if (!el || disabled) return;
-    const start = el.selectionStart ?? value.length;
-    const end = el.selectionEnd ?? value.length;
-    const next = value.slice(0, start) + ch + value.slice(end);
+    const current = el.value;
+    const start = el.selectionStart ?? current.length;
+    const end = el.selectionEnd ?? current.length;
+    const next = current.slice(0, start) + ch + current.slice(end);
     setValue(next);
     requestAnimationFrame(() => {
       el.focus();
@@ -32,8 +37,11 @@ export function TypeAnswer({
     });
   };
 
-  const submit = () => {
-    if (!disabled && value.trim()) onSubmit(value);
+  const submit = (e?: FormEvent) => {
+    e?.preventDefault();
+    // берём текст прямо из поля: на телефоне с подсказками клавиатуры состояние может запаздывать
+    const v = ref.current?.value ?? value;
+    if (!disabled && v.trim()) onSubmit(v);
   };
 
   const border =
@@ -44,31 +52,27 @@ export function TypeAnswer({
         : 'border-slate-300 bg-white focus:border-slate-500';
 
   return (
-    <div className="space-y-2">
+    <form className="space-y-2" onSubmit={submit}>
       <div className="flex gap-2">
         <input
           ref={ref}
           value={value}
           disabled={disabled}
           onChange={(e) => setValue(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              e.stopPropagation();
-              submit();
-            }
-          }}
           autoComplete="off"
+          autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
+          enterKeyHint="go"
           lang="pl"
           placeholder="Введи форму…"
           className={`min-w-0 flex-1 rounded-lg border-2 px-4 py-2.5 text-lg outline-none transition ${border}`}
         />
         <button
-          onClick={submit}
-          disabled={disabled || !value.trim()}
-          className="rounded-lg bg-slate-900 px-4 font-medium text-white hover:bg-slate-700 disabled:bg-slate-300"
+          type="submit"
+          disabled={disabled}
+          onMouseDown={keepFocus}
+          className="touch-manipulation rounded-lg bg-slate-900 px-4 font-medium text-white hover:bg-slate-700 active:bg-slate-700 disabled:bg-slate-300"
         >
           Проверить
         </button>
@@ -79,14 +83,14 @@ export function TypeAnswer({
             key={l}
             type="button"
             disabled={disabled}
-            onMouseDown={(e) => e.preventDefault()} // не отнимать фокус у поля
+            onMouseDown={keepFocus}
             onClick={() => insert(l)}
-            className="h-9 w-9 rounded-md border border-slate-300 bg-white text-lg hover:border-slate-500 disabled:opacity-40"
+            className="h-9 w-9 touch-manipulation rounded-md border border-slate-300 bg-white text-lg hover:border-slate-500 disabled:opacity-40"
           >
             {l}
           </button>
         ))}
       </div>
-    </div>
+    </form>
   );
 }
