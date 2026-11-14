@@ -15,7 +15,7 @@ export default function App() {
   return (
     <div className="min-h-screen">
       <header className="border-b border-slate-200 bg-white">
-        <nav className="mx-auto flex max-w-4xl items-center gap-6 px-4 py-3">
+        <nav className="mx-auto flex max-w-4xl items-center gap-x-6 gap-y-1 flex-wrap px-4 py-3">
           <span className="font-bold text-red-600">PLapp</span>
           {links.map((l) => (
             <NavLink

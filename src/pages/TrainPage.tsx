@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import type { Attempt } from '../core/types';
 import { sentences } from '../modules/cases/data';
 import {
@@ -38,7 +39,13 @@ type Phase =
   | { name: 'summary'; exercises: CasesExercise[]; attempts: Attempt[] };
 
 export default function TrainPage() {
-  const [settings, setSettings] = useState<SessionSettings>(loadSettings);
+  const location = useLocation();
+  // Пресет из статистики («Тренировать это») заменяет фильтры, режим и количество — из прошлых настроек
+  const [settings, setSettings] = useState<SessionSettings>(() => {
+    const loaded = loadSettings();
+    const preset = (location.state as { preset?: Partial<SessionSettings> } | null)?.preset;
+    return preset ? { ...loaded, cases: [], rules: [], onlyExceptions: false, ...preset } : loaded;
+  });
   const [phase, setPhase] = useState<Phase>({ name: 'setup' });
 
   const startWith = useCallback((exercises: CasesExercise[]) => {
