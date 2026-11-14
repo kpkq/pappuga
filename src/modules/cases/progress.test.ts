@@ -5,6 +5,7 @@ import {
   ALL_MODES,
   isSentenceExercise,
   buildExercises,
+  buildTwoPhase,
   countAvailable,
   DEFAULT_SETTINGS,
   gradeFindError,
@@ -119,6 +120,32 @@ describe('фильтр по числу', () => {
     const sg = countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['decline'], number: 'sg' });
     const plN = countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['decline'], number: 'pl' });
     expect(sg + plN).toBe(all);
+  });
+});
+
+describe('«Две фазы»', () => {
+  it('фаза 1 — выбор, фаза 2 — ввод тех же предложений', () => {
+    const { exercises, phaseSize } = buildTwoPhase(bank, { ...DEFAULT_SETTINGS, twoPhase: true, count: 10 });
+    expect(phaseSize).toBe(10);
+    expect(exercises).toHaveLength(20);
+    const p1 = exercises.slice(0, 10);
+    const p2 = exercises.slice(10);
+    expect(p1.every((e) => e.mode === 'choose-form')).toBe(true);
+    expect(p2.every((e) => e.mode === 'type-form')).toBe(true);
+    const ids = (xs: typeof exercises) => xs.map((e) => `${e.sentence.id}#${e.slotIdx}`).sort();
+    expect(ids(p2)).toEqual(ids(p1));
+  });
+
+  it('учитывает фильтры, игнорирует выбор режимов', () => {
+    const { exercises } = buildTwoPhase(bank, {
+      ...DEFAULT_SETTINGS,
+      modes: ['decline'],
+      twoPhase: true,
+      rules: ['prep_gen'],
+      count: 5,
+    });
+    expect(exercises.length).toBe(10);
+    expect(exercises.every((e) => e.slot.rule === 'prep_gen')).toBe(true);
   });
 });
 

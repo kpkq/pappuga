@@ -50,6 +50,8 @@ export interface SessionSettings {
   onlyPronouns: boolean;
   /** Число: только ед., только мн. или все */
   number: NumberFilter;
+  /** Закрепление в две фазы: сначала «Выбери форму», потом «Впиши форму» для тех же предложений */
+  twoPhase: boolean;
 }
 
 export type NumberFilter = 'all' | GNumber;
@@ -68,7 +70,12 @@ export const DEFAULT_SETTINGS: SessionSettings = {
   onlyExceptions: false,
   onlyPronouns: false,
   number: 'all',
+  twoPhase: false,
 };
+
+/** В режиме «Две фазы» выбор режимов не участвует: подбор идёт по прогрессу ввода. */
+export const effectiveSettings = (s: SessionSettings): SessionSettings =>
+  s.twoPhase ? { ...s, modes: ['type-form'] } : s;
 
 export interface ContentBank {
   sentences: Sentence[];
@@ -312,6 +319,22 @@ export function buildExercises(
     chosen.push(c);
   }
   return shuffle(chosen, rng).map((c) => c.builds[Math.floor(rng() * c.builds.length)](rng));
+}
+
+/**
+ * «Две фазы»: N предложений сначала в «Выбери форму», затем те же — в «Впиши форму»
+ * (в другом порядке). Предложения подбираются по прогрессу во вводе — цель закрепления.
+ */
+export function buildTwoPhase(
+  bank: ContentBank,
+  settings: SessionSettings,
+  rng: Rng = Math.random,
+  states: StateMap = new Map(),
+): { exercises: SentenceExercise[]; phaseSize: number } {
+  const picked = buildExercises(bank, effectiveSettings(settings), rng, states) as SentenceExercise[];
+  const phase1 = picked.map((e) => makeExercise(e.sentence, e.slotIdx, 'choose-form', rng));
+  const phase2 = shuffle(picked, rng).map((e) => makeExercise(e.sentence, e.slotIdx, 'type-form', rng));
+  return { exercises: [...phase1, ...phase2], phaseSize: picked.length };
 }
 
 /** Те же задания заново (для «Повторить ошибки»), с перемешанными вариантами. */

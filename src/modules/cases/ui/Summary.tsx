@@ -22,16 +22,24 @@ function describe(ex: CasesExercise): { label: string; exception: boolean } {
 export function Summary({
   exercises,
   attempts,
+  phaseSize,
   onRepeatMistakes,
   onAgain,
   onSetup,
 }: {
   exercises: CasesExercise[];
   attempts: Attempt[];
+  phaseSize?: number;
   onRepeatMistakes: (exs: CasesExercise[]) => void;
   onAgain: () => void;
   onSetup: () => void;
 }) {
+  const phases = phaseSize
+    ? [attempts.slice(0, phaseSize), attempts.slice(phaseSize)].map((list) => ({
+        ok: list.filter((a) => a.correct).length,
+        total: list.length,
+      }))
+    : null;
   const correct = attempts.filter((a) => a.correct).length;
   const pct = attempts.length ? Math.round((correct / attempts.length) * 100) : 0;
   const avgSec = attempts.length ? attempts.reduce((s, a) => s + a.ms, 0) / attempts.length / 1000 : 0;
@@ -49,6 +57,18 @@ export function Summary({
         <Stat label="Верно" value={`${correct} / ${attempts.length}`} />
         <Stat label="Среднее время" value={`${avgSec.toFixed(1)} с`} />
       </div>
+
+      {phases && (
+        <div className="grid grid-cols-2 gap-3">
+          <Stat label="Фаза 1 · выбор" value={`${phases[0].ok} / ${phases[0].total}`} />
+          <Stat label="Фаза 2 · ввод" value={`${phases[1].ok} / ${phases[1].total}`} />
+          <p className="col-span-2 text-sm text-slate-500">
+            {phases[1].ok >= phases[0].ok
+              ? 'Отлично — узнавание перешло в умение писать самому.'
+              : 'Выбрать из вариантов пока проще, чем написать самому — такие слова стоит повторить в режиме ввода.'}
+          </p>
+        </div>
+      )}
 
       {mistakes.length > 0 ? (
         <section className="space-y-2">

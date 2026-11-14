@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSession } from '../../../core/session/useSession';
 import type { Attempt } from '../../../core/types';
 import { isSentenceExercise, type CasesExercise } from '../exercises';
@@ -13,19 +13,48 @@ import { TypedFeedback } from './TypedFeedback';
 
 export function Session({
   exercises,
+  initialAttempts = [],
+  phaseSize,
+  onProgress,
   onFinish,
   onQuit,
 }: {
   exercises: CasesExercise[];
+  initialAttempts?: Attempt[];
+  /** «Две фазы»: первые phaseSize заданий — фаза 1 (выбор), остальные — фаза 2 (ввод) */
+  phaseSize?: number;
+  /** После каждого ответа — чтобы сохранить незаконченный подход */
+  onProgress?: (attempts: Attempt[]) => void;
   onFinish: (attempts: Attempt[]) => void;
   onQuit: () => void;
 }) {
-  const s = useSession(exercises);
+  const s = useSession(exercises, initialAttempts);
   const { next, current, finished, attempts } = s;
+  // экран между фазами: показываем, когда дошли до первого задания фазы 2
+  const [phase2Started, setPhase2Started] = useState(false);
+  const atPhaseBreak = !!phaseSize && s.index === phaseSize && !current && !phase2Started;
+
+  const onProgressRef = useRef(onProgress);
+  onProgressRef.current = onProgress;
+  useEffect(() => {
+    if (attempts.length > initialAttempts.length) onProgressRef.current?.(attempts);
+  }, [attempts, initialAttempts.length]);
 
   useEffect(() => {
     if (finished) onFinish(attempts);
   }, [finished, attempts, onFinish]);
+
+  useEffect(() => {
+    if (!atPhaseBreak) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        setPhase2Started(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [atPhaseBreak]);
 
   useEffect(() => {
     if (!current) return;
@@ -52,12 +81,44 @@ export function Session({
   if (!ex) return null;
   const correctSoFar = attempts.filter((a) => a.correct).length;
 
+  // номер вопроса внутри фазы
+  const inPhase2 = !!phaseSize && s.index >= phaseSize;
+  const qNum = phaseSize ? (inPhase2 ? s.index - phaseSize : s.index) + 1 : s.index + 1;
+  const qTotal = phaseSize ? (inPhase2 ? s.total - phaseSize : phaseSize) : s.total;
+
+  if (atPhaseBreak) {
+    const p1 = attempts.slice(0, phaseSize);
+    const ok = p1.filter((a) => a.correct).length;
+    return (
+      <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-center">
+        <div className="text-sm font-medium text-brand-700">Фаза 1 из 2 пройдена</div>
+        <div className="text-4xl font-bold tabular-nums">
+          {ok} / {p1.length}
+        </div>
+        <p className="mx-auto max-w-md text-slate-600">
+          Теперь те же предложения в другом порядке — но вариантов уже не будет: <b>впиши форму сам</b>.
+        </p>
+        <button
+          onClick={() => setPhase2Started(true)}
+          className="rounded-xl bg-brand-600 px-6 py-3 text-lg font-semibold text-white hover:bg-brand-700"
+        >
+          Начать фазу 2 <span className="ml-1 text-sm opacity-70">Enter</span>
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-8">
       <div className="space-y-2">
         <div className="flex items-center justify-between text-sm text-slate-500">
           <span>
-            Вопрос {s.index + 1} из {s.total}
+            {phaseSize && (
+              <span className="mr-2 rounded-full bg-brand-50 px-2 py-0.5 font-medium text-brand-700">
+                Фаза {inPhase2 ? '2 · ввод' : '1 · выбор'}
+              </span>
+            )}
+            Вопрос {qNum} из {qTotal}
           </span>
           <span className="flex items-center gap-4">
             <span>Верно: {correctSoFar}</span>

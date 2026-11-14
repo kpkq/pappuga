@@ -10,9 +10,10 @@ export type AttemptDraft = Omit<Attempt, 'id' | 'ts' | 'ms'>;
  * Движок подхода: текущее задание, приём ответа, запись попытки, переход дальше.
  * Ничего не знает о содержимом заданий.
  */
-export function useSession<E>(items: E[]) {
-  const [index, setIndex] = useState(0);
-  const [attempts, setAttempts] = useState<Attempt[]>([]);
+export function useSession<E>(items: E[], initialAttempts: Attempt[] = []) {
+  // продолжение сохранённого подхода: уже отвеченные задания пропускаем
+  const [index, setIndex] = useState(initialAttempts.length);
+  const [attempts, setAttempts] = useState<Attempt[]>(initialAttempts);
   const [current, setCurrent] = useState<Attempt | null>(null);
   const shownAt = useRef(performance.now());
   const answered = useRef(false);

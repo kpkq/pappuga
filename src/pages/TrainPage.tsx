@@ -1,10 +1,17 @@
 import { useCallback, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import type { Attempt } from '../core/types';
+import {
+  clearActiveSession,
+  loadActiveSession,
+  saveActiveSession,
+  type ActiveSession,
+} from '../modules/cases/activeSession';
 import { bank } from '../modules/cases/data';
 import {
   ALL_MODES,
   buildExercises,
+  buildTwoPhase,
   DEFAULT_SETTINGS,
   isSentenceMode,
   rebuildExercises,
@@ -46,35 +53,68 @@ function saveSettings(s: SessionSettings) {
 
 type Phase =
   | { name: 'setup' }
-  | { name: 'session'; exercises: CasesExercise[]; run: number }
-  | { name: 'summary'; exercises: CasesExercise[]; attempts: Attempt[] };
+  | {
+      name: 'session';
+      exercises: CasesExercise[];
+      run: number;
+      startedAt: number;
+      initialAttempts: Attempt[];
+      phaseSize?: number;
+    }
+  | { name: 'summary'; exercises: CasesExercise[]; attempts: Attempt[]; phaseSize?: number };
 
 export default function TrainPage() {
   const location = useLocation();
+  const preset = (location.state as { preset?: Partial<SessionSettings> } | null)?.preset;
   // Пресет из статистики («Тренировать это») заменяет фильтры, режим и количество — из прошлых настроек
   const [settings, setSettings] = useState<SessionSettings>(() => {
     const loaded = loadSettings();
-    const preset = (location.state as { preset?: Partial<SessionSettings> } | null)?.preset;
     if (!preset) return loaded;
     // правила работают только в режимах с предложениями — если таких не выбрано, берём «Выбери форму»
     const modes = preset.rules?.length && !loaded.modes.some(isSentenceMode) ? ['choose-form' as const] : loaded.modes;
     return { ...loaded, modes, cases: [], rules: [], onlyExceptions: false, onlyPronouns: false, ...preset };
   });
-  const [phase, setPhase] = useState<Phase>({ name: 'setup' });
+  // Незаконченный подход продолжаем сразу, если не пришли с пресетом (тогда — предложим на экране настройки)
+  const [saved, setSaved] = useState<ActiveSession | null>(() => loadActiveSession());
+  const [phase, setPhase] = useState<Phase>(() =>
+    saved && !preset ? resumePhase(saved) : { name: 'setup' },
+  );
   const { states, reload } = useProgress();
 
-  const startWith = useCallback((exercises: CasesExercise[]) => {
-    setPhase({ name: 'session', exercises, run: Date.now() });
+  const startWith = useCallback((exercises: CasesExercise[], phaseSize?: number) => {
+    const startedAt = Date.now();
+    saveActiveSession({ exercises, attempts: [], phaseSize, startedAt });
+    setSaved(null);
+    setPhase({ name: 'session', exercises, run: startedAt, startedAt, initialAttempts: [], phaseSize });
   }, []);
 
   const start = () => {
     saveSettings(settings);
-    startWith(buildExercises(bank, settings, Math.random, states));
+    if (settings.twoPhase) {
+      const { exercises, phaseSize } = buildTwoPhase(bank, settings, Math.random, states);
+      startWith(exercises, phaseSize);
+    } else startWith(buildExercises(bank, settings, Math.random, states));
   };
+
+  const progress = useCallback(
+    (attempts: Attempt[]) => {
+      if (phase.name !== 'session') return;
+      saveActiveSession({
+        exercises: phase.exercises,
+        attempts,
+        phaseSize: phase.phaseSize,
+        startedAt: phase.startedAt,
+      });
+    },
+    [phase],
+  );
 
   const finish = useCallback(
     (attempts: Attempt[]) => {
-      setPhase((p) => (p.name === 'session' ? { name: 'summary', exercises: p.exercises, attempts } : p));
+      clearActiveSession();
+      setPhase((p) =>
+        p.name === 'session' ? { name: 'summary', exercises: p.exercises, attempts, phaseSize: p.phaseSize } : p,
+      );
       reload(); // статусы изменились — пересчитать для следующего подхода
     },
     [reload],
@@ -85,8 +125,12 @@ export default function TrainPage() {
       <Session
         key={phase.run}
         exercises={phase.exercises}
+        initialAttempts={phase.initialAttempts}
+        phaseSize={phase.phaseSize}
+        onProgress={progress}
         onFinish={finish}
         onQuit={() => {
+          clearActiveSession();
           reload();
           setPhase({ name: 'setup' });
         }}
@@ -99,6 +143,7 @@ export default function TrainPage() {
       <Summary
         exercises={phase.exercises}
         attempts={phase.attempts}
+        phaseSize={phase.phaseSize}
         onRepeatMistakes={(exs) => startWith(rebuildExercises(exs))}
         onAgain={start}
         onSetup={() => setPhase({ name: 'setup' })}
@@ -106,5 +151,47 @@ export default function TrainPage() {
     );
   }
 
-  return <SetupForm settings={settings} states={states} onChange={setSettings} onStart={start} />;
+  return (
+    <div className="space-y-6">
+      {saved && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 text-sm">
+          <span>
+            Есть незаконченный подход: отвечено {saved.attempts.length} из {saved.exercises.length}.
+          </span>
+          <span className="flex gap-2">
+            <button
+              onClick={() => {
+                setPhase(resumePhase(saved));
+                setSaved(null);
+              }}
+              className="rounded-lg bg-brand-600 px-4 py-1.5 font-medium text-white hover:bg-brand-700"
+            >
+              Продолжить
+            </button>
+            <button
+              onClick={() => {
+                clearActiveSession();
+                setSaved(null);
+              }}
+              className="rounded-lg border border-slate-300 bg-white px-4 py-1.5 hover:border-slate-400"
+            >
+              Сбросить
+            </button>
+          </span>
+        </div>
+      )}
+      <SetupForm settings={settings} states={states} onChange={setSettings} onStart={start} />
+    </div>
+  );
+}
+
+function resumePhase(s: ActiveSession): Phase {
+  return {
+    name: 'session',
+    exercises: s.exercises,
+    run: Date.now(),
+    startedAt: s.startedAt,
+    initialAttempts: s.attempts,
+    phaseSize: s.phaseSize,
+  };
 }

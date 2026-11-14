@@ -5,6 +5,7 @@ import { bank, lexemes, rules, sentences } from '../modules/cases/data';
 import { CASES_MODES, DEFAULT_SETTINGS, poolCounts } from '../modules/cases/exercises';
 import { ProgressBar } from '../modules/cases/ui/ProgressBar';
 import { useProgress } from '../modules/cases/useProgress';
+import { loadActiveSession } from '../modules/cases/activeSession';
 import { ParrotIcon, Wordmark } from '../ui/Brand';
 
 const MODE_EMOJI: Record<string, string> = {
@@ -30,9 +31,24 @@ export default function HomePage() {
   const recognition = useMemo(() => poolCounts(bank, DEFAULT_SETTINGS, states), [states]);
   const production = useMemo(() => poolCounts(bank, { ...DEFAULT_SETTINGS, modes: ['type-form'] }, states), [states]);
   const dueTotal = recognition.errors + recognition.due + production.errors + production.due;
+  const [active] = useState(() => loadActiveSession());
 
   return (
     <div className="space-y-8">
+      {active && (
+        <Link
+          to="/train"
+          className="flex items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 hover:border-brand-500"
+        >
+          <span>
+            <span className="block font-medium">Незаконченный подход</span>
+            <span className="text-sm text-slate-600">
+              Отвечено {active.attempts.length} из {active.exercises.length}
+            </span>
+          </span>
+          <span className="rounded-lg bg-brand-600 px-4 py-2 font-medium text-white">Продолжить →</span>
+        </Link>
+      )}
       <section className="relative overflow-hidden rounded-2xl bg-brand-700 px-6 py-8 text-white sm:px-10">
         {/* декоративные «перья» */}
         <div className="pointer-events-none absolute -right-10 -top-10 size-48 rounded-full bg-brand-500/40" />

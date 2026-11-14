@@ -4,6 +4,7 @@ import {
   ALL_MODES,
   CASES_MODES,
   countAvailable,
+  effectiveSettings,
   type CasesMode,
   isSentenceMode,
   NUMBER_FILTERS,
@@ -42,11 +43,13 @@ export function SetupForm({
   onChange: (s: SessionSettings) => void;
   onStart: () => void;
 }) {
-  const available = useMemo(() => countAvailable(bank, settings, states), [settings, states]);
-  const counts = useMemo(() => poolCounts(bank, settings, states), [settings, states]);
-  const poolCount = (p: PoolChoice) => countAvailable(bank, { ...settings, pool: p }, states);
-  const sentenceMode = settings.modes.some(isSentenceMode);
-  const skills = [...new Set(settings.modes.map(skillOfMode))];
+  // в «Двух фазах» выбор режимов не участвует — считаем по «Впиши форму»
+  const eff = useMemo(() => effectiveSettings(settings), [settings]);
+  const available = useMemo(() => countAvailable(bank, eff, states), [eff, states]);
+  const counts = useMemo(() => poolCounts(bank, eff, states), [eff, states]);
+  const poolCount = (p: PoolChoice) => countAvailable(bank, { ...eff, pool: p }, states);
+  const sentenceMode = eff.modes.some(isSentenceMode);
+  const skills = [...new Set(eff.modes.map(skillOfMode))];
   const allSelected = ALL_MODES.every((m) => settings.modes.includes(m));
   const toggleMode = (m: CasesMode) => {
     const next = toggle(settings.modes, m);
@@ -71,7 +74,32 @@ export function SetupForm({
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Новый подход</h1>
 
-      <section className="space-y-2">
+      <button
+        role="switch"
+        aria-checked={settings.twoPhase}
+        onClick={() => set({ twoPhase: !settings.twoPhase })}
+        className={`flex w-full items-center gap-4 rounded-xl border p-4 text-left transition ${
+          settings.twoPhase ? 'border-brand-600 bg-brand-50' : 'border-slate-200 bg-white hover:border-slate-300'
+        }`}
+      >
+        <span
+          className={`relative h-6 w-11 shrink-0 rounded-full transition ${settings.twoPhase ? 'bg-brand-600' : 'bg-slate-300'}`}
+        >
+          <span
+            className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-all ${
+              settings.twoPhase ? 'left-[1.375rem]' : 'left-0.5'
+            }`}
+          />
+        </span>
+        <span>
+          <span className="block font-medium">Закрепление в две фазы</span>
+          <span className="block text-sm text-slate-500">
+            Сначала выбираешь форму из вариантов, потом вписываешь сам — для тех же предложений
+          </span>
+        </span>
+      </button>
+
+      <section className={`space-y-2 ${settings.twoPhase ? 'pointer-events-none opacity-40' : ''}`}>
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="text-sm font-medium text-slate-500">
             Режимы <span className="font-normal">(можно несколько — будут вперемешку)</span>
@@ -114,7 +142,9 @@ export function SetupForm({
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-sm font-medium text-slate-500">Количество вопросов</h2>
+        <h2 className="text-sm font-medium text-slate-500">
+          {settings.twoPhase ? 'Количество предложений (каждое будет дважды)' : 'Количество вопросов'}
+        </h2>
         <div className="flex gap-2">
           {COUNTS.map((n) => (
             <button key={n} className={chip(settings.count === n)} onClick={() => set({ count: n })}>
@@ -211,7 +241,7 @@ export function SetupForm({
       )}
 
       <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-        {settings.modes.some((m) => m !== 'pronouns') && (
+        {eff.modes.some((m) => m !== 'pronouns') && (
           <label className="flex items-center gap-2">
             <input
               type="checkbox"
