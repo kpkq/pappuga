@@ -14,11 +14,25 @@
     "examples": ["To jest mój przyjaciel.", "To są moje książki."]
   },
   {
+    "id": "numeral_2_4_nom",
+    "cases": ["M"],
+    "title": "2, 3, 4 → Mianownik мн. ч.",
+    "explanation": "После dwa/dwie, trzy, cztery (и составных на 2–4: 22–24, 32–34…) существительное стоит в Mianowniku мн. ч., а глагол — во мн. ч.: leżą trzy książki, dwadzieścia cztery osoby. С 5 и больше — уже Dopełniacz (pięć książek). Лично-мужские — два варианта: dwaj/trzej/czterej + Mianownik (dwaj bracia mieszkają) или dwóch/trzech/czterech + Dopełniacz (dwóch braci mieszka). В роли прямого дополнения форма та же: mam dwa koty (Biernik совпадает с Mianownikiem).",
+    "examples": ["Na stole leżą trzy książki.", "Dwie kobiety czekają na autobus.", "Dwaj bracia mieszkają w Krakowie."]
+  },
+  {
     "id": "neg_genitive",
     "cases": ["D"],
     "title": "Отрицание → Dopełniacz",
     "explanation": "Если глагол требует Biernika (mieć, widzieć, lubić…), то при отрицании дополнение переходит в Dopełniacz. Глаголы с другим падежом (pomagać komuś, interesować się czymś) свой падеж при отрицании сохраняют.",
     "examples": ["Mam kota → Nie mam kota.", "Lubię kawę → Nie lubię kawy."]
+  },
+  {
+    "id": "nie_ma_gen",
+    "cases": ["D"],
+    "title": "«Nie ma / nie było / nie będzie» → Dopełniacz",
+    "explanation": "Когда говорим, что кого-то или чего-то нет, используем безличное nie ma (nie było, nie będzie) + Dopełniacz. Сравни: Mama jest w domu (Mianownik) → Mamy nie ma w domu (Dopełniacz). В прошедшем времени глагол всегда «było»: nie było prądu, nie było rodziców. В русском так же: «мамы нет».",
+    "examples": ["Mamy nie ma w domu.", "Wczoraj nie było prądu.", "Jutro nie będzie lekcji."]
   },
   {
     "id": "prep_gen",
@@ -56,6 +70,13 @@
     "examples": ["Dom mojego brata.", "Samochód sąsiadki."]
   },
   {
+    "id": "date_gen",
+    "cases": ["D"],
+    "title": "Даты → Dopełniacz",
+    "explanation": "Когда? — порядковое числительное в Dopełniaczu: piątego maja, pierwszego stycznia. Месяц в дате всегда в Dopełniaczu, даже когда числительное в Mianowniku: Dziś jest trzeci maja. Как в русском: «пятого мая», «сегодня третье мая».",
+    "examples": ["Urodziłem się piątego maja.", "Dziś jest trzeci maja."]
+  },
+  {
     "id": "verb_dat",
     "cases": ["C"],
     "title": "Глаголы с Celownikiem",
@@ -75,6 +96,13 @@
     "title": "Состояния → Celownik",
     "explanation": "В безличных конструкциях о состоянии человек стоит в Celowniku: jest mi zimno, było jej smutno, chce mi się pić.",
     "examples": ["Jest mi zimno.", "Dziecku było smutno."]
+  },
+  {
+    "id": "affected_dat",
+    "cases": ["C"],
+    "title": "«У кого-то что-то случилось» → Celownik",
+    "explanation": "Если с вещью или частью тела человека что-то происходит (упало, сломалось, выпало, украли), этот человек стоит в Celowniku: Spadł mi telefon, Wycieka panu paliwo, Ukradli bratu rower. В русском здесь «у кого» + Родительный («у меня упал телефон»), но по-польски «u mnie spadł telefon» звучит неестественно. Такой Celownik называют «кому на пользу / во вред» (dativus commodi / incommodi).",
+    "examples": ["Spadł mi telefon.", "Wycieka panu paliwo!", "Mamie zepsuł się samochód."]
   },
   {
     "id": "direct_object_acc",
@@ -103,6 +131,34 @@
     "title": "Длительность → Biernik",
     "explanation": "Как долго? — Biernik без предлога: cały dzień, całą sobotę, godzinę, rok. Повторение обычно выражают иначе: w każdą sobotę (w + Biernik), co tydzień, każdego dnia (Dopełniacz).",
     "examples": ["Pracowałem cały dzień.", "Czekałem na ciebie godzinę."]
+  },
+  {
+    "id": "verb_na_acc",
+    "cases": ["B"],
+    "title": "Глаголы с «na» + Biernik",
+    "explanation": "Ряд глаголов требует na + Biernik: czekać na (ждать), patrzeć na (смотреть на), liczyć na (рассчитывать на), zgadzać się na (соглашаться на), uważać na (беречься, осторожно с…). В русском «ждать кого» — без предлога, а в польском обязательно czekać na kogoś. Падеж не меняется при отрицании: nie zgodzili się na wycieczkę.",
+    "examples": ["Czekam na autobus.", "Patrz na mnie!", "Uważaj na samochody!"]
+  },
+  {
+    "id": "boli_acc",
+    "cases": ["B"],
+    "title": "«Boli mnie», «interesuje mnie» → Biernik",
+    "explanation": "С глаголами boleć, interesować, obchodzić, martwić, cieszyć человек, которого это касается, стоит в Bierniku: boli mnie głowa, interesuje go historia, to mnie nie obchodzi. В русском — «у меня болит», «мне интересно», отсюда типичная ошибка «boli mi».",
+    "examples": ["Boli mnie głowa.", "Czy pana boli ząb?", "Interesuje go historia."]
+  },
+  {
+    "id": "time_w_acc",
+    "cases": ["B"],
+    "title": "w + день недели → Biernik",
+    "explanation": "Когда? — с днями недели w + Biernik: w poniedziałek, w środę, w sobotę, w tę niedzielę, w każdy piątek, w weekend. Внимание: с месяцами и годами — w + Miejscownik (w maju, w tym roku).",
+    "examples": ["W poniedziałek idę do lekarza.", "Spotkajmy się w środę."]
+  },
+  {
+    "id": "time_za_acc",
+    "cases": ["B"],
+    "title": "za + время → Biernik («через»)",
+    "explanation": "za + Biernik = «через» (о будущем): za godzinę, za chwilę, za tydzień, za rok. «Назад» — тоже Biernik, но без предлога и с temu: tydzień temu, godzinę temu. Не путай с местом: za domem (за домом) — Narzędnik.",
+    "examples": ["Wrócę za godzinę.", "Zadzwonię do ciebie za tydzień."]
   },
   {
     "id": "byc_instr",
@@ -166,6 +222,13 @@
     "title": "przy → Miejscownik",
     "explanation": "przy = «у, возле, при» — всегда Miejscownik.",
     "examples": ["Siedzę przy oknie.", "Rozmawialiśmy przy kolacji."]
+  },
+  {
+    "id": "time_w_loc",
+    "cases": ["Ms"],
+    "title": "w + месяц, год → Miejscownik",
+    "explanation": "Когда? — с месяцами, годами и веками w + Miejscownik: w maju, w styczniu, w 1995 roku, w XX wieku, w tym roku, w zeszłym tygodniu, w przyszłym miesiącu. С днями недели — w + Biernik (w piątek).",
+    "examples": ["W styczniu często pada śnieg.", "Urodziłam się w 1995 roku.", "W przyszłym tygodniu mam urlop."]
   },
   {
     "id": "vocative",
