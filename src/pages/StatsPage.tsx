@@ -20,6 +20,15 @@ import { AccuracyBars, Card, pct, StatTile } from '../ui/stats';
 
 const toMap = (bs: Bucket[]) => new Map(bs.map((b) => [b.key, b]));
 
+/** Русское склонение по числу: 1 ответ, 3 ответа, 5 ответов, 21 ответ. */
+function plural(n: number, one: string, few: string, many: string): string {
+  const m10 = n % 10;
+  const m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+}
+
 export default function StatsPage() {
   const [attempts, setAttempts] = useState<Attempt[] | null>(null);
   const [error, setError] = useState(false);
@@ -77,10 +86,15 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
     if (preset) navigate('/train', { state: { preset } });
   };
 
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [resetError, setResetError] = useState(false);
   const reset = async () => {
-    if (!window.confirm('Удалить всю статистику ответов? Это действие нельзя отменить.')) return;
-    await attemptStore.clear();
-    onReset();
+    try {
+      await attemptStore.clear();
+      onReset();
+    } catch {
+      setResetError(true);
+    }
   };
 
   const confMax = Math.max(1, ...Object.values(s.conf).flatMap((r) => Object.values(r)));
@@ -88,11 +102,45 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Статистика</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">Статистика</h1>
+        {!confirmReset && (
+          <button
+            onClick={() => setConfirmReset(true)}
+            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-600 hover:border-rose-400 hover:text-rose-700"
+          >
+            Очистить статистику
+          </button>
+        )}
+      </div>
+
+      {confirmReset && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm">
+          <span className="text-rose-900">
+            Удалить {s.all.total === 1 ? 'единственный ответ' : `все ${s.all.total} ${plural(s.all.total, 'ответ', 'ответа', 'ответов')}`}?
+            Статистика обнулится, отменить это нельзя.
+            {resetError && <b className="block">Не удалось очистить — попробуй ещё раз.</b>}
+          </span>
+          <span className="flex gap-2">
+            <button
+              onClick={reset}
+              className="rounded-lg bg-rose-600 px-4 py-1.5 font-medium text-white hover:bg-rose-700"
+            >
+              Да, удалить
+            </button>
+            <button
+              onClick={() => setConfirmReset(false)}
+              className="rounded-lg border border-slate-300 bg-white px-4 py-1.5 hover:border-slate-400"
+            >
+              Отмена
+            </button>
+          </span>
+        </div>
+      )}
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatTile label="Ответов" value={String(s.all.total)} />
-        <StatTile label="Точность" value={pct(s.all.accuracy)} hint={`${s.all.correct} верных`} />
+        <StatTile label="Точность" value={pct(s.all.accuracy)} hint={`${s.all.correct} ${plural(s.all.correct, 'верный', 'верных', 'верных')}`} />
         <StatTile label="Серия" value={`${s.streak} дн.`} hint="дней подряд с занятиями" />
         <StatTile label="Среднее время" value={`${(s.avgMs / 1000).toFixed(1)} с`} />
       </div>
@@ -249,12 +297,6 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
           <span>{s.days.length > 1 ? s.days[s.days.length - 1].key : ''}</span>
         </div>
       </Card>
-
-      <div className="pt-2 text-right">
-        <button onClick={reset} className="text-sm text-slate-400 hover:text-rose-700">
-          Сбросить статистику
-        </button>
-      </div>
     </div>
   );
 }
