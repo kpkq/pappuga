@@ -152,5 +152,138 @@
     "pattern": "zajmować się czymś",
     "rules": ["verb_instr"],
     "verified": false
+  },
+  {
+    "id": "work-008", "topic": "work", "pl": "brać udział w spotkaniu", "ru": "участвовать во встрече",
+    "type": "collocation", "level": "B1",
+    "examples": [
+      { "text": "Jutro {0} z zarządem.", "answer": "biorę udział w spotkaniu", "ru": "Завтра я участвую во встрече с правлением." },
+      { "text": "Niestety nie mogę {0}, bo jestem chory.", "answer": "wziąć udziału w spotkaniu", "ru": "К сожалению, я не могу участвовать во встрече, потому что болен." }
+    ],
+    "distractors": [
+      { "text": "brać udział na spotkaniu", "kind": "prep" },
+      { "text": "brać udział w spotkanie", "kind": "case" },
+      { "text": "brać uczestnictwo w spotkaniu", "kind": "word" }
+    ],
+    "pattern": "brać / wziąć udział w czymś",
+    "rules": ["neg_genitive"],
+    "l1Trap": "«Принимать участие» → brać udział w + Miejscownik; с отрицанием — Dopełniacz: nie wziąłem udziału.",
+    "verified": false
+  },
+  {
+    "id": "work-009", "topic": "work", "pl": "podjąć decyzję", "ru": "принять решение",
+    "type": "collocation", "level": "B1",
+    "examples": [
+      { "text": "Musimy {0} do piątku.", "answer": "podjąć decyzję", "ru": "Нам нужно принять решение до пятницы." },
+      { "text": "Szef już {0}.", "answer": "podjął decyzję", "ru": "Начальник уже принял решение." }
+    ],
+    "distractors": [
+      { "text": "przyjąć decyzję", "kind": "word" },
+      { "text": "podjąć decyzji", "kind": "case" },
+      { "text": "podejmować decyzję", "kind": "aspect" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Принять решение» — не przyjąć, а podjąć decyzję.",
+    "verified": false
+  },
+  {
+    "id": "work-010", "topic": "work", "pl": "dotrzymać terminu", "ru": "уложиться в срок",
+    "type": "collocation", "level": "B2",
+    "examples": [
+      { "text": "Nie wiem, czy {0}.", "answer": "dotrzymamy terminu", "ru": "Не знаю, уложимся ли мы в срок." },
+      { "text": "Firma nie {0} i zapłaciła karę.", "answer": "dotrzymała terminu", "ru": "Фирма не уложилась в срок и заплатила штраф." }
+    ],
+    "distractors": [
+      { "text": "dotrzymać termin", "kind": "case" },
+      { "text": "dotrzymać w terminie", "kind": "prep" },
+      { "text": "utrzymać terminu", "kind": "word" }
+    ],
+    "pattern": "dotrzymać czegoś (terminu, słowa, obietnicy)",
+    "rules": ["verb_gen"],
+    "l1Trap": "«Соблюсти срок» — В. п., а dotrzymać требует Dopełniacz: dotrzymać terminu.",
+    "verified": false
+  },
+  {
+    "id": "work-011", "topic": "work", "pl": "złożyć wypowiedzenie", "ru": "подать заявление об уходе",
+    "type": "collocation", "level": "B2",
+    "accept": ["dać wypowiedzenie"],
+    "examples": [
+      { "text": "W zeszłym tygodniu {0}.", "answer": "złożyłem wypowiedzenie", "accept": ["złożyłam wypowiedzenie", "dałem wypowiedzenie", "dałam wypowiedzenie"], "ru": "На прошлой неделе я подал заявление об уходе." },
+      { "text": "Myślisz, że ona {0}?", "answer": "złoży wypowiedzenie", "accept": ["da wypowiedzenie"], "ru": "Думаешь, она уволится?" }
+    ],
+    "distractors": [
+      { "text": "podać wypowiedzenie", "kind": "word" },
+      { "text": "złożyć wypowiedzeniem", "kind": "case" },
+      { "text": "składać wypowiedzenie", "kind": "aspect" }
+    ],
+    "l1Trap": "«Подать» заявление → złożyć, а не podać.",
+    "note": "Так же: złożyć wniosek, złożyć podanie, złożyć reklamację.",
+    "verified": false
+  },
+  {
+    "id": "work-012", "topic": "work", "pl": "mieć dużo na głowie", "ru": "быть загруженным, иметь много забот",
+    "type": "phrase", "level": "B2",
+    "accept": ["mieć wiele na głowie", "mieć sporo na głowie"],
+    "examples": [
+      { "text": "Przepraszam, że nie odpisałem, {0}.", "answer": "mam dużo na głowie", "accept": ["mam wiele na głowie", "mam sporo na głowie"], "ru": "Извини, что не ответил, у меня много дел." },
+      { "text": "Szef {0} w tym tygodniu.", "answer": "ma dużo na głowie", "accept": ["ma wiele na głowie", "ma sporo na głowie"], "ru": "У начальника на этой неделе куча забот." }
+    ],
+    "distractors": [
+      { "text": "mieć dużo w głowie", "kind": "prep" },
+      { "text": "mieć dużo na głowę", "kind": "case" },
+      { "text": "mieć wiele na głowach", "kind": "other" }
+    ],
+    "verified": false
+  },
+  {
+    "id": "work-013", "topic": "work", "pl": "zostać po godzinach", "ru": "задержаться после работы",
+    "type": "collocation", "level": "B1",
+    "examples": [
+      { "text": "Dziś muszę {0}.", "answer": "zostać po godzinach", "ru": "Сегодня мне нужно задержаться после работы." },
+      { "text": "Wczoraj {0}, żeby skończyć raport.", "answer": "zostałem po godzinach", "accept": ["zostałam po godzinach"], "ru": "Вчера я задержался после работы, чтобы закончить отчёт." }
+    ],
+    "distractors": [
+      { "text": "zostać po godzinami", "kind": "case" },
+      { "text": "zostać po godziny", "kind": "case" },
+      { "text": "zostać za godzinami", "kind": "prep" }
+    ],
+    "rules": ["prep_po_loc"],
+    "note": "Pracować po godzinach — работать сверхурочно.",
+    "verified": false
+  },
+  {
+    "id": "work-014", "topic": "work", "pl": "dostać awans", "ru": "получить повышение",
+    "type": "collocation", "level": "B1",
+    "accept": ["otrzymać awans"],
+    "examples": [
+      { "text": "Ewa {0} w zeszłym miesiącu.", "answer": "dostała awans", "accept": ["otrzymała awans"], "ru": "Эва получила повышение в прошлом месяце." },
+      { "text": "Jeśli {0}, zrobię imprezę.", "answer": "dostanę awans", "accept": ["otrzymam awans"], "ru": "Если я получу повышение, устрою вечеринку." }
+    ],
+    "distractors": [
+      { "text": "dostać awansu", "kind": "case" },
+      { "text": "dostać na awans", "kind": "prep" },
+      { "text": "dostać podwyżkę", "kind": "word" }
+    ],
+    "rules": ["direct_object_acc"],
+    "note": "Awans — повышение в должности; podwyżka — прибавка к зарплате.",
+    "verified": false
+  },
+  {
+    "id": "work-015", "topic": "work", "pl": "jestem odpowiedzialny za", "ru": "я отвечаю за",
+    "type": "frame", "level": "B1",
+    "accept": ["jestem odpowiedzialna za"],
+    "examples": [
+      { "text": "W firmie {0} marketing.", "answer": "jestem odpowiedzialny za", "accept": ["jestem odpowiedzialna za", "odpowiadam za"], "ru": "В фирме я отвечаю за маркетинг." },
+      { "text": "Kto {0} ten projekt?", "answer": "jest odpowiedzialny za", "accept": ["odpowiada za"], "ru": "Кто отвечает за этот проект?" }
+    ],
+    "distractors": [
+      { "text": "jestem odpowiedzialnym za", "kind": "case" },
+      { "text": "jestem odpowiedzialny na", "kind": "prep" },
+      { "text": "jestem odpowiedzialny o", "kind": "prep" }
+    ],
+    "pattern": "być odpowiedzialnym za coś; odpowiadać za coś",
+    "rules": ["prep_acc"],
+    "note": "В инфинитиве — być odpowiedzialnym (Narzędnik), а с личной формой — jestem odpowiedzialny (Mianownik).",
+    "verified": false
   }
 ]

@@ -1,0 +1,332 @@
+[
+  {
+    "id": "feelings-001",
+    "topic": "feelings",
+    "pl": "mam tego dość",
+    "ru": "с меня хватит, надоело",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["mam dość tego", "mam tego dosyć", "mam dosyć tego"],
+    "examples": [
+      { "text": "{0}, wychodzę!", "answer": "Mam tego dość", "accept": ["Mam dość tego", "Mam tego dosyć", "Mam dosyć tego"], "ru": "С меня хватит, я ухожу!" },
+      { "text": "Szczerze mówiąc, {0}.", "answer": "mam tego dość", "accept": ["mam dość tego", "mam tego dosyć", "mam dosyć tego"], "ru": "Честно говоря, мне это надоело." }
+    ],
+    "distractors": [
+      { "text": "mam to dość", "kind": "case" },
+      { "text": "mam tym dość", "kind": "case" },
+      { "text": "jest mi tego dość", "kind": "word" }
+    ],
+    "pattern": "mieć dość kogoś / czegoś",
+    "rules": ["quantity_gen"],
+    "l1Trap": "«С меня хватит» по-польски — «имею этого достаточно»: mam tego dość (+ Dopełniacz).",
+    "verified": false
+  },
+  {
+    "id": "feelings-002",
+    "topic": "feelings",
+    "pl": "nie mogę się doczekać",
+    "ru": "не могу дождаться",
+    "type": "frame",
+    "level": "B1",
+    "examples": [
+      { "text": "{0} wakacji!", "answer": "Nie mogę się doczekać", "ru": "Не могу дождаться каникул!" },
+      { "text": "Dzieci {0} świąt.", "answer": "nie mogą się doczekać", "ru": "Дети не могут дождаться праздников." }
+    ],
+    "distractors": [
+      { "text": "nie mogę się zaczekać", "kind": "word" },
+      { "text": "nie mogę się doczekiwać", "kind": "aspect" },
+      { "text": "nie mogę doczekać", "kind": "other" }
+    ],
+    "pattern": "nie móc się doczekać czegoś",
+    "rules": ["verb_gen"],
+    "note": "Обязательно с się; дополнение — в Dopełniaczu: wakacji, weekendu.",
+    "verified": false
+  },
+  {
+    "id": "feelings-003",
+    "topic": "feelings",
+    "pl": "szkoda gadać",
+    "ru": "лучше не спрашивай, и говорить нечего",
+    "type": "phrase",
+    "level": "B2",
+    "accept": ["szkoda słów", "szkoda mówić"],
+    "examples": [
+      { "text": "— Jak było na egzaminie? — {0}.", "answer": "Szkoda gadać", "accept": ["Szkoda słów", "Szkoda mówić"], "ru": "— Как прошёл экзамен? — Лучше не спрашивай." },
+      { "text": "{0}, cały dzień w korkach.", "answer": "Szkoda gadać", "accept": ["Szkoda słów", "Szkoda mówić"], "ru": "И говорить нечего — весь день в пробках." }
+    ],
+    "distractors": [
+      { "text": "żal gadać", "kind": "word" },
+      { "text": "szkoda pogadać", "kind": "other" },
+      { "text": "szkoda gadam", "kind": "other" }
+    ],
+    "note": "Разговорное: всё так плохо, что и обсуждать не хочется.",
+    "verified": false
+  },
+  {
+    "id": "feelings-004",
+    "topic": "feelings",
+    "pl": "trzymam kciuki",
+    "ru": "держу кулачки, желаю удачи",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "Jutro egzamin? {0}!", "answer": "Trzymam kciuki", "ru": "Завтра экзамен? Держу кулачки!" },
+      { "text": "Wszyscy {0} za ciebie.", "answer": "trzymamy kciuki", "ru": "Мы все держим за тебя кулачки." }
+    ],
+    "distractors": [
+      { "text": "trzymam pięści", "kind": "word" },
+      { "text": "trzymam palce", "kind": "word" },
+      { "text": "trzymam kciuków", "kind": "case" }
+    ],
+    "pattern": "trzymać kciuki za kogoś / za coś",
+    "l1Trap": "«Держу кулачки» → trzymam kciuki (дословно «держу большие пальцы»).",
+    "verified": false
+  },
+  {
+    "id": "feelings-005",
+    "topic": "feelings",
+    "pl": "nie ma mowy",
+    "ru": "ни за что, и речи быть не может",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "— Pożyczysz mi auto? — {0}!", "answer": "Nie ma mowy", "ru": "— Одолжишь мне машину? — Ни за что!" },
+      { "text": "{0}, żebym tam poszedł.", "answer": "Nie ma mowy", "ru": "И речи быть не может, чтобы я туда пошёл." }
+    ],
+    "distractors": [
+      { "text": "nie ma mowę", "kind": "case" },
+      { "text": "nie ma mowie", "kind": "case" },
+      { "text": "nie jest mowy", "kind": "word" }
+    ],
+    "rules": ["nie_ma_gen"],
+    "verified": false
+  },
+  {
+    "id": "feelings-006",
+    "topic": "feelings",
+    "pl": "wszystko mi jedno",
+    "ru": "мне всё равно",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["jest mi wszystko jedno"],
+    "examples": [
+      { "text": "— Pizza czy sushi? — {0}.", "answer": "Wszystko mi jedno", "accept": ["Jest mi wszystko jedno"], "ru": "— Пицца или суши? — Мне всё равно." },
+      { "text": "{0}, co o mnie myślą.", "answer": "Wszystko mi jedno", "accept": ["Jest mi wszystko jedno"], "ru": "Мне всё равно, что обо мне думают." }
+    ],
+    "distractors": [
+      { "text": "wszystko mnie jedno", "kind": "case" },
+      { "text": "wszystko mi równo", "kind": "word" },
+      { "text": "wszystko mi jednakowo", "kind": "word" }
+    ],
+    "rules": ["state_dat"],
+    "l1Trap": "«Мне всё равно» → wszystko mi jedno (дословно «всё мне одно»), а не równo.",
+    "verified": false
+  },
+  {
+    "id": "feelings-007",
+    "topic": "feelings",
+    "pl": "nic dziwnego",
+    "ru": "неудивительно",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "{0}, że jesteś zmęczony — pracowałeś cały dzień.", "answer": "Nic dziwnego", "ru": "Неудивительно, что ты устал — ты работал весь день." },
+      { "text": "Spóźnił się? {0}, korki były straszne.", "answer": "Nic dziwnego", "ru": "Он опоздал? Неудивительно, пробки были жуткие." }
+    ],
+    "distractors": [
+      { "text": "nic dziwne", "kind": "case" },
+      { "text": "niczego dziwnego", "kind": "case" },
+      { "text": "nie dziwnie", "kind": "word" }
+    ],
+    "rules": ["neg_genitive"],
+    "note": "После nic прилагательное — в Dopełniaczu: nic dziwnego, nic nowego, nic ciekawego.",
+    "verified": false
+  },
+  {
+    "id": "feelings-008",
+    "topic": "feelings",
+    "pl": "daj spokój",
+    "ru": "да ладно тебе; перестань",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "{0}, to nic takiego.", "answer": "Daj spokój", "ru": "Да ладно тебе, ничего страшного." },
+      { "text": "{0}, chłopaki, przestańcie się kłócić!", "answer": "Dajcie spokój", "ru": "Да хватит вам, ребята, перестаньте ругаться!" }
+    ],
+    "distractors": [
+      { "text": "daj spokoju", "kind": "case" },
+      { "text": "daj spokojem", "kind": "case" },
+      { "text": "dawaj spokój", "kind": "aspect" }
+    ],
+    "note": "Daj mi spokój — «оставь меня в покое».",
+    "verified": false
+  },
+  {
+    "id": "feelings-009",
+    "topic": "feelings",
+    "pl": "jest mi przykro",
+    "ru": "мне жаль",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["przykro mi"],
+    "examples": [
+      { "text": "{0}, że tak wyszło.", "answer": "Jest mi przykro", "accept": ["Przykro mi"], "ru": "Мне жаль, что так вышло." },
+      { "text": "{0}, ale nie mogę ci pomóc.", "answer": "Jest mi przykro", "accept": ["Przykro mi"], "ru": "Мне жаль, но я не могу тебе помочь." }
+    ],
+    "distractors": [
+      { "text": "jest mnie przykro", "kind": "case" },
+      { "text": "jestem przykro", "kind": "other" },
+      { "text": "jest mi przykry", "kind": "other" }
+    ],
+    "rules": ["state_dat"],
+    "l1Trap": "Как и «мне жаль» — безлично, с Celownikiem: jest mi przykro, а не jestem.",
+    "verified": false
+  },
+  {
+    "id": "feelings-010",
+    "topic": "feelings",
+    "pl": "stracić cierpliwość",
+    "ru": "потерять терпение",
+    "type": "collocation",
+    "level": "B2",
+    "examples": [
+      { "text": "W końcu {0} i krzyknąłem.", "answer": "straciłem cierpliwość", "ru": "В конце концов я потерял терпение и закричал." },
+      { "text": "Uważaj, szef zaraz {0}.", "answer": "straci cierpliwość", "ru": "Осторожно, начальник сейчас потеряет терпение." }
+    ],
+    "distractors": [
+      { "text": "zgubić cierpliwość", "kind": "word" },
+      { "text": "stracić cierpliwości", "kind": "case" },
+      { "text": "stracić cierpliwością", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Потерять» терпение — stracić, а не zgubić (zgubić — про вещи: zgubić klucze).",
+    "verified": false
+  },
+  {
+    "id": "feelings-011",
+    "topic": "feelings",
+    "pl": "cieszę się, że",
+    "ru": "я рад, что",
+    "type": "frame",
+    "level": "B1",
+    "accept": ["cieszę się z tego, że"],
+    "examples": [
+      { "text": "{0} wszystko się udało.", "answer": "Cieszę się, że", "accept": ["Cieszę się z tego, że"], "ru": "Я рад, что всё получилось." },
+      { "text": "Mama {0} wracasz do domu.", "answer": "cieszy się, że", "accept": ["cieszy się z tego, że"], "ru": "Мама рада, что ты возвращаешься домой." }
+    ],
+    "distractors": [
+      { "text": "raduję się, że", "kind": "word" },
+      { "text": "cieszę się, co", "kind": "word" },
+      { "text": "cieszę, że", "kind": "other" }
+    ],
+    "pattern": "cieszyć się z czegoś; cieszyć się na coś",
+    "l1Trap": "«Я рад» — прилагательное, а по-польски глагол: cieszę się.",
+    "verified": false
+  },
+  {
+    "id": "feelings-012",
+    "topic": "feelings",
+    "pl": "cieszę się na urlop",
+    "ru": "жду не дождусь отпуска (радуюсь предстоящему)",
+    "type": "collocation",
+    "level": "B2",
+    "examples": [
+      { "text": "Już {0} w Grecji.", "answer": "cieszę się na urlop", "ru": "Я уже предвкушаю отпуск в Греции." },
+      { "text": "Wszyscy {0}.", "answer": "cieszymy się na urlop", "ru": "Мы все радуемся предстоящему отпуску." }
+    ],
+    "distractors": [
+      { "text": "cieszę się za urlop", "kind": "prep" },
+      { "text": "cieszę się o urlop", "kind": "prep" },
+      { "text": "cieszę się na urlopu", "kind": "case" }
+    ],
+    "pattern": "cieszyć się na coś (будущее) / z czegoś (уже есть)",
+    "rules": ["verb_na_acc"],
+    "note": "Cieszyć się na coś — о том, что будет; z czegoś — о том, что уже есть; czymś — «наслаждаться, пользоваться» (cieszyć się zdrowiem).",
+    "verified": false
+  },
+  {
+    "id": "feelings-013",
+    "topic": "feelings",
+    "pl": "nie przejmuj się",
+    "ru": "не переживай, не бери в голову",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "{0}, to tylko egzamin.", "answer": "Nie przejmuj się", "ru": "Не переживай, это всего лишь экзамен." },
+      { "text": "{0} nim, on zawsze tak mówi.", "answer": "Nie przejmuj się", "ru": "Не обращай на него внимания, он всегда так говорит." },
+      { "text": "{0}, damy radę.", "answer": "Nie przejmujcie się", "ru": "Не переживайте, мы справимся." }
+    ],
+    "distractors": [
+      { "text": "nie przejmij się", "kind": "aspect" },
+      { "text": "nie bierz do głowy", "kind": "word" },
+      { "text": "nie przejmuj", "kind": "other" }
+    ],
+    "pattern": "przejmować się kimś / czymś",
+    "rules": ["verb_instr"],
+    "l1Trap": "«Не бери в голову» дословно не работает; по-польски nie przejmuj się (czymś — Narzędnik).",
+    "note": "Запрет — несовершенный вид: nie przejmuj się, nie martw się.",
+    "verified": false
+  },
+  {
+    "id": "feelings-014",
+    "topic": "feelings",
+    "pl": "co za ulga",
+    "ru": "какое облегчение",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["jaka ulga"],
+    "examples": [
+      { "text": "Zdałem! {0}!", "answer": "Co za ulga", "accept": ["Jaka ulga"], "ru": "Я сдал! Какое облегчение!" },
+      { "text": "{0}, że nic ci się nie stało.", "answer": "Co za ulga", "accept": ["Jaka ulga"], "ru": "Какое облегчение, что с тобой ничего не случилось." }
+    ],
+    "distractors": [
+      { "text": "co za ulgę", "kind": "case" },
+      { "text": "co za ulgi", "kind": "case" },
+      { "text": "co za lekkość", "kind": "word" }
+    ],
+    "note": "Co za… + Mianownik: co za dzień!, co za pech!",
+    "verified": false
+  },
+  {
+    "id": "feelings-015",
+    "topic": "feelings",
+    "pl": "to nie twoja wina",
+    "ru": "это не твоя вина",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["to nie jest twoja wina"],
+    "examples": [
+      { "text": "Nie przepraszaj, {0}.", "answer": "to nie twoja wina", "accept": ["to nie jest twoja wina"], "ru": "Не извиняйся, это не твоя вина." },
+      { "text": "{0}, że pociąg się spóźnił.", "answer": "To nie twoja wina", "accept": ["To nie jest twoja wina"], "ru": "Ты не виноват, что поезд опоздал." }
+    ],
+    "distractors": [
+      { "text": "to nie twojej winy", "kind": "case" },
+      { "text": "to nie twoją winą", "kind": "case" },
+      { "text": "to nie twoje wina", "kind": "other" }
+    ],
+    "rules": ["to_jest_nom"],
+    "verified": false
+  },
+  {
+    "id": "feelings-016",
+    "topic": "feelings",
+    "pl": "zrobiło mi się głupio",
+    "ru": "мне стало неловко",
+    "type": "phrase",
+    "level": "B2",
+    "accept": ["głupio mi się zrobiło"],
+    "examples": [
+      { "text": "Kiedy zobaczyłem jej minę, {0}.", "answer": "zrobiło mi się głupio", "accept": ["Głupio mi się zrobiło"], "ru": "Когда я увидел её лицо, мне стало неловко." },
+      { "text": "{0}, że zapomniałem o jej urodzinach.", "answer": "Zrobiło mi się głupio", "accept": ["Głupio mi się zrobiło"], "ru": "Мне стало неловко, что я забыл о её дне рождения." }
+    ],
+    "distractors": [
+      { "text": "stało mi się głupio", "kind": "word" },
+      { "text": "zrobiło mnie się głupio", "kind": "case" },
+      { "text": "zrobiłem się głupio", "kind": "other" }
+    ],
+    "pattern": "zrobiło się komuś zimno / słabo / głupio",
+    "rules": ["state_dat"],
+    "l1Trap": "«Мне стало…» → zrobiło mi się… (дословно «сделалось»), а не stało się.",
+    "verified": false
+  }
+]

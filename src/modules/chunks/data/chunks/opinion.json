@@ -1,0 +1,329 @@
+[
+  {
+    "id": "opinion-001",
+    "topic": "opinion",
+    "pl": "wydaje mi się, że",
+    "ru": "мне кажется, что",
+    "type": "frame",
+    "level": "B1",
+    "accept": ["mnie się wydaje, że"],
+    "examples": [
+      { "text": "{0} masz rację.", "answer": "Wydaje mi się, że", "accept": ["Mnie się wydaje, że"], "ru": "Мне кажется, что ты прав." },
+      { "text": "{0} on dziś nie przyjdzie.", "answer": "Wydaje mi się, że", "accept": ["Mnie się wydaje, że"], "ru": "Мне кажется, что он сегодня не придёт." },
+      { "text": "{0} ktoś dzwonił do drzwi.", "answer": "Wydawało mi się, że", "accept": ["Mnie się wydawało, że"], "ru": "Мне показалось, что кто-то позвонил в дверь." }
+    ],
+    "distractors": [
+      { "text": "wydaje się mi, że", "kind": "order" },
+      { "text": "wydaje mnie się, że", "kind": "order" },
+      { "text": "wydaje mi, że", "kind": "other" }
+    ],
+    "rules": ["pron_short_long"],
+    "note": "Краткое mi стоит сразу после глагола, się — после mi. С ударением на «мне» — mnie się wydaje, że…",
+    "verified": false
+  },
+  {
+    "id": "opinion-002",
+    "topic": "opinion",
+    "pl": "moim zdaniem",
+    "ru": "по-моему, на мой взгляд",
+    "type": "polyword",
+    "level": "B1",
+    "examples": [
+      { "text": "{0} to dobry pomysł.", "answer": "Moim zdaniem", "ru": "По-моему, это хорошая идея." },
+      { "text": "Ten film jest, {0}, za długi.", "answer": "moim zdaniem", "ru": "Этот фильм, на мой взгляд, слишком длинный." },
+      { "text": "{0} powinniśmy poczekać.", "answer": "Naszym zdaniem", "ru": "По нашему мнению, нам стоит подождать." }
+    ],
+    "distractors": [
+      { "text": "w moim zdaniu", "kind": "prep" },
+      { "text": "po moim zdaniu", "kind": "prep" },
+      { "text": "moje zdanie", "kind": "case" }
+    ],
+    "l1Trap": "По-русски «по моему мнению» — с предлогом, а по-польски без предлога, в Narzędniku: moim zdaniem.",
+    "verified": false
+  },
+  {
+    "id": "opinion-003",
+    "topic": "opinion",
+    "pl": "mieć rację",
+    "ru": "быть правым",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Chyba {0}.", "answer": "masz rację", "ru": "Пожалуй, ты прав." },
+      { "text": "Ona {0}, a ja się myliłem.", "answer": "miała rację", "ru": "Она была права, а я ошибался." },
+      { "text": "Przyznaję, że {0}.", "answer": "nie miałem racji", "accept": ["nie miałam racji"], "ru": "Признаю, что я был неправ." }
+    ],
+    "distractors": [
+      { "text": "być prawym", "kind": "word" },
+      { "text": "mieć prawdę", "kind": "word" },
+      { "text": "mieć racja", "kind": "case" }
+    ],
+    "pattern": "mieć rację / nie mieć racji",
+    "rules": ["direct_object_acc", "neg_genitive"],
+    "l1Trap": "По-русски «ты прав» — прилагательное, а по-польски «иметь правоту»: masz rację; с отрицанием — Dopełniacz: nie masz racji.",
+    "verified": false
+  },
+  {
+    "id": "opinion-004",
+    "topic": "opinion",
+    "pl": "zgadzam się z tobą",
+    "ru": "я с тобой согласен",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "Całkowicie {0}.", "answer": "zgadzam się z tobą", "ru": "Я полностью с тобой согласен." },
+      { "text": "W tej kwestii nie {0}.", "answer": "zgadzam się z tobą", "ru": "В этом вопросе я с тобой не согласен." },
+      { "text": "Tu {0}, panie dyrektorze.", "answer": "zgadzam się z panem", "ru": "Тут я с вами согласен, господин директор." }
+    ],
+    "distractors": [
+      { "text": "zgadzam się tobie", "kind": "prep" },
+      { "text": "zgadzam się z ciebie", "kind": "case" },
+      { "text": "zgadzam z tobą", "kind": "other" }
+    ],
+    "pattern": "zgadzać się z kimś / z czymś; zgadzać się na coś",
+    "rules": ["prep_z_instr"],
+    "note": "Согласиться с мнением — z kimś; согласиться на предложение — na coś.",
+    "verified": false
+  },
+  {
+    "id": "opinion-005",
+    "topic": "opinion",
+    "pl": "z jednej strony",
+    "ru": "с одной стороны",
+    "type": "polyword",
+    "level": "B1",
+    "examples": [
+      { "text": "{0} to drogie, z drugiej strony bardzo wygodne.", "answer": "Z jednej strony", "ru": "С одной стороны, это дорого, с другой — очень удобно." },
+      { "text": "{0} chcę wyjechać, z drugiej szkoda mi rodziny.", "answer": "Z jednej strony", "ru": "С одной стороны, я хочу уехать, с другой — жаль семью." }
+    ],
+    "distractors": [
+      { "text": "od jednej strony", "kind": "prep" },
+      { "text": "z jedną stroną", "kind": "case" },
+      { "text": "z jednego boku", "kind": "word" }
+    ],
+    "note": "Пара — z drugiej strony («с другой стороны»).",
+    "verified": false
+  },
+  {
+    "id": "opinion-006",
+    "topic": "opinion",
+    "pl": "nie da się ukryć, że",
+    "ru": "нельзя не признать, что; что уж скрывать",
+    "type": "frame",
+    "level": "B2",
+    "examples": [
+      { "text": "{0} sytuacja jest trudna.", "answer": "Nie da się ukryć, że", "ru": "Что уж скрывать, ситуация трудная." },
+      { "text": "{0} trochę przesadziłeś.", "answer": "Nie da się ukryć, że", "ru": "Нельзя не признать, что ты немного перегнул." }
+    ],
+    "distractors": [
+      { "text": "nie da się schować, że", "kind": "word" },
+      { "text": "nie da się ukrywać, że", "kind": "aspect" },
+      { "text": "nie da ukryć się, że", "kind": "order" }
+    ],
+    "note": "Nie da się + инфинитив — «невозможно»: nie da się tego zrobić.",
+    "verified": false
+  },
+  {
+    "id": "opinion-007",
+    "topic": "opinion",
+    "pl": "jestem przekonany, że",
+    "ru": "я убеждён, что",
+    "type": "frame",
+    "level": "B1",
+    "accept": ["jestem przekonana, że", "jestem przekonany o tym, że", "jestem przekonana o tym, że"],
+    "examples": [
+      { "text": "{0} to się uda.", "answer": "Jestem przekonany, że", "accept": ["Jestem przekonana, że", "Jestem przekonany o tym, że", "Jestem przekonana o tym, że"], "ru": "Я убеждён, что это получится." },
+      { "text": "Szef {0} projekt się opóźni.", "answer": "jest przekonany, że", "accept": ["jest przekonany o tym, że"], "ru": "Начальник убеждён, что проект задержится." }
+    ],
+    "distractors": [
+      { "text": "jestem przekonany w tym, że", "kind": "prep" },
+      { "text": "jestem przekonanym, że", "kind": "case" },
+      { "text": "jestem przekonywany, że", "kind": "aspect" }
+    ],
+    "pattern": "być przekonanym o czymś",
+    "rules": ["prep_o_loc"],
+    "l1Trap": "По-русски «убеждён в том, что», а по-польски przekonany o czymś: o tym, że… — или просто przekonany, że…",
+    "verified": false,
+    "note": "В инфинитиве — być przekonanym (Narzędnik), а с личной формой — jestem przekonany (Mianownik)."
+  },
+  {
+    "id": "opinion-008",
+    "topic": "opinion",
+    "pl": "to zależy od",
+    "ru": "это зависит от",
+    "type": "frame",
+    "level": "B1",
+    "examples": [
+      { "text": "{0} pogody.", "answer": "To zależy od", "ru": "Это зависит от погоды." },
+      { "text": "Wszystko {0} ciebie.", "answer": "zależy od", "ru": "Всё зависит от тебя." }
+    ],
+    "distractors": [
+      { "text": "to zależy na", "kind": "prep" },
+      { "text": "to zależy z", "kind": "prep" },
+      { "text": "to zależy o", "kind": "prep" }
+    ],
+    "pattern": "zależeć od kogoś / czegoś",
+    "rules": ["prep_gen"],
+    "note": "Не путай с zależy mi na czymś — «мне важно что-то».",
+    "verified": false
+  },
+  {
+    "id": "opinion-009",
+    "topic": "opinion",
+    "pl": "szczerze mówiąc",
+    "ru": "честно говоря",
+    "type": "polyword",
+    "level": "B1",
+    "accept": ["mówiąc szczerze", "prawdę mówiąc", "szczerze powiedziawszy"],
+    "examples": [
+      { "text": "{0}, nie podoba mi się ten pomysł.", "answer": "Szczerze mówiąc", "accept": ["Mówiąc szczerze", "Prawdę mówiąc", "Szczerze powiedziawszy"], "ru": "Честно говоря, мне не нравится эта идея." },
+      { "text": "{0}, zupełnie o tym zapomniałem.", "answer": "Szczerze mówiąc", "accept": ["Mówiąc szczerze", "Prawdę mówiąc", "Szczerze powiedziawszy"], "ru": "Честно говоря, я совсем об этом забыл." }
+    ],
+    "distractors": [
+      { "text": "szczerze rozmawiając", "kind": "word" },
+      { "text": "szczerze mówić", "kind": "other" },
+      { "text": "szczery mówiąc", "kind": "other" }
+    ],
+    "verified": false
+  },
+  {
+    "id": "opinion-010",
+    "topic": "opinion",
+    "pl": "nie wydaje mi się",
+    "ru": "не думаю (вежливое несогласие)",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["nie sądzę", "myślę, że nie"],
+    "examples": [
+      { "text": "— Zdążymy? — {0}.", "answer": "Nie wydaje mi się", "accept": ["Nie sądzę", "Myślę, że nie"], "ru": "— Успеем? — Не думаю." },
+      { "text": "{0}, żeby to był dobry moment.", "answer": "Nie wydaje mi się", "accept": ["Nie sądzę"], "ru": "Не думаю, что сейчас подходящий момент." }
+    ],
+    "distractors": [
+      { "text": "nie myślę tak", "kind": "word" },
+      { "text": "nie wydaje się mi", "kind": "order" },
+      { "text": "nie wydaje mnie się", "kind": "case" }
+    ],
+    "l1Trap": "«Не думаю» дословно (nie myślę) в ответ звучит неестественно; по-польски — nie wydaje mi się, nie sądzę или myślę, że nie.",
+    "note": "После отрицания мнения — żeby: nie wydaje mi się, żeby to było możliwe.",
+    "verified": false
+  },
+  {
+    "id": "opinion-011",
+    "topic": "opinion",
+    "pl": "mieć wątpliwości",
+    "ru": "сомневаться, иметь сомнения",
+    "type": "collocation",
+    "level": "B2",
+    "examples": [
+      { "text": "Wciąż {0}, czy to dobry pomysł.", "answer": "mam wątpliwości", "ru": "Я всё ещё сомневаюсь, хорошая ли это идея." },
+      { "text": "Szef {0} co do tego planu.", "answer": "ma wątpliwości", "ru": "У начальника есть сомнения насчёт этого плана." },
+      { "text": "Nie {0}, że mówi prawdę.", "answer": "mam wątpliwości", "ru": "Я не сомневаюсь, что он говорит правду." }
+    ],
+    "distractors": [
+      { "text": "mieć wątpliwości w tym", "kind": "prep" },
+      { "text": "mieć wątpliwościami", "kind": "case" },
+      { "text": "mieć wątpienia", "kind": "word" }
+    ],
+    "pattern": "mieć wątpliwości co do czegoś",
+    "rules": ["prep_gen"],
+    "l1Trap": "«Сомнения насчёт / в чём-то» → wątpliwości co do czegoś (+ Dopełniacz), а не «w czymś».",
+    "verified": false
+  },
+  {
+    "id": "opinion-012",
+    "topic": "opinion",
+    "pl": "jeśli chodzi o",
+    "ru": "что касается",
+    "type": "frame",
+    "level": "B1",
+    "accept": ["jeżeli chodzi o"],
+    "examples": [
+      { "text": "{0} pieniądze, nie ma problemu.", "answer": "Jeśli chodzi o", "accept": ["Jeżeli chodzi o"], "ru": "Что касается денег, проблем нет." },
+      { "text": "{0} mnie, mogę zacząć od jutra.", "answer": "Jeśli chodzi o", "accept": ["Jeżeli chodzi o"], "ru": "Что касается меня, я могу начать с завтрашнего дня." }
+    ],
+    "distractors": [
+      { "text": "jeśli chodzi do", "kind": "prep" },
+      { "text": "jeśli dotyczy", "kind": "word" },
+      { "text": "jeśli chodzą o", "kind": "other" }
+    ],
+    "rules": ["prep_acc"],
+    "l1Trap": "«Что касается денег» — Р. п., а после o нужен Biernik: jeśli chodzi o pieniądze.",
+    "verified": false
+  },
+  {
+    "id": "opinion-013",
+    "topic": "opinion",
+    "pl": "coś w tym jest",
+    "ru": "в этом что-то есть",
+    "type": "phrase",
+    "level": "B2",
+    "accept": ["jest w tym coś"],
+    "examples": [
+      { "text": "Hm, może {0}.", "answer": "coś w tym jest", "accept": ["jest w tym coś"], "ru": "Хм, может, в этом что-то есть." },
+      { "text": "{0}, ale nie jestem przekonany.", "answer": "Coś w tym jest", "accept": ["Jest w tym coś"], "ru": "В этом что-то есть, но я не убеждён." }
+    ],
+    "distractors": [
+      { "text": "coś na tym jest", "kind": "prep" },
+      { "text": "coś w tej jest", "kind": "case" },
+      { "text": "coś w tym ma", "kind": "word" }
+    ],
+    "verified": false
+  },
+  {
+    "id": "opinion-014",
+    "topic": "opinion",
+    "pl": "co prawda",
+    "ru": "правда (уступка: «хоть и…, но»)",
+    "type": "polyword",
+    "level": "B2",
+    "accept": ["wprawdzie"],
+    "examples": [
+      { "text": "{0} jest drogo, ale warto.", "answer": "Co prawda", "accept": ["Wprawdzie"], "ru": "Правда, дорого, но оно того стоит." },
+      { "text": "To {0} nie mój problem, ale pomogę.", "answer": "co prawda", "accept": ["wprawdzie"], "ru": "Это, правда, не моя проблема, но я помогу." }
+    ],
+    "distractors": [
+      { "text": "co prawdy", "kind": "case" },
+      { "text": "jak prawda", "kind": "word" },
+      { "text": "czy prawda", "kind": "word" }
+    ],
+    "note": "«Co prawda X, ale Y» — да, X, но Y. Синоним — wprawdzie.",
+    "verified": false
+  },
+  {
+    "id": "opinion-015",
+    "topic": "opinion",
+    "pl": "zmienić zdanie",
+    "ru": "передумать",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "{0} i jednak zostaję.", "answer": "Zmieniłem zdanie", "accept": ["Zmieniłam zdanie"], "ru": "Я передумал и всё-таки остаюсь." },
+      { "text": "Jeśli {0}, zadzwoń.", "answer": "zmienisz zdanie", "ru": "Если передумаешь, позвони." }
+    ],
+    "distractors": [
+      { "text": "zmienić myśl", "kind": "word" },
+      { "text": "zmienić zdaniem", "kind": "case" },
+      { "text": "zmieniać zdanie", "kind": "aspect" }
+    ],
+    "l1Trap": "«Передумать» — одно слово, а по-польски «сменить мнение»: zmienić zdanie.",
+    "verified": false
+  },
+  {
+    "id": "opinion-016",
+    "topic": "opinion",
+    "pl": "w gruncie rzeczy",
+    "ru": "по сути, в сущности",
+    "type": "polyword",
+    "level": "B2",
+    "examples": [
+      { "text": "{0} masz rację.", "answer": "W gruncie rzeczy", "ru": "По сути, ты прав." },
+      { "text": "To {0} prosty problem.", "answer": "w gruncie rzeczy", "ru": "Это, в сущности, простая проблема." }
+    ],
+    "distractors": [
+      { "text": "na gruncie rzeczy", "kind": "prep" },
+      { "text": "w grunt rzeczy", "kind": "case" },
+      { "text": "w gruncie rzeczach", "kind": "case" }
+    ],
+    "verified": false
+  }
+]

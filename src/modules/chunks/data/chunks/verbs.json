@@ -1,0 +1,339 @@
+[
+  {
+    "id": "verbs-001",
+    "topic": "verbs",
+    "pl": "dziękuję ci za pomoc",
+    "ru": "спасибо тебе за помощь",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "{0}, bez ciebie bym nie dał rady.", "answer": "Dziękuję ci za pomoc", "ru": "Спасибо тебе за помощь, без тебя я бы не справился." },
+      { "text": "{0} przy przeprowadzce.", "answer": "Dziękujemy wam za pomoc", "ru": "Спасибо вам за помощь с переездом." },
+      { "text": "Bardzo {0}, pani Anno.", "answer": "dziękuję pani za pomoc", "ru": "Большое вам спасибо за помощь, пани Анна." }
+    ],
+    "distractors": [
+      { "text": "dziękuję cię za pomoc", "kind": "case" },
+      { "text": "dziękuję ci dla pomocy", "kind": "prep" },
+      { "text": "dziękuję ci za pomocy", "kind": "case" }
+    ],
+    "pattern": "dziękować komuś za coś",
+    "rules": ["verb_dat", "prep_acc"],
+    "l1Trap": "По-русски «благодарю тебя» — В. п., а dziękować требует Celownik: dziękuję ci.",
+    "verified": false
+  },
+  {
+    "id": "verbs-002",
+    "topic": "verbs",
+    "pl": "słuchać muzyki",
+    "ru": "слушать музыку",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Lubię {0} w samochodzie.", "answer": "słuchać muzyki", "ru": "Я люблю слушать музыку в машине." },
+      { "text": "{0}, kiedy biegam.", "answer": "Słucham muzyki", "ru": "Я слушаю музыку, когда бегаю." }
+    ],
+    "distractors": [
+      { "text": "słuchać muzykę", "kind": "case" },
+      { "text": "słuchać muzyką", "kind": "case" },
+      { "text": "słuchać do muzyki", "kind": "prep" }
+    ],
+    "pattern": "słuchać kogoś / czegoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "По-русски «слушать музыку» — В. п., а słuchać требует Dopełniacz: słucham muzyki, słuchaj mamy.",
+    "verified": false
+  },
+  {
+    "id": "verbs-003",
+    "topic": "verbs",
+    "pl": "uczyć się polskiego",
+    "ru": "учить польский",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Od roku {0}.", "answer": "uczę się polskiego", "ru": "Я учу польский уже год." },
+      { "text": "Dlaczego {0}?", "answer": "uczysz się polskiego", "ru": "Почему ты учишь польский?" }
+    ],
+    "distractors": [
+      { "text": "uczyć się polski", "kind": "case" },
+      { "text": "uczyć się polskim", "kind": "case" },
+      { "text": "uczyć polskiego", "kind": "other" }
+    ],
+    "pattern": "uczyć się czegoś; uczyć kogoś czegoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "«Учу польский» — В. п., а uczyć się требует Dopełniacz: uczę się polskiego. Без się — «преподавать».",
+    "verified": false
+  },
+  {
+    "id": "verbs-004",
+    "topic": "verbs",
+    "pl": "używać telefonu",
+    "ru": "пользоваться телефоном",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Proszę nie {0} podczas jazdy.", "answer": "używać telefonu", "accept": ["korzystać z telefonu"], "ru": "Пожалуйста, не пользуйтесь телефоном за рулём." },
+      { "text": "W weekendy rzadko {0}.", "answer": "używam telefonu", "accept": ["korzystam z telefonu"], "ru": "По выходным я редко пользуюсь телефоном." }
+    ],
+    "distractors": [
+      { "text": "używać telefonem", "kind": "case" },
+      { "text": "używać telefon", "kind": "case" },
+      { "text": "korzystać telefonem", "kind": "prep" }
+    ],
+    "pattern": "używać czegoś; korzystać z czegoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "«Пользоваться телефоном» — Т. п., «использовать телефон» — В. п., а używać требует Dopełniacz: używać telefonu.",
+    "note": "Синоним — korzystać z telefonu.",
+    "verified": false
+  },
+  {
+    "id": "verbs-005",
+    "topic": "verbs",
+    "pl": "potrzebuję pomocy",
+    "ru": "мне нужна помощь",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["potrzebna mi pomoc"],
+    "examples": [
+      { "text": "{0}, możesz przyjść?", "answer": "Potrzebuję pomocy", "accept": ["Potrzebna mi pomoc"], "ru": "Мне нужна помощь, можешь прийти?" },
+      { "text": "Czy pan {0}?", "answer": "potrzebuje pomocy", "ru": "Вам нужна помощь?" }
+    ],
+    "distractors": [
+      { "text": "potrzebuję pomoc", "kind": "case" },
+      { "text": "potrzebuję pomocą", "kind": "case" },
+      { "text": "mnie potrzebna pomoc", "kind": "order" }
+    ],
+    "pattern": "potrzebować czegoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "«Мне нужна помощь» → чаще potrzebuję + Dopełniacz (potrzebuję pomocy); возможно и potrzebna mi pomoc.",
+    "verified": false
+  },
+  {
+    "id": "verbs-006",
+    "topic": "verbs",
+    "pl": "czekać na autobus",
+    "ru": "ждать автобус",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Od pół godziny {0}.", "answer": "czekam na autobus", "ru": "Я жду автобус уже полчаса." },
+      { "text": "Ludzie {0} na przystanku.", "answer": "czekają na autobus", "ru": "Люди ждут автобус на остановке." }
+    ],
+    "distractors": [
+      { "text": "czekać autobusu", "kind": "prep" },
+      { "text": "czekać autobus", "kind": "prep" },
+      { "text": "czekać na autobusie", "kind": "case" }
+    ],
+    "pattern": "czekać na kogoś / na coś",
+    "rules": ["verb_na_acc"],
+    "l1Trap": "«Ждать автобус(а)» — без предлога, а по-польски обязательно czekać na + Biernik.",
+    "verified": false
+  },
+  {
+    "id": "verbs-007",
+    "topic": "verbs",
+    "pl": "martwię się o ciebie",
+    "ru": "я за тебя волнуюсь",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "{0}, zadzwoń, jak dojedziesz.", "answer": "Martwię się o ciebie", "ru": "Я за тебя волнуюсь, позвони, когда доедешь." },
+      { "text": "Mama ciągle {0}.", "answer": "martwi się o ciebie", "ru": "Мама постоянно за тебя переживает." }
+    ],
+    "distractors": [
+      { "text": "martwię się za ciebie", "kind": "prep" },
+      { "text": "martwię się o tobie", "kind": "case" },
+      { "text": "martwię o ciebie", "kind": "other" }
+    ],
+    "pattern": "martwić się o kogoś / o coś",
+    "rules": ["prep_acc"],
+    "l1Trap": "«Волнуюсь за тебя / о тебе» → martwię się o + Biernik: o ciebie.",
+    "verified": false
+  },
+  {
+    "id": "verbs-008",
+    "topic": "verbs",
+    "pl": "zapytać o drogę",
+    "ru": "спросить дорогу",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["spytać o drogę"],
+    "examples": [
+      { "text": "Zgubiliśmy się, musimy kogoś {0}.", "answer": "zapytać o drogę", "accept": ["spytać o drogę"], "ru": "Мы заблудились, надо у кого-нибудь спросить дорогу." },
+      { "text": "Turysta {0} do dworca.", "answer": "zapytał o drogę", "accept": ["spytał o drogę"], "ru": "Турист спросил дорогу к вокзалу." }
+    ],
+    "distractors": [
+      { "text": "zapytać drogę", "kind": "prep" },
+      { "text": "zapytać o drodze", "kind": "case" },
+      { "text": "zapytać się drogę", "kind": "prep" }
+    ],
+    "pattern": "(za)pytać kogoś o coś",
+    "rules": ["prep_acc"],
+    "l1Trap": "«Спросить дорогу» — без предлога, а по-польски zapytać o + Biernik.",
+    "verified": false
+  },
+  {
+    "id": "verbs-009",
+    "topic": "verbs",
+    "pl": "zadzwonię do ciebie",
+    "ru": "я тебе позвоню",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "{0} wieczorem.", "answer": "Zadzwonię do ciebie", "ru": "Я тебе позвоню вечером." },
+      { "text": "{0}, jak tylko wyląduję.", "answer": "Zadzwonię do ciebie", "ru": "Я тебе позвоню, как только приземлюсь." }
+    ],
+    "distractors": [
+      { "text": "zadzwonię tobie", "kind": "prep" },
+      { "text": "zadzwonię do tobie", "kind": "case" },
+      { "text": "będę zadzwonić do ciebie", "kind": "aspect" }
+    ],
+    "pattern": "dzwonić do kogoś",
+    "rules": ["prep_gen"],
+    "l1Trap": "«Позвонить тебе» — Д. п., а по-польски do + Dopełniacz: do ciebie, do mamy.",
+    "note": "Будущее от совершенного вида — просто zadzwonię, без będę.",
+    "verified": false
+  },
+  {
+    "id": "verbs-010",
+    "topic": "verbs",
+    "pl": "wyjść za mąż",
+    "ru": "выйти замуж",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Siostra {0} w zeszłym roku.", "answer": "wyszła za mąż", "ru": "Сестра вышла замуж в прошлом году." },
+      { "text": "Kiedy {0}?", "answer": "wychodzisz za mąż", "ru": "Когда ты выходишь замуж?" }
+    ],
+    "distractors": [
+      { "text": "wyjść za męża", "kind": "case" },
+      { "text": "wyjść za mężem", "kind": "case" },
+      { "text": "wyjść zamuż", "kind": "other" }
+    ],
+    "pattern": "wyjść za kogoś (za mąż); ożenić się z kimś",
+    "note": "За кого — wyjść za Marka. Мужчина «женится на» — żeni się z Kasią.",
+    "verified": false
+  },
+  {
+    "id": "verbs-011",
+    "topic": "verbs",
+    "pl": "tęsknię za tobą",
+    "ru": "я скучаю по тебе",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "Wracaj szybko, {0}.", "answer": "tęsknię za tobą", "ru": "Возвращайся скорее, я скучаю по тебе." },
+      { "text": "Pies {0}, kiedy cię nie ma.", "answer": "tęskni za tobą", "ru": "Собака скучает по тебе, когда тебя нет." }
+    ],
+    "distractors": [
+      { "text": "tęsknię po tobie", "kind": "prep" },
+      { "text": "tęsknię o tobie", "kind": "prep" },
+      { "text": "tęsknię za ciebie", "kind": "case" }
+    ],
+    "pattern": "tęsknić za kimś / za czymś",
+    "l1Trap": "«Скучать по тебе» → tęsknić za + Narzędnik: za tobą, za domem.",
+    "verified": false
+  },
+  {
+    "id": "verbs-012",
+    "topic": "verbs",
+    "pl": "zależy mi na tym",
+    "ru": "мне это важно",
+    "type": "phrase",
+    "level": "B2",
+    "examples": [
+      { "text": "{0}, żeby skończyć projekt w terminie.", "answer": "Zależy mi na tym", "ru": "Мне важно закончить проект в срок." },
+      { "text": "Wiem, że {0}, więc się postaram.", "answer": "ci na tym zależy", "ru": "Я знаю, что тебе это важно, поэтому постараюсь." }
+    ],
+    "distractors": [
+      { "text": "zależy mi od tego", "kind": "prep" },
+      { "text": "zależy mnie na tym", "kind": "case" },
+      { "text": "zależy mi w tym", "kind": "prep" }
+    ],
+    "pattern": "zależy komuś na kimś / na czymś",
+    "l1Trap": "«Мне важно» → zależy mi na czymś (Celownik + na + Miejscownik). Не путать с zależeć od — «зависеть от».",
+    "verified": false
+  },
+  {
+    "id": "verbs-013",
+    "topic": "verbs",
+    "pl": "przyjrzeć się sprawie",
+    "ru": "присмотреться к делу, рассмотреть вопрос",
+    "type": "collocation",
+    "level": "B2",
+    "examples": [
+      { "text": "Musimy {0} jeszcze raz.", "answer": "przyjrzeć się sprawie", "ru": "Нам нужно ещё раз присмотреться к делу." },
+      { "text": "Komisja {0} w przyszłym tygodniu.", "answer": "przyjrzy się sprawie", "ru": "Комиссия рассмотрит вопрос на следующей неделе." }
+    ],
+    "distractors": [
+      { "text": "przyjrzeć się do sprawy", "kind": "prep" },
+      { "text": "przyjrzeć się sprawę", "kind": "case" },
+      { "text": "przyglądać się sprawie", "kind": "aspect" }
+    ],
+    "pattern": "przyjrzeć się komuś / czemuś",
+    "rules": ["verb_dat"],
+    "l1Trap": "«Присмотреться к делу» (к + Д.) → przyjrzeć się + Celownik без предлога: przyjrzeć się sprawie.",
+    "verified": false
+  },
+  {
+    "id": "verbs-014",
+    "topic": "verbs",
+    "pl": "gratuluję ci awansu",
+    "ru": "поздравляю тебя с повышением",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "{0}! Zasłużyłeś.", "answer": "Gratuluję ci awansu", "ru": "Поздравляю тебя с повышением! Ты заслужил." },
+      { "text": "Szczerze {0}, pani Ewo.", "answer": "gratuluję pani awansu", "ru": "Искренне поздравляю вас с повышением, пани Эва." }
+    ],
+    "distractors": [
+      { "text": "gratuluję cię z awansem", "kind": "case" },
+      { "text": "gratuluję ci z awansem", "kind": "prep" },
+      { "text": "gratuluję ci awans", "kind": "case" }
+    ],
+    "pattern": "gratulować komuś czegoś",
+    "rules": ["verb_dat", "verb_gen"],
+    "l1Trap": "«Поздравляю тебя с…» → gratuluję + Celownik (komu) + Dopełniacz (czego), без z.",
+    "verified": false
+  },
+  {
+    "id": "verbs-015",
+    "topic": "verbs",
+    "pl": "przyzwyczaić się do klimatu",
+    "ru": "привыкнуть к климату",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Trudno mi {0}.", "answer": "przyzwyczaić się do klimatu", "ru": "Мне трудно привыкнуть к климату." },
+      { "text": "W końcu {0}.", "answer": "przyzwyczaiłem się do klimatu", "accept": ["przyzwyczaiłam się do klimatu"], "ru": "В конце концов я привык к климату." }
+    ],
+    "distractors": [
+      { "text": "przyzwyczaić się ku klimatowi", "kind": "prep" },
+      { "text": "przyzwyczaić się do klimatowi", "kind": "case" },
+      { "text": "przyzwyczajać się do klimatu", "kind": "aspect" }
+    ],
+    "pattern": "przyzwyczaić się do kogoś / do czegoś",
+    "rules": ["prep_gen"],
+    "l1Trap": "«Привыкнуть к климату» (к + Д.) → do + Dopełniacz: do klimatu.",
+    "verified": false
+  },
+  {
+    "id": "verbs-016",
+    "topic": "verbs",
+    "pl": "zakochać się w Krakowie",
+    "ru": "влюбиться в Краков",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Przyjechałem na tydzień i {0}.", "answer": "zakochałem się w Krakowie", "accept": ["zakochałam się w Krakowie"], "ru": "Я приехал на неделю и влюбился в Краков." },
+      { "text": "Prawie każdy turysta {0}.", "answer": "zakochuje się w Krakowie", "ru": "Почти каждый турист влюбляется в Краков." }
+    ],
+    "distractors": [
+      { "text": "zakochać się w Kraków", "kind": "case" },
+      { "text": "zakochać się na Kraków", "kind": "prep" },
+      { "text": "zakochać się do Krakowa", "kind": "prep" }
+    ],
+    "pattern": "zakochać się w kimś / w czymś",
+    "l1Trap": "«Влюбиться в Краков» (в + В.) → zakochać się w + Miejscownik: w Krakowie, w niej.",
+    "verified": false
+  }
+]

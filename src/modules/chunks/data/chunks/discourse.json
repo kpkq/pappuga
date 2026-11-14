@@ -1,0 +1,313 @@
+[
+  {
+    "id": "discourse-001",
+    "topic": "discourse",
+    "pl": "mimo że",
+    "ru": "хотя, несмотря на то что",
+    "type": "polyword",
+    "level": "B1",
+    "accept": ["pomimo że", "mimo iż", "pomimo iż"],
+    "examples": [
+      { "text": "Poszedł do pracy, {0} był chory.", "answer": "mimo że", "accept": ["pomimo że", "mimo iż", "pomimo iż", "chociaż", "choć"], "ru": "Он пошёл на работу, хотя был болен." },
+      { "text": "{0} padało, poszliśmy na spacer.", "answer": "Mimo że", "accept": ["Pomimo że", "Mimo iż", "Pomimo iż", "Chociaż", "Choć"], "ru": "Несмотря на то что шёл дождь, мы пошли гулять." }
+    ],
+    "distractors": [
+      { "text": "nie patrząc na to, że", "kind": "word" },
+      { "text": "pomimo tym że", "kind": "case" },
+      { "text": "mimo co", "kind": "other" }
+    ],
+    "l1Trap": "«Несмотря на то что» дословно (nie patrząc na to, że) — калька; по-польски mimo że.",
+    "verified": false
+  },
+  {
+    "id": "discourse-002",
+    "topic": "discourse",
+    "pl": "w związku z tym",
+    "ru": "в связи с этим, поэтому",
+    "type": "polyword",
+    "level": "B2",
+    "examples": [
+      { "text": "Pociąg się spóźnił, {0} nie zdążyłem na spotkanie.", "answer": "w związku z tym", "ru": "Поезд опоздал, поэтому я не успел на встречу." },
+      { "text": "Zmieniły się przepisy. {0} musimy poprawić umowę.", "answer": "W związku z tym", "ru": "Изменились правила. В связи с этим нам нужно исправить договор." }
+    ],
+    "distractors": [
+      { "text": "w związku z tego", "kind": "case" },
+      { "text": "w związku na to", "kind": "prep" },
+      { "text": "w związku tym", "kind": "other" }
+    ],
+    "pattern": "w związku z czymś",
+    "rules": ["prep_z_instr"],
+    "verified": false
+  },
+  {
+    "id": "discourse-003",
+    "topic": "discourse",
+    "pl": "pod warunkiem, że",
+    "ru": "при условии, что",
+    "type": "frame",
+    "level": "B1",
+    "examples": [
+      { "text": "Pojedziemy nad morze, {0} będzie ładna pogoda.", "answer": "pod warunkiem, że", "ru": "Поедем на море при условии, что будет хорошая погода." },
+      { "text": "Możesz wyjść, {0} wrócisz przed dziesiątą.", "answer": "pod warunkiem, że", "ru": "Можешь уйти, при условии что вернёшься до десяти." }
+    ],
+    "distractors": [
+      { "text": "przy warunku, że", "kind": "prep" },
+      { "text": "na warunku, że", "kind": "prep" },
+      { "text": "pod warunkiem, co", "kind": "word" }
+    ],
+    "l1Trap": "«При условии» → pod warunkiem (дословно «под условием»), а не przy warunku.",
+    "verified": false
+  },
+  {
+    "id": "discourse-004",
+    "topic": "discourse",
+    "pl": "przede wszystkim",
+    "ru": "прежде всего",
+    "type": "polyword",
+    "level": "B1",
+    "examples": [
+      { "text": "{0} musimy porozmawiać z klientem.", "answer": "Przede wszystkim", "ru": "Прежде всего нам нужно поговорить с клиентом." },
+      { "text": "Chodzi {0} o bezpieczeństwo.", "answer": "przede wszystkim", "ru": "Речь идёт прежде всего о безопасности." }
+    ],
+    "distractors": [
+      { "text": "przede wszystkiego", "kind": "case" },
+      { "text": "przed wszystkim", "kind": "other" },
+      { "text": "prędzej wszystkiego", "kind": "word" }
+    ],
+    "l1Trap": "«Прежде всего» — Р. п., а по-польски przede + Narzędnik: przede wszystkim.",
+    "verified": false
+  },
+  {
+    "id": "discourse-005",
+    "topic": "discourse",
+    "pl": "w końcu",
+    "ru": "наконец; в конце концов",
+    "type": "polyword",
+    "level": "B1",
+    "examples": [
+      { "text": "{0} się udało!", "answer": "W końcu", "ru": "Наконец получилось!" },
+      { "text": "To {0} twoja decyzja.", "answer": "w końcu", "ru": "Это в конце концов твоё решение." }
+    ],
+    "distractors": [
+      { "text": "na końcu", "kind": "prep" },
+      { "text": "w koniec", "kind": "case" },
+      { "text": "w końcu końców", "kind": "other" }
+    ],
+    "note": "Na końcu — «в конце (очереди, списка, улицы)», а w końcu — «наконец; в конце концов». Ещё есть koniec końców — «в конечном счёте».",
+    "verified": false
+  },
+  {
+    "id": "discourse-006",
+    "topic": "discourse",
+    "pl": "poza tym",
+    "ru": "кроме того",
+    "type": "polyword",
+    "level": "B1",
+    "examples": [
+      { "text": "Jest za późno. {0} jestem zmęczony.", "answer": "Poza tym", "ru": "Уже слишком поздно. Кроме того, я устал." },
+      { "text": "To drogie, a {0} niepraktyczne.", "answer": "poza tym", "ru": "Это дорого, а кроме того, непрактично." }
+    ],
+    "distractors": [
+      { "text": "poza tego", "kind": "case" },
+      { "text": "poza to", "kind": "case" },
+      { "text": "za tym", "kind": "word" }
+    ],
+    "note": "Синоним — oprócz tego (с Dopełniaczem!).",
+    "verified": false
+  },
+  {
+    "id": "discourse-007",
+    "topic": "discourse",
+    "pl": "z kolei",
+    "ru": "в свою очередь; а вот",
+    "type": "polyword",
+    "level": "B2",
+    "examples": [
+      { "text": "Ja lubię góry, mój brat {0} woli morze.", "answer": "z kolei", "ru": "Я люблю горы, а мой брат, в свою очередь, предпочитает море." },
+      { "text": "Anna pracuje w banku, a jej mąż {0} jest lekarzem.", "answer": "z kolei", "ru": "Анна работает в банке, а её муж — врач." }
+    ],
+    "distractors": [
+      { "text": "w kolei", "kind": "prep" },
+      { "text": "ze kolei", "kind": "other" },
+      { "text": "z kolejki", "kind": "word" }
+    ],
+    "l1Trap": "«В свою очередь» → z kolei (с предлогом z, а не w).",
+    "verified": false
+  },
+  {
+    "id": "discourse-008",
+    "topic": "discourse",
+    "pl": "na dodatek",
+    "ru": "вдобавок, к тому же",
+    "type": "polyword",
+    "level": "B2",
+    "accept": ["w dodatku"],
+    "examples": [
+      { "text": "Spóźnił się, a {0} zgubił klucze.", "answer": "na dodatek", "accept": ["w dodatku"], "ru": "Он опоздал, а вдобавок потерял ключи." },
+      { "text": "Było zimno, a {0} zaczęło padać.", "answer": "na dodatek", "accept": ["w dodatku"], "ru": "Было холодно, а к тому же пошёл дождь." }
+    ],
+    "distractors": [
+      { "text": "na dodatku", "kind": "case" },
+      { "text": "w dodatek", "kind": "case" },
+      { "text": "do dodatku", "kind": "prep" }
+    ],
+    "note": "Два верных варианта: na dodatek (Biernik) и w dodatku (Miejscownik).",
+    "verified": false
+  },
+  {
+    "id": "discourse-009",
+    "topic": "discourse",
+    "pl": "zamiast tego",
+    "ru": "вместо этого",
+    "type": "polyword",
+    "level": "B1",
+    "examples": [
+      { "text": "Miałem się uczyć, ale {0} oglądałem serial.", "answer": "zamiast tego", "ru": "Я собирался учиться, но вместо этого смотрел сериал." },
+      { "text": "Nie kupuj kwiatów, {0} kup książkę.", "answer": "zamiast tego", "ru": "Не покупай цветы, вместо этого купи книгу." }
+    ],
+    "distractors": [
+      { "text": "zamiast to", "kind": "case" },
+      { "text": "zamiast tym", "kind": "case" },
+      { "text": "na miejsce tego", "kind": "prep" }
+    ],
+    "pattern": "zamiast czegoś",
+    "rules": ["prep_gen"],
+    "verified": false
+  },
+  {
+    "id": "discourse-010",
+    "topic": "discourse",
+    "pl": "jak się okazało",
+    "ru": "как оказалось",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "{0}, nikt nie przyszedł.", "answer": "Jak się okazało", "ru": "Как оказалось, никто не пришёл." },
+      { "text": "Szef, {0}, był na urlopie.", "answer": "jak się okazało", "ru": "Начальник, как оказалось, был в отпуске." }
+    ],
+    "distractors": [
+      { "text": "jak się pokazało", "kind": "word" },
+      { "text": "jak się okazywało", "kind": "aspect" },
+      { "text": "jak okazało", "kind": "other" }
+    ],
+    "note": "Okazać się — «оказаться»; pokazać się — «показаться, появиться».",
+    "verified": false
+  },
+  {
+    "id": "discourse-011",
+    "topic": "discourse",
+    "pl": "biorąc pod uwagę",
+    "ru": "учитывая, принимая во внимание",
+    "type": "frame",
+    "level": "B2",
+    "examples": [
+      { "text": "{0} cenę, to dobra oferta.", "answer": "Biorąc pod uwagę", "ru": "Учитывая цену, это хорошее предложение." },
+      { "text": "{0} sytuację, musimy poczekać.", "answer": "Biorąc pod uwagę", "ru": "Принимая во внимание ситуацию, нам нужно подождать." }
+    ],
+    "distractors": [
+      { "text": "biorąc w uwagę", "kind": "prep" },
+      { "text": "biorąc pod uwagą", "kind": "case" },
+      { "text": "brać pod uwagę", "kind": "other" }
+    ],
+    "pattern": "brać coś pod uwagę",
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Принимая во внимание» → biorąc pod uwagę (дословно «беря под внимание») + Biernik.",
+    "verified": false
+  },
+  {
+    "id": "discourse-012",
+    "topic": "discourse",
+    "pl": "tym bardziej",
+    "ru": "тем более",
+    "type": "polyword",
+    "level": "B1",
+    "examples": [
+      { "text": "Nie mam czasu, {0} że jutro wyjeżdżam.", "answer": "tym bardziej", "ru": "У меня нет времени, тем более что завтра я уезжаю." },
+      { "text": "Trzeba odpocząć, {0} po takim tygodniu.", "answer": "tym bardziej", "ru": "Надо отдохнуть, тем более после такой недели." }
+    ],
+    "distractors": [
+      { "text": "temu bardziej", "kind": "case" },
+      { "text": "tem bardziej", "kind": "other" },
+      { "text": "tym więcej", "kind": "word" }
+    ],
+    "verified": false
+  },
+  {
+    "id": "discourse-013",
+    "topic": "discourse",
+    "pl": "na wszelki wypadek",
+    "ru": "на всякий случай",
+    "type": "polyword",
+    "level": "B1",
+    "examples": [
+      { "text": "Weź parasol {0}.", "answer": "na wszelki wypadek", "ru": "Возьми зонт на всякий случай." },
+      { "text": "{0} zapisz mój numer.", "answer": "Na wszelki wypadek", "ru": "На всякий случай запиши мой номер." }
+    ],
+    "distractors": [
+      { "text": "na wszelki przypadek", "kind": "word" },
+      { "text": "na każdy wypadek", "kind": "word" },
+      { "text": "w wszelki wypadek", "kind": "prep" }
+    ],
+    "l1Trap": "«Случай» здесь — wypadek, а не przypadek; «всякий» — wszelki, а не każdy.",
+    "verified": false
+  },
+  {
+    "id": "discourse-014",
+    "topic": "discourse",
+    "pl": "o ile wiem",
+    "ru": "насколько я знаю",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["o ile mi wiadomo", "z tego, co wiem"],
+    "examples": [
+      { "text": "{0}, sklep jest dziś zamknięty.", "answer": "O ile wiem", "accept": ["O ile mi wiadomo", "Z tego, co wiem"], "ru": "Насколько я знаю, магазин сегодня закрыт." },
+      { "text": "{0}, on już tu nie pracuje.", "answer": "O ile wiem", "accept": ["O ile mi wiadomo", "Z tego, co wiem"], "ru": "Насколько я знаю, он здесь больше не работает." }
+    ],
+    "distractors": [
+      { "text": "na ile znam", "kind": "prep" },
+      { "text": "o ile znam", "kind": "word" },
+      { "text": "o ile mi wiem", "kind": "case" }
+    ],
+    "note": "Знать факт — wiedzieć (wiem); znać — знать человека, город, язык.",
+    "verified": false
+  },
+  {
+    "id": "discourse-015",
+    "topic": "discourse",
+    "pl": "w razie czego",
+    "ru": "если что; на случай чего",
+    "type": "polyword",
+    "level": "B1",
+    "accept": ["jakby co"],
+    "examples": [
+      { "text": "{0} dzwoń.", "answer": "W razie czego", "accept": ["Jakby co"], "ru": "Если что — звони." },
+      { "text": "Zostawię ci klucz {0}.", "answer": "w razie czego", "ru": "Оставлю тебе ключ на случай чего." }
+    ],
+    "distractors": [
+      { "text": "jeśli co", "kind": "word" },
+      { "text": "w razie co", "kind": "case" },
+      { "text": "w raz czego", "kind": "other" }
+    ],
+    "pattern": "w razie czegoś (w razie problemów, w razie deszczu)",
+    "l1Trap": "«Если что» дословно (jeśli co) не говорят; по-польски w razie czego (разг. jakby co).",
+    "verified": false
+  },
+  {
+    "id": "discourse-016",
+    "topic": "discourse",
+    "pl": "co więcej",
+    "ru": "более того",
+    "type": "polyword",
+    "level": "B2",
+    "examples": [
+      { "text": "Projekt jest tani. {0}, można go zrobić w tydzień.", "answer": "Co więcej", "ru": "Проект дешёвый. Более того, его можно сделать за неделю." },
+      { "text": "Nie przeprosił, a {0}, obraził się na nas.", "answer": "co więcej", "ru": "Он не извинился, более того — обиделся на нас." }
+    ],
+    "distractors": [
+      { "text": "czego więcej", "kind": "case" },
+      { "text": "więcej tego", "kind": "word" },
+      { "text": "co więcej tego", "kind": "other" }
+    ],
+    "verified": false
+  }
+]
