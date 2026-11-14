@@ -1,40 +1,59 @@
 import type { AttemptDraft } from '../../core/session/useSession';
+import { poolOf, type ItemState, type Pool } from '../../core/srs';
 import type { Tag } from '../../core/types';
 import { checkTyped, normalize } from './answer';
 import { candidateCells, findCaseOfForm, makeDeclineExercise } from './decline';
+import { itemKey, skillOfMode } from './progress';
 import { candidatePronounPrompts, makePronounExercise } from './pronounExercises';
 import { slotTags } from './tags';
-import type { Case, FormVariant, GNumber, Lexeme, Pronoun, Sentence, Slot } from './types';
+import type { Case, Distractor, FormVariant, GNumber, Lexeme, Pronoun, Sentence, Slot } from './types';
 
 /** Режимы на основе предложений */
-export type SentenceMode = 'choose-form' | 'choose-case' | 'type-form';
+export type SentenceMode = 'choose-form' | 'choose-case' | 'type-form' | 'find-error';
 export type CasesMode = SentenceMode | 'decline' | 'pronouns';
-export type SettingsMode = CasesMode | 'mixed';
 
-export const CASES_MODES: { id: SettingsMode; title: string; hint: string }[] = [
+export const CASES_MODES: { id: CasesMode; title: string; hint: string }[] = [
   { id: 'choose-form', title: 'Выбери форму', hint: 'Вставь правильную форму слова из 4 вариантов' },
   { id: 'choose-case', title: 'Определи падеж', hint: 'Какой падеж у выделенного слова?' },
   { id: 'type-form', title: 'Впиши форму', hint: 'Напечатай форму слова в предложении сам' },
-  { id: 'mixed', title: 'Микс', hint: '«Выбери форму» и «Определи падеж» вперемешку' },
+  { id: 'find-error', title: 'Найди ошибку', hint: 'Одно слово стоит в неверной форме — найди и исправь' },
   { id: 'decline', title: 'Просклоняй', hint: 'Слово без контекста → нужный падеж и число' },
   { id: 'pronouns', title: 'Местоимения', hint: 'Впиши форму местоимения: mu, jemu, niego…' },
 ];
+export const ALL_MODES: CasesMode[] = CASES_MODES.map((m) => m.id);
 
-export const isSentenceMode = (m: SettingsMode): m is SentenceMode | 'mixed' =>
-  m === 'choose-form' || m === 'choose-case' || m === 'type-form' || m === 'mixed';
+export const isSentenceMode = (m: CasesMode): m is SentenceMode =>
+  m === 'choose-form' || m === 'choose-case' || m === 'type-form' || m === 'find-error';
 
+/** Какие задания брать: умный подбор по статусам или конкретная группа. */
+export type PoolChoice = 'smart' | 'new' | 'errors' | 'due' | 'all';
+export const POOL_CHOICES: { id: PoolChoice; title: string; hint: string }[] = [
+  { id: 'smart', title: 'Умная', hint: 'Сначала ошибки и повторения, потом новые' },
+  { id: 'new', title: 'Новые', hint: 'Только то, что ещё не решал' },
+  { id: 'errors', title: 'Ошибки', hint: 'Где последний ответ был неверным' },
+  { id: 'due', title: 'Повторение', hint: 'Решённые раньше, у которых подошёл срок' },
+  { id: 'all', title: 'Все', hint: 'Случайно из всех, без учёта прогресса' },
+];
+
+/**
+ * Фильтры сужают набор: если выбраны правила — участвуют только режимы с предложениями;
+ * «Только исключения» — без местоимений; «Только местоимения» — без «Просклоняй».
+ */
 export interface SessionSettings {
-  mode: SettingsMode;
+  /** Выбранные режимы — подход собирается из всех выбранных вперемешку */
+  modes: CasesMode[];
   count: number;
+  pool: PoolChoice;
   cases: Case[]; // пусто = все
-  rules: string[]; // пусто = все (только режимы с предложениями)
-  onlyExceptions: boolean; // режимы с предложениями и «Просклоняй»
-  onlyPronouns: boolean; // только режимы с предложениями
+  rules: string[]; // пусто = все
+  onlyExceptions: boolean;
+  onlyPronouns: boolean;
 }
 
 export const DEFAULT_SETTINGS: SessionSettings = {
-  mode: 'choose-form',
+  modes: ['choose-form'],
   count: 10,
+  pool: 'smart',
   cases: [],
   rules: [],
   onlyExceptions: false,
@@ -72,6 +91,11 @@ export interface ChooseCaseExercise extends SentenceExerciseBase {
 export interface TypeFormExercise extends SentenceExerciseBase {
   mode: 'type-form';
 }
+export interface FindErrorExercise extends SentenceExerciseBase {
+  mode: 'find-error';
+  /** Неверная форма, подставленная в предложение вместо ответа */
+  wrong: Distractor;
+}
 export interface DeclineExercise {
   mode: 'decline';
   key: string;
@@ -94,11 +118,11 @@ export interface PronounExercise {
   accepted: string[];
   tags: Tag[];
 }
-export type SentenceExercise = ChooseFormExercise | ChooseCaseExercise | TypeFormExercise;
+export type SentenceExercise = ChooseFormExercise | ChooseCaseExercise | TypeFormExercise | FindErrorExercise;
 export type CasesExercise = SentenceExercise | DeclineExercise | PronounExercise;
 
 export const isSentenceExercise = (e: CasesExercise): e is SentenceExercise =>
-  e.mode === 'choose-form' || e.mode === 'choose-case' || e.mode === 'type-form';
+  e.mode === 'choose-form' || e.mode === 'choose-case' || e.mode === 'type-form' || e.mode === 'find-error';
 
 type Rng = () => number;
 
@@ -131,13 +155,6 @@ export function candidateSlots(
   return out;
 }
 
-/** Сколько разных заданий доступно под настройки. */
-export function countAvailable(bank: ContentBank, s: SessionSettings): number {
-  if (s.mode === 'decline') return candidateCells(bank.lexemes, s).length;
-  if (s.mode === 'pronouns') return candidatePronounPrompts(bank.pronouns, s).length;
-  return candidateSlots(bank.sentences, s).length;
-}
-
 export function makeExercise(
   sentence: Sentence,
   slotIdx: number,
@@ -153,6 +170,10 @@ export function makeExercise(
     tags: [...slotTags(slot), `mode:${mode}`],
   };
   if (mode === 'choose-case' || mode === 'type-form') return { ...base, mode };
+  if (mode === 'find-error') {
+    const wrong = slot.distractors[Math.floor(rng() * slot.distractors.length)];
+    return { ...base, mode, wrong };
+  }
   const options: FormOption[] = shuffle(
     [
       { form: slot.answer, case: slot.case, number: slot.number, correct: true },
@@ -163,24 +184,123 @@ export function makeExercise(
   return { ...base, mode, options };
 }
 
-/** Собирает подход: случайные задания без повторов, не больше settings.count. */
-export function buildExercises(bank: ContentBank, settings: SessionSettings, rng: Rng = Math.random): CasesExercise[] {
-  const { mode, count } = settings;
-  if (mode === 'decline')
-    return shuffle(candidateCells(bank.lexemes, settings), rng)
-      .slice(0, count)
-      .map((c) => makeDeclineExercise(c, newKey(`decline#${c.lexeme.lemma}#${c.number}#${c.case}`, rng)));
-  if (mode === 'pronouns')
-    return shuffle(candidatePronounPrompts(bank.pronouns, settings), rng)
-      .slice(0, count)
-      .map((p) => makePronounExercise(p, newKey(`pron#${p.pronoun.lemma}#${p.case}#${p.context}`, rng)));
+/**
+ * Кандидат в подход: ключ для статусов (навык + задание), само задание (item — чтобы одно и то же
+ * предложение не попало в подход дважды разными режимами) и варианты, как его показать.
+ * Режимы одного навыка (Выбери форму / Определи падеж) делят один ключ — режим выбирается случайно.
+ */
+interface Candidate {
+  key: string;
+  item: string;
+  builds: ((rng: Rng) => CasesExercise)[];
+}
 
-  return shuffle(candidateSlots(bank.sentences, settings), rng)
-    .slice(0, count)
-    .map(({ sentence, slotIdx }) => {
-      const m: SentenceMode = mode === 'mixed' ? (rng() < 0.5 ? 'choose-form' : 'choose-case') : mode;
-      return makeExercise(sentence, slotIdx, m, rng);
-    });
+/** Участвует ли режим при данных фильтрах. */
+function modeAllowed(mode: CasesMode, s: SessionSettings): boolean {
+  if (s.rules.length && !isSentenceMode(mode)) return false;
+  if (s.onlyExceptions && mode === 'pronouns') return false;
+  if (s.onlyPronouns && mode === 'decline') return false;
+  return true;
+}
+
+function candidates(bank: ContentBank, settings: SessionSettings): Candidate[] {
+  const byKey = new Map<string, Candidate>();
+  const add = (key: string, item: string, build: (rng: Rng) => CasesExercise) => {
+    const c = byKey.get(key);
+    if (c) c.builds.push(build);
+    else byKey.set(key, { key, item, builds: [build] });
+  };
+
+  for (const mode of settings.modes) {
+    if (!modeAllowed(mode, settings)) continue;
+    const skill = skillOfMode(mode);
+    if (mode === 'decline') {
+      for (const c of candidateCells(bank.lexemes, settings)) {
+        const itemId = `lexeme:${c.lexeme.lemma}:${c.number}:${c.case}`;
+        add(itemKey(skill, itemId), itemId, (rng) => makeDeclineExercise(c, newKey(itemId, rng)));
+      }
+    } else if (mode === 'pronouns') {
+      for (const p of candidatePronounPrompts(bank.pronouns, settings)) {
+        const ex = makePronounExercise(p, '');
+        add(itemKey(skill, ex.itemId), ex.itemId, (rng) => ({ ...ex, key: newKey(ex.itemId, rng) }));
+      }
+    } else {
+      for (const { sentence, slotIdx } of candidateSlots(bank.sentences, settings))
+        add(itemKey(skill, sentence.id, slotIdx), `${sentence.id}#${slotIdx}`, (rng) =>
+          makeExercise(sentence, slotIdx, mode, rng),
+        );
+    }
+  }
+  return [...byKey.values()];
+}
+
+export type StateMap = Map<string, ItemState>;
+
+export interface PoolCounts {
+  total: number;
+  new: number;
+  errors: number;
+  due: number;
+  rest: number;
+  learning: number;
+  known: number;
+}
+
+/** Сколько заданий в каждой группе — для экрана настройки и главной. */
+export function poolCounts(bank: ContentBank, settings: SessionSettings, states: StateMap = new Map()): PoolCounts {
+  const c: PoolCounts = { total: 0, new: 0, errors: 0, due: 0, rest: 0, learning: 0, known: 0 };
+  for (const cand of candidates(bank, settings)) {
+    const st = states.get(cand.key);
+    c.total++;
+    c[poolOf(st)]++;
+    if (st?.status === 'learning') c.learning++;
+    if (st?.status === 'known') c.known++;
+  }
+  return c;
+}
+
+/** Сколько разных заданий (предложений / клеток) доступно под настройки с учётом группы. */
+export function countAvailable(bank: ContentBank, s: SessionSettings, states: StateMap = new Map()): number {
+  const items = new Set<string>();
+  for (const c of candidates(bank, s))
+    if (s.pool === 'smart' || s.pool === 'all' || poolOf(states.get(c.key)) === s.pool) items.add(c.item);
+  return items.size;
+}
+
+/**
+ * Подбор: «Умная» берёт ошибки → на повторение → новые → остальные (у кого срок ближе),
+ * затем перемешивает выбранное. Остальные группы — только свои задания.
+ */
+export function buildExercises(
+  bank: ContentBank,
+  settings: SessionSettings,
+  rng: Rng = Math.random,
+  states: StateMap = new Map(),
+): CasesExercise[] {
+  const cands = candidates(bank, settings);
+  const pool = settings.pool ?? 'smart';
+  let picked: Candidate[];
+  if (pool === 'all') picked = shuffle(cands, rng);
+  else {
+    const groups: Record<Pool, Candidate[]> = { errors: [], due: [], new: [], rest: [] };
+    for (const c of cands) groups[poolOf(states.get(c.key))].push(c);
+    if (pool === 'smart') {
+      const rest = [...groups.rest].sort(
+        (a, b) => (states.get(a.key)?.nextDue ?? 0) - (states.get(b.key)?.nextDue ?? 0),
+      );
+      picked = [...shuffle(groups.errors, rng), ...shuffle(groups.due, rng), ...shuffle(groups.new, rng), ...rest];
+    } else picked = shuffle(groups[pool], rng);
+  }
+  // одно предложение — один раз за подход, даже если выбрано несколько режимов
+  const seen = new Set<string>();
+  const chosen: Candidate[] = [];
+  for (const c of picked) {
+    if (chosen.length >= settings.count) break;
+    if (seen.has(c.item)) continue;
+    seen.add(c.item);
+    chosen.push(c);
+  }
+  return shuffle(chosen, rng).map((c) => c.builds[Math.floor(rng() * c.builds.length)](rng));
 }
 
 /** Те же задания заново (для «Повторить ошибки»), с перемешанными вариантами. */
@@ -215,25 +335,54 @@ export function gradeChooseCase(ex: ChooseCaseExercise, picked: Case): AttemptDr
   };
 }
 
-/**
- * «Впиши форму»: точная проверка с учётом диакритики. Если введена форма одного из
- * дистракторов или другая клетка парадигмы из словаря — записываем её падеж.
- */
+/** Падеж введённой формы: по дистракторам предложения, затем по таблице слова из словаря. */
+function caseOfTyped(slot: Slot, given: string, lexemes: Lexeme[]): Case | undefined {
+  const g = normalize(given);
+  const fromDistractor = slot.distractors.find((d) => normalize(d.form) === g)?.case;
+  if (fromDistractor) return fromDistractor;
+  const lx = lexemes.find((l) => l.lemma === slot.lemma);
+  return lx ? findCaseOfForm(lx, given, slot.number, slot.case) : undefined;
+}
+
+/** «Впиши форму»: точная проверка с учётом диакритики. */
 export function gradeTypeForm(ex: TypeFormExercise, given: string, lexemes: Lexeme[] = []): AttemptDraft {
   const { correct, diacriticOnly } = checkTyped([ex.slot.answer], given);
-  let givenCategory: string | undefined = correct ? ex.slot.case : undefined;
-  if (!correct) {
-    const g = normalize(given);
-    givenCategory = ex.slot.distractors.find((d) => normalize(d.form) === g)?.case;
-    const lx = lexemes.find((l) => l.lemma === ex.slot.lemma);
-    if (!givenCategory && lx) givenCategory = findCaseOfForm(lx, given, ex.slot.number, ex.slot.case);
-  }
   return {
     ...draftBase(ex),
     correct,
     expected: ex.slot.answer,
     given: given.trim(),
-    givenCategory,
+    givenCategory: correct ? ex.slot.case : caseOfTyped(ex.slot, given, lexemes),
+    diacriticOnly: diacriticOnly || undefined,
+  };
+}
+
+/**
+ * «Найди ошибку»: верно, только если найдено нужное слово И исправлено правильно.
+ * Тег error-found / error-missed позволяет отдельно смотреть, находишь ли ты ошибку.
+ */
+export function gradeFindError(
+  ex: FindErrorExercise,
+  r: { found: boolean; clicked: string; typed?: string },
+  lexemes: Lexeme[] = [],
+): AttemptDraft {
+  if (!r.found)
+    return {
+      ...draftBase(ex),
+      tags: [...ex.tags, 'error-missed'],
+      correct: false,
+      expected: ex.slot.answer,
+      given: r.clicked,
+    };
+  const typed = r.typed ?? '';
+  const { correct, diacriticOnly } = checkTyped([ex.slot.answer], typed);
+  return {
+    ...draftBase(ex),
+    tags: [...ex.tags, 'error-found'],
+    correct,
+    expected: ex.slot.answer,
+    given: typed.trim(),
+    givenCategory: correct ? ex.slot.case : caseOfTyped(ex.slot, typed, lexemes),
     diacriticOnly: diacriticOnly || undefined,
   };
 }

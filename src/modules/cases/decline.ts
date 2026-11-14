@@ -46,7 +46,8 @@ export function makeDeclineExercise(cell: DeclineCell, key: string): DeclineExer
   return {
     mode: 'decline',
     key,
-    itemId: `lexeme:${lexeme.lemma}`,
+    // клетка таблицы — отдельное задание для статусов прогресса
+    itemId: `lexeme:${lexeme.lemma}:${cell.number}:${cell.case}`,
     lexeme,
     case: cell.case,
     number: cell.number,

@@ -57,7 +57,7 @@ describe('buildExercises', () => {
   });
 
   it('микс даёт оба режима и теги режима', () => {
-    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, mode: 'mixed', count: 30 }, seeded(7));
+    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ['choose-form', 'choose-case'], count: 30 }, seeded(7));
     const modes = new Set(exs.map((e) => e.mode));
     expect(modes).toEqual(new Set(['choose-form', 'choose-case']));
     for (const e of exs) expect(e.tags).toContain(`mode:${e.mode}`);
@@ -83,7 +83,7 @@ describe('оценка ответа', () => {
   });
 
   it('«Определи падеж»', () => {
-    const [e] = buildExercises(bank, { ...DEFAULT_SETTINGS, mode: 'choose-case', count: 1 }, seeded()) as ChooseCaseExercise[];
+    const [e] = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ['choose-case'], count: 1 }, seeded()) as ChooseCaseExercise[];
     expect(gradeChooseCase(e, e.slot.case).correct).toBe(true);
     const other = e.slot.case === 'M' ? 'D' : 'M';
     const d = gradeChooseCase(e, other);

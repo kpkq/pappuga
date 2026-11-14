@@ -5,6 +5,7 @@ import { isSentenceExercise, type CasesExercise } from '../exercises';
 import { ChooseCase } from '../modes/ChooseCase';
 import { ChooseForm } from '../modes/ChooseForm';
 import { Decline } from '../modes/Decline';
+import { FindError } from '../modes/FindError';
 import { Pronouns } from '../modes/Pronouns';
 import { TypeForm } from '../modes/TypeForm';
 import { Feedback } from './Feedback';
@@ -70,6 +71,7 @@ export function Session({
 
       {ex.mode === 'choose-form' && <ChooseForm key={ex.key} ex={ex} attempt={current} onAnswer={s.answer} />}
       {ex.mode === 'choose-case' && <ChooseCase key={ex.key} ex={ex} attempt={current} onAnswer={s.answer} />}
+      {ex.mode === 'find-error' && <FindError key={ex.key} ex={ex} attempt={current} onAnswer={s.answer} />}
       {ex.mode === 'type-form' && <TypeForm key={ex.key} ex={ex} attempt={current} onAnswer={s.answer} />}
       {ex.mode === 'decline' && <Decline key={ex.key} ex={ex} attempt={current} onAnswer={s.answer} />}
       {ex.mode === 'pronouns' && <Pronouns key={ex.key} ex={ex} attempt={current} onAnswer={s.answer} />}

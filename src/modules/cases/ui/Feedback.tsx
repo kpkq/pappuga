@@ -25,7 +25,11 @@ export function Feedback({
         wrongNote = `«${opt.form}» — это ${caseName(opt.case)}, ${NUMBER_LABELS[opt.number]}${
           opt.variant ? `, ${VARIANT_LABELS[opt.variant]}` : ''
         }`;
-    } else if (ex.mode === 'type-form') {
+    } else if (ex.mode === 'find-error' && attempt.tags.includes('error-missed')) {
+      wrongNote = `«${attempt.given}» стоит правильно. Ошибка была в слове «${ex.wrong.form}» — это ${caseName(
+        ex.wrong.case,
+      )}, ${NUMBER_LABELS[ex.wrong.number]}, а нужна форма «${slot.answer}».`;
+    } else if (ex.mode === 'type-form' || ex.mode === 'find-error') {
       const gc = attempt.givenCategory as Case | undefined;
       wrongNote = attempt.diacriticOnly
         ? 'Почти верно — проверь польские буквы (ą, ę, ó, ł…).'

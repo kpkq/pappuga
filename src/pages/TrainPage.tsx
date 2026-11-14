@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import type { Attempt } from '../core/types';
 import { bank } from '../modules/cases/data';
 import {
+  ALL_MODES,
   buildExercises,
   DEFAULT_SETTINGS,
   isSentenceMode,
@@ -13,13 +14,22 @@ import {
 import { Session } from '../modules/cases/ui/Session';
 import { SetupForm } from '../modules/cases/ui/SetupForm';
 import { Summary } from '../modules/cases/ui/Summary';
+import { useProgress } from '../modules/cases/useProgress';
 
 const SETTINGS_KEY = 'plapp.cases.settings'; // ключ от рабочего названия PLapp — не менять
 
 function loadSettings(): SessionSettings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    if (raw) return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    if (raw) {
+      const saved = JSON.parse(raw) as Partial<SessionSettings> & { mode?: string };
+      // старый формат: один режим (или «Микс» из двух режимов выбора)
+      if (!saved.modes?.length && saved.mode)
+        saved.modes =
+          saved.mode === 'mixed' ? ['choose-form', 'choose-case'] : ([saved.mode] as SessionSettings['modes']);
+      delete saved.mode;
+      return { ...DEFAULT_SETTINGS, ...saved, modes: saved.modes?.filter((m) => ALL_MODES.includes(m)) || DEFAULT_SETTINGS.modes };
+    }
   } catch {
     /* хранилище недоступно — берём настройки по умолчанию */
   }
@@ -46,11 +56,12 @@ export default function TrainPage() {
     const loaded = loadSettings();
     const preset = (location.state as { preset?: Partial<SessionSettings> } | null)?.preset;
     if (!preset) return loaded;
-    // правила фильтруются только в режимах с предложениями
-    const mode = preset.rules?.length && !isSentenceMode(loaded.mode) ? 'choose-form' : loaded.mode;
-    return { ...loaded, mode, cases: [], rules: [], onlyExceptions: false, onlyPronouns: false, ...preset };
+    // правила работают только в режимах с предложениями — если таких не выбрано, берём «Выбери форму»
+    const modes = preset.rules?.length && !loaded.modes.some(isSentenceMode) ? ['choose-form' as const] : loaded.modes;
+    return { ...loaded, modes, cases: [], rules: [], onlyExceptions: false, onlyPronouns: false, ...preset };
   });
   const [phase, setPhase] = useState<Phase>({ name: 'setup' });
+  const { states, reload } = useProgress();
 
   const startWith = useCallback((exercises: CasesExercise[]) => {
     setPhase({ name: 'session', exercises, run: Date.now() });
@@ -58,12 +69,16 @@ export default function TrainPage() {
 
   const start = () => {
     saveSettings(settings);
-    startWith(buildExercises(bank, settings));
+    startWith(buildExercises(bank, settings, Math.random, states));
   };
 
-  const finish = useCallback((attempts: Attempt[]) => {
-    setPhase((p) => (p.name === 'session' ? { name: 'summary', exercises: p.exercises, attempts } : p));
-  }, []);
+  const finish = useCallback(
+    (attempts: Attempt[]) => {
+      setPhase((p) => (p.name === 'session' ? { name: 'summary', exercises: p.exercises, attempts } : p));
+      reload(); // статусы изменились — пересчитать для следующего подхода
+    },
+    [reload],
+  );
 
   if (phase.name === 'session') {
     return (
@@ -71,7 +86,10 @@ export default function TrainPage() {
         key={phase.run}
         exercises={phase.exercises}
         onFinish={finish}
-        onQuit={() => setPhase({ name: 'setup' })}
+        onQuit={() => {
+          reload();
+          setPhase({ name: 'setup' });
+        }}
       />
     );
   }
@@ -88,5 +106,5 @@ export default function TrainPage() {
     );
   }
 
-  return <SetupForm settings={settings} onChange={setSettings} onStart={start} />;
+  return <SetupForm settings={settings} states={states} onChange={setSettings} onStart={start} />;
 }

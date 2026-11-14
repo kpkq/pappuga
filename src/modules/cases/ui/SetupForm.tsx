@@ -1,8 +1,21 @@
 import { useMemo } from 'react';
 import { bank, rules } from '../data';
-import { CASES_MODES, countAvailable, isSentenceMode, type SessionSettings } from '../exercises';
+import {
+  ALL_MODES,
+  CASES_MODES,
+  countAvailable,
+  type CasesMode,
+  isSentenceMode,
+  POOL_CHOICES,
+  poolCounts,
+  type PoolChoice,
+  type SessionSettings,
+  type StateMap,
+} from '../exercises';
 import { CASE_LABELS } from '../labels';
+import { SKILL_LABELS, skillOfMode } from '../progress';
 import { CASES, type Case } from '../types';
+import { ProgressBar } from './ProgressBar';
 
 const COUNTS = [10, 20, 30];
 
@@ -19,15 +32,25 @@ function toggle<T>(list: T[], v: T): T[] {
 
 export function SetupForm({
   settings,
+  states,
   onChange,
   onStart,
 }: {
   settings: SessionSettings;
+  states: StateMap;
   onChange: (s: SessionSettings) => void;
   onStart: () => void;
 }) {
-  const available = useMemo(() => countAvailable(bank, settings), [settings]);
-  const sentenceMode = isSentenceMode(settings.mode);
+  const available = useMemo(() => countAvailable(bank, settings, states), [settings, states]);
+  const counts = useMemo(() => poolCounts(bank, settings, states), [settings, states]);
+  const poolCount = (p: PoolChoice) => countAvailable(bank, { ...settings, pool: p }, states);
+  const sentenceMode = settings.modes.some(isSentenceMode);
+  const skills = [...new Set(settings.modes.map(skillOfMode))];
+  const allSelected = ALL_MODES.every((m) => settings.modes.includes(m));
+  const toggleMode = (m: CasesMode) => {
+    const next = toggle(settings.modes, m);
+    if (next.length) set({ modes: ALL_MODES.filter((x) => next.includes(x)) }); // хотя бы один режим
+  };
 
   // Правила с заданиями, подходящие под выбранные падежи, сгруппированные по основному падежу
   const ruleGroups = useMemo(() => {
@@ -48,20 +71,44 @@ export function SetupForm({
       <h1 className="text-2xl font-bold">Новый подход</h1>
 
       <section className="space-y-2">
-        <h2 className="text-sm font-medium text-slate-500">Режим</h2>
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="text-sm font-medium text-slate-500">
+            Режимы <span className="font-normal">(можно несколько — будут вперемешку)</span>
+          </h2>
+          <button
+            onClick={() => set({ modes: allSelected ? ['choose-form'] : ALL_MODES })}
+            className="text-sm text-brand-700 hover:underline"
+          >
+            {allSelected ? 'Сбросить' : 'Все режимы'}
+          </button>
+        </div>
         <div className="grid gap-2 sm:grid-cols-3">
-          {CASES_MODES.map((m) => (
-            <button
-              key={m.id}
-              onClick={() => set({ mode: m.id })}
-              className={`rounded-lg border p-3 text-left transition ${
-                settings.mode === m.id ? 'border-brand-600 bg-brand-50' : 'border-slate-200 bg-white hover:border-slate-300'
-              }`}
-            >
-              <div className="font-medium">{m.title}</div>
-              <div className="text-sm text-slate-500">{m.hint}</div>
-            </button>
-          ))}
+          {CASES_MODES.map((m) => {
+            const on = settings.modes.includes(m.id);
+            return (
+              <button
+                key={m.id}
+                role="checkbox"
+                aria-checked={on}
+                onClick={() => toggleMode(m.id)}
+                className={`flex gap-3 rounded-lg border p-3 text-left transition ${
+                  on ? 'border-brand-600 bg-brand-50' : 'border-slate-200 bg-white hover:border-slate-300'
+                }`}
+              >
+                <span
+                  className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded border text-xs ${
+                    on ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white'
+                  }`}
+                >
+                  {on && '✓'}
+                </span>
+                <span>
+                  <span className="block font-medium">{m.title}</span>
+                  <span className="block text-sm text-slate-500">{m.hint}</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -74,6 +121,29 @@ export function SetupForm({
             </button>
           ))}
         </div>
+      </section>
+
+      <section className="space-y-3 rounded-lg border border-slate-200 bg-white p-4">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="text-sm font-medium text-slate-500">Какие задания</h2>
+          <span className="text-xs text-slate-400">
+            прогресс: {skills.map((s) => SKILL_LABELS[s]).join(' + ')}
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {POOL_CHOICES.map((p) => (
+            <button
+              key={p.id}
+              title={p.hint}
+              className={chip(settings.pool === p.id)}
+              onClick={() => set({ pool: p.id })}
+            >
+              {p.title} <span className="opacity-70">{poolCount(p.id)}</span>
+            </button>
+          ))}
+        </div>
+        <p className="text-xs text-slate-500">{POOL_CHOICES.find((p) => p.id === settings.pool)?.hint}</p>
+        <ProgressBar counts={counts} />
       </section>
 
       <section className="space-y-2">
@@ -140,7 +210,7 @@ export function SetupForm({
       )}
 
       <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-        {settings.mode !== 'pronouns' && (
+        {settings.modes.some((m) => m !== 'pronouns') && (
           <label className="flex items-center gap-2">
             <input
               type="checkbox"

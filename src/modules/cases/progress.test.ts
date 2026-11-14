@@ -1,0 +1,134 @@
+import { describe, expect, it } from 'vitest';
+import { computeStates } from '../../core/srs';
+import type { Attempt } from '../../core/types';
+import {
+  ALL_MODES,
+  isSentenceExercise,
+  buildExercises,
+  countAvailable,
+  DEFAULT_SETTINGS,
+  gradeFindError,
+  poolCounts,
+  type FindErrorExercise,
+  type SentenceExercise,
+} from './exercises';
+import { attemptKey, itemKey, skillOfMode } from './progress';
+import { bankForTest } from './testData';
+
+const bank = bankForTest();
+const DAY = 86_400_000;
+const now = new Date(2026, 10, 14, 12).getTime();
+let n = 0;
+const att = (itemId: string, slot: number, mode: string, correct: boolean, ts: number): Attempt => ({
+  id: String(n++),
+  ts,
+  module: 'cases',
+  mode,
+  itemId,
+  slot,
+  correct,
+  expected: 'a',
+  given: 'b',
+  tags: [],
+  ms: 1000,
+});
+
+const [s1, s2, s3] = bank.sentences;
+
+describe('progress keys', () => {
+  it('навык: выбор и ввод считаются раздельно', () => {
+    expect(skillOfMode('choose-form')).toBe('recognition');
+    expect(skillOfMode('mixed')).toBe('recognition');
+    expect(skillOfMode('type-form')).toBe('production');
+    expect(skillOfMode('find-error')).toBe('production');
+    expect(attemptKey(att('a', 0, 'choose-case', true, now))).toBe(itemKey('recognition', 'a', 0));
+    expect(attemptKey(att('a', 0, 'type-form', true, now))).toBe(itemKey('production', 'a', 0));
+  });
+});
+
+describe('подбор по статусам', () => {
+  const attempts = [
+    att(s1.id, 0, 'choose-form', false, now - 1000), // ошибка
+    att(s2.id, 0, 'choose-form', true, now - 2 * DAY), // верно позавчера → пора повторить
+    att(s3.id, 0, 'choose-form', true, now - 1000), // верно сегодня → не сейчас
+  ];
+  const states = computeStates(attempts, attemptKey, now);
+
+  it('poolCounts', () => {
+    const c = poolCounts(bank, DEFAULT_SETTINGS, states);
+    expect(c).toMatchObject({ errors: 1, due: 1, rest: 1, learning: 2, new: bank.sentences.length - 3 });
+  });
+
+  it('статус выбора не влияет на режимы ввода', () => {
+    const c = poolCounts(bank, { ...DEFAULT_SETTINGS, modes: ['type-form'] }, states);
+    expect(c.new).toBe(bank.sentences.length);
+  });
+
+  it('умный подбор: сначала ошибка и повторение, сегодняшнее — в самом конце', () => {
+    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, count: 5 }, Math.random, states) as SentenceExercise[];
+    const ids = exs.map((e) => e.sentence.id);
+    expect(ids).toContain(s1.id);
+    expect(ids).toContain(s2.id);
+    expect(ids).not.toContain(s3.id);
+  });
+
+  it('группы «Ошибки» и «Повторение» и countAvailable', () => {
+    const errs = buildExercises(bank, { ...DEFAULT_SETTINGS, pool: 'errors' }, Math.random, states) as SentenceExercise[];
+    expect(errs.map((e) => e.sentence.id)).toEqual([s1.id]);
+    const due = buildExercises(bank, { ...DEFAULT_SETTINGS, pool: 'due' }, Math.random, states) as SentenceExercise[];
+    expect(due.map((e) => e.sentence.id)).toEqual([s2.id]);
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pool: 'new' }, states)).toBe(bank.sentences.length - 3);
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pool: 'all' }, states)).toBe(bank.sentences.length);
+  });
+
+  it('у «Просклоняй» каждая клетка — отдельное задание', () => {
+    const [ex] = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ['decline'], count: 1 });
+    expect(ex.mode === 'decline' && ex.itemId.split(':')).toHaveLength(4);
+  });
+});
+
+describe('несколько режимов', () => {
+  it('все режимы: в подходе разные режимы, предложение не повторяется', () => {
+    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ALL_MODES, count: 30 });
+    expect(new Set(exs.map((e) => e.mode)).size).toBeGreaterThanOrEqual(4);
+    const items = exs.map((e) => (isSentenceExercise(e) ? `${e.sentence.id}#${e.slotIdx}` : e.itemId));
+    expect(new Set(items).size).toBe(items.length);
+  });
+
+  it('фильтр правил отключает «Просклоняй» и «Местоимения»', () => {
+    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ALL_MODES, rules: ['prep_gen'], count: 30 });
+    expect(exs.every((e) => isSentenceExercise(e) && e.slot.rule === 'prep_gen')).toBe(true);
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['decline'], rules: ['prep_gen'] })).toBe(0);
+  });
+
+  it('countAvailable считает предложения, а не пары «предложение × режим»', () => {
+    const one = countAvailable(bank, DEFAULT_SETTINGS);
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['choose-form', 'type-form'] })).toBe(one);
+  });
+});
+
+describe('«Найди ошибку»', () => {
+  const [ex] = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ['find-error'], count: 1 }) as FindErrorExercise[];
+
+  it('подставляет один из дистракторов', () => {
+    expect(ex.slot.distractors.map((d) => d.form)).toContain(ex.wrong.form);
+  });
+
+  it('не нашёл ошибку — неверно, тег error-missed', () => {
+    const d = gradeFindError(ex, { found: false, clicked: 'tu' });
+    expect(d).toMatchObject({ correct: false, given: 'tu' });
+    expect(d.tags).toContain('error-missed');
+    expect(d.givenCategory).toBeUndefined();
+  });
+
+  it('нашёл и исправил — верно; исправил не так — падеж введённой формы', () => {
+    expect(gradeFindError(ex, { found: true, clicked: ex.wrong.form, typed: ex.slot.answer })).toMatchObject({
+      correct: true,
+      givenCategory: ex.slot.case,
+    });
+    const other = ex.slot.distractors.find((d) => d.form !== ex.wrong.form)!;
+    const d = gradeFindError(ex, { found: true, clicked: ex.wrong.form, typed: other.form });
+    expect(d).toMatchObject({ correct: false, givenCategory: other.case });
+    expect(d.tags).toContain('error-found');
+  });
+});

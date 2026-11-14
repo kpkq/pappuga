@@ -1,15 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { attemptStore } from '../core/attempts/store';
-import { lexemes, rules, sentences } from '../modules/cases/data';
-import { CASES_MODES } from '../modules/cases/exercises';
+import { bank, lexemes, rules, sentences } from '../modules/cases/data';
+import { CASES_MODES, DEFAULT_SETTINGS, poolCounts } from '../modules/cases/exercises';
+import { ProgressBar } from '../modules/cases/ui/ProgressBar';
+import { useProgress } from '../modules/cases/useProgress';
 import { ParrotIcon, Wordmark } from '../ui/Brand';
 
 const MODE_EMOJI: Record<string, string> = {
   'choose-form': '🔘',
   'choose-case': '🏷️',
   'type-form': '⌨️',
-  mixed: '🔀',
+  'find-error': '🔍',
   decline: '📋',
   pronouns: '👥',
 };
@@ -24,6 +26,10 @@ export default function HomePage() {
   }, []);
 
   const exceptions = sentences.filter((s) => s.slots.some((sl) => sl.exception)).length;
+  const { states } = useProgress();
+  const recognition = useMemo(() => poolCounts(bank, DEFAULT_SETTINGS, states), [states]);
+  const production = useMemo(() => poolCounts(bank, { ...DEFAULT_SETTINGS, modes: ['type-form'] }, states), [states]);
+  const dueTotal = recognition.errors + recognition.due + production.errors + production.due;
 
   return (
     <div className="space-y-8">
@@ -66,6 +72,35 @@ export default function HomePage() {
         <Fact value={exceptions} label="заданий с исключениями" />
       </section>
 
+      <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-semibold">Твой прогресс</h2>
+            <p className="text-sm text-slate-500">
+              Выучено = верно в 3 разных дня подряд. Решённое возвращается на повторение через 1, 3, 7 дней.
+            </p>
+          </div>
+          <Link
+            to="/train"
+            state={{ preset: { pool: 'smart' } }}
+            className="rounded-lg bg-brand-600 px-4 py-2 font-medium text-white hover:bg-brand-700"
+          >
+            Умная тренировка
+            {dueTotal > 0 && <span className="ml-2 rounded-full bg-beak-400 px-2 text-sm text-slate-900">{dueTotal}</span>}
+          </Link>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <div className="text-sm font-medium">Выбор из вариантов</div>
+            <ProgressBar counts={recognition} />
+          </div>
+          <div className="space-y-1.5">
+            <div className="text-sm font-medium">Ввод с клавиатуры (предложения)</div>
+            <ProgressBar counts={production} />
+          </div>
+        </div>
+      </section>
+
       <section className="space-y-3">
         <h2 className="font-semibold">Режимы</h2>
         <div className="grid gap-3 sm:grid-cols-3">
@@ -73,7 +108,7 @@ export default function HomePage() {
             <Link
               key={m.id}
               to="/train"
-              state={{ preset: { mode: m.id } }}
+              state={{ preset: { modes: [m.id] } }}
               className="group rounded-xl border border-slate-200 bg-white p-4 transition hover:border-brand-500 hover:shadow-sm"
             >
               <div className="text-2xl">{MODE_EMOJI[m.id]}</div>

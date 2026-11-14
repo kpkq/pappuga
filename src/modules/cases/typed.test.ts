@@ -81,7 +81,7 @@ describe('pronouns', () => {
 
 describe('type-form', () => {
   it('проверяет ввод и определяет падеж ошибки', () => {
-    const [ex] = buildExercises(bank, { ...DEFAULT_SETTINGS, mode: 'type-form', rules: ['location_loc'], count: 30 }).filter(
+    const [ex] = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ['type-form'], rules: ['location_loc'], count: 30 }).filter(
       (e) => e.mode === 'type-form' && e.slot.lemma === 'stół',
     ) as TypeFormExercise[];
     expect(gradeTypeForm(ex, 'stole', bank.lexemes)).toMatchObject({ correct: true, givenCategory: 'Ms' });
@@ -93,16 +93,16 @@ describe('type-form', () => {
 
 describe('buildExercises для новых режимов', () => {
   it('decline и pronouns', () => {
-    const d = buildExercises(bank, { ...DEFAULT_SETTINGS, mode: 'decline', count: 15 }) as DeclineExercise[];
+    const d = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ['decline'], count: 15 }) as DeclineExercise[];
     expect(d).toHaveLength(15);
     expect(d.every((e) => e.mode === 'decline' && e.accepted.length > 0)).toBe(true);
-    const p = buildExercises(bank, { ...DEFAULT_SETTINGS, mode: 'pronouns', count: 15 }) as PronounExercise[];
+    const p = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ['pronouns'], count: 15 }) as PronounExercise[];
     expect(p.every((e) => e.mode === 'pronouns' && e.frame.includes('___'))).toBe(true);
   });
 
   it('countAvailable и фильтр «только местоимения»', () => {
     const pronSlots = countAvailable(bank, { ...DEFAULT_SETTINGS, onlyPronouns: true });
     expect(pronSlots).toBe(bank.sentences.filter((s) => s.slots[0].pos === 'pron').length);
-    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, mode: 'pronouns' })).toBe(81);
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['pronouns'] })).toBe(81);
   });
 });
