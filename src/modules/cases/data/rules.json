@@ -122,7 +122,7 @@
     "id": "prep_acc",
     "cases": ["B"],
     "title": "Предлоги с Biernikiem",
-    "explanation": "Biernik после: przez (через, в течение), za (за что: dziękuję za…), o (prosić o, pytać o, martwić się o), na (на срок: na tydzień), w (играть: grać w piłkę).",
+    "explanation": "Biernik после: przez (через, в течение), za (за что: dziękuję za…), o (prosić o, pytać o, martwić się o), na (на срок: na tydzień), w (играть: grać w piłkę). Названия игр м. р. в Bierniku имеют форму как у одушевлённых: grać w tenisa, w brydża.",
     "examples": ["Dziękuję za pomoc.", "Proszę o rachunek.", "Jadę na tydzień."]
   },
   {
@@ -150,7 +150,7 @@
     "id": "time_w_acc",
     "cases": ["B"],
     "title": "w + день недели → Biernik",
-    "explanation": "Когда? — с днями недели w + Biernik: w poniedziałek, w środę, w sobotę, w tę niedzielę, w każdy piątek, w weekend. Внимание: с месяцами и годами — w + Miejscownik (w maju, w tym roku).",
+    "explanation": "Когда? — с днями недели и праздниками w + Biernik: w poniedziałek, we wtorek, w tę niedzielę, w każdy piątek, w weekend, w Wigilię, w Boże Narodzenie. Во мн. ч. — «по каким дням»: w soboty (по субботам). Внимание: с месяцами и годами — w + Miejscownik (w maju, w tym roku).",
     "examples": ["W poniedziałek idę do lekarza.", "Spotkajmy się w środę."]
   },
   {
@@ -227,7 +227,7 @@
     "id": "time_w_loc",
     "cases": ["Ms"],
     "title": "w + месяц, год → Miejscownik",
-    "explanation": "Когда? — с месяцами, годами и веками w + Miejscownik: w maju, w styczniu, w 1995 roku, w XX wieku, w tym roku, w zeszłym tygodniu, w przyszłym miesiącu. С днями недели — w + Biernik (w piątek).",
+    "explanation": "Когда? — с месяцами, годами, веками и периодами жизни w + Miejscownik: w maju, w styczniu, w 1995 roku, w latach dziewięćdziesiątych, w XX wieku, w tym roku, w zeszłym tygodniu, w nocy, w dzieciństwie. С днями недели — w + Biernik (w piątek).",
     "examples": ["W styczniu często pada śnieg.", "Urodziłam się w 1995 roku.", "W przyszłym tygodniu mam urlop."]
   },
   {
