@@ -1,0 +1,23 @@
+[
+  {"id": "direct_object_acc-001", "text": "Codziennie czytam {0}.", "translation": "Я каждый день читаю газету.", "verified": false, "source": "llm",
+   "slots": [{"answer": "gazetę", "lemma": "gazeta", "case": "B", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "verb", "word": "czytać"}, "rule": "direct_object_acc", "exception": false,
+     "distractors": [{"form": "gazety", "case": "D", "number": "sg"}, {"form": "gazetą", "case": "N", "number": "sg"}, {"form": "gazeta", "case": "M", "number": "sg"}]}]},
+  {"id": "direct_object_acc-002", "text": "Kupiłam nowy {0}.", "translation": "Я купила новый телефон.", "verified": false, "source": "llm",
+   "slots": [{"answer": "telefon", "lemma": "telefon", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun",
+     "trigger": {"type": "verb", "word": "kupić"}, "rule": "direct_object_acc", "exception": false,
+     "distractors": [{"form": "telefonu", "case": "D", "number": "sg"}, {"form": "telefonem", "case": "N", "number": "sg"}, {"form": "telefonie", "case": "Ms", "number": "sg"}]}]},
+  {"id": "direct_object_acc-003", "text": "Czy znasz mojego {0}?", "translation": "Ты знаешь моего брата?", "verified": false, "source": "llm",
+   "slots": [{"answer": "brata", "lemma": "brat", "case": "B", "number": "sg", "gender": "m-pers", "pos": "noun",
+     "trigger": {"type": "verb", "word": "znać"}, "rule": "direct_object_acc", "exception": false,
+     "distractors": [{"form": "brat", "case": "M", "number": "sg"}, {"form": "bratu", "case": "C", "number": "sg"}, {"form": "bratem", "case": "N", "number": "sg"}]}]},
+  {"id": "direct_object_acc-004", "text": "Kocham {0}, Aniu.", "translation": "Я люблю тебя, Аня.", "verified": false, "source": "llm",
+   "slots": [{"answer": "cię", "lemma": "ty", "case": "B", "number": "sg", "gender": "f", "pos": "pron",
+     "trigger": {"type": "verb", "word": "kochać"}, "rule": "direct_object_acc", "exception": false,
+     "distractors": [{"form": "ci", "case": "C", "number": "sg"}, {"form": "tobą", "case": "N", "number": "sg"}, {"form": "ty", "case": "M", "number": "sg"}]}]},
+  {"id": "direct_object_acc-005", "text": "Wczoraj spotkałem {0}.", "translation": "Вчера я встретил священника.", "verified": false, "source": "llm",
+   "slots": [{"answer": "księdza", "lemma": "ksiądz", "case": "B", "number": "sg", "gender": "m-pers", "pos": "noun",
+     "trigger": {"type": "verb", "word": "spotkać"}, "rule": "direct_object_acc", "exception": true,
+     "exceptionNote": "ksiądz: księdza, księdzu, księdzem, o księdzu, звательный księże; мн. ч. księża, księży",
+     "distractors": [{"form": "ksiądz", "case": "M", "number": "sg"}, {"form": "księdzu", "case": "C", "number": "sg"}, {"form": "księdzem", "case": "N", "number": "sg"}]}]}
+]

@@ -1,0 +1,23 @@
+[
+  {"id": "quantity_gen-001", "text": "Mam dziś dużo {0}.", "translation": "У меня сегодня много работы.", "verified": false, "source": "llm",
+   "slots": [{"answer": "pracy", "lemma": "praca", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "quantity", "word": "dużo"}, "rule": "quantity_gen", "exception": false,
+     "distractors": [{"form": "pracę", "case": "B", "number": "sg"}, {"form": "praca", "case": "M", "number": "sg"}, {"form": "pracą", "case": "N", "number": "sg"}]}]},
+  {"id": "quantity_gen-002", "text": "Poproszę szklankę {0}.", "translation": "Стакан воды, пожалуйста.", "verified": false, "source": "llm",
+   "slots": [{"answer": "wody", "lemma": "woda", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "quantity", "word": "szklankę"}, "rule": "quantity_gen", "exception": false,
+     "distractors": [{"form": "wodę", "case": "B", "number": "sg"}, {"form": "woda", "case": "M", "number": "sg"}, {"form": "wodą", "case": "N", "number": "sg"}]}]},
+  {"id": "quantity_gen-003", "text": "Ile masz {0}?", "translation": "Сколько тебе лет?", "verified": false, "source": "llm",
+   "slots": [{"answer": "lat", "lemma": "rok", "case": "D", "number": "pl", "gender": "m-inan", "pos": "noun",
+     "trigger": {"type": "quantity", "word": "ile"}, "rule": "quantity_gen", "exception": true,
+     "exceptionNote": "rok, мн. ч. — другой корень: lata, lat, latom, latami, o latach",
+     "distractors": [{"form": "lata", "case": "M", "number": "pl"}, {"form": "roku", "case": "D", "number": "sg"}, {"form": "latach", "case": "Ms", "number": "pl"}]}]},
+  {"id": "quantity_gen-004", "text": "W lodówce jest trochę {0}.", "translation": "В холодильнике есть немного молока.", "verified": false, "source": "llm",
+   "slots": [{"answer": "mleka", "lemma": "mleko", "case": "D", "number": "sg", "gender": "n", "pos": "noun",
+     "trigger": {"type": "quantity", "word": "trochę"}, "rule": "quantity_gen", "exception": false,
+     "distractors": [{"form": "mleko", "case": "M", "number": "sg"}, {"form": "mlekiem", "case": "N", "number": "sg"}, {"form": "mleku", "case": "Ms", "number": "sg"}]}]},
+  {"id": "quantity_gen-005", "text": "Kupiłem kilo {0}.", "translation": "Я купил кило яблок.", "verified": false, "source": "llm",
+   "slots": [{"answer": "jabłek", "lemma": "jabłko", "case": "D", "number": "pl", "gender": "n", "pos": "noun",
+     "trigger": {"type": "quantity", "word": "kilo"}, "rule": "quantity_gen", "exception": false,
+     "distractors": [{"form": "jabłka", "case": "M", "number": "pl"}, {"form": "jabłkami", "case": "N", "number": "pl"}, {"form": "jabłko", "case": "M", "number": "sg"}]}]}
+]

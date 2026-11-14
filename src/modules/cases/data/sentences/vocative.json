@@ -1,0 +1,22 @@
+[
+  {"id": "vocative-001", "text": "{0}, gdzie jesteś?", "translation": "Мама, где ты?", "verified": false, "source": "llm",
+   "slots": [{"answer": "Mamo", "lemma": "mama", "case": "W", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "construction", "word": "обращение"}, "rule": "vocative", "exception": false,
+     "distractors": [{"form": "Mama", "case": "M", "number": "sg"}, {"form": "Mamę", "case": "B", "number": "sg"}, {"form": "Mamą", "case": "N", "number": "sg"}]}]},
+  {"id": "vocative-002", "text": "Dzień dobry, panie {0}!", "translation": "Добрый день, господин профессор!", "verified": false, "source": "llm",
+   "slots": [{"answer": "profesorze", "lemma": "profesor", "case": "W", "number": "sg", "gender": "m-pers", "pos": "noun",
+     "trigger": {"type": "construction", "word": "panie"}, "rule": "vocative", "exception": false,
+     "distractors": [{"form": "profesor", "case": "M", "number": "sg"}, {"form": "profesora", "case": "D", "number": "sg"}, {"form": "profesorem", "case": "N", "number": "sg"}]}]},
+  {"id": "vocative-003", "text": "Dziękuję ci, {0}!", "translation": "Спасибо тебе, друг!", "verified": false, "source": "llm",
+   "slots": [{"answer": "przyjacielu", "lemma": "przyjaciel", "case": "W", "number": "sg", "gender": "m-pers", "pos": "noun",
+     "trigger": {"type": "construction", "word": "обращение"}, "rule": "vocative", "exception": false,
+     "distractors": [{"form": "przyjaciel", "case": "M", "number": "sg"}, {"form": "przyjacielem", "case": "N", "number": "sg"}, {"form": "przyjacielowi", "case": "C", "number": "sg"}]}]},
+  {"id": "vocative-004", "text": "{0}, chodź tutaj!", "translation": "Кася, иди сюда!", "verified": false, "source": "llm",
+   "slots": [{"answer": "Kasiu", "lemma": "Kasia", "case": "W", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "construction", "word": "обращение"}, "rule": "vocative", "exception": false,
+     "distractors": [{"form": "Kasia", "case": "M", "number": "sg"}, {"form": "Kasię", "case": "B", "number": "sg"}, {"form": "Kasią", "case": "N", "number": "sg"}]}]},
+  {"id": "vocative-005", "text": "Jak się masz, {0}?", "translation": "Как дела, сынок?", "verified": false, "source": "llm",
+   "slots": [{"answer": "synku", "lemma": "synek", "case": "W", "number": "sg", "gender": "m-pers", "pos": "noun",
+     "trigger": {"type": "construction", "word": "обращение"}, "rule": "vocative", "exception": false,
+     "distractors": [{"form": "synek", "case": "M", "number": "sg"}, {"form": "synka", "case": "D", "number": "sg"}, {"form": "synkiem", "case": "N", "number": "sg"}]}]}
+]

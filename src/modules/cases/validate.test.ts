@@ -67,6 +67,14 @@ describe('validateSentences', () => {
     expect(validateSentences([s], rules).errors.join()).toMatch(/exceptionNote/);
   });
 
+  it('разрешает тот же падеж только с variant', () => {
+    const s = good();
+    s.slots[0].distractors[0] = { form: 'kotu', case: 'D', number: 'sg' };
+    expect(validateSentences([s], rules).errors.join()).toMatch(/тот же падеж/);
+    s.slots[0].distractors[0].variant = 'short';
+    expect(validateSentences([s], rules).errors).toEqual([]);
+  });
+
   it('ловит дубликаты id', () => {
     expect(validateSentences([good(), good()], rules).errors.join()).toMatch(/дубликат/);
   });

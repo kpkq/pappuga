@@ -1,4 +1,11 @@
-import type { Case, Gender, GNumber, Pos, TriggerType } from './types';
+import type { Case, FormVariant, Gender, GNumber, Pos, TriggerType } from './types';
+
+export const VARIANT_LABELS: Record<FormVariant, string> = {
+  short: 'краткая форма',
+  long: 'полная форма',
+  'n-form': 'форма с n- (только после предлога)',
+  'no-n': 'форма без n- (без предлога)',
+};
 
 export const CASE_LABELS: Record<Case, { pl: string; ru: string; question: string }> = {
   M: { pl: 'Mianownik', ru: 'Именительный', question: 'kto? co?' },

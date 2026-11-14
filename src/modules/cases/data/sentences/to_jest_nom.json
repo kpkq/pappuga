@@ -1,0 +1,19 @@
+[
+  {"id": "to_jest_nom-001", "text": "To jest mój {0}.", "translation": "Это мой друг.", "verified": false, "source": "llm",
+   "slots": [{"answer": "przyjaciel", "lemma": "przyjaciel", "case": "M", "number": "sg", "gender": "m-pers", "pos": "noun",
+     "trigger": {"type": "construction", "word": "to jest"}, "rule": "to_jest_nom", "exception": false,
+     "distractors": [{"form": "przyjacielem", "case": "N", "number": "sg"}, {"form": "przyjaciela", "case": "D", "number": "sg"}, {"form": "przyjacielowi", "case": "C", "number": "sg"}]}]},
+  {"id": "to_jest_nom-002", "text": "To jest nasza nowa {0}.", "translation": "Это наша новая учительница.", "verified": false, "source": "llm",
+   "slots": [{"answer": "nauczycielka", "lemma": "nauczycielka", "case": "M", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "construction", "word": "to jest"}, "rule": "to_jest_nom", "exception": false,
+     "distractors": [{"form": "nauczycielką", "case": "N", "number": "sg"}, {"form": "nauczycielkę", "case": "B", "number": "sg"}, {"form": "nauczycielki", "case": "D", "number": "sg"}]}]},
+  {"id": "to_jest_nom-003", "text": "To są moje {0}.", "translation": "Это мои дети.", "verified": false, "source": "llm",
+   "slots": [{"answer": "dzieci", "lemma": "dziecko", "case": "M", "number": "pl", "gender": "n", "pos": "noun",
+     "trigger": {"type": "construction", "word": "to są"}, "rule": "to_jest_nom", "exception": true,
+     "exceptionNote": "dziecko, мн. ч.: dzieci, dzieci, dzieciom, dziećmi, o dzieciach (M и D мн. ч. совпадают)",
+     "distractors": [{"form": "dziećmi", "case": "N", "number": "pl"}, {"form": "dzieciom", "case": "C", "number": "pl"}, {"form": "dziecko", "case": "M", "number": "sg"}]}]},
+  {"id": "to_jest_nom-004", "text": "To był bardzo dobry {0}.", "translation": "Это был очень хороший фильм.", "verified": false, "source": "llm",
+   "slots": [{"answer": "film", "lemma": "film", "case": "M", "number": "sg", "gender": "m-inan", "pos": "noun",
+     "trigger": {"type": "construction", "word": "to był"}, "rule": "to_jest_nom", "exception": false,
+     "distractors": [{"form": "filmem", "case": "N", "number": "sg"}, {"form": "filmu", "case": "D", "number": "sg"}, {"form": "filmie", "case": "Ms", "number": "sg"}]}]}
+]

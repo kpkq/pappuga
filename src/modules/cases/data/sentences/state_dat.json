@@ -1,0 +1,18 @@
+[
+  {"id": "state_dat-001", "text": "Czy {0} nie jest zimno?", "translation": "Ребёнку не холодно?", "verified": false, "source": "llm",
+   "slots": [{"answer": "dziecku", "lemma": "dziecko", "case": "C", "number": "sg", "gender": "n", "pos": "noun",
+     "trigger": {"type": "construction", "word": "jest zimno"}, "rule": "state_dat", "exception": false,
+     "distractors": [{"form": "dziecka", "case": "D", "number": "sg"}, {"form": "dziecko", "case": "M", "number": "sg"}, {"form": "dzieckiem", "case": "N", "number": "sg"}]}]},
+  {"id": "state_dat-002", "text": "Latem {0} jest za gorąco.", "translation": "Летом бабушке слишком жарко.", "verified": false, "source": "llm",
+   "slots": [{"answer": "babci", "lemma": "babcia", "case": "C", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "construction", "word": "jest za gorąco"}, "rule": "state_dat", "exception": false,
+     "distractors": [{"form": "babcię", "case": "B", "number": "sg"}, {"form": "babcią", "case": "N", "number": "sg"}, {"form": "babcia", "case": "M", "number": "sg"}]}]},
+  {"id": "state_dat-003", "text": "Po filmie było {0} smutno.", "translation": "После фильма ей было грустно.", "verified": false, "source": "llm",
+   "slots": [{"answer": "jej", "lemma": "ona", "case": "C", "number": "sg", "gender": "f", "pos": "pron",
+     "trigger": {"type": "construction", "word": "było smutno"}, "rule": "state_dat", "exception": false,
+     "distractors": [{"form": "ją", "case": "B", "number": "sg"}, {"form": "nią", "case": "N", "number": "sg"}, {"form": "niej", "case": "Ms", "number": "sg"}]}]},
+  {"id": "state_dat-004", "text": "Po tej rozmowie było {0} wstyd.", "translation": "После этого разговора ему было стыдно.", "verified": false, "source": "llm",
+   "slots": [{"answer": "mu", "lemma": "on", "case": "C", "number": "sg", "gender": "m-pers", "pos": "pron",
+     "trigger": {"type": "construction", "word": "było wstyd"}, "rule": "state_dat", "exception": false,
+     "distractors": [{"form": "go", "case": "B", "number": "sg"}, {"form": "nim", "case": "N", "number": "sg"}, {"form": "jego", "case": "D", "number": "sg"}]}]}
+]

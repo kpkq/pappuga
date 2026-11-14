@@ -1,0 +1,22 @@
+[
+  {"id": "pron_after_prep-001", "text": "Idę do {0} na kawę.", "translation": "Я иду к нему на кофе.", "verified": false, "source": "llm",
+   "slots": [{"answer": "niego", "lemma": "on", "case": "D", "number": "sg", "gender": "m-pers", "pos": "pron",
+     "trigger": {"type": "prep", "word": "do"}, "rule": "pron_after_prep", "exception": false,
+     "distractors": [{"form": "jego", "case": "D", "number": "sg", "variant": "no-n"}, {"form": "go", "case": "B", "number": "sg"}, {"form": "nim", "case": "N", "number": "sg"}]}]},
+  {"id": "pron_after_prep-002", "text": "Rozmawiałem z {0} wczoraj.", "translation": "Я разговаривал с ней вчера.", "verified": false, "source": "llm",
+   "slots": [{"answer": "nią", "lemma": "ona", "case": "N", "number": "sg", "gender": "f", "pos": "pron",
+     "trigger": {"type": "prep", "word": "z (с кем?)"}, "rule": "pron_after_prep", "exception": false,
+     "distractors": [{"form": "ją", "case": "B", "number": "sg"}, {"form": "jej", "case": "D", "number": "sg"}, {"form": "niej", "case": "Ms", "number": "sg"}]}]},
+  {"id": "pron_after_prep-003", "text": "Wszyscy mówią o {0}.", "translation": "Все говорят о них.", "verified": false, "source": "llm",
+   "slots": [{"answer": "nich", "lemma": "oni", "case": "Ms", "number": "pl", "gender": "m-pers", "pos": "pron",
+     "trigger": {"type": "prep", "word": "o (о ком?)"}, "rule": "pron_after_prep", "exception": false,
+     "distractors": [{"form": "ich", "case": "D", "number": "pl"}, {"form": "nimi", "case": "N", "number": "pl"}, {"form": "im", "case": "C", "number": "pl"}]}]},
+  {"id": "pron_after_prep-004", "text": "Wszystko zrobiłem dzięki {0}.", "translation": "Я всё сделал благодаря ему.", "verified": false, "source": "llm",
+   "slots": [{"answer": "niemu", "lemma": "on", "case": "C", "number": "sg", "gender": "m-pers", "pos": "pron",
+     "trigger": {"type": "prep", "word": "dzięki"}, "rule": "pron_after_prep", "exception": false,
+     "distractors": [{"form": "jemu", "case": "C", "number": "sg", "variant": "no-n"}, {"form": "mu", "case": "C", "number": "sg", "variant": "short"}, {"form": "nim", "case": "N", "number": "sg"}]}]},
+  {"id": "pron_after_prep-005", "text": "Usiądź obok {0}.", "translation": "Сядь рядом с ней.", "verified": false, "source": "llm",
+   "slots": [{"answer": "niej", "lemma": "ona", "case": "D", "number": "sg", "gender": "f", "pos": "pron",
+     "trigger": {"type": "prep", "word": "obok"}, "rule": "pron_after_prep", "exception": false,
+     "distractors": [{"form": "jej", "case": "D", "number": "sg", "variant": "no-n"}, {"form": "nią", "case": "N", "number": "sg"}, {"form": "ją", "case": "B", "number": "sg"}]}]}
+]

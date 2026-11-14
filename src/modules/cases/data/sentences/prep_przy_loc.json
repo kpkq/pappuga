@@ -1,0 +1,19 @@
+[
+  {"id": "prep_przy_loc-001", "text": "Lubię siedzieć przy {0}.", "translation": "Я люблю сидеть у окна.", "verified": false, "source": "llm",
+   "slots": [{"answer": "oknie", "lemma": "okno", "case": "Ms", "number": "sg", "gender": "n", "pos": "noun",
+     "trigger": {"type": "prep", "word": "przy"}, "rule": "prep_przy_loc", "exception": false,
+     "distractors": [{"form": "okno", "case": "B", "number": "sg"}, {"form": "okna", "case": "D", "number": "sg"}, {"form": "oknem", "case": "N", "number": "sg"}]}]},
+  {"id": "prep_przy_loc-002", "text": "Rozmawialiśmy przy {0}.", "translation": "Мы разговаривали за ужином.", "verified": false, "source": "llm",
+   "slots": [{"answer": "kolacji", "lemma": "kolacja", "case": "Ms", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "prep", "word": "przy"}, "rule": "prep_przy_loc", "exception": false,
+     "distractors": [{"form": "kolację", "case": "B", "number": "sg"}, {"form": "kolacja", "case": "M", "number": "sg"}, {"form": "kolacją", "case": "N", "number": "sg"}]}]},
+  {"id": "prep_przy_loc-003", "text": "Nie mów o tym przy {0}.", "translation": "Не говори об этом при детях.", "verified": false, "source": "llm",
+   "slots": [{"answer": "dzieciach", "lemma": "dziecko", "case": "Ms", "number": "pl", "gender": "n", "pos": "noun",
+     "trigger": {"type": "prep", "word": "przy"}, "rule": "prep_przy_loc", "exception": true,
+     "exceptionNote": "dziecko, мн. ч.: dzieci, dzieci, dzieciom, dziećmi, o dzieciach",
+     "distractors": [{"form": "dzieci", "case": "M", "number": "pl"}, {"form": "dziećmi", "case": "N", "number": "pl"}, {"form": "dziecku", "case": "Ms", "number": "sg"}]}]},
+  {"id": "prep_przy_loc-004", "text": "Mieszkam przy {0} Długiej.", "translation": "Я живу на улице Длуга.", "verified": false, "source": "llm",
+   "slots": [{"answer": "ulicy", "lemma": "ulica", "case": "Ms", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "prep", "word": "przy"}, "rule": "prep_przy_loc", "exception": false,
+     "distractors": [{"form": "ulicę", "case": "B", "number": "sg"}, {"form": "ulica", "case": "M", "number": "sg"}, {"form": "ulicą", "case": "N", "number": "sg"}]}]}
+]

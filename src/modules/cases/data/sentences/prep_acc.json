@@ -1,0 +1,23 @@
+[
+  {"id": "prep_acc-001", "text": "Dziękuję za {0}.", "translation": "Спасибо за подарок.", "verified": false, "source": "llm",
+   "slots": [{"answer": "prezent", "lemma": "prezent", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun",
+     "trigger": {"type": "prep", "word": "za (за что?)"}, "rule": "prep_acc", "exception": false,
+     "distractors": [{"form": "prezentu", "case": "D", "number": "sg"}, {"form": "prezentem", "case": "N", "number": "sg"}, {"form": "prezencie", "case": "Ms", "number": "sg"}]}]},
+  {"id": "prep_acc-002", "text": "Proszę o {0}.", "translation": "Счёт, пожалуйста.", "verified": false, "source": "llm",
+   "slots": [{"answer": "rachunek", "lemma": "rachunek", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun",
+     "trigger": {"type": "prep", "word": "o (prosić o)"}, "rule": "prep_acc", "exception": false,
+     "distractors": [{"form": "rachunku", "case": "D", "number": "sg"}, {"form": "rachunkiem", "case": "N", "number": "sg"}, {"form": "rachunki", "case": "M", "number": "pl"}]}]},
+  {"id": "prep_acc-003", "text": "Jedziemy nad morze na {0}.", "translation": "Мы едем на море на неделю.", "verified": false, "source": "llm",
+   "slots": [{"answer": "tydzień", "lemma": "tydzień", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun",
+     "trigger": {"type": "prep", "word": "na (на срок)"}, "rule": "prep_acc", "exception": true,
+     "exceptionNote": "tydzień → основа tygodń-: tygodnia, tygodniowi, tygodniem, o tygodniu; мн. ч. tygodnie, tygodni",
+     "distractors": [{"form": "tygodnia", "case": "D", "number": "sg"}, {"form": "tygodniu", "case": "Ms", "number": "sg"}, {"form": "tygodnie", "case": "M", "number": "pl"}]}]},
+  {"id": "prep_acc-004", "text": "Martwię się o {0}.", "translation": "Я волнуюсь за сына.", "verified": false, "source": "llm",
+   "slots": [{"answer": "syna", "lemma": "syn", "case": "B", "number": "sg", "gender": "m-pers", "pos": "noun",
+     "trigger": {"type": "prep", "word": "o (martwić się o)"}, "rule": "prep_acc", "exception": false,
+     "distractors": [{"form": "synu", "case": "Ms", "number": "sg"}, {"form": "syn", "case": "M", "number": "sg"}, {"form": "synem", "case": "N", "number": "sg"}]}]},
+  {"id": "prep_acc-005", "text": "Przechodzimy przez {0}.", "translation": "Мы переходим через улицу.", "verified": false, "source": "llm",
+   "slots": [{"answer": "ulicę", "lemma": "ulica", "case": "B", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "prep", "word": "przez"}, "rule": "prep_acc", "exception": false,
+     "distractors": [{"form": "ulicy", "case": "D", "number": "sg"}, {"form": "ulicą", "case": "N", "number": "sg"}, {"form": "ulica", "case": "M", "number": "sg"}]}]}
+]

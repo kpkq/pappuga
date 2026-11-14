@@ -21,10 +21,16 @@ export const TRIGGER_TYPES = [
 ] as const;
 export type TriggerType = (typeof TRIGGER_TYPES)[number];
 
+/** Вариант формы того же падежа (для местоимений: mu/jemu, jego/niego). */
+export const FORM_VARIANTS = ['short', 'long', 'n-form', 'no-n'] as const;
+export type FormVariant = (typeof FORM_VARIANTS)[number];
+
 export interface Distractor {
   form: string;
   case: Case;
   number: GNumber;
+  /** Обязателен, если падеж и число совпадают с ответом (та же клетка, другая форма). */
+  variant?: FormVariant;
 }
 
 export interface Slot {

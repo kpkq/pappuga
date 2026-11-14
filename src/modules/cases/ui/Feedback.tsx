@@ -1,7 +1,7 @@
 import type { Attempt } from '../../../core/types';
 import { rulesById } from '../data';
 import type { CasesExercise } from '../exercises';
-import { CASE_LABELS, NUMBER_LABELS, TRIGGER_LABELS } from '../labels';
+import { CASE_LABELS, NUMBER_LABELS, TRIGGER_LABELS, VARIANT_LABELS } from '../labels';
 import type { Case } from '../types';
 
 export function Feedback({
@@ -21,7 +21,10 @@ export function Feedback({
   if (!attempt.correct) {
     if (ex.mode === 'choose-form') {
       const opt = ex.options.find((o) => o.form === attempt.given);
-      if (opt) wrongNote = `«${opt.form}» — это ${caseName(opt.case)}, ${NUMBER_LABELS[opt.number]}`;
+      if (opt)
+        wrongNote = `«${opt.form}» — это ${caseName(opt.case)}, ${NUMBER_LABELS[opt.number]}${
+          opt.variant ? `, ${VARIANT_LABELS[opt.variant]}` : ''
+        }`;
     } else {
       wrongNote = `Ты выбрал ${caseName(attempt.given as Case)}`;
     }

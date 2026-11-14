@@ -1,0 +1,18 @@
+[
+  {"id": "pron_short_long-001", "text": "Widziałem {0} wczoraj w sklepie.", "translation": "Я видел его вчера в магазине.", "verified": false, "source": "llm",
+   "slots": [{"answer": "go", "lemma": "on", "case": "B", "number": "sg", "gender": "m-pers", "pos": "pron",
+     "trigger": {"type": "verb", "word": "widzieć"}, "rule": "pron_short_long", "exception": false,
+     "distractors": [{"form": "jego", "case": "B", "number": "sg", "variant": "long"}, {"form": "mu", "case": "C", "number": "sg"}, {"form": "nim", "case": "N", "number": "sg"}]}]},
+  {"id": "pron_short_long-002", "text": "{0} to dam, a nie tobie.", "translation": "Ему я это дам, а не тебе.", "verified": false, "source": "llm",
+   "slots": [{"answer": "Jemu", "lemma": "on", "case": "C", "number": "sg", "gender": "m-pers", "pos": "pron",
+     "trigger": {"type": "construction", "word": "a nie tobie"}, "rule": "pron_short_long", "exception": false,
+     "distractors": [{"form": "Mu", "case": "C", "number": "sg", "variant": "short"}, {"form": "Go", "case": "B", "number": "sg"}, {"form": "Nim", "case": "N", "number": "sg"}]}]},
+  {"id": "pron_short_long-003", "text": "Daj {0} tę książkę.", "translation": "Дай ему эту книгу.", "verified": false, "source": "llm",
+   "slots": [{"answer": "mu", "lemma": "on", "case": "C", "number": "sg", "gender": "m-pers", "pos": "pron",
+     "trigger": {"type": "verb", "word": "dać"}, "rule": "pron_short_long", "exception": false,
+     "distractors": [{"form": "jemu", "case": "C", "number": "sg", "variant": "long"}, {"form": "go", "case": "B", "number": "sg"}, {"form": "nim", "case": "N", "number": "sg"}]}]},
+  {"id": "pron_short_long-004", "text": "Kocham ciebie, a nie {0}.", "translation": "Я люблю тебя, а не его.", "verified": false, "source": "llm",
+   "slots": [{"answer": "jego", "lemma": "on", "case": "B", "number": "sg", "gender": "m-pers", "pos": "pron",
+     "trigger": {"type": "construction", "word": "a nie"}, "rule": "pron_short_long", "exception": false,
+     "distractors": [{"form": "go", "case": "B", "number": "sg", "variant": "short"}, {"form": "jemu", "case": "C", "number": "sg"}, {"form": "nim", "case": "N", "number": "sg"}]}]}
+]

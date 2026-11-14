@@ -1,5 +1,6 @@
 import {
   CASES,
+  FORM_VARIANTS,
   GENDERS,
   NUMBERS,
   POS_LIST,
@@ -71,8 +72,10 @@ function validateSlot(slot: Slot, at: string, rules: Map<string, Rule>, errors: 
     forms.add(f);
     if (!oneOf(CASES, d.case)) errors.push(`${dat}: некорректный case`);
     if (!oneOf(NUMBERS, d.number)) errors.push(`${dat}: некорректный number`);
-    if (d.case === slot.case && d.number === slot.number)
-      errors.push(`${dat}: тот же падеж и число, что у ответа`);
+    if (d.variant !== undefined && !oneOf(FORM_VARIANTS, d.variant))
+      errors.push(`${dat}: некорректный variant "${d.variant}"`);
+    if (d.case === slot.case && d.number === slot.number && !d.variant)
+      errors.push(`${dat}: тот же падеж и число, что у ответа (укажи variant, если это другая форма)`);
   });
 }
 

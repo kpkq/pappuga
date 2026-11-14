@@ -1,0 +1,19 @@
+[
+  {"id": "verb_instr-001", "text": "Interesuję się {0}.", "translation": "Я интересуюсь историей.", "verified": false, "source": "llm",
+   "slots": [{"answer": "historią", "lemma": "historia", "case": "N", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "verb", "word": "interesować się"}, "rule": "verb_instr", "exception": false,
+     "distractors": [{"form": "historię", "case": "B", "number": "sg"}, {"form": "historii", "case": "D", "number": "sg"}, {"form": "historia", "case": "M", "number": "sg"}]}]},
+  {"id": "verb_instr-002", "text": "Moja siostra opiekuje się {0}.", "translation": "Моя сестра присматривает за детьми.", "verified": false, "source": "llm",
+   "slots": [{"answer": "dziećmi", "lemma": "dziecko", "case": "N", "number": "pl", "gender": "n", "pos": "noun",
+     "trigger": {"type": "verb", "word": "opiekować się"}, "rule": "verb_instr", "exception": true,
+     "exceptionNote": "dziecko, мн. ч.: dzieci, dzieci, dzieciom, dziećmi, o dzieciach",
+     "distractors": [{"form": "dzieci", "case": "M", "number": "pl"}, {"form": "dzieciom", "case": "C", "number": "pl"}, {"form": "dzieckiem", "case": "N", "number": "sg"}]}]},
+  {"id": "verb_instr-003", "text": "Kto kieruje tą {0}?", "translation": "Кто руководит этой фирмой?", "verified": false, "source": "llm",
+   "slots": [{"answer": "firmą", "lemma": "firma", "case": "N", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "verb", "word": "kierować"}, "rule": "verb_instr", "exception": false,
+     "distractors": [{"form": "firmę", "case": "B", "number": "sg"}, {"form": "firmy", "case": "D", "number": "sg"}, {"form": "firmie", "case": "Ms", "number": "sg"}]}]},
+  {"id": "verb_instr-004", "text": "Mój tata zajmuje się {0}.", "translation": "Мой папа занимается садом.", "verified": false, "source": "llm",
+   "slots": [{"answer": "ogrodem", "lemma": "ogród", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun",
+     "trigger": {"type": "verb", "word": "zajmować się"}, "rule": "verb_instr", "exception": false, "tags": ["alternation"],
+     "distractors": [{"form": "ogród", "case": "B", "number": "sg"}, {"form": "ogrodu", "case": "D", "number": "sg"}, {"form": "ogrodzie", "case": "Ms", "number": "sg"}]}]}
+]

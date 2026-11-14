@@ -1,0 +1,18 @@
+[
+  {"id": "prep_po_loc-001", "text": "Idę na siłownię po {0}.", "translation": "После работы я иду в спортзал.", "verified": false, "source": "llm",
+   "slots": [{"answer": "pracy", "lemma": "praca", "case": "Ms", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "prep", "word": "po (после)"}, "rule": "prep_po_loc", "exception": false,
+     "distractors": [{"form": "pracę", "case": "B", "number": "sg"}, {"form": "praca", "case": "M", "number": "sg"}, {"form": "pracą", "case": "N", "number": "sg"}]}]},
+  {"id": "prep_po_loc-002", "text": "Lubię spacerować po {0}.", "translation": "Я люблю гулять по парку.", "verified": false, "source": "llm",
+   "slots": [{"answer": "parku", "lemma": "park", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun",
+     "trigger": {"type": "prep", "word": "po (по)"}, "rule": "prep_po_loc", "exception": false,
+     "distractors": [{"form": "park", "case": "B", "number": "sg"}, {"form": "parkiem", "case": "N", "number": "sg"}, {"form": "parki", "case": "M", "number": "pl"}]}]},
+  {"id": "prep_po_loc-003", "text": "Spotkajmy się po {0}.", "translation": "Давай встретимся после урока.", "verified": false, "source": "llm",
+   "slots": [{"answer": "lekcji", "lemma": "lekcja", "case": "Ms", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "prep", "word": "po (после)"}, "rule": "prep_po_loc", "exception": false,
+     "distractors": [{"form": "lekcję", "case": "B", "number": "sg"}, {"form": "lekcja", "case": "M", "number": "sg"}, {"form": "lekcją", "case": "N", "number": "sg"}]}]},
+  {"id": "prep_po_loc-004", "text": "Turyści chodzą po {0}.", "translation": "Туристы ходят по городу.", "verified": false, "source": "llm",
+   "slots": [{"answer": "mieście", "lemma": "miasto", "case": "Ms", "number": "sg", "gender": "n", "pos": "noun",
+     "trigger": {"type": "prep", "word": "po (по)"}, "rule": "prep_po_loc", "exception": false, "tags": ["alternation"],
+     "distractors": [{"form": "miasto", "case": "B", "number": "sg"}, {"form": "miasta", "case": "D", "number": "sg"}, {"form": "miastem", "case": "N", "number": "sg"}]}]}
+]

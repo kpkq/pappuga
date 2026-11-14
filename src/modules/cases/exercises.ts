@@ -1,7 +1,7 @@
 import type { AttemptDraft } from '../../core/session/useSession';
 import type { Tag } from '../../core/types';
 import { slotTags } from './tags';
-import type { Case, GNumber, Sentence, Slot } from './types';
+import type { Case, FormVariant, GNumber, Sentence, Slot } from './types';
 
 export type CasesMode = 'choose-form' | 'choose-case';
 export const CASES_MODES: { id: CasesMode | 'mixed'; title: string; hint: string }[] = [
@@ -30,6 +30,7 @@ export interface FormOption {
   form: string;
   case: Case;
   number: GNumber;
+  variant?: FormVariant;
   correct: boolean;
 }
 

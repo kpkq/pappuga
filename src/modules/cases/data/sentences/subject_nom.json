@@ -1,0 +1,20 @@
+[
+  {"id": "subject_nom-001", "text": "Na przystanku czekają {0}.", "translation": "На остановке ждут люди.", "verified": false, "source": "llm",
+   "slots": [{"answer": "ludzie", "lemma": "człowiek", "case": "M", "number": "pl", "gender": "m-pers", "pos": "noun",
+     "trigger": {"type": "none", "word": ""}, "rule": "subject_nom", "exception": true,
+     "exceptionNote": "człowiek → мн. ч. ludzie (другой корень): ludzie, ludzi, ludziom, ludźmi, o ludziach",
+     "distractors": [{"form": "ludzi", "case": "D", "number": "pl"}, {"form": "ludźmi", "case": "N", "number": "pl"}, {"form": "człowiek", "case": "M", "number": "sg"}]}]},
+  {"id": "subject_nom-002", "text": "W tym domu mieszkają moi {0}.", "translation": "В этом доме живут мои братья.", "verified": false, "source": "llm",
+   "slots": [{"answer": "bracia", "lemma": "brat", "case": "M", "number": "pl", "gender": "m-pers", "pos": "noun",
+     "trigger": {"type": "none", "word": ""}, "rule": "subject_nom", "exception": true,
+     "exceptionNote": "brat, мн. ч.: bracia, braci, braciom, braćmi, o braciach",
+     "distractors": [{"form": "braci", "case": "D", "number": "pl"}, {"form": "braćmi", "case": "N", "number": "pl"}, {"form": "brata", "case": "D", "number": "sg"}]}]},
+  {"id": "subject_nom-003", "text": "Wczoraj przyszła do nas {0}.", "translation": "Вчера к нам пришла соседка.", "verified": false, "source": "llm",
+   "slots": [{"answer": "sąsiadka", "lemma": "sąsiadka", "case": "M", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "none", "word": ""}, "rule": "subject_nom", "exception": false,
+     "distractors": [{"form": "sąsiadkę", "case": "B", "number": "sg"}, {"form": "sąsiadki", "case": "D", "number": "sg"}, {"form": "sąsiadką", "case": "N", "number": "sg"}]}]},
+  {"id": "subject_nom-004", "text": "Na stole leżą {0}.", "translation": "На столе лежат ключи.", "verified": false, "source": "llm",
+   "slots": [{"answer": "klucze", "lemma": "klucz", "case": "M", "number": "pl", "gender": "m-inan", "pos": "noun",
+     "trigger": {"type": "none", "word": ""}, "rule": "subject_nom", "exception": false,
+     "distractors": [{"form": "kluczy", "case": "D", "number": "pl"}, {"form": "kluczami", "case": "N", "number": "pl"}, {"form": "klucz", "case": "M", "number": "sg"}]}]}
+]

@@ -1,0 +1,18 @@
+[
+  {"id": "prep_dat-001", "text": "Dzięki {0} zdałem egzamin.", "translation": "Благодаря другу я сдал экзамен.", "verified": false, "source": "llm",
+   "slots": [{"answer": "przyjacielowi", "lemma": "przyjaciel", "case": "C", "number": "sg", "gender": "m-pers", "pos": "noun",
+     "trigger": {"type": "prep", "word": "dzięki"}, "rule": "prep_dat", "exception": false,
+     "distractors": [{"form": "przyjaciela", "case": "D", "number": "sg"}, {"form": "przyjacielem", "case": "N", "number": "sg"}, {"form": "przyjaciel", "case": "M", "number": "sg"}]}]},
+  {"id": "prep_dat-002", "text": "Wszyscy byli przeciwko temu {0}.", "translation": "Все были против этой идеи.", "verified": false, "source": "llm",
+   "slots": [{"answer": "pomysłowi", "lemma": "pomysł", "case": "C", "number": "sg", "gender": "m-inan", "pos": "noun",
+     "trigger": {"type": "prep", "word": "przeciwko"}, "rule": "prep_dat", "exception": false,
+     "distractors": [{"form": "pomysłu", "case": "D", "number": "sg"}, {"form": "pomysł", "case": "M", "number": "sg"}, {"form": "pomyśle", "case": "Ms", "number": "sg"}]}]},
+  {"id": "prep_dat-003", "text": "Zrobiłem to wbrew {0}.", "translation": "Я сделал это вопреки родителям.", "verified": false, "source": "llm",
+   "slots": [{"answer": "rodzicom", "lemma": "rodzic", "case": "C", "number": "pl", "gender": "m-pers", "pos": "noun",
+     "trigger": {"type": "prep", "word": "wbrew"}, "rule": "prep_dat", "exception": false,
+     "distractors": [{"form": "rodziców", "case": "D", "number": "pl"}, {"form": "rodzicami", "case": "N", "number": "pl"}, {"form": "rodzice", "case": "M", "number": "pl"}]}]},
+  {"id": "prep_dat-004", "text": "Dzięki {0} wszystko się udało.", "translation": "Благодаря маме всё получилось.", "verified": false, "source": "llm",
+   "slots": [{"answer": "mamie", "lemma": "mama", "case": "C", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "prep", "word": "dzięki"}, "rule": "prep_dat", "exception": false,
+     "distractors": [{"form": "mamy", "case": "D", "number": "sg"}, {"form": "mamę", "case": "B", "number": "sg"}, {"form": "mamą", "case": "N", "number": "sg"}]}]}
+]

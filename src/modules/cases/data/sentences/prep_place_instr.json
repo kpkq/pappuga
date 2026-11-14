@@ -1,0 +1,18 @@
+[
+  {"id": "prep_place_instr-001", "text": "Kot śpi pod {0}.", "translation": "Кот спит под кроватью.", "verified": false, "source": "llm",
+   "slots": [{"answer": "łóżkiem", "lemma": "łóżko", "case": "N", "number": "sg", "gender": "n", "pos": "noun",
+     "trigger": {"type": "prep", "word": "pod (где?)"}, "rule": "prep_place_instr", "exception": false,
+     "distractors": [{"form": "łóżko", "case": "B", "number": "sg"}, {"form": "łóżka", "case": "D", "number": "sg"}, {"form": "łóżku", "case": "Ms", "number": "sg"}]}]},
+  {"id": "prep_place_instr-002", "text": "Czekam na ciebie przed {0}.", "translation": "Я жду тебя перед кинотеатром.", "verified": false, "source": "llm",
+   "slots": [{"answer": "kinem", "lemma": "kino", "case": "N", "number": "sg", "gender": "n", "pos": "noun",
+     "trigger": {"type": "prep", "word": "przed"}, "rule": "prep_place_instr", "exception": false,
+     "distractors": [{"form": "kino", "case": "B", "number": "sg"}, {"form": "kina", "case": "D", "number": "sg"}, {"form": "kinie", "case": "Ms", "number": "sg"}]}]},
+  {"id": "prep_place_instr-003", "text": "Lampa wisi nad {0}.", "translation": "Лампа висит над столом.", "verified": false, "source": "llm",
+   "slots": [{"answer": "stołem", "lemma": "stół", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun",
+     "trigger": {"type": "prep", "word": "nad"}, "rule": "prep_place_instr", "exception": false, "tags": ["alternation"],
+     "distractors": [{"form": "stół", "case": "B", "number": "sg"}, {"form": "stołu", "case": "D", "number": "sg"}, {"form": "stole", "case": "Ms", "number": "sg"}]}]},
+  {"id": "prep_place_instr-004", "text": "Siedziałem między mamą a {0}.", "translation": "Я сидел между мамой и папой.", "verified": false, "source": "llm",
+   "slots": [{"answer": "tatą", "lemma": "tata", "case": "N", "number": "sg", "gender": "m-pers", "pos": "noun",
+     "trigger": {"type": "prep", "word": "między"}, "rule": "prep_place_instr", "exception": false,
+     "distractors": [{"form": "tatę", "case": "B", "number": "sg"}, {"form": "taty", "case": "D", "number": "sg"}, {"form": "tacie", "case": "C", "number": "sg"}]}]}
+]

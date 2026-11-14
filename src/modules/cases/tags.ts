@@ -10,10 +10,10 @@ export function slotTags(slot: Slot): Tag[] {
     `gender:${slot.gender}`,
     `pos:${slot.pos}`,
     `trigger:${slot.trigger.type}`,
-    `trigger-word:${slot.trigger.word}`,
     `rule:${slot.rule}`,
     `lemma:${slot.lemma}`,
   ];
+  if (slot.trigger.word) tags.push(`trigger-word:${slot.trigger.word}`);
   if (slot.exception) tags.push('exception');
   if (slot.tags) tags.push(...slot.tags);
   return tags;

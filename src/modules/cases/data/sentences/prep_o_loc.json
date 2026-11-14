@@ -1,0 +1,18 @@
+[
+  {"id": "prep_o_loc-001", "text": "Rozmawiamy o {0}.", "translation": "Мы разговариваем о работе.", "verified": false, "source": "llm",
+   "slots": [{"answer": "pracy", "lemma": "praca", "case": "Ms", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "prep", "word": "o (о чём?)"}, "rule": "prep_o_loc", "exception": false,
+     "distractors": [{"form": "pracę", "case": "B", "number": "sg"}, {"form": "praca", "case": "M", "number": "sg"}, {"form": "pracą", "case": "N", "number": "sg"}]}]},
+  {"id": "prep_o_loc-002", "text": "Często myślę o {0}.", "translation": "Я часто думаю о маме.", "verified": false, "source": "llm",
+   "slots": [{"answer": "mamie", "lemma": "mama", "case": "Ms", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "prep", "word": "o (о ком?)"}, "rule": "prep_o_loc", "exception": false,
+     "distractors": [{"form": "mamę", "case": "B", "number": "sg"}, {"form": "mamy", "case": "D", "number": "sg"}, {"form": "mamą", "case": "N", "number": "sg"}]}]},
+  {"id": "prep_o_loc-003", "text": "Opowiedz mi o swoim {0}.", "translation": "Расскажи мне о своём брате.", "verified": false, "source": "llm",
+   "slots": [{"answer": "bracie", "lemma": "brat", "case": "Ms", "number": "sg", "gender": "m-pers", "pos": "noun",
+     "trigger": {"type": "prep", "word": "o (о ком?)"}, "rule": "prep_o_loc", "exception": false, "tags": ["alternation"],
+     "distractors": [{"form": "brata", "case": "B", "number": "sg"}, {"form": "bratem", "case": "N", "number": "sg"}, {"form": "bratu", "case": "C", "number": "sg"}]}]},
+  {"id": "prep_o_loc-004", "text": "Czytałem artykuł o {0}.", "translation": "Я читал статью о Польше.", "verified": false, "source": "llm",
+   "slots": [{"answer": "Polsce", "lemma": "Polska", "case": "Ms", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "prep", "word": "o (о чём?)"}, "rule": "prep_o_loc", "exception": false, "tags": ["alternation"],
+     "distractors": [{"form": "Polskę", "case": "B", "number": "sg"}, {"form": "Polski", "case": "D", "number": "sg"}, {"form": "Polską", "case": "N", "number": "sg"}]}]}
+]

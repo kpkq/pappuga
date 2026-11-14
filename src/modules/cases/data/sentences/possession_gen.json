@@ -1,0 +1,19 @@
+[
+  {"id": "possession_gen-001", "text": "To jest samochód {0}.", "translation": "Это машина брата.", "verified": false, "source": "llm",
+   "slots": [{"answer": "brata", "lemma": "brat", "case": "D", "number": "sg", "gender": "m-pers", "pos": "noun",
+     "trigger": {"type": "construction", "word": "samochód"}, "rule": "possession_gen", "exception": false,
+     "distractors": [{"form": "brat", "case": "M", "number": "sg"}, {"form": "bratu", "case": "C", "number": "sg"}, {"form": "bratem", "case": "N", "number": "sg"}]}]},
+  {"id": "possession_gen-002", "text": "Gdzie jest pokój twojej {0}?", "translation": "Где комната твоей сестры?", "verified": false, "source": "llm",
+   "slots": [{"answer": "siostry", "lemma": "siostra", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "construction", "word": "pokój"}, "rule": "possession_gen", "exception": false,
+     "distractors": [{"form": "siostra", "case": "M", "number": "sg"}, {"form": "siostrę", "case": "B", "number": "sg"}, {"form": "siostrą", "case": "N", "number": "sg"}]}]},
+  {"id": "possession_gen-003", "text": "Lubię zapach {0}.", "translation": "Я люблю запах кофе.", "verified": false, "source": "llm",
+   "slots": [{"answer": "kawy", "lemma": "kawa", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "construction", "word": "zapach"}, "rule": "possession_gen", "exception": false,
+     "distractors": [{"form": "kawa", "case": "M", "number": "sg"}, {"form": "kawę", "case": "B", "number": "sg"}, {"form": "kawą", "case": "N", "number": "sg"}]}]},
+  {"id": "possession_gen-004", "text": "To są zabawki naszych {0}.", "translation": "Это игрушки наших детей.", "verified": false, "source": "llm",
+   "slots": [{"answer": "dzieci", "lemma": "dziecko", "case": "D", "number": "pl", "gender": "n", "pos": "noun",
+     "trigger": {"type": "construction", "word": "zabawki"}, "rule": "possession_gen", "exception": true,
+     "exceptionNote": "dziecko, мн. ч.: dzieci, dzieci, dzieciom, dziećmi, o dzieciach (M и D мн. ч. совпадают)",
+     "distractors": [{"form": "dzieciom", "case": "C", "number": "pl"}, {"form": "dziećmi", "case": "N", "number": "pl"}, {"form": "dziecka", "case": "D", "number": "sg"}]}]}
+]

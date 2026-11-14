@@ -1,0 +1,19 @@
+[
+  {"id": "time_acc-001", "text": "Pracowałem cały {0}.", "translation": "Я работал весь день.", "verified": false, "source": "llm",
+   "slots": [{"answer": "dzień", "lemma": "dzień", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun",
+     "trigger": {"type": "construction", "word": "cały"}, "rule": "time_acc", "exception": true,
+     "exceptionNote": "dzień — беглое -ie-: dnia, dniowi, dniem, o dniu; мн. ч. dni (реже dnie)",
+     "distractors": [{"form": "dnia", "case": "D", "number": "sg"}, {"form": "dniem", "case": "N", "number": "sg"}, {"form": "dni", "case": "M", "number": "pl"}]}]},
+  {"id": "time_acc-002", "text": "Każdą {0} gram w tenisa.", "translation": "Каждую субботу я играю в теннис.", "verified": false, "source": "llm",
+   "slots": [{"answer": "sobotę", "lemma": "sobota", "case": "B", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "construction", "word": "każdą"}, "rule": "time_acc", "exception": false,
+     "distractors": [{"form": "soboty", "case": "D", "number": "sg"}, {"form": "sobotą", "case": "N", "number": "sg"}, {"form": "sobota", "case": "M", "number": "sg"}]}]},
+  {"id": "time_acc-003", "text": "Czekaliśmy całą {0}.", "translation": "Мы ждали целый час.", "verified": false, "source": "llm",
+   "slots": [{"answer": "godzinę", "lemma": "godzina", "case": "B", "number": "sg", "gender": "f", "pos": "noun",
+     "trigger": {"type": "construction", "word": "całą"}, "rule": "time_acc", "exception": false,
+     "distractors": [{"form": "godziny", "case": "D", "number": "sg"}, {"form": "godziną", "case": "N", "number": "sg"}, {"form": "godzina", "case": "M", "number": "sg"}]}]},
+  {"id": "time_acc-004", "text": "Mieszkałem w Krakowie jeden {0}.", "translation": "Я прожил в Кракове один год.", "verified": false, "source": "llm",
+   "slots": [{"answer": "rok", "lemma": "rok", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun",
+     "trigger": {"type": "construction", "word": "jeden"}, "rule": "time_acc", "exception": false,
+     "distractors": [{"form": "roku", "case": "D", "number": "sg"}, {"form": "rokiem", "case": "N", "number": "sg"}, {"form": "lata", "case": "M", "number": "pl"}]}]}
+]
