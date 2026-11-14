@@ -171,5 +171,17 @@
              "pl": {"M": "goście", "D": "gości", "C": "gościom", "B": "gości", "N": "gośćmi", "Ms": "gościach", "W": "goście"}}},
   {"lemma": "ojciec", "translation": "отец", "pos": "noun", "gender": "m-pers", "exception": true, "exceptionNote": "ojciec → основа ojc-: ojca, ojcu (Celownik на -u); звательный ojcze; мн. ч. ojcowie",
    "forms": {"sg": {"M": "ojciec", "D": "ojca", "C": "ojcu", "B": "ojca", "N": "ojcem", "Ms": "ojcu", "W": "ojcze"},
-             "pl": {"M": "ojcowie", "D": "ojców", "C": "ojcom", "B": "ojców", "N": "ojcami", "Ms": "ojcach", "W": "ojcowie"}}}
+             "pl": {"M": "ojcowie", "D": "ojców", "C": "ojcom", "B": "ojców", "N": "ojcami", "Ms": "ojcach", "W": "ojcowie"}}},
+  {"lemma": "lekcja", "translation": "урок", "pos": "noun", "gender": "f", "exception": false,
+   "forms": {"sg": {"M": "lekcja", "D": "lekcji", "C": "lekcji", "B": "lekcję", "N": "lekcją", "Ms": "lekcji", "W": "lekcjo"},
+             "pl": {"M": "lekcje", "D": "lekcji", "C": "lekcjom", "B": "lekcje", "N": "lekcjami", "Ms": "lekcjach", "W": "lekcje"}}},
+  {"lemma": "historia", "translation": "история", "pos": "noun", "gender": "f", "exception": false,
+   "forms": {"sg": {"M": "historia", "D": "historii", "C": "historii", "B": "historię", "N": "historią", "Ms": "historii", "W": "historio"},
+             "pl": {"M": "historie", "D": "historii", "C": "historiom", "B": "historie", "N": "historiami", "Ms": "historiach", "W": "historie"}}},
+  {"lemma": "kuchnia", "translation": "кухня", "pos": "noun", "gender": "f", "exception": false,
+   "forms": {"sg": {"M": "kuchnia", "D": "kuchni", "C": "kuchni", "B": "kuchnię", "N": "kuchnią", "Ms": "kuchni", "W": "kuchnio"},
+             "pl": {"M": "kuchnie", "D": "kuchni", "C": "kuchniom", "B": "kuchnie", "N": "kuchniami", "Ms": "kuchniach", "W": "kuchnie"}}},
+  {"lemma": "miłość", "translation": "любовь", "pos": "noun", "gender": "f", "exception": false,
+   "forms": {"sg": {"M": "miłość", "D": "miłości", "C": "miłości", "B": "miłość", "N": "miłością", "Ms": "miłości", "W": "miłości"},
+             "pl": {"M": "miłości", "D": "miłości", "C": "miłościom", "B": "miłości", "N": "miłościami", "Ms": "miłościach", "W": "miłości"}}}
 ]
