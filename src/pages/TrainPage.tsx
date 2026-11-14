@@ -1,8 +1,81 @@
+import { useCallback, useState } from 'react';
+import type { Attempt } from '../core/types';
+import { sentences } from '../modules/cases/data';
+import {
+  buildExercises,
+  DEFAULT_SETTINGS,
+  rebuildExercises,
+  type CasesExercise,
+  type SessionSettings,
+} from '../modules/cases/exercises';
+import { Session } from '../modules/cases/ui/Session';
+import { SetupForm } from '../modules/cases/ui/SetupForm';
+import { Summary } from '../modules/cases/ui/Summary';
+
+const SETTINGS_KEY = 'plapp.cases.settings';
+
+function loadSettings(): SessionSettings {
+  try {
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    if (raw) return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+  } catch {
+    /* хранилище недоступно — берём настройки по умолчанию */
+  }
+  return DEFAULT_SETTINGS;
+}
+
+function saveSettings(s: SessionSettings) {
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
+  } catch {
+    /* не критично */
+  }
+}
+
+type Phase =
+  | { name: 'setup' }
+  | { name: 'session'; exercises: CasesExercise[]; run: number }
+  | { name: 'summary'; exercises: CasesExercise[]; attempts: Attempt[] };
+
 export default function TrainPage() {
-  return (
-    <div>
-      <h1 className="text-2xl font-bold">Тренировка</h1>
-      <p className="mt-2 text-slate-500">Режимы «Выбери форму» и «Определи падеж» появятся на этапе 2.</p>
-    </div>
-  );
+  const [settings, setSettings] = useState<SessionSettings>(loadSettings);
+  const [phase, setPhase] = useState<Phase>({ name: 'setup' });
+
+  const startWith = useCallback((exercises: CasesExercise[]) => {
+    setPhase({ name: 'session', exercises, run: Date.now() });
+  }, []);
+
+  const start = () => {
+    saveSettings(settings);
+    startWith(buildExercises(sentences, settings));
+  };
+
+  const finish = useCallback((attempts: Attempt[]) => {
+    setPhase((p) => (p.name === 'session' ? { name: 'summary', exercises: p.exercises, attempts } : p));
+  }, []);
+
+  if (phase.name === 'session') {
+    return (
+      <Session
+        key={phase.run}
+        exercises={phase.exercises}
+        onFinish={finish}
+        onQuit={() => setPhase({ name: 'setup' })}
+      />
+    );
+  }
+
+  if (phase.name === 'summary') {
+    return (
+      <Summary
+        exercises={phase.exercises}
+        attempts={phase.attempts}
+        onRepeatMistakes={(exs) => startWith(rebuildExercises(exs))}
+        onAgain={start}
+        onSetup={() => setPhase({ name: 'setup' })}
+      />
+    );
+  }
+
+  return <SetupForm settings={settings} onChange={setSettings} onStart={start} />;
 }
