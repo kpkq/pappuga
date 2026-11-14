@@ -80,7 +80,10 @@ export function TypedFeedback({
         )}
       </div>
 
-      <button onClick={onNext} className="rounded-lg bg-slate-900 px-5 py-2.5 font-medium text-white hover:bg-slate-700">
+      <button
+        onClick={onNext}
+        className="hidden rounded-lg bg-slate-900 px-5 py-2.5 font-medium text-white hover:bg-slate-700 sm:inline-block"
+      >
         Дальше <span className="ml-1 text-xs text-slate-400">Enter</span>
       </button>
     </div>

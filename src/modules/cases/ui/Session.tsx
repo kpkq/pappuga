@@ -43,6 +43,11 @@ export function Session({
     return () => window.removeEventListener('keydown', onKey);
   }, [current, next]);
 
+  // новый вопрос — к началу страницы (на телефоне после длинной обратной связи ты внизу)
+  useEffect(() => {
+    if (s.index > 0) window.scrollTo({ top: 0 });
+  }, [s.index]);
+
   const ex = s.item;
   if (!ex) return null;
   const correctSoFar = attempts.filter((a) => a.correct).length;
@@ -82,6 +87,23 @@ export function Session({
         ) : (
           <TypedFeedback ex={ex} attempt={current} onNext={next} />
         ))}
+
+      {/* Телефон: «Дальше» закреплена внизу экрана, над панелью браузера и «чёлкой» снизу */}
+      {current && (
+        <>
+          <div className="h-20 sm:hidden" aria-hidden="true" />
+          <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:hidden">
+            <button
+              onClick={next}
+              className={`w-full rounded-xl py-3.5 text-lg font-semibold text-white ${
+                current.correct ? 'bg-brand-600 active:bg-brand-700' : 'bg-slate-900 active:bg-slate-700'
+              }`}
+            >
+              Дальше →
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 }
