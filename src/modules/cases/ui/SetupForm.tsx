@@ -50,11 +50,29 @@ export function SetupForm({
   const poolCount = (p: PoolChoice) => countAvailable(bank, { ...eff, pool: p }, states);
   const sentenceMode = eff.modes.some(isSentenceMode);
   const skills = [...new Set(eff.modes.map(skillOfMode))];
-  const allSelected = ALL_MODES.every((m) => settings.modes.includes(m));
+  const allSelected = !settings.twoPhase && ALL_MODES.every((m) => settings.modes.includes(m));
+  // «Две фазы» — взаимоисключающий режим: выбор другого режима его снимает, и наоборот
   const toggleMode = (m: CasesMode) => {
+    if (settings.twoPhase) return set({ twoPhase: false, modes: [m] });
     const next = toggle(settings.modes, m);
     if (next.length) set({ modes: ALL_MODES.filter((x) => next.includes(x)) }); // хотя бы один режим
   };
+  const modeCards = [
+    ...CASES_MODES.map((m) => ({
+      id: m.id as string,
+      title: m.title,
+      hint: m.hint,
+      on: !settings.twoPhase && settings.modes.includes(m.id),
+      onClick: () => toggleMode(m.id),
+    })),
+    {
+      id: 'two-phase',
+      title: 'Две фазы',
+      hint: 'Сначала выбери форму, потом впиши сам — те же предложения',
+      on: settings.twoPhase,
+      onClick: () => set({ twoPhase: !settings.twoPhase }),
+    },
+  ];
 
   // Правила с заданиями, подходящие под выбранные падежи, сгруппированные по основному падежу
   const ruleGroups = useMemo(() => {
@@ -74,52 +92,27 @@ export function SetupForm({
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Новый подход</h1>
 
-      <button
-        role="switch"
-        aria-checked={settings.twoPhase}
-        onClick={() => set({ twoPhase: !settings.twoPhase })}
-        className={`flex w-full items-center gap-4 rounded-xl border p-4 text-left transition ${
-          settings.twoPhase ? 'border-brand-600 bg-brand-50' : 'border-slate-200 bg-white hover:border-slate-300'
-        }`}
-      >
-        <span
-          className={`relative h-6 w-11 shrink-0 rounded-full transition ${settings.twoPhase ? 'bg-brand-600' : 'bg-slate-300'}`}
-        >
-          <span
-            className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-all ${
-              settings.twoPhase ? 'left-[1.375rem]' : 'left-0.5'
-            }`}
-          />
-        </span>
-        <span>
-          <span className="block font-medium">Закрепление в две фазы</span>
-          <span className="block text-sm text-slate-500">
-            Сначала выбираешь форму из вариантов, потом вписываешь сам — для тех же предложений
-          </span>
-        </span>
-      </button>
-
-      <section className={`space-y-2 ${settings.twoPhase ? 'pointer-events-none opacity-40' : ''}`}>
+      <section className="space-y-2">
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="text-sm font-medium text-slate-500">
-            Режимы <span className="font-normal">(можно несколько — будут вперемешку)</span>
+            Режимы <span className="font-normal">(можно несколько — будут вперемешку; «Две фазы» — отдельно)</span>
           </h2>
           <button
-            onClick={() => set({ modes: allSelected ? ['choose-form'] : ALL_MODES })}
+            onClick={() => set({ twoPhase: false, modes: allSelected ? ['choose-form'] : ALL_MODES })}
             className="text-sm text-brand-700 hover:underline"
           >
             {allSelected ? 'Сбросить' : 'Все режимы'}
           </button>
         </div>
         <div className="grid gap-2 sm:grid-cols-3">
-          {CASES_MODES.map((m) => {
-            const on = settings.modes.includes(m.id);
+          {modeCards.map((m) => {
+            const on = m.on;
             return (
               <button
                 key={m.id}
                 role="checkbox"
                 aria-checked={on}
-                onClick={() => toggleMode(m.id)}
+                onClick={m.onClick}
                 className={`flex gap-3 rounded-lg border p-3 text-left transition ${
                   on ? 'border-brand-600 bg-brand-50' : 'border-slate-200 bg-white hover:border-slate-300'
                 }`}

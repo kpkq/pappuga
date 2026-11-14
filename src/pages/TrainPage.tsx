@@ -72,6 +72,7 @@ export default function TrainPage() {
     if (!preset) return loaded;
     // правила работают только в режимах с предложениями — если таких не выбрано, берём «Выбери форму»
     const modes = preset.rules?.length && !loaded.modes.some(isSentenceMode) ? ['choose-form' as const] : loaded.modes;
+    // пресет «Тренировать это» сбрасывает фильтры; «Две фазы» остаётся, только если пресет её не отключает
     return { ...loaded, modes, cases: [], rules: [], onlyExceptions: false, onlyPronouns: false, ...preset };
   });
   // Незаконченный подход продолжаем сразу, если не пришли с пресетом (тогда — предложим на экране настройки)

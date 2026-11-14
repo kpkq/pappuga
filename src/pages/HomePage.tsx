@@ -15,6 +15,7 @@ const MODE_EMOJI: Record<string, string> = {
   'find-error': '🔍',
   decline: '📋',
   pronouns: '👥',
+  'two-phase': '🔁',
 };
 
 export default function HomePage() {
@@ -120,11 +121,19 @@ export default function HomePage() {
       <section className="space-y-3">
         <h2 className="font-semibold">Режимы</h2>
         <div className="grid gap-3 sm:grid-cols-3">
-          {CASES_MODES.map((m) => (
+          {[
+            ...CASES_MODES.map((m) => ({ ...m, preset: { modes: [m.id], twoPhase: false } })),
+            {
+              id: 'two-phase',
+              title: 'Две фазы',
+              hint: 'Сначала выбери форму, потом впиши сам — те же предложения',
+              preset: { twoPhase: true },
+            },
+          ].map((m) => (
             <Link
               key={m.id}
               to="/train"
-              state={{ preset: { modes: [m.id] } }}
+              state={{ preset: m.preset }}
               className="group rounded-xl border border-slate-200 bg-white p-4 transition hover:border-brand-500 hover:shadow-sm"
             >
               <div className="text-2xl">{MODE_EMOJI[m.id]}</div>
