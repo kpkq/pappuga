@@ -6,6 +6,7 @@ import {
   countAvailable,
   type CasesMode,
   isSentenceMode,
+  NUMBER_FILTERS,
   POOL_CHOICES,
   poolCounts,
   type PoolChoice,
@@ -232,6 +233,24 @@ export function SetupForm({
             Только местоимения
           </label>
         )}
+        <div className="flex items-center gap-2" role="radiogroup" aria-label="Число">
+          <span className="text-slate-500">Число:</span>
+          <div className="inline-flex overflow-hidden rounded-lg border border-slate-300">
+            {NUMBER_FILTERS.map((f) => (
+              <button
+                key={f.id}
+                role="radio"
+                aria-checked={settings.number === f.id}
+                onClick={() => set({ number: f.id })}
+                className={`px-3 py-1 transition ${
+                  settings.number === f.id ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                {f.title}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="flex items-center gap-4 border-t border-slate-200 pt-6">

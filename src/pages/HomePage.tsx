@@ -36,7 +36,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden rounded-2xl bg-brand-700 px-6 py-8 text-white sm:px-10">
         {/* декоративные «перья» */}
         <div className="pointer-events-none absolute -right-10 -top-10 size-48 rounded-full bg-brand-500/40" />
-        <div className="pointer-events-none absolute -bottom-16 right-24 size-40 rounded-full bg-beak-400/25" />
+        <div className="pointer-events-none absolute -bottom-16 right-24 size-40 rounded-full bg-white/10" />
 
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
           <div className="relative shrink-0 self-start">
@@ -57,7 +57,7 @@ export default function HomePage() {
             </p>
             <Link
               to="/train"
-              className="inline-block rounded-lg bg-beak-400 px-5 py-3 font-semibold text-slate-900 shadow hover:bg-beak-300"
+              className="inline-block rounded-lg bg-white px-5 py-3 font-semibold text-brand-700 shadow hover:bg-brand-50"
             >
               Начать тренировку →
             </Link>

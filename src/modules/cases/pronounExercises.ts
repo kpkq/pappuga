@@ -48,10 +48,14 @@ export function acceptedPronounForms(p: Pronoun, c: Case, context: PronounContex
 }
 
 /** Все задания: падеж × контекст (без предлога / после предлога). Mianownik не спрашиваем. */
-export function candidatePronounPrompts(pronouns: Pronoun[], s: Pick<SessionSettings, 'cases'>): PronounPrompt[] {
+export function candidatePronounPrompts(
+  pronouns: Pronoun[],
+  s: Pick<SessionSettings, 'cases'> & { number?: SessionSettings['number'] },
+): PronounPrompt[] {
   const out: PronounPrompt[] = [];
   for (const pronoun of pronouns)
     for (const c of CASES) {
+      if (s.number && s.number !== 'all' && pronoun.number !== s.number) continue;
       if (c === 'M' || c === 'W') continue;
       if (s.cases.length && !s.cases.includes(c)) continue;
       for (const context of ['plain', 'prep'] as const)

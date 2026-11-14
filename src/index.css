@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
-/* Pappuga: фирменные цвета попугая. brand — оперение (бирюзово-зелёный, не путается
-   с зелёным «верно»), beak — клюв (жёлто-оранжевый), crest — хохолок (красный). */
+/* Pappuga: польские цвета. brand — красный флага (#DC143C) на белом, crest — тёмно-красный
+   хохолок, beak — жёлто-оранжевый клюв и маркер «app» в логотипе.
+   Зелёный (emerald) зарезервирован для «верно», розовый (rose) — для «неверно». */
 @theme {
-  --color-brand-50: #effcf8;
-  --color-brand-100: #d2f5ea;
-  --color-brand-200: #a6e9d6;
-  --color-brand-500: #14a383;
-  --color-brand-600: #0b8a6e;
-  --color-brand-700: #0a6f5a;
-  --color-brand-800: #0b5849;
-  --color-beak-300: #fcd34d;
+  --color-brand-50: #fff1f3;
+  --color-brand-100: #ffe1e5;
+  --color-brand-200: #ffc4cc;
+  --color-brand-500: #e8203f;
+  --color-brand-600: #dc143c;
+  --color-brand-700: #b80f31;
+  --color-brand-800: #930d2a;
+  --color-beak-300: #fde68a;
   --color-beak-400: #fbbf24;
   --color-beak-500: #f59e0b;
-  --color-crest-500: #ef4444;
+  --color-crest-500: #8f0b25;
 }
 
 body {

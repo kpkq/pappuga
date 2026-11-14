@@ -107,6 +107,21 @@ describe('несколько режимов', () => {
   });
 });
 
+describe('фильтр по числу', () => {
+  it('ед. / мн. работает во всех режимах', () => {
+    const pl = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ALL_MODES, number: 'pl', count: 40 });
+    expect(pl.length).toBeGreaterThan(0);
+    for (const e of pl) {
+      const n = isSentenceExercise(e) ? e.slot.number : e.mode === 'decline' ? e.number : e.pronoun.number;
+      expect(n).toBe('pl');
+    }
+    const all = countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['decline'] });
+    const sg = countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['decline'], number: 'sg' });
+    const plN = countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['decline'], number: 'pl' });
+    expect(sg + plN).toBe(all);
+  });
+});
+
 describe('«Найди ошибку»', () => {
   const [ex] = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ['find-error'], count: 1 }) as FindErrorExercise[];
 

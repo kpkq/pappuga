@@ -2,7 +2,7 @@ import type { PoolCounts } from '../exercises';
 
 /**
  * Полоска прогресса по статусам. Цвета — один оттенок бренда от светлого (изучается)
- * к тёмному (выучено) + отдельно ошибки; подписи всегда текстом, не только цветом.
+ * к тёмному (выучено) + ошибки оранжевым (не путать с красным бренда); подписи всегда текстом.
  */
 export function ProgressBar({ counts }: { counts: PoolCounts }) {
   const { total } = counts;
@@ -15,7 +15,7 @@ export function ProgressBar({ counts }: { counts: PoolCounts }) {
   const items = [
     { n: known, label: 'выучено', cls: 'bg-brand-700' },
     { n: learning, label: 'изучается', cls: 'bg-brand-200' },
-    { n: errors, label: 'ошибки', cls: 'bg-rose-400' },
+    { n: errors, label: 'ошибки', cls: 'bg-beak-500' },
     { n: fresh, label: 'новые', cls: 'bg-slate-200' },
   ];
   return (

@@ -48,7 +48,16 @@ export interface SessionSettings {
   rules: string[]; // пусто = все
   onlyExceptions: boolean;
   onlyPronouns: boolean;
+  /** Число: только ед., только мн. или все */
+  number: NumberFilter;
 }
+
+export type NumberFilter = 'all' | GNumber;
+export const NUMBER_FILTERS: { id: NumberFilter; title: string }[] = [
+  { id: 'all', title: 'Все' },
+  { id: 'sg', title: 'Ед. ч.' },
+  { id: 'pl', title: 'Мн. ч.' },
+];
 
 export const DEFAULT_SETTINGS: SessionSettings = {
   modes: ['choose-form'],
@@ -58,6 +67,7 @@ export const DEFAULT_SETTINGS: SessionSettings = {
   rules: [],
   onlyExceptions: false,
   onlyPronouns: false,
+  number: 'all',
 };
 
 export interface ContentBank {
@@ -140,12 +150,13 @@ const newKey = (base: string, rng: Rng) => `${base}#${Math.floor(rng() * 1e9)}`;
 /** Все слоты предложений, подходящие под фильтры. */
 export function candidateSlots(
   sentences: Sentence[],
-  s: Pick<SessionSettings, 'cases' | 'rules' | 'onlyExceptions'> & { onlyPronouns?: boolean },
+  s: Pick<SessionSettings, 'cases' | 'rules' | 'onlyExceptions'> & { onlyPronouns?: boolean; number?: NumberFilter },
 ) {
   const out: { sentence: Sentence; slotIdx: number }[] = [];
   for (const sentence of sentences) {
     sentence.slots.forEach((slot, slotIdx) => {
       if (s.cases.length && !s.cases.includes(slot.case)) return;
+      if (s.number && s.number !== 'all' && slot.number !== s.number) return;
       if (s.rules.length && !s.rules.includes(slot.rule)) return;
       if (s.onlyExceptions && !slot.exception) return;
       if (s.onlyPronouns && slot.pos !== 'pron') return;

@@ -15,13 +15,14 @@ export interface DeclineCell {
  */
 export function candidateCells(
   lexemes: Lexeme[],
-  s: Pick<SessionSettings, 'cases' | 'onlyExceptions'>,
+  s: Pick<SessionSettings, 'cases' | 'onlyExceptions'> & { number?: SessionSettings['number'] },
 ): DeclineCell[] {
   const out: DeclineCell[] = [];
   for (const lexeme of lexemes) {
     if (s.onlyExceptions && !lexeme.exception) continue;
     for (const number of NUMBERS)
       for (const c of CASES) {
+        if (s.number && s.number !== 'all' && number !== s.number) continue;
         if (c === 'M' && number === 'sg') continue;
         if (c === 'W' && number === 'pl') continue;
         if (s.cases.length && !s.cases.includes(c)) continue;
