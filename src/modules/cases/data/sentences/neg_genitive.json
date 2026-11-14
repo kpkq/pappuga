@@ -1,0 +1,69 @@
+[
+  {
+    "id": "neg_genitive-001", "text": "Nie mam {0} w domu.", "translation": "У меня дома нет кота.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "kota", "lemma": "kot", "case": "D", "number": "sg", "gender": "m-anim", "pos": "noun",
+      "trigger": { "type": "negation", "word": "nie mam" }, "rule": "neg_genitive", "exception": false,
+      "distractors": [
+        { "form": "kot", "case": "M", "number": "sg" },
+        { "form": "kotem", "case": "N", "number": "sg" },
+        { "form": "kocie", "case": "Ms", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "neg_genitive-002", "text": "Nie lubię {0} bez cukru.", "translation": "Я не люблю кофе без сахара.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "kawy", "lemma": "kawa", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
+      "trigger": { "type": "negation", "word": "nie lubię" }, "rule": "neg_genitive", "exception": false,
+      "distractors": [
+        { "form": "kawę", "case": "B", "number": "sg" },
+        { "form": "kawą", "case": "N", "number": "sg" },
+        { "form": "kawie", "case": "Ms", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "neg_genitive-003", "text": "Nie znam twoich {0}.", "translation": "Я не знаю твоих друзей.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "przyjaciół", "lemma": "przyjaciel", "case": "D", "number": "pl", "gender": "m-pers", "pos": "noun",
+      "trigger": { "type": "negation", "word": "nie znam" }, "rule": "neg_genitive", "exception": true,
+      "exceptionNote": "przyjaciel, мн. ч.: przyjaciele, przyjaciół, przyjaciołom, przyjaciółmi, o przyjaciołach",
+      "distractors": [
+        { "form": "przyjaciele", "case": "M", "number": "pl" },
+        { "form": "przyjaciołom", "case": "C", "number": "pl" },
+        { "form": "przyjaciółmi", "case": "N", "number": "pl" }
+      ]
+    }]
+  },
+  {
+    "id": "neg_genitive-004", "text": "Dziś nie mamy {0}.", "translation": "Сегодня у нас нет времени.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "czasu", "lemma": "czas", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun",
+      "trigger": { "type": "negation", "word": "nie mamy" }, "rule": "neg_genitive", "exception": false,
+      "distractors": [
+        { "form": "czas", "case": "B", "number": "sg" },
+        { "form": "czasem", "case": "N", "number": "sg" },
+        { "form": "czasie", "case": "Ms", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "neg_genitive-005", "text": "Ona nie ma jeszcze {0}.", "translation": "У неё ещё нет детей.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "dzieci", "lemma": "dziecko", "case": "D", "number": "pl", "gender": "n", "pos": "noun",
+      "trigger": { "type": "negation", "word": "nie ma" }, "rule": "neg_genitive", "exception": true,
+      "exceptionNote": "dziecko, мн. ч.: dzieci, dzieci, dzieciom, dziećmi, o dzieciach (M и D мн. ч. совпадают)",
+      "distractors": [
+        { "form": "dziecka", "case": "D", "number": "sg" },
+        { "form": "dzieciom", "case": "C", "number": "pl" },
+        { "form": "dziećmi", "case": "N", "number": "pl" }
+      ]
+    }]
+  }
+]

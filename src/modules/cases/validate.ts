@@ -1,0 +1,132 @@
+import {
+  CASES,
+  GENDERS,
+  NUMBERS,
+  POS_LIST,
+  TRIGGER_TYPES,
+  type Rule,
+  type Sentence,
+  type Slot,
+} from './types';
+
+export interface ValidationResult {
+  errors: string[];
+  warnings: string[];
+}
+
+const isStr = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;
+const oneOf = <T extends readonly string[]>(list: T, v: unknown): v is T[number] =>
+  typeof v === 'string' && (list as readonly string[]).includes(v);
+
+export function validateRules(rules: Rule[]): ValidationResult {
+  const errors: string[] = [];
+  const seen = new Set<string>();
+  rules.forEach((r, i) => {
+    const at = `rules[${i}] (${r?.id ?? '?'})`;
+    if (!isStr(r.id)) errors.push(`${at}: нет id`);
+    else if (seen.has(r.id)) errors.push(`${at}: дубликат id`);
+    else seen.add(r.id);
+    if (!Array.isArray(r.cases) || r.cases.length === 0 || !r.cases.every((c) => oneOf(CASES, c)))
+      errors.push(`${at}: некорректное поле cases`);
+    if (!isStr(r.title)) errors.push(`${at}: нет title`);
+    if (!isStr(r.explanation)) errors.push(`${at}: нет explanation`);
+    if (!Array.isArray(r.examples) || r.examples.length === 0) errors.push(`${at}: нет examples`);
+  });
+  return { errors, warnings: [] };
+}
+
+function validateSlot(slot: Slot, at: string, rules: Map<string, Rule>, errors: string[]) {
+  if (!isStr(slot.answer)) errors.push(`${at}: нет answer`);
+  if (!isStr(slot.lemma)) errors.push(`${at}: нет lemma`);
+  if (!oneOf(CASES, slot.case)) errors.push(`${at}: некорректный case "${slot.case}"`);
+  if (!oneOf(NUMBERS, slot.number)) errors.push(`${at}: некорректный number "${slot.number}"`);
+  if (!oneOf(GENDERS, slot.gender)) errors.push(`${at}: некорректный gender "${slot.gender}"`);
+  if (!oneOf(POS_LIST, slot.pos)) errors.push(`${at}: некорректный pos "${slot.pos}"`);
+  if (!slot.trigger || !oneOf(TRIGGER_TYPES, slot.trigger.type))
+    errors.push(`${at}: некорректный trigger.type`);
+  else if (slot.trigger.type !== 'none' && !isStr(slot.trigger.word))
+    errors.push(`${at}: нет trigger.word`);
+  if (typeof slot.exception !== 'boolean') errors.push(`${at}: exception должен быть boolean`);
+  if (slot.exception && !isStr(slot.exceptionNote))
+    errors.push(`${at}: exception=true, но нет exceptionNote`);
+
+  const rule = rules.get(slot.rule);
+  if (!rule) errors.push(`${at}: неизвестное правило "${slot.rule}"`);
+  else if (!rule.cases.includes(slot.case))
+    errors.push(`${at}: падеж ${slot.case} не входит в правило ${rule.id} (${rule.cases.join(', ')})`);
+
+  const ds = slot.distractors;
+  if (!Array.isArray(ds) || ds.length !== 3) {
+    errors.push(`${at}: нужно ровно 3 дистрактора`);
+    return;
+  }
+  const forms = new Set<string>();
+  const answer = slot.answer?.toLowerCase();
+  ds.forEach((d, j) => {
+    const dat = `${at}.distractors[${j}]`;
+    if (!isStr(d.form)) return errors.push(`${dat}: нет form`);
+    const f = d.form.toLowerCase();
+    if (f === answer) errors.push(`${dat}: совпадает с ответом "${d.form}"`);
+    if (forms.has(f)) errors.push(`${dat}: повтор формы "${d.form}"`);
+    forms.add(f);
+    if (!oneOf(CASES, d.case)) errors.push(`${dat}: некорректный case`);
+    if (!oneOf(NUMBERS, d.number)) errors.push(`${dat}: некорректный number`);
+    if (d.case === slot.case && d.number === slot.number)
+      errors.push(`${dat}: тот же падеж и число, что у ответа`);
+  });
+}
+
+export function validateSentences(sentences: Sentence[], rules: Rule[]): ValidationResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const ruleMap = new Map(rules.map((r) => [r.id, r]));
+  const ids = new Set<string>();
+
+  sentences.forEach((s, i) => {
+    const at = `sentence ${s?.id ?? `#${i}`}`;
+    if (!isStr(s.id)) errors.push(`${at}: нет id`);
+    else if (ids.has(s.id)) errors.push(`${at}: дубликат id`);
+    else ids.add(s.id);
+    if (!isStr(s.text)) errors.push(`${at}: нет text`);
+    if (!isStr(s.translation)) errors.push(`${at}: нет translation`);
+    if (typeof s.verified !== 'boolean') errors.push(`${at}: verified должен быть boolean`);
+    if (s.source !== 'llm' && s.source !== 'manual') errors.push(`${at}: некорректный source`);
+    if (!Array.isArray(s.slots) || s.slots.length === 0) {
+      errors.push(`${at}: нет слотов`);
+      return;
+    }
+
+    const placeholders = [...(s.text ?? '').matchAll(/\{(\d+)\}/g)].map((m) => Number(m[1]));
+    const sorted = [...placeholders].sort((a, b) => a - b);
+    const expected = s.slots.map((_, k) => k);
+    if (sorted.join(',') !== expected.join(','))
+      errors.push(`${at}: плейсхолдеры {${sorted.join('},{')}} не соответствуют ${s.slots.length} слотам`);
+
+    s.slots.forEach((slot, k) => validateSlot(slot, `${at}.slots[${k}]`, ruleMap, errors));
+    if (!s.verified) warnings.push(`${at}: не проверено человеком`);
+  });
+
+  return { errors, warnings };
+}
+
+/** Текстовый отчёт о покрытии: по правилам, падежам, родам, числам, исключениям. */
+export function coverageReport(sentences: Sentence[]): string {
+  const count = (key: (sl: Slot) => string) => {
+    const m = new Map<string, number>();
+    for (const s of sentences) for (const sl of s.slots) m.set(key(sl), (m.get(key(sl)) ?? 0) + 1);
+    return [...m.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .map(([k, v]) => `${k}: ${v}`)
+      .join(', ');
+  };
+  const total = sentences.reduce((n, s) => n + s.slots.length, 0);
+  return [
+    `Предложений: ${sentences.length}, слотов: ${total}`,
+    `Правила:    ${count((s) => s.rule)}`,
+    `Падежи:     ${count((s) => s.case)}`,
+    `Род:        ${count((s) => s.gender)}`,
+    `Число:      ${count((s) => s.number)}`,
+    `Часть речи: ${count((s) => s.pos)}`,
+    `Исключения: ${count((s) => (s.exception ? 'да' : 'нет'))}`,
+  ].join('\n');
+}

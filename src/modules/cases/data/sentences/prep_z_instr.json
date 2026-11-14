@@ -1,0 +1,56 @@
+[
+  {
+    "id": "prep_z_instr-001", "text": "Idę do kina z {0}.", "translation": "Я иду в кино с братом.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "bratem", "lemma": "brat", "case": "N", "number": "sg", "gender": "m-pers", "pos": "noun",
+      "trigger": { "type": "prep", "word": "z (с кем?)" }, "rule": "prep_z_instr", "exception": false,
+      "distractors": [
+        { "form": "brat", "case": "M", "number": "sg" },
+        { "form": "brata", "case": "D", "number": "sg" },
+        { "form": "bratu", "case": "C", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "prep_z_instr-002", "text": "Piję kawę z {0}.", "translation": "Я пью кофе с молоком.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "mlekiem", "lemma": "mleko", "case": "N", "number": "sg", "gender": "n", "pos": "noun",
+      "trigger": { "type": "prep", "word": "z (с чем?)" }, "rule": "prep_z_instr", "exception": false,
+      "distractors": [
+        { "form": "mleko", "case": "M", "number": "sg" },
+        { "form": "mleka", "case": "D", "number": "sg" },
+        { "form": "mleku", "case": "Ms", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "prep_z_instr-003", "text": "Lubię rozmawiać z {0}.", "translation": "Я люблю разговаривать с людьми.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "ludźmi", "lemma": "człowiek", "case": "N", "number": "pl", "gender": "m-pers", "pos": "noun",
+      "trigger": { "type": "prep", "word": "z (с кем?)" }, "rule": "prep_z_instr", "exception": true,
+      "exceptionNote": "człowiek → мн. ч. ludzie (другой корень): ludzie, ludzi, ludziom, ludźmi, o ludziach",
+      "distractors": [
+        { "form": "ludzie", "case": "M", "number": "pl" },
+        { "form": "ludzi", "case": "D", "number": "pl" },
+        { "form": "człowiekiem", "case": "N", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "prep_z_instr-004", "text": "Codziennie wychodzę na spacer z {0}.", "translation": "Я каждый день выхожу гулять с собакой.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "psem", "lemma": "pies", "case": "N", "number": "sg", "gender": "m-anim", "pos": "noun",
+      "trigger": { "type": "prep", "word": "z (с кем?)" }, "rule": "prep_z_instr", "exception": false,
+      "tags": ["alternation"],
+      "distractors": [
+        { "form": "pies", "case": "M", "number": "sg" },
+        { "form": "psa", "case": "D", "number": "sg" },
+        { "form": "psu", "case": "C", "number": "sg" }
+      ]
+    }]
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "id": "verb_gen-001", "text": "Szukam {0} od rana.", "translation": "Я с утра ищу ключ.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "klucza", "lemma": "klucz", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun",
+      "trigger": { "type": "verb", "word": "szukać" }, "rule": "verb_gen", "exception": false,
+      "distractors": [
+        { "form": "klucz", "case": "B", "number": "sg" },
+        { "form": "kluczem", "case": "N", "number": "sg" },
+        { "form": "klucze", "case": "M", "number": "pl" }
+      ]
+    }]
+  },
+  {
+    "id": "verb_gen-002", "text": "Codziennie słucham {0}.", "translation": "Я каждый день слушаю музыку.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "muzyki", "lemma": "muzyka", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
+      "trigger": { "type": "verb", "word": "słuchać" }, "rule": "verb_gen", "exception": false,
+      "distractors": [
+        { "form": "muzykę", "case": "B", "number": "sg" },
+        { "form": "muzyka", "case": "M", "number": "sg" },
+        { "form": "muzyką", "case": "N", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "verb_gen-003", "text": "Uczę się {0} od dwóch lat.", "translation": "Я учу историю уже два года.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "historii", "lemma": "historia", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
+      "trigger": { "type": "verb", "word": "uczyć się" }, "rule": "verb_gen", "exception": false,
+      "distractors": [
+        { "form": "historię", "case": "B", "number": "sg" },
+        { "form": "historia", "case": "M", "number": "sg" },
+        { "form": "historią", "case": "N", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "verb_gen-004", "text": "Mój syn boi się {0}.", "translation": "Мой сын боится собак.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "psów", "lemma": "pies", "case": "D", "number": "pl", "gender": "m-anim", "pos": "noun",
+      "trigger": { "type": "verb", "word": "bać się" }, "rule": "verb_gen", "exception": false,
+      "tags": ["alternation"],
+      "distractors": [
+        { "form": "psy", "case": "M", "number": "pl" },
+        { "form": "pies", "case": "M", "number": "sg" },
+        { "form": "psami", "case": "N", "number": "pl" }
+      ]
+    }]
+  }
+]

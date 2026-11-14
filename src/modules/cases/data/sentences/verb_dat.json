@@ -1,0 +1,69 @@
+[
+  {
+    "id": "verb_dat-001", "text": "Często pomagam {0}.", "translation": "Я часто помогаю бабушке.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "babci", "lemma": "babcia", "case": "C", "number": "sg", "gender": "f", "pos": "noun",
+      "trigger": { "type": "verb", "word": "pomagać" }, "rule": "verb_dat", "exception": false,
+      "distractors": [
+        { "form": "babcię", "case": "B", "number": "sg" },
+        { "form": "babcią", "case": "N", "number": "sg" },
+        { "form": "babcia", "case": "M", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "verb_dat-002", "text": "Dziękuję {0} za pomoc.", "translation": "Благодарю вас (мужчину) за помощь.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "panu", "lemma": "pan", "case": "C", "number": "sg", "gender": "m-pers", "pos": "noun",
+      "trigger": { "type": "verb", "word": "dziękować" }, "rule": "verb_dat", "exception": false,
+      "distractors": [
+        { "form": "pana", "case": "B", "number": "sg" },
+        { "form": "panem", "case": "N", "number": "sg" },
+        { "form": "pan", "case": "M", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "verb_dat-003", "text": "Daj ten prezent {0}.", "translation": "Отдай этот подарок брату.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "bratu", "lemma": "brat", "case": "C", "number": "sg", "gender": "m-pers", "pos": "noun",
+      "trigger": { "type": "verb", "word": "dać" }, "rule": "verb_dat", "exception": false,
+      "distractors": [
+        { "form": "brata", "case": "B", "number": "sg" },
+        { "form": "bratem", "case": "N", "number": "sg" },
+        { "form": "bracia", "case": "M", "number": "pl" }
+      ]
+    }]
+  },
+  {
+    "id": "verb_dat-004", "text": "Ufam swoim {0}.", "translation": "Я доверяю своим друзьям.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "przyjaciołom", "lemma": "przyjaciel", "case": "C", "number": "pl", "gender": "m-pers", "pos": "noun",
+      "trigger": { "type": "verb", "word": "ufać" }, "rule": "verb_dat", "exception": true,
+      "exceptionNote": "przyjaciel, мн. ч.: przyjaciele, przyjaciół, przyjaciołom, przyjaciółmi, o przyjaciołach",
+      "distractors": [
+        { "form": "przyjaciół", "case": "D", "number": "pl" },
+        { "form": "przyjaciele", "case": "M", "number": "pl" },
+        { "form": "przyjaciółmi", "case": "N", "number": "pl" }
+      ]
+    }]
+  },
+  {
+    "id": "verb_dat-005", "text": "Ten film bardzo podoba się {0}.", "translation": "Этот фильм очень нравится детям.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "dzieciom", "lemma": "dziecko", "case": "C", "number": "pl", "gender": "n", "pos": "noun",
+      "trigger": { "type": "verb", "word": "podobać się" }, "rule": "verb_dat", "exception": true,
+      "exceptionNote": "dziecko, мн. ч.: dzieci, dzieci, dzieciom, dziećmi, o dzieciach",
+      "distractors": [
+        { "form": "dzieci", "case": "M", "number": "pl" },
+        { "form": "dziećmi", "case": "N", "number": "pl" },
+        { "form": "dziecku", "case": "C", "number": "sg" }
+      ]
+    }]
+  }
+]

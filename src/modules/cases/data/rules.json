@@ -1,0 +1,191 @@
+[
+  {
+    "id": "subject_nom",
+    "cases": ["M"],
+    "title": "Подлежащее → Mianownik",
+    "explanation": "Тот, кто выполняет действие (подлежащее), стоит в Mianowniku — словарной форме.",
+    "examples": ["Mój brat pracuje w banku.", "Koty śpią na kanapie."]
+  },
+  {
+    "id": "to_jest_nom",
+    "cases": ["M"],
+    "title": "«To jest / to są» → Mianownik",
+    "explanation": "После «to jest / to są» существительное стоит в Mianowniku. Сравни: «Jan jest lekarzem» (być + N), но «To jest lekarz» (M).",
+    "examples": ["To jest mój przyjaciel.", "To są moje książki."]
+  },
+  {
+    "id": "neg_genitive",
+    "cases": ["D"],
+    "title": "Отрицание → Dopełniacz",
+    "explanation": "Если глагол требует Biernika (mieć, widzieć, lubić…), то при отрицании дополнение переходит в Dopełniacz. Глаголы с другим падежом (pomagać komuś, interesować się czymś) свой падеж при отрицании сохраняют.",
+    "examples": ["Mam kota → Nie mam kota.", "Lubię kawę → Nie lubię kawy."]
+  },
+  {
+    "id": "prep_gen",
+    "cases": ["D"],
+    "title": "Предлоги с Dopełniaczem",
+    "explanation": "Всегда с Dopełniaczem: do, bez, dla, od, z (откуда), u, obok, koło, podczas, według, wśród, zamiast, naprzeciwko.",
+    "examples": ["Idę do sklepu.", "Kawa bez cukru.", "Prezent dla mamy."]
+  },
+  {
+    "id": "verb_gen",
+    "cases": ["D"],
+    "title": "Глаголы с Dopełniaczem",
+    "explanation": "Ряд глаголов управляет Dopełniaczem: szukać, potrzebować, słuchać, uczyć się, bać się, unikać, używać, pilnować, życzyć (komuś czegoś), spodziewać się. В русском многие из них требуют винительного — отсюда частые ошибки.",
+    "examples": ["Szukam klucza.", "Słucham muzyki.", "Uczę się polskiego."]
+  },
+  {
+    "id": "quantity_gen",
+    "cases": ["D"],
+    "title": "Слова количества → Dopełniacz",
+    "explanation": "После dużo, mało, trochę, ile, wiele, kilka, kilkanaście и после мер (szklanka, kilogram, butelka) существительное стоит в Dopełniaczu.",
+    "examples": ["Mam dużo pracy.", "Poproszę szklankę wody.", "Ile masz lat?"]
+  },
+  {
+    "id": "numeral_gen",
+    "cases": ["D"],
+    "title": "Числительные 5+ → Dopełniacz мн. ч.",
+    "explanation": "После 5 и больше (а также 12–21, 25–29…) существительное стоит в Dopełniaczu множественного числа. С 2–4 — Mianownik мн. ч. (dwa koty), кроме лично-мужских: dwóch studentów.",
+    "examples": ["Pięć kotów.", "Dziesięć lat.", "Dwóch braci."]
+  },
+  {
+    "id": "possession_gen",
+    "cases": ["D"],
+    "title": "Принадлежность → Dopełniacz",
+    "explanation": "Чей? — второе существительное стоит в Dopełniaczu и идёт после главного.",
+    "examples": ["Dom mojego brata.", "Samochód sąsiadki."]
+  },
+  {
+    "id": "verb_dat",
+    "cases": ["C"],
+    "title": "Глаголы с Celownikiem",
+    "explanation": "Кому? Celownik требуют: pomagać, dziękować, dawać, wierzyć, ufać, podobać się, przeszkadzać, kupować (komuś coś). Внимание: dziękować komuś — в русском «благодарить кого».",
+    "examples": ["Pomagam mamie.", "Dziękuję panu.", "Ten film podoba się bratu."]
+  },
+  {
+    "id": "prep_dat",
+    "cases": ["C"],
+    "title": "Предлоги с Celownikiem",
+    "explanation": "Celownik после: dzięki, przeciw(ko), wbrew, ku.",
+    "examples": ["Dzięki przyjacielowi zdałem egzamin.", "Jestem przeciwko wojnie."]
+  },
+  {
+    "id": "state_dat",
+    "cases": ["C"],
+    "title": "Состояния → Celownik",
+    "explanation": "В безличных конструкциях о состоянии человек стоит в Celowniku: jest mi zimno, było jej smutno, chce mi się pić.",
+    "examples": ["Jest mi zimno.", "Dziecku było smutno."]
+  },
+  {
+    "id": "direct_object_acc",
+    "cases": ["B"],
+    "title": "Прямое дополнение → Biernik",
+    "explanation": "Кого? что? — прямое дополнение после переходных глаголов (mieć, widzieć, kochać, kupować, czytać) стоит в Bierniku. При отрицании → Dopełniacz.",
+    "examples": ["Widzę kota.", "Czytam książkę.", "Kocham mamę."]
+  },
+  {
+    "id": "motion_acc",
+    "cases": ["B"],
+    "title": "w / na + направление → Biernik",
+    "explanation": "С предлогами w / na и глаголами движения (куда?) — Biernik. Место (где?) — Miejscownik.",
+    "examples": ["Idę na pocztę.", "Jedziemy w góry.", "Kładę książkę na stół."]
+  },
+  {
+    "id": "prep_acc",
+    "cases": ["B"],
+    "title": "Предлоги с Biernikiem",
+    "explanation": "Biernik после: przez (через, в течение), za (за что: dziękuję za…), o (prosić o, pytać o, martwić się o), na (на срок: na tydzień), w (играть: grać w piłkę).",
+    "examples": ["Dziękuję za pomoc.", "Proszę o rachunek.", "Jadę na tydzień."]
+  },
+  {
+    "id": "time_acc",
+    "cases": ["B"],
+    "title": "Длительность и повторение → Biernik",
+    "explanation": "Как долго? Как часто? — Biernik без предлога: cały dzień, każdą sobotę, jedną godzinę.",
+    "examples": ["Pracowałem cały dzień.", "Każdą sobotę gram w tenisa."]
+  },
+  {
+    "id": "byc_instr",
+    "cases": ["N"],
+    "title": "być / zostać + Narzędnik",
+    "explanation": "Кем? — после być и zostać существительное стоит в Narzędniku: jestem studentem, została lekarką. Но «To jest student» — Mianownik.",
+    "examples": ["Jestem nauczycielem.", "Mój brat został lekarzem."]
+  },
+  {
+    "id": "tool_instr",
+    "cases": ["N"],
+    "title": "Орудие и транспорт → Narzędnik",
+    "explanation": "Чем? Narzędnik без предлога: pisać długopisem, jechać autobusem (в русском — «на автобусе»).",
+    "examples": ["Piszę długopisem.", "Jadę do pracy tramwajem."]
+  },
+  {
+    "id": "prep_z_instr",
+    "cases": ["N"],
+    "title": "z (с кем / с чем) → Narzędnik",
+    "explanation": "z = «вместе с» — Narzędnik. z = «из, с (откуда)» — Dopełniacz: z domu, z Polski.",
+    "examples": ["Idę do kina z bratem.", "Kawa z mlekiem."]
+  },
+  {
+    "id": "prep_place_instr",
+    "cases": ["N"],
+    "title": "nad / pod / przed / za / między (где?) → Narzędnik",
+    "explanation": "Местоположение с nad, pod, przed, za, między — Narzędnik. При движении (куда?) с pod, przed, za, nad — Biernik.",
+    "examples": ["Kot śpi pod stołem.", "Czekam przed szkołą."]
+  },
+  {
+    "id": "verb_instr",
+    "cases": ["N"],
+    "title": "Глаголы с Narzędnikiem",
+    "explanation": "Narzędnik требуют: interesować się, zajmować się, opiekować się, kierować, rządzić, martwić się (чем-то), cieszyć się.",
+    "examples": ["Interesuję się historią.", "Opiekuję się babcią."]
+  },
+  {
+    "id": "location_loc",
+    "cases": ["Ms"],
+    "title": "w / na + место → Miejscownik",
+    "explanation": "Где? — w / na + Miejscownik. Куда? — w / na + Biernik (или do + Dopełniacz).",
+    "examples": ["Jestem w domu.", "Książka leży na stole."]
+  },
+  {
+    "id": "prep_o_loc",
+    "cases": ["Ms"],
+    "title": "o (о ком / о чём) → Miejscownik",
+    "explanation": "o = «о» — Miejscownik: mówić o filmie, myśleć o mamie. Но prosić o, pytać o — Biernik.",
+    "examples": ["Rozmawiamy o pracy.", "Myślę o tobie."]
+  },
+  {
+    "id": "prep_po_loc",
+    "cases": ["Ms"],
+    "title": "po (после / по) → Miejscownik",
+    "explanation": "po = «после» или «по (поверхности, пространству)» — Miejscownik: po lekcji, spacer po parku. po = «за чем-то» (iść po chleb) — Biernik.",
+    "examples": ["Po pracy idę na siłownię.", "Spacerujemy po mieście."]
+  },
+  {
+    "id": "prep_przy_loc",
+    "cases": ["Ms"],
+    "title": "przy → Miejscownik",
+    "explanation": "przy = «у, возле, при» — всегда Miejscownik.",
+    "examples": ["Siedzę przy oknie.", "Rozmawialiśmy przy kolacji."]
+  },
+  {
+    "id": "vocative",
+    "cases": ["W"],
+    "title": "Обращение → Wołacz",
+    "explanation": "При обращении к человеку используется Wołacz: Mamo!, Panie Janie!, Kasiu!, Przyjacielu!",
+    "examples": ["Mamo, gdzie jesteś?", "Dzień dobry, panie profesorze!"]
+  },
+  {
+    "id": "pron_short_long",
+    "cases": ["D", "C", "B"],
+    "title": "Местоимения: краткие и полные формы",
+    "explanation": "У ja, ty, on есть краткие формы (mi, ci, mu, cię, go) и полные (mnie, tobie, jemu, ciebie, jego). Полная — под логическим ударением, в начале предложения и для противопоставления; в остальных случаях — краткая.",
+    "examples": ["Daj mi to.", "Tobie to dam, a nie jemu."]
+  },
+  {
+    "id": "pron_after_prep",
+    "cases": ["D", "C", "B", "N", "Ms"],
+    "title": "Местоимения после предлога: n-формы",
+    "explanation": "После предлога местоимения 3-го лица получают n-: do niego, u niej, z nim, o nich. Без предлога — jego/go, jej, nim/ich.",
+    "examples": ["Idę do niego.", "Rozmawiam z nią.", "Myślę o nich."]
+  }
+]

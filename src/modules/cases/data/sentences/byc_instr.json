@@ -1,0 +1,56 @@
+[
+  {
+    "id": "byc_instr-001", "text": "Mój brat jest {0}.", "translation": "Мой брат — врач.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "lekarzem", "lemma": "lekarz", "case": "N", "number": "sg", "gender": "m-pers", "pos": "noun",
+      "trigger": { "type": "construction", "word": "być" }, "rule": "byc_instr", "exception": false,
+      "distractors": [
+        { "form": "lekarz", "case": "M", "number": "sg" },
+        { "form": "lekarza", "case": "D", "number": "sg" },
+        { "form": "lekarzu", "case": "Ms", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "byc_instr-002", "text": "Moja siostra została {0}.", "translation": "Моя сестра стала учительницей.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "nauczycielką", "lemma": "nauczycielka", "case": "N", "number": "sg", "gender": "f", "pos": "noun",
+      "trigger": { "type": "construction", "word": "zostać" }, "rule": "byc_instr", "exception": false,
+      "distractors": [
+        { "form": "nauczycielka", "case": "M", "number": "sg" },
+        { "form": "nauczycielkę", "case": "B", "number": "sg" },
+        { "form": "nauczycielce", "case": "C", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "byc_instr-003", "text": "Kiedyś chciał zostać {0}.", "translation": "Когда-то он хотел стать священником.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "księdzem", "lemma": "ksiądz", "case": "N", "number": "sg", "gender": "m-pers", "pos": "noun",
+      "trigger": { "type": "construction", "word": "zostać" }, "rule": "byc_instr", "exception": true,
+      "exceptionNote": "ksiądz: księdza, księdzu, księdzem, o księdzu, звательный księże; мн. ч. księża, księży",
+      "distractors": [
+        { "form": "ksiądz", "case": "M", "number": "sg" },
+        { "form": "księdza", "case": "D", "number": "sg" },
+        { "form": "księża", "case": "M", "number": "pl" }
+      ]
+    }]
+  },
+  {
+    "id": "byc_instr-004", "text": "Jesteśmy dobrymi {0}.", "translation": "Мы хорошие друзья.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "przyjaciółmi", "lemma": "przyjaciel", "case": "N", "number": "pl", "gender": "m-pers", "pos": "noun",
+      "trigger": { "type": "construction", "word": "być" }, "rule": "byc_instr", "exception": true,
+      "exceptionNote": "przyjaciel, мн. ч.: przyjaciele, przyjaciół, przyjaciołom, przyjaciółmi, o przyjaciołach",
+      "distractors": [
+        { "form": "przyjaciele", "case": "M", "number": "pl" },
+        { "form": "przyjaciół", "case": "D", "number": "pl" },
+        { "form": "przyjacielem", "case": "N", "number": "sg" }
+      ]
+    }]
+  }
+]

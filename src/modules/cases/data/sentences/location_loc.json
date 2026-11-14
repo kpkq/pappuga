@@ -1,0 +1,72 @@
+[
+  {
+    "id": "location_loc-001", "text": "Cały dzień siedzę w {0}.", "translation": "Я весь день сижу дома.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "domu", "lemma": "dom", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun",
+      "trigger": { "type": "prep", "word": "w (где?)" }, "rule": "location_loc", "exception": true,
+      "exceptionNote": "dom: Miejscownik на -u (w domu), а не на -e; совпадает с Dopełniaczem (do domu)",
+      "distractors": [
+        { "form": "dom", "case": "B", "number": "sg" },
+        { "form": "domem", "case": "N", "number": "sg" },
+        { "form": "domach", "case": "Ms", "number": "pl" }
+      ]
+    }]
+  },
+  {
+    "id": "location_loc-002", "text": "Książka leży na {0}.", "translation": "Книга лежит на столе.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "stole", "lemma": "stół", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun",
+      "trigger": { "type": "prep", "word": "na (где?)" }, "rule": "location_loc", "exception": false,
+      "tags": ["alternation"],
+      "distractors": [
+        { "form": "stół", "case": "B", "number": "sg" },
+        { "form": "stołu", "case": "D", "number": "sg" },
+        { "form": "stołem", "case": "N", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "location_loc-003", "text": "Mieszkam w dużym {0}.", "translation": "Я живу в большом городе.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "mieście", "lemma": "miasto", "case": "Ms", "number": "sg", "gender": "n", "pos": "noun",
+      "trigger": { "type": "prep", "word": "w (где?)" }, "rule": "location_loc", "exception": false,
+      "tags": ["alternation"],
+      "distractors": [
+        { "form": "miasto", "case": "B", "number": "sg" },
+        { "form": "miasta", "case": "D", "number": "sg" },
+        { "form": "miastem", "case": "N", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "location_loc-004", "text": "Mam coś w {0}.", "translation": "У меня что-то в глазу.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "oku", "lemma": "oko", "case": "Ms", "number": "sg", "gender": "n", "pos": "noun",
+      "trigger": { "type": "prep", "word": "w (где?)" }, "rule": "location_loc", "exception": true,
+      "exceptionNote": "oko, мн. ч.: oczy, oczu, oczom, oczami/oczyma, w oczach; ед. ч. Ms — w oku",
+      "distractors": [
+        { "form": "oko", "case": "B", "number": "sg" },
+        { "form": "oka", "case": "D", "number": "sg" },
+        { "form": "oczach", "case": "Ms", "number": "pl" }
+      ]
+    }]
+  },
+  {
+    "id": "location_loc-005", "text": "Spotkamy się na {0}.", "translation": "Встретимся в университете.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "uniwersytecie", "lemma": "uniwersytet", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun",
+      "trigger": { "type": "prep", "word": "na (где?)" }, "rule": "location_loc", "exception": false,
+      "tags": ["alternation"],
+      "distractors": [
+        { "form": "uniwersytet", "case": "B", "number": "sg" },
+        { "form": "uniwersytetu", "case": "D", "number": "sg" },
+        { "form": "uniwersytetem", "case": "N", "number": "sg" }
+      ]
+    }]
+  }
+]

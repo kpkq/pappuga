@@ -1,0 +1,69 @@
+[
+  {
+    "id": "prep_gen-001", "text": "Idę do {0} po chleb.", "translation": "Я иду в магазин за хлебом.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "sklepu", "lemma": "sklep", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun",
+      "trigger": { "type": "prep", "word": "do" }, "rule": "prep_gen", "exception": false,
+      "distractors": [
+        { "form": "sklep", "case": "B", "number": "sg" },
+        { "form": "sklepie", "case": "Ms", "number": "sg" },
+        { "form": "sklepem", "case": "N", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "prep_gen-002", "text": "Kupiłem prezent dla {0}.", "translation": "Я купил подарок для мамы.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "mamy", "lemma": "mama", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
+      "trigger": { "type": "prep", "word": "dla" }, "rule": "prep_gen", "exception": false,
+      "distractors": [
+        { "form": "mamę", "case": "B", "number": "sg" },
+        { "form": "mamie", "case": "C", "number": "sg" },
+        { "form": "mamą", "case": "N", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "prep_gen-003", "text": "Wczoraj byłem u {0}.", "translation": "Вчера я был у священника.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "księdza", "lemma": "ksiądz", "case": "D", "number": "sg", "gender": "m-pers", "pos": "noun",
+      "trigger": { "type": "prep", "word": "u" }, "rule": "prep_gen", "exception": true,
+      "exceptionNote": "ksiądz: księdza, księdzu, księdzem, o księdzu, звательный księże; мн. ч. księża, księży",
+      "distractors": [
+        { "form": "ksiądz", "case": "M", "number": "sg" },
+        { "form": "księdzem", "case": "N", "number": "sg" },
+        { "form": "księża", "case": "M", "number": "pl" }
+      ]
+    }]
+  },
+  {
+    "id": "prep_gen-004", "text": "Wracam z {0} o piątej.", "translation": "Я возвращаюсь с работы в пять.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "pracy", "lemma": "praca", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
+      "trigger": { "type": "prep", "word": "z (откуда)" }, "rule": "prep_gen", "exception": false,
+      "distractors": [
+        { "form": "praca", "case": "M", "number": "sg" },
+        { "form": "pracę", "case": "B", "number": "sg" },
+        { "form": "pracą", "case": "N", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "prep_gen-005", "text": "Nie da się żyć bez {0}.", "translation": "Без денег не прожить.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "pieniędzy", "lemma": "pieniądz", "case": "D", "number": "pl", "gender": "m-inan", "pos": "noun",
+      "trigger": { "type": "prep", "word": "bez" }, "rule": "prep_gen", "exception": true,
+      "exceptionNote": "pieniądz, мн. ч.: pieniądze, pieniędzy, pieniądzom, pieniędzmi, o pieniądzach (чередование ą → ę)",
+      "distractors": [
+        { "form": "pieniądze", "case": "M", "number": "pl" },
+        { "form": "pieniędzmi", "case": "N", "number": "pl" },
+        { "form": "pieniądzach", "case": "Ms", "number": "pl" }
+      ]
+    }]
+  }
+]
