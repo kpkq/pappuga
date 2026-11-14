@@ -1,0 +1,108 @@
+import { describe, expect, it } from 'vitest';
+import { checkTyped, stripDiacritics } from './answer';
+import { candidateCells, gradeDecline, makeDeclineExercise } from './decline';
+import {
+  buildExercises,
+  countAvailable,
+  DEFAULT_SETTINGS,
+  gradeTypeForm,
+  type DeclineExercise,
+  type PronounExercise,
+  type TypeFormExercise,
+} from './exercises';
+import { candidatePronounPrompts, gradePronoun, makePronounExercise } from './pronounExercises';
+import { bankForTest } from './testData';
+
+const bank = bankForTest();
+const lex = (lemma: string) => bank.lexemes.find((l) => l.lemma === lemma)!;
+const pron = (lemma: string) => bank.pronouns.find((p) => p.lemma === lemma)!;
+
+describe('checkTyped', () => {
+  it('регистр и пробелы не важны, диакритика важна', () => {
+    expect(checkTyped(['kotem'], '  Kotem ').correct).toBe(true);
+    expect(checkTyped(['księdza'], 'ksiedza')).toEqual({ correct: false, diacriticOnly: true });
+    expect(checkTyped(['księdza'], 'księdzu')).toEqual({ correct: false, diacriticOnly: false });
+    expect(checkTyped(['rękami', 'rękoma'], 'rękoma').correct).toBe(true);
+    expect(checkTyped(['x'], '').diacriticOnly).toBe(false);
+  });
+  it('stripDiacritics', () => {
+    expect(stripDiacritics('źdźbło ąę')).toBe('zdzblo ae');
+  });
+});
+
+describe('decline', () => {
+  it('пропускает M ед. ч. и W мн. ч., уважает фильтры', () => {
+    const cells = candidateCells(bank.lexemes, { cases: [], onlyExceptions: false });
+    expect(cells.some((c) => c.case === 'M' && c.number === 'sg')).toBe(false);
+    expect(cells.some((c) => c.case === 'W' && c.number === 'pl')).toBe(false);
+    expect(cells).toHaveLength(bank.lexemes.length * 12);
+    const exc = candidateCells(bank.lexemes, { cases: ['N'], onlyExceptions: true });
+    expect(exc.every((c) => c.lexeme.exception && c.case === 'N')).toBe(true);
+  });
+
+  it('оценка: верно, другая клетка парадигмы, диакритика', () => {
+    const ex = makeDeclineExercise({ lexeme: lex('przyjaciel'), case: 'N', number: 'pl' }, 'k');
+    expect(gradeDecline(ex, 'przyjaciółmi')).toMatchObject({ correct: true, givenCategory: 'N' });
+    const wrong = gradeDecline(ex, 'przyjaciół');
+    expect(wrong).toMatchObject({ correct: false, givenCategory: 'D', expected: 'przyjaciółmi' });
+    expect(gradeDecline(ex, 'przyjaciolmi')).toMatchObject({ correct: false, diacriticOnly: true });
+    expect(ex.tags).toContain('exception');
+    expect(ex.tags).toContain('mode:decline');
+  });
+});
+
+describe('pronouns', () => {
+  it('Ms только после предлога, M не спрашиваем', () => {
+    const ps = candidatePronounPrompts(bank.pronouns, { cases: [] });
+    expect(ps.some((p) => p.case === 'M')).toBe(false);
+    expect(ps.some((p) => p.case === 'Ms' && p.context === 'plain')).toBe(false);
+    expect(ps).toHaveLength(bank.pronouns.length * 9);
+  });
+
+  it('принимает краткую и полную форму без предлога, n-форму после предлога', () => {
+    const plain = makePronounExercise({ pronoun: pron('on'), case: 'C', context: 'plain' }, 'k');
+    expect(gradePronoun(plain, 'mu').correct).toBe(true);
+    expect(gradePronoun(plain, 'jemu').correct).toBe(true);
+    expect(plain.tags).toContain('rule:pron_short_long');
+
+    const prep = makePronounExercise({ pronoun: pron('on'), case: 'D', context: 'prep' }, 'k');
+    expect(prep.frame).toBe('Mama idzie do ___.');
+    const d = gradePronoun(prep, 'jego');
+    expect(d).toMatchObject({ correct: false, givenCategory: 'D' }); // тот же падеж, но без n-
+    expect(gradePronoun(prep, 'nim').givenCategory).toBe('N');
+    expect(prep.tags).toContain('rule:pron_after_prep');
+  });
+
+  it('ze mną', () => {
+    const ex = makePronounExercise({ pronoun: pron('ja'), case: 'N', context: 'prep' }, 'k');
+    expect(ex.frame).toContain('ze ___');
+  });
+});
+
+describe('type-form', () => {
+  it('проверяет ввод и определяет падеж ошибки', () => {
+    const [ex] = buildExercises(bank, { ...DEFAULT_SETTINGS, mode: 'type-form', rules: ['location_loc'], count: 30 }).filter(
+      (e) => e.mode === 'type-form' && e.slot.lemma === 'stół',
+    ) as TypeFormExercise[];
+    expect(gradeTypeForm(ex, 'stole', bank.lexemes)).toMatchObject({ correct: true, givenCategory: 'Ms' });
+    expect(gradeTypeForm(ex, 'stół', bank.lexemes)).toMatchObject({ correct: false, givenCategory: 'B' });
+    expect(gradeTypeForm(ex, 'stołowi', bank.lexemes)).toMatchObject({ correct: false, givenCategory: 'C' }); // из словаря
+    expect(gradeTypeForm(ex, 'stolem', bank.lexemes).givenCategory).toBeUndefined();
+  });
+});
+
+describe('buildExercises для новых режимов', () => {
+  it('decline и pronouns', () => {
+    const d = buildExercises(bank, { ...DEFAULT_SETTINGS, mode: 'decline', count: 15 }) as DeclineExercise[];
+    expect(d).toHaveLength(15);
+    expect(d.every((e) => e.mode === 'decline' && e.accepted.length > 0)).toBe(true);
+    const p = buildExercises(bank, { ...DEFAULT_SETTINGS, mode: 'pronouns', count: 15 }) as PronounExercise[];
+    expect(p.every((e) => e.mode === 'pronouns' && e.frame.includes('___'))).toBe(true);
+  });
+
+  it('countAvailable и фильтр «только местоимения»', () => {
+    const pronSlots = countAvailable(bank, { ...DEFAULT_SETTINGS, onlyPronouns: true });
+    expect(pronSlots).toBe(bank.sentences.filter((s) => s.slots[0].pos === 'pron').length);
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, mode: 'pronouns' })).toBe(81);
+  });
+});

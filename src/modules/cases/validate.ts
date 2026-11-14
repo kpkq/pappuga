@@ -5,6 +5,8 @@ import {
   NUMBERS,
   POS_LIST,
   TRIGGER_TYPES,
+  type Lexeme,
+  type Pronoun,
   type Rule,
   type Sentence,
   type Slot,
@@ -110,6 +112,57 @@ export function validateSentences(sentences: Sentence[], rules: Rule[]): Validat
   });
 
   return { errors, warnings };
+}
+
+const formList = (v: unknown): string[] | null =>
+  typeof v === 'string' ? [v] : Array.isArray(v) && v.every((x) => typeof x === 'string') ? v : null;
+
+export function validateLexemes(lexemes: Lexeme[]): ValidationResult {
+  const errors: string[] = [];
+  const seen = new Set<string>();
+  lexemes.forEach((lx, i) => {
+    const at = `lexeme ${lx?.lemma ?? `#${i}`}`;
+    if (!isStr(lx.lemma)) errors.push(`${at}: нет lemma`);
+    else if (seen.has(lx.lemma)) errors.push(`${at}: дубликат`);
+    else seen.add(lx.lemma);
+    if (!isStr(lx.translation)) errors.push(`${at}: нет translation`);
+    if (!oneOf(POS_LIST, lx.pos)) errors.push(`${at}: некорректный pos`);
+    if (!oneOf(GENDERS, lx.gender)) errors.push(`${at}: некорректный gender`);
+    if (typeof lx.exception !== 'boolean') errors.push(`${at}: exception должен быть boolean`);
+    if (lx.exception && !isStr(lx.exceptionNote)) errors.push(`${at}: exception=true, но нет exceptionNote`);
+    for (const n of NUMBERS)
+      for (const c of CASES) {
+        const forms = formList(lx.forms?.[n]?.[c]);
+        if (!forms || forms.length === 0 || !forms.every(isStr)) errors.push(`${at}: нет формы ${n}/${c}`);
+      }
+  });
+  return { errors, warnings: [] };
+}
+
+export function validatePronouns(pronouns: Pronoun[]): ValidationResult {
+  const errors: string[] = [];
+  pronouns.forEach((p, i) => {
+    const at = `pronoun ${p?.lemma ?? `#${i}`}`;
+    if (!isStr(p.lemma)) errors.push(`${at}: нет lemma`);
+    if (!isStr(p.translation)) errors.push(`${at}: нет translation`);
+    if (!oneOf(NUMBERS, p.number)) errors.push(`${at}: некорректный number`);
+    if (p.gender !== undefined && !oneOf(GENDERS, p.gender)) errors.push(`${at}: некорректный gender`);
+    for (const c of CASES) {
+      if (c === 'W') continue;
+      const cell = p.forms?.[c];
+      if (!cell) {
+        errors.push(`${at}: нет падежа ${c}`);
+        continue;
+      }
+      const all = [...(cell.plain ?? []), ...(cell.short ?? []), ...(cell.prep ?? [])];
+      if (all.length === 0 || !all.every(isStr)) errors.push(`${at}: пустой падеж ${c}`);
+      if (c === 'M' && !cell.plain?.length) errors.push(`${at}: нет Mianownika`);
+      if (c !== 'M' && !cell.prep?.length) errors.push(`${at}: нет формы после предлога в ${c}`);
+      if (c === 'Ms' && (cell.plain?.length || cell.short?.length))
+        errors.push(`${at}: Miejscownik бывает только после предлога`);
+    }
+  });
+  return { errors, warnings: [] };
 }
 
 /** Текстовый отчёт о покрытии: по правилам, падежам, родам, числам, исключениям. */

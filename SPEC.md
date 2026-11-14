@@ -158,7 +158,7 @@ interface Attempt {
 - `prep_gen` — do, bez, dla, od, z (откуда), u, obok, koło, podczas, według, wśród, zamiast
 - `verb_gen` — szukać, potrzebować, słuchać, uczyć się, bać się, unikać, używać, pilnować, życzyć
 - `quantity_gen` — dużo, mało, trochę, ile, kilka + D; szklanka wody
-- `numeral_gen` — числительные 5+ → D мн. (pięć kotów); męskoosobowe (dwóch studentów)
+- `numeral_gen` — числительные 5+ → D мн. (pięć kotów), кроме составных на 2–4 (dwadzieścia dwa koty); męskoosobowe с любым числительным (dwóch studentów)
 - `possession_gen` — принадлежность (dom brata)
 
 **Celownik**
@@ -170,7 +170,7 @@ interface Attempt {
 - `direct_object_acc` — прямое дополнение (widzę kota)
 - `motion_acc` — w/na + B — направление (idę na pocztę)
 - `prep_acc` — przez, za (за что: dziękuję za), o (prosić o), na (срок: na tydzień)
-- `time_acc` — длительность/повтор (cały dzień, każdą sobotę)
+- `time_acc` — длительность (cały dzień, całą sobotę)
 
 **Narzędnik**
 - `byc_instr` — być / zostać + N (jestem studentem)
@@ -206,10 +206,11 @@ przyjaciel (przyjaciele, przyjaciół), ksiądz (księdza, księża, księży), 
 |---|----|----------|----------|----------|------|
 | 1 | `choose-form` | Выбери форму | Sentence | выбор из 4 (ответ + 3 дистрактора, перемешаны) | MVP |
 | 2 | `choose-case` | Определи падеж | Sentence | 7 кнопок падежей; слот показан уже заполненным и подсвечен | MVP |
-| 3 | `decline` | Просклоняй | Lexeme | ввод: «kot → N, мн.ч.»; позже — вся таблица | 4 |
+| 2b | `type-form` | Впиши форму | Sentence | ввод формы в предложении с подсказкой-леммой; ошибка → падеж по дистракторам или словарю | 4 |
+| 3 | `decline` | Просклоняй | Lexeme | ввод: «kot → N, мн.ч.»; в обратной связи вся таблица склонения; позже — заполнить всю таблицу | 4 |
 | 4 | `find-error` | Найди ошибку | Sentence | в предложении один слот заменён дистрактором; клик по слову, затем исправление | 5 |
 | 5 | `translate` | Перевод с ограничением | Sentence + LLM | перевод с RU с обязательным словом; проверка через Claude API | 7 |
-| 6 | `pronouns` | Местоимения | pronouns.json + Sentence с `pos:pron` | выбор/ввод формы | 4 |
+| 6 | `pronouns` | Местоимения | pronouns.json (формы: `plain` / `short` / `prep`) | ввод в рамку-предложение: падеж × «без предлога / после предлога»; принимается любая допустимая форма (mu и jemu). Предложения с `pos:pron` — через фильтр «Только местоимения» в режимах 1, 2, 2b | 4 |
 
 **Обратная связь после каждого ответа:**
 - верно / неверно;

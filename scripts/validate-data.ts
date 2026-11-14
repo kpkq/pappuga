@@ -1,25 +1,40 @@
 // Проверка контента модуля «Падежи»: npm run validate
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Rule, Sentence } from '../src/modules/cases/types';
-import { coverageReport, validateRules, validateSentences } from '../src/modules/cases/validate';
+import type { Lexeme, Pronoun, Rule, Sentence } from '../src/modules/cases/types';
+import {
+  coverageReport,
+  validateLexemes,
+  validatePronouns,
+  validateRules,
+  validateSentences,
+} from '../src/modules/cases/validate';
 
 const dataDir = join(import.meta.dirname, '..', 'src', 'modules', 'cases', 'data');
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
 
 const rules = readJson<Rule[]>(join(dataDir, 'rules.json'));
+const lexemes = readJson<Lexeme[]>(join(dataDir, 'lexemes.json'));
+const pronouns = readJson<Pronoun[]>(join(dataDir, 'pronouns.json'));
 const sentDir = join(dataDir, 'sentences');
 const sentences = readdirSync(sentDir)
   .filter((f) => f.endsWith('.json'))
   .flatMap((f) => readJson<Sentence[]>(join(sentDir, f)));
 
-const r1 = validateRules(rules);
-const r2 = validateSentences(sentences, rules);
-const errors = [...r1.errors, ...r2.errors];
-const warnings = [...r1.warnings, ...r2.warnings];
+const results = [
+  validateRules(rules),
+  validateSentences(sentences, rules),
+  validateLexemes(lexemes),
+  validatePronouns(pronouns),
+];
+const errors = results.flatMap((r) => r.errors);
+const warnings = results.flatMap((r) => r.warnings);
 
 console.log(`Правил: ${rules.length}`);
 console.log(coverageReport(sentences));
+console.log(
+  `Лексем для склонения: ${lexemes.length} (исключений: ${lexemes.filter((l) => l.exception).length}), местоимений: ${pronouns.length}`,
+);
 if (warnings.length) console.log(`\nПредупреждений: ${warnings.length} (непроверенные предложения)`);
 
 if (errors.length) {

@@ -67,6 +67,25 @@ export interface Rule {
   examples: string[];
 }
 
+/** Формы местоимения в одном падеже. */
+export interface PronounCell {
+  /** Полные формы без предлога (jego, jemu, nas) */
+  plain?: string[];
+  /** Краткие формы без предлога (go, mu, cię) */
+  short?: string[];
+  /** Формы после предлога (niego, niemu, mnie) */
+  prep?: string[];
+}
+
+export interface Pronoun {
+  lemma: string;
+  translation: string;
+  number: GNumber;
+  /** Для ja/ty/my/wy род не определён */
+  gender?: Gender;
+  forms: Partial<Record<Case, PronounCell>>;
+}
+
 export interface Lexeme {
   lemma: string;
   translation: string;

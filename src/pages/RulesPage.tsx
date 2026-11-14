@@ -21,22 +21,27 @@ export default function RulesPage() {
                 · {CASE_LABELS[c].ru} · {CASE_LABELS[c].question}
               </span>
             </h2>
-            {list.map((r) => (
-              <article key={r.id} className="rounded-lg border border-slate-200 bg-white p-4">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-medium">{r.title}</h3>
-                  <span className="shrink-0 text-xs text-slate-400">
-                    {countByRule.get(r.id) ?? 0} заданий
-                  </span>
-                </div>
-                <p className="mt-1 text-sm text-slate-600">{r.explanation}</p>
-                <ul className="mt-2 text-sm italic text-slate-500">
-                  {r.examples.map((e) => (
-                    <li key={e}>{e}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+            <div className="divide-y divide-slate-100 rounded-lg border border-slate-200 bg-white">
+              {list.map((r) => (
+                <details key={r.id} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 hover:bg-slate-50">
+                    <h3 className="font-medium">{r.title}</h3>
+                    <span className="flex shrink-0 items-center gap-3 text-xs text-slate-400">
+                      {countByRule.get(r.id) ?? 0} заданий
+                      <span className="text-base transition group-open:rotate-180">▾</span>
+                    </span>
+                  </summary>
+                  <div className="px-4 pb-4">
+                    <p className="text-sm text-slate-600">{r.explanation}</p>
+                    <ul className="mt-2 text-sm italic text-slate-500">
+                      {r.examples.map((e) => (
+                        <li key={e}>{e}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </details>
+              ))}
+            </div>
           </section>
         );
       })}

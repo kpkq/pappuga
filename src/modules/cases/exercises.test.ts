@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sentencesForTest } from './testData';
+import { bankForTest } from './testData';
 import {
   buildExercises,
   candidateSlots,
@@ -10,6 +10,7 @@ import {
   triggerBase,
   type ChooseCaseExercise,
   type ChooseFormExercise,
+  type SentenceExercise,
 } from './exercises';
 
 // детерминированный генератор для повторяемых тестов
@@ -18,7 +19,8 @@ const seeded = (seed = 1) => () => {
   return (seed - 1) / 2147483646;
 };
 
-const all = sentencesForTest();
+const bank = bankForTest();
+const all = bank.sentences;
 
 describe('candidateSlots', () => {
   it('фильтрует по падежам, правилам и исключениям', () => {
@@ -35,18 +37,18 @@ describe('candidateSlots', () => {
 
 describe('buildExercises', () => {
   it('не больше count и без повторов', () => {
-    const exs = buildExercises(all, { ...DEFAULT_SETTINGS, count: 10 }, seeded());
+    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, count: 10 }, seeded()) as SentenceExercise[];
     expect(exs).toHaveLength(10);
     expect(new Set(exs.map((e) => e.sentence.id)).size).toBe(10);
   });
 
   it('если заданий меньше, чем count, — отдаёт сколько есть', () => {
-    const exs = buildExercises(all, { ...DEFAULT_SETTINGS, count: 1000 }, seeded());
+    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, count: 1000 }, seeded());
     expect(exs).toHaveLength(all.length);
   });
 
   it('в «Выбери форму» 4 варианта, ровно один верный, ответ среди них', () => {
-    const exs = buildExercises(all, { ...DEFAULT_SETTINGS, count: 30 }, seeded()) as ChooseFormExercise[];
+    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, count: 30 }, seeded()) as ChooseFormExercise[];
     for (const e of exs) {
       expect(e.options).toHaveLength(4);
       expect(e.options.filter((o) => o.correct)).toHaveLength(1);
@@ -55,22 +57,22 @@ describe('buildExercises', () => {
   });
 
   it('микс даёт оба режима и теги режима', () => {
-    const exs = buildExercises(all, { ...DEFAULT_SETTINGS, mode: 'mixed', count: 30 }, seeded(7));
+    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, mode: 'mixed', count: 30 }, seeded(7));
     const modes = new Set(exs.map((e) => e.mode));
     expect(modes).toEqual(new Set(['choose-form', 'choose-case']));
     for (const e of exs) expect(e.tags).toContain(`mode:${e.mode}`);
   });
 
   it('rebuildExercises сохраняет набор заданий', () => {
-    const exs = buildExercises(all, { ...DEFAULT_SETTINGS, count: 5 }, seeded());
-    const again = rebuildExercises(exs, seeded(3));
+    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, count: 5 }, seeded()) as SentenceExercise[];
+    const again = rebuildExercises(exs, seeded(3)) as SentenceExercise[];
     expect(again.map((e) => e.sentence.id).sort()).toEqual(exs.map((e) => e.sentence.id).sort());
   });
 });
 
 describe('оценка ответа', () => {
   it('«Выбери форму»: неверный вариант записывает падеж дистрактора', () => {
-    const [e] = buildExercises(all, { ...DEFAULT_SETTINGS, count: 1 }, seeded()) as ChooseFormExercise[];
+    const [e] = buildExercises(bank, { ...DEFAULT_SETTINGS, count: 1 }, seeded()) as ChooseFormExercise[];
     const wrong = e.options.find((o) => !o.correct)!;
     const d = gradeChooseForm(e, wrong);
     expect(d.correct).toBe(false);
@@ -81,7 +83,7 @@ describe('оценка ответа', () => {
   });
 
   it('«Определи падеж»', () => {
-    const [e] = buildExercises(all, { ...DEFAULT_SETTINGS, mode: 'choose-case', count: 1 }, seeded()) as ChooseCaseExercise[];
+    const [e] = buildExercises(bank, { ...DEFAULT_SETTINGS, mode: 'choose-case', count: 1 }, seeded()) as ChooseCaseExercise[];
     expect(gradeChooseCase(e, e.slot.case).correct).toBe(true);
     const other = e.slot.case === 'M' ? 'D' : 'M';
     const d = gradeChooseCase(e, other);

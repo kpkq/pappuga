@@ -1,10 +1,11 @@
 import { useCallback, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import type { Attempt } from '../core/types';
-import { sentences } from '../modules/cases/data';
+import { bank } from '../modules/cases/data';
 import {
   buildExercises,
   DEFAULT_SETTINGS,
+  isSentenceMode,
   rebuildExercises,
   type CasesExercise,
   type SessionSettings,
@@ -44,7 +45,10 @@ export default function TrainPage() {
   const [settings, setSettings] = useState<SessionSettings>(() => {
     const loaded = loadSettings();
     const preset = (location.state as { preset?: Partial<SessionSettings> } | null)?.preset;
-    return preset ? { ...loaded, cases: [], rules: [], onlyExceptions: false, ...preset } : loaded;
+    if (!preset) return loaded;
+    // правила фильтруются только в режимах с предложениями
+    const mode = preset.rules?.length && !isSentenceMode(loaded.mode) ? 'choose-form' : loaded.mode;
+    return { ...loaded, mode, cases: [], rules: [], onlyExceptions: false, onlyPronouns: false, ...preset };
   });
   const [phase, setPhase] = useState<Phase>({ name: 'setup' });
 
@@ -54,7 +58,7 @@ export default function TrainPage() {
 
   const start = () => {
     saveSettings(settings);
-    startWith(buildExercises(sentences, settings));
+    startWith(buildExercises(bank, settings));
   };
 
   const finish = useCallback((attempts: Attempt[]) => {

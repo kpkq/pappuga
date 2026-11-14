@@ -1,6 +1,6 @@
 import type { Attempt } from '../../../core/types';
 import { rulesById } from '../data';
-import type { CasesExercise } from '../exercises';
+import type { SentenceExercise } from '../exercises';
 import { CASE_LABELS, NUMBER_LABELS, TRIGGER_LABELS, VARIANT_LABELS } from '../labels';
 import type { Case } from '../types';
 
@@ -9,7 +9,7 @@ export function Feedback({
   attempt,
   onNext,
 }: {
-  ex: CasesExercise;
+  ex: SentenceExercise;
   attempt: Attempt;
   onNext: () => void;
 }) {
@@ -25,6 +25,13 @@ export function Feedback({
         wrongNote = `«${opt.form}» — это ${caseName(opt.case)}, ${NUMBER_LABELS[opt.number]}${
           opt.variant ? `, ${VARIANT_LABELS[opt.variant]}` : ''
         }`;
+    } else if (ex.mode === 'type-form') {
+      const gc = attempt.givenCategory as Case | undefined;
+      wrongNote = attempt.diacriticOnly
+        ? 'Почти верно — проверь польские буквы (ą, ę, ó, ł…).'
+        : gc
+          ? `«${attempt.given}» — это ${caseName(gc)}`
+          : `«${attempt.given}» — такой формы нет среди известных форм этого слова`;
     } else {
       wrongNote = `Ты выбрал ${caseName(attempt.given as Case)}`;
     }
