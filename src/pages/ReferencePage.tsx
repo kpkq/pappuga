@@ -293,8 +293,10 @@ function PronounsTab() {
                   const plain = cell?.plain ?? [];
                   const short = cell?.short ?? [];
                   const prep = (cell?.prep ?? []).filter((f) => c === 'Ms' || !plain.includes(f));
+                  const empty = plain.length === 0 && short.length === 0 && (c === 'M' || prep.length === 0);
                   return (
                     <td key={p.lemma} className="px-3 py-2">
+                      {empty && <div className="text-slate-300">—</div>}
                       {plain.length > 0 && <div>{plain.join(', ')}</div>}
                       {short.length > 0 && <div className="text-slate-500">{short.join(', ')} (кратк.)</div>}
                       {c !== 'M' && prep.length > 0 && <div className="font-semibold text-brand-700">{prep.join(', ')}</div>}

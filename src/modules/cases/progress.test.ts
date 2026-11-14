@@ -115,6 +115,7 @@ describe('фильтр по числу', () => {
     const pl = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ALL_MODES, number: 'pl', count: 40 });
     expect(pl.length).toBeGreaterThan(0);
     for (const e of pl) {
+      if (e.mode === 'pronouns' && e.pronoun.reflexive) continue; // у się нет числа — подходит к любому
       const n = isSentenceExercise(e) ? e.slot.number : e.mode === 'decline' ? e.number : e.pronoun.number;
       expect(n).toBe('pl');
     }

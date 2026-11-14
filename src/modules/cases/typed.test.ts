@@ -73,6 +73,24 @@ describe('pronouns', () => {
     expect(prep.tags).toContain('rule:pron_after_prep');
   });
 
+  it('się: свои шаблоны, нет Mianownika, подходит к любому числу', () => {
+    const sie = pron('się');
+    const c = makePronounExercise({ pronoun: sie, case: 'C', context: 'plain' }, 'k');
+    expect(c.frame).toBe('Kupiłam ___ nową sukienkę.');
+    expect(gradePronoun(c, 'sobie').correct).toBe(true);
+    const b = makePronounExercise({ pronoun: sie, case: 'B', context: 'plain' }, 'k');
+    expect(gradePronoun(b, 'się').correct).toBe(true);
+    expect(gradePronoun(b, 'siebie').correct).toBe(true);
+    const n = makePronounExercise({ pronoun: sie, case: 'N', context: 'prep' }, 'k');
+    expect(n.frame).toContain('ze ___');
+    expect(gradePronoun(n, 'sobą').correct).toBe(true);
+    expect(n.tags).toContain('pron-reflexive');
+    expect(n.tags).not.toContain('rule:pron_after_prep');
+    const pl = candidatePronounPrompts(bank.pronouns, { cases: [], number: 'pl' });
+    expect(pl.some((p) => p.pronoun.lemma === 'się')).toBe(true);
+    expect(pl.some((p) => p.pronoun.lemma === 'ja')).toBe(false);
+  });
+
   it('ze mną', () => {
     const ex = makePronounExercise({ pronoun: pron('ja'), case: 'N', context: 'prep' }, 'k');
     expect(ex.frame).toContain('ze ___');
@@ -103,6 +121,6 @@ describe('buildExercises для новых режимов', () => {
   it('countAvailable и фильтр «только местоимения»', () => {
     const pronSlots = countAvailable(bank, { ...DEFAULT_SETTINGS, onlyPronouns: true });
     expect(pronSlots).toBe(bank.sentences.filter((s) => s.slots[0].pos === 'pron').length);
-    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['pronouns'] })).toBe(81);
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['pronouns'] })).toBe(bank.pronouns.length * 9);
   });
 });

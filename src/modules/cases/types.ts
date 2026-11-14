@@ -80,10 +80,15 @@ export interface PronounCell {
 export interface Pronoun {
   lemma: string;
   translation: string;
-  number: GNumber;
+  /** У возвратного się числа нет — оно одно для всех лиц */
+  number?: GNumber;
   /** Для ja/ty/my/wy род не определён */
   gender?: Gender;
+  /** Возвратное (się / siebie / sobie / sobą): нет Mianownika */
+  reflexive?: boolean;
   forms: Partial<Record<Case, PronounCell>>;
+  /** Свои предложения-шаблоны (для się стандартные не подходят: объект = подлежащее) */
+  frames?: Partial<Record<Case, { plain?: string; prep?: string }>>;
 }
 
 /** Справочник: окончание с примерами. */

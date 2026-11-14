@@ -3,8 +3,14 @@ import { checkTyped, normalize } from './answer';
 import type { PronounContext, PronounExercise, SessionSettings } from './exercises';
 import { CASES, type Case, type Pronoun } from './types';
 
-/** Рамка-предложение для подстановки. «Mama» в 3-м лице, чтобы подходили все лица. */
-export function pronounFrame(c: Case, context: PronounContext, lemma: string): string {
+/**
+ * Рамка-предложение для подстановки. «Mama» в 3-м лице, чтобы подходили все лица.
+ * У местоимения могут быть свои рамки (się: объект совпадает с подлежащим).
+ */
+export function pronounFrame(c: Case, context: PronounContext, pronoun: Pronoun): string {
+  const own = pronoun.frames?.[c]?.[context];
+  if (own) return own;
+  const lemma = pronoun.lemma;
   if (context === 'plain') {
     switch (c) {
       case 'D':
@@ -55,7 +61,8 @@ export function candidatePronounPrompts(
   const out: PronounPrompt[] = [];
   for (const pronoun of pronouns)
     for (const c of CASES) {
-      if (s.number && s.number !== 'all' && pronoun.number !== s.number) continue;
+      // у się числа нет — оно подходит и к ед., и к мн. ч.
+      if (s.number && s.number !== 'all' && pronoun.number && pronoun.number !== s.number) continue;
       if (c === 'M' || c === 'W') continue;
       if (s.cases.length && !s.cases.includes(c)) continue;
       for (const context of ['plain', 'prep'] as const)
@@ -70,14 +77,17 @@ export function makePronounExercise(p: PronounPrompt, key: string): PronounExerc
   const tags = [
     'module:cases',
     `case:${p.case}`,
-    `number:${pronoun.number}`,
     'pos:pron',
     `lemma:${pronoun.lemma}`,
     `pron-context:${p.context}`,
     'mode:pronouns',
   ];
+  if (pronoun.number) tags.push(`number:${pronoun.number}`);
   if (pronoun.gender) tags.push(`gender:${pronoun.gender}`);
-  if (p.context === 'prep') tags.push('rule:pron_after_prep', 'trigger:prep');
+  if (p.context === 'prep') tags.push('trigger:prep');
+  if (pronoun.reflexive) tags.push('pron-reflexive');
+  // n-формы и краткие/полные — правила про личные местоимения; к się они не относятся
+  else if (p.context === 'prep') tags.push('rule:pron_after_prep');
   else if (cell?.short?.length) tags.push('rule:pron_short_long');
   return {
     mode: 'pronouns',
@@ -86,7 +96,7 @@ export function makePronounExercise(p: PronounPrompt, key: string): PronounExerc
     pronoun,
     case: p.case,
     context: p.context,
-    frame: pronounFrame(p.case, p.context, pronoun.lemma),
+    frame: pronounFrame(p.case, p.context, pronoun),
     accepted: acceptedPronounForms(pronoun, p.case, p.context),
     tags,
   };

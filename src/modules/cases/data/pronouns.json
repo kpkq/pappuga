@@ -25,5 +25,15 @@
              "B": {"plain": ["ich"], "prep": ["nich"]}, "N": {"plain": ["nimi"], "prep": ["nimi"]}, "Ms": {"prep": ["nich"]}}},
   {"lemma": "one", "translation": "они (не м.-личн.)", "number": "pl", "gender": "f",
    "forms": {"M": {"plain": ["one"]}, "D": {"plain": ["ich"], "prep": ["nich"]}, "C": {"plain": ["im"], "prep": ["nim"]},
-             "B": {"plain": ["je"], "prep": ["nie"]}, "N": {"plain": ["nimi"], "prep": ["nimi"]}, "Ms": {"prep": ["nich"]}}}
+             "B": {"plain": ["je"], "prep": ["nie"]}, "N": {"plain": ["nimi"], "prep": ["nimi"]}, "Ms": {"prep": ["nich"]}}},
+  {"lemma": "się", "translation": "себя (возвратное)", "reflexive": true,
+   "forms": {"D": {"plain": ["siebie"], "prep": ["siebie"]}, "C": {"plain": ["sobie"], "prep": ["sobie"]},
+             "B": {"plain": ["siebie"], "short": ["się"], "prep": ["siebie"]}, "N": {"plain": ["sobą"], "prep": ["sobą"]}, "Ms": {"prep": ["sobie"]}},
+   "frames": {
+     "D": {"plain": "Ona nie widzi ___ na tym zdjęciu.", "prep": "Zaprosiła nas do ___ na kolację."},
+     "C": {"plain": "Kupiłam ___ nową sukienkę.", "prep": "Przyciągnął ją ku ___."},
+     "B": {"plain": "On widzi ___ w lustrze.", "prep": "Uważaj na ___!"},
+     "N": {"plain": "Zajmij się wreszcie ___.", "prep": "Weź parasol ze ___."},
+     "Ms": {"prep": "Opowiedz coś o ___."}
+   }}
 ]

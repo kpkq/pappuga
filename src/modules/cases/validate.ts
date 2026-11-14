@@ -146,10 +146,14 @@ export function validatePronouns(pronouns: Pronoun[]): ValidationResult {
     const at = `pronoun ${p?.lemma ?? `#${i}`}`;
     if (!isStr(p.lemma)) errors.push(`${at}: нет lemma`);
     if (!isStr(p.translation)) errors.push(`${at}: нет translation`);
-    if (!oneOf(NUMBERS, p.number)) errors.push(`${at}: некорректный number`);
+    // у возвратного się нет числа и Mianownika
+    if (!p.reflexive && !oneOf(NUMBERS, p.number)) errors.push(`${at}: некорректный number`);
     if (p.gender !== undefined && !oneOf(GENDERS, p.gender)) errors.push(`${at}: некорректный gender`);
+    for (const [fc, f] of Object.entries(p.frames ?? {}))
+      for (const fr of [f?.plain, f?.prep])
+        if (fr !== undefined && !fr.includes('___')) errors.push(`${at}: в шаблоне ${fc} нет «___»`);
     for (const c of CASES) {
-      if (c === 'W') continue;
+      if (c === 'W' || (c === 'M' && p.reflexive)) continue;
       const cell = p.forms?.[c];
       if (!cell) {
         errors.push(`${at}: нет падежа ${c}`);
