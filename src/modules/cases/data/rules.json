@@ -44,8 +44,8 @@
   {
     "id": "numeral_gen",
     "cases": ["D"],
-    "title": "Числительные 5+ → Dopełniacz мн. ч.",
-    "explanation": "После 5 и больше (а также 12–21, 25–29…) существительное стоит в Dopełniaczu множественного числа. С 2–4 — Mianownik мн. ч. (dwa koty), кроме лично-мужских: dwóch studentów.",
+    "title": "Числительные → Dopełniacz мн. ч.",
+    "explanation": "После 5 и больше существительное стоит в Dopełniaczu множественного числа: pięć kotów, dwanaście kotów, dwadzieścia jeden kotów. Но составные на 2–4 (22–24, 32–34…) — как 2–4: Mianownik мн. ч. (dwadzieścia dwa koty). Лично-мужские существительные с любым числительным, включая dwóch, trzech, czterech, — в Dopełniaczu: dwóch studentów, pięciu lekarzy.",
     "examples": ["Pięć kotów.", "Dziesięć lat.", "Dwóch braci."]
   },
   {
@@ -87,8 +87,8 @@
     "id": "motion_acc",
     "cases": ["B"],
     "title": "w / na + направление → Biernik",
-    "explanation": "С предлогами w / na и глаголами движения (куда?) — Biernik. Место (где?) — Miejscownik.",
-    "examples": ["Idę na pocztę.", "Jedziemy w góry.", "Kładę książkę na stół."]
+    "explanation": "С предлогами w / na и глаголами движения (куда?) — Biernik. Место (где?) — Miejscownik. Чаще всего «куда?» выражают через do + Dopełniacz (idę do sklepu); w + Biernik — в устойчивых сочетаниях: w góry, w podróż.",
+    "examples": ["Idę na pocztę.", "Jedziemy w góry.", "Jadę na dworzec."]
   },
   {
     "id": "prep_acc",
@@ -100,9 +100,9 @@
   {
     "id": "time_acc",
     "cases": ["B"],
-    "title": "Длительность и повторение → Biernik",
-    "explanation": "Как долго? Как часто? — Biernik без предлога: cały dzień, każdą sobotę, jedną godzinę.",
-    "examples": ["Pracowałem cały dzień.", "Każdą sobotę gram w tenisa."]
+    "title": "Длительность → Biernik",
+    "explanation": "Как долго? — Biernik без предлога: cały dzień, całą sobotę, godzinę, rok. Повторение обычно выражают иначе: w każdą sobotę (w + Biernik), co tydzień, każdego dnia (Dopełniacz).",
+    "examples": ["Pracowałem cały dzień.", "Czekałem na ciebie godzinę."]
   },
   {
     "id": "byc_instr",
@@ -129,14 +129,14 @@
     "id": "prep_place_instr",
     "cases": ["N"],
     "title": "nad / pod / przed / za / między (где?) → Narzędnik",
-    "explanation": "Местоположение с nad, pod, przed, za, między — Narzędnik. При движении (куда?) с pod, przed, za, nad — Biernik.",
+    "explanation": "Местоположение с nad, pod, przed, za, między — Narzędnik. При движении (куда?) с теми же предлогами — Biernik: kot wszedł pod stół, jedziemy nad morze, usiadł między nas.",
     "examples": ["Kot śpi pod stołem.", "Czekam przed szkołą."]
   },
   {
     "id": "verb_instr",
     "cases": ["N"],
     "title": "Глаголы с Narzędnikiem",
-    "explanation": "Narzędnik требуют: interesować się, zajmować się, opiekować się, kierować, rządzić, martwić się (чем-то), cieszyć się.",
+    "explanation": "Narzędnik требуют: interesować się, zajmować się, opiekować się, kierować, rządzić. Внимание: cieszyć się + Narzędnik только в значении «пользоваться, обладать» (cieszyć się zdrowiem, popularnością); «радоваться чему-то» — cieszyć się z + Dopełniacz (cieszę się z prezentu). martwić się czymś возможно, но чаще martwić się o + Biernik.",
     "examples": ["Interesuję się historią.", "Opiekuję się babcią."]
   },
   {
@@ -185,7 +185,7 @@
     "id": "pron_after_prep",
     "cases": ["D", "C", "B", "N", "Ms"],
     "title": "Местоимения после предлога: n-формы",
-    "explanation": "После предлога местоимения 3-го лица получают n-: do niego, u niej, z nim, o nich. Без предлога — jego/go, jej, nim/ich.",
+    "explanation": "После предлога местоимения 3-го лица получают n-: do niego, u niej, dzięki niemu, z nią, o nich. Без предлога — jego/go, jemu/mu, jej, ją, ich, im. В Narzędniku форма одна и та же с предлогом и без: interesuję się nim, idę z nim.",
     "examples": ["Idę do niego.", "Rozmawiam z nią.", "Myślę o nich."]
   }
 ]

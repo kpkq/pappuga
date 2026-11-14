@@ -60,7 +60,7 @@
       "trigger": { "type": "negation", "word": "nie ma" }, "rule": "neg_genitive", "exception": true,
       "exceptionNote": "dziecko, мн. ч.: dzieci, dzieci, dzieciom, dziećmi, o dzieciach (M и D мн. ч. совпадают)",
       "distractors": [
-        { "form": "dziecka", "case": "D", "number": "sg" },
+        { "form": "dziecko", "case": "M", "number": "sg" },
         { "form": "dzieciom", "case": "C", "number": "pl" },
         { "form": "dziećmi", "case": "N", "number": "pl" }
       ]

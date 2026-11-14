@@ -6,7 +6,7 @@
   {"id": "numeral_gen-002", "text": "Ten kurs trwa sześć {0}.", "translation": "Этот курс длится шесть недель.", "verified": false, "source": "llm",
    "slots": [{"answer": "tygodni", "lemma": "tydzień", "case": "D", "number": "pl", "gender": "m-inan", "pos": "noun",
      "trigger": {"type": "numeral", "word": "sześć"}, "rule": "numeral_gen", "exception": true,
-     "exceptionNote": "tydzień → основа tygodń-: tygodnia, tygodniowi, tygodniem; мн. ч. tygodnie, tygodni",
+     "exceptionNote": "tydzień → основа tygodni-: tygodnia, tygodniowi, tygodniem; мн. ч. tygodnie, tygodni",
      "distractors": [{"form": "tygodnie", "case": "M", "number": "pl"}, {"form": "tydzień", "case": "M", "number": "sg"}, {"form": "tygodniach", "case": "Ms", "number": "pl"}]}]},
   {"id": "numeral_gen-003", "text": "W naszej firmie pracuje pięciu {0}.", "translation": "В нашей фирме работают пять программистов.", "verified": false, "source": "llm",
    "slots": [{"answer": "programistów", "lemma": "programista", "case": "D", "number": "pl", "gender": "m-pers", "pos": "noun",
