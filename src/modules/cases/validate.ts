@@ -7,6 +7,7 @@ import {
   TRIGGER_TYPES,
   type Lexeme,
   type Pronoun,
+  type Reference,
   type Rule,
   type Sentence,
   type Slot,
@@ -162,6 +163,35 @@ export function validatePronouns(pronouns: Pronoun[]): ValidationResult {
         errors.push(`${at}: Miejscownik бывает только после предлога`);
     }
   });
+  return { errors, warnings: [] };
+}
+
+export function validateReference(ref: Reference): ValidationResult {
+  const errors: string[] = [];
+  for (const c of CASES) {
+    const rc = ref.cases?.[c];
+    const at = `reference ${c}`;
+    if (!rc) {
+      errors.push(`${at}: нет падежа`);
+      continue;
+    }
+    if (!isStr(rc.ru) || !isStr(rc.questions) || !isStr(rc.usage)) errors.push(`${at}: нет ru / questions / usage`);
+    if (!Array.isArray(rc.prepositions) || !Array.isArray(rc.verbs)) errors.push(`${at}: нет списков предлогов / глаголов`);
+    for (const g of GENDERS)
+      for (const n of NUMBERS) {
+        const cell = rc.endings?.[g]?.[n];
+        if (!Array.isArray(cell) || cell.length === 0) errors.push(`${at}: нет окончаний ${g}/${n}`);
+        else
+          cell.forEach((e, i) => {
+            if (!isStr(e.e) || !Array.isArray(e.ex) || e.ex.length === 0 || !e.ex.every(isStr))
+              errors.push(`${at}: ${g}/${n}[${i}] — нет окончания или примеров`);
+          });
+      }
+    if (!Array.isArray(rc.examples) || rc.examples.length === 0) errors.push(`${at}: нет примеров`);
+    const s = ref.summary?.[c];
+    if (!s || ![s.m, s.f, s.n, s.pl].every(isStr)) errors.push(`${at}: нет строки в сводной таблице`);
+  }
+  if (!Array.isArray(ref.pronounNotes)) errors.push('reference: нет pronounNotes');
   return { errors, warnings: [] };
 }
 

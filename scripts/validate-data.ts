@@ -1,11 +1,12 @@
 // Проверка контента модуля «Падежи»: npm run validate
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Lexeme, Pronoun, Rule, Sentence } from '../src/modules/cases/types';
+import type { Lexeme, Pronoun, Reference, Rule, Sentence } from '../src/modules/cases/types';
 import {
   coverageReport,
   validateLexemes,
   validatePronouns,
+  validateReference,
   validateRules,
   validateSentences,
 } from '../src/modules/cases/validate';
@@ -16,6 +17,7 @@ const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) 
 const rules = readJson<Rule[]>(join(dataDir, 'rules.json'));
 const lexemes = readJson<Lexeme[]>(join(dataDir, 'lexemes.json'));
 const pronouns = readJson<Pronoun[]>(join(dataDir, 'pronouns.json'));
+const reference = readJson<Reference>(join(dataDir, 'reference.json'));
 const sentDir = join(dataDir, 'sentences');
 const sentences = readdirSync(sentDir)
   .filter((f) => f.endsWith('.json'))
@@ -26,6 +28,7 @@ const results = [
   validateSentences(sentences, rules),
   validateLexemes(lexemes),
   validatePronouns(pronouns),
+  validateReference(reference),
 ];
 const errors = results.flatMap((r) => r.errors);
 const warnings = results.flatMap((r) => r.warnings);

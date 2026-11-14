@@ -4,6 +4,7 @@ import type { DeclineExercise, PronounExercise } from '../exercises';
 import { CASE_LABELS, NUMBER_LABELS } from '../labels';
 import type { Case } from '../types';
 import { LexemeTable, PronounTable } from './ParadigmTable';
+import { ReferenceLink } from './ReferenceLink';
 
 /** Обратная связь для режимов с вводом: «Просклоняй» и «Местоимения». */
 export function TypedFeedback({
@@ -79,6 +80,14 @@ export function TypedFeedback({
           <PronounTable pronoun={ex.pronoun} active={{ case: ex.case, context: ex.context }} />
         )}
       </div>
+
+      {ex.mode === 'decline' ? (
+        <ReferenceLink c={ex.case} />
+      ) : (
+        <a href="/rules?tab=pron" target="_blank" rel="noopener" className="inline-block text-sm text-brand-700 hover:underline">
+          📖 Все местоимения в справочнике ↗
+        </a>
+      )}
 
       <button
         onClick={onNext}

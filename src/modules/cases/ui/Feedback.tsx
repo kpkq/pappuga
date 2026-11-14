@@ -3,6 +3,7 @@ import { rulesById } from '../data';
 import type { SentenceExercise } from '../exercises';
 import { CASE_LABELS, NUMBER_LABELS, TRIGGER_LABELS, VARIANT_LABELS } from '../labels';
 import type { Case } from '../types';
+import { ReferenceLink } from './ReferenceLink';
 
 export function Feedback({
   ex,
@@ -89,6 +90,8 @@ export function Feedback({
           <p className="mt-1 italic text-slate-500">{rule.examples.join(' · ')}</p>
         </div>
       )}
+
+      <ReferenceLink c={slot.case} />
 
       <button
         onClick={onNext}

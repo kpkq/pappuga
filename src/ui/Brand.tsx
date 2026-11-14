@@ -19,15 +19,11 @@ export function ParrotIcon({ className = 'size-8' }: { className?: string }) {
   );
 }
 
-/** Логотип-надпись: P·app·uga — «app» белыми буквами с красным контуром (без фона). */
+/** Логотип-надпись: «Pappuga» целиком красным. */
 export function Wordmark({ className = '' }: { className?: string }) {
   return (
-    <span className={`inline-block font-extrabold leading-none tracking-tight text-brand-700 ${className}`}>
-      P
-      <span className="text-white" style={{ WebkitTextStroke: '0.06em var(--color-brand-700)', paintOrder: 'stroke fill' }}>
-        app
-      </span>
-      uga
+    <span className={`inline-block font-extrabold leading-none tracking-tight text-brand-600 ${className}`}>
+      Pappuga
     </span>
   );
 }

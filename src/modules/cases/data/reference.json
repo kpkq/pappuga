@@ -1,0 +1,301 @@
+{
+  "cases": {
+    "M": {
+      "ru": "Именительный",
+      "questions": "kto? co?",
+      "usage": "Словарная форма. Подлежащее (кто делает?) и сказуемое после «to jest / to są».",
+      "prepositions": [],
+      "verbs": ["to jest / to są", "nazywać się (Nazywam się Anna)"],
+      "endings": {
+        "m-pers": {
+          "sg": [{"e": "-Ø", "ex": ["student", "lekarz"]}, {"e": "-a", "ex": ["tata", "kolega"], "note": "мужчины на -a"}],
+          "pl": [
+            {"e": "-i / -y", "ex": ["studenci", "Polacy", "doktorzy"], "note": "с чередованием: t→ci, k→cy, r→rzy"},
+            {"e": "-owie", "ex": ["panowie", "synowie", "ojcowie"]},
+            {"e": "-e", "ex": ["lekarze", "nauczyciele"], "note": "после мягких и шипящих"}
+          ]
+        },
+        "m-anim": {
+          "sg": [{"e": "-Ø", "ex": ["kot", "pies"]}],
+          "pl": [{"e": "-y", "ex": ["koty", "psy"]}, {"e": "-i", "ex": ["ptaki"], "note": "после k, g"}, {"e": "-e", "ex": ["konie", "słonie"]}]
+        },
+        "m-inan": {
+          "sg": [{"e": "-Ø", "ex": ["stół", "dom"]}],
+          "pl": [{"e": "-y", "ex": ["stoły", "domy"]}, {"e": "-i", "ex": ["parki"], "note": "после k, g"}, {"e": "-e", "ex": ["klucze", "pokoje"]}]
+        },
+        "f": {
+          "sg": [{"e": "-a", "ex": ["mama", "kobieta"]}, {"e": "-i", "ex": ["pani"]}, {"e": "-Ø", "ex": ["noc", "rzecz"]}],
+          "pl": [{"e": "-y", "ex": ["kobiety", "mamy"]}, {"e": "-i", "ex": ["matki", "książki"], "note": "после k, g"}, {"e": "-e", "ex": ["ulice", "noce", "lekcje"]}]
+        },
+        "n": {
+          "sg": [{"e": "-o", "ex": ["okno", "miasto"]}, {"e": "-e", "ex": ["morze", "pole"]}, {"e": "-ę", "ex": ["imię", "zwierzę"]}, {"e": "-um", "ex": ["muzeum"]}],
+          "pl": [{"e": "-a", "ex": ["okna", "miasta", "imiona", "zwierzęta", "muzea"]}]
+        }
+      },
+      "notes": [
+        "Лично-мужское мн. ч. меняет согласную: student → studenci, Polak → Polacy, profesor → profesorowie / profesorzy.",
+        "Запомни особые формы мн. ч.: człowiek → ludzie, brat → bracia, przyjaciel → przyjaciele, ksiądz → księża, dziecko → dzieci, rok → lata, oko → oczy, ręka → ręce."
+      ],
+      "examples": [
+        {"pl": "Mój brat jest w domu.", "ru": "Мой брат дома."},
+        {"pl": "To jest nowa książka.", "ru": "Это новая книга."},
+        {"pl": "Studenci czekają na autobus.", "ru": "Студенты ждут автобус."}
+      ]
+    },
+    "D": {
+      "ru": "Родительный",
+      "questions": "kogo? czego?",
+      "usage": "После отрицания, многих предлогов и глаголов, после слов количества и числительных 5+, принадлежность (чей?).",
+      "prepositions": ["do", "od", "z (откуда)", "bez", "dla", "u", "obok", "koło", "około", "podczas", "według", "wśród", "zamiast", "oprócz", "naprzeciwko", "z powodu"],
+      "verbs": ["szukać", "potrzebować", "słuchać", "uczyć się", "bać się", "unikać", "używać", "pilnować", "życzyć (komuś czegoś)", "nie mieć / nie widzieć… (отрицание)"],
+      "endings": {
+        "m-pers": {
+          "sg": [{"e": "-a", "ex": ["studenta", "brata", "lekarza"]}],
+          "pl": [{"e": "-ów", "ex": ["studentów", "panów", "synów"]}, {"e": "-y / -i", "ex": ["lekarzy", "nauczycieli"], "note": "после мягких и шипящих"}]
+        },
+        "m-anim": {
+          "sg": [{"e": "-a", "ex": ["kota", "psa"]}],
+          "pl": [{"e": "-ów", "ex": ["kotów", "psów"]}, {"e": "-i", "ex": ["koni", "słoni"]}]
+        },
+        "m-inan": {
+          "sg": [{"e": "-u", "ex": ["domu", "stołu", "czasu"], "note": "чаще"}, {"e": "-a", "ex": ["klucza", "komputera", "chleba"], "note": "надо запоминать"}],
+          "pl": [{"e": "-ów", "ex": ["domów", "stołów"]}, {"e": "-y / -i", "ex": ["kluczy", "pokoi"]}]
+        },
+        "f": {
+          "sg": [{"e": "-y", "ex": ["kobiety", "mamy", "ulicy", "nocy"]}, {"e": "-i", "ex": ["matki", "pani", "lekcji"], "note": "после k, g и мягких"}],
+          "pl": [{"e": "-Ø", "ex": ["kobiet", "mam", "książek", "ulic"], "note": "часто с беглым -e-"}, {"e": "-y / -i", "ex": ["nocy", "rzeczy", "lekcji"]}]
+        },
+        "n": {
+          "sg": [{"e": "-a", "ex": ["okna", "miasta", "morza", "imienia"]}],
+          "pl": [{"e": "-Ø", "ex": ["okien", "miast", "mórz", "imion"], "note": "часто с беглым -e- или ó"}, {"e": "-ów", "ex": ["muzeów"], "note": "редко"}]
+        }
+      },
+      "notes": [
+        "У неодушевлённых м. р. окончание -a / -u надо запоминать: domu, stołu, czasu — но klucza, komputera, chleba, zęba. Месяцы и многие города — на -a: stycznia, Krakowa.",
+        "В мн. ч. ж. и ср. р. часто нулевое окончание с беглой гласной: książka → książek, okno → okien, siostra → sióstr, morze → mórz.",
+        "Особые формы: dzieci, ludzi, braci, przyjaciół, księży, pieniędzy, lat, tygodni, dni, oczu, rąk.",
+        "С числительными 2–4 — Mianownik (dwa koty), с 5+ — Dopełniacz (pięć kotów); лично-мужские — Dopełniacz с любым числом (dwóch studentów)."
+      ],
+      "examples": [
+        {"pl": "Nie mam czasu.", "ru": "У меня нет времени."},
+        {"pl": "Idę do sklepu.", "ru": "Я иду в магазин."},
+        {"pl": "Szukam klucza.", "ru": "Я ищу ключ."}
+      ]
+    },
+    "C": {
+      "ru": "Дательный",
+      "questions": "komu? czemu?",
+      "usage": "Кому? — адресат действия, глаголы pomagać / dziękować / dawać, предлоги dzięki, przeciw(ko), wbrew, ku, безличные состояния (jest mi zimno).",
+      "prepositions": ["dzięki", "przeciw(ko)", "wbrew", "ku"],
+      "verbs": ["pomagać", "dziękować", "dawać", "wierzyć", "ufać", "podobać się", "przeszkadzać", "kupować (komuś coś)", "jest mi zimno / smutno"],
+      "endings": {
+        "m-pers": {
+          "sg": [{"e": "-owi", "ex": ["studentowi", "lekarzowi"]}, {"e": "-u", "ex": ["bratu", "panu", "ojcu", "chłopcu"], "note": "короткие частые слова"}, {"e": "-e", "ex": ["tacie", "koledze"], "note": "мужчины на -a — как ж. р."}],
+          "pl": [{"e": "-om", "ex": ["studentom", "panom"]}]
+        },
+        "m-anim": {
+          "sg": [{"e": "-owi", "ex": ["koniowi"]}, {"e": "-u", "ex": ["kotu", "psu"]}],
+          "pl": [{"e": "-om", "ex": ["kotom", "psom"]}]
+        },
+        "m-inan": {
+          "sg": [{"e": "-owi", "ex": ["domowi", "stołowi"]}],
+          "pl": [{"e": "-om", "ex": ["domom", "stołom"]}]
+        },
+        "f": {
+          "sg": [{"e": "-e", "ex": ["mamie", "kobiecie", "matce", "siostrze"], "note": "с чередованием, как в Miejscowniku"}, {"e": "-y / -i", "ex": ["ulicy", "nocy", "pani", "lekcji"]}],
+          "pl": [{"e": "-om", "ex": ["kobietom", "ulicom"]}]
+        },
+        "n": {
+          "sg": [{"e": "-u", "ex": ["oknu", "miastu", "morzu", "imieniu"]}],
+          "pl": [{"e": "-om", "ex": ["oknom", "miastom"]}]
+        }
+      },
+      "notes": [
+        "-u вместо -owi у коротких частых слов: bratu, kotu, psu, panu, ojcu, chłopcu, Bogu.",
+        "Ж. р. на -e меняет согласную так же, как в Miejscowniku: matka → matce, noga → nodze, siostra → siostrze.",
+        "Ловушка из русского: dziękować komuś — «благодарить кого».",
+        "Во мн. ч. всегда -om."
+      ],
+      "examples": [
+        {"pl": "Pomagam mamie.", "ru": "Я помогаю маме."},
+        {"pl": "Dziękuję panu.", "ru": "Благодарю вас (мужчину)."},
+        {"pl": "Jest mi zimno.", "ru": "Мне холодно."}
+      ]
+    },
+    "B": {
+      "ru": "Винительный",
+      "questions": "kogo? co?",
+      "usage": "Прямое дополнение (кого? что?), направление с w / na (куда?), предлоги przez, za, o (prosić o), длительность (cały dzień).",
+      "prepositions": ["przez", "na (куда? на срок)", "w (куда? в устойч. сочетаниях)", "za (за что)", "o (prosić o, pytać o)", "po (за чем: iść po chleb)", "pod / nad / przed / za / między (куда?)"],
+      "verbs": ["mieć", "widzieć", "kochać", "lubić", "znać", "kupować", "czytać", "pisać", "pytać o", "prosić o"],
+      "endings": {
+        "m-pers": {
+          "sg": [{"e": "-a (= D)", "ex": ["studenta", "brata"]}, {"e": "-ę", "ex": ["tatę", "kolegę"], "note": "мужчины на -a"}],
+          "pl": [{"e": "= D: -ów, -y / -i", "ex": ["studentów", "lekarzy", "braci"]}]
+        },
+        "m-anim": {
+          "sg": [{"e": "-a (= D)", "ex": ["kota", "psa"]}],
+          "pl": [{"e": "= M", "ex": ["koty", "psy", "konie"]}]
+        },
+        "m-inan": {
+          "sg": [{"e": "= M", "ex": ["stół", "dom", "telefon"]}],
+          "pl": [{"e": "= M", "ex": ["stoły", "klucze"]}]
+        },
+        "f": {
+          "sg": [{"e": "-ę", "ex": ["mamę", "kobietę", "ulicę"]}, {"e": "-ą", "ex": ["panią"]}, {"e": "-Ø (= M)", "ex": ["noc", "rzecz"]}],
+          "pl": [{"e": "= M", "ex": ["kobiety", "ulice"]}]
+        },
+        "n": {
+          "sg": [{"e": "= M", "ex": ["okno", "morze", "imię"]}],
+          "pl": [{"e": "= M", "ex": ["okna", "imiona"]}]
+        }
+      },
+      "notes": [
+        "Одушевлённость: м. р. одушевлённые = Dopełniacz (widzę kota, brata), неодушевлённые = Mianownik (widzę stół).",
+        "Мн. ч.: только лично-мужские = Dopełniacz (widzę studentów), все остальные = Mianownik (widzę koty, kobiety).",
+        "При отрицании Biernik → Dopełniacz: mam kota → nie mam kota, widzę kawę → nie widzę kawy.",
+        "Куда? — w / na + Biernik; где? — w / na + Miejscownik: idę na pocztę ↔ jestem na poczcie."
+      ],
+      "examples": [
+        {"pl": "Widzę kota.", "ru": "Я вижу кота."},
+        {"pl": "Idę na pocztę.", "ru": "Я иду на почту."},
+        {"pl": "Proszę o rachunek.", "ru": "Счёт, пожалуйста."}
+      ]
+    },
+    "N": {
+      "ru": "Творительный",
+      "questions": "kim? czym? (z kim? z czym?)",
+      "usage": "być / zostać + кем, орудие и транспорт (чем?), z = «с кем», nad / pod / przed / za / między (где?), глаголы interesować się, zajmować się.",
+      "prepositions": ["z (с кем? с чем?)", "nad", "pod", "przed", "za", "między (где?)"],
+      "verbs": ["być", "zostać", "interesować się", "zajmować się", "opiekować się", "kierować", "rządzić", "jechać (автобусом)"],
+      "endings": {
+        "m-pers": {
+          "sg": [{"e": "-em", "ex": ["studentem", "lekarzem"]}, {"e": "-iem", "ex": ["Polakiem", "człowiekiem"], "note": "после k, g"}, {"e": "-ą", "ex": ["tatą", "kolegą"], "note": "мужчины на -a"}],
+          "pl": [{"e": "-ami", "ex": ["studentami", "panami"]}, {"e": "-mi", "ex": ["ludźmi", "braćmi", "przyjaciółmi"]}]
+        },
+        "m-anim": {
+          "sg": [{"e": "-em", "ex": ["kotem", "psem"]}],
+          "pl": [{"e": "-ami", "ex": ["kotami", "psami"]}, {"e": "-mi", "ex": ["końmi"]}]
+        },
+        "m-inan": {
+          "sg": [{"e": "-em", "ex": ["domem", "stołem"]}, {"e": "-iem", "ex": ["parkiem"], "note": "после k, g"}],
+          "pl": [{"e": "-ami", "ex": ["domami", "kluczami"]}, {"e": "-mi", "ex": ["pieniędzmi"]}]
+        },
+        "f": {
+          "sg": [{"e": "-ą", "ex": ["mamą", "kobietą", "ulicą", "nocą", "panią"]}],
+          "pl": [{"e": "-ami", "ex": ["kobietami", "ulicami", "nocami"]}]
+        },
+        "n": {
+          "sg": [{"e": "-em", "ex": ["oknem", "miastem", "morzem", "imieniem"]}, {"e": "-iem", "ex": ["jabłkiem"], "note": "после k, g"}],
+          "pl": [{"e": "-ami", "ex": ["oknami", "imionami"]}, {"e": "-mi", "ex": ["dziećmi"]}]
+        }
+      },
+      "notes": [
+        "После k и g пишется -iem: Polakiem, człowiekiem, jabłkiem.",
+        "Короткое -mi: ludźmi, braćmi, przyjaciółmi, dziećmi, pieniędzmi, końmi, gośćmi.",
+        "Ловушка из русского: jechać autobusem — «ехать на автобусе».",
+        "To jest student (M), но Jan jest studentem (N)."
+      ],
+      "examples": [
+        {"pl": "Jestem studentem.", "ru": "Я студент."},
+        {"pl": "Jadę do pracy autobusem.", "ru": "Я еду на работу на автобусе."},
+        {"pl": "Idę do kina z bratem.", "ru": "Я иду в кино с братом."}
+      ]
+    },
+    "Ms": {
+      "ru": "Предложный",
+      "questions": "o kim? o czym?",
+      "usage": "Только с предлогами: w / na (где?), o (о ком?), po (после, по), przy.",
+      "prepositions": ["w (где?)", "na (где?)", "o (о ком? о чём?)", "po (после, по)", "przy"],
+      "verbs": ["mówić o", "myśleć o", "marzyć o", "pamiętać o", "być / mieszkać w, na"],
+      "endings": {
+        "m-pers": {
+          "sg": [{"e": "-e", "ex": ["studencie", "profesorze", "bracie"], "note": "с чередованием"}, {"e": "-u", "ex": ["lekarzu", "Polaku", "synu", "panu"]}],
+          "pl": [{"e": "-ach", "ex": ["studentach", "panach"]}]
+        },
+        "m-anim": {
+          "sg": [{"e": "-e", "ex": ["kocie", "psie"]}, {"e": "-u", "ex": ["koniu"]}],
+          "pl": [{"e": "-ach", "ex": ["kotach", "psach"]}]
+        },
+        "m-inan": {
+          "sg": [{"e": "-e", "ex": ["stole", "samochodzie"], "note": "с чередованием"}, {"e": "-u", "ex": ["domu", "parku", "pokoju"]}],
+          "pl": [{"e": "-ach", "ex": ["domach", "stołach"]}]
+        },
+        "f": {
+          "sg": [{"e": "-e", "ex": ["mamie", "kobiecie", "Polsce"], "note": "с чередованием"}, {"e": "-y / -i", "ex": ["ulicy", "nocy", "pani", "lekcji"]}],
+          "pl": [{"e": "-ach", "ex": ["kobietach", "ulicach"]}]
+        },
+        "n": {
+          "sg": [{"e": "-e", "ex": ["oknie", "mieście"], "note": "с чередованием"}, {"e": "-u", "ex": ["morzu", "jabłku", "imieniu"]}],
+          "pl": [{"e": "-ach", "ex": ["oknach", "miastach"]}]
+        }
+      },
+      "notes": [
+        "Перед -e согласная меняется: t → ci (student → studencie), d → dzi (sąsiad → sąsiedzie), r → rz (profesor → profesorze), ł → l (stół → stole), k → c (Polska → Polsce), g → dz (noga → nodze), st → ści (miasto → mieście).",
+        "-u после k, g, ch и мягких согласных: Polaku, parku, lekarzu, pokoju. Запомни: dom → w domu, syn → o synu, pan → o panu.",
+        "Где? — Miejscownik, куда? — Biernik: jestem w domu ↔ idę do domu (D) / jadę na wieś (B).",
+        "Во мн. ч. всегда -ach."
+      ],
+      "examples": [
+        {"pl": "Jestem w domu.", "ru": "Я дома."},
+        {"pl": "Myślę o tobie.", "ru": "Я думаю о тебе."},
+        {"pl": "Po pracy idę na siłownię.", "ru": "После работы я иду в спортзал."}
+      ]
+    },
+    "W": {
+      "ru": "Звательный",
+      "questions": "обращение (o!)",
+      "usage": "Обращение к человеку: Mamo!, Panie profesorze!, Kasiu! В русском остался только в разговорном «мам!», «Вань!».",
+      "prepositions": [],
+      "verbs": [],
+      "endings": {
+        "m-pers": {
+          "sg": [{"e": "-e", "ex": ["studencie", "profesorze", "panie"], "note": "как Miejscownik"}, {"e": "-u", "ex": ["synu", "przyjacielu", "lekarzu", "Polaku"]}, {"e": "-o", "ex": ["tato", "kolego"], "note": "мужчины на -a"}],
+          "pl": [{"e": "= M", "ex": ["panowie", "studenci"]}]
+        },
+        "m-anim": {
+          "sg": [{"e": "-e", "ex": ["kocie", "psie"]}, {"e": "-u", "ex": ["koniu"]}],
+          "pl": [{"e": "= M", "ex": ["koty"]}]
+        },
+        "m-inan": {
+          "sg": [{"e": "-e / -u (как Ms)", "ex": ["stole", "domu"], "note": "почти не употребляется"}],
+          "pl": [{"e": "= M", "ex": ["stoły"]}]
+        },
+        "f": {
+          "sg": [{"e": "-o", "ex": ["mamo", "kobieto", "Anno"]}, {"e": "-u", "ex": ["Kasiu", "babciu", "mamusiu"], "note": "уменьшительные на -sia, -cia, -nia"}, {"e": "-y / -i", "ex": ["nocy", "pani"]}],
+          "pl": [{"e": "= M", "ex": ["panie", "kobiety"]}]
+        },
+        "n": {
+          "sg": [{"e": "= M", "ex": ["dziecko", "słońce"]}],
+          "pl": [{"e": "= M", "ex": ["dzieci"]}]
+        }
+      },
+      "notes": [
+        "М. р. обычно совпадает с Miejscownikiem: studencie, profesorze, lekarzu. Особые: pan → panie, ksiądz → księże, chłopiec → chłopcze, Bóg → Boże, człowiek → człowieku / człowiecze.",
+        "Вежливое обращение: panie Janie, pani Anno, panie doktorze.",
+        "В разговоре к друзьям часто обращаются просто Mianownikiem: Kasia!, Marek!",
+        "Во мн. ч. всегда = Mianownik."
+      ],
+      "examples": [
+        {"pl": "Mamo, gdzie jesteś?", "ru": "Мама, где ты?"},
+        {"pl": "Dzień dobry, panie profesorze!", "ru": "Добрый день, господин профессор!"},
+        {"pl": "Kasiu, pomóż mi!", "ru": "Кася, помоги мне!"}
+      ]
+    }
+  },
+  "summary": {
+    "M": {"m": "-Ø (-a)", "f": "-a, -i, -Ø", "n": "-o, -e, -ę, -um", "pl": "-y / -i, -e, -a; м.-личн.: -i / -y, -owie"},
+    "D": {"m": "-a (одуш.), -u / -a (неодуш.)", "f": "-y / -i", "n": "-a", "pl": "-ów, -y / -i, -Ø"},
+    "C": {"m": "-owi, -u", "f": "-e, -y / -i", "n": "-u", "pl": "-om"},
+    "B": {"m": "одуш. = D (-a), неодуш. = M", "f": "-ę (-ą)", "n": "= M", "pl": "м.-личн. = D, остальные = M"},
+    "N": {"m": "-em / -iem (-ą)", "f": "-ą", "n": "-em / -iem", "pl": "-ami (-mi)"},
+    "Ms": {"m": "-e, -u", "f": "-e, -y / -i", "n": "-e, -u", "pl": "-ach"},
+    "W": {"m": "-e, -u", "f": "-o, -u, -y / -i", "n": "= M", "pl": "= M"}
+  },
+  "pronounNotes": [
+    "Полная форма (mnie, tobie, jego, jemu) — под логическим ударением, в начале предложения и при противопоставлении; иначе — краткая (mi, ci, go, mu): Daj mi to. — Tobie to dam, a nie jemu.",
+    "После предлога местоимения 3-го лица получают n-: do niego, u niej, dzięki niemu, z nią, o nich.",
+    "С местоимением ja предлоги получают -e: ze mną, przede mną, nade mną, beze mnie, ode mnie.",
+    "Вежливое «вы» — pan / pani / państwo + глагол в 3-м лице: Czy pan wie? Czy pani ma czas?"
+  ]
+}

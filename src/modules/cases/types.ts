@@ -86,6 +86,30 @@ export interface Pronoun {
   forms: Partial<Record<Case, PronounCell>>;
 }
 
+/** Справочник: окончание с примерами. */
+export interface RefEnding {
+  e: string; // "-owi"
+  ex: string[]; // ["studentowi"]
+  note?: string;
+}
+
+export interface RefCase {
+  ru: string;
+  questions: string;
+  usage: string;
+  prepositions: string[];
+  verbs: string[];
+  endings: Record<Gender, Record<GNumber, RefEnding[]>>;
+  notes: string[];
+  examples: { pl: string; ru: string }[];
+}
+
+export interface Reference {
+  cases: Record<Case, RefCase>;
+  summary: Record<Case, { m: string; f: string; n: string; pl: string }>;
+  pronounNotes: string[];
+}
+
 export interface Lexeme {
   lemma: string;
   translation: string;

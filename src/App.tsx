@@ -2,13 +2,13 @@ import { Link, NavLink, Route, Routes } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import TrainPage from './pages/TrainPage';
 import StatsPage from './pages/StatsPage';
-import RulesPage from './pages/RulesPage';
+import ReferencePage from './pages/ReferencePage';
 import { ParrotIcon, Wordmark } from './ui/Brand';
 
 const links = [
   { to: '/train', label: 'Тренировка' },
   { to: '/stats', label: 'Статистика' },
-  { to: '/rules', label: 'Правила' },
+  { to: '/rules', label: 'Справочник' },
 ];
 
 export default function App() {
@@ -45,7 +45,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/train" element={<TrainPage />} />
           <Route path="/stats" element={<StatsPage />} />
-          <Route path="/rules" element={<RulesPage />} />
+          <Route path="/rules" element={<ReferencePage />} />
         </Routes>
       </main>
     </div>

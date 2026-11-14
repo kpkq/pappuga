@@ -1,7 +1,10 @@
-import type { Lexeme, Pronoun, Rule, Sentence } from '../types';
+import type { Lexeme, Pronoun, Reference, Rule, Sentence } from '../types';
 import lexemesJson from './lexemes.json';
 import pronounsJson from './pronouns.json';
+import referenceJson from './reference.json';
 import rulesJson from './rules.json';
+
+export const reference = referenceJson as Reference;
 
 export const rules = rulesJson as Rule[];
 export const lexemes = lexemesJson as Lexeme[];
