@@ -62,7 +62,7 @@ export function Session({
         </div>
         <div className="h-1.5 overflow-hidden rounded-full bg-slate-200">
           <div
-            className="h-full bg-red-600 transition-all"
+            className="h-full bg-brand-600 transition-all"
             style={{ width: `${((s.index + (current ? 1 : 0)) / s.total) * 100}%` }}
           />
         </div>

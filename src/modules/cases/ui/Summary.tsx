@@ -78,7 +78,7 @@ export function Summary({
         {mistakes.length > 0 && (
           <button
             onClick={() => onRepeatMistakes(mistakes.map((m) => m.ex))}
-            className="rounded-lg bg-red-600 px-5 py-2.5 font-medium text-white hover:bg-red-700"
+            className="rounded-lg bg-brand-600 px-5 py-2.5 font-medium text-white hover:bg-brand-700"
           >
             Повторить ошибки ({mistakes.length})
           </button>

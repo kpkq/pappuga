@@ -13,6 +13,7 @@ class PlappDB extends Dexie {
   attempts!: Table<Attempt, string>;
 
   constructor() {
+    // Имя базы осталось от рабочего названия PLapp — не менять, иначе пропадёт статистика
     super('plapp');
     this.version(1).stores({
       attempts: 'id, ts, module, mode, itemId',

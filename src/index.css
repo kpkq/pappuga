@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+/* Pappuga: фирменные цвета попугая. brand — оперение (бирюзово-зелёный, не путается
+   с зелёным «верно»), beak — клюв (жёлто-оранжевый), crest — хохолок (красный). */
+@theme {
+  --color-brand-50: #effcf8;
+  --color-brand-100: #d2f5ea;
+  --color-brand-200: #a6e9d6;
+  --color-brand-500: #14a383;
+  --color-brand-600: #0b8a6e;
+  --color-brand-700: #0a6f5a;
+  --color-brand-800: #0b5849;
+  --color-beak-300: #fcd34d;
+  --color-beak-400: #fbbf24;
+  --color-beak-500: #f59e0b;
+  --color-crest-500: #ef4444;
+}
+
 body {
   @apply bg-slate-50 text-slate-900 antialiased;
 }

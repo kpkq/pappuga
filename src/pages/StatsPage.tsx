@@ -49,7 +49,7 @@ export default function StatsPage() {
       <div className="space-y-4">
         <h1 className="text-2xl font-bold">Статистика</h1>
         <p className="text-slate-600">Пока нет ни одного ответа.</p>
-        <Link to="/train" className="inline-block rounded-lg bg-red-600 px-5 py-2.5 font-medium text-white hover:bg-red-700">
+        <Link to="/train" className="inline-block rounded-lg bg-brand-600 px-5 py-2.5 font-medium text-white hover:bg-brand-700">
           Начать тренировку
         </Link>
       </div>
@@ -162,7 +162,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
                 {presetFromTag(w.tag) && (
                   <button
                     onClick={() => train(w.tag)}
-                    className="shrink-0 rounded-lg border border-red-600 px-3 py-1 text-red-700 hover:bg-red-50"
+                    className="shrink-0 rounded-lg border border-brand-600 px-3 py-1 text-brand-700 hover:bg-brand-50"
                   >
                     Тренировать
                   </button>
@@ -267,7 +267,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
                 <td className="py-1.5 text-right tabular-nums">{pct(b.accuracy)}</td>
                 <td className="py-1.5 text-right tabular-nums text-slate-500">{b.total}</td>
                 <td className="py-1.5 pl-3 text-right">
-                  <button onClick={() => train(`rule:${b.key}`)} className="text-red-700 hover:underline">
+                  <button onClick={() => train(`rule:${b.key}`)} className="text-brand-700 hover:underline">
                     тренировать
                   </button>
                 </td>

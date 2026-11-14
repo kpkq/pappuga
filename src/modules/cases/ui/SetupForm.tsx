@@ -9,7 +9,7 @@ const COUNTS = [10, 20, 30];
 const chip = (active: boolean) =>
   `rounded-full border px-3 py-1 text-sm transition ${
     active
-      ? 'border-red-600 bg-red-600 text-white'
+      ? 'border-brand-600 bg-brand-600 text-white'
       : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400'
   }`;
 
@@ -55,7 +55,7 @@ export function SetupForm({
               key={m.id}
               onClick={() => set({ mode: m.id })}
               className={`rounded-lg border p-3 text-left transition ${
-                settings.mode === m.id ? 'border-red-600 bg-red-50' : 'border-slate-200 bg-white hover:border-slate-300'
+                settings.mode === m.id ? 'border-brand-600 bg-brand-50' : 'border-slate-200 bg-white hover:border-slate-300'
               }`}
             >
               <div className="font-medium">{m.title}</div>
@@ -146,7 +146,7 @@ export function SetupForm({
               type="checkbox"
               checked={settings.onlyExceptions}
               onChange={(e) => set({ onlyExceptions: e.target.checked })}
-              className="size-4 accent-red-600"
+              className="size-4 accent-brand-600"
             />
             Только исключения
           </label>
@@ -157,7 +157,7 @@ export function SetupForm({
               type="checkbox"
               checked={settings.onlyPronouns}
               onChange={(e) => set({ onlyPronouns: e.target.checked })}
-              className="size-4 accent-red-600"
+              className="size-4 accent-brand-600"
             />
             Только местоимения
           </label>
@@ -168,7 +168,7 @@ export function SetupForm({
         <button
           onClick={onStart}
           disabled={available === 0}
-          className="rounded-lg bg-red-600 px-5 py-3 font-medium text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+          className="rounded-lg bg-brand-600 px-5 py-3 font-medium text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-slate-300"
         >
           Начать
         </button>

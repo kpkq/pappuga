@@ -14,7 +14,7 @@ import { Session } from '../modules/cases/ui/Session';
 import { SetupForm } from '../modules/cases/ui/SetupForm';
 import { Summary } from '../modules/cases/ui/Summary';
 
-const SETTINGS_KEY = 'plapp.cases.settings';
+const SETTINGS_KEY = 'plapp.cases.settings'; // ключ от рабочего названия PLapp — не менять
 
 function loadSettings(): SessionSettings {
   try {
