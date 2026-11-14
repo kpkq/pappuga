@@ -6,7 +6,8 @@ export interface AttemptStore {
   add(attempt: Attempt): Promise<void>;
   all(): Promise<Attempt[]>;
   count(): Promise<number>;
-  clear(): Promise<void>;
+  /** Удалить попытки одного модуля (или все, если модуль не указан). */
+  clear(module?: string): Promise<void>;
 }
 
 class PlappDB extends Dexie {
@@ -30,7 +31,9 @@ export const attemptStore: AttemptStore = {
   },
   all: () => getDb().attempts.orderBy('ts').toArray(),
   count: () => getDb().attempts.count(),
-  async clear() {
-    await getDb().attempts.clear();
+  async clear(module) {
+    const attempts = getDb().attempts;
+    if (module === undefined) await attempts.clear();
+    else await attempts.where('module').equals(module).delete();
   },
 };

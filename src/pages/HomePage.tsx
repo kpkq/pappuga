@@ -6,6 +6,7 @@ import { CASES_MODES, DEFAULT_SETTINGS, poolCounts } from '../modules/cases/exer
 import { ProgressBar } from '../modules/cases/ui/ProgressBar';
 import { useProgress } from '../modules/cases/useProgress';
 import { loadActiveSession } from '../modules/cases/activeSession';
+import { MODULES, trainPath } from '../modules/registry';
 import { ParrotIcon, Wordmark } from '../ui/Brand';
 
 const MODE_EMOJI: Record<string, string> = {
@@ -38,11 +39,11 @@ export default function HomePage() {
     <div className="space-y-8">
       {active && (
         <Link
-          to="/train"
+          to="/train/cases"
           className="flex items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 hover:border-brand-500"
         >
           <span>
-            <span className="block font-medium">Незаконченный подход</span>
+            <span className="block font-medium">Незаконченный подход · Падежи</span>
             <span className="text-sm text-slate-600">
               Отвечено {active.attempts.length} из {active.exercises.length}
             </span>
@@ -70,15 +71,41 @@ export default function HomePage() {
             </h1>
             <p className="text-xl font-semibold">Powtarzaj jak papuga — rozumiej jak Polak.</p>
             <p className="max-w-xl text-brand-100">
-              Тренажёр польских падежей: склоняй, выбирай, вписывай — и смотри, в каком правиле ты ошибаешься.
+              Тренажёр польского: падежи с разбором ошибок по правилам, а скоро — чанки, готовые фразы по темам.
             </p>
             <Link
-              to="/train"
+              to="/train/cases"
               className="inline-block rounded-lg bg-white px-5 py-3 font-semibold text-brand-700 shadow hover:bg-brand-50"
             >
               Начать тренировку →
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="font-semibold">Модули</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {MODULES.map((m) => (
+            <Link
+              key={m.id}
+              to={trainPath(m.id)}
+              className="group flex gap-3 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-brand-500 hover:shadow-sm"
+            >
+              <span className="text-3xl" aria-hidden>
+                {m.emoji}
+              </span>
+              <span>
+                <span className="flex items-center gap-2 font-medium group-hover:text-brand-700">
+                  {m.title}
+                  {!m.ready && (
+                    <span className="rounded bg-slate-100 px-1.5 text-xs font-normal text-slate-500">в разработке</span>
+                  )}
+                </span>
+                <span className="block text-sm text-slate-500">{m.hint}</span>
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -92,13 +119,13 @@ export default function HomePage() {
       <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-semibold">Твой прогресс</h2>
+            <h2 className="font-semibold">Падежи — твой прогресс</h2>
             <p className="text-sm text-slate-500">
               Выучено = верно в 3 разных дня подряд. Решённое возвращается на повторение через 1, 3, 7 дней.
             </p>
           </div>
           <Link
-            to="/train"
+            to="/train/cases"
             state={{ preset: { pool: 'smart' } }}
             className="rounded-lg bg-brand-600 px-4 py-2 font-medium text-white hover:bg-brand-700"
           >
@@ -119,7 +146,7 @@ export default function HomePage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-semibold">Режимы</h2>
+        <h2 className="font-semibold">Режимы падежей</h2>
         <div className="grid gap-3 sm:grid-cols-3">
           {[
             ...CASES_MODES.map((m) => ({ ...m, preset: { modes: [m.id], twoPhase: false } })),
@@ -132,7 +159,7 @@ export default function HomePage() {
           ].map((m) => (
             <Link
               key={m.id}
-              to="/train"
+              to="/train/cases"
               state={{ preset: m.preset }}
               className="group rounded-xl border border-slate-200 bg-white p-4 transition hover:border-brand-500 hover:shadow-sm"
             >

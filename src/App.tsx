@@ -44,6 +44,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/train" element={<TrainPage />} />
+          <Route path="/train/:module" element={<TrainPage />} />
           <Route path="/stats" element={<StatsPage />} />
           <Route path="/rules" element={<ReferencePage />} />
         </Routes>

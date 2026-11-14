@@ -139,7 +139,7 @@ function CaseTab({ c }: { c: Case }) {
             </span>
           </h2>
           <button
-            onClick={() => navigate('/train', { state: { preset: { cases: [c] } } })}
+            onClick={() => navigate('/train/cases', { state: { preset: { cases: [c] } } })}
             className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
           >
             Тренировать {CASE_LABELS[c].pl}
@@ -236,7 +236,7 @@ function CaseTab({ c }: { c: Case }) {
                   <p className="italic text-slate-500">{r.examples.join(' · ')}</p>
                   {(countByRule.get(r.id) ?? 0) > 0 && (
                     <button
-                      onClick={() => navigate('/train', { state: { preset: { rules: [r.id] } } })}
+                      onClick={() => navigate('/train/cases', { state: { preset: { rules: [r.id] } } })}
                       className="text-brand-700 hover:underline"
                     >
                       Тренировать это правило →
@@ -261,7 +261,7 @@ function PronounsTab() {
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 className="text-2xl font-bold">Местоимения</h2>
         <button
-          onClick={() => navigate('/train', { state: { preset: { modes: ['pronouns'] } } })}
+          onClick={() => navigate('/train/cases', { state: { preset: { modes: ['pronouns'] } } })}
           className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
         >
           Тренировать местоимения
