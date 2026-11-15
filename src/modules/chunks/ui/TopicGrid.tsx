@@ -9,11 +9,14 @@ import { progressCounts, type StateMap } from '../progress';
  */
 export function TopicGrid({
   states,
+  known,
   selected,
   onToggle,
   onTrain,
 }: {
   states: StateMap;
+  /** Отмеченные «Уже знаю» — в полоске как выученные */
+  known: ReadonlySet<string>;
   selected?: string[];
   onToggle?: (topicId: string) => void;
   onTrain: (topicId: string) => void;
@@ -22,7 +25,7 @@ export function TopicGrid({
     <div className="grid gap-3 sm:grid-cols-2">
       {topics.map((t) => {
         const ids = chunks.filter((c) => c.topic === t.id).map((c) => c.id);
-        const counts = progressCounts(ids, states);
+        const counts = progressCounts(ids, states, known);
         const on = selected?.includes(t.id) ?? false;
         const selectable = !!onToggle;
         return (

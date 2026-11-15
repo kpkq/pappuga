@@ -7,7 +7,7 @@ import { ChunkDetails } from './ChunkCard';
  * Знакомство с новым чанком: карточка-переворот. Попытку не пишет.
  * Enter / пробел — перевернуть, затем Enter — «Понятно».
  */
-export function Intro({ chunk, onDone }: { chunk: Chunk; onDone: () => void }) {
+export function Intro({ chunk, onDone, onKnown }: { chunk: Chunk; onDone: () => void; onKnown: () => void }) {
   const [flipped, setFlipped] = useState(false);
 
   useEffect(() => {
@@ -49,6 +49,19 @@ export function Intro({ chunk, onDone }: { chunk: Chunk; onDone: () => void }) {
           </button>
         </div>
       )}
+      <KnownButton onClick={onKnown} />
     </div>
+  );
+}
+
+function KnownButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      onClick={onClick}
+      className="text-sm text-slate-500 underline-offset-2 hover:text-slate-900 hover:underline"
+      title="Фраза больше не будет попадаться в тренировках. Вернуть можно в настройке подхода."
+    >
+      Уже знаю — не показывать
+    </button>
   );
 }

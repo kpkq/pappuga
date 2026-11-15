@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { ProgressBar } from '../../../ui/ProgressBar';
-import { chunks } from '../data';
+import { chunks, topicsById } from '../data';
 import {
   candidates,
   countAvailable,
@@ -11,7 +11,7 @@ import {
 } from '../exercises';
 import { TYPE_LABELS } from '../labels';
 import { LADDER, progressCounts, type StateMap } from '../progress';
-import { CHUNK_TYPES, LEVELS, type ChunkMode } from '../types';
+import { CHUNK_TYPES, LEVELS, type Chunk, type ChunkMode } from '../types';
 import { TopicGrid } from './TopicGrid';
 
 const COUNTS = [10, 20, 30];
@@ -26,12 +26,18 @@ const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x
 export function ChunkSetupForm({
   settings,
   states,
+  known,
+  onUnmarkKnown,
+  onUnmarkAllKnown,
   onChange,
   onStart,
   onTrainTopic,
 }: {
   settings: ChunkSettings;
   states: StateMap;
+  known: ReadonlySet<string>;
+  onUnmarkKnown: (chunkId: string) => void;
+  onUnmarkAllKnown: () => void;
   onChange: (s: ChunkSettings) => void;
   onStart: () => void;
   onTrainTopic: (topicId: string) => void;
@@ -40,12 +46,15 @@ export function ChunkSetupForm({
   const levelsInData = useMemo(() => LEVELS.filter((l) => chunks.some((c) => c.level === l)), []);
   const typesInData = useMemo(() => CHUNK_TYPES.filter((t) => chunks.some((c) => c.type === t)), []);
 
+  // полоска — по всем фразам под фильтрами, включая отмеченные «Уже знаю» (они считаются выученными)
   const scope = candidates(chunks, settings);
   const counts = progressCounts(
     scope.map((c) => c.id),
     states,
+    known,
   );
-  const poolCount = (p: PoolChoice) => countAvailable(chunks, { ...settings, pool: p }, states);
+  const poolCount = (p: PoolChoice) => countAvailable(chunks, { ...settings, pool: p }, states, known);
+  const hidden = chunks.filter((c) => known.has(c.id));
   const available = poolCount(settings.pool);
 
   const toggleStage = (m: ChunkMode) => {
@@ -70,6 +79,7 @@ export function ChunkSetupForm({
         </div>
         <TopicGrid
           states={states}
+          known={known}
           selected={settings.topics}
           onToggle={(id) => set({ topics: toggle(settings.topics, id) })}
           onTrain={onTrainTopic}
@@ -145,6 +155,8 @@ export function ChunkSetupForm({
         </div>
       </section>
 
+      {hidden.length > 0 && <HiddenList hidden={hidden} onUnmark={onUnmarkKnown} onUnmarkAll={onUnmarkAllKnown} />}
+
       <div className="flex flex-wrap items-center gap-4">
         <button
           onClick={onStart}
@@ -160,6 +172,63 @@ export function ChunkSetupForm({
         </span>
       </div>
     </div>
+  );
+}
+
+/** «Скрыто как выученное»: список с «Вернуть» у каждой фразы и «Вернуть все» с подтверждением. */
+function HiddenList({
+  hidden,
+  onUnmark,
+  onUnmarkAll,
+}: {
+  hidden: Chunk[];
+  onUnmark: (chunkId: string) => void;
+  onUnmarkAll: () => void;
+}) {
+  const [confirm, setConfirm] = useState(false);
+  return (
+    <details className="rounded-lg border border-slate-200 bg-white">
+      <summary className="cursor-pointer px-4 py-3 text-sm">
+        <span className="font-medium text-slate-700">Скрыто как выученное: {hidden.length}</span>
+        <span className="text-slate-500"> · эти фразы не попадаются в тренировках</span>
+      </summary>
+      <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 px-4 py-2 text-sm">
+        {confirm ? (
+          <>
+            <span className="text-slate-700">Вернуть все {hidden.length} в тренировки?</span>
+            <button
+              onClick={() => {
+                onUnmarkAll();
+                setConfirm(false);
+              }}
+              className="rounded-lg bg-brand-600 px-3 py-1 font-medium text-white hover:bg-brand-700"
+            >
+              Да, вернуть все
+            </button>
+            <button onClick={() => setConfirm(false)} className="rounded-lg border border-slate-300 px-3 py-1 hover:border-slate-400">
+              Отмена
+            </button>
+          </>
+        ) : (
+          <button onClick={() => setConfirm(true)} className="text-brand-700 hover:underline">
+            Вернуть все
+          </button>
+        )}
+      </div>
+      <ul className="divide-y divide-slate-100 border-t border-slate-100">
+        {hidden.map((c) => (
+          <li key={c.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-2 text-sm">
+            <span>
+              <b lang="pl">{c.pl}</b> <span className="text-slate-500">— {c.ru}</span>
+              <span className="ml-2 text-xs text-slate-400">{topicsById.get(c.topic)?.title}</span>
+            </span>
+            <button onClick={() => onUnmark(c.id)} className="text-brand-700 hover:underline">
+              Вернуть
+            </button>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 

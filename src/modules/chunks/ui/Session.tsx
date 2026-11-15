@@ -13,14 +13,23 @@ export function ChunkSession({
   onProgress,
   onFinish,
   onQuit,
+  known,
+  onMarkKnown,
+  onUnmarkKnown,
 }: {
   exercises: ChunkExercise[];
   initialAttempts?: Attempt[];
-  onProgress?: (attempts: Attempt[]) => void;
-  onFinish: (attempts: Attempt[]) => void;
+  /** После каждого ответа и пропуска — чтобы сохранить незаконченный подход */
+  onProgress?: (attempts: Attempt[], exercises: ChunkExercise[]) => void;
+  onFinish: (attempts: Attempt[], exercises: ChunkExercise[]) => void;
   onQuit: () => void;
+  known: ReadonlySet<string>;
+  onMarkKnown: (chunkId: string) => void;
+  onUnmarkKnown: (chunkId: string) => void;
 }) {
-  const s = useSession(exercises, initialAttempts);
+  // «Уже знаю» на карточке знакомства убирает задание из подхода — список может сокращаться
+  const [items, setItems] = useState(exercises);
+  const s = useSession(items, initialAttempts);
   const { next, current, finished, attempts, amend } = s;
   // по какому индексу карточка знакомства уже просмотрена
   const [introSeen, setIntroSeen] = useState(-1);
@@ -28,14 +37,14 @@ export function ChunkSession({
   const onProgressRef = useRef(onProgress);
   onProgressRef.current = onProgress;
   useEffect(() => {
-    // и новые ответы, и «Засчитать» (та же длина, другое содержимое) — сохраняем
-    if (attempts !== (initialAttempts as Attempt[]) && attempts.length >= initialAttempts.length)
-      onProgressRef.current?.(attempts);
-  }, [attempts, initialAttempts]);
+    // новые ответы, «Засчитать» (та же длина, другое содержимое) и пропуски — сохраняем
+    if ((attempts !== initialAttempts || items !== exercises) && attempts.length >= initialAttempts.length)
+      onProgressRef.current?.(attempts, items);
+  }, [attempts, initialAttempts, items, exercises]);
 
   useEffect(() => {
-    if (finished) onFinish(attempts);
-  }, [finished, attempts, onFinish]);
+    if (finished) onFinish(attempts, items);
+  }, [finished, attempts, items, onFinish]);
 
   useEffect(() => {
     if (!current) return;
@@ -60,6 +69,12 @@ export function ChunkSession({
   const undo = useCallback(() => amend(undoSelfAccept), [amend]);
   const index = s.index;
   const doneIntro = useCallback(() => setIntroSeen(index), [index]);
+  const skipKnown = useCallback(() => {
+    const id = items[index]?.chunk.id;
+    if (!id) return;
+    onMarkKnown(id);
+    setItems((list) => list.filter((_, i) => i !== index));
+  }, [items, index, onMarkKnown]);
 
   const ex = s.item;
   if (!ex) return null;
@@ -92,7 +107,7 @@ export function ChunkSession({
       </div>
 
       {showIntro ? (
-        <Intro key={`intro:${ex.key}`} chunk={ex.chunk} onDone={doneIntro} />
+        <Intro key={`intro:${ex.key}`} chunk={ex.chunk} onDone={doneIntro} onKnown={skipKnown} />
       ) : (
         <>
           {ex.mode === 'recognize' ? (
@@ -101,7 +116,17 @@ export function ChunkSession({
             <Typed key={ex.key} ex={ex} attempt={current} onAnswer={s.answer} />
           )}
           {current && (
-            <ChunkFeedback ex={ex} attempt={current} onNext={next} onSelfAccept={accept} onUndo={undo} />
+            <ChunkFeedback
+              ex={ex}
+              attempt={current}
+              onNext={next}
+              onSelfAccept={accept}
+              onUndo={undo}
+              known={known.has(ex.chunk.id)}
+              onToggleKnown={() =>
+                known.has(ex.chunk.id) ? onUnmarkKnown(ex.chunk.id) : onMarkKnown(ex.chunk.id)
+              }
+            />
           )}
         </>
       )}

@@ -9,6 +9,7 @@ import { loadActiveSession } from '../modules/cases/activeSession';
 import { MODULES, trainPath } from '../modules/registry';
 import { chunkSession } from '../modules/chunks/activeSession';
 import { useChunkProgress } from '../modules/chunks/useChunkProgress';
+import { useKnownMarks } from '../modules/chunks/knownMarks';
 import { TopicGrid } from '../modules/chunks/ui/TopicGrid';
 import type { ChunkPreset } from '../modules/chunks/ui/ChunksTrain';
 import { ParrotIcon, Wordmark } from '../ui/Brand';
@@ -40,6 +41,7 @@ export default function HomePage() {
   const [active] = useState(() => loadActiveSession());
   const [activeChunks] = useState(() => chunkSession.load());
   const { states: chunkStates } = useChunkProgress();
+  const { known: knownChunks } = useKnownMarks();
   const navigate = useNavigate();
 
   return (
@@ -194,6 +196,7 @@ export default function HomePage() {
         </div>
         <TopicGrid
           states={chunkStates}
+          known={knownChunks}
           onTrain={(id) =>
             navigate('/train/chunks', { state: { preset: { topics: [id] }, start: true } satisfies ChunkPreset })
           }

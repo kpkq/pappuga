@@ -11,6 +11,7 @@ import {
   type ChunkSettings,
 } from '../exercises';
 import { LADDER } from '../progress';
+import { useKnownMarks } from '../knownMarks';
 import { useChunkProgress } from '../useChunkProgress';
 import { ChunkSession } from './Session';
 import { ChunkSetupForm } from './SetupForm';
@@ -63,6 +64,7 @@ export default function ChunksTrain() {
       : { name: 'setup' },
   );
   const { states, last, loaded, reload } = useChunkProgress();
+  const { known, mark, unmark, unmarkAll } = useKnownMarks();
 
   const startWith = useCallback((exercises: ChunkExercise[]) => {
     const startedAt = Date.now();
@@ -74,9 +76,9 @@ export default function ChunksTrain() {
   const start = useCallback(
     (s: ChunkSettings) => {
       saveSettings(s);
-      startWith(buildChunkExercises(chunks, s, Math.random, states, last));
+      startWith(buildChunkExercises(chunks, s, Math.random, states, last, known));
     },
-    [startWith, states, last],
+    [startWith, states, last, known],
   );
 
   const trainTopic = (topicId: string) => {
@@ -94,17 +96,17 @@ export default function ChunksTrain() {
   }, [nav.start, loaded, start, settings]);
 
   const progress = useCallback(
-    (attempts: Attempt[]) => {
+    (attempts: Attempt[], exercises: ChunkExercise[]) => {
       if (phase.name !== 'session') return;
-      chunkSession.save({ exercises: phase.exercises, attempts, startedAt: phase.startedAt });
+      chunkSession.save({ exercises, attempts, startedAt: phase.startedAt });
     },
     [phase],
   );
 
   const finish = useCallback(
-    (attempts: Attempt[]) => {
+    (attempts: Attempt[], exercises: ChunkExercise[]) => {
       chunkSession.clear();
-      setPhase((p) => (p.name === 'session' ? { name: 'summary', exercises: p.exercises, attempts } : p));
+      setPhase((p) => (p.name === 'session' ? { name: 'summary', exercises, attempts } : p));
       reload();
     },
     [reload],
@@ -118,6 +120,9 @@ export default function ChunksTrain() {
         initialAttempts={phase.initialAttempts}
         onProgress={progress}
         onFinish={finish}
+        known={known}
+        onMarkKnown={mark}
+        onUnmarkKnown={unmark}
         onQuit={() => {
           chunkSession.clear();
           reload();
@@ -131,7 +136,7 @@ export default function ChunksTrain() {
       <ChunkSummary
         exercises={phase.exercises}
         attempts={phase.attempts}
-        onRepeatMistakes={(exs) => startWith(rebuildExercises(exs))}
+        onRepeatMistakes={(exs) => startWith(rebuildExercises(exs, Math.random, known))}
         onAgain={() => start(settings)}
         onSetup={() => setPhase({ name: 'setup' })}
       />
@@ -175,6 +180,9 @@ export default function ChunksTrain() {
       <ChunkSetupForm
         settings={settings}
         states={states}
+        known={known}
+        onUnmarkKnown={unmark}
+        onUnmarkAllKnown={unmarkAll}
         onChange={setSettings}
         onStart={() => start(settings)}
         onTrainTopic={trainTopic}

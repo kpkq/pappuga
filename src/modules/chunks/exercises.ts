@@ -12,6 +12,8 @@ export const MODE_INFO: Record<ChunkMode, { title: string; hint: string }> = {
   produce: { title: 'Продукция', hint: 'Перевод → напиши фразу по-польски сам' },
 };
 
+const NO_MARKS: ReadonlySet<string> = new Set();
+
 export type PoolChoice = 'smart' | 'new' | 'errors' | 'due' | 'all';
 export const POOL_CHOICES: { id: PoolChoice; title: string; hint: string }[] = [
   { id: 'smart', title: 'Умная', hint: 'Сначала ошибки и повторения, потом новые' },
@@ -78,9 +80,11 @@ export function makeExercise(chunk: Chunk, mode: ChunkMode, rng: Rng = Math.rand
   return { ...base, mode };
 }
 
-export function candidates(chunks: Chunk[], s: ChunkSettings): Chunk[] {
+/** Чанки под фильтры настройки. Отмеченные «Уже знаю» не участвуют никогда. */
+export function candidates(chunks: Chunk[], s: ChunkSettings, known: ReadonlySet<string> = NO_MARKS): Chunk[] {
   return chunks.filter(
     (c) =>
+      !known.has(c.id) &&
       (!s.topics.length || s.topics.includes(c.topic)) &&
       (!s.types.length || s.types.includes(c.type)) &&
       (!s.levels.length || s.levels.includes(c.level)),
@@ -101,8 +105,13 @@ function inPool(choice: PoolChoice, g: Group): boolean {
   return g === choice;
 }
 
-export function countAvailable(chunks: Chunk[], s: ChunkSettings, states: StateMap): number {
-  return candidates(chunks, s).filter((c) => inPool(s.pool, groupOf(c, states))).length;
+export function countAvailable(
+  chunks: Chunk[],
+  s: ChunkSettings,
+  states: StateMap,
+  known: ReadonlySet<string> = NO_MARKS,
+): number {
+  return candidates(chunks, s, known).filter((c) => inPool(s.pool, groupOf(c, states))).length;
 }
 
 /** Ступень для чанка: авто — по последнему ответу; вручную — случайная из выбранных. */
@@ -118,8 +127,9 @@ export function buildChunkExercises(
   rng: Rng = Math.random,
   states: StateMap = new Map(),
   last: Map<string, Attempt> = new Map(),
+  known: ReadonlySet<string> = NO_MARKS,
 ): ChunkExercise[] {
-  const cands = candidates(chunks, s);
+  const cands = candidates(chunks, s, known);
   let picked: Chunk[];
   if (s.pool === 'all') picked = shuffle(cands, rng);
   else {
@@ -136,9 +146,12 @@ export function buildChunkExercises(
   );
 }
 
-/** «Повторить ошибки»: те же чанки и ступени, без карточек знакомства. */
-export const rebuildExercises = (exs: ChunkExercise[], rng: Rng = Math.random) =>
-  shuffle(exs, rng).map((e) => makeExercise(e.chunk, e.mode, rng, false));
+/** «Повторить ошибки»: те же чанки и ступени, без карточек знакомства (кроме отмеченных «Уже знаю»). */
+export const rebuildExercises = (exs: ChunkExercise[], rng: Rng = Math.random, known: ReadonlySet<string> = NO_MARKS) =>
+  shuffle(
+    exs.filter((e) => !known.has(e.chunk.id)),
+    rng,
+  ).map((e) => makeExercise(e.chunk, e.mode, rng, false));
 
 /** Верные ответы для ввода: основной + допустимые. */
 export function acceptedFor(ex: ClozeExercise | ProduceExercise): string[] {

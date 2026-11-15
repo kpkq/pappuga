@@ -17,12 +17,17 @@ export function ChunkFeedback({
   onNext,
   onSelfAccept,
   onUndo,
+  known,
+  onToggleKnown,
 }: {
   ex: ChunkExercise;
   attempt: Attempt;
   onNext: () => void;
   onSelfAccept: () => void;
   onUndo: () => void;
+  /** Чанк отмечен «Уже знаю» */
+  known: boolean;
+  onToggleKnown: () => void;
 }) {
   const typed = ex.mode !== 'recognize';
   const accepted = isSelfAccepted(attempt);
@@ -112,6 +117,25 @@ export function ChunkFeedback({
 
       <div className="border-t border-slate-200/70 pt-4">
         <ChunkDetails chunk={ex.chunk} />
+      </div>
+
+      <div className="text-sm">
+        {known ? (
+          <span className="text-slate-600">
+            ✓ Эта фраза больше не будет попадаться.{' '}
+            <button onClick={onToggleKnown} className="text-brand-700 hover:underline">
+              Вернуть
+            </button>
+          </span>
+        ) : (
+          <button
+            onClick={onToggleKnown}
+            className="text-slate-500 underline-offset-2 hover:text-slate-900 hover:underline"
+            title="Фраза больше не будет попадаться в тренировках. Вернуть можно в настройке подхода."
+          >
+            Уже знаю — не показывать
+          </button>
+        )}
       </div>
     </div>
   );

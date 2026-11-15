@@ -35,12 +35,19 @@ export function lastAttempts(attempts: Attempt[]): Map<string, Attempt> {
 
 export type StateMap = Map<string, ItemState>;
 export type ChunkStatus = 'new' | 'error' | 'learning' | 'known';
+const NO_MARKS: ReadonlySet<string> = new Set();
 
 /**
  * Общий статус чанка по двум навыкам:
  * new — не отвечал; error — самый свежий ответ неверный; known — «ввод» выучен; иначе learning.
  */
-export function chunkState(chunkId: string, states: StateMap): { status: ChunkStatus; due: boolean; nextDue: number } {
+export function chunkState(
+  chunkId: string,
+  states: StateMap,
+  known: ReadonlySet<string> = NO_MARKS,
+): { status: ChunkStatus; due: boolean; nextDue: number } {
+  // «Уже знаю» — выучено вручную, на повторение не выходит
+  if (known.has(chunkId)) return { status: 'known', due: false, nextDue: Infinity };
   const ch = states.get(itemKey('choice', chunkId));
   const inp = states.get(itemKey('input', chunkId));
   if (!ch && !inp) return { status: 'new', due: false, nextDue: 0 };
@@ -63,10 +70,14 @@ export interface ProgressCounts {
   due: number;
 }
 
-export function progressCounts(chunkIds: string[], states: StateMap): ProgressCounts {
+export function progressCounts(
+  chunkIds: string[],
+  states: StateMap,
+  known: ReadonlySet<string> = NO_MARKS,
+): ProgressCounts {
   const c: ProgressCounts = { total: 0, new: 0, learning: 0, known: 0, errors: 0, due: 0 };
   for (const id of chunkIds) {
-    const st = chunkState(id, states);
+    const st = chunkState(id, states, known);
     c.total++;
     if (st.status === 'new') c.new++;
     else if (st.status === 'error') c.errors++;

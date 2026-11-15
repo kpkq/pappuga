@@ -9,6 +9,7 @@ import {
   gradeRecognize,
   gradeTyped,
   makeExercise,
+  rebuildExercises,
   selfAccept,
   undoSelfAccept,
   type ClozeExercise,
@@ -107,6 +108,38 @@ describe('buildChunkExercises', () => {
     const states = computeStates([att('work-001', 'cloze', false, T0)], attemptKey, T0);
     const exs = buildChunkExercises(chunks, { ...DEFAULT_CHUNK_SETTINGS, pool: 'errors', count: 10 }, rng(), states);
     expect(exs.map((e) => e.chunk.id)).toEqual(['work-001']);
+  });
+});
+
+describe('«Уже знаю» (manual known marks)', () => {
+  const known = new Set(['cafe-001', 'cafe-002']);
+  it('marked chunks never get into a session, in any group', () => {
+    for (const pool of ['smart', 'new', 'all'] as const) {
+      const exs = buildChunkExercises(
+        chunks,
+        { ...DEFAULT_CHUNK_SETTINGS, topics: ['cafe'], count: 100, pool },
+        rng(),
+        new Map(),
+        new Map(),
+        known,
+      );
+      expect(exs.some((e) => known.has(e.chunk.id))).toBe(false);
+      expect(exs.length).toBe(chunks.filter((c) => c.topic === 'cafe').length - 2);
+    }
+  });
+  it('even if the last answer was wrong', () => {
+    const states = computeStates([att('cafe-001', 'cloze', false, T0)], attemptKey, T0);
+    const exs = buildChunkExercises(chunks, { ...DEFAULT_CHUNK_SETTINGS, pool: 'errors' }, rng(), states, new Map(), known);
+    expect(exs).toEqual([]);
+  });
+  it('counts as known in topic progress and is never due', () => {
+    const states = computeStates([att('cafe-001', 'cloze', false, T0)], attemptKey, T0);
+    expect(chunkState('cafe-001', states, known)).toMatchObject({ status: 'known', due: false });
+    expect(progressCounts(['cafe-001', 'cafe-002', 'cafe-003'], states, known)).toMatchObject({ known: 2, new: 1, errors: 0 });
+  });
+  it('repeat-mistakes drops chunks marked during the session', () => {
+    const exs = [makeExercise(chunks[0], 'produce', rng()), makeExercise(chunks[1], 'produce', rng())];
+    expect(rebuildExercises(exs, rng(), new Set([chunks[0].id])).map((e) => e.chunk.id)).toEqual([chunks[1].id]);
   });
 });
 
