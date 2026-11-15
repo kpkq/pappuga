@@ -121,6 +121,7 @@ const formList = (v: unknown): string[] | null =>
 export function validateLexemes(lexemes: Lexeme[]): ValidationResult {
   const errors: string[] = [];
   const seen = new Set<string>();
+  const ranks = new Map<number, string>();
   lexemes.forEach((lx, i) => {
     const at = `lexeme ${lx?.lemma ?? `#${i}`}`;
     if (!isStr(lx.lemma)) errors.push(`${at}: нет lemma`);
@@ -131,11 +132,19 @@ export function validateLexemes(lexemes: Lexeme[]): ValidationResult {
     if (!oneOf(GENDERS, lx.gender)) errors.push(`${at}: некорректный gender`);
     if (typeof lx.exception !== 'boolean') errors.push(`${at}: exception должен быть boolean`);
     if (lx.exception && !isStr(lx.exceptionNote)) errors.push(`${at}: exception=true, но нет exceptionNote`);
-    for (const n of NUMBERS)
+    if (lx.rank !== undefined) {
+      if (!Number.isInteger(lx.rank) || lx.rank < 1) errors.push(`${at}: rank должен быть целым ≥ 1`);
+      else if (ranks.has(lx.rank)) errors.push(`${at}: rank ${lx.rank} уже у «${ranks.get(lx.rank)}»`);
+      else ranks.set(lx.rank, lx.lemma);
+    }
+    // ед. ч. обязательно; мн. ч. — либо целиком, либо нет (слово без мн. ч.)
+    for (const n of NUMBERS) {
+      if (n === 'pl' && lx.forms?.pl === undefined) continue;
       for (const c of CASES) {
         const forms = formList(lx.forms?.[n]?.[c]);
         if (!forms || forms.length === 0 || !forms.every(isStr)) errors.push(`${at}: нет формы ${n}/${c}`);
       }
+    }
   });
   return { errors, warnings: [] };
 }

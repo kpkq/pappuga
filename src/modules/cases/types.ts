@@ -122,5 +122,14 @@ export interface Lexeme {
   gender: Gender;
   exception: boolean;
   exceptionNote?: string;
-  forms: Record<GNumber, Record<Case, string | string[]>>;
+  /** Место среди частотных существительных (1 = самое частое); нет — слово вне частотного списка */
+  rank?: number;
+  /** pl нет — слово без мн. ч. (czas, świat, pomoc) */
+  forms: { sg: Record<Case, string | string[]>; pl?: Record<Case, string | string[]> };
 }
+
+/** Формы клетки парадигмы (пусто, если такой клетки нет — например, мн. ч. у czas). */
+export const lexemeForms = (lx: Lexeme, n: GNumber, c: Case): string[] => {
+  const v = lx.forms[n]?.[c];
+  return v === undefined ? [] : Array.isArray(v) ? v : [v];
+};

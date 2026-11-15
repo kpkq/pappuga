@@ -35,9 +35,30 @@ describe('decline', () => {
     const cells = candidateCells(bank.lexemes, { cases: [], onlyExceptions: false });
     expect(cells.some((c) => c.case === 'M' && c.number === 'sg')).toBe(false);
     expect(cells.some((c) => c.case === 'W' && c.number === 'pl')).toBe(false);
-    expect(cells).toHaveLength(bank.lexemes.length * 12);
+    // 12 клеток у слова с мн. ч., 6 — у слова без мн. ч. (czas, świat)
+    const expected = bank.lexemes.reduce((n, l) => n + (l.forms.pl ? 12 : 6), 0);
+    expect(cells).toHaveLength(expected);
     const exc = candidateCells(bank.lexemes, { cases: ['N'], onlyExceptions: true });
     expect(exc.every((c) => c.lexeme.exception && c.case === 'N')).toBe(true);
+  });
+
+  it('слова без мн. ч. спрашиваются только в ед. ч.', () => {
+    const czas = lex('czas');
+    expect(czas.forms.pl).toBeUndefined();
+    const cells = candidateCells([czas], { cases: [], onlyExceptions: false });
+    expect(cells).toHaveLength(6);
+    expect(cells.every((c) => c.number === 'sg')).toBe(true);
+    expect(candidateCells([czas], { cases: [], onlyExceptions: false, number: 'pl' })).toHaveLength(0);
+  });
+
+  it('фильтр «топ-N» берёт только частотные слова с rank ≤ N', () => {
+    const top = candidateCells(bank.lexemes, { cases: [], onlyExceptions: false, topWords: 50 });
+    const lemmas = new Set(top.map((c) => c.lexeme.lemma));
+    expect(lemmas.size).toBe(50);
+    expect(top.every((c) => c.lexeme.rank !== undefined && c.lexeme.rank <= 50)).toBe(true);
+    // слова вне частотного списка — только в «все»
+    const all = candidateCells(bank.lexemes, { cases: [], onlyExceptions: false, topWords: 0 });
+    expect(all.some((c) => c.lexeme.rank === undefined)).toBe(true);
   });
 
   it('оценка: верно, другая клетка парадигмы, диакритика', () => {

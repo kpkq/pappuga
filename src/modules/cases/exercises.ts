@@ -52,7 +52,16 @@ export interface SessionSettings {
   number: NumberFilter;
   /** Закрепление в две фазы: сначала «Выбери форму», потом «Впиши форму» для тех же предложений */
   twoPhase: boolean;
+  /** «Просклоняй»: только N самых частых существительных; 0 = все слова */
+  topWords: number;
 }
+
+export const TOP_WORDS_FILTERS: { id: number; title: string }[] = [
+  { id: 50, title: 'Топ-50' },
+  { id: 100, title: 'Топ-100' },
+  { id: 200, title: 'Топ-200' },
+  { id: 0, title: 'Все' },
+];
 
 export type NumberFilter = 'all' | GNumber;
 export const NUMBER_FILTERS: { id: NumberFilter; title: string }[] = [
@@ -71,6 +80,7 @@ export const DEFAULT_SETTINGS: SessionSettings = {
   onlyPronouns: false,
   number: 'all',
   twoPhase: false,
+  topWords: 0,
 };
 
 /** В режиме «Две фазы» выбор режимов не участвует: подбор идёт по прогрессу ввода. */

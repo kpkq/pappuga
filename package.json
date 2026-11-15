@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "validate": "tsx scripts/validate-data.ts"
+    "validate": "tsx scripts/validate-data.ts",
+    "lexemes:wiktionary": "tsx scripts/wiktionary-lexemes.ts"
   },
   "dependencies": {
     "dexie": "^4.4.7",

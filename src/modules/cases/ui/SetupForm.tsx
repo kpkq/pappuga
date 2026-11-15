@@ -8,6 +8,7 @@ import {
   type CasesMode,
   isSentenceMode,
   NUMBER_FILTERS,
+  TOP_WORDS_FILTERS,
   POOL_CHOICES,
   poolCounts,
   type PoolChoice,
@@ -274,6 +275,27 @@ export function SetupForm({
             ))}
           </div>
         </div>
+        {eff.modes.includes('decline') && (
+          <div className="flex items-center gap-2" role="radiogroup" aria-label="Слова для склонения">
+            <span className="text-slate-500">Слова:</span>
+            <div className="inline-flex overflow-hidden rounded-lg border border-slate-300">
+              {TOP_WORDS_FILTERS.map((f) => (
+                <button
+                  key={f.id}
+                  role="radio"
+                  aria-checked={settings.topWords === f.id}
+                  onClick={() => set({ topWords: f.id })}
+                  title={f.id ? `${f.id} самых частых существительных` : 'Все слова, включая редкие исключения'}
+                  className={`px-3 py-1 transition ${
+                    settings.topWords === f.id ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  {f.title}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="flex items-center gap-4 border-t border-slate-200 pt-6">

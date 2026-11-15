@@ -1,6 +1,5 @@
-import { asList } from '../answer';
 import { CASE_LABELS } from '../labels';
-import { CASES, type Case, type GNumber, type Lexeme, type Pronoun } from '../types';
+import { CASES, lexemeForms, type Case, type GNumber, type Lexeme, type Pronoun } from '../types';
 import type { PronounContext } from '../exercises';
 
 const cellCls = (active: boolean) =>
@@ -14,7 +13,7 @@ export function LexemeTable({ lexeme, active }: { lexeme: Lexeme; active?: { cas
         <tr>
           <th className="px-3 py-1 font-normal" />
           <th className="px-3 py-1 font-normal">ед. ч.</th>
-          <th className="px-3 py-1 font-normal">мн. ч.</th>
+          <th className="px-3 py-1 font-normal">{lexeme.forms.pl ? 'мн. ч.' : 'мн. ч. нет'}</th>
         </tr>
       </thead>
       <tbody>
@@ -22,8 +21,8 @@ export function LexemeTable({ lexeme, active }: { lexeme: Lexeme; active?: { cas
           <tr key={c} className="border-t border-slate-100">
             <th className="px-3 py-1 text-left font-medium text-slate-600">{CASE_LABELS[c].pl}</th>
             {(['sg', 'pl'] as const).map((n) => (
-              <td key={n} className={cellCls(active?.case === c && active.number === n)}>
-                {asList(lexeme.forms[n][c]).join(' / ')}
+              <td key={n} className={`${cellCls(active?.case === c && active.number === n)} ${n === 'pl' && !lexeme.forms.pl ? 'text-slate-400' : ''}`}>
+                {lexemeForms(lexeme, n, c).join(' / ') || '—'}
               </td>
             ))}
           </tr>

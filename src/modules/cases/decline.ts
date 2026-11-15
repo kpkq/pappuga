@@ -1,7 +1,7 @@
 import type { AttemptDraft } from '../../core/session/useSession';
-import { asList, checkTyped, normalize } from './answer';
+import { checkTyped, normalize } from './answer';
 import type { DeclineExercise, SessionSettings } from './exercises';
-import { CASES, NUMBERS, type Case, type GNumber, type Lexeme } from './types';
+import { CASES, NUMBERS, lexemeForms, type Case, type GNumber, type Lexeme } from './types';
 
 export interface DeclineCell {
   lexeme: Lexeme;
@@ -15,13 +15,19 @@ export interface DeclineCell {
  */
 export function candidateCells(
   lexemes: Lexeme[],
-  s: Pick<SessionSettings, 'cases' | 'onlyExceptions'> & { number?: SessionSettings['number'] },
+  s: Pick<SessionSettings, 'cases' | 'onlyExceptions'> & {
+    number?: SessionSettings['number'];
+    topWords?: SessionSettings['topWords'];
+  },
 ): DeclineCell[] {
   const out: DeclineCell[] = [];
   for (const lexeme of lexemes) {
     if (s.onlyExceptions && !lexeme.exception) continue;
+    // «топ-N»: только частотные слова с rank ≤ N; слова вне списка — только в «все»
+    if (s.topWords && (lexeme.rank === undefined || lexeme.rank > s.topWords)) continue;
     for (const number of NUMBERS)
       for (const c of CASES) {
+        if (number === 'pl' && !lexeme.forms.pl) continue;
         if (s.number && s.number !== 'all' && number !== s.number) continue;
         if (c === 'M' && number === 'sg') continue;
         if (c === 'W' && number === 'pl') continue;
@@ -52,7 +58,7 @@ export function makeDeclineExercise(cell: DeclineCell, key: string): DeclineExer
     lexeme,
     case: cell.case,
     number: cell.number,
-    accepted: asList(lexeme.forms[cell.number][cell.case]),
+    accepted: lexemeForms(lexeme, cell.number, cell.case),
     tags,
   };
 }
@@ -63,7 +69,7 @@ export function findCaseOfForm(lexeme: Lexeme, form: string, prefer: GNumber, ex
   for (const n of [prefer, ...NUMBERS.filter((x) => x !== prefer)])
     for (const c of CASES) {
       if (c === exclude && n === prefer) continue;
-      if (asList(lexeme.forms[n][c]).some((f) => normalize(f) === g)) return c;
+      if (lexemeForms(lexeme, n, c).some((f) => normalize(f) === g)) return c;
     }
   return undefined;
 }
