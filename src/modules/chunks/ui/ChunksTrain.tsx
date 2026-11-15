@@ -42,10 +42,15 @@ function saveSettings(s: ChunkSettings) {
   }
 }
 
-/** Пресет со страниц (главная — «Тренировать тему»): настройки + сразу начать. */
+/**
+ * Пресет со страниц: настройки + сразу начать (главная — «Тренировать тему»),
+ * или конкретные фразы (статистика — «Тренировать эти»).
+ */
 export interface ChunkPreset {
   preset?: Partial<ChunkSettings>;
   start?: boolean;
+  /** Подход ровно из этих чанков (ступень — авто, без учёта фильтров и групп) */
+  ids?: string[];
 }
 
 type Phase =
@@ -59,7 +64,7 @@ export default function ChunksTrain() {
   const [settings, setSettings] = useState<ChunkSettings>(() => ({ ...loadSettings(), ...nav.preset }));
   const [saved, setSaved] = useState(() => chunkSession.load());
   const [phase, setPhase] = useState<Phase>(() =>
-    saved && !nav.preset
+    saved && !nav.preset && !nav.ids
       ? { name: 'session', exercises: saved.exercises, run: Date.now(), startedAt: saved.startedAt, initialAttempts: saved.attempts }
       : { name: 'setup' },
   );
@@ -90,10 +95,16 @@ export default function ChunksTrain() {
   // «Тренировать тему» с главной — начать сразу, как только загрузился прогресс
   const autoStarted = useRef(false);
   useEffect(() => {
-    if (!nav.start || !loaded || autoStarted.current) return;
+    if ((!nav.start && !nav.ids) || !loaded || autoStarted.current) return;
     autoStarted.current = true;
-    start(settings);
-  }, [nav.start, loaded, start, settings]);
+    if (nav.ids) {
+      // настройки пользователя не трогаем и не сохраняем — это разовый подход
+      const ids = new Set(nav.ids);
+      const picked = chunks.filter((c) => ids.has(c.id));
+      const s: ChunkSettings = { ...settings, topics: [], types: [], levels: [], auto: true, pool: 'all', count: picked.length };
+      startWith(buildChunkExercises(picked, s, Math.random, states, last, known));
+    } else start(settings);
+  }, [nav.start, nav.ids, loaded, start, startWith, settings, states, last, known]);
 
   const progress = useCallback(
     (attempts: Attempt[], exercises: ChunkExercise[]) => {
