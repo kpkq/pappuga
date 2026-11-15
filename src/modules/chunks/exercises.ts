@@ -1,5 +1,6 @@
 import { pickOne, shuffle, type Rng } from '../../core/random';
 import type { AttemptDraft } from '../../core/session/useSession';
+import { smartNewQuota } from '../../core/srs';
 import type { Attempt } from '../../core/types';
 import { checkTyped } from './check';
 import { chunkState, LADDER, nextStage, type StateMap } from './progress';
@@ -16,7 +17,7 @@ const NO_MARKS: ReadonlySet<string> = new Set();
 
 export type PoolChoice = 'smart' | 'new' | 'errors' | 'due' | 'all';
 export const POOL_CHOICES: { id: PoolChoice; title: string; hint: string }[] = [
-  { id: 'smart', title: 'Умная', hint: 'Сначала ошибки и повторения, потом новые' },
+  { id: 'smart', title: 'Умная', hint: 'Ошибки и повторения, но до 5 мест — новым' },
   { id: 'new', title: 'Новые', hint: 'Только фразы, которых ещё не было' },
   { id: 'errors', title: 'Ошибки', hint: 'Где последний ответ был неверным' },
   { id: 'due', title: 'Повторение', hint: 'Всё, что уже отвечал верно (сначала с подошедшим сроком)' },
@@ -123,7 +124,7 @@ function modeFor(c: Chunk, s: ChunkSettings, last: Map<string, Attempt>, rng: Rn
   return pickOne(s.stages, rng);
 }
 
-/** Подбор как у падежей: «Умная» — ошибки → повторение → новые → остальные (срок ближе), потом перемешать. */
+/** Подбор как у падежей: «Умная» — до 5 новых (квота), остальные места — ошибки → повторение → новые → остальные (давно не виденные раньше), потом перемешать. */
 export function buildChunkExercises(
   chunks: Chunk[],
   s: ChunkSettings,
@@ -138,9 +139,14 @@ export function buildChunkExercises(
   else {
     const g: Record<Group, Chunk[]> = { errors: [], due: [], new: [], rest: [] };
     for (const c of cands) g[groupOf(c, states)].push(c);
-    const rest = [...g.rest].sort((a, b) => chunkState(a.id, states).nextDue - chunkState(b.id, states).nextDue);
-    if (s.pool === 'smart')
-      picked = [...shuffle(g.errors, rng), ...shuffle(g.due, rng), ...shuffle(g.new, rng), ...rest];
+    // от давно не виденных к недавним (не по сроку: только что решённое иначе шло бы первым)
+    const rest = [...g.rest].sort((a, b) => chunkState(a.id, states).lastTs - chunkState(b.id, states).lastTs);
+    if (s.pool === 'smart') {
+      const fresh = shuffle(g.new, rng);
+      const reserved = fresh.slice(0, smartNewQuota(s.count));
+      const extra = fresh.slice(reserved.length);
+      picked = [...reserved, ...shuffle(g.errors, rng), ...shuffle(g.due, rng), ...extra, ...rest];
+    }
     else if (s.pool === 'due') picked = [...shuffle(g.due, rng), ...rest];
     else picked = shuffle(g[s.pool], rng);
   }

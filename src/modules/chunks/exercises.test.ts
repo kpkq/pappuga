@@ -199,3 +199,32 @@ describe('grading', () => {
     expect(gradeTyped(ex, chunks[0].pl).tags).not.toContain('hinted');
   });
 });
+
+describe('«Повторение»: порядок', () => {
+  it('давно не виденная фраза идёт раньше только что решённой, даже если у той срок ближе', () => {
+    const [a, b] = chunks.filter((c) => c.topic === 'cafe');
+    const list = [
+      // b — выучена давно (3 дня подряд, срок через неделю), a — решена только что (срок завтра)
+      att(b.id, 'cloze', true, T0 - 3 * DAY),
+      att(b.id, 'cloze', true, T0 - 2 * DAY),
+      att(b.id, 'cloze', true, T0 - DAY),
+      att(a.id, 'cloze', true, T0),
+    ];
+    const states = chunkStates(list, T0);
+    const s = { ...DEFAULT_CHUNK_SETTINGS, topics: ['cafe'], pool: 'due' as const, count: 1 };
+    expect(buildChunkExercises(chunks, s, rng(), states).map((e) => e.chunk.id)).toEqual([b.id]);
+  });
+});
+
+describe('«Умная»: квота новых', () => {
+  it('ошибок больше, чем мест, — 5 мест всё равно новым', () => {
+    const work = chunks.filter((c) => c.topic === 'work');
+    const errs = work.slice(0, 10); // в теме 15 фраз: 10 ошибок + 5 новых
+    const states = chunkStates(errs.map((c) => att(c.id, 'cloze', false, T0)), T0);
+    const errIds = new Set(errs.map((c) => c.id));
+    const s = { ...DEFAULT_CHUNK_SETTINGS, topics: ['work'], count: 10 };
+    const exs = buildChunkExercises(chunks, s, rng(), states);
+    expect(exs).toHaveLength(10);
+    expect(exs.filter((e) => !errIds.has(e.chunk.id))).toHaveLength(5);
+  });
+});

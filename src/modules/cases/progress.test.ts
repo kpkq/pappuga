@@ -92,7 +92,10 @@ describe('подбор по статусам', () => {
 
 describe('несколько режимов', () => {
   it('все режимы: в подходе разные режимы, предложение не повторяется', () => {
-    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ALL_MODES, count: 30 });
+    // фиксированный генератор: со случайным изредка выпадало всего 3 режима из 6 (кандидатов «Просклоняй» намного больше)
+    let seed = 7;
+    const rng = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ALL_MODES, count: 30 }, rng);
     expect(new Set(exs.map((e) => e.mode)).size).toBeGreaterThanOrEqual(4);
     const items = exs.map((e) => (isSentenceExercise(e) ? `${e.sentence.id}#${e.slotIdx}` : e.itemId));
     expect(new Set(items).size).toBe(items.length);

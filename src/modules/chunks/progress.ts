@@ -57,19 +57,21 @@ export function chunkState(
   chunkId: string,
   states: StateMap,
   known: ReadonlySet<string> = NO_MARKS,
-): { status: ChunkStatus; due: boolean; nextDue: number } {
+): { status: ChunkStatus; due: boolean; nextDue: number; lastTs: number } {
   // «Уже знаю» — выучено вручную, на повторение не выходит
-  if (known.has(chunkId)) return { status: 'known', due: false, nextDue: Infinity };
+  if (known.has(chunkId)) return { status: 'known', due: false, nextDue: Infinity, lastTs: 0 };
   const ch = states.get(itemKey('choice', chunkId));
   const inp = states.get(itemKey('input', chunkId));
-  if (!ch && !inp) return { status: 'new', due: false, nextDue: 0 };
+  if (!ch && !inp) return { status: 'new', due: false, nextDue: 0, lastTs: 0 };
   const latest = !ch ? inp! : !inp ? ch : ch.lastTs >= inp.lastTs ? ch : inp;
   const nextDue = Math.min(ch?.nextDue ?? Infinity, inp?.nextDue ?? Infinity);
-  if (latest.status === 'error') return { status: 'error', due: true, nextDue: 0 };
+  const lastTs = latest.lastTs;
+  if (latest.status === 'error') return { status: 'error', due: true, nextDue: 0, lastTs };
   return {
     status: inp?.status === 'known' ? 'known' : 'learning',
     due: !!(ch?.due || inp?.due),
     nextDue: Number.isFinite(nextDue) ? nextDue : 0,
+    lastTs,
   };
 }
 

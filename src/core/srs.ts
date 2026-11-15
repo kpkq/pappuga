@@ -28,6 +28,13 @@ export interface ItemState {
 export const INTERVAL_DAYS = [1, 3, 7, 14, 30];
 export const KNOWN_AFTER_DAYS = 3;
 
+/**
+ * «Умная»: сколько мест в подходе гарантировано новым (если новые есть), чтобы ошибки и повторения
+ * их не вытесняли. Не больше половины подхода — в коротком подходе остаётся место ошибкам.
+ */
+export const SMART_NEW_QUOTA = 5;
+export const smartNewQuota = (count: number) => Math.min(SMART_NEW_QUOTA, Math.floor(count / 2));
+
 const DAY = 86_400_000;
 
 export function startOfDay(ts: number): number {

@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import type { ItemState } from '../../core/srs';
+import { itemKey } from './progress';
 import { bankForTest } from './testData';
 import {
   buildExercises,
   candidateSlots,
   DEFAULT_SETTINGS,
+  SMART_NEW_QUOTA,
   gradeChooseCase,
   gradeChooseForm,
   rebuildExercises,
@@ -96,5 +99,56 @@ describe('triggerBase', () => {
   it('убирает пометки в скобках', () => {
     expect(triggerBase('na (куда?)')).toBe('na');
     expect(triggerBase('nie mam')).toBe('nie mam');
+  });
+});
+
+describe('«Повторение»: порядок', () => {
+  it('сначала давно не виденные, а не те, у кого срок ближе (только что решённое не идёт первым)', () => {
+    const settings = { ...DEFAULT_SETTINGS, modes: ['choose-form' as const], pool: 'due' as const };
+    const slots = candidateSlots(all, settings);
+    const now = new Date(2026, 10, 15, 12).getTime();
+    const DAY = 86_400_000;
+    const states = new Map<string, ItemState>();
+    slots.forEach(({ sentence, slotIdx }, i) => {
+      const fresh = i === 0; // решено только что: срок «завтра» — ближайший из всех
+      states.set(itemKey('recognition', sentence.id, slotIdx), {
+        status: 'learning',
+        due: false,
+        streakDays: fresh ? 1 : 2,
+        attempts: 1,
+        lastTs: fresh ? now : now - DAY,
+        nextDue: fresh ? now + DAY : now + 2 * DAY,
+      });
+    });
+    const freshItem = `${slots[0].sentence.id}#${slots[0].slotIdx}`;
+    const exs = buildExercises(bank, { ...settings, count: slots.length - 1 }, seeded(), states) as SentenceExercise[];
+    expect(exs).toHaveLength(slots.length - 1);
+    expect(exs.map((e) => `${e.sentence.id}#${e.slotIdx}`)).not.toContain(freshItem);
+  });
+});
+
+describe('«Умная»: квота новых', () => {
+  const settings = { ...DEFAULT_SETTINGS, modes: ['choose-form' as const], pool: 'smart' as const, count: 10 };
+  const slots = candidateSlots(all, settings);
+  const keyOf = (sl: (typeof slots)[number]) => itemKey('recognition', sl.sentence.id, sl.slotIdx);
+  const itemOf = (e: SentenceExercise) => `${e.sentence.id}#${e.slotIdx}`;
+  const errorState: ItemState = { status: 'error', due: true, streakDays: 0, attempts: 1, lastTs: 1 };
+
+  it('ошибок больше, чем мест, — новым всё равно достаётся квота', () => {
+    // ошибки — первые 20 пропусков, остальные новые
+    const states = new Map(slots.slice(0, 20).map((sl) => [keyOf(sl), errorState] as const));
+    const errItems = new Set(slots.slice(0, 20).map((sl) => `${sl.sentence.id}#${sl.slotIdx}`));
+    const exs = buildExercises(bank, settings, seeded(), states) as SentenceExercise[];
+    expect(exs).toHaveLength(10);
+    expect(exs.filter((e) => !errItems.has(itemOf(e)))).toHaveLength(SMART_NEW_QUOTA);
+  });
+
+  it('новых меньше квоты — свободные места отдаются ошибкам', () => {
+    // новыми оставляем только 2 пропуска
+    const states = new Map(slots.slice(2).map((sl) => [keyOf(sl), errorState] as const));
+    const newItems = new Set(slots.slice(0, 2).map((sl) => `${sl.sentence.id}#${sl.slotIdx}`));
+    const exs = buildExercises(bank, settings, seeded(), states) as SentenceExercise[];
+    expect(exs).toHaveLength(10);
+    expect(exs.filter((e) => newItems.has(itemOf(e)))).toHaveLength(2);
   });
 });
