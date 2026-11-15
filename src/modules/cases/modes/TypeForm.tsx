@@ -3,7 +3,7 @@ import type { Attempt } from '../../../core/types';
 import { TypeAnswer } from '../../../ui/TypeAnswer';
 import { lexemes } from '../data';
 import { gradeTypeForm, type TypeFormExercise } from '../exercises';
-import { SentenceView } from '../ui/SentenceView';
+import { NumberHint, SentenceView } from '../ui/SentenceView';
 
 export function TypeForm({
   ex,
@@ -31,6 +31,7 @@ export function TypeForm({
       <SentenceView sentence={ex.sentence} slotIdx={ex.slotIdx} active={active} highlightTrigger={attempt !== null} />
       <p className="text-sm text-slate-500">
         Напиши нужную форму слова <b>{ex.slot.lemma}</b>
+        <NumberHint number={ex.slot.number} />
       </p>
       <TypeAnswer
         disabled={attempt !== null}

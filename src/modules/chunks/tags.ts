@@ -16,3 +16,5 @@ export function chunkTags(chunk: Chunk, mode: ChunkMode): string[] {
 }
 
 export const SELF_ACCEPTED = 'self-accepted';
+/** Ответ дан с подсказкой-лампочкой (SPEC §12.4a) */
+export const HINTED = 'hinted';

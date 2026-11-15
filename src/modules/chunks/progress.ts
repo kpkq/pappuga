@@ -15,11 +15,13 @@ export const itemKey = (skill: Skill, chunkId: string) => `${skill}|${chunkId}`;
 export const attemptKey = (a: Attempt): string | null =>
   a.module === 'chunks' ? itemKey(skillOfMode(a.mode), a.itemId) : null;
 
-export function nextStage(last?: Pick<Attempt, 'mode' | 'correct'>): ChunkMode {
+/** Верный ответ с подсказкой-лампочкой (тег hinted) ступень не поднимает. */
+export function nextStage(last?: Pick<Attempt, 'mode' | 'correct'> & { tags?: string[] }): ChunkMode {
   if (!last) return LADDER[0];
   const i = LADDER.indexOf(last.mode as ChunkMode);
   if (i < 0) return LADDER[0];
-  return LADDER[last.correct ? Math.min(i + 1, LADDER.length - 1) : Math.max(i - 1, 0)];
+  if (!last.correct) return LADDER[Math.max(i - 1, 0)];
+  return LADDER[last.tags?.includes('hinted') ? i : Math.min(i + 1, LADDER.length - 1)];
 }
 
 /** Последняя попытка по каждому чанку. */

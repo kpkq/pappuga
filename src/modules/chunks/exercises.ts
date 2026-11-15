@@ -3,7 +3,7 @@ import type { AttemptDraft } from '../../core/session/useSession';
 import type { Attempt } from '../../core/types';
 import { checkTyped } from './check';
 import { chunkState, LADDER, nextStage, type StateMap } from './progress';
-import { chunkTags, SELF_ACCEPTED } from './tags';
+import { chunkTags, HINTED, SELF_ACCEPTED } from './tags';
 import type { Chunk, ChunkExample, ChunkMode, ChunkType, DistractorKind, Level } from './types';
 
 export const MODE_INFO: Record<ChunkMode, { title: string; hint: string }> = {
@@ -159,13 +159,31 @@ export function acceptedFor(ex: ClozeExercise | ProduceExercise): string[] {
   return [ex.chunk.pl, ...(ex.chunk.accept ?? [])];
 }
 
-/** Подсказка для «Пропуска»: первые буквы слов (p… r…). */
-export const firstLetters = (s: string) =>
-  s
+/**
+ * Подсказка-лампочка (SPEC §12.4a): в каждом слове открыты первые `level` букв, остальные — «_».
+ * Знаки препинания показываются как есть. level 0 — пусто.
+ */
+export function hintMask(answer: string, level: number): string {
+  if (level <= 0) return '';
+  return answer
     .split(/\s+/)
     .filter(Boolean)
-    .map((w) => (/^[\p{L}]/u.test(w) ? `${w[0]}…` : w))
+    .map((w) => {
+      let n = 0;
+      return [...w].map((ch) => (/\p{L}/u.test(ch) ? (n++ < level ? ch : '_') : ch)).join('');
+    })
     .join(' ');
+}
+
+/** Уровень, на котором открыты все буквы (длина самого длинного слова). */
+export const maxHintLevel = (answer: string) =>
+  Math.max(0, ...answer.split(/\s+/).map((w) => [...w].filter((ch) => /\p{L}/u.test(ch)).length));
+
+/** Текст для подсказки: в «Пропуске» — ответ примера, в «Продукции» — сама фраза. */
+export const hintSource = (ex: ClozeExercise | ProduceExercise) => (ex.mode === 'cloze' ? ex.example.answer : ex.chunk.pl);
+
+/** Бесплатный уровень подсказки: в «Пропуске» первые буквы видны сразу. */
+export const freeHintLevel = (ex: ClozeExercise | ProduceExercise) => (ex.mode === 'cloze' ? 1 : 0);
 
 export function gradeRecognize(ex: RecognizeExercise, chosen: RecognizeExercise['options'][number]): AttemptDraft {
   const tags = chunkTags(ex.chunk, 'recognize');
@@ -181,9 +199,10 @@ export function gradeRecognize(ex: RecognizeExercise, chosen: RecognizeExercise[
   };
 }
 
-export function gradeTyped(ex: ClozeExercise | ProduceExercise, given: string): AttemptDraft {
+/** hinted — нажимал лампочку (тег `hinted`: верный ответ не поднимает ступень). */
+export function gradeTyped(ex: ClozeExercise | ProduceExercise, given: string, hinted = false): AttemptDraft {
   const r = checkTyped(acceptedFor(ex), given);
-  const tags = chunkTags(ex.chunk, ex.mode);
+  const tags = [...chunkTags(ex.chunk, ex.mode), ...(hinted ? [HINTED] : [])];
   return {
     module: 'chunks',
     mode: ex.mode,
@@ -208,3 +227,5 @@ export const undoSelfAccept = (a: Attempt): Attempt => ({
 });
 
 export const isSelfAccepted = (a: Attempt) => a.tags.includes(SELF_ACCEPTED);
+
+export const isHinted = (a: Pick<Attempt, 'tags'>) => a.tags.includes(HINTED);

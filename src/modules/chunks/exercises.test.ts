@@ -5,7 +5,8 @@ import { chunks } from './data';
 import {
   buildChunkExercises,
   DEFAULT_CHUNK_SETTINGS,
-  firstLetters,
+  hintMask,
+  maxHintLevel,
   gradeRecognize,
   gradeTyped,
   makeExercise,
@@ -13,6 +14,7 @@ import {
   selfAccept,
   undoSelfAccept,
   type ClozeExercise,
+  type ProduceExercise,
   type RecognizeExercise,
 } from './exercises';
 import { attemptKey, chunkState, lastAttempts, nextStage, progressCounts } from './progress';
@@ -53,6 +55,10 @@ describe('nextStage', () => {
   it('steps down one on a mistake, not below the first', () => {
     expect(nextStage({ mode: 'produce', correct: false })).toBe('cloze');
     expect(nextStage({ mode: 'recognize', correct: false })).toBe('recognize');
+  });
+  it('a correct answer with the hint keeps the stage', () => {
+    expect(nextStage({ mode: 'cloze', correct: true, tags: ['hinted'] })).toBe('cloze');
+    expect(nextStage({ mode: 'cloze', correct: false, tags: ['hinted'] })).toBe('recognize');
   });
 });
 
@@ -166,5 +172,16 @@ describe('grading', () => {
     expect(ok.tags).toEqual(['error-kind:diacritic', 'self-accepted']);
     expect(undoSelfAccept(ok)).toMatchObject({ correct: false, tags: ['error-kind:diacritic'] });
   });
-  it('first letters hint', () => expect(firstLetters('Chodzi o to, że')).toBe('C… o… t… ż…'));
+  it('hint mask opens one more letter per word each level', () => {
+    expect(hintMask('Chodzi o to, że', 0)).toBe('');
+    expect(hintMask('Chodzi o to, że', 1)).toBe('C_____ o t_, ż_');
+    expect(hintMask('płacę kartą', 2)).toBe('pł___ ka___');
+    expect(maxHintLevel('Chodzi o to, że')).toBe(6);
+    expect(hintMask('Chodzi o to, że', 6)).toBe('Chodzi o to, że');
+  });
+  it('hinted answer is tagged', () => {
+    const ex = makeExercise(chunks[0], 'produce') as ProduceExercise;
+    expect(gradeTyped(ex, chunks[0].pl, true).tags).toContain('hinted');
+    expect(gradeTyped(ex, chunks[0].pl).tags).not.toContain('hinted');
+  });
 });

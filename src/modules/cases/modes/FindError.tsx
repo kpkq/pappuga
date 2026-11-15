@@ -3,6 +3,7 @@ import type { AttemptDraft } from '../../../core/session/useSession';
 import type { Attempt } from '../../../core/types';
 import { TypeAnswer } from '../../../ui/TypeAnswer';
 import { lexemes } from '../data';
+import { NUMBER_LABELS } from '../labels';
 import { gradeFindError, type FindErrorExercise } from '../exercises';
 
 type Token = { text: string; word: boolean; isError: boolean };
@@ -88,7 +89,7 @@ export function FindError({
       {found && (
         <div className="space-y-2">
           <p className="text-sm text-slate-600">
-            Верно, ошибка в слове <b className="text-rose-600">{ex.wrong.form}</b>. Как правильно?
+            Верно, ошибка в слове <b className="text-rose-600">{ex.wrong.form}</b>. Как правильно ({NUMBER_LABELS[ex.slot.number]})?
           </p>
           <TypeAnswer
             disabled={answered}

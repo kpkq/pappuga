@@ -19,6 +19,7 @@ export function ChunkFeedback({
   onUndo,
   known,
   onToggleKnown,
+  readOnly = false,
 }: {
   ex: ChunkExercise;
   attempt: Attempt;
@@ -28,24 +29,27 @@ export function ChunkFeedback({
   /** Чанк отмечен «Уже знаю» */
   known: boolean;
   onToggleKnown: () => void;
+  /** Просмотр прошлого задания: «Засчитать» и «Отменить» недоступны */
+  readOnly?: boolean;
 }) {
   const typed = ex.mode !== 'recognize';
   const accepted = isSelfAccepted(attempt);
   const kind = attempt.givenCategory as ChunkErrorKind | undefined;
-  const canAccept = typed && !attempt.correct;
+  const canAccept = typed && !attempt.correct && !readOnly;
+  const canUndo = accepted && !readOnly;
 
   useEffect(() => {
-    if (!typed || (!canAccept && !accepted)) return;
+    if (!typed || (!canAccept && !canUndo)) return;
     const since = performance.now();
     const onKey = (e: KeyboardEvent) => {
       if (e.timeStamp < since || e.code !== 'KeyZ' || e.ctrlKey || e.metaKey || e.altKey) return;
       e.preventDefault();
-      if (accepted) onUndo();
+      if (canUndo) onUndo();
       else onSelfAccept();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [typed, canAccept, accepted, onSelfAccept, onUndo]);
+  }, [typed, canAccept, canUndo, onSelfAccept, onUndo]);
 
   const near = !attempt.correct && isNearMiss(kind as TypedErrorKind);
   const tone = accepted
@@ -83,7 +87,7 @@ export function ChunkFeedback({
               Я прав — засчитать <kbd className="ml-1 text-xs text-slate-400">Z</kbd>
             </button>
           )}
-          {accepted && (
+          {canUndo && (
             <button
               onClick={onUndo}
               className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm hover:border-slate-500"

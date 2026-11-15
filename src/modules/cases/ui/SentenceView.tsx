@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { triggerBase } from '../exercises';
-import type { Sentence } from '../types';
+import { NUMBER_LABELS } from '../labels';
+import type { GNumber, Sentence } from '../types';
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -63,4 +64,13 @@ export function SentenceView({
 
 export function Blank() {
   return <span className="inline-block min-w-24 border-b-2 border-slate-400 text-center">&nbsp;</span>;
+}
+
+/** Подсказка числа к лемме: без неё «kot» в пропуске может быть и kota, и kotów. */
+export function NumberHint({ number }: { number: GNumber }) {
+  return (
+    <span className="ml-1.5 rounded bg-slate-100 px-1.5 py-0.5 text-xs font-medium whitespace-nowrap text-slate-600">
+      {NUMBER_LABELS[number]}
+    </span>
+  );
 }

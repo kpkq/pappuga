@@ -1,11 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { usePastView } from '../../../core/session/usePastView';
 import { useSession } from '../../../core/session/useSession';
 import type { Attempt } from '../../../core/types';
+import { BackButton, PastViewBar, PastViewPinned, PinnedButton } from '../../../ui/PastView';
 import { MODE_INFO, selfAccept, undoSelfAccept, type ChunkExercise } from '../exercises';
 import { Recognize } from '../modes/Recognize';
 import { Typed } from '../modes/Typed';
 import { ChunkFeedback } from './ChunkFeedback';
 import { Intro } from './Intro';
+
+const noop = () => {};
 
 export function ChunkSession({
   exercises,
@@ -33,6 +37,9 @@ export function ChunkSession({
   const { next, current, finished, attempts, amend } = s;
   // по какому индексу карточка знакомства уже просмотрена
   const [introSeen, setIntroSeen] = useState(-1);
+  // «Уже знаю» убирает только текущее (неотвеченное) задание, так что attempts[i] — по-прежнему ответ на items[i]
+  const past = usePastView(attempts.length, s.index);
+  const { viewIdx, reviewing } = past;
 
   const onProgressRef = useRef(onProgress);
   onProgressRef.current = onProgress;
@@ -47,7 +54,7 @@ export function ChunkSession({
   }, [finished, attempts, items, onFinish]);
 
   useEffect(() => {
-    if (!current) return;
+    if (!current || reviewing) return;
     // Enter, которым отправили ответ, может долететь уже после подписки — игнорируем старые события
     const since = performance.now();
     const onKey = (e: KeyboardEvent) => {
@@ -59,11 +66,11 @@ export function ChunkSession({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [current, next]);
+  }, [current, next, reviewing]);
 
   useEffect(() => {
-    if (s.index > 0) window.scrollTo({ top: 0 });
-  }, [s.index]);
+    if (s.index > 0 || viewIdx !== null) window.scrollTo({ top: 0 });
+  }, [s.index, viewIdx]);
 
   const accept = useCallback(() => amend(selfAccept), [amend]);
   const undo = useCallback(() => amend(undoSelfAccept), [amend]);
@@ -81,6 +88,35 @@ export function ChunkSession({
   const showIntro = ex.intro && introSeen !== s.index && !current;
   const correctSoFar = attempts.filter((a) => a.correct).length;
 
+  if (viewIdx !== null) {
+    const pastEx = items[viewIdx];
+    const pastAttempt = attempts[viewIdx];
+    if (pastEx && pastAttempt) {
+      const pastKnown = known.has(pastEx.chunk.id);
+      return (
+        <div className="space-y-8">
+          <PastViewBar nav={past} label={`Просмотр · вопрос ${viewIdx + 1} · ${MODE_INFO[pastEx.mode].title}`} />
+          {pastEx.mode === 'recognize' ? (
+            <Recognize key={`past-${viewIdx}`} ex={pastEx} attempt={pastAttempt} onAnswer={noop} />
+          ) : (
+            <Typed key={`past-${viewIdx}`} ex={pastEx} attempt={pastAttempt} onAnswer={noop} />
+          )}
+          <ChunkFeedback
+            ex={pastEx}
+            attempt={pastAttempt}
+            onNext={past.forward}
+            onSelfAccept={noop}
+            onUndo={noop}
+            readOnly
+            known={pastKnown}
+            onToggleKnown={() => (pastKnown ? onUnmarkKnown(pastEx.chunk.id) : onMarkKnown(pastEx.chunk.id))}
+          />
+          <PastViewPinned nav={past} />
+        </div>
+      );
+    }
+  }
+
   return (
     <div className="space-y-8">
       <div className="space-y-2">
@@ -91,7 +127,8 @@ export function ChunkSession({
             </span>
             Вопрос {s.index + 1} из {s.total}
           </span>
-          <span className="flex items-center gap-4">
+          <span className="flex items-center gap-3 sm:gap-4">
+            <BackButton onClick={past.back} disabled={!past.canBack} />
             <span>Верно: {correctSoFar}</span>
             <button onClick={onQuit} className="hover:text-slate-900">
               Завершить
@@ -131,21 +168,13 @@ export function ChunkSession({
         </>
       )}
 
-      {/* Телефон: «Дальше» закреплена внизу экрана */}
       {current && (
-        <>
-          <div className="h-20 sm:hidden" aria-hidden="true" />
-          <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:hidden">
-            <button
-              onClick={next}
-              className={`w-full rounded-xl py-3.5 text-lg font-semibold text-white ${
-                current.correct ? 'bg-brand-600 active:bg-brand-700' : 'bg-slate-900 active:bg-slate-700'
-              }`}
-            >
-              Дальше →
-            </button>
-          </div>
-        </>
+        <PinnedButton
+          onClick={next}
+          className={`text-white ${current.correct ? 'bg-brand-600 active:bg-brand-700' : 'bg-slate-900 active:bg-slate-700'}`}
+        >
+          Дальше →
+        </PinnedButton>
       )}
     </div>
   );

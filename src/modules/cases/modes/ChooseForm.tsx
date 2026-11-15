@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import type { Attempt } from '../../../core/types';
 import type { AttemptDraft } from '../../../core/session/useSession';
 import { gradeChooseForm, type ChooseFormExercise } from '../exercises';
-import { Blank, SentenceView } from '../ui/SentenceView';
+import { Blank, NumberHint, SentenceView } from '../ui/SentenceView';
 
 export function ChooseForm({
   ex,
@@ -40,6 +40,7 @@ export function ChooseForm({
       <SentenceView sentence={ex.sentence} slotIdx={ex.slotIdx} active={active} highlightTrigger={answered} />
       <p className="text-sm text-slate-500">
         Вставь нужную форму слова <b>{ex.slot.lemma}</b>
+        <NumberHint number={ex.slot.number} />
       </p>
       <div className="grid grid-cols-2 gap-3">
         {ex.options.map((o, i) => {
