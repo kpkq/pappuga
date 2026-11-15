@@ -4,10 +4,22 @@ import type { Chunk } from '../types';
 import { ChunkDetails } from './ChunkCard';
 
 /**
- * Знакомство с новым чанком: карточка-переворот. Попытку не пишет.
- * Enter / пробел — перевернуть, затем Enter — «Понятно».
+ * Знакомство с чанком: карточка-переворот. Попытку не пишет.
+ * Enter / пробел — перевернуть, затем Enter — «Понятно» (doneLabel).
  */
-export function Intro({ chunk, onDone, onKnown }: { chunk: Chunk; onDone: () => void; onKnown: () => void }) {
+export function Intro({
+  chunk,
+  onDone,
+  onKnown,
+  badge = 'Новая фраза',
+  doneLabel = 'Понятно',
+}: {
+  chunk: Chunk;
+  onDone: () => void;
+  onKnown: () => void;
+  badge?: string;
+  doneLabel?: string;
+}) {
   const [flipped, setFlipped] = useState(false);
 
   useEffect(() => {
@@ -25,7 +37,7 @@ export function Intro({ chunk, onDone, onKnown }: { chunk: Chunk; onDone: () => 
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2 text-sm text-slate-500">
-        <span className="rounded-full bg-brand-50 px-2 py-0.5 font-medium text-brand-700">Новая фраза</span>
+        <span className="rounded-full bg-brand-50 px-2 py-0.5 font-medium text-brand-700">{badge}</span>
         {topicsById.get(chunk.topic)?.title}
       </div>
       {!flipped ? (
@@ -45,7 +57,7 @@ export function Intro({ chunk, onDone, onKnown }: { chunk: Chunk; onDone: () => 
             onClick={onDone}
             className="rounded-lg bg-brand-600 px-5 py-2.5 font-medium text-white hover:bg-brand-700"
           >
-            Понятно <span className="ml-1 text-sm opacity-70">Enter</span>
+            {doneLabel} <span className="ml-1 text-sm opacity-70">Enter</span>
           </button>
         </div>
       )}

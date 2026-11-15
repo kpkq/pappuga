@@ -17,7 +17,7 @@ import {
   type ProduceExercise,
   type RecognizeExercise,
 } from './exercises';
-import { attemptKey, chunkState, lastAttempts, nextStage, progressCounts } from './progress';
+import { attemptKey, chunkState, chunkStates, lastAttempts, nextStage, progressCounts } from './progress';
 
 const DAY = 86_400_000;
 const T0 = new Date(2026, 10, 1, 12).getTime();
@@ -114,6 +114,20 @@ describe('buildChunkExercises', () => {
     const states = computeStates([att('work-001', 'cloze', false, T0)], attemptKey, T0);
     const exs = buildChunkExercises(chunks, { ...DEFAULT_CHUNK_SETTINGS, pool: 'errors', count: 10 }, rng(), states);
     expect(exs.map((e) => e.chunk.id)).toEqual(['work-001']);
+  });
+});
+
+describe('chunk intervals and the smart pool', () => {
+  it('smart fills the session with learned chunks that are not due yet, after the rest', () => {
+    const cafe = chunks.filter((c) => c.topic === 'cafe');
+    const states = chunkStates(cafe.map((c) => att(c.id, 'cloze', true, T0)), T0);
+    const s = { ...DEFAULT_CHUNK_SETTINGS, topics: ['cafe'], count: 100 };
+    expect(buildChunkExercises(chunks, s, rng(), states)).toHaveLength(cafe.length);
+  });
+  it('intervals stop growing at 7 days', () => {
+    const list = [0, 1, 2, 3, 4, 5, 6].map((d) => att('c1', 'produce', true, T0 + d * DAY));
+    const st = chunkStates(list, T0 + 6 * DAY).get('input|c1')!;
+    expect(st.nextDue).toBe(new Date(2026, 10, 14).getTime());
   });
 });
 

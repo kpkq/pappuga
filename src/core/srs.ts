@@ -41,11 +41,20 @@ function addDays(dayStart: number, n: number): number {
   return d.getTime();
 }
 
+export interface SrsOptions {
+  /** Интервалы в днях по числу «верных» дней подряд (по умолчанию INTERVAL_DAYS) */
+  intervals?: number[];
+  /** Верные ответы, которые серию не рвут, но и «верным днём» не считаются (например, с подсказкой) */
+  holds?: (a: Attempt) => boolean;
+}
+
 export function computeStates(
   attempts: Attempt[],
   keyOf: (a: Attempt) => string | null,
   now: number = Date.now(),
+  opts: SrsOptions = {},
 ): Map<string, ItemState> {
+  const intervals = opts.intervals ?? INTERVAL_DAYS;
   const byKey = new Map<string, Attempt[]>();
   for (const a of attempts) {
     const k = keyOf(a);
@@ -65,10 +74,13 @@ export function computeStates(
     }
     // верные ответы подряд в конце истории
     const days = new Set<number>();
-    for (let i = list.length - 1; i >= 0 && list[i].correct; i--) days.add(startOfDay(list[i].ts));
+    for (let i = list.length - 1; i >= 0 && list[i].correct; i--)
+      if (!opts.holds?.(list[i])) days.add(startOfDay(list[i].ts));
     const streakDays = days.size;
-    const interval = INTERVAL_DAYS[Math.min(streakDays, INTERVAL_DAYS.length) - 1];
-    const nextDue = addDays(startOfDay(last.ts), interval);
+    // только «удержанные» ответы (например, все с подсказкой) — срок уже подошёл
+    const nextDue = streakDays
+      ? addDays(startOfDay(last.ts), intervals[Math.min(streakDays, intervals.length) - 1])
+      : startOfDay(last.ts);
     out.set(key, {
       status: streakDays >= KNOWN_AFTER_DAYS ? 'known' : 'learning',
       due: now >= nextDue,

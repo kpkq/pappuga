@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import type { Attempt } from '../../../core/types';
+import type { Chunk } from '../types';
 import { chunkSession } from '../activeSession';
 import { chunks } from '../data';
 import {
@@ -13,6 +14,7 @@ import {
 import { LADDER } from '../progress';
 import { useKnownMarks } from '../knownMarks';
 import { useChunkProgress } from '../useChunkProgress';
+import { CardsReview } from './CardsReview';
 import { ChunkSession } from './Session';
 import { ChunkSetupForm } from './SetupForm';
 import { ChunkSummary } from './Summary';
@@ -56,7 +58,8 @@ export interface ChunkPreset {
 type Phase =
   | { name: 'setup' }
   | { name: 'session'; exercises: ChunkExercise[]; run: number; startedAt: number; initialAttempts: Attempt[] }
-  | { name: 'summary'; exercises: ChunkExercise[]; attempts: Attempt[] };
+  | { name: 'summary'; exercises: ChunkExercise[]; attempts: Attempt[] }
+  | { name: 'cards'; chunks: Chunk[]; run: number };
 
 export default function ChunksTrain() {
   const location = useLocation();
@@ -78,10 +81,21 @@ export default function ChunksTrain() {
     setPhase({ name: 'session', exercises, run: startedAt, startedAt, initialAttempts: [] });
   }, []);
 
+  // подбор может не набрать ни одной фразы (например, «Ошибки» без ошибок) — не начинаем, а объясняем
+  const [notice, setNotice] = useState<string | null>(null);
   const start = useCallback(
     (s: ChunkSettings) => {
       saveSettings(s);
-      startWith(buildChunkExercises(chunks, s, Math.random, states, last, known));
+      const exs = buildChunkExercises(chunks, s, Math.random, states, last, known);
+      if (exs.length) {
+        setNotice(null);
+        // «Знакомство» — просто карточки: без ответов и без сохранения незаконченного подхода
+        if (s.cards) setPhase({ name: 'cards', chunks: exs.map((e) => e.chunk), run: Date.now() });
+        else startWith(exs);
+        return;
+      }
+      setNotice('Под эти фильтры и группу сейчас нет фраз.');
+      setPhase({ name: 'setup' });
     },
     [startWith, states, last, known],
   );
@@ -142,6 +156,20 @@ export default function ChunksTrain() {
       />
     );
 
+  if (phase.name === 'cards')
+    return (
+      <CardsReview
+        key={phase.run}
+        chunks={phase.chunks}
+        onMarkKnown={mark}
+        onAgain={() => start(settings)}
+        onSetup={() => {
+          reload();
+          setPhase({ name: 'setup' });
+        }}
+      />
+    );
+
   if (phase.name === 'summary')
     return (
       <ChunkSummary
@@ -188,13 +216,19 @@ export default function ChunksTrain() {
           </span>
         </div>
       )}
+      {notice && (
+        <div className="rounded-xl border border-beak-400 bg-beak-300/30 p-4 text-sm text-slate-800">{notice}</div>
+      )}
       <ChunkSetupForm
         settings={settings}
         states={states}
         known={known}
         onUnmarkKnown={unmark}
         onUnmarkAllKnown={unmarkAll}
-        onChange={setSettings}
+        onChange={(s) => {
+          setNotice(null);
+          setSettings(s);
+        }}
         onStart={() => start(settings)}
         onTrainTopic={trainTopic}
       />

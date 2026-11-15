@@ -1,4 +1,4 @@
-import type { ItemState } from '../../core/srs';
+import { computeStates, type ItemState } from '../../core/srs';
 import type { Attempt } from '../../core/types';
 import type { ChunkMode, Skill } from './types';
 
@@ -16,6 +16,16 @@ export const attemptKey = (a: Attempt): string | null =>
   a.module === 'chunks' ? itemKey(skillOfMode(a.mode), a.itemId) : null;
 
 /** Верный ответ с подсказкой-лампочкой (тег hinted) ступень не поднимает. */
+/** Интервалы повторения чанков (SPEC §12.3): дальше недели не растут. */
+export const CHUNK_INTERVAL_DAYS = [1, 2, 3, 5, 7];
+
+/** Статусы чанков: свои интервалы; ответ с подсказкой интервал не продвигает. */
+export const chunkStates = (attempts: Attempt[], now: number = Date.now()) =>
+  computeStates(attempts, attemptKey, now, {
+    intervals: CHUNK_INTERVAL_DAYS,
+    holds: (a) => a.tags.includes('hinted'),
+  });
+
 export function nextStage(last?: Pick<Attempt, 'mode' | 'correct'> & { tags?: string[] }): ChunkMode {
   if (!last) return LADDER[0];
   const i = LADDER.indexOf(last.mode as ChunkMode);

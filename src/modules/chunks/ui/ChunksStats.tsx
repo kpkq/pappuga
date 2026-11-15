@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { attemptStore } from '../../../core/attempts/store';
-import { computeStates } from '../../../core/srs';
 import { byPrefix, overall, streak, withWithout, type Bucket } from '../../../core/stats/aggregate';
 import type { Attempt } from '../../../core/types';
 import { ProgressBar } from '../../../ui/ProgressBar';
@@ -11,7 +10,7 @@ import { chunks, chunksById, topics } from '../data';
 import { MODE_INFO } from '../exercises';
 import { useKnownMarks } from '../knownMarks';
 import { ERROR_KIND_LABELS, TYPE_LABELS } from '../labels';
-import { attemptKey, LADDER, progressCounts } from '../progress';
+import { chunkStates, LADDER, progressCounts } from '../progress';
 import { errorKindCounts, myVariants, problemChunks, selfAcceptedShare } from '../stats';
 import { CHUNK_TYPES, LEVELS, type ChunkErrorKind } from '../types';
 import type { ChunkPreset } from './ChunksTrain';
@@ -64,7 +63,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
   const { known } = useKnownMarks();
 
   const s = useMemo(() => {
-    const states = computeStates(attempts, attemptKey);
+    const states = chunkStates(attempts);
     const byTopic = toMap(byPrefix(attempts, 'topic'));
     return {
       all: overall(attempts),

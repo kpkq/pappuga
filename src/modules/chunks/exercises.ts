@@ -29,6 +29,8 @@ export interface ChunkSettings {
   /** Авто: каждый чанк на своей ступени. Иначе — случайная из stages. */
   auto: boolean;
   stages: ChunkMode[];
+  /** Ступень «Знакомство»: подход из одних карточек, без ответов (SPEC §12.3) */
+  cards: boolean;
   count: number;
   pool: PoolChoice;
   /** Пусто — все */
@@ -40,6 +42,7 @@ export const DEFAULT_CHUNK_SETTINGS: ChunkSettings = {
   topics: [],
   auto: true,
   stages: [...LADDER],
+  cards: false,
   count: 10,
   pool: 'smart',
   types: [],

@@ -59,7 +59,7 @@ export function ChunkSetupForm({
 
   const toggleStage = (m: ChunkMode) => {
     const next = toggle(settings.stages, m);
-    if (next.length) set({ auto: false, stages: LADDER.filter((x) => next.includes(x)) });
+    if (next.length) set({ auto: false, cards: false, stages: LADDER.filter((x) => next.includes(x)) });
   };
 
   return (
@@ -88,20 +88,28 @@ export function ChunkSetupForm({
 
       <section className="space-y-2">
         <h2 className="text-sm font-medium text-slate-500">Ступени</h2>
-        <div className="grid gap-2 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
           <StageCard
             title="Авто"
             hint="Каждая фраза на своей ступени: верно → выше, ошибка → ниже"
             on={settings.auto}
-            onClick={() => set({ auto: true })}
+            onClick={() => set({ auto: true, cards: false })}
+          />
+          <StageCard
+            title="Знакомство"
+            hint="Полистать карточки, чтобы освежить. Без ответов"
+            on={!settings.auto && settings.cards}
+            onClick={() => set({ auto: false, cards: true })}
           />
           {LADDER.map((m) => (
             <StageCard
               key={m}
               title={MODE_INFO[m].title}
               hint={MODE_INFO[m].hint}
-              on={!settings.auto && settings.stages.includes(m)}
-              onClick={() => (settings.auto ? set({ auto: false, stages: [m] }) : toggleStage(m))}
+              on={!settings.auto && !settings.cards && settings.stages.includes(m)}
+              onClick={() =>
+                settings.auto || settings.cards ? set({ auto: false, cards: false, stages: [m] }) : toggleStage(m)
+              }
             />
           ))}
         </div>
@@ -109,7 +117,7 @@ export function ChunkSetupForm({
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-sm font-medium text-slate-500">Количество вопросов</h2>
+        <h2 className="text-sm font-medium text-slate-500">{settings.cards ? 'Количество карточек' : 'Количество вопросов'}</h2>
         <div className="flex gap-2">
           {COUNTS.map((n) => (
             <button key={n} className={chip(settings.count === n)} onClick={() => set({ count: n })}>
