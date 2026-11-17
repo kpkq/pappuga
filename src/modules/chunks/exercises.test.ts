@@ -114,6 +114,8 @@ describe('buildChunkExercises', () => {
   it('manual stages are used when auto is off', () => {
     const exs = buildChunkExercises(chunks, { ...DEFAULT_CHUNK_SETTINGS, auto: false, stages: ['produce'], count: 100 }, rng());
     expect(exs.every((e) => e.mode === 'produce')).toBe(true);
+    // запускается ровно выбранное: новые фразы на ручной ступени — без знакомства
+    expect(exs.some((e) => e.intro)).toBe(false);
   });
   it('the «errors» group picks only chunks whose last answer was wrong', () => {
     const states = computeStates([att('work-001', 'cloze', false, T0)], attemptKey, T0);

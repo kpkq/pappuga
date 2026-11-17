@@ -118,9 +118,12 @@ export interface BuildOptions {
   autoIntro?: boolean;
 }
 
+/** «Авто»: каждая фраза на своей ступени (и пустой выбор ступеней считается авто). */
+const isAuto = (s: ChunkSettings) => s.auto || !s.stages.length;
+
 /** Ступень для чанка: авто — по последнему ответу; вручную — случайная из выбранных. */
 function modeFor(c: Chunk, s: ChunkSettings, last: Map<string, Attempt>, rng: Rng, dropOnError: boolean): ChunkMode {
-  if (s.auto || !s.stages.length) return nextStage(last.get(c.id), dropOnError);
+  if (isAuto(s)) return nextStage(last.get(c.id), dropOnError);
   return pickOne(s.stages, rng);
 }
 
@@ -160,7 +163,8 @@ export function buildChunkExercises(
       c,
       modeFor(c, s, last, rng, opts.errorDropsStage ?? true),
       rng,
-      (opts.autoIntro ?? true) && chunkState(c.id, states).status === 'new',
+      // знакомство само — только в «Авто»; вручную запускается ровно выбранное (SPEC §12.3)
+      isAuto(s) && (opts.autoIntro ?? true) && chunkState(c.id, states).status === 'new',
     ),
   );
 }

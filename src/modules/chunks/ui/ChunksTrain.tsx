@@ -27,9 +27,14 @@ function loadSettings(): ChunkSettings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (raw) {
-      const s = { ...DEFAULT_CHUNK_SETTINGS, ...(JSON.parse(raw) as Partial<ChunkSettings>) };
+      const parsed = JSON.parse(raw) as Partial<ChunkSettings> & { v?: number };
+      const s = { ...DEFAULT_CHUNK_SETTINGS, ...parsed };
+      delete (s as { v?: number }).v;
       s.stages = s.stages.filter((m) => LADDER.includes(m));
-      if (!s.stages.length) s.stages = [...LADDER];
+      // до v2 «Знакомство» было только отдельно — сохранённые stages к нему не относились
+      if (s.cards && !s.auto && !parsed.v) s.stages = [];
+      // пустые ступени допустимы только вместе со «Знакомством»
+      if (!s.stages.length && !(s.cards && !s.auto)) s.stages = [...LADDER];
       const counts = chunkPrefs.load().counts;
       if (!counts.includes(s.count)) s.count = nearestCount(s.count, counts);
       return s;
@@ -49,7 +54,7 @@ const buildOptions = (states: Parameters<typeof chunkSmart>[0], p: ChunkPrefs = 
 
 function saveSettings(s: ChunkSettings) {
   try {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...s, v: 2 }));
   } catch {
     /* не критично */
   }
@@ -117,8 +122,11 @@ export default function ChunksTrain() {
       const exs = buildChunkExercises(chunks, s, Math.random, states, last, known, buildOptions(states));
       if (exs.length) {
         setNotice(null);
-        // «Знакомство» — сопоставление пар: без ответов и без сохранения незаконченного подхода
-        if (s.cards && !s.auto) setPhase({ name: 'cards', chunks: exs.map((e) => e.chunk), run: Date.now() });
+        const cards = s.cards && !s.auto;
+        // только «Знакомство» — сопоставление пар: без ответов и без сохранения незаконченного подхода
+        if (cards && !s.stages.length) setPhase({ name: 'cards', chunks: exs.map((e) => e.chunk), run: Date.now() });
+        // «Знакомство» + ступени — сначала сопоставление всех фраз подхода, потом задания
+        else if (cards) setPhase({ name: 'warmup', chunks: exs.map((e) => e.chunk), exercises: exs, run: Date.now() });
         else launch(exs);
         return;
       }

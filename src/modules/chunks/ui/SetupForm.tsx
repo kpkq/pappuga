@@ -58,10 +58,18 @@ export function ChunkSetupForm({
   const hidden = chunks.filter((c) => known.has(c.id));
   const available = poolCount(settings.pool);
 
+  // вручную «Знакомство» и ступени выбираются независимо; пустым выбор быть не может
+  const manual = !settings.auto;
   const toggleStage = (m: ChunkMode) => {
+    if (!manual) return set({ auto: false, cards: false, stages: [m] });
     const next = toggle(settings.stages, m);
-    if (next.length) set({ auto: false, cards: false, stages: LADDER.filter((x) => next.includes(x)) });
+    if (next.length || settings.cards) set({ stages: LADDER.filter((x) => next.includes(x)) });
   };
+  const toggleCards = () => {
+    if (!manual) return set({ auto: false, cards: true, stages: [] });
+    if (!settings.cards || settings.stages.length) set({ cards: !settings.cards });
+  };
+  const cardsOnly = manual && settings.cards && !settings.stages.length;
 
   return (
     <div className="space-y-6">
@@ -94,31 +102,35 @@ export function ChunkSetupForm({
             title="Авто"
             hint="Каждая фраза на своей ступени: верно → выше, ошибка → ниже"
             on={settings.auto}
-            onClick={() => set({ auto: true, cards: false })}
+            onClick={() => set({ auto: true, cards: false, stages: settings.stages.length ? settings.stages : [...LADDER] })}
           />
           <StageCard
             title="Знакомство"
             hint="Соедини польские фразы с переводом. Без статистики"
-            on={!settings.auto && settings.cards}
-            onClick={() => set({ auto: false, cards: true })}
+            on={manual && settings.cards}
+            onClick={toggleCards}
           />
           {LADDER.map((m) => (
             <StageCard
               key={m}
               title={MODE_INFO[m].title}
               hint={MODE_INFO[m].hint}
-              on={!settings.auto && !settings.cards && settings.stages.includes(m)}
-              onClick={() =>
-                settings.auto || settings.cards ? set({ auto: false, cards: false, stages: [m] }) : toggleStage(m)
-              }
+              on={manual && settings.stages.includes(m)}
+              onClick={() => toggleStage(m)}
             />
           ))}
         </div>
-        <p className="text-xs text-slate-500">Новые фразы подхода сначала соединяешь с переводом, потом идут задания.</p>
+        <p className="text-xs text-slate-500">
+          {settings.auto
+            ? 'Новые фразы подхода сначала соединяешь с переводом, потом идут задания.'
+            : settings.cards && !cardsOnly
+              ? 'Сначала соединяешь все фразы подхода с переводом, потом идут задания выбранных ступеней.'
+              : 'Запускается только выбранное. Ступени можно сочетать, в том числе со «Знакомством».'}
+        </p>
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-sm font-medium text-slate-500">{settings.cards && !settings.auto ? 'Количество фраз' : 'Количество вопросов'}</h2>
+        <h2 className="text-sm font-medium text-slate-500">{cardsOnly ? 'Количество фраз' : 'Количество вопросов'}</h2>
         <div className="flex gap-2">
           {countChoices().map((n) => (
             <button key={n} className={chip(settings.count === n)} onClick={() => set({ count: n })}>
