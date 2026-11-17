@@ -66,53 +66,44 @@
   {
     "id": "opinion-004",
     "topic": "opinion",
-    "pl": "zgadzam się z tobą w stu procentach",
-    "ru": "я согласен с тобой на все сто",
+    "pl": "zgadzam się z tobą",
+    "ru": "я с тобой согласен",
     "type": "phrase",
     "level": "B1",
     "examples": [
-      {
-        "text": "{0} — to świetny pomysł.",
-        "answer": "Zgadzam się z tobą w stu procentach",
-        "ru": "Я согласен с тобой на все сто — это отличная идея."
-      },
-      {
-        "text": "Nie {0}, ale coś w tym jest.",
-        "answer": "zgadzam się z tobą w stu procentach",
-        "ru": "Я не во всём с тобой согласен, но что-то в этом есть."
-      },
-      {
-        "text": "{0}, panie dyrektorze.",
-        "answer": "Zgadzam się z panem w stu procentach",
-        "ru": "Я полностью с вами согласен, господин директор."
-      }
+      { "text": "{0} w stu procentach — to świetny pomysł.", "answer": "Zgadzam się z tobą", "ru": "Я согласен с тобой на все сто — это отличная идея." },
+      { "text": "Nie do końca {0}, ale coś w tym jest.", "answer": "zgadzam się z tobą", "ru": "Я не до конца с тобой согласен, но что-то в этом есть." },
+      { "text": "{0}, panie dyrektorze.", "answer": "Zgadzam się z panem", "ru": "Я с вами согласен, господин директор." }
     ],
     "distractors": [
-      { "text": "jestem zgodny z tobą w stu procentach", "kind": "word" },
-      { "text": "zgadzam się z tobą w sto procentach", "kind": "case" },
-      { "text": "zgadzam się z tobą o sto procent", "kind": "prep" }
+      { "text": "jestem zgodny z tobą", "kind": "word" },
+      { "text": "zgadzam się z ty", "kind": "case" },
+      { "text": "zgadzam się tobie", "kind": "prep" }
     ],
     "pattern": "zgadzać się z kimś (w czymś); zgadzać się na coś",
     "rules": ["prep_z_instr"],
     "l1Trap": "«Я согласен» — не jestem zgodny, а глагол zgadzam się z + Narzędnik; «на все сто» — w stu procentach (w + Miejscownik).",
-    "note": "Согласиться с мнением — z kimś; согласиться на предложение — na coś.",
-    "verified": false
+    "note": "Согласиться с мнением — z kimś; согласиться на предложение — na coś. «На все сто» — w stu procentach.",
+    "verified": false,
+    "variants": [
+      { "pl": "zgadzam się z panem", "ru": "я с вами согласен", "accept": ["zgadzam się z panią"] }
+    ]
   },
   {
     "id": "opinion-006",
     "topic": "opinion",
-    "pl": "nie da się ukryć, że",
-    "ru": "нельзя не признать, что; что уж скрывать",
-    "type": "frame",
+    "pl": "nie da się ukryć",
+    "ru": "что уж скрывать; нельзя не признать",
+    "type": "phrase",
     "level": "B2",
     "examples": [
-      { "text": "{0} sytuacja jest trudna.", "answer": "Nie da się ukryć, że", "ru": "Что уж скрывать, ситуация трудная." },
-      { "text": "{0} trochę przesadziłeś.", "answer": "Nie da się ukryć, że", "ru": "Нельзя не признать, что ты немного перегнул." }
+      { "text": "{0}, że sytuacja jest trudna.", "answer": "Nie da się ukryć", "ru": "Что уж скрывать, ситуация трудная." },
+      { "text": "{0}, że trochę przesadziłeś.", "answer": "Nie da się ukryć", "ru": "Нельзя не признать, что ты немного перегнул." }
     ],
     "distractors": [
-      { "text": "nie da się schować, że", "kind": "word" },
-      { "text": "nie da się ukrywać, że", "kind": "aspect" },
-      { "text": "nie da ukryć się, że", "kind": "order" }
+      { "text": "nie da się schować", "kind": "word" },
+      { "text": "nie da się ukrywać", "kind": "aspect" },
+      { "text": "nie da ukryć się", "kind": "order" }
     ],
     "note": "Nie da się + инфинитив — «невозможно»: nie da się tego zrobić.",
     "verified": false

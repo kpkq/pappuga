@@ -11,6 +11,10 @@ const oneOf = <T extends string>(list: readonly T[], v: unknown): v is T =>
   typeof v === 'string' && (list as readonly string[]).includes(v);
 const strList = (v: unknown): v is string[] => Array.isArray(v) && v.every(isStr);
 
+/** Больше — уже тяжело набирать (SPEC §12.2). */
+export const MAX_WORDS = 4;
+const wordCount = (s: string) => s.trim().split(/\s+/).length;
+
 export function validateTopics(topics: Topic[]): ValidationResult {
   const errors: string[] = [];
   const seen = new Set<string>();
@@ -98,6 +102,16 @@ export function validateChunks(chunks: Chunk[], topics: Topic[], ruleIds: Set<st
         forms.add(n);
       });
     }
+
+    // основной ответ, который пользователь пишет сам, — не длиннее MAX_WORDS слов (SPEC §12.2);
+    // accept — необязательные альтернативы, на них лимит не распространяется
+    const typed: [string, unknown][] = [
+      ['pl', c.pl],
+      ...(Array.isArray(c.variants) ? c.variants : []).map((v, j): [string, unknown] => [`вариант ${j + 1}`, v?.pl]),
+      ...(Array.isArray(c.examples) ? c.examples : []).map((ex, j): [string, unknown] => [`пример ${j + 1}`, ex?.answer]),
+    ];
+    for (const [where, s] of typed)
+      if (isStr(s) && wordCount(s) > MAX_WORDS) err(`${where}: «${s}» длиннее ${MAX_WORDS} слов`);
   });
   return { errors, warnings };
 }

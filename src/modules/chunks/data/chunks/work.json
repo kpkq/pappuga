@@ -275,12 +275,16 @@
     "verified": false
   },
   {
-    "id": "work-015", "topic": "work", "pl": "jestem odpowiedzialny za", "ru": "я отвечаю за",
-    "type": "frame", "level": "B1",
+    "id": "work-015",
+    "topic": "work",
+    "pl": "jestem odpowiedzialny za",
+    "ru": "я отвечаю за",
+    "type": "frame",
+    "level": "B1",
     "accept": ["jestem odpowiedzialna za"],
     "variants": [
-      { "pl": "jestem odpowiedzialny za ten projekt", "ru": "я отвечаю за этот проект", "accept": ["jestem odpowiedzialna za ten projekt"] },
-      { "pl": "jestem odpowiedzialny za kontakt z klientami", "ru": "я отвечаю за общение с клиентами", "accept": ["jestem odpowiedzialna za kontakt z klientami"] }
+      { "pl": "jestem odpowiedzialny za projekt", "ru": "я отвечаю за проект", "accept": ["jestem odpowiedzialna za projekt"] },
+      { "pl": "jestem odpowiedzialny za klientów", "ru": "я отвечаю за клиентов", "accept": ["jestem odpowiedzialna za klientów"] }
     ],
     "examples": [
       { "text": "W firmie {0} marketing.", "answer": "jestem odpowiedzialny za", "accept": ["jestem odpowiedzialna za", "odpowiadam za"], "ru": "В фирме я отвечаю за маркетинг." },

@@ -262,7 +262,7 @@
     "level": "B2",
     "variants": [
       { "pl": "zależy mi na tobie", "ru": "ты мне небезразличен" },
-      { "pl": "zależy mi na tej pracy", "ru": "мне важна эта работа" }
+      { "pl": "zależy mi na niej", "ru": "она мне небезразлична" }
     ],
     "examples": [
       { "text": "{0}, żeby skończyć projekt w terminie.", "answer": "Zależy mi na tym", "ru": "Мне важно закончить проект в срок." },
@@ -335,8 +335,8 @@
     "type": "collocation",
     "level": "B1",
     "variants": [
-      { "pl": "przyzwyczaić się do nowej pracy", "ru": "привыкнуть к новой работе" },
-      { "pl": "przyzwyczaić się do polskiego jedzenia", "ru": "привыкнуть к польской еде" }
+      { "pl": "przyzwyczaić się do pracy", "ru": "привыкнуть к работе" },
+      { "pl": "przyzwyczaić się do Polski", "ru": "привыкнуть к Польше" }
     ],
     "examples": [
       { "text": "Trudno mi {0}.", "answer": "przyzwyczaić się do klimatu", "ru": "Мне трудно привыкнуть к климату." },

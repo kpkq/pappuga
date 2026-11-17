@@ -456,7 +456,7 @@ interface Topic {
 interface Chunk {
   id: string;              // "shop-007" — не менять: на id держится история и статусы
   topic: string;           // id темы
-  pl: string;              // "poproszę rachunek"
+  pl: string;              // "poproszę rachunek" — не больше 4 слов (больше — тяжело набирать); то же для variants[].pl и examples[].answer, проверяет npm run validate; на accept лимит не распространяется
   ru: string;              // "счёт, пожалуйста"
   type: ChunkType;
   level: Level;

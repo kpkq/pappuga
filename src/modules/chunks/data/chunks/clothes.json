@@ -55,8 +55,8 @@
     "level": "B1",
     "accept": ["buty mnie uwierają", "buty mnie piją"],
     "variants": [
-      { "pl": "spodnie mnie cisną w pasie", "ru": "брюки жмут в поясе", "accept": ["spodnie mnie uwierają w pasie"] },
-      { "pl": "marynarka mnie ciśnie w ramionach", "ru": "пиджак жмёт в плечах", "accept": ["marynarka mnie uwiera w ramionach"] }
+      { "pl": "spodnie mnie cisną", "ru": "брюки жмут", "accept": ["spodnie mnie uwierają"] },
+      { "pl": "marynarka mnie ciśnie", "ru": "пиджак жмёт", "accept": ["marynarka mnie uwiera"] }
     ],
     "examples": [
       { "text": "Nie mogę dalej iść, {0}.", "answer": "buty mnie cisną", "accept": ["buty mnie uwierają", "buty mnie piją"], "ru": "Я не могу идти дальше, ботинки жмут." },
@@ -178,27 +178,26 @@
   {
     "id": "clothes-012",
     "topic": "clothes",
-    "pl": "do twarzy ci w tym kolorze",
-    "ru": "тебе идёт этот цвет",
+    "pl": "jest ci do twarzy",
+    "ru": "тебе к лицу",
     "type": "phrase",
     "level": "B2",
-    "accept": ["w tym kolorze ci do twarzy", "jest ci do twarzy w tym kolorze", "ten kolor jest ci do twarzy"],
+    "accept": ["do twarzy ci", "ci do twarzy"],
     "variants": [
-      { "pl": "do twarzy ci w tej sukience", "ru": "тебе идёт это платье", "accept": ["w tej sukience ci do twarzy", "jest ci do twarzy w tej sukience"] },
-      { "pl": "do twarzy ci w okularach", "ru": "тебе идут очки", "accept": ["w okularach ci do twarzy", "jest ci do twarzy w okularach"] }
+      { "pl": "jest jej do twarzy", "ru": "ей к лицу", "accept": ["do twarzy jej", "jej do twarzy"] }
     ],
     "examples": [
-      { "text": "{0}, wyglądasz świetnie.", "answer": "Do twarzy ci w tym kolorze", "accept": ["W tym kolorze ci do twarzy", "Jest ci do twarzy w tym kolorze", "Ten kolor jest ci do twarzy"], "ru": "Тебе идёт этот цвет, отлично выглядишь." },
-      { "text": "Bardzo {0}.", "answer": "ci do twarzy w tym kolorze", "accept": ["ci w tym kolorze do twarzy"], "ru": "Тебе очень идёт этот цвет." }
+      { "text": "{0} w tym kolorze, wyglądasz świetnie.", "answer": "Jest ci do twarzy", "accept": ["Do twarzy ci"], "ru": "Тебе к лицу этот цвет, отлично выглядишь." },
+      { "text": "W tej sukience bardzo {0}.", "answer": "ci do twarzy", "accept": ["jest ci do twarzy"], "ru": "Это платье тебе очень к лицу." }
     ],
     "distractors": [
-      { "text": "do twarzy cię w tym kolorze", "kind": "case" },
-      { "text": "do twarzy ci na tym kolorze", "kind": "prep" },
-      { "text": "do twarzy masz w tym kolorze", "kind": "other" }
+      { "text": "jest cię do twarzy", "kind": "case" },
+      { "text": "jest ci na twarz", "kind": "prep" },
+      { "text": "masz do twarzy", "kind": "other" }
     ],
     "pattern": "komuś jest do twarzy w czymś",
     "rules": ["state_dat"],
-    "l1Trap": "«Тебе идёт этот цвет» → обычно do twarzy ci w tym kolorze (дословно «тебе к лицу в этом цвете»); можно и ten kolor jest ci do twarzy.",
+    "l1Trap": "«Тебе идёт» → jest ci do twarzy (ci — Celownik), дословно «тебе к лицу»; в чём — w + Miejscownik: w tym kolorze, w okularach.",
     "verified": false
   },
   {
@@ -229,27 +228,26 @@
   {
     "id": "clothes-018",
     "topic": "clothes",
-    "pl": "nie stać mnie na to",
-    "ru": "я не могу себе это позволить",
+    "pl": "nie stać mnie",
+    "ru": "мне не по карману",
     "type": "phrase",
     "level": "B1",
-    "accept": ["nie mogę sobie na to pozwolić"],
+    "accept": ["nie mogę sobie pozwolić"],
     "variants": [
-      { "pl": "nie stać mnie na taką kurtkę", "ru": "я не могу себе позволить такую куртку", "accept": ["nie mogę sobie pozwolić na taką kurtkę", "nie mogę sobie na taką kurtkę pozwolić"] },
-      { "pl": "nie stać mnie na nowy samochód", "ru": "я не могу себе позволить новую машину", "accept": ["nie mogę sobie pozwolić na nowy samochód", "nie mogę sobie na nowy samochód pozwolić"] }
+      { "pl": "nie stać nas", "ru": "нам не по карману", "accept": ["nie możemy sobie pozwolić"] }
     ],
     "examples": [
-      { "text": "Piękny płaszcz, ale {0}.", "answer": "nie stać mnie na to", "accept": ["nie stać mnie na niego", "nie mogę sobie na to pozwolić"], "ru": "Красивое пальто, но я не могу себе его позволить." },
-      { "text": "{0}, to za drogie.", "answer": "Nie stać mnie na to", "accept": ["Nie mogę sobie na to pozwolić"], "ru": "Я не могу себе это позволить, это слишком дорого." }
+      { "text": "Piękny płaszcz, ale {0} na niego.", "answer": "nie stać mnie", "accept": ["nie mogę sobie pozwolić"], "ru": "Красивое пальто, но оно мне не по карману." },
+      { "text": "{0} na to, to za drogie.", "answer": "Nie stać mnie", "accept": ["Nie mogę sobie pozwolić"], "ru": "Я не могу себе это позволить, это слишком дорого." }
     ],
     "distractors": [
-      { "text": "nie stać mi na to", "kind": "case" },
-      { "text": "nie mogę sobie tego pozwolić", "kind": "prep" },
-      { "text": "nie stoi mnie na to", "kind": "other" }
+      { "text": "nie stać mi", "kind": "case" },
+      { "text": "nie stoi mnie", "kind": "other" },
+      { "text": "nie stać ja", "kind": "case" }
     ],
     "pattern": "stać kogoś na coś; pozwolić sobie na coś",
     "rules": ["verb_na_acc"],
-    "l1Trap": "«Не могу себе это позволить» → nie stać mnie na to (Biernik: mnie) или nie mogę sobie na to pozwolić — с na.",
+    "l1Trap": "«Мне не по карману» → nie stać mnie (Biernik: mnie, не mi); на что — na + Biernik: nie stać mnie na to.",
     "verified": false
   }
 ]

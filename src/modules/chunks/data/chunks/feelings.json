@@ -32,10 +32,6 @@
     "ru": "не могу дождаться",
     "type": "frame",
     "level": "B1",
-    "variants": [
-      { "pl": "nie mogę się doczekać wakacji", "ru": "не могу дождаться каникул" },
-      { "pl": "nie mogę się doczekać weekendu", "ru": "жду не дождусь выходных" }
-    ],
     "examples": [
       { "text": "{0} wakacji!", "answer": "Nie mogę się doczekać", "ru": "Не могу дождаться каникул!" },
       { "text": "Dzieci {0} świąt.", "answer": "nie mogą się doczekać", "ru": "Дети не могут дождаться праздников." }
@@ -193,36 +189,24 @@
   {
     "id": "feelings-010",
     "topic": "feelings",
-    "pl": "nie mam do tego cierpliwości",
-    "ru": "у меня на это нет терпения",
+    "pl": "nie mam cierpliwości",
+    "ru": "у меня нет терпения",
     "type": "phrase",
     "level": "B1",
-    "variants": [
-      { "pl": "nie mam do niego cierpliwości", "ru": "у меня на него нет терпения" },
-      { "pl": "nie mam cierpliwości do papierkowej roboty", "ru": "у меня нет терпения к бумажной волоките" }
-    ],
     "examples": [
-      { "text": "Robić na drutach? {0}.", "answer": "Nie mam do tego cierpliwości", "ru": "Вязать? У меня на это нет терпения." },
-      {
-        "text": "Mój mąż {0}, więc to ja wypełniam wszystkie formularze.",
-        "answer": "nie ma do tego cierpliwości",
-        "ru": "У моего мужа на это нет терпения, поэтому все бланки заполняю я."
-      },
-      {
-        "text": "Przepraszam, ale dziś już {0}.",
-        "answer": "nie mam do tego cierpliwości",
-        "ru": "Извините, но сегодня у меня на это уже нет терпения."
-      }
+      { "text": "Robić na drutach? Nie, {0}.", "answer": "nie mam cierpliwości", "ru": "Вязать? Нет, у меня нет терпения." },
+      { "text": "Mój mąż {0} do formularzy, więc to ja je wypełniam.", "answer": "nie ma cierpliwości", "ru": "У моего мужа нет терпения к бланкам, поэтому заполняю их я." },
+      { "text": "Przepraszam, ale dziś już {0}.", "answer": "nie mam cierpliwości", "ru": "Извините, но сегодня у меня уже нет терпения." }
     ],
     "distractors": [
-      { "text": "nie mam do tego cierpliwość", "kind": "case" },
-      { "text": "nie mam do tego cierpienia", "kind": "word" },
-      { "text": "nie mam dla tego cierpliwości", "kind": "prep" }
+      { "text": "nie mam cierpliwość", "kind": "case" },
+      { "text": "nie mam cierpienia", "kind": "word" },
+      { "text": "nie jest mi cierpliwości", "kind": "other" }
     ],
     "pattern": "mieć cierpliwość do kogoś / do czegoś; nie mieć cierpliwości do…",
     "rules": ["neg_genitive", "prep_gen"],
-    "l1Trap": "По-русски «терпения на это», а по-польски do + Dopełniacz (do tego); и после nie mam само слово тоже в Dopełniacz: cierpliwości.",
-    "note": "Cierpliwość — терпение, а cierpienie — «страдание». Так же: nie mam do niego cierpliwości — у меня на него нет терпения.",
+    "l1Trap": "После nie mam — Dopełniacz: cierpliwości (не cierpliwość); «терпения к чему-то» → do + Dopełniacz: do formularzy.",
+    "note": "Cierpliwość — терпение, а cierpienie — «страдание».",
     "verified": false
   },
   {

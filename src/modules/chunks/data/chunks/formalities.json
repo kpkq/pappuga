@@ -2,29 +2,29 @@
   {
     "id": "formalities-001",
     "topic": "formalities",
-    "pl": "złożyć wniosek o kartę pobytu",
-    "ru": "подать на карту побыту (вид на жительство)",
+    "pl": "złożyć wniosek o wizę",
+    "ru": "подать на визу",
     "type": "collocation",
     "level": "B1",
     "variants": [
-      { "pl": "złożyć wniosek o wizę", "ru": "подать на визу" },
       { "pl": "złożyć wniosek o zasiłek", "ru": "подать на пособие" },
-      { "pl": "złożyć wniosek o przedłużenie pobytu", "ru": "подать на продление пребывания" }
+      { "pl": "złożyć wniosek o paszport", "ru": "подать на паспорт" }
     ],
     "examples": [
-      { "text": "W marcu {0}.", "answer": "złożyłem wniosek o kartę pobytu", "accept": ["złożyłam wniosek o kartę pobytu"], "ru": "В марте я подал на карту побыту." },
-      { "text": "Muszę {0} przed końcem wizy.", "answer": "złożyć wniosek o kartę pobytu", "ru": "Мне нужно подать на карту побыту до конца визы." },
-      { "text": "Gdzie można {0}?", "answer": "złożyć wniosek o kartę pobytu", "ru": "Где можно подать на карту побыту?" }
+      { "text": "W marcu {0}.", "answer": "złożyłem wniosek o wizę", "accept": ["złożyłam wniosek o wizę"], "ru": "В марте я подал на визу." },
+      { "text": "Muszę {0} przed wyjazdem.", "answer": "złożyć wniosek o wizę", "ru": "Мне нужно подать на визу до отъезда." },
+      { "text": "Gdzie można {0}?", "answer": "złożyć wniosek o wizę", "ru": "Где можно подать на визу?" }
     ],
     "distractors": [
-      { "text": "złożyć wniosek na kartę pobytu", "kind": "prep" },
-      { "text": "złożyć wniosek o karcie pobytu", "kind": "case" },
-      { "text": "podać wniosek o kartę pobytu", "kind": "word" }
+      { "text": "złożyć wniosek na wizę", "kind": "prep" },
+      { "text": "złożyć wniosek o wizie", "kind": "case" },
+      { "text": "podać wniosek o wizę", "kind": "word" }
     ],
     "pattern": "złożyć wniosek o coś",
     "rules": ["prep_acc"],
     "l1Trap": "По-русски «подать заявление на…», а по-польски złożyć (не podać) wniosek o + Biernik.",
-    "verified": false
+    "verified": false,
+    "note": "Так же: złożyć wniosek o kartę pobytu — подать на карту побыту."
   },
   {
     "id": "formalities-002",
@@ -34,7 +34,7 @@
     "type": "collocation",
     "level": "B1",
     "variants": [
-      { "pl": "umówić się na rozmowę kwalifikacyjną", "ru": "договориться о собеседовании" },
+      { "pl": "umówić się na rozmowę", "ru": "договориться о собеседовании" },
       { "pl": "umówić się na spotkanie", "ru": "договориться о встрече" }
     ],
     "examples": [
@@ -103,7 +103,7 @@
     "level": "B1",
     "variants": [
       { "pl": "brakuje mi jednego podpisu", "ru": "мне не хватает одной подписи" },
-      { "pl": "brakuje mi zaświadczenia o zarobkach", "ru": "мне не хватает справки о доходах" }
+      { "pl": "brakuje mi zaświadczenia", "ru": "мне не хватает справки" }
     ],
     "examples": [
       { "text": "Okazało się, że {0}.", "answer": "brakuje mi jednego dokumentu", "ru": "Оказалось, что мне не хватает одного документа." },
@@ -231,25 +231,23 @@
   {
     "id": "formalities-011",
     "topic": "formalities",
-    "pl": "zameldować się na pobyt czasowy",
-    "ru": "оформить временную регистрацию (прописку)",
+    "pl": "zameldować się",
+    "ru": "оформить регистрацию (прописку)",
     "type": "collocation",
     "level": "B2",
-    "variants": [
-      { "pl": "zameldować się na pobyt stały", "ru": "оформить постоянную регистрацию (прописку)" }
-    ],
     "examples": [
-      { "text": "Po przeprowadzce trzeba {0}.", "answer": "zameldować się na pobyt czasowy", "ru": "После переезда нужно оформить временную регистрацию." },
-      { "text": "{0} w urzędzie dzielnicy.", "answer": "Zameldowałem się na pobyt czasowy", "accept": ["Zameldowałam się na pobyt czasowy"], "ru": "Я оформил временную регистрацию в районной управе." }
+      { "text": "Po przeprowadzce trzeba {0} na pobyt czasowy.", "answer": "zameldować się", "ru": "После переезда нужно оформить временную регистрацию." },
+      { "text": "{0} na pobyt stały w urzędzie dzielnicy.", "answer": "Zameldowałem się", "accept": ["Zameldowałam się"], "ru": "Я оформил постоянную регистрацию в районной управе." }
     ],
     "distractors": [
-      { "text": "zameldować się na pobycie czasowym", "kind": "case" },
-      { "text": "zameldować się w pobyt czasowy", "kind": "prep" },
-      { "text": "zapisać się na pobyt czasowy", "kind": "word" }
+      { "text": "zameldować", "kind": "other" },
+      { "text": "zapisać się", "kind": "word" },
+      { "text": "zarejestrować się", "kind": "word" }
     ],
     "rules": ["prep_acc"],
     "l1Trap": "По-русски «регистрация по месту пребывания», а по-польски na pobyt czasowy — na + Biernik.",
-    "verified": false
+    "verified": false,
+    "pattern": "zameldować się na pobyt czasowy / stały"
   },
   {
     "id": "formalities-012",
@@ -281,10 +279,6 @@
     "ru": "я имею право на…",
     "type": "frame",
     "level": "B2",
-    "variants": [
-      { "pl": "przysługuje mi prawo do urlopu", "ru": "я имею право на отпуск" },
-      { "pl": "przysługuje mi prawo do odwołania", "ru": "я имею право на обжалование" }
-    ],
     "examples": [
       { "text": "{0} bezpłatnej pomocy prawnej.", "answer": "Przysługuje mi prawo do", "ru": "Я имею право на бесплатную юридическую помощь." },
       { "text": "Nie wiem, czy {0} zasiłku.", "answer": "przysługuje mi prawo do", "ru": "Не знаю, положено ли мне пособие." }

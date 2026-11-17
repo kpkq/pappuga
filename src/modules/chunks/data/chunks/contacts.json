@@ -175,23 +175,22 @@
   {
     "id": "contacts-008",
     "topic": "contacts",
-    "pl": "nie mogę się do niego dodzwonić",
-    "ru": "не могу до него дозвониться",
+    "pl": "nie mogę się dodzwonić",
+    "ru": "не могу дозвониться",
     "type": "collocation",
     "level": "B1",
-    "accept": ["nie mogę dodzwonić się do niego"],
+    "accept": ["nie mogę dodzwonić się"],
     "variants": [
-      { "pl": "nie mogę się do niej dodzwonić", "ru": "не могу до неё дозвониться", "accept": ["nie mogę dodzwonić się do niej"] },
-      { "pl": "nie mogę się dodzwonić do banku", "ru": "не могу дозвониться до банка", "accept": ["nie mogę się do banku dodzwonić"] }
+      { "pl": "w końcu się dodzwoniłem", "ru": "наконец я дозвонился", "accept": ["w końcu się dodzwoniłam", "w końcu dodzwoniłem się", "w końcu dodzwoniłam się"] }
     ],
     "examples": [
-      { "text": "Od rana {0}.", "answer": "nie mogę się do niego dodzwonić", "accept": ["nie mogę dodzwonić się do niego"], "ru": "С утра не могу до него дозвониться." },
-      { "text": "{0}, chyba ma wyłączony telefon.", "answer": "Nie mogę się do niego dodzwonić", "accept": ["Nie mogę dodzwonić się do niego"], "ru": "Не могу до него дозвониться, наверное, у него выключен телефон." }
+      { "text": "Od rana {0} do niego.", "answer": "nie mogę się dodzwonić", "accept": ["nie mogę dodzwonić się"], "ru": "С утра не могу до него дозвониться." },
+      { "text": "{0} do banku, chyba mają przerwę.", "answer": "Nie mogę się dodzwonić", "accept": ["Nie mogę dodzwonić się"], "ru": "Не могу дозвониться до банка, наверное, у них перерыв." }
     ],
     "distractors": [
-      { "text": "nie mogę się do jego dodzwonić", "kind": "case" },
-      { "text": "nie mogę się na niego dodzwonić", "kind": "prep" },
-      { "text": "nie mogę do niego dozwonić", "kind": "word" }
+      { "text": "nie mogę dodzwonić", "kind": "other" },
+      { "text": "nie mogę się dozwonić", "kind": "word" },
+      { "text": "nie mogę się zadzwonić", "kind": "word" }
     ],
     "pattern": "dodzwonić się do kogoś",
     "rules": ["prep_gen", "pron_after_prep"],
@@ -252,7 +251,7 @@
     "type": "phrase",
     "level": "B1",
     "variants": [
-      { "pl": "opowiedz mi o swojej pracy", "ru": "расскажи мне о своей работе" },
+      { "pl": "opowiedz o swojej pracy", "ru": "расскажи о своей работе" },
       { "pl": "opowiedz mi o wakacjach", "ru": "расскажи мне, как прошёл отпуск" }
     ],
     "examples": [
@@ -371,7 +370,7 @@
     "level": "B1",
     "accept": ["słabo cię słychać", "źle cię słyszę"],
     "variants": [
-      { "pl": "w ogóle cię nie słyszę", "ru": "тебя совсем не слышно", "accept": ["w ogóle cię nie słychać", "nic cię nie słyszę"] },
+      { "pl": "nic cię nie słyszę", "ru": "тебя совсем не слышно", "accept": ["nic cię nie słychać", "zupełnie cię nie słyszę"] },
       { "pl": "dobrze cię słyszę", "ru": "тебя хорошо слышно", "accept": ["dobrze cię słychać"] }
     ],
     "examples": [
