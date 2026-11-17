@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePastView } from '../../../core/session/usePastView';
 import { useSession } from '../../../core/session/useSession';
 import type { Attempt } from '../../../core/types';
+import { useAutoAdvance } from '../../../ui/prefs';
 import { BackButton, PastViewBar, PastViewPinned, PinnedButton } from '../../../ui/PastView';
 import { MODE_INFO, selfAccept, undoSelfAccept, type ChunkExercise } from '../exercises';
 import { Recognize } from '../modes/Recognize';
@@ -67,6 +68,8 @@ export function ChunkSession({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [current, next, reviewing]);
+
+  useAutoAdvance(!!current?.correct && !reviewing, next);
 
   useEffect(() => {
     if (s.index > 0 || viewIdx !== null) window.scrollTo({ top: 0 });

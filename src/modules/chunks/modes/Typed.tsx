@@ -12,6 +12,7 @@ import {
   type ClozeExercise,
   type ProduceExercise,
 } from '../exercises';
+import { chunkPrefs } from '../prefs';
 import { ExampleText, Gap } from '../ui/ExampleText';
 
 /** Не уводить фокус из поля ввода при нажатии на лампочку (на телефоне спряталась бы клавиатура). */
@@ -28,7 +29,8 @@ export function Typed({
   onAnswer: (d: AttemptDraft) => void;
 }) {
   const answered = attempt !== null;
-  const free = freeHintLevel(ex);
+  const [prefs] = useState(() => chunkPrefs.load());
+  const free = freeHintLevel(ex, prefs.freeFirstLetters);
   const source = hintSource(ex);
   const max = maxHintLevel(source);
   const [level, setLevel] = useState(free);
@@ -85,7 +87,7 @@ export function Typed({
         disabled={answered}
         state={answered ? (attempt.correct ? 'correct' : 'wrong') : undefined}
         placeholder={ex.mode === 'cloze' ? 'Впиши пропущенное…' : 'Фраза по-польски…'}
-        onSubmit={(v) => onAnswer(gradeTyped(ex, v, level > free))}
+        onSubmit={(v) => onAnswer(gradeTyped(ex, v, level > free, prefs.lenientDiacritics))}
       />
     </div>
   );

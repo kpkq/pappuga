@@ -12,9 +12,11 @@ import {
   type ChunkSettings,
 } from '../exercises';
 import { LADDER } from '../progress';
+import { nearestCount } from '../../../core/prefs';
+import { chunkPrefs, chunkSmart, type ChunkPrefs } from '../prefs';
 import { useKnownMarks } from '../knownMarks';
 import { useChunkProgress } from '../useChunkProgress';
-import { CardsReview } from './CardsReview';
+import { MatchGame } from './MatchGame';
 import { ChunkSession } from './Session';
 import { ChunkSetupForm } from './SetupForm';
 import { ChunkSummary } from './Summary';
@@ -28,6 +30,8 @@ function loadSettings(): ChunkSettings {
       const s = { ...DEFAULT_CHUNK_SETTINGS, ...(JSON.parse(raw) as Partial<ChunkSettings>) };
       s.stages = s.stages.filter((m) => LADDER.includes(m));
       if (!s.stages.length) s.stages = [...LADDER];
+      const counts = chunkPrefs.load().counts;
+      if (!counts.includes(s.count)) s.count = nearestCount(s.count, counts);
       return s;
     }
   } catch {
@@ -35,6 +39,13 @@ function loadSettings(): ChunkSettings {
   }
   return DEFAULT_CHUNK_SETTINGS;
 }
+
+/** Поведение подбора из настроек модуля. */
+const buildOptions = (states: Parameters<typeof chunkSmart>[0], p: ChunkPrefs = chunkPrefs.load()) => ({
+  smart: chunkSmart(states, p),
+  errorDropsStage: p.errorDropsStage,
+  autoIntro: p.autoIntro,
+});
 
 function saveSettings(s: ChunkSettings) {
   try {
@@ -59,7 +70,9 @@ type Phase =
   | { name: 'setup' }
   | { name: 'session'; exercises: ChunkExercise[]; run: number; startedAt: number; initialAttempts: Attempt[] }
   | { name: 'summary'; exercises: ChunkExercise[]; attempts: Attempt[] }
-  | { name: 'cards'; chunks: Chunk[]; run: number };
+  | { name: 'cards'; chunks: Chunk[]; run: number }
+  /** Разминка: новые фразы подхода сначала соединяются с переводом, потом — сами задания */
+  | { name: 'warmup'; chunks: Chunk[]; exercises: ChunkExercise[]; run: number };
 
 export default function ChunksTrain() {
   const location = useLocation();
@@ -81,23 +94,38 @@ export default function ChunksTrain() {
     setPhase({ name: 'session', exercises, run: startedAt, startedAt, initialAttempts: [] });
   }, []);
 
+  // две и больше новых фразы — сначала сопоставление (вместо карточек знакомства), одна — карточка как раньше
+  const launch = useCallback(
+    (exercises: ChunkExercise[]) => {
+      const fresh = exercises.filter((e) => e.intro);
+      if (fresh.length < 2) return startWith(exercises);
+      setPhase({
+        name: 'warmup',
+        chunks: fresh.map((e) => e.chunk),
+        exercises: exercises.map((e) => (e.intro ? { ...e, intro: false } : e)),
+        run: Date.now(),
+      });
+    },
+    [startWith],
+  );
+
   // подбор может не набрать ни одной фразы (например, «Ошибки» без ошибок) — не начинаем, а объясняем
   const [notice, setNotice] = useState<string | null>(null);
   const start = useCallback(
     (s: ChunkSettings) => {
       saveSettings(s);
-      const exs = buildChunkExercises(chunks, s, Math.random, states, last, known);
+      const exs = buildChunkExercises(chunks, s, Math.random, states, last, known, buildOptions(states));
       if (exs.length) {
         setNotice(null);
-        // «Знакомство» — просто карточки: без ответов и без сохранения незаконченного подхода
-        if (s.cards) setPhase({ name: 'cards', chunks: exs.map((e) => e.chunk), run: Date.now() });
-        else startWith(exs);
+        // «Знакомство» — сопоставление пар: без ответов и без сохранения незаконченного подхода
+        if (s.cards && !s.auto) setPhase({ name: 'cards', chunks: exs.map((e) => e.chunk), run: Date.now() });
+        else launch(exs);
         return;
       }
       setNotice('Под эти фильтры и группу сейчас нет фраз.');
       setPhase({ name: 'setup' });
     },
-    [startWith, states, last, known],
+    [launch, states, last, known],
   );
 
   const trainTopic = (topicId: string) => {
@@ -116,9 +144,9 @@ export default function ChunksTrain() {
       const ids = new Set(nav.ids);
       const picked = chunks.filter((c) => ids.has(c.id));
       const s: ChunkSettings = { ...settings, topics: [], types: [], levels: [], auto: true, pool: 'all', count: picked.length };
-      startWith(buildChunkExercises(picked, s, Math.random, states, last, known));
+      launch(buildChunkExercises(picked, s, Math.random, states, last, known, buildOptions(states)));
     } else start(settings);
-  }, [nav.start, nav.ids, loaded, start, startWith, settings, states, last, known]);
+  }, [nav.start, nav.ids, loaded, start, launch, settings, states, last, known]);
 
   const progress = useCallback(
     (attempts: Attempt[], exercises: ChunkExercise[]) => {
@@ -158,10 +186,9 @@ export default function ChunksTrain() {
 
   if (phase.name === 'cards')
     return (
-      <CardsReview
+      <MatchGame
         key={phase.run}
         chunks={phase.chunks}
-        onMarkKnown={mark}
         onAgain={() => start(settings)}
         onSetup={() => {
           reload();
@@ -169,6 +196,18 @@ export default function ChunksTrain() {
         }}
       />
     );
+
+  if (phase.name === 'warmup') {
+    const exercises = phase.exercises;
+    return (
+      <MatchGame
+        key={phase.run}
+        chunks={phase.chunks}
+        onContinue={() => startWith(exercises)}
+        onSetup={() => setPhase({ name: 'setup' })}
+      />
+    );
+  }
 
   if (phase.name === 'summary')
     return (

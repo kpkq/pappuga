@@ -10,6 +10,7 @@ import { chunks, chunksById, topics } from '../data';
 import { MODE_INFO } from '../exercises';
 import { useKnownMarks } from '../knownMarks';
 import { ERROR_KIND_LABELS, TYPE_LABELS } from '../labels';
+import { chunkSrs } from '../prefs';
 import { chunkStates, LADDER, progressCounts } from '../progress';
 import { errorKindCounts, myVariants, problemChunks, selfAcceptedShare } from '../stats';
 import { CHUNK_TYPES, LEVELS, type ChunkErrorKind } from '../types';
@@ -63,7 +64,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
   const { known } = useKnownMarks();
 
   const s = useMemo(() => {
-    const states = chunkStates(attempts);
+    const states = chunkStates(attempts, Date.now(), chunkSrs());
     const byTopic = toMap(byPrefix(attempts, 'topic'));
     return {
       all: overall(attempts),

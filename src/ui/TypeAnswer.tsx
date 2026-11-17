@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { uiPrefs } from './prefs';
 
 const LETTERS = ['ą', 'ć', 'ę', 'ł', 'ń', 'ó', 'ś', 'ź', 'ż'];
 
@@ -19,6 +20,7 @@ export function TypeAnswer({
   placeholder?: string;
 }) {
   const [value, setValue] = useState('');
+  const [showKeys] = useState(() => uiPrefs.load().polishKeys);
   const ref = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -79,20 +81,22 @@ export function TypeAnswer({
           Проверить
         </button>
       </div>
-      <div className="flex flex-wrap gap-1.5">
-        {LETTERS.map((l) => (
-          <button
-            key={l}
-            type="button"
-            disabled={disabled}
-            onMouseDown={keepFocus}
-            onClick={() => insert(l)}
-            className="h-9 w-9 touch-manipulation rounded-md border border-slate-300 bg-white text-lg hover:border-slate-500 disabled:opacity-40"
-          >
-            {l}
-          </button>
-        ))}
-      </div>
+      {showKeys && (
+        <div className="flex flex-wrap gap-1.5">
+          {LETTERS.map((l) => (
+            <button
+              key={l}
+              type="button"
+              disabled={disabled}
+              onMouseDown={keepFocus}
+              onClick={() => insert(l)}
+              className="h-9 w-9 touch-manipulation rounded-md border border-slate-300 bg-white text-lg hover:border-slate-500 disabled:opacity-40"
+            >
+              {l}
+            </button>
+          ))}
+        </div>
+      )}
     </form>
   );
 }

@@ -1,6 +1,6 @@
 import { pickOne, shuffle, type Rng } from '../../core/random';
 import type { AttemptDraft } from '../../core/session/useSession';
-import { smartNewQuota } from '../../core/srs';
+import { DEFAULT_SMART, smartNewQuota, type SmartOptions } from '../../core/srs';
 import type { Attempt } from '../../core/types';
 import { checkTyped } from './check';
 import { chunkState, LADDER, nextStage, type StateMap } from './progress';
@@ -17,7 +17,7 @@ const NO_MARKS: ReadonlySet<string> = new Set();
 
 export type PoolChoice = 'smart' | 'new' | 'errors' | 'due' | 'all';
 export const POOL_CHOICES: { id: PoolChoice; title: string; hint: string }[] = [
-  { id: 'smart', title: 'Умная', hint: 'Ошибки и повторения, но до 5 мест — новым' },
+  { id: 'smart', title: 'Умная', hint: 'Ошибки и повторения, но часть мест — новым (сколько — в настройках)' },
   { id: 'new', title: 'Новые', hint: 'Только фразы, которых ещё не было' },
   { id: 'errors', title: 'Ошибки', hint: 'Где последний ответ был неверным' },
   { id: 'due', title: 'Повторение', hint: 'Всё, что уже отвечал верно (сначала с подошедшим сроком)' },
@@ -30,7 +30,7 @@ export interface ChunkSettings {
   /** Авто: каждый чанк на своей ступени. Иначе — случайная из stages. */
   auto: boolean;
   stages: ChunkMode[];
-  /** Ступень «Знакомство»: подход из одних карточек, без ответов (SPEC §12.3) */
+  /** Ступень «Знакомство»: сопоставление пар PL ↔ RU, без ответов (SPEC §12.3) */
   cards: boolean;
   count: number;
   pool: PoolChoice;
@@ -118,13 +118,25 @@ export function countAvailable(
   return candidates(chunks, s, known).filter((c) => inPool(s.pool, groupOf(c, states))).length;
 }
 
+/** Поведение подбора из настроек модуля (prefs.ts). */
+export interface BuildOptions {
+  smart?: SmartOptions;
+  /** Ошибка опускает ступень (по умолчанию да) */
+  errorDropsStage?: boolean;
+  /** Карточка знакомства перед новым чанком (по умолчанию да) */
+  autoIntro?: boolean;
+}
+
 /** Ступень для чанка: авто — по последнему ответу; вручную — случайная из выбранных. */
-function modeFor(c: Chunk, s: ChunkSettings, last: Map<string, Attempt>, rng: Rng): ChunkMode {
-  if (s.auto || !s.stages.length) return nextStage(last.get(c.id));
+function modeFor(c: Chunk, s: ChunkSettings, last: Map<string, Attempt>, rng: Rng, dropOnError: boolean): ChunkMode {
+  if (s.auto || !s.stages.length) return nextStage(last.get(c.id), dropOnError);
   return pickOne(s.stages, rng);
 }
 
-/** Подбор как у падежей: «Умная» — до 5 новых (квота), остальные места — ошибки → повторение → новые → остальные (давно не виденные раньше), потом перемешать. */
+/**
+ * Подбор как у падежей: «Умная» — до smart.newQuota новых (квота), остальные места — ошибки → повторение →
+ * новые → остальные (давно не виденные раньше), потом перемешать. Новых не больше smart.newLeft (лимит в день).
+ */
 export function buildChunkExercises(
   chunks: Chunk[],
   s: ChunkSettings,
@@ -132,7 +144,9 @@ export function buildChunkExercises(
   states: StateMap = new Map(),
   last: Map<string, Attempt> = new Map(),
   known: ReadonlySet<string> = NO_MARKS,
+  opts: BuildOptions = {},
 ): ChunkExercise[] {
+  const smart = opts.smart ?? DEFAULT_SMART;
   const cands = candidates(chunks, s, known);
   let picked: Chunk[];
   if (s.pool === 'all') picked = shuffle(cands, rng);
@@ -142,8 +156,8 @@ export function buildChunkExercises(
     // от давно не виденных к недавним (не по сроку: только что решённое иначе шло бы первым)
     const rest = [...g.rest].sort((a, b) => chunkState(a.id, states).lastTs - chunkState(b.id, states).lastTs);
     if (s.pool === 'smart') {
-      const fresh = shuffle(g.new, rng);
-      const reserved = fresh.slice(0, smartNewQuota(s.count));
+      const fresh = shuffle(g.new, rng).slice(0, smart.newLeft);
+      const reserved = fresh.slice(0, smartNewQuota(s.count, smart.newQuota));
       const extra = fresh.slice(reserved.length);
       picked = [...reserved, ...shuffle(g.errors, rng), ...shuffle(g.due, rng), ...extra, ...rest];
     }
@@ -151,7 +165,12 @@ export function buildChunkExercises(
     else picked = shuffle(g[s.pool], rng);
   }
   return shuffle(picked.slice(0, s.count), rng).map((c) =>
-    makeExercise(c, modeFor(c, s, last, rng), rng, chunkState(c.id, states).status === 'new'),
+    makeExercise(
+      c,
+      modeFor(c, s, last, rng, opts.errorDropsStage ?? true),
+      rng,
+      (opts.autoIntro ?? true) && chunkState(c.id, states).status === 'new',
+    ),
   );
 }
 
@@ -191,8 +210,9 @@ export const maxHintLevel = (answer: string) =>
 /** Текст для подсказки: в «Пропуске» — ответ примера, в «Продукции» — сама фраза. */
 export const hintSource = (ex: ClozeExercise | ProduceExercise) => (ex.mode === 'cloze' ? ex.example.answer : ex.chunk.pl);
 
-/** Бесплатный уровень подсказки: в «Пропуске» первые буквы видны сразу. */
-export const freeHintLevel = (ex: ClozeExercise | ProduceExercise) => (ex.mode === 'cloze' ? 1 : 0);
+/** Бесплатный уровень подсказки: в «Пропуске» первые буквы видны сразу (если не отключено в настройках). */
+export const freeHintLevel = (ex: ClozeExercise | ProduceExercise, freeFirstLetters = true) =>
+  ex.mode === 'cloze' && freeFirstLetters ? 1 : 0;
 
 export function gradeRecognize(ex: RecognizeExercise, chosen: RecognizeExercise['options'][number]): AttemptDraft {
   const tags = chunkTags(ex.chunk, 'recognize');
@@ -208,9 +228,21 @@ export function gradeRecognize(ex: RecognizeExercise, chosen: RecognizeExercise[
   };
 }
 
-/** hinted — нажимал лампочку (тег `hinted`: верный ответ не поднимает ступень). */
-export function gradeTyped(ex: ClozeExercise | ProduceExercise, given: string, hinted = false): AttemptDraft {
-  const r = checkTyped(acceptedFor(ex), given);
+/**
+ * hinted — нажимал лампочку (тег `hinted`: верный ответ не поднимает ступень).
+ * lenient — нестрогая диакритика (настройка): отличие только в диакритике засчитывается, без тега error-kind.
+ */
+export function gradeTyped(
+  ex: ClozeExercise | ProduceExercise,
+  given: string,
+  hinted = false,
+  lenient = false,
+): AttemptDraft {
+  const checked = checkTyped(acceptedFor(ex), given);
+  const r =
+    lenient && checked.errorKind === 'diacritic'
+      ? { ...checked, correct: true, errorKind: undefined, diacriticOnly: true }
+      : checked;
   const tags = [...chunkTags(ex.chunk, ex.mode), ...(hinted ? [HINTED] : [])];
   return {
     module: 'chunks',

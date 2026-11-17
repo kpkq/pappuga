@@ -19,18 +19,32 @@ export const attemptKey = (a: Attempt): string | null =>
 /** Интервалы повторения чанков (SPEC §12.3): дальше недели не растут. */
 export const CHUNK_INTERVAL_DAYS = [1, 2, 3, 5, 7];
 
+/** Интервалы и порог «выучено» — из настроек (prefs.ts → chunkSrs). */
+export interface ChunkSrs {
+  intervals: number[];
+  knownAfterDays?: number;
+}
+
 /** Статусы чанков: свои интервалы; ответ с подсказкой интервал не продвигает. */
-export const chunkStates = (attempts: Attempt[], now: number = Date.now()) =>
+export const chunkStates = (
+  attempts: Attempt[],
+  now: number = Date.now(),
+  srs: ChunkSrs = { intervals: CHUNK_INTERVAL_DAYS },
+) =>
   computeStates(attempts, attemptKey, now, {
-    intervals: CHUNK_INTERVAL_DAYS,
+    ...srs,
     holds: (a) => a.tags.includes('hinted'),
   });
 
-export function nextStage(last?: Pick<Attempt, 'mode' | 'correct'> & { tags?: string[] }): ChunkMode {
+/** dropOnError — ошибка опускает ступень (настройка, по умолчанию да). */
+export function nextStage(
+  last?: Pick<Attempt, 'mode' | 'correct'> & { tags?: string[] },
+  dropOnError = true,
+): ChunkMode {
   if (!last) return LADDER[0];
   const i = LADDER.indexOf(last.mode as ChunkMode);
   if (i < 0) return LADDER[0];
-  if (!last.correct) return LADDER[Math.max(i - 1, 0)];
+  if (!last.correct) return LADDER[dropOnError ? Math.max(i - 1, 0) : i];
   return LADDER[last.tags?.includes('hinted') ? i : Math.min(i + 1, LADDER.length - 1)];
 }
 

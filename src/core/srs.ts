@@ -19,6 +19,8 @@ export interface ItemState {
   /** В скольких разных днях подряд (без ошибок) отвечал верно */
   streakDays: number;
   attempts: number;
+  /** Первая попытка (для лимита новых в день) */
+  firstTs: number;
   lastTs: number;
   /** Когда снова показать (начало дня), для верно отвеченных */
   nextDue?: number;
@@ -33,7 +35,39 @@ export const KNOWN_AFTER_DAYS = 3;
  * их не вытесняли. Не больше половины подхода — в коротком подходе остаётся место ошибкам.
  */
 export const SMART_NEW_QUOTA = 5;
-export const smartNewQuota = (count: number) => Math.min(SMART_NEW_QUOTA, Math.floor(count / 2));
+export const smartNewQuota = (count: number, quota: number = SMART_NEW_QUOTA) =>
+  Math.max(0, Math.min(quota, Math.floor(count / 2)));
+
+/**
+ * Параметры подбора «Умной» из настроек (SPEC §10, этап 13).
+ * newLeft — сколько новых ещё можно сегодня (Infinity — без лимита); ограничивает и квоту, и добор новыми.
+ */
+export interface SmartOptions {
+  newQuota: number;
+  newLeft: number;
+}
+export const DEFAULT_SMART: SmartOptions = { newQuota: SMART_NEW_QUOTA, newLeft: Infinity };
+
+/** Сколько заданий впервые встретилось сегодня. group — свести несколько ключей к одному заданию. */
+export function introducedToday(
+  states: Map<string, ItemState>,
+  now: number = Date.now(),
+  group: (key: string) => string = (k) => k,
+): number {
+  const today = startOfDay(now);
+  const first = new Map<string, number>();
+  for (const [k, st] of states) {
+    const g = group(k);
+    first.set(g, Math.min(first.get(g) ?? Infinity, st.firstTs));
+  }
+  let n = 0;
+  for (const ts of first.values()) if (ts >= today) n++;
+  return n;
+}
+
+/** Сколько новых ещё можно сегодня: perDay 0 — без лимита. */
+export const newLeftToday = (perDay: number, introduced: number) =>
+  perDay > 0 ? Math.max(0, perDay - introduced) : Infinity;
 
 const DAY = 86_400_000;
 
@@ -53,6 +87,8 @@ export interface SrsOptions {
   intervals?: number[];
   /** Верные ответы, которые серию не рвут, но и «верным днём» не считаются (например, с подсказкой) */
   holds?: (a: Attempt) => boolean;
+  /** Сколько «верных» дней подряд нужно для «выучено» (по умолчанию KNOWN_AFTER_DAYS) */
+  knownAfterDays?: number;
 }
 
 export function computeStates(
@@ -62,6 +98,7 @@ export function computeStates(
   opts: SrsOptions = {},
 ): Map<string, ItemState> {
   const intervals = opts.intervals ?? INTERVAL_DAYS;
+  const knownAfter = opts.knownAfterDays ?? KNOWN_AFTER_DAYS;
   const byKey = new Map<string, Attempt[]>();
   for (const a of attempts) {
     const k = keyOf(a);
@@ -76,7 +113,14 @@ export function computeStates(
     list.sort((x, y) => x.ts - y.ts);
     const last = list[list.length - 1];
     if (!last.correct) {
-      out.set(key, { status: 'error', due: true, streakDays: 0, attempts: list.length, lastTs: last.ts });
+      out.set(key, {
+        status: 'error',
+        due: true,
+        streakDays: 0,
+        attempts: list.length,
+        firstTs: list[0].ts,
+        lastTs: last.ts,
+      });
       continue;
     }
     // верные ответы подряд в конце истории
@@ -89,10 +133,11 @@ export function computeStates(
       ? addDays(startOfDay(last.ts), intervals[Math.min(streakDays, intervals.length) - 1])
       : startOfDay(last.ts);
     out.set(key, {
-      status: streakDays >= KNOWN_AFTER_DAYS ? 'known' : 'learning',
+      status: streakDays >= knownAfter ? 'known' : 'learning',
       due: now >= nextDue,
       streakDays,
       attempts: list.length,
+      firstTs: list[0].ts,
       lastTs: last.ts,
       nextDue,
     });

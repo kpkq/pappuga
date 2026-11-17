@@ -12,9 +12,10 @@ import {
 import { TYPE_LABELS } from '../labels';
 import { LADDER, progressCounts, type StateMap } from '../progress';
 import { CHUNK_TYPES, LEVELS, type Chunk, type ChunkMode } from '../types';
+import { chunkPrefs, chunkSmart } from '../prefs';
 import { TopicGrid } from './TopicGrid';
 
-const COUNTS = [10, 20, 30];
+const countChoices = () => chunkPrefs.load().counts;
 
 const chip = (active: boolean) =>
   `rounded-full border px-3 py-1 text-sm transition ${
@@ -97,7 +98,7 @@ export function ChunkSetupForm({
           />
           <StageCard
             title="Знакомство"
-            hint="Полистать карточки, чтобы освежить. Без ответов"
+            hint="Соедини польские фразы с переводом. Без статистики"
             on={!settings.auto && settings.cards}
             onClick={() => set({ auto: false, cards: true })}
           />
@@ -113,13 +114,13 @@ export function ChunkSetupForm({
             />
           ))}
         </div>
-        <p className="text-xs text-slate-500">Новые фразы всегда начинаются с карточки знакомства.</p>
+        <p className="text-xs text-slate-500">Новые фразы подхода сначала соединяешь с переводом, потом идут задания.</p>
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-sm font-medium text-slate-500">{settings.cards ? 'Количество карточек' : 'Количество вопросов'}</h2>
+        <h2 className="text-sm font-medium text-slate-500">{settings.cards && !settings.auto ? 'Количество фраз' : 'Количество вопросов'}</h2>
         <div className="flex gap-2">
-          {COUNTS.map((n) => (
+          {countChoices().map((n) => (
             <button key={n} className={chip(settings.count === n)} onClick={() => set({ count: n })}>
               {n}
             </button>
@@ -137,6 +138,7 @@ export function ChunkSetupForm({
           ))}
         </div>
         <p className="text-xs text-slate-500">{POOL_CHOICES.find((p) => p.id === settings.pool)?.hint}</p>
+        {settings.pool === 'smart' && <NewLimitNote left={chunkSmart(states).newLeft} />}
         <ProgressBar counts={counts} />
       </section>
 
@@ -262,5 +264,17 @@ function StageCard({ title, hint, on, onClick }: { title: string; hint: string; 
         <span className="block text-sm text-slate-500">{hint}</span>
       </span>
     </button>
+  );
+}
+
+/** Лимит новых в день (настройки): сколько осталось на сегодня. */
+function NewLimitNote({ left }: { left: number }) {
+  if (!Number.isFinite(left)) return null;
+  return (
+    <p className="text-xs font-medium text-slate-700">
+      {left > 0
+        ? `Лимит новых на сегодня: осталось ${left}.`
+        : 'Лимит новых на сегодня исчерпан — «Умная» даёт только ошибки и повторение.'}
+    </p>
   );
 }

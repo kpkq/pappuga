@@ -15,6 +15,20 @@
   --color-beak-400: #fbbf24;
   --color-beak-500: #f59e0b;
   --color-crest-500: #8f0b25;
+
+  /* Сопоставление пар (чанки, «Знакомство»): встряска при ошибке, «щелчок» при верной паре */
+  --animate-shake: shake 0.4s ease-in-out;
+  --animate-pop: pop 0.35s ease-out;
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
 }
 
 body {

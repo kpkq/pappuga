@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { attemptStore } from '../../core/attempts/store';
-import { computeStates } from '../../core/srs';
 import type { StateMap } from './exercises';
-import { attemptKey } from './progress';
+import { caseStates } from './prefs';
 
 /** Статусы заданий из истории ответов. reload() — после подхода. */
 export function useProgress() {
@@ -12,7 +11,7 @@ export function useProgress() {
   const reload = useCallback(() => {
     attemptStore
       .all()
-      .then((all) => setStates(computeStates(all, attemptKey)))
+      .then((all) => setStates(caseStates(all)))
       .catch(() => setStates(new Map()))
       .finally(() => setLoaded(true));
   }, []);

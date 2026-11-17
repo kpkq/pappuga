@@ -1,10 +1,9 @@
 [
-  { "id": "shop", "title": "Магазин", "order": 1 },
-  { "id": "cafe", "title": "Кафе и ресторан", "order": 2 },
   { "id": "work", "title": "Работа", "order": 3 },
   { "id": "opinion", "title": "Мнение и спор", "order": 4 },
   { "id": "discourse", "title": "Связки и логика речи", "order": 5 },
   { "id": "verbs", "title": "Управление глаголов", "order": 6 },
   { "id": "feelings", "title": "Эмоции и реакции", "order": 7 },
-  { "id": "clothes", "title": "Одежда: выбор и покупка", "order": 8 }
+  { "id": "clothes", "title": "Одежда: выбор и покупка", "order": 8 },
+  { "id": "formalities", "title": "Ведомства и документы", "order": 9 }
 ]

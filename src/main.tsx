@@ -3,7 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { ErrorBanner, ErrorBoundary } from './ui/ErrorReporter';
+import { applyFontSize } from './ui/prefs';
 import './index.css';
+
+applyFontSize();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

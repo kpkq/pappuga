@@ -9,7 +9,7 @@ const ruleIds = new Set((rulesJson as Rule[]).map((r) => r.id));
 
 const good = (): Chunk => ({
   id: 't-1',
-  topic: 'shop',
+  topic: 'work',
   pl: 'płacę kartą',
   ru: 'плачу картой',
   type: 'collocation',

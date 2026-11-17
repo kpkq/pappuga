@@ -1,5 +1,5 @@
 import type { AttemptDraft } from '../../core/session/useSession';
-import { poolOf, smartNewQuota, type ItemState, type Pool } from '../../core/srs';
+import { DEFAULT_SMART, poolOf, smartNewQuota, type ItemState, type Pool, type SmartOptions } from '../../core/srs';
 import type { Tag } from '../../core/types';
 import { checkTyped, normalize } from './answer';
 import { candidateCells, findCaseOfForm, makeDeclineExercise } from './decline';
@@ -28,7 +28,7 @@ export const isSentenceMode = (m: CasesMode): m is SentenceMode =>
 /** Какие задания брать: умный подбор по статусам или конкретная группа. */
 export type PoolChoice = 'smart' | 'new' | 'errors' | 'due' | 'all';
 export const POOL_CHOICES: { id: PoolChoice; title: string; hint: string }[] = [
-  { id: 'smart', title: 'Умная', hint: 'Ошибки и повторения, но до 5 мест — новым' },
+  { id: 'smart', title: 'Умная', hint: 'Ошибки и повторения, но часть мест — новым (сколько — в настройках)' },
   { id: 'new', title: 'Новые', hint: 'Только то, что ещё не решал' },
   { id: 'errors', title: 'Ошибки', hint: 'Где последний ответ был неверным' },
   { id: 'due', title: 'Повторение', hint: 'Всё, что уже решал верно (сначала то, что давно не повторял)' },
@@ -303,15 +303,29 @@ export function countAvailable(bank: ContentBank, s: SessionSettings, states: St
 
 export { SMART_NEW_QUOTA } from '../../core/srs';
 
+/** Первые n разных заданий (одно предложение может прийти несколькими режимами). */
+function firstItems(list: Candidate[], n: number): Candidate[] {
+  if (!Number.isFinite(n)) return list;
+  const items = new Set<string>();
+  return list.filter((c) => {
+    if (items.has(c.item)) return true;
+    if (items.size >= n) return false;
+    items.add(c.item);
+    return true;
+  });
+}
+
 /**
- * Подбор: «Умная» — до SMART_NEW_QUOTA новых, остальные места — ошибки → на повторение → новые →
- * остальные (давно не виденные раньше); затем перемешивает выбранное. Остальные группы — только свои задания.
+ * Подбор: «Умная» — до smart.newQuota новых (квота из настроек), остальные места — ошибки → на повторение →
+ * новые → остальные (давно не виденные раньше); новых за подход не больше smart.newLeft (лимит в день).
+ * Затем перемешивает выбранное. Остальные группы — только свои задания.
  */
 export function buildExercises(
   bank: ContentBank,
   settings: SessionSettings,
   rng: Rng = Math.random,
   states: StateMap = new Map(),
+  smart: SmartOptions = DEFAULT_SMART,
 ): CasesExercise[] {
   const cands = candidates(bank, settings);
   const pool = settings.pool ?? 'smart';
@@ -331,7 +345,7 @@ export function buildExercises(
     // «завтра» — ближайший — и иначе попадало бы в следующий же подход.
     const rest = [...groups.rest].sort((a, b) => (lastSeen.get(a.item) ?? 0) - (lastSeen.get(b.item) ?? 0));
     if (pool === 'smart') {
-      const fresh = shuffle(groups.new, rng);
+      const fresh = firstItems(shuffle(groups.new, rng), smart.newLeft);
       reserved = fresh;
       picked = [...shuffle(groups.errors, rng), ...shuffle(groups.due, rng), ...fresh, ...rest];
     }
@@ -350,7 +364,7 @@ export function buildExercises(
       chosen.push(c);
     }
   };
-  take(reserved, smartNewQuota(settings.count));
+  take(reserved, smartNewQuota(settings.count, smart.newQuota));
   take(picked, settings.count);
   return shuffle(chosen, rng).map((c) => c.builds[Math.floor(rng() * c.builds.length)](rng));
 }
@@ -364,8 +378,9 @@ export function buildTwoPhase(
   settings: SessionSettings,
   rng: Rng = Math.random,
   states: StateMap = new Map(),
+  smart: SmartOptions = DEFAULT_SMART,
 ): { exercises: SentenceExercise[]; phaseSize: number } {
-  const picked = buildExercises(bank, effectiveSettings(settings), rng, states) as SentenceExercise[];
+  const picked = buildExercises(bank, effectiveSettings(settings), rng, states, smart) as SentenceExercise[];
   const phase1 = picked.map((e) => makeExercise(e.sentence, e.slotIdx, 'choose-form', rng));
   const phase2 = shuffle(picked, rng).map((e) => makeExercise(e.sentence, e.slotIdx, 'type-form', rng));
   return { exercises: [...phase1, ...phase2], phaseSize: picked.length };

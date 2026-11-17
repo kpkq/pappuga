@@ -19,8 +19,7 @@ import { CASE_LABELS } from '../labels';
 import { SKILL_LABELS, skillOfMode } from '../progress';
 import { CASES, type Case } from '../types';
 import { ProgressBar } from '../../../ui/ProgressBar';
-
-const COUNTS = [10, 20, 30];
+import { casesPrefs, casesSmart } from '../prefs';
 
 const chip = (active: boolean) =>
   `rounded-full border px-3 py-1 text-sm transition ${
@@ -44,6 +43,8 @@ export function SetupForm({
   onChange: (s: SessionSettings) => void;
   onStart: () => void;
 }) {
+  const prefs = useMemo(() => casesPrefs.load(), []);
+  const visible = useMemo(() => ALL_MODES.filter((m) => prefs.visibleModes.includes(m)), [prefs]);
   // в «Двух фазах» выбор режимов не участвует — считаем по «Впиши форму»
   const eff = useMemo(() => effectiveSettings(settings), [settings]);
   const available = useMemo(() => countAvailable(bank, eff, states), [eff, states]);
@@ -51,15 +52,15 @@ export function SetupForm({
   const poolCount = (p: PoolChoice) => countAvailable(bank, { ...eff, pool: p }, states);
   const sentenceMode = eff.modes.some(isSentenceMode);
   const skills = [...new Set(eff.modes.map(skillOfMode))];
-  const allSelected = !settings.twoPhase && ALL_MODES.every((m) => settings.modes.includes(m));
+  const allSelected = !settings.twoPhase && visible.every((m) => settings.modes.includes(m));
   // «Две фазы» — взаимоисключающий режим: выбор другого режима его снимает, и наоборот
   const toggleMode = (m: CasesMode) => {
     if (settings.twoPhase) return set({ twoPhase: false, modes: [m] });
     const next = toggle(settings.modes, m);
-    if (next.length) set({ modes: ALL_MODES.filter((x) => next.includes(x)) }); // хотя бы один режим
+    if (next.length) set({ modes: visible.filter((x) => next.includes(x)) }); // хотя бы один режим
   };
   const modeCards = [
-    ...CASES_MODES.map((m) => ({
+    ...CASES_MODES.filter((m) => visible.includes(m.id)).map((m) => ({
       id: m.id as string,
       title: m.title,
       hint: m.hint,
@@ -99,7 +100,7 @@ export function SetupForm({
             Режимы <span className="font-normal">(можно несколько — будут вперемешку; «Две фазы» — отдельно)</span>
           </h2>
           <button
-            onClick={() => set({ twoPhase: false, modes: allSelected ? ['choose-form'] : ALL_MODES })}
+            onClick={() => set({ twoPhase: false, modes: allSelected ? [visible[0]] : visible })}
             className="text-sm text-brand-700 hover:underline"
           >
             {allSelected ? 'Сбросить' : 'Все режимы'}
@@ -140,7 +141,7 @@ export function SetupForm({
           {settings.twoPhase ? 'Количество предложений (каждое будет дважды)' : 'Количество вопросов'}
         </h2>
         <div className="flex gap-2">
-          {COUNTS.map((n) => (
+          {prefs.counts.map((n) => (
             <button key={n} className={chip(settings.count === n)} onClick={() => set({ count: n })}>
               {n}
             </button>
@@ -168,6 +169,7 @@ export function SetupForm({
           ))}
         </div>
         <p className="text-xs text-slate-500">{POOL_CHOICES.find((p) => p.id === settings.pool)?.hint}</p>
+        {settings.pool === 'smart' && <NewLimitNote left={casesSmart(states).newLeft} />}
         <ProgressBar counts={counts} />
       </section>
 
@@ -313,5 +315,17 @@ export function SetupForm({
         </span>
       </div>
     </div>
+  );
+}
+
+/** Лимит новых в день (настройки): сколько осталось на сегодня. */
+function NewLimitNote({ left }: { left: number }) {
+  if (!Number.isFinite(left)) return null;
+  return (
+    <p className="text-xs font-medium text-slate-700">
+      {left > 0
+        ? `Лимит новых на сегодня: осталось ${left}.`
+        : 'Лимит новых на сегодня исчерпан — «Умная» даёт только ошибки и повторение.'}
+    </p>
   );
 }

@@ -67,7 +67,12 @@ export function ChunkFeedback({
           {accepted ? (
             <span className="text-emerald-800">✓ Засчитано вручную</span>
           ) : attempt.correct ? (
-            <span className="text-emerald-800">✓ Верно</span>
+            <span className="text-emerald-800">
+              ✓ Верно
+              {attempt.diacriticOnly && (
+                <span className="ml-2 text-sm font-normal text-slate-600">— засчитано, но проверь диакритику</span>
+              )}
+            </span>
           ) : near ? (
             <span className="text-slate-900">Почти верно</span>
           ) : (
@@ -105,7 +110,7 @@ export function ChunkFeedback({
       </div>
 
       {/* регистр и пунктуация при проверке не важны — не подсвечиваем их как ошибку */}
-      {typed && (!attempt.correct || accepted) && (
+      {typed && (!attempt.correct || accepted || attempt.diacriticOnly) && (
         <DiffText given={normalize(attempt.given)} expected={normalize(attempt.expected)} />
       )}
       {!typed && !attempt.correct && (

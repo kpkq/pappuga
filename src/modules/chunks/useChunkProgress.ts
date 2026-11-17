@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { attemptStore } from '../../core/attempts/store';
 import type { Attempt } from '../../core/types';
+import { chunkSrs } from './prefs';
 import { chunkStates, lastAttempts, type StateMap } from './progress';
 
 /** Статусы чанков и последние ответы (для ступени) из истории. reload() — после подхода. */
@@ -13,7 +14,7 @@ export function useChunkProgress() {
     attemptStore
       .all()
       .then((all) => {
-        setStates(chunkStates(all));
+        setStates(chunkStates(all, Date.now(), chunkSrs()));
         setLast(lastAttempts(all));
       })
       .catch(() => setStates(new Map()))

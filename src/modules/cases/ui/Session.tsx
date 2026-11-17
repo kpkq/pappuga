@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePastView } from '../../../core/session/usePastView';
 import { useSession, type AttemptDraft } from '../../../core/session/useSession';
+import { useAutoAdvance } from '../../../ui/prefs';
 import type { Attempt } from '../../../core/types';
 import { BackButton, PastViewBar, PastViewPinned, PinnedButton } from '../../../ui/PastView';
 import { isSentenceExercise, type CasesExercise } from '../exercises';
@@ -111,6 +112,8 @@ export function Session({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [current, next, reviewing]);
+
+  useAutoAdvance(!!current?.correct && !reviewing, next);
 
 
   // новый вопрос — к началу страницы (на телефоне после длинной обратной связи ты внизу)

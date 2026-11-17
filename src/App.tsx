@@ -3,6 +3,7 @@ import HomePage from './pages/HomePage';
 import TrainPage from './pages/TrainPage';
 import StatsPage from './pages/StatsPage';
 import ReferencePage from './pages/ReferencePage';
+import SettingsPage from './pages/SettingsPage';
 import { ParrotIcon, Wordmark } from './ui/Brand';
 
 const links = [
@@ -38,6 +39,21 @@ export default function App() {
               {l.label}
             </NavLink>
           ))}
+          <NavLink
+            to="/settings"
+            aria-label="Настройки"
+            title="Настройки"
+            className={({ isActive }) =>
+              `ml-auto border-b-2 py-1 transition ${
+                isActive
+                  ? 'border-brand-600 font-medium text-slate-900'
+                  : 'border-transparent text-slate-500 hover:text-slate-800'
+              }`
+            }
+          >
+            <span aria-hidden>⚙</span>
+            <span className="hidden sm:inline"> Настройки</span>
+          </NavLink>
         </nav>
       </header>
       <main className="mx-auto max-w-4xl px-4 py-8">
@@ -47,6 +63,7 @@ export default function App() {
           <Route path="/train/:module" element={<TrainPage />} />
           <Route path="/stats" element={<StatsPage />} />
           <Route path="/rules" element={<ReferencePage />} />
+          <Route path="/settings" element={<SettingsPage />} />
         </Routes>
       </main>
     </div>

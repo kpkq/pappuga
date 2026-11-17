@@ -1,0 +1,329 @@
+[
+  {
+    "id": "formalities-001",
+    "topic": "formalities",
+    "pl": "złożyć wniosek o kartę pobytu",
+    "ru": "подать на карту побыту (вид на жительство)",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "W marcu {0}.", "answer": "złożyłem wniosek o kartę pobytu", "accept": ["złożyłam wniosek o kartę pobytu"], "ru": "В марте я подал на карту побыту." },
+      { "text": "Muszę {0} przed końcem wizy.", "answer": "złożyć wniosek o kartę pobytu", "ru": "Мне нужно подать на карту побыту до конца визы." },
+      { "text": "Gdzie można {0}?", "answer": "złożyć wniosek o kartę pobytu", "ru": "Где можно подать на карту побыту?" }
+    ],
+    "distractors": [
+      { "text": "złożyć wniosek na kartę pobytu", "kind": "prep" },
+      { "text": "złożyć wniosek o karcie pobytu", "kind": "case" },
+      { "text": "podać wniosek o kartę pobytu", "kind": "word" }
+    ],
+    "pattern": "złożyć wniosek o coś",
+    "rules": ["prep_acc"],
+    "l1Trap": "По-русски «подать заявление на…», а по-польски złożyć (не podać) wniosek o + Biernik.",
+    "verified": false
+  },
+  {
+    "id": "formalities-002",
+    "topic": "formalities",
+    "pl": "umówić się na wizytę",
+    "ru": "записаться на приём",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "W tym urzędzie trzeba {0} przez internet.", "answer": "umówić się na wizytę", "ru": "В этом ведомстве нужно записываться на приём через интернет." },
+      { "text": "{0} na przyszły wtorek.", "answer": "Umówiłam się na wizytę", "accept": ["Umówiłem się na wizytę"], "ru": "Я записалась на приём на следующий вторник." }
+    ],
+    "distractors": [
+      { "text": "umówić na wizytę", "kind": "other" },
+      { "text": "umówić się do wizyty", "kind": "prep" },
+      { "text": "umówić się na wizycie", "kind": "case" }
+    ],
+    "pattern": "umówić się na coś",
+    "rules": ["prep_acc"],
+    "note": "Без się — записать кого-то другого: umówić kogoś na wizytę.",
+    "verified": false
+  },
+  {
+    "id": "formalities-003",
+    "topic": "formalities",
+    "pl": "pobrać numerek z automatu",
+    "ru": "взять талончик в автомате",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Najpierw trzeba {0}, a potem czekać na swoją kolej.", "answer": "pobrać numerek z automatu", "ru": "Сначала надо взять талончик в автомате, а потом ждать своей очереди." },
+      { "text": "{0} i usiadłem na korytarzu.", "answer": "Pobrałem numerek z automatu", "ru": "Я взял талончик в автомате и сел в коридоре." }
+    ],
+    "distractors": [
+      { "text": "pobrać numerek w automacie", "kind": "prep" },
+      { "text": "pobrać numerkiem z automatu", "kind": "case" },
+      { "text": "wziąć talon z automatu", "kind": "word" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "По-русски «в автомате», а по-польски берут откуда — z automatu (Dopełniacz).",
+    "verified": false
+  },
+  {
+    "id": "formalities-004",
+    "topic": "formalities",
+    "pl": "wypełnić wniosek drukowanymi literami",
+    "ru": "заполнить заявление печатными буквами",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Proszę {0}.", "answer": "wypełnić wniosek drukowanymi literami", "ru": "Пожалуйста, заполните заявление печатными буквами." },
+      { "text": "{0}, ale i tak się pomyliłem.", "answer": "Wypełniłem wniosek drukowanymi literami", "ru": "Я заполнил заявление печатными буквами, но всё равно ошибся." }
+    ],
+    "distractors": [
+      { "text": "wypełnić wniosek drukowane litery", "kind": "case" },
+      { "text": "wypełnić wniosek w drukowanych literach", "kind": "prep" },
+      { "text": "zapełnić wniosek drukowanymi literami", "kind": "word" }
+    ],
+    "rules": ["tool_instr"],
+    "l1Trap": "Бланк заполняют — wypełnić; zapełnić — «заполнить пространство» (zapełnić półki).",
+    "verified": false
+  },
+  {
+    "id": "formalities-005",
+    "topic": "formalities",
+    "pl": "brakuje mi jednego dokumentu",
+    "ru": "мне не хватает одного документа",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "Okazało się, że {0}.", "answer": "brakuje mi jednego dokumentu", "ru": "Оказалось, что мне не хватает одного документа." },
+      { "text": "{0} — zaświadczenia o zarobkach.", "answer": "Brakuje mi jednego dokumentu", "ru": "Мне не хватает одного документа — справки о доходах." }
+    ],
+    "distractors": [
+      { "text": "brakuje mnie jednego dokumentu", "kind": "case" },
+      { "text": "brakuje mi jeden dokument", "kind": "case" },
+      { "text": "nie wystarcza mi jednego dokumentu", "kind": "word" }
+    ],
+    "pattern": "brakować komuś czegoś",
+    "rules": ["verb_dat", "verb_gen"],
+    "l1Trap": "Как и в русском: komu? + czego? — brakuje mi dokumentu (Dopełniacz), а не dokument.",
+    "verified": false
+  },
+  {
+    "id": "formalities-006",
+    "topic": "formalities",
+    "pl": "dostarczyć brakujące dokumenty",
+    "ru": "донести недостающие документы",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Mam tydzień, żeby {0}.", "answer": "dostarczyć brakujące dokumenty", "ru": "У меня неделя, чтобы донести недостающие документы." },
+      { "text": "{0} pocztą.", "answer": "Dostarczyłem brakujące dokumenty", "accept": ["Dostarczyłam brakujące dokumenty"], "ru": "Я отправил недостающие документы почтой." }
+    ],
+    "distractors": [
+      { "text": "donieść brakujące dokumenty", "kind": "word" },
+      { "text": "dostarczyć brakujących dokumentów", "kind": "case" },
+      { "text": "dostarczyć brakujące dokumentów", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Донести документы» — dostarczyć; donieść по-польски обычно «донести на кого-то, сообщить».",
+    "verified": false
+  },
+  {
+    "id": "formalities-007",
+    "topic": "formalities",
+    "pl": "mija termin",
+    "ru": "истекает срок",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["upływa termin"],
+    "examples": [
+      { "text": "Jutro {0} składania dokumentów.", "answer": "mija termin", "accept": ["upływa termin"], "ru": "Завтра истекает срок подачи документов." },
+      { "text": "W piątek {0} płatności.", "answer": "mija termin", "accept": ["upływa termin"], "ru": "В пятницу истекает срок оплаты." },
+      { "text": "Wczoraj {0} na odwołanie.", "answer": "minął termin", "accept": ["upłynął termin"], "ru": "Вчера истёк срок на обжалование." }
+    ],
+    "distractors": [
+      { "text": "wychodzi termin", "kind": "word" },
+      { "text": "przechodzi termin", "kind": "word" },
+      { "text": "mija terminem", "kind": "case" }
+    ],
+    "note": "Официальнее — upływa termin. «Срок» в смысле дедлайна — termin, не srok.",
+    "verified": false
+  },
+  {
+    "id": "formalities-008",
+    "topic": "formalities",
+    "pl": "sprawa jest w toku",
+    "ru": "дело на рассмотрении",
+    "type": "phrase",
+    "level": "B2",
+    "examples": [
+      { "text": "Pani w okienku powiedziała, że {0}.", "answer": "sprawa jest w toku", "ru": "Женщина в окошке сказала, что дело на рассмотрении." },
+      { "text": "Pana {0}, proszę czekać na pismo.", "answer": "sprawa jest w toku", "ru": "Ваше дело на рассмотрении, ждите письма." },
+      { "text": "{0} już trzeci miesiąc.", "answer": "Sprawa jest w toku", "ru": "Дело рассматривается уже третий месяц." }
+    ],
+    "distractors": [
+      { "text": "sprawa jest w procesie", "kind": "word" },
+      { "text": "sprawa jest na toku", "kind": "prep" },
+      { "text": "sprawa jest w toki", "kind": "case" }
+    ],
+    "note": "w toku — «в процессе, ещё не завершено»: rozmowy są w toku, remont jest w toku.",
+    "verified": false
+  },
+  {
+    "id": "formalities-009",
+    "topic": "formalities",
+    "pl": "odwołać się od decyzji",
+    "ru": "обжаловать решение",
+    "type": "collocation",
+    "level": "B2",
+    "examples": [
+      { "text": "Masz czternaście dni, żeby {0}.", "answer": "odwołać się od decyzji", "ru": "У тебя четырнадцать дней, чтобы обжаловать решение." },
+      { "text": "{0} wojewody.", "answer": "Odwołałem się od decyzji", "accept": ["Odwołałam się od decyzji"], "ru": "Я обжаловал решение воеводы." }
+    ],
+    "distractors": [
+      { "text": "odwołać decyzję", "kind": "other" },
+      { "text": "odwołać się na decyzję", "kind": "prep" },
+      { "text": "odwołać się od decyzję", "kind": "case" }
+    ],
+    "pattern": "odwołać się od czegoś",
+    "rules": ["prep_gen"],
+    "l1Trap": "«Обжаловать решение» — прямое дополнение, а по-польски odwołać się od + Dopełniacz. Без się: odwołać decyzję — «отменить решение».",
+    "verified": false
+  },
+  {
+    "id": "formalities-010",
+    "topic": "formalities",
+    "pl": "załatwić sprawę w urzędzie",
+    "ru": "уладить дело в ведомстве",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Jutro rano muszę {0}.", "answer": "załatwić sprawę w urzędzie", "ru": "Завтра утром мне нужно уладить дело в ведомстве." },
+      { "text": "Wreszcie {0}!", "answer": "załatwiłam sprawę w urzędzie", "accept": ["załatwiłem sprawę w urzędzie"], "ru": "Наконец-то я уладила дело в ведомстве!" }
+    ],
+    "distractors": [
+      { "text": "załatwić sprawę na urzędzie", "kind": "prep" },
+      { "text": "załatwić sprawę w urząd", "kind": "case" },
+      { "text": "załatwić sprawę w urzędu", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "note": "załatwić — «уладить, решить вопрос»: один из главных глаголов польского быта (mam do załatwienia kilka spraw).",
+    "verified": false
+  },
+  {
+    "id": "formalities-011",
+    "topic": "formalities",
+    "pl": "zameldować się na pobyt czasowy",
+    "ru": "оформить временную регистрацию (прописку)",
+    "type": "collocation",
+    "level": "B2",
+    "examples": [
+      { "text": "Po przeprowadzce trzeba {0}.", "answer": "zameldować się na pobyt czasowy", "ru": "После переезда нужно оформить временную регистрацию." },
+      { "text": "{0} w urzędzie dzielnicy.", "answer": "Zameldowałem się na pobyt czasowy", "accept": ["Zameldowałam się na pobyt czasowy"], "ru": "Я оформил временную регистрацию в районной управе." }
+    ],
+    "distractors": [
+      { "text": "zameldować się na pobycie czasowym", "kind": "case" },
+      { "text": "zameldować się w pobyt czasowy", "kind": "prep" },
+      { "text": "zapisać się na pobyt czasowy", "kind": "word" }
+    ],
+    "rules": ["prep_acc"],
+    "l1Trap": "По-русски «регистрация по месту пребывания», а по-польски na pobyt czasowy — na + Biernik.",
+    "verified": false
+  },
+  {
+    "id": "formalities-012",
+    "topic": "formalities",
+    "pl": "przedłużyć umowę o pracę",
+    "ru": "продлить трудовой договор",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Firma chce {0} o rok.", "answer": "przedłużyć umowę o pracę", "ru": "Фирма хочет продлить трудовой договор на год." },
+      { "text": "W styczniu {0}.", "answer": "przedłużyłem umowę o pracę", "accept": ["przedłużyłam umowę o pracę"], "ru": "В январе я продлил трудовой договор." }
+    ],
+    "distractors": [
+      { "text": "przedłużyć umowę na pracę", "kind": "prep" },
+      { "text": "przedłużyć umowę pracy", "kind": "case" },
+      { "text": "prodłużyć umowę o pracę", "kind": "word" }
+    ],
+    "rules": ["prep_acc"],
+    "l1Trap": "«Трудовой договор» — umowa o pracę: o + Biernik. И продлевают «на год» — o rok.",
+    "verified": false
+  },
+  {
+    "id": "formalities-013",
+    "topic": "formalities",
+    "pl": "przysługuje mi prawo do",
+    "ru": "я имею право на…",
+    "type": "frame",
+    "level": "B2",
+    "examples": [
+      { "text": "{0} bezpłatnej pomocy prawnej.", "answer": "Przysługuje mi prawo do", "ru": "Я имею право на бесплатную юридическую помощь." },
+      { "text": "Nie wiem, czy {0} zasiłku.", "answer": "przysługuje mi prawo do", "ru": "Не знаю, положено ли мне пособие." }
+    ],
+    "distractors": [
+      { "text": "przysługuje mnie prawo do", "kind": "case" },
+      { "text": "przysługuje mi prawo na", "kind": "prep" },
+      { "text": "przysługuje mi prawa do", "kind": "case" }
+    ],
+    "pattern": "przysługuje komuś coś",
+    "rules": ["prep_gen"],
+    "l1Trap": "«Право на…» — по-польски prawo do + Dopełniacz.",
+    "verified": false
+  },
+  {
+    "id": "formalities-014",
+    "topic": "formalities",
+    "pl": "zgodnie z przepisami",
+    "ru": "согласно правилам, по закону",
+    "type": "polyword",
+    "level": "B2",
+    "examples": [
+      { "text": "Wszystko zrobiliśmy {0}.", "answer": "zgodnie z przepisami", "ru": "Мы всё сделали по правилам." },
+      { "text": "{0} musi pan zapłacić karę.", "answer": "Zgodnie z przepisami", "ru": "Согласно правилам, вы должны заплатить штраф." }
+    ],
+    "distractors": [
+      { "text": "zgodnie przepisom", "kind": "case" },
+      { "text": "zgodnie z przepisów", "kind": "case" },
+      { "text": "według z przepisami", "kind": "other" }
+    ],
+    "rules": ["prep_z_instr"],
+    "l1Trap": "«Согласно правилам» — дательный, а по-польски zgodnie z + Narzędnik. Можно и według przepisów (Dopełniacz).",
+    "verified": false
+  },
+  {
+    "id": "formalities-015",
+    "topic": "formalities",
+    "pl": "w razie pytań",
+    "ru": "если возникнут вопросы",
+    "type": "polyword",
+    "level": "B1",
+    "examples": [
+      { "text": "{0} proszę dzwonić pod ten numer.", "answer": "W razie pytań", "ru": "Если возникнут вопросы, звоните по этому номеру." },
+      { "text": "{0} jestem do dyspozycji.", "answer": "W razie pytań", "ru": "Если будут вопросы, я в вашем распоряжении." }
+    ],
+    "distractors": [
+      { "text": "na razie pytań", "kind": "prep" },
+      { "text": "w razie pytaniach", "kind": "case" },
+      { "text": "w razu pytań", "kind": "case" }
+    ],
+    "note": "Так же: w razie potrzeby, w razie problemów. Na razie — совсем другое: «пока».",
+    "verified": false
+  },
+  {
+    "id": "formalities-016",
+    "topic": "formalities",
+    "pl": "to mnie nie dotyczy",
+    "ru": "меня это не касается",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["mnie to nie dotyczy"],
+    "examples": [
+      { "text": "{0} — mam już kartę pobytu.", "answer": "To mnie nie dotyczy", "accept": ["Mnie to nie dotyczy"], "ru": "Меня это не касается — у меня уже есть карта побыту." },
+      { "text": "Myślałam, że {0}, ale się myliłam.", "answer": "to mnie nie dotyczy", "accept": ["mnie to nie dotyczy"], "ru": "Я думала, что меня это не касается, но ошибалась." }
+    ],
+    "distractors": [
+      { "text": "to mi nie dotyczy", "kind": "case" },
+      { "text": "to do mnie nie dotyczy", "kind": "prep" },
+      { "text": "to mnie nie dotyczy się", "kind": "other" }
+    ],
+    "pattern": "dotyczyć kogoś/czegoś",
+    "note": "В анкетах «nie dotyczy» — «неприменимо, не заполняется».",
+    "verified": false
+  }
+]

@@ -43,7 +43,7 @@ const rng = () => {
   return () => ((x = (x * 16807) % 2147483647) - 1) / 2147483646;
 };
 
-const chunk = chunks.find((c) => c.id === 'shop-002')!; // płacę kartą
+const chunk = chunks.find((c) => c.id === 'formalities-004')!; // wypełnić wniosek drukowanymi literami
 
 describe('nextStage', () => {
   it('starts at recognize and climbs on correct answers', () => {
@@ -87,24 +87,24 @@ describe('chunk status', () => {
 
 describe('buildChunkExercises', () => {
   it('filters by topic and respects count, one exercise per chunk', () => {
-    const exs = buildChunkExercises(chunks, { ...DEFAULT_CHUNK_SETTINGS, topics: ['cafe'], count: 5 }, rng());
+    const exs = buildChunkExercises(chunks, { ...DEFAULT_CHUNK_SETTINGS, topics: ['formalities'], count: 5 }, rng());
     expect(exs).toHaveLength(5);
-    expect(exs.every((e) => e.chunk.topic === 'cafe')).toBe(true);
+    expect(exs.every((e) => e.chunk.topic === 'formalities')).toBe(true);
     expect(new Set(exs.map((e) => e.chunk.id)).size).toBe(5);
   });
   it('auto stage follows the last answer; new chunks get an intro card', () => {
-    const last = lastAttempts([att('shop-002', 'recognize', true, T0)]);
-    const states = computeStates([att('shop-002', 'recognize', true, T0)], attemptKey, T0);
+    const last = lastAttempts([att('formalities-004', 'recognize', true, T0)]);
+    const states = computeStates([att('formalities-004', 'recognize', true, T0)], attemptKey, T0);
     const exs = buildChunkExercises(
       chunks,
-      { ...DEFAULT_CHUNK_SETTINGS, topics: ['shop'], count: 100, pool: 'all' },
+      { ...DEFAULT_CHUNK_SETTINGS, topics: ['formalities'], count: 100, pool: 'all' },
       rng(),
       states,
       last,
     );
-    const known = exs.find((e) => e.chunk.id === 'shop-002')!;
+    const known = exs.find((e) => e.chunk.id === 'formalities-004')!;
     expect(known).toMatchObject({ mode: 'cloze', intro: false });
-    expect(exs.filter((e) => e.chunk.id !== 'shop-002').every((e) => e.mode === 'recognize' && e.intro)).toBe(true);
+    expect(exs.filter((e) => e.chunk.id !== 'formalities-004').every((e) => e.mode === 'recognize' && e.intro)).toBe(true);
   });
   it('manual stages are used when auto is off', () => {
     const exs = buildChunkExercises(chunks, { ...DEFAULT_CHUNK_SETTINGS, auto: false, stages: ['produce'], count: 100 }, rng());
@@ -119,10 +119,10 @@ describe('buildChunkExercises', () => {
 
 describe('chunk intervals and the smart pool', () => {
   it('smart fills the session with learned chunks that are not due yet, after the rest', () => {
-    const cafe = chunks.filter((c) => c.topic === 'cafe');
-    const states = chunkStates(cafe.map((c) => att(c.id, 'cloze', true, T0)), T0);
-    const s = { ...DEFAULT_CHUNK_SETTINGS, topics: ['cafe'], count: 100 };
-    expect(buildChunkExercises(chunks, s, rng(), states)).toHaveLength(cafe.length);
+    const fresh = chunks.filter((c) => c.topic === 'formalities');
+    const states = chunkStates(fresh.map((c) => att(c.id, 'cloze', true, T0)), T0);
+    const s = { ...DEFAULT_CHUNK_SETTINGS, topics: ['formalities'], count: 100 };
+    expect(buildChunkExercises(chunks, s, rng(), states)).toHaveLength(fresh.length);
   });
   it('intervals stop growing at 7 days', () => {
     const list = [0, 1, 2, 3, 4, 5, 6].map((d) => att('c1', 'produce', true, T0 + d * DAY));
@@ -132,30 +132,30 @@ describe('chunk intervals and the smart pool', () => {
 });
 
 describe('«Уже знаю» (manual known marks)', () => {
-  const known = new Set(['cafe-001', 'cafe-002']);
+  const known = new Set(['formalities-001', 'formalities-002']);
   it('marked chunks never get into a session, in any group', () => {
     for (const pool of ['smart', 'new', 'all'] as const) {
       const exs = buildChunkExercises(
         chunks,
-        { ...DEFAULT_CHUNK_SETTINGS, topics: ['cafe'], count: 100, pool },
+        { ...DEFAULT_CHUNK_SETTINGS, topics: ['formalities'], count: 100, pool },
         rng(),
         new Map(),
         new Map(),
         known,
       );
       expect(exs.some((e) => known.has(e.chunk.id))).toBe(false);
-      expect(exs.length).toBe(chunks.filter((c) => c.topic === 'cafe').length - 2);
+      expect(exs.length).toBe(chunks.filter((c) => c.topic === 'formalities').length - 2);
     }
   });
   it('even if the last answer was wrong', () => {
-    const states = computeStates([att('cafe-001', 'cloze', false, T0)], attemptKey, T0);
+    const states = computeStates([att('formalities-001', 'cloze', false, T0)], attemptKey, T0);
     const exs = buildChunkExercises(chunks, { ...DEFAULT_CHUNK_SETTINGS, pool: 'errors' }, rng(), states, new Map(), known);
     expect(exs).toEqual([]);
   });
   it('counts as known in topic progress and is never due', () => {
-    const states = computeStates([att('cafe-001', 'cloze', false, T0)], attemptKey, T0);
-    expect(chunkState('cafe-001', states, known)).toMatchObject({ status: 'known', due: false });
-    expect(progressCounts(['cafe-001', 'cafe-002', 'cafe-003'], states, known)).toMatchObject({ known: 2, new: 1, errors: 0 });
+    const states = computeStates([att('formalities-001', 'cloze', false, T0)], attemptKey, T0);
+    expect(chunkState('formalities-001', states, known)).toMatchObject({ status: 'known', due: false });
+    expect(progressCounts(['formalities-001', 'formalities-002', 'formalities-003'], states, known)).toMatchObject({ known: 2, new: 1, errors: 0 });
   });
   it('repeat-mistakes drops chunks marked during the session', () => {
     const exs = [makeExercise(chunks[0], 'produce', rng()), makeExercise(chunks[1], 'produce', rng())];
@@ -169,20 +169,20 @@ describe('grading', () => {
     expect(ex.options).toHaveLength(4);
     const wrong = ex.options.find((o) => o.kind === 'case')!;
     const d = gradeRecognize(ex, wrong);
-    expect(d).toMatchObject({ correct: false, givenCategory: 'case', expected: 'płacę kartą' });
-    expect(d.tags).toEqual(expect.arrayContaining(['module:chunks', 'mode:recognize', 'topic:shop', 'skill:choice', 'rel-rule:tool_instr', 'error-kind:case']));
+    expect(d).toMatchObject({ correct: false, givenCategory: 'case', expected: 'wypełnić wniosek drukowanymi literami' });
+    expect(d.tags).toEqual(expect.arrayContaining(['module:chunks', 'mode:recognize', 'topic:formalities', 'skill:choice', 'rel-rule:tool_instr', 'error-kind:case']));
   });
   it('cloze: checks against the example answer and its accepted variants', () => {
     const ex: ClozeExercise = { ...(makeExercise(chunk, 'cloze', rng()) as ClozeExercise), example: chunk.examples[1] };
-    expect(gradeTyped(ex, 'Płaciłem kartą').correct).toBe(true);
-    const wrong = gradeTyped(ex, 'płaciłam kartę');
+    expect(gradeTyped(ex, 'wypełniłem wniosek drukowanymi literami').correct).toBe(true);
+    const wrong = gradeTyped(ex, 'Wypełniłem wniosek drukowane litery');
     expect(wrong).toMatchObject({ correct: false, givenCategory: 'ending' });
     expect(wrong.tags).toContain('error-kind:ending');
   });
   it('self-accept flips the same attempt to correct and keeps what was typed', () => {
-    const a = att('shop-002', 'produce', false, T0, { given: 'płace kartą', tags: ['error-kind:diacritic'] });
+    const a = att('formalities-004', 'produce', false, T0, { given: 'wypelnic wniosek drukowanymi literami', tags: ['error-kind:diacritic'] });
     const ok = selfAccept(a);
-    expect(ok).toMatchObject({ id: a.id, correct: true, given: 'płace kartą' });
+    expect(ok).toMatchObject({ id: a.id, correct: true, given: 'wypelnic wniosek drukowanymi literami' });
     expect(ok.tags).toEqual(['error-kind:diacritic', 'self-accepted']);
     expect(undoSelfAccept(ok)).toMatchObject({ correct: false, tags: ['error-kind:diacritic'] });
   });
@@ -202,7 +202,7 @@ describe('grading', () => {
 
 describe('«Повторение»: порядок', () => {
   it('давно не виденная фраза идёт раньше только что решённой, даже если у той срок ближе', () => {
-    const [a, b] = chunks.filter((c) => c.topic === 'cafe');
+    const [a, b] = chunks.filter((c) => c.topic === 'formalities');
     const list = [
       // b — выучена давно (3 дня подряд, срок через неделю), a — решена только что (срок завтра)
       att(b.id, 'cloze', true, T0 - 3 * DAY),
@@ -211,7 +211,7 @@ describe('«Повторение»: порядок', () => {
       att(a.id, 'cloze', true, T0),
     ];
     const states = chunkStates(list, T0);
-    const s = { ...DEFAULT_CHUNK_SETTINGS, topics: ['cafe'], pool: 'due' as const, count: 1 };
+    const s = { ...DEFAULT_CHUNK_SETTINGS, topics: ['formalities'], pool: 'due' as const, count: 1 };
     expect(buildChunkExercises(chunks, s, rng(), states).map((e) => e.chunk.id)).toEqual([b.id]);
   });
 });

@@ -116,6 +116,7 @@ describe('«Повторение»: порядок', () => {
         due: false,
         streakDays: fresh ? 1 : 2,
         attempts: 1,
+        firstTs: fresh ? now : now - DAY,
         lastTs: fresh ? now : now - DAY,
         nextDue: fresh ? now + DAY : now + 2 * DAY,
       });
@@ -132,7 +133,7 @@ describe('«Умная»: квота новых', () => {
   const slots = candidateSlots(all, settings);
   const keyOf = (sl: (typeof slots)[number]) => itemKey('recognition', sl.sentence.id, sl.slotIdx);
   const itemOf = (e: SentenceExercise) => `${e.sentence.id}#${e.slotIdx}`;
-  const errorState: ItemState = { status: 'error', due: true, streakDays: 0, attempts: 1, lastTs: 1 };
+  const errorState: ItemState = { status: 'error', due: true, streakDays: 0, attempts: 1, firstTs: 1, lastTs: 1 };
 
   it('ошибок больше, чем мест, — новым всё равно достаётся квота', () => {
     // ошибки — первые 20 пропусков, остальные новые

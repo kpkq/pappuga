@@ -18,6 +18,7 @@ import {
   type CasesExercise,
   type SessionSettings,
 } from '../exercises';
+import { casesPrefs, casesSmart, nearestCount } from '../prefs';
 import { Session } from './Session';
 import { SetupForm } from './SetupForm';
 import { Summary } from './Summary';
@@ -25,7 +26,22 @@ import { useProgress } from '../useProgress';
 
 const SETTINGS_KEY = 'plapp.cases.settings'; // ключ от рабочего названия PLapp — не менять
 
+/** Сохранённый выбор, приведённый к настройкам: только видимые режимы и разрешённые длины подхода. */
+function fitPrefs(s: SessionSettings): SessionSettings {
+  const prefs = casesPrefs.load();
+  const modes = s.modes.filter((m) => prefs.visibleModes.includes(m));
+  return {
+    ...s,
+    modes: modes.length ? modes : [prefs.visibleModes[0]],
+    count: prefs.counts.includes(s.count) ? s.count : nearestCount(s.count, prefs.counts),
+  };
+}
+
 function loadSettings(): SessionSettings {
+  return fitPrefs(loadSavedSettings());
+}
+
+function loadSavedSettings(): SessionSettings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (raw) {
@@ -92,9 +108,9 @@ export default function CasesTrain() {
   const start = () => {
     saveSettings(settings);
     if (settings.twoPhase) {
-      const { exercises, phaseSize } = buildTwoPhase(bank, settings, Math.random, states);
+      const { exercises, phaseSize } = buildTwoPhase(bank, settings, Math.random, states, casesSmart(states));
       startWith(exercises, phaseSize);
-    } else startWith(buildExercises(bank, settings, Math.random, states));
+    } else startWith(buildExercises(bank, settings, Math.random, states, casesSmart(states)));
   };
 
   const progress = useCallback(

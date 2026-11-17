@@ -8,6 +8,8 @@ export interface AttemptStore {
   put(attempt: Attempt): Promise<void>;
   all(): Promise<Attempt[]>;
   count(): Promise<number>;
+  /** Записать много попыток сразу (поверх существующих с тем же id) — для восстановления копии. */
+  bulkPut(attempts: Attempt[]): Promise<void>;
   /** Удалить попытки одного модуля (или все, если модуль не указан). */
   clear(module?: string): Promise<void>;
 }
@@ -36,6 +38,9 @@ export const attemptStore: AttemptStore = {
   },
   all: () => getDb().attempts.orderBy('ts').toArray(),
   count: () => getDb().attempts.count(),
+  async bulkPut(list) {
+    await getDb().attempts.bulkPut(list);
+  },
   async clear(module) {
     const attempts = getDb().attempts;
     if (module === undefined) await attempts.clear();
