@@ -7,7 +7,6 @@ import {
   DEFAULT_CHUNK_SETTINGS,
   hintMask,
   maxHintLevel,
-  gradeRecognize,
   gradeTyped,
   makeExercise,
   rebuildExercises,
@@ -15,7 +14,6 @@ import {
   undoSelfAccept,
   type ClozeExercise,
   type ProduceExercise,
-  type RecognizeExercise,
 } from './exercises';
 import { attemptKey, chunkState, chunkStates, lastAttempts, nextStage, progressCounts } from './progress';
 
@@ -46,19 +44,21 @@ const rng = () => {
 const chunk = chunks.find((c) => c.id === 'formalities-004')!; // wypełnić wniosek drukowanymi literami
 
 describe('nextStage', () => {
-  it('starts at recognize and climbs on correct answers', () => {
-    expect(nextStage()).toBe('recognize');
-    expect(nextStage({ mode: 'recognize', correct: true })).toBe('cloze');
+  it('starts at cloze and climbs on correct answers', () => {
+    expect(nextStage()).toBe('cloze');
     expect(nextStage({ mode: 'cloze', correct: true })).toBe('produce');
     expect(nextStage({ mode: 'produce', correct: true })).toBe('produce');
   });
   it('steps down one on a mistake, not below the first', () => {
     expect(nextStage({ mode: 'produce', correct: false })).toBe('cloze');
-    expect(nextStage({ mode: 'recognize', correct: false })).toBe('recognize');
+    expect(nextStage({ mode: 'cloze', correct: false })).toBe('cloze');
+  });
+  it('a removed stage (old «recognize» answers) starts from the first one', () => {
+    expect(nextStage({ mode: 'recognize', correct: true })).toBe('cloze');
   });
   it('a correct answer with the hint keeps the stage', () => {
     expect(nextStage({ mode: 'cloze', correct: true, tags: ['hinted'] })).toBe('cloze');
-    expect(nextStage({ mode: 'cloze', correct: false, tags: ['hinted'] })).toBe('recognize');
+    expect(nextStage({ mode: 'produce', correct: false, tags: ['hinted'] })).toBe('cloze');
   });
 });
 
@@ -66,11 +66,15 @@ describe('chunk status', () => {
   it('ignores attempts of other modules', () => {
     expect(attemptKey(att('x', 'choose-form', true, T0, { module: 'cases' }))).toBeNull();
   });
+  it('ignores old answers of the removed «recognize» stage', () => {
+    expect(attemptKey(att('x', 'recognize', true, T0))).toBeNull();
+    expect(chunkState('x', computeStates([att('x', 'recognize', false, T0)], attemptKey, T0)).status).toBe('new');
+  });
   it('new → learning → error, known after 3 days of correct input', () => {
     const now = T0 + 10 * DAY;
     expect(chunkState('c1', computeStates([], attemptKey, now)).status).toBe('new');
 
-    const learning = [att('c1', 'recognize', true, T0)];
+    const learning = [att('c1', 'cloze', true, T0)];
     expect(chunkState('c1', computeStates(learning, attemptKey, now)).status).toBe('learning');
 
     const error = [...learning, att('c1', 'cloze', false, T0 + DAY)];
@@ -80,7 +84,7 @@ describe('chunk status', () => {
     expect(chunkState('c1', computeStates(known, attemptKey, T0 + 3 * DAY)).status).toBe('known');
   });
   it('counts progress for a topic', () => {
-    const states = computeStates([att('a', 'recognize', true, T0), att('b', 'recognize', false, T0)], attemptKey, T0);
+    const states = computeStates([att('a', 'cloze', true, T0), att('b', 'cloze', false, T0)], attemptKey, T0);
     expect(progressCounts(['a', 'b', 'c'], states)).toMatchObject({ total: 3, new: 1, learning: 1, errors: 1 });
   });
 });
@@ -93,8 +97,8 @@ describe('buildChunkExercises', () => {
     expect(new Set(exs.map((e) => e.chunk.id)).size).toBe(5);
   });
   it('auto stage follows the last answer; new chunks get an intro card', () => {
-    const last = lastAttempts([att('formalities-004', 'recognize', true, T0)]);
-    const states = computeStates([att('formalities-004', 'recognize', true, T0)], attemptKey, T0);
+    const last = lastAttempts([att('formalities-004', 'cloze', true, T0)]);
+    const states = computeStates([att('formalities-004', 'cloze', true, T0)], attemptKey, T0);
     const exs = buildChunkExercises(
       chunks,
       { ...DEFAULT_CHUNK_SETTINGS, topics: ['formalities'], count: 100, pool: 'all' },
@@ -103,8 +107,8 @@ describe('buildChunkExercises', () => {
       last,
     );
     const known = exs.find((e) => e.chunk.id === 'formalities-004')!;
-    expect(known).toMatchObject({ mode: 'cloze', intro: false });
-    expect(exs.filter((e) => e.chunk.id !== 'formalities-004').every((e) => e.mode === 'recognize' && e.intro)).toBe(true);
+    expect(known).toMatchObject({ mode: 'produce', intro: false });
+    expect(exs.filter((e) => e.chunk.id !== 'formalities-004').every((e) => e.mode === 'cloze' && e.intro)).toBe(true);
   });
   it('manual stages are used when auto is off', () => {
     const exs = buildChunkExercises(chunks, { ...DEFAULT_CHUNK_SETTINGS, auto: false, stages: ['produce'], count: 100 }, rng());
@@ -164,14 +168,6 @@ describe('«Уже знаю» (manual known marks)', () => {
 });
 
 describe('grading', () => {
-  it('recognize: wrong option records its error kind', () => {
-    const ex = makeExercise(chunk, 'recognize', rng()) as RecognizeExercise;
-    expect(ex.options).toHaveLength(4);
-    const wrong = ex.options.find((o) => o.kind === 'case')!;
-    const d = gradeRecognize(ex, wrong);
-    expect(d).toMatchObject({ correct: false, givenCategory: 'case', expected: 'wypełnić wniosek drukowanymi literami' });
-    expect(d.tags).toEqual(expect.arrayContaining(['module:chunks', 'mode:recognize', 'topic:formalities', 'skill:choice', 'rel-rule:tool_instr', 'error-kind:case']));
-  });
   it('cloze: checks against the example answer and its accepted variants', () => {
     const ex: ClozeExercise = { ...(makeExercise(chunk, 'cloze', rng()) as ClozeExercise), example: chunk.examples[1] };
     expect(gradeTyped(ex, 'wypełniłem wniosek drukowanymi literami').correct).toBe(true);

@@ -3,17 +3,20 @@ import type { Attempt } from '../../core/types';
 import type { ChunkMode, Skill } from './types';
 
 /**
- * Лестница ступеней (SPEC §12.3). «Сборка» (build) встанет между recognize и cloze на этапе 12.
+ * Лестница ступеней (SPEC §12.3): пропуск → продукция. Узнавание закрывает разминка-сопоставление.
  * Ступень чанка не хранится: верно → следующая, ошибка → на одну ниже (не ниже первой).
  */
-export const LADDER: ChunkMode[] = ['recognize', 'cloze', 'produce'];
+export const LADDER: ChunkMode[] = ['cloze', 'produce'];
 
-export const skillOfMode = (mode: string): Skill => (mode === 'recognize' || mode === 'build' ? 'choice' : 'input');
+/** Ступени, которые больше не выдаются: их старые попытки в статусах не участвуют. */
+const RETIRED_MODES = new Set(['recognize', 'build']);
+
+export const skillOfMode = (_mode: string): Skill => 'input';
 export const itemKey = (skill: Skill, chunkId: string) => `${skill}|${chunkId}`;
 
-/** Ключ задания для computeStates: навык | id чанка. Чужие модули — мимо. */
+/** Ключ задания для computeStates: навык | id чанка. Чужие модули и убранные ступени — мимо. */
 export const attemptKey = (a: Attempt): string | null =>
-  a.module === 'chunks' ? itemKey(skillOfMode(a.mode), a.itemId) : null;
+  a.module === 'chunks' && !RETIRED_MODES.has(a.mode) ? itemKey(skillOfMode(a.mode), a.itemId) : null;
 
 /** Верный ответ с подсказкой-лампочкой (тег hinted) ступень не поднимает. */
 /** Интервалы повторения чанков (SPEC §12.3): дальше недели не растут. */
@@ -64,8 +67,8 @@ export type ChunkStatus = 'new' | 'error' | 'learning' | 'known';
 const NO_MARKS: ReadonlySet<string> = new Set();
 
 /**
- * Общий статус чанка по двум навыкам:
- * new — не отвечал; error — самый свежий ответ неверный; known — «ввод» выучен; иначе learning.
+ * Статус чанка по навыку «ввод»:
+ * new — не отвечал; error — самый свежий ответ неверный; known — выучен; иначе learning.
  */
 export function chunkState(
   chunkId: string,
@@ -74,17 +77,14 @@ export function chunkState(
 ): { status: ChunkStatus; due: boolean; nextDue: number; lastTs: number } {
   // «Уже знаю» — выучено вручную, на повторение не выходит
   if (known.has(chunkId)) return { status: 'known', due: false, nextDue: Infinity, lastTs: 0 };
-  const ch = states.get(itemKey('choice', chunkId));
   const inp = states.get(itemKey('input', chunkId));
-  if (!ch && !inp) return { status: 'new', due: false, nextDue: 0, lastTs: 0 };
-  const latest = !ch ? inp! : !inp ? ch : ch.lastTs >= inp.lastTs ? ch : inp;
-  const nextDue = Math.min(ch?.nextDue ?? Infinity, inp?.nextDue ?? Infinity);
-  const lastTs = latest.lastTs;
-  if (latest.status === 'error') return { status: 'error', due: true, nextDue: 0, lastTs };
+  if (!inp) return { status: 'new', due: false, nextDue: 0, lastTs: 0 };
+  const lastTs = inp.lastTs;
+  if (inp.status === 'error') return { status: 'error', due: true, nextDue: 0, lastTs };
   return {
-    status: inp?.status === 'known' ? 'known' : 'learning',
-    due: !!(ch?.due || inp?.due),
-    nextDue: Number.isFinite(nextDue) ? nextDue : 0,
+    status: inp.status === 'known' ? 'known' : 'learning',
+    due: inp.due,
+    nextDue: inp.nextDue !== undefined && Number.isFinite(inp.nextDue) ? inp.nextDue : 0,
     lastTs,
   };
 }

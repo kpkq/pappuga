@@ -89,7 +89,7 @@ export function ChunkSetupForm({
 
       <section className="space-y-2">
         <h2 className="text-sm font-medium text-slate-500">Ступени</h2>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           <StageCard
             title="Авто"
             hint="Каждая фраза на своей ступени: верно → выше, ошибка → ниже"

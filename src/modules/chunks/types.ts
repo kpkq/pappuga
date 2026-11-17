@@ -57,6 +57,9 @@ export interface Chunk {
   verified: boolean;
 }
 
-/** Ступени, которые дают попытку (SPEC §12.3). «Знакомство» попыток не пишет. */
-export type ChunkMode = 'recognize' | 'cloze' | 'produce';
-export type Skill = 'choice' | 'input';
+/**
+ * Ступени, которые дают попытку (SPEC §12.3). «Знакомство» попыток не пишет.
+ * «Узнавание» (выбор из 4) убрано — старые попытки mode:recognize в статусах не учитываются.
+ */
+export type ChunkMode = 'cloze' | 'produce';
+export type Skill = 'input';

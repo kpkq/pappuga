@@ -32,14 +32,13 @@ export function ChunkFeedback({
   /** Просмотр прошлого задания: «Засчитать» и «Отменить» недоступны */
   readOnly?: boolean;
 }) {
-  const typed = ex.mode !== 'recognize';
   const accepted = isSelfAccepted(attempt);
   const kind = attempt.givenCategory as ChunkErrorKind | undefined;
-  const canAccept = typed && !attempt.correct && !readOnly;
+  const canAccept = !attempt.correct && !readOnly;
   const canUndo = accepted && !readOnly;
 
   useEffect(() => {
-    if (!typed || (!canAccept && !canUndo)) return;
+    if (!canAccept && !canUndo) return;
     const since = performance.now();
     const onKey = (e: KeyboardEvent) => {
       if (e.timeStamp < since || e.code !== 'KeyZ' || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -49,7 +48,7 @@ export function ChunkFeedback({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [typed, canAccept, canUndo, onSelfAccept, onUndo]);
+  }, [canAccept, canUndo, onSelfAccept, onUndo]);
 
   const near = !attempt.correct && isNearMiss(kind as TypedErrorKind);
   const tone = accepted
@@ -110,13 +109,8 @@ export function ChunkFeedback({
       </div>
 
       {/* регистр и пунктуация при проверке не важны — не подсвечиваем их как ошибку */}
-      {typed && (!attempt.correct || accepted || attempt.diacriticOnly) && (
+      {(!attempt.correct || accepted || attempt.diacriticOnly) && (
         <DiffText given={normalize(attempt.given)} expected={normalize(attempt.expected)} />
-      )}
-      {!typed && !attempt.correct && (
-        <p>
-          Правильно: <b lang="pl">{ex.chunk.pl}</b>
-        </p>
       )}
       {accepted && (
         <p className="text-xs text-slate-500">

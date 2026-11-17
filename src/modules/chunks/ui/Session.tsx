@@ -5,7 +5,6 @@ import type { Attempt } from '../../../core/types';
 import { useAutoAdvance } from '../../../ui/prefs';
 import { BackButton, PastViewBar, PastViewPinned, PinnedButton } from '../../../ui/PastView';
 import { MODE_INFO, selfAccept, undoSelfAccept, type ChunkExercise } from '../exercises';
-import { Recognize } from '../modes/Recognize';
 import { Typed } from '../modes/Typed';
 import { ChunkFeedback } from './ChunkFeedback';
 import { Intro } from './Intro';
@@ -99,11 +98,7 @@ export function ChunkSession({
       return (
         <div className="space-y-8">
           <PastViewBar nav={past} label={`Просмотр · вопрос ${viewIdx + 1} · ${MODE_INFO[pastEx.mode].title}`} />
-          {pastEx.mode === 'recognize' ? (
-            <Recognize key={`past-${viewIdx}`} ex={pastEx} attempt={pastAttempt} onAnswer={noop} />
-          ) : (
-            <Typed key={`past-${viewIdx}`} ex={pastEx} attempt={pastAttempt} onAnswer={noop} />
-          )}
+          <Typed key={`past-${viewIdx}`} ex={pastEx} attempt={pastAttempt} onAnswer={noop} />
           <ChunkFeedback
             ex={pastEx}
             attempt={pastAttempt}
@@ -150,11 +145,7 @@ export function ChunkSession({
         <Intro key={`intro:${ex.key}`} chunk={ex.chunk} onDone={doneIntro} onKnown={skipKnown} />
       ) : (
         <>
-          {ex.mode === 'recognize' ? (
-            <Recognize key={ex.key} ex={ex} attempt={current} onAnswer={s.answer} />
-          ) : (
-            <Typed key={ex.key} ex={ex} attempt={current} onAnswer={s.answer} />
-          )}
+          <Typed key={ex.key} ex={ex} attempt={current} onAnswer={s.answer} />
           {current && (
             <ChunkFeedback
               ex={ex}

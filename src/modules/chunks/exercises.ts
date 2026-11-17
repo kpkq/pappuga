@@ -5,10 +5,9 @@ import type { Attempt } from '../../core/types';
 import { checkTyped } from './check';
 import { chunkState, LADDER, nextStage, type StateMap } from './progress';
 import { chunkTags, HINTED, SELF_ACCEPTED } from './tags';
-import type { Chunk, ChunkExample, ChunkMode, ChunkType, DistractorKind, Level } from './types';
+import type { Chunk, ChunkExample, ChunkMode, ChunkType, Level } from './types';
 
 export const MODE_INFO: Record<ChunkMode, { title: string; hint: string }> = {
-  recognize: { title: 'Узнавание', hint: 'Перевод → выбери польскую фразу из 4' },
   cloze: { title: 'Пропуск', hint: 'Впиши фразу в предложение (подсказка — первые буквы)' },
   produce: { title: 'Продукция', hint: 'Перевод → напиши фразу по-польски сам' },
 };
@@ -56,10 +55,6 @@ interface Base {
   /** Перед заданием показать карточку знакомства (чанк новый) */
   intro: boolean;
 }
-export interface RecognizeExercise extends Base {
-  mode: 'recognize';
-  options: { text: string; kind?: DistractorKind; correct: boolean }[];
-}
 export interface ClozeExercise extends Base {
   mode: 'cloze';
   example: ChunkExample;
@@ -67,19 +62,10 @@ export interface ClozeExercise extends Base {
 export interface ProduceExercise extends Base {
   mode: 'produce';
 }
-export type ChunkExercise = RecognizeExercise | ClozeExercise | ProduceExercise;
+export type ChunkExercise = ClozeExercise | ProduceExercise;
 
 export function makeExercise(chunk: Chunk, mode: ChunkMode, rng: Rng = Math.random, intro = false): ChunkExercise {
   const base = { key: `${mode}:${chunk.id}`, chunk, intro };
-  if (mode === 'recognize')
-    return {
-      ...base,
-      mode,
-      options: shuffle(
-        [{ text: chunk.pl, correct: true }, ...chunk.distractors.map((d) => ({ text: d.text, kind: d.kind, correct: false }))],
-        rng,
-      ),
-    };
   if (mode === 'cloze') return { ...base, mode, example: pickOne(chunk.examples, rng) };
   return { ...base, mode };
 }
@@ -213,20 +199,6 @@ export const hintSource = (ex: ClozeExercise | ProduceExercise) => (ex.mode === 
 /** Бесплатный уровень подсказки: в «Пропуске» первые буквы видны сразу (если не отключено в настройках). */
 export const freeHintLevel = (ex: ClozeExercise | ProduceExercise, freeFirstLetters = true) =>
   ex.mode === 'cloze' && freeFirstLetters ? 1 : 0;
-
-export function gradeRecognize(ex: RecognizeExercise, chosen: RecognizeExercise['options'][number]): AttemptDraft {
-  const tags = chunkTags(ex.chunk, 'recognize');
-  return {
-    module: 'chunks',
-    mode: 'recognize',
-    itemId: ex.chunk.id,
-    correct: chosen.correct,
-    expected: ex.chunk.pl,
-    given: chosen.text,
-    givenCategory: chosen.correct ? undefined : chosen.kind,
-    tags: chosen.correct || !chosen.kind ? tags : [...tags, `error-kind:${chosen.kind}`],
-  };
-}
 
 /**
  * hinted — нажимал лампочку (тег `hinted`: верный ответ не поднимает ступень).
