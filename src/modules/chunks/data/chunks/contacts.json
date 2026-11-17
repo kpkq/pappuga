@@ -1,0 +1,528 @@
+[
+  {
+    "id": "contacts-001",
+    "topic": "contacts",
+    "pl": "wyślę ci maila",
+    "ru": "я пришлю тебе письмо (e-mail)",
+    "type": "collocation",
+    "level": "A2",
+    "accept": ["wyślę ci e-maila", "wyślę ci mail", "wyślę ci e-mail", "prześlę ci maila"],
+    "variants": [
+      { "pl": "wyślę ci wiadomość", "ru": "я пришлю тебе сообщение", "accept": ["prześlę ci wiadomość"] },
+      { "pl": "wyślę ci SMS-a", "ru": "я пришлю тебе эсэмэску", "accept": ["wyślę ci smsa", "wyślę ci esemesa", "wyślę ci sms"] },
+      { "pl": "wyślę ci link", "ru": "я скину тебе ссылку", "accept": ["prześlę ci link"] }
+    ],
+    "examples": [
+      { "text": "Jutro {0} ze wszystkimi szczegółami.", "answer": "wyślę ci maila", "accept": ["wyślę ci e-maila", "wyślę ci mail", "prześlę ci maila"], "ru": "Завтра я пришлю тебе письмо со всеми подробностями." },
+      { "text": "{0}, jak tylko wrócę do biura.", "answer": "Wyślę ci maila", "accept": ["Wyślę ci e-maila", "Wyślę ci mail", "Prześlę ci maila"], "ru": "Я пришлю тебе письмо, как только вернусь в офис." }
+    ],
+    "distractors": [
+      { "text": "wyślę cię maila", "kind": "case" },
+      { "text": "odprawię ci maila", "kind": "word" },
+      { "text": "będę wysłać ci maila", "kind": "aspect" }
+    ],
+    "pattern": "wysłać komuś coś; wysłać coś do kogoś",
+    "rules": ["verb_dat"],
+    "l1Trap": "«Отправить» → wysłać (odprawić — «отпустить, выпроводить»).",
+    "note": "Можно и wysłać maila do kogoś. Синоним — przesłać.",
+    "verified": false
+  },
+  {
+    "id": "contacts-002",
+    "topic": "contacts",
+    "pl": "napiszę do ciebie",
+    "ru": "я тебе напишу",
+    "type": "phrase",
+    "level": "A2",
+    "accept": ["napiszę ci"],
+    "variants": [
+      { "pl": "napiszę do mamy", "ru": "я напишу маме", "accept": ["napiszę mamie"] },
+      { "pl": "napiszę do szefa", "ru": "я напишу начальнику", "accept": ["napiszę szefowi"] }
+    ],
+    "examples": [
+      { "text": "{0} wieczorem.", "answer": "Napiszę do ciebie", "accept": ["Napiszę ci"], "ru": "Я тебе напишу вечером." },
+      { "text": "Jak dojadę na miejsce, {0}.", "answer": "napiszę do ciebie", "accept": ["napiszę ci"], "ru": "Когда доеду, я тебе напишу." }
+    ],
+    "distractors": [
+      { "text": "napiszę na ciebie", "kind": "prep" },
+      { "text": "napiszę do tobie", "kind": "case" },
+      { "text": "będę napisać do ciebie", "kind": "aspect" }
+    ],
+    "pattern": "napisać do kogoś; napisać komuś coś",
+    "rules": ["prep_gen"],
+    "l1Trap": "«Написать тебе» — Д. п., а по-польски чаще do + Dopełniacz: napiszę do ciebie (можно и napiszę ci). Napisać na kogoś — «написать жалобу на».",
+    "verified": false
+  },
+  {
+    "id": "contacts-003",
+    "topic": "contacts",
+    "pl": "oddzwonię później",
+    "ru": "я перезвоню позже",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["zadzwonię później"],
+    "variants": [
+      { "pl": "oddzwonię za pięć minut", "ru": "я перезвоню через пять минут", "accept": ["zadzwonię za pięć minut"] },
+      { "pl": "oddzwonię jutro rano", "ru": "я перезвоню завтра утром", "accept": ["zadzwonię jutro rano"] }
+    ],
+    "examples": [
+      { "text": "Jestem na spotkaniu, {0}.", "answer": "oddzwonię później", "accept": ["zadzwonię później"], "ru": "Я на встрече, перезвоню позже." },
+      { "text": "Przepraszam, nie mogę teraz rozmawiać, {0}.", "answer": "oddzwonię później", "accept": ["zadzwonię później"], "ru": "Извини, сейчас не могу говорить, перезвоню позже." }
+    ],
+    "distractors": [
+      { "text": "przezwonię później", "kind": "word" },
+      { "text": "oddzwaniam później", "kind": "aspect" },
+      { "text": "oddzwonię późno", "kind": "word" }
+    ],
+    "pattern": "oddzwonić do kogoś",
+    "l1Trap": "«Перезвонить» (ответить на звонок) → oddzwonić: od- значит «в ответ»; przezwonić не существует.",
+    "note": "Через какое время — za + Biernik: za pięć minut, za godzinę.",
+    "verified": false
+  },
+  {
+    "id": "contacts-004",
+    "topic": "contacts",
+    "pl": "muszę z nim porozmawiać",
+    "ru": "мне нужно с ним поговорить",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["muszę porozmawiać z nim"],
+    "variants": [
+      { "pl": "muszę z nią porozmawiać", "ru": "мне нужно с ней поговорить", "accept": ["muszę porozmawiać z nią"] },
+      { "pl": "muszę porozmawiać z szefem", "ru": "мне нужно поговорить с начальником", "accept": ["muszę z szefem porozmawiać"] }
+    ],
+    "examples": [
+      { "text": "{0}, zanim podejmę decyzję.", "answer": "Muszę z nim porozmawiać", "accept": ["Muszę porozmawiać z nim"], "ru": "Мне нужно с ним поговорить, прежде чем принять решение." },
+      { "text": "To ważne, {0} jeszcze dziś.", "answer": "muszę z nim porozmawiać", "accept": ["muszę porozmawiać z nim"], "ru": "Это важно, мне нужно поговорить с ним ещё сегодня." }
+    ],
+    "distractors": [
+      { "text": "muszę z jego porozmawiać", "kind": "case" },
+      { "text": "muszę z niego porozmawiać", "kind": "case" },
+      { "text": "muszę mu porozmawiać", "kind": "prep" }
+    ],
+    "pattern": "porozmawiać z kimś o czymś",
+    "rules": ["prep_z_instr", "pron_after_prep"],
+    "note": "После предлога местоимение в n-форме: z nim, z nią, z nimi.",
+    "verified": false
+  },
+  {
+    "id": "contacts-005",
+    "topic": "contacts",
+    "pl": "daj znać",
+    "ru": "дай знать",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "dam ci znać", "ru": "я дам тебе знать", "accept": ["dam znać"] }
+    ],
+    "examples": [
+      { "text": "{0}, jak dojedziesz.", "answer": "Daj znać", "ru": "Дай знать, когда доедешь." },
+      { "text": "{0}, czy przyjdziecie w sobotę.", "answer": "Dajcie znać", "ru": "Дайте знать, придёте ли вы в субботу." }
+    ],
+    "distractors": [
+      { "text": "daj wiedzieć", "kind": "word" },
+      { "text": "daj znanie", "kind": "word" },
+      { "text": "daj znaj", "kind": "other" }
+    ],
+    "l1Trap": "«Дай знать» → daj znać: глагол здесь znać, а не wiedzieć.",
+    "verified": false
+  },
+  {
+    "id": "contacts-006",
+    "topic": "contacts",
+    "pl": "odezwij się",
+    "ru": "объявись, напиши или позвони",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "odezwę się", "ru": "я объявлюсь (напишу или позвоню)" }
+    ],
+    "examples": [
+      { "text": "{0}, jak będziesz w Warszawie!", "answer": "Odezwij się", "ru": "Объявись, когда будешь в Варшаве!" },
+      { "text": "{0} do mnie po weekendzie.", "answer": "Odezwij się", "ru": "Напиши мне после выходных." }
+    ],
+    "distractors": [
+      { "text": "odezwij się mnie", "kind": "case" },
+      { "text": "odezwij się na mnie", "kind": "prep" },
+      { "text": "odezwij", "kind": "other" }
+    ],
+    "pattern": "odezwać się do kogoś",
+    "l1Trap": "«Объявись, напиши мне» → odezwij się do mnie (do + Dopełniacz).",
+    "note": "Długo się nie odzywałeś — «ты долго не объявлялся».",
+    "verified": false
+  },
+  {
+    "id": "contacts-007",
+    "topic": "contacts",
+    "pl": "być pod telefonem",
+    "ru": "быть на связи (доступным по телефону)",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "W razie czego {0}.", "answer": "jestem pod telefonem", "ru": "Если что — я на связи." },
+      { "text": "Szef obiecał, że {0} cały weekend.", "answer": "będzie pod telefonem", "ru": "Начальник обещал, что будет на связи все выходные." }
+    ],
+    "distractors": [
+      { "text": "być na telefonie", "kind": "prep" },
+      { "text": "być pod telefon", "kind": "case" },
+      { "text": "być na związku", "kind": "word" }
+    ],
+    "rules": ["prep_place_instr"],
+    "l1Trap": "«На связи» → być pod telefonem (дословно «под телефоном», Narzędnik); na związku — калька.",
+    "note": "Шире — być w kontakcie («поддерживать связь»).",
+    "verified": false
+  },
+  {
+    "id": "contacts-008",
+    "topic": "contacts",
+    "pl": "nie mogę się do niego dodzwonić",
+    "ru": "не могу до него дозвониться",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["nie mogę dodzwonić się do niego"],
+    "variants": [
+      { "pl": "nie mogę się do niej dodzwonić", "ru": "не могу до неё дозвониться", "accept": ["nie mogę dodzwonić się do niej"] },
+      { "pl": "nie mogę się dodzwonić do banku", "ru": "не могу дозвониться до банка", "accept": ["nie mogę się do banku dodzwonić"] }
+    ],
+    "examples": [
+      { "text": "Od rana {0}.", "answer": "nie mogę się do niego dodzwonić", "accept": ["nie mogę dodzwonić się do niego"], "ru": "С утра не могу до него дозвониться." },
+      { "text": "{0}, chyba ma wyłączony telefon.", "answer": "Nie mogę się do niego dodzwonić", "accept": ["Nie mogę dodzwonić się do niego"], "ru": "Не могу до него дозвониться, наверное, у него выключен телефон." }
+    ],
+    "distractors": [
+      { "text": "nie mogę się do jego dodzwonić", "kind": "case" },
+      { "text": "nie mogę się na niego dodzwonić", "kind": "prep" },
+      { "text": "nie mogę do niego dozwonić", "kind": "word" }
+    ],
+    "pattern": "dodzwonić się do kogoś",
+    "rules": ["prep_gen", "pron_after_prep"],
+    "l1Trap": "«Дозвониться» → dodzwonić się (с się) do + Dopełniacz; после предлога — n-форма: do niego.",
+    "verified": false
+  },
+  {
+    "id": "contacts-009",
+    "topic": "contacts",
+    "pl": "odebrać telefon",
+    "ru": "взять трубку, ответить на звонок",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Dzwoniłem trzy razy, ale nie {0}.", "answer": "odebrał telefonu", "ru": "Я звонил три раза, но он не взял трубку." },
+      { "text": "Przepraszam, muszę {0}.", "answer": "odebrać telefon", "ru": "Извините, мне нужно ответить на звонок." }
+    ],
+    "distractors": [
+      { "text": "wziąć słuchawkę", "kind": "word" },
+      { "text": "przyjąć telefon", "kind": "word" },
+      { "text": "odbierać telefon", "kind": "aspect" }
+    ],
+    "rules": ["direct_object_acc", "neg_genitive"],
+    "l1Trap": "«Взять трубку» → odebrać telefon; с отрицанием — Dopełniacz: nie odebrał telefonu.",
+    "verified": false
+  },
+  {
+    "id": "contacts-010",
+    "topic": "contacts",
+    "pl": "powiedziałem mu o tym",
+    "ru": "я сказал ему об этом",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["powiedziałam mu o tym"],
+    "variants": [
+      { "pl": "powiedziałem jej o tym", "ru": "я сказал ей об этом", "accept": ["powiedziałam jej o tym"] },
+      { "pl": "powiedziałem szefowi o problemie", "ru": "я сказал начальнику о проблеме", "accept": ["powiedziałam szefowi o problemie"] }
+    ],
+    "examples": [
+      { "text": "Już {0}, nie martw się.", "answer": "powiedziałem mu o tym", "accept": ["powiedziałam mu o tym"], "ru": "Я уже сказал ему об этом, не волнуйся." },
+      { "text": "Dlaczego nie {0}?", "answer": "powiedziałeś mu o tym", "accept": ["powiedziałaś mu o tym"], "ru": "Почему ты не сказал ему об этом?" }
+    ],
+    "distractors": [
+      { "text": "powiedziałem go o tym", "kind": "case" },
+      { "text": "powiedziałem mu o to", "kind": "case" },
+      { "text": "powiedziałem jemu o tym", "kind": "order" }
+    ],
+    "pattern": "powiedzieć komuś o czymś",
+    "rules": ["verb_dat", "prep_o_loc", "pron_short_long"],
+    "note": "Без ударения — краткое mu; jemu — только с логическим ударением («именно ему»).",
+    "verified": false
+  },
+  {
+    "id": "contacts-011",
+    "topic": "contacts",
+    "pl": "opowiedz mi o sobie",
+    "ru": "расскажи мне о себе",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "opowiedz mi o swojej pracy", "ru": "расскажи мне о своей работе" },
+      { "pl": "opowiedz mi o wakacjach", "ru": "расскажи мне, как прошёл отпуск" }
+    ],
+    "examples": [
+      { "text": "{0}, nic o tobie nie wiem.", "answer": "Opowiedz mi o sobie", "ru": "Расскажи мне о себе, я ничего о тебе не знаю." },
+      { "text": "Na początek proszę {0}.", "answer": "opowiedzieć o sobie", "ru": "Для начала расскажите, пожалуйста, о себе." }
+    ],
+    "distractors": [
+      { "text": "rozkaż mi o sobie", "kind": "word" },
+      { "text": "opowiedz mi o siebie", "kind": "case" },
+      { "text": "opowiedz mnie o sobie", "kind": "case" }
+    ],
+    "pattern": "opowiedzieć komuś o czymś",
+    "rules": ["prep_o_loc"],
+    "l1Trap": "«Расскажи» → opowiedz (rozkazać — «приказать»); «о себе» → o sobie (Miejscownik).",
+    "verified": false
+  },
+  {
+    "id": "contacts-012",
+    "topic": "contacts",
+    "pl": "pozdrów ode mnie mamę",
+    "ru": "передай маме привет от меня",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["pozdrów mamę ode mnie", "przekaż mamie pozdrowienia ode mnie"],
+    "variants": [
+      { "pl": "pozdrów ode mnie rodziców", "ru": "передай родителям привет от меня", "accept": ["pozdrów rodziców ode mnie", "przekaż rodzicom pozdrowienia ode mnie"] },
+      { "pl": "pozdrów ode mnie żonę", "ru": "передай жене привет от меня", "accept": ["pozdrów żonę ode mnie", "przekaż żonie pozdrowienia ode mnie"] }
+    ],
+    "examples": [
+      { "text": "No to cześć, {0}!", "answer": "pozdrów ode mnie mamę", "accept": ["pozdrów mamę ode mnie", "przekaż mamie pozdrowienia ode mnie"], "ru": "Ну пока, передай маме привет от меня!" },
+      { "text": "Jak będziesz w domu, {0}.", "answer": "pozdrów ode mnie mamę", "accept": ["pozdrów mamę ode mnie", "przekaż mamie pozdrowienia ode mnie"], "ru": "Когда будешь дома, передай маме привет от меня." }
+    ],
+    "distractors": [
+      { "text": "pozdrów ode mnie mamie", "kind": "case" },
+      { "text": "przekaż mamie cześć", "kind": "word" },
+      { "text": "pozdrów od mnie mamę", "kind": "other" }
+    ],
+    "pattern": "pozdrowić kogoś (od kogoś); przekazać komuś pozdrowienia",
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Передай маме привет» — Д. п., а pozdrowić требует Biernik: pozdrów mamę; «от меня» — ode mnie.",
+    "verified": false
+  },
+  {
+    "id": "contacts-013",
+    "topic": "contacts",
+    "pl": "przekażę mu",
+    "ru": "я ему передам",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "przekażę jej", "ru": "я ей передам" },
+      { "pl": "przekażę szefowi", "ru": "я передам начальнику" }
+    ],
+    "examples": [
+      { "text": "— Proszę powiedzieć, że dzwoniłem. — Dobrze, {0}.", "answer": "przekażę mu", "ru": "— Скажите, пожалуйста, что я звонил. — Хорошо, я ему передам." },
+      { "text": "{0}, jak tylko wróci.", "answer": "Przekażę mu", "ru": "Я ему передам, как только он вернётся." }
+    ],
+    "distractors": [
+      { "text": "przekażę go", "kind": "case" },
+      { "text": "przekażę jemu", "kind": "order" },
+      { "text": "przekazuję mu", "kind": "aspect" }
+    ],
+    "pattern": "przekazać komuś coś (wiadomość, informację)",
+    "rules": ["verb_dat", "pron_short_long"],
+    "note": "Краткое mu стоит после глагола; jemu — только с ударением («передам именно ему»).",
+    "verified": false
+  },
+  {
+    "id": "contacts-014",
+    "topic": "contacts",
+    "pl": "słyszałem, że",
+    "ru": "я слышал, что",
+    "type": "frame",
+    "level": "B1",
+    "accept": ["słyszałam, że"],
+    "examples": [
+      { "text": "{0} zmieniasz pracę.", "answer": "Słyszałem, że", "accept": ["Słyszałam, że"], "ru": "Я слышал, что ты меняешь работу." },
+      { "text": "{0} Ania wychodzi za mąż.", "answer": "Słyszałem, że", "accept": ["Słyszałam, że"], "ru": "Я слышал, что Аня выходит замуж." }
+    ],
+    "distractors": [
+      { "text": "słyszałem, co", "kind": "word" },
+      { "text": "słuchałem, że", "kind": "word" },
+      { "text": "słyszałem tak, że", "kind": "other" }
+    ],
+    "l1Trap": "«Я слышал, что…» → słyszałem, że (союз że, а не co); słuchać — это «слушать».",
+    "note": "Слышать — słyszeć, слушать — słuchać (+ Dopełniacz).",
+    "verified": false
+  },
+  {
+    "id": "contacts-015",
+    "topic": "contacts",
+    "pl": "podsłuchać rozmowę",
+    "ru": "подслушать разговор",
+    "type": "collocation",
+    "level": "B2",
+    "examples": [
+      { "text": "Przypadkiem {0} sąsiadów.", "answer": "podsłuchałem rozmowę", "accept": ["podsłuchałam rozmowę"], "ru": "Я случайно подслушал разговор соседей." },
+      { "text": "Mów ciszej, ktoś może {0}.", "answer": "podsłuchać naszą rozmowę", "ru": "Говори тише, кто-нибудь может подслушать наш разговор." }
+    ],
+    "distractors": [
+      { "text": "podsłuchać rozmową", "kind": "case" },
+      { "text": "podsłuchać za rozmową", "kind": "prep" },
+      { "text": "posłuchać rozmowę", "kind": "word" }
+    ],
+    "pattern": "podsłuchać coś / kogoś",
+    "rules": ["direct_object_acc"],
+    "note": "Подслушивать (процесс) — podsłuchiwać. Posłuchać — «послушать» (+ Dopełniacz).",
+    "verified": false
+  },
+  {
+    "id": "contacts-016",
+    "topic": "contacts",
+    "pl": "słabo cię słyszę",
+    "ru": "тебя плохо слышно",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["słabo cię słychać", "źle cię słyszę"],
+    "variants": [
+      { "pl": "w ogóle cię nie słyszę", "ru": "тебя совсем не слышно", "accept": ["w ogóle cię nie słychać", "nic cię nie słyszę"] },
+      { "pl": "dobrze cię słyszę", "ru": "тебя хорошо слышно", "accept": ["dobrze cię słychać"] }
+    ],
+    "examples": [
+      { "text": "Halo? {0}, przerywa.", "answer": "Słabo cię słyszę", "accept": ["Słabo cię słychać", "Źle cię słyszę"], "ru": "Алло? Тебя плохо слышно, прерывается." },
+      { "text": "{0}, możesz mówić głośniej?", "answer": "Słabo cię słyszę", "accept": ["Słabo cię słychać", "Źle cię słyszę"], "ru": "Тебя плохо слышно, можешь говорить громче?" }
+    ],
+    "distractors": [
+      { "text": "słabo ci słyszę", "kind": "case" },
+      { "text": "słabo ciebie słyszę", "kind": "order" },
+      { "text": "słabo cię słucham", "kind": "word" }
+    ],
+    "rules": ["direct_object_acc", "pron_short_long"],
+    "l1Trap": "«Тебя плохо слышно» → słabo cię słyszę или słabo cię słychać (cię — Biernik).",
+    "verified": false
+  },
+  {
+    "id": "contacts-017",
+    "topic": "contacts",
+    "pl": "rozłączyło nas",
+    "ru": "нас разъединило",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["rozłączyliśmy się"],
+    "examples": [
+      { "text": "Przepraszam, {0}. Na czym skończyliśmy?", "answer": "rozłączyło nas", "accept": ["rozłączyliśmy się"], "ru": "Извини, нас разъединило. На чём мы остановились?" },
+      { "text": "W tunelu {0}.", "answer": "rozłączyło nas", "accept": ["rozłączyliśmy się"], "ru": "В туннеле нас разъединило." }
+    ],
+    "distractors": [
+      { "text": "rozłączyło nam", "kind": "case" },
+      { "text": "rozdzieliło nas", "kind": "word" },
+      { "text": "rozłączyło się nas", "kind": "other" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Нас разъединило» → rozłączyło nas: безлично, nas — Biernik (rozdzielić — «разлучить, разделить»).",
+    "verified": false
+  },
+  {
+    "id": "contacts-018",
+    "topic": "contacts",
+    "pl": "straciłem z nim kontakt",
+    "ru": "я потерял с ним связь",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["straciłam z nim kontakt", "straciłem kontakt z nim", "straciłam kontakt z nim"],
+    "variants": [
+      { "pl": "straciłem z nią kontakt", "ru": "я потерял с ней связь", "accept": ["straciłam z nią kontakt", "straciłem kontakt z nią", "straciłam kontakt z nią"] },
+      { "pl": "straciliśmy ze sobą kontakt", "ru": "мы потеряли связь друг с другом", "accept": ["straciliśmy kontakt", "straciłyśmy ze sobą kontakt"] }
+    ],
+    "examples": [
+      { "text": "Po studiach {0}.", "answer": "straciłem z nim kontakt", "accept": ["straciłam z nim kontakt", "straciłem kontakt z nim", "straciłam kontakt z nim"], "ru": "После учёбы я потерял с ним связь." },
+      { "text": "Szkoda, że {0}.", "answer": "straciłeś z nim kontakt", "accept": ["straciłaś z nim kontakt", "straciłeś kontakt z nim", "straciłaś kontakt z nim"], "ru": "Жаль, что ты потерял с ним связь." }
+    ],
+    "distractors": [
+      { "text": "straciłem z nim związek", "kind": "word" },
+      { "text": "zgubiłem z nim kontakt", "kind": "word" },
+      { "text": "straciłem z jego kontakt", "kind": "case" }
+    ],
+    "pattern": "mieć / stracić z kimś kontakt",
+    "rules": ["prep_z_instr", "pron_after_prep"],
+    "l1Trap": "«Связь» с человеком → kontakt (związek — «отношения, союз»); «потерять» — stracić, не zgubić.",
+    "verified": false
+  },
+  {
+    "id": "contacts-019",
+    "topic": "contacts",
+    "pl": "rozmawiać przez telefon",
+    "ru": "говорить по телефону",
+    "type": "collocation",
+    "level": "A2",
+    "examples": [
+      { "text": "Nie lubię {0}.", "answer": "rozmawiać przez telefon", "ru": "Я не люблю говорить по телефону." },
+      { "text": "Mama ciągle {0}.", "answer": "rozmawia przez telefon", "ru": "Мама постоянно говорит по телефону." }
+    ],
+    "distractors": [
+      { "text": "rozmawiać po telefonie", "kind": "prep" },
+      { "text": "rozmawiać na telefonie", "kind": "prep" },
+      { "text": "rozmawiać telefonem", "kind": "case" }
+    ],
+    "rules": ["prep_acc"],
+    "l1Trap": "«По телефону» → przez telefon (przez + Biernik), а не po telefonie.",
+    "verified": false
+  },
+  {
+    "id": "contacts-020",
+    "topic": "contacts",
+    "pl": "zdzwonimy się",
+    "ru": "созвонимся",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "Muszę lecieć, {0} wieczorem!", "answer": "zdzwonimy się", "ru": "Мне пора бежать, созвонимся вечером!" },
+      { "text": "To {0} w przyszłym tygodniu.", "answer": "zdzwonimy się", "ru": "Тогда созвонимся на следующей неделе." }
+    ],
+    "distractors": [
+      { "text": "zadzwonimy się", "kind": "word" },
+      { "text": "przezwonimy się", "kind": "word" },
+      { "text": "zdzwonimy", "kind": "other" }
+    ],
+    "l1Trap": "«Созвонимся» → zdzwonimy się (приставка z-, обязательно się), а не zadzwonimy się.",
+    "note": "Разговорное. Похожее: zgadamy się — «спишемся / договоримся».",
+    "verified": false
+  },
+  {
+    "id": "contacts-021",
+    "topic": "contacts",
+    "pl": "dostałem od niego wiadomość",
+    "ru": "я получил от него сообщение",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["dostałam od niego wiadomość", "dostałem wiadomość od niego", "dostałam wiadomość od niego", "otrzymałem od niego wiadomość", "otrzymałam od niego wiadomość"],
+    "variants": [
+      { "pl": "dostałem od niej maila", "ru": "я получил от неё письмо", "accept": ["dostałam od niej maila", "dostałem maila od niej", "dostałam maila od niej", "dostałem od niej e-maila"] },
+      { "pl": "dostałem wiadomość od szefa", "ru": "я получил сообщение от начальника", "accept": ["dostałam wiadomość od szefa", "dostałem od szefa wiadomość", "dostałam od szefa wiadomość"] }
+    ],
+    "examples": [
+      { "text": "Wczoraj wieczorem {0}.", "answer": "dostałem od niego wiadomość", "accept": ["dostałam od niego wiadomość", "dostałem wiadomość od niego", "dostałam wiadomość od niego"], "ru": "Вчера вечером я получил от него сообщение." },
+      { "text": "Czy {0}?", "answer": "dostałeś od niego wiadomość", "accept": ["dostałaś od niego wiadomość", "dostałeś wiadomość od niego", "dostałaś wiadomość od niego"], "ru": "Ты получил от него сообщение?" }
+    ],
+    "distractors": [
+      { "text": "dostałem od jego wiadomość", "kind": "case" },
+      { "text": "dostałem z niego wiadomość", "kind": "prep" },
+      { "text": "dostałem u niego wiadomość", "kind": "prep" }
+    ],
+    "pattern": "dostać coś od kogoś",
+    "rules": ["prep_gen", "pron_after_prep"],
+    "l1Trap": "«От него» → od niego: после предлога — n-форма.",
+    "verified": false
+  },
+  {
+    "id": "contacts-022",
+    "topic": "contacts",
+    "pl": "zadzwoń pod ten numer",
+    "ru": "позвони по этому номеру",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["zadzwoń na ten numer"],
+    "variants": [
+      { "pl": "zadzwoń pod numer alarmowy", "ru": "позвони по номеру экстренной службы", "accept": ["zadzwoń na numer alarmowy"] },
+      { "pl": "zadzwoń pod numer 112", "ru": "позвони по номеру 112", "accept": ["zadzwoń na numer 112"] }
+    ],
+    "examples": [
+      { "text": "W razie problemów {0}.", "answer": "zadzwoń pod ten numer", "accept": ["zadzwoń na ten numer"], "ru": "В случае проблем позвони по этому номеру." },
+      { "text": "Proszę {0} po godzinie 16.", "answer": "zadzwonić pod ten numer", "accept": ["zadzwonić na ten numer"], "ru": "Пожалуйста, позвоните по этому номеру после 16 часов." }
+    ],
+    "distractors": [
+      { "text": "zadzwoń po tym numerze", "kind": "prep" },
+      { "text": "zadzwoń pod tym numerem", "kind": "case" },
+      { "text": "zadzwoń do tego numeru", "kind": "prep" }
+    ],
+    "pattern": "dzwonić pod numer (разг. na numer)",
+    "l1Trap": "«Позвони по номеру» → zadzwoń pod ten numer (pod + Biernik), а не po. Pod tym numerem (Narzędnik) — «по этому номеру» в смысле «где»: pod tym numerem nikt nie odbiera.",
+    "verified": false
+  }
+]
