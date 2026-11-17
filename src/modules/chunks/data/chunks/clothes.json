@@ -6,6 +6,11 @@
     "ru": "на размер меньше",
     "type": "collocation",
     "level": "B1",
+    "variants": [
+      { "pl": "o rozmiar większy", "ru": "на размер больше" },
+      { "pl": "o numer mniejsze", "ru": "на номер меньше (об обуви)" },
+      { "pl": "o dwa rozmiary większy", "ru": "на два размера больше" }
+    ],
     "examples": [
       { "text": "Poproszę te same buty, ale {0}.", "answer": "o rozmiar mniejsze", "ru": "Мне те же ботинки, но на размер меньше." },
       { "text": "Ta sukienka jest za duża. Czy macie {0}?", "answer": "o rozmiar mniejszą", "ru": "Это платье слишком большое. У вас есть на размер меньше?" }
@@ -49,6 +54,10 @@
     "type": "phrase",
     "level": "B1",
     "accept": ["buty mnie uwierają", "buty mnie piją"],
+    "variants": [
+      { "pl": "spodnie mnie cisną w pasie", "ru": "брюки жмут в поясе", "accept": ["spodnie mnie uwierają w pasie"] },
+      { "pl": "marynarka mnie ciśnie w ramionach", "ru": "пиджак жмёт в плечах", "accept": ["marynarka mnie uwiera w ramionach"] }
+    ],
     "examples": [
       { "text": "Nie mogę dalej iść, {0}.", "answer": "buty mnie cisną", "accept": ["buty mnie uwierają", "buty mnie piją"], "ru": "Я не могу идти дальше, ботинки жмут." },
       { "text": "Te nowe buty {0} w palcach.", "answer": "mnie cisną", "accept": ["mnie uwierają", "mnie piją"], "ru": "Эти новые ботинки жмут мне в пальцах." }
@@ -72,6 +81,10 @@
     "type": "collocation",
     "level": "B1",
     "accept": ["za duży na mnie", "dla mnie za duży", "za duży dla mnie"],
+    "variants": [
+      { "pl": "na mnie za mały", "ru": "мне мал", "accept": ["za mały na mnie", "dla mnie za mały", "za mały dla mnie"] },
+      { "pl": "na mnie za długi", "ru": "мне слишком длинный", "accept": ["za długi na mnie", "dla mnie za długi", "za długi dla mnie"] }
+    ],
     "examples": [
       { "text": "Ten sweter jest {0}.", "answer": "na mnie za duży", "accept": ["za duży na mnie", "dla mnie za duży", "za duży dla mnie"], "ru": "Этот свитер мне велик." },
       { "text": "Te spodnie są {0}.", "answer": "na mnie za duże", "accept": ["za duże na mnie", "dla mnie za duże", "za duże dla mnie"], "ru": "Эти брюки мне велики." },
@@ -94,6 +107,10 @@
     "type": "collocation",
     "level": "B1",
     "accept": ["coś bardziej luźnego"],
+    "variants": [
+      { "pl": "coś cieplejszego", "ru": "что-нибудь потеплее" },
+      { "pl": "coś tańszego", "ru": "что-нибудь подешевле" }
+    ],
     "examples": [
       { "text": "Masz {0}? Ta koszulka jest za ciasna.", "answer": "coś luźniejszego", "accept": ["coś bardziej luźnego"], "ru": "У тебя есть что-нибудь посвободнее? Эта футболка слишком тесная." },
       { "text": "Szukam {0} na lato.", "answer": "czegoś luźniejszego", "accept": ["czegoś bardziej luźnego"], "ru": "Я ищу что-нибудь посвободнее на лето." }
@@ -114,6 +131,10 @@
     "ru": "хорошо на тебе сидит",
     "type": "phrase",
     "level": "B1",
+    "variants": [
+      { "pl": "dobrze na nim leży", "ru": "хорошо на нём сидит" },
+      { "pl": "źle na mnie leży", "ru": "плохо на мне сидит" }
+    ],
     "examples": [
       { "text": "Ta marynarka {0}.", "answer": "dobrze na tobie leży", "ru": "Этот пиджак хорошо на тебе сидит." },
       { "text": "Weź tę sukienkę, {0}!", "answer": "dobrze na tobie leży", "ru": "Бери это платье, оно хорошо на тебе сидит!" },
@@ -135,6 +156,10 @@
     "ru": "подходит к этим брюкам",
     "type": "collocation",
     "level": "B1",
+    "variants": [
+      { "pl": "pasuje do tej sukienki", "ru": "подходит к этому платью" },
+      { "pl": "pasuje do tych butów", "ru": "подходит к этим ботинкам" }
+    ],
     "examples": [
       { "text": "Ta koszula {0}.", "answer": "pasuje do tych spodni", "ru": "Эта рубашка подходит к этим брюкам." },
       { "text": "Czy ten pasek {0}?", "answer": "pasuje do tych spodni", "ru": "Этот ремень подходит к этим брюкам?" }
@@ -158,6 +183,10 @@
     "type": "phrase",
     "level": "B2",
     "accept": ["w tym kolorze ci do twarzy", "jest ci do twarzy w tym kolorze", "ten kolor jest ci do twarzy"],
+    "variants": [
+      { "pl": "do twarzy ci w tej sukience", "ru": "тебе идёт это платье", "accept": ["w tej sukience ci do twarzy", "jest ci do twarzy w tej sukience"] },
+      { "pl": "do twarzy ci w okularach", "ru": "тебе идут очки", "accept": ["w okularach ci do twarzy", "jest ci do twarzy w okularach"] }
+    ],
     "examples": [
       { "text": "{0}, wyglądasz świetnie.", "answer": "Do twarzy ci w tym kolorze", "accept": ["W tym kolorze ci do twarzy", "Jest ci do twarzy w tym kolorze", "Ten kolor jest ci do twarzy"], "ru": "Тебе идёт этот цвет, отлично выглядишь." },
       { "text": "Bardzo {0}.", "answer": "ci do twarzy w tym kolorze", "accept": ["ci w tym kolorze do twarzy"], "ru": "Тебе очень идёт этот цвет." }
@@ -180,6 +209,10 @@
     "type": "polyword",
     "level": "B1",
     "accept": ["w kratę"],
+    "variants": [
+      { "pl": "w paski", "ru": "в полоску" },
+      { "pl": "w kropki", "ru": "в горошек", "accept": ["w groszki"] }
+    ],
     "examples": [
       { "text": "Szukam koszuli {0}.", "answer": "w kratkę", "accept": ["w kratę"], "ru": "Я ищу рубашку в клетку." },
       { "text": "Kupiłam spódnicę {0}.", "answer": "w kratkę", "accept": ["w kratę"], "ru": "Я купила юбку в клетку." }
@@ -201,6 +234,10 @@
     "type": "phrase",
     "level": "B1",
     "accept": ["nie mogę sobie na to pozwolić"],
+    "variants": [
+      { "pl": "nie stać mnie na taką kurtkę", "ru": "я не могу себе позволить такую куртку", "accept": ["nie mogę sobie pozwolić na taką kurtkę", "nie mogę sobie na taką kurtkę pozwolić"] },
+      { "pl": "nie stać mnie na nowy samochód", "ru": "я не могу себе позволить новую машину", "accept": ["nie mogę sobie pozwolić na nowy samochód", "nie mogę sobie na nowy samochód pozwolić"] }
+    ],
     "examples": [
       { "text": "Piękny płaszcz, ale {0}.", "answer": "nie stać mnie na to", "accept": ["nie stać mnie na niego", "nie mogę sobie na to pozwolić"], "ru": "Красивое пальто, но я не могу себе его позволить." },
       { "text": "{0}, to za drogie.", "answer": "Nie stać mnie na to", "accept": ["Nie mogę sobie na to pozwolić"], "ru": "Я не могу себе это позволить, это слишком дорого." }

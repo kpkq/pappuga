@@ -7,6 +7,10 @@
     "type": "phrase",
     "level": "B1",
     "accept": ["mam dość tego", "mam tego dosyć", "mam dosyć tego"],
+    "variants": [
+      { "pl": "mam dość tej pracy", "ru": "мне надоела эта работа", "accept": ["mam dosyć tej pracy"] },
+      { "pl": "mam dość deszczu", "ru": "мне надоел дождь", "accept": ["mam dosyć deszczu"] }
+    ],
     "examples": [
       { "text": "{0}, wychodzę!", "answer": "Mam tego dość", "accept": ["Mam dość tego", "Mam tego dosyć", "Mam dosyć tego"], "ru": "С меня хватит, я ухожу!" },
       { "text": "Szczerze mówiąc, {0}.", "answer": "mam tego dość", "accept": ["mam dość tego", "mam tego dosyć", "mam dosyć tego"], "ru": "Честно говоря, мне это надоело." }
@@ -28,6 +32,10 @@
     "ru": "не могу дождаться",
     "type": "frame",
     "level": "B1",
+    "variants": [
+      { "pl": "nie mogę się doczekać wakacji", "ru": "не могу дождаться каникул" },
+      { "pl": "nie mogę się doczekać weekendu", "ru": "жду не дождусь выходных" }
+    ],
     "examples": [
       { "text": "{0} wakacji!", "answer": "Nie mogę się doczekać", "ru": "Не могу дождаться каникул!" },
       { "text": "Dzieci {0} świąt.", "answer": "nie mogą się doczekać", "ru": "Дети не могут дождаться праздников." }
@@ -189,6 +197,10 @@
     "ru": "у меня на это нет терпения",
     "type": "phrase",
     "level": "B1",
+    "variants": [
+      { "pl": "nie mam do niego cierpliwości", "ru": "у меня на него нет терпения" },
+      { "pl": "nie mam cierpliwości do papierkowej roboty", "ru": "у меня нет терпения к бумажной волоките" }
+    ],
     "examples": [
       { "text": "Robić na drutach? {0}.", "answer": "Nie mam do tego cierpliwości", "ru": "Вязать? У меня на это нет терпения." },
       {
@@ -241,6 +253,10 @@
     "ru": "жду не дождусь отпуска (радуюсь предстоящему)",
     "type": "collocation",
     "level": "B2",
+    "variants": [
+      { "pl": "cieszę się na wakacje", "ru": "радуюсь предстоящим каникулам" },
+      { "pl": "cieszę się na święta", "ru": "радуюсь предстоящим праздникам" }
+    ],
     "examples": [
       { "text": "Już {0} w Grecji.", "answer": "cieszę się na urlop", "ru": "Я уже предвкушаю отпуск в Греции." },
       { "text": "Wszyscy {0}.", "answer": "cieszymy się na urlop", "ru": "Мы все радуемся предстоящему отпуску." }
@@ -306,6 +322,10 @@
     "type": "phrase",
     "level": "B2",
     "accept": ["głupio mi się zrobiło"],
+    "variants": [
+      { "pl": "zrobiło mi się zimno", "ru": "мне стало холодно", "accept": ["zimno mi się zrobiło"] },
+      { "pl": "zrobiło mi się słabo", "ru": "мне стало дурно", "accept": ["słabo mi się zrobiło"] }
+    ],
     "examples": [
       { "text": "Kiedy zobaczyłem jej minę, {0}.", "answer": "zrobiło mi się głupio", "accept": ["Głupio mi się zrobiło"], "ru": "Когда я увидел её лицо, мне стало неловко." },
       { "text": "{0}, że zapomniałem o jej urodzinach.", "answer": "Zrobiło mi się głupio", "accept": ["Głupio mi się zrobiło"], "ru": "Мне стало неловко, что я забыл о её дне рождения." }

@@ -44,6 +44,10 @@
     "ru": "быть в отпуске",
     "type": "collocation",
     "level": "A2",
+    "variants": [
+      { "pl": "być na zwolnieniu lekarskim", "ru": "быть на больничном", "accept": ["być na zwolnieniu"] },
+      { "pl": "być na urlopie macierzyńskim", "ru": "быть в декрете" }
+    ],
     "examples": [
       { "text": "Szef {0} do piątku.", "answer": "jest na urlopie", "ru": "Начальник в отпуске до пятницы." },
       {
@@ -109,6 +113,10 @@
     "type": "collocation",
     "level": "B1",
     "accept": ["odpisać na mail", "odpowiedzieć na maila", "odpowiedzieć na mail"],
+    "variants": [
+      { "pl": "odpisać na wiadomość", "ru": "ответить на сообщение", "accept": ["odpowiedzieć na wiadomość"] },
+      { "pl": "odpisać na ogłoszenie", "ru": "ответить на объявление", "accept": ["odpowiedzieć na ogłoszenie"] }
+    ],
     "examples": [
       {
         "text": "Nie zdążyłem jeszcze {0} od szefa.",
@@ -163,6 +171,10 @@
   {
     "id": "work-008", "topic": "work", "pl": "brać udział w spotkaniu", "ru": "участвовать во встрече",
     "type": "collocation", "level": "B1",
+    "variants": [
+      { "pl": "brać udział w konferencji", "ru": "участвовать в конференции" },
+      { "pl": "brać udział w szkoleniu", "ru": "участвовать в тренинге" }
+    ],
     "examples": [
       { "text": "Jutro {0} z zarządem.", "answer": "biorę udział w spotkaniu", "ru": "Завтра я участвую во встрече с правлением." },
       { "text": "Niestety nie mogę {0}, bo jestem chory.", "answer": "wziąć udziału w spotkaniu", "ru": "К сожалению, я не могу участвовать во встрече, потому что болен." }
@@ -196,6 +208,10 @@
   {
     "id": "work-010", "topic": "work", "pl": "dotrzymać terminu", "ru": "уложиться в срок",
     "type": "collocation", "level": "B2",
+    "variants": [
+      { "pl": "dotrzymać słowa", "ru": "сдержать слово" },
+      { "pl": "dotrzymać obietnicy", "ru": "сдержать обещание" }
+    ],
     "examples": [
       { "text": "Nie wiem, czy {0}.", "answer": "dotrzymamy terminu", "ru": "Не знаю, уложимся ли мы в срок." },
       { "text": "Firma nie {0} i zapłaciła karę.", "answer": "dotrzymała terminu", "ru": "Фирма не уложилась в срок и заплатила штраф." }
@@ -262,6 +278,10 @@
     "id": "work-015", "topic": "work", "pl": "jestem odpowiedzialny za", "ru": "я отвечаю за",
     "type": "frame", "level": "B1",
     "accept": ["jestem odpowiedzialna za"],
+    "variants": [
+      { "pl": "jestem odpowiedzialny za ten projekt", "ru": "я отвечаю за этот проект", "accept": ["jestem odpowiedzialna za ten projekt"] },
+      { "pl": "jestem odpowiedzialny za kontakt z klientami", "ru": "я отвечаю за общение с клиентами", "accept": ["jestem odpowiedzialna za kontakt z klientami"] }
+    ],
     "examples": [
       { "text": "W firmie {0} marketing.", "answer": "jestem odpowiedzialny za", "accept": ["jestem odpowiedzialna za", "odpowiadam za"], "ru": "В фирме я отвечаю за маркетинг." },
       { "text": "Kto {0} ten projekt?", "answer": "jest odpowiedzialny za", "accept": ["odpowiada za"], "ru": "Кто отвечает за этот проект?" }

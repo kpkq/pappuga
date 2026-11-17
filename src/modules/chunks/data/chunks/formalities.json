@@ -33,6 +33,10 @@
     "ru": "записаться на приём",
     "type": "collocation",
     "level": "B1",
+    "variants": [
+      { "pl": "umówić się na rozmowę kwalifikacyjną", "ru": "договориться о собеседовании" },
+      { "pl": "umówić się na spotkanie", "ru": "договориться о встрече" }
+    ],
     "examples": [
       { "text": "W tym urzędzie trzeba {0} przez internet.", "answer": "umówić się na wizytę", "ru": "В этом ведомстве нужно записываться на приём через интернет." },
       { "text": "{0} na przyszły wtorek.", "answer": "Umówiłam się na wizytę", "accept": ["Umówiłem się na wizytę"], "ru": "Я записалась на приём на следующий вторник." }
@@ -74,6 +78,9 @@
     "ru": "заполнить заявление печатными буквами",
     "type": "collocation",
     "level": "B1",
+    "variants": [
+      { "pl": "wypełnić formularz drukowanymi literami", "ru": "заполнить бланк печатными буквами" }
+    ],
     "examples": [
       { "text": "Proszę {0}.", "answer": "wypełnić wniosek drukowanymi literami", "ru": "Пожалуйста, заполните заявление печатными буквами." },
       { "text": "{0}, ale i tak się pomyliłem.", "answer": "Wypełniłem wniosek drukowanymi literami", "ru": "Я заполнил заявление печатными буквами, но всё равно ошибся." }
@@ -94,6 +101,10 @@
     "ru": "мне не хватает одного документа",
     "type": "phrase",
     "level": "B1",
+    "variants": [
+      { "pl": "brakuje mi jednego podpisu", "ru": "мне не хватает одной подписи" },
+      { "pl": "brakuje mi zaświadczenia o zarobkach", "ru": "мне не хватает справки о доходах" }
+    ],
     "examples": [
       { "text": "Okazało się, że {0}.", "answer": "brakuje mi jednego dokumentu", "ru": "Оказалось, что мне не хватает одного документа." },
       { "text": "{0} — zaświadczenia o zarobkach.", "answer": "Brakuje mi jednego dokumentu", "ru": "Мне не хватает одного документа — справки о доходах." }
@@ -176,6 +187,9 @@
     "ru": "обжаловать решение",
     "type": "collocation",
     "level": "B2",
+    "variants": [
+      { "pl": "odwołać się od wyroku", "ru": "обжаловать приговор" }
+    ],
     "examples": [
       { "text": "Masz czternaście dni, żeby {0}.", "answer": "odwołać się od decyzji", "ru": "У тебя четырнадцать дней, чтобы обжаловать решение." },
       { "text": "{0} wojewody.", "answer": "Odwołałem się od decyzji", "accept": ["Odwołałam się od decyzji"], "ru": "Я обжаловал решение воеводы." }
@@ -197,6 +211,10 @@
     "ru": "уладить дело в ведомстве",
     "type": "collocation",
     "level": "B1",
+    "variants": [
+      { "pl": "załatwić formalności w urzędzie", "ru": "уладить формальности в ведомстве" },
+      { "pl": "załatwić sprawę w banku", "ru": "уладить дело в банке" }
+    ],
     "examples": [
       { "text": "Jutro rano muszę {0}.", "answer": "załatwić sprawę w urzędzie", "ru": "Завтра утром мне нужно уладить дело в ведомстве." },
       { "text": "Wreszcie {0}!", "answer": "załatwiłam sprawę w urzędzie", "accept": ["załatwiłem sprawę w urzędzie"], "ru": "Наконец-то я уладила дело в ведомстве!" }
@@ -217,6 +235,9 @@
     "ru": "оформить временную регистрацию (прописку)",
     "type": "collocation",
     "level": "B2",
+    "variants": [
+      { "pl": "zameldować się na pobyt stały", "ru": "оформить постоянную регистрацию (прописку)" }
+    ],
     "examples": [
       { "text": "Po przeprowadzce trzeba {0}.", "answer": "zameldować się na pobyt czasowy", "ru": "После переезда нужно оформить временную регистрацию." },
       { "text": "{0} w urzędzie dzielnicy.", "answer": "Zameldowałem się na pobyt czasowy", "accept": ["Zameldowałam się na pobyt czasowy"], "ru": "Я оформил временную регистрацию в районной управе." }
@@ -237,6 +258,9 @@
     "ru": "продлить трудовой договор",
     "type": "collocation",
     "level": "B1",
+    "variants": [
+      { "pl": "przedłużyć umowę najmu", "ru": "продлить договор аренды" }
+    ],
     "examples": [
       { "text": "Firma chce {0} o rok.", "answer": "przedłużyć umowę o pracę", "ru": "Фирма хочет продлить трудовой договор на год." },
       { "text": "W styczniu {0}.", "answer": "przedłużyłem umowę o pracę", "accept": ["przedłużyłam umowę o pracę"], "ru": "В январе я продлил трудовой договор." }
@@ -257,6 +281,10 @@
     "ru": "я имею право на…",
     "type": "frame",
     "level": "B2",
+    "variants": [
+      { "pl": "przysługuje mi prawo do urlopu", "ru": "я имею право на отпуск" },
+      { "pl": "przysługuje mi prawo do odwołania", "ru": "я имею право на обжалование" }
+    ],
     "examples": [
       { "text": "{0} bezpłatnej pomocy prawnej.", "answer": "Przysługuje mi prawo do", "ru": "Я имею право на бесплатную юридическую помощь." },
       { "text": "Nie wiem, czy {0} zasiłku.", "answer": "przysługuje mi prawo do", "ru": "Не знаю, положено ли мне пособие." }

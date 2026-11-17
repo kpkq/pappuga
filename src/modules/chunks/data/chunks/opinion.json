@@ -187,6 +187,10 @@
     "type": "frame",
     "level": "B1",
     "accept": ["jeżeli chodzi o"],
+    "variants": [
+      { "pl": "jeśli chodzi o pracę", "ru": "что касается работы", "accept": ["jeżeli chodzi o pracę"] },
+      { "pl": "jeśli chodzi o mnie", "ru": "что касается меня", "accept": ["jeżeli chodzi o mnie"] }
+    ],
     "examples": [
       { "text": "{0} pieniądze, nie ma problemu.", "answer": "Jeśli chodzi o", "accept": ["Jeżeli chodzi o"], "ru": "Что касается денег, проблем нет." },
       { "text": "{0} mnie, mogę zacząć od jutra.", "answer": "Jeśli chodzi o", "accept": ["Jeżeli chodzi o"], "ru": "Что касается меня, я могу начать с завтрашнего дня." }

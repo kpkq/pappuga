@@ -6,6 +6,10 @@
     "ru": "спасибо тебе за помощь",
     "type": "phrase",
     "level": "B1",
+    "variants": [
+      { "pl": "dziękuję ci za prezent", "ru": "спасибо тебе за подарок" },
+      { "pl": "dziękuję panu za cierpliwość", "ru": "спасибо вам за терпение", "accept": ["dziękuję pani za cierpliwość"] }
+    ],
     "examples": [
       { "text": "{0}, bez ciebie bym nie dał rady.", "answer": "Dziękuję ci za pomoc", "ru": "Спасибо тебе за помощь, без тебя я бы не справился." },
       { "text": "{0} przy przeprowadzce.", "answer": "Dziękujemy wam za pomoc", "ru": "Спасибо вам за помощь с переездом." },
@@ -28,6 +32,10 @@
     "ru": "слушать музыку",
     "type": "collocation",
     "level": "B1",
+    "variants": [
+      { "pl": "słuchać radia", "ru": "слушать радио" },
+      { "pl": "słuchać podcastów", "ru": "слушать подкасты" }
+    ],
     "examples": [
       { "text": "Lubię {0} w samochodzie.", "answer": "słuchać muzyki", "ru": "Я люблю слушать музыку в машине." },
       { "text": "{0}, kiedy biegam.", "answer": "Słucham muzyki", "ru": "Я слушаю музыку, когда бегаю." }
@@ -49,6 +57,10 @@
     "ru": "учить польский",
     "type": "collocation",
     "level": "B1",
+    "variants": [
+      { "pl": "uczyć się angielskiego", "ru": "учить английский" },
+      { "pl": "uczyć się matematyki", "ru": "учить математику" }
+    ],
     "examples": [
       { "text": "Od roku {0}.", "answer": "uczę się polskiego", "ru": "Я учу польский уже год." },
       { "text": "Dlaczego {0}?", "answer": "uczysz się polskiego", "ru": "Почему ты учишь польский?" }
@@ -70,6 +82,10 @@
     "ru": "пользоваться телефоном",
     "type": "collocation",
     "level": "B1",
+    "variants": [
+      { "pl": "używać komputera", "ru": "пользоваться компьютером" },
+      { "pl": "używać słownika", "ru": "пользоваться словарём" }
+    ],
     "examples": [
       { "text": "Proszę nie {0} podczas jazdy.", "answer": "używać telefonu", "accept": ["korzystać z telefonu"], "ru": "Пожалуйста, не пользуйтесь телефоном за рулём." },
       { "text": "W weekendy rzadko {0}.", "answer": "używam telefonu", "accept": ["korzystam z telefonu"], "ru": "По выходным я редко пользуюсь телефоном." }
@@ -93,6 +109,10 @@
     "type": "phrase",
     "level": "B1",
     "accept": ["potrzebna mi pomoc"],
+    "variants": [
+      { "pl": "potrzebuję czasu", "ru": "мне нужно время", "accept": ["potrzebny mi czas"] },
+      { "pl": "potrzebuję twojej rady", "ru": "мне нужен твой совет", "accept": ["potrzebna mi twoja rada"] }
+    ],
     "examples": [
       { "text": "{0}, możesz przyjść?", "answer": "Potrzebuję pomocy", "accept": ["Potrzebna mi pomoc"], "ru": "Мне нужна помощь, можешь прийти?" },
       { "text": "Czy pan {0}?", "answer": "potrzebuje pomocy", "ru": "Вам нужна помощь?" }
@@ -114,6 +134,10 @@
     "ru": "ждать автобус",
     "type": "collocation",
     "level": "B1",
+    "variants": [
+      { "pl": "czekać na pociąg", "ru": "ждать поезд" },
+      { "pl": "czekać na odpowiedź", "ru": "ждать ответа" }
+    ],
     "examples": [
       { "text": "Od pół godziny {0}.", "answer": "czekam na autobus", "ru": "Я жду автобус уже полчаса." },
       { "text": "Ludzie {0} na przystanku.", "answer": "czekają na autobus", "ru": "Люди ждут автобус на остановке." }
@@ -135,6 +159,10 @@
     "ru": "я за тебя волнуюсь",
     "type": "phrase",
     "level": "B1",
+    "variants": [
+      { "pl": "martwię się o mamę", "ru": "я волнуюсь за маму" },
+      { "pl": "martwię się o egzamin", "ru": "я волнуюсь из-за экзамена" }
+    ],
     "examples": [
       { "text": "{0}, zadzwoń, jak dojedziesz.", "answer": "Martwię się o ciebie", "ru": "Я за тебя волнуюсь, позвони, когда доедешь." },
       { "text": "Mama ciągle {0}.", "answer": "martwi się o ciebie", "ru": "Мама постоянно за тебя переживает." }
@@ -157,6 +185,10 @@
     "type": "collocation",
     "level": "B1",
     "accept": ["spytać o drogę"],
+    "variants": [
+      { "pl": "zapytać o cenę", "ru": "спросить цену", "accept": ["spytać o cenę"] },
+      { "pl": "zapytać o godzinę", "ru": "спросить, который час", "accept": ["spytać o godzinę"] }
+    ],
     "examples": [
       { "text": "Zgubiliśmy się, musimy kogoś {0}.", "answer": "zapytać o drogę", "accept": ["spytać o drogę"], "ru": "Мы заблудились, надо у кого-нибудь спросить дорогу." },
       { "text": "Turysta {0} do dworca.", "answer": "zapytał o drogę", "accept": ["spytał o drogę"], "ru": "Турист спросил дорогу к вокзалу." }
@@ -178,6 +210,10 @@
     "ru": "я тебе позвоню",
     "type": "phrase",
     "level": "B1",
+    "variants": [
+      { "pl": "zadzwonię do mamy", "ru": "я позвоню маме" },
+      { "pl": "zadzwonię do lekarza", "ru": "я позвоню врачу" }
+    ],
     "examples": [
       { "text": "{0} wieczorem.", "answer": "Zadzwonię do ciebie", "ru": "Я тебе позвоню вечером." },
       { "text": "{0}, jak tylko wyląduję.", "answer": "Zadzwonię do ciebie", "ru": "Я тебе позвоню, как только приземлюсь." }
@@ -200,6 +236,10 @@
     "ru": "я скучаю по тебе",
     "type": "phrase",
     "level": "B1",
+    "variants": [
+      { "pl": "tęsknię za domem", "ru": "я скучаю по дому" },
+      { "pl": "tęsknię za rodziną", "ru": "я скучаю по семье" }
+    ],
     "examples": [
       { "text": "Wracaj szybko, {0}.", "answer": "tęsknię za tobą", "ru": "Возвращайся скорее, я скучаю по тебе." },
       { "text": "Pies {0}, kiedy cię nie ma.", "answer": "tęskni za tobą", "ru": "Собака скучает по тебе, когда тебя нет." }
@@ -220,6 +260,10 @@
     "ru": "мне это важно",
     "type": "phrase",
     "level": "B2",
+    "variants": [
+      { "pl": "zależy mi na tobie", "ru": "ты мне небезразличен" },
+      { "pl": "zależy mi na tej pracy", "ru": "мне важна эта работа" }
+    ],
     "examples": [
       { "text": "{0}, żeby skończyć projekt w terminie.", "answer": "Zależy mi na tym", "ru": "Мне важно закончить проект в срок." },
       { "text": "Wiem, że {0}, więc się postaram.", "answer": "ci na tym zależy", "ru": "Я знаю, что тебе это важно, поэтому постараюсь." }
@@ -240,6 +284,10 @@
     "ru": "присмотреться к делу, рассмотреть вопрос",
     "type": "collocation",
     "level": "B2",
+    "variants": [
+      { "pl": "przyjrzeć się problemowi", "ru": "разобраться в проблеме" },
+      { "pl": "przyjrzeć się umowie", "ru": "внимательно изучить договор" }
+    ],
     "examples": [
       { "text": "Musimy {0} jeszcze raz.", "answer": "przyjrzeć się sprawie", "ru": "Нам нужно ещё раз присмотреться к делу." },
       { "text": "Komisja {0} w przyszłym tygodniu.", "answer": "przyjrzy się sprawie", "ru": "Комиссия рассмотрит вопрос на следующей неделе." }
@@ -261,6 +309,10 @@
     "ru": "поздравляю тебя с повышением",
     "type": "phrase",
     "level": "B1",
+    "variants": [
+      { "pl": "gratuluję ci nowej pracy", "ru": "поздравляю тебя с новой работой" },
+      { "pl": "gratuluję wam ślubu", "ru": "поздравляю вас со свадьбой" }
+    ],
     "examples": [
       { "text": "{0}! Zasłużyłeś.", "answer": "Gratuluję ci awansu", "ru": "Поздравляю тебя с повышением! Ты заслужил." },
       { "text": "Szczerze {0}, pani Ewo.", "answer": "gratuluję pani awansu", "ru": "Искренне поздравляю вас с повышением, пани Эва." }
@@ -282,6 +334,10 @@
     "ru": "привыкнуть к климату",
     "type": "collocation",
     "level": "B1",
+    "variants": [
+      { "pl": "przyzwyczaić się do nowej pracy", "ru": "привыкнуть к новой работе" },
+      { "pl": "przyzwyczaić się do polskiego jedzenia", "ru": "привыкнуть к польской еде" }
+    ],
     "examples": [
       { "text": "Trudno mi {0}.", "answer": "przyzwyczaić się do klimatu", "ru": "Мне трудно привыкнуть к климату." },
       { "text": "W końcu {0}.", "answer": "przyzwyczaiłem się do klimatu", "accept": ["przyzwyczaiłam się do klimatu"], "ru": "В конце концов я привык к климату." }
@@ -303,6 +359,10 @@
     "ru": "влюбиться в Краков",
     "type": "collocation",
     "level": "B1",
+    "variants": [
+      { "pl": "zakochać się w Polsce", "ru": "влюбиться в Польшу" },
+      { "pl": "zakochać się w sąsiadce", "ru": "влюбиться в соседку" }
+    ],
     "examples": [
       { "text": "Przyjechałem na tydzień i {0}.", "answer": "zakochałem się w Krakowie", "accept": ["zakochałam się w Krakowie"], "ru": "Я приехал на неделю и влюбился в Краков." },
       { "text": "Prawie każdy turysta {0}.", "answer": "zakochuje się w Krakowie", "ru": "Почти каждый турист влюбляется в Краков." }
