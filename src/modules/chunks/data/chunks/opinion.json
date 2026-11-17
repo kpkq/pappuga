@@ -66,42 +66,36 @@
   {
     "id": "opinion-004",
     "topic": "opinion",
-    "pl": "zgadzam się z tobą",
-    "ru": "я с тобой согласен",
+    "pl": "zgadzam się z tobą w stu procentach",
+    "ru": "я согласен с тобой на все сто",
     "type": "phrase",
     "level": "B1",
     "examples": [
-      { "text": "Całkowicie {0}.", "answer": "zgadzam się z tobą", "ru": "Я полностью с тобой согласен." },
-      { "text": "W tej kwestii nie {0}.", "answer": "zgadzam się z tobą", "ru": "В этом вопросе я с тобой не согласен." },
-      { "text": "Tu {0}, panie dyrektorze.", "answer": "zgadzam się z panem", "ru": "Тут я с вами согласен, господин директор." }
+      {
+        "text": "{0} — to świetny pomysł.",
+        "answer": "Zgadzam się z tobą w stu procentach",
+        "ru": "Я согласен с тобой на все сто — это отличная идея."
+      },
+      {
+        "text": "Nie {0}, ale coś w tym jest.",
+        "answer": "zgadzam się z tobą w stu procentach",
+        "ru": "Я не во всём с тобой согласен, но что-то в этом есть."
+      },
+      {
+        "text": "{0}, panie dyrektorze.",
+        "answer": "Zgadzam się z panem w stu procentach",
+        "ru": "Я полностью с вами согласен, господин директор."
+      }
     ],
     "distractors": [
-      { "text": "zgadzam się tobie", "kind": "prep" },
-      { "text": "zgadzam się z ciebie", "kind": "case" },
-      { "text": "zgadzam z tobą", "kind": "other" }
+      { "text": "jestem zgodny z tobą w stu procentach", "kind": "word" },
+      { "text": "zgadzam się z tobą w sto procentach", "kind": "case" },
+      { "text": "zgadzam się z tobą o sto procent", "kind": "prep" }
     ],
-    "pattern": "zgadzać się z kimś / z czymś; zgadzać się na coś",
+    "pattern": "zgadzać się z kimś (w czymś); zgadzać się na coś",
     "rules": ["prep_z_instr"],
+    "l1Trap": "«Я согласен» — не jestem zgodny, а глагол zgadzam się z + Narzędnik; «на все сто» — w stu procentach (w + Miejscownik).",
     "note": "Согласиться с мнением — z kimś; согласиться на предложение — na coś.",
-    "verified": false
-  },
-  {
-    "id": "opinion-005",
-    "topic": "opinion",
-    "pl": "z jednej strony",
-    "ru": "с одной стороны",
-    "type": "polyword",
-    "level": "B1",
-    "examples": [
-      { "text": "{0} to drogie, z drugiej strony bardzo wygodne.", "answer": "Z jednej strony", "ru": "С одной стороны, это дорого, с другой — очень удобно." },
-      { "text": "{0} chcę wyjechać, z drugiej szkoda mi rodziny.", "answer": "Z jednej strony", "ru": "С одной стороны, я хочу уехать, с другой — жаль семью." }
-    ],
-    "distractors": [
-      { "text": "od jednej strony", "kind": "prep" },
-      { "text": "z jedną stroną", "kind": "case" },
-      { "text": "z jednego boku", "kind": "word" }
-    ],
-    "note": "Пара — z drugiej strony («с другой стороны»).",
     "verified": false
   },
   {
@@ -121,50 +115,6 @@
       { "text": "nie da ukryć się, że", "kind": "order" }
     ],
     "note": "Nie da się + инфинитив — «невозможно»: nie da się tego zrobić.",
-    "verified": false
-  },
-  {
-    "id": "opinion-007",
-    "topic": "opinion",
-    "pl": "jestem przekonany, że",
-    "ru": "я убеждён, что",
-    "type": "frame",
-    "level": "B1",
-    "accept": ["jestem przekonana, że", "jestem przekonany o tym, że", "jestem przekonana o tym, że"],
-    "examples": [
-      { "text": "{0} to się uda.", "answer": "Jestem przekonany, że", "accept": ["Jestem przekonana, że", "Jestem przekonany o tym, że", "Jestem przekonana o tym, że"], "ru": "Я убеждён, что это получится." },
-      { "text": "Szef {0} projekt się opóźni.", "answer": "jest przekonany, że", "accept": ["jest przekonany o tym, że"], "ru": "Начальник убеждён, что проект задержится." }
-    ],
-    "distractors": [
-      { "text": "jestem przekonany w tym, że", "kind": "prep" },
-      { "text": "jestem przekonanym, że", "kind": "case" },
-      { "text": "jestem przekonywany, że", "kind": "aspect" }
-    ],
-    "pattern": "być przekonanym o czymś",
-    "rules": ["prep_o_loc"],
-    "l1Trap": "По-русски «убеждён в том, что», а по-польски przekonany o czymś: o tym, że… — или просто przekonany, że…",
-    "verified": false,
-    "note": "В инфинитиве — być przekonanym (Narzędnik), а с личной формой — jestem przekonany (Mianownik)."
-  },
-  {
-    "id": "opinion-008",
-    "topic": "opinion",
-    "pl": "to zależy od",
-    "ru": "это зависит от",
-    "type": "frame",
-    "level": "B1",
-    "examples": [
-      { "text": "{0} pogody.", "answer": "To zależy od", "ru": "Это зависит от погоды." },
-      { "text": "Wszystko {0} ciebie.", "answer": "zależy od", "ru": "Всё зависит от тебя." }
-    ],
-    "distractors": [
-      { "text": "to zależy na", "kind": "prep" },
-      { "text": "to zależy z", "kind": "prep" },
-      { "text": "to zależy o", "kind": "prep" }
-    ],
-    "pattern": "zależeć od kogoś / czegoś",
-    "rules": ["prep_gen"],
-    "note": "Не путай с zależy mi na czymś — «мне важно что-то».",
     "verified": false
   },
   {

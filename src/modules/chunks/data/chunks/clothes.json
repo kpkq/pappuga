@@ -1,45 +1,5 @@
 [
   {
-    "id": "clothes-001",
-    "topic": "clothes",
-    "pl": "czy jest w innym kolorze",
-    "ru": "есть ли это в другом цвете?",
-    "type": "phrase",
-    "level": "A2",
-    "accept": ["czy macie w innym kolorze", "czy są w innym kolorze"],
-    "examples": [
-      { "text": "Ta bluzka jest ładna. {0}?", "answer": "Czy jest w innym kolorze", "accept": ["Czy macie ją w innym kolorze"], "ru": "Эта блузка красивая. Есть ли она в другом цвете?" },
-      { "text": "Te buty mi się podobają. {0}?", "answer": "Czy są w innym kolorze", "accept": ["Czy macie je w innym kolorze"], "ru": "Эти ботинки мне нравятся. Есть ли они в другом цвете?" }
-    ],
-    "distractors": [
-      { "text": "czy jest w drugim kolorze", "kind": "word" },
-      { "text": "czy jest w innym kolorem", "kind": "case" },
-      { "text": "czy jest na innym kolorze", "kind": "prep" }
-    ],
-    "l1Trap": "«Другой» в значении «иной» — inny; drugi — это «второй».",
-    "verified": false
-  },
-  {
-    "id": "clothes-002",
-    "topic": "clothes",
-    "pl": "czy jest większy rozmiar",
-    "ru": "есть размер побольше?",
-    "type": "phrase",
-    "level": "A2",
-    "accept": ["czy macie większy rozmiar", "czy jest w większym rozmiarze", "czy jest o rozmiar większy"],
-    "examples": [
-      { "text": "Te spodnie są za małe. {0}?", "answer": "Czy jest większy rozmiar", "accept": ["Czy macie większy rozmiar", "Czy są w większym rozmiarze"], "ru": "Эти брюки слишком маленькие. Есть размер побольше?" },
-      { "text": "{0}? Ta kurtka jest trochę za ciasna.", "answer": "Czy jest większy rozmiar", "accept": ["Czy macie większy rozmiar", "Czy jest w większym rozmiarze"], "ru": "Есть размер побольше? Эта куртка немного тесновата." }
-    ],
-    "distractors": [
-      { "text": "czy jest większy rozmiaru", "kind": "case" },
-      { "text": "czy jest bardziej rozmiar", "kind": "word" },
-      { "text": "czy jest rozmiar więcej", "kind": "word" }
-    ],
-    "note": "Меньше — mniejszy rozmiar.",
-    "verified": false
-  },
-  {
     "id": "clothes-003",
     "topic": "clothes",
     "pl": "o rozmiar mniejszy",
@@ -82,29 +42,6 @@
     "verified": false
   },
   {
-    "id": "clothes-005",
-    "topic": "clothes",
-    "pl": "czy mogę to przymierzyć",
-    "ru": "можно это примерить?",
-    "type": "phrase",
-    "level": "A2",
-    "accept": ["czy mogę przymierzyć", "mogę to przymierzyć", "czy mogę to zmierzyć"],
-    "examples": [
-      { "text": "Ładna kurtka. {0}?", "answer": "Czy mogę to przymierzyć", "accept": ["Czy mogę ją przymierzyć", "Mogę ją przymierzyć", "Czy mogę ją zmierzyć"], "ru": "Красивая куртка. Можно её примерить?" },
-      { "text": "{0}? — Oczywiście, przymierzalnia jest tam.", "answer": "Czy mogę to przymierzyć", "accept": ["Mogę to przymierzyć", "Czy mogę to zmierzyć"], "ru": "Можно это примерить? — Конечно, примерочная вон там." }
-    ],
-    "distractors": [
-      { "text": "czy mogę to wymierzyć", "kind": "word" },
-      { "text": "czy mogę to przymierzać", "kind": "aspect" },
-      { "text": "czy mogę się to przymierzyć", "kind": "other" }
-    ],
-    "pattern": "przymierzyć coś",
-    "rules": ["direct_object_acc"],
-    "l1Trap": "«Примерить» → przymierzyć (разг. также zmierzyć); wymierzyć — «отмерить» или «назначить (наказание)».",
-    "note": "Примерочная — przymierzalnia.",
-    "verified": false
-  },
-  {
     "id": "clothes-006",
     "topic": "clothes",
     "pl": "buty mnie cisną",
@@ -125,27 +62,6 @@
     "rules": ["boli_acc"],
     "l1Trap": "«Ботинки мне жмут» — Д. п., а по-польски Biernik, как в boli mnie: buty mnie cisną.",
     "note": "Разговорно: buty mnie piją.",
-    "verified": false
-  },
-  {
-    "id": "clothes-007",
-    "topic": "clothes",
-    "pl": "za ciasny",
-    "ru": "слишком тесный, жмёт",
-    "type": "collocation",
-    "level": "A2",
-    "accept": ["zbyt ciasny"],
-    "examples": [
-      { "text": "Ta koszula jest {0}.", "answer": "za ciasna", "accept": ["zbyt ciasna"], "ru": "Эта рубашка слишком тесная." },
-      { "text": "Spodnie są {0} w pasie.", "answer": "za ciasne", "accept": ["zbyt ciasne"], "ru": "Брюки жмут в поясе." }
-    ],
-    "distractors": [
-      { "text": "za ścisły", "kind": "word" },
-      { "text": "za tesny", "kind": "word" },
-      { "text": "za ciasno", "kind": "other" }
-    ],
-    "l1Trap": "«Тесный» про одежду → ciasny (облегающий — obcisły); ścisły — прежде всего «точный, строгий».",
-    "note": "Наоборот — za luźny (слишком свободный). Za ciasno — наречие: jest mi za ciasno.",
     "verified": false
   },
   {
@@ -257,68 +173,6 @@
     "verified": false
   },
   {
-    "id": "clothes-013",
-    "topic": "clothes",
-    "pl": "na wyprzedaży",
-    "ru": "на распродаже",
-    "type": "polyword",
-    "level": "A2",
-    "examples": [
-      { "text": "Kupiłam tę kurtkę {0}.", "answer": "na wyprzedaży", "ru": "Я купила эту куртку на распродаже." },
-      { "text": "{0} wszystko jest o połowę tańsze.", "answer": "Na wyprzedaży", "ru": "На распродаже всё в два раза дешевле." }
-    ],
-    "distractors": [
-      { "text": "na wyprzedażu", "kind": "case" },
-      { "text": "w wyprzedaży", "kind": "prep" },
-      { "text": "na rozprzedaży", "kind": "word" }
-    ],
-    "note": "Wyprzedaż — ж. р.: na wyprzedaży. Скидка — zniżka, rabat; «по акции» — na promocji.",
-    "verified": false
-  },
-  {
-    "id": "clothes-014",
-    "topic": "clothes",
-    "pl": "chciałbym to zwrócić",
-    "ru": "я хотел бы это вернуть",
-    "type": "phrase",
-    "level": "B1",
-    "accept": ["chciałabym to zwrócić"],
-    "examples": [
-      { "text": "{0}, mam paragon.", "answer": "Chciałbym to zwrócić", "accept": ["Chciałabym to zwrócić"], "ru": "Я хотел бы это вернуть, у меня есть чек." },
-      { "text": "Kupiłem tę koszulę wczoraj i {0}.", "answer": "chciałbym ją zwrócić", "ru": "Я купил эту рубашку вчера и хотел бы её вернуть." }
-    ],
-    "distractors": [
-      { "text": "chciałbym to wrócić", "kind": "word" },
-      { "text": "chciałbym to zwracać", "kind": "aspect" },
-      { "text": "chciałbym tego zwrócić", "kind": "case" }
-    ],
-    "pattern": "zwrócić coś (do sklepu)",
-    "rules": ["direct_object_acc"],
-    "l1Trap": "«Вернуть вещь» → zwrócić; wrócić — «вернуться» самому.",
-    "verified": false
-  },
-  {
-    "id": "clothes-015",
-    "topic": "clothes",
-    "pl": "wymienić na inny rozmiar",
-    "ru": "обменять на другой размер",
-    "type": "collocation",
-    "level": "B1",
-    "examples": [
-      { "text": "Czy mogę to {0}?", "answer": "wymienić na inny rozmiar", "ru": "Можно обменять это на другой размер?" },
-      { "text": "Bluzka była za mała, więc {0}.", "answer": "wymieniłam ją na inny rozmiar", "accept": ["wymieniłem ją na inny rozmiar"], "ru": "Блузка была мала, поэтому я обменяла её на другой размер." }
-    ],
-    "distractors": [
-      { "text": "obmienić na inny rozmiar", "kind": "word" },
-      { "text": "wymienić na innym rozmiarze", "kind": "case" },
-      { "text": "wymienić w inny rozmiar", "kind": "prep" }
-    ],
-    "pattern": "wymienić coś na coś",
-    "rules": ["verb_na_acc"],
-    "l1Trap": "«Обменять» → wymienić (obmienić не существует); «на что» — na + Biernik.",
-    "verified": false
-  },
-  {
     "id": "clothes-016",
     "topic": "clothes",
     "pl": "w kratkę",
@@ -337,27 +191,6 @@
     ],
     "l1Trap": "«Клетка» (узор) — kratka, а klatka — клетка для птиц. После w — Biernik: w kratkę.",
     "note": "W kratkę — мелкая клетка, w kratę — крупная. Так же: w paski — в полоску, w kropki / w groszki — в горошек.",
-    "verified": false
-  },
-  {
-    "id": "clothes-017",
-    "topic": "clothes",
-    "pl": "z długim rękawem",
-    "ru": "с длинным рукавом",
-    "type": "collocation",
-    "level": "B1",
-    "accept": ["z długimi rękawami"],
-    "examples": [
-      { "text": "Czy macie tę bluzkę {0}?", "answer": "z długim rękawem", "accept": ["z długimi rękawami"], "ru": "У вас есть эта блузка с длинным рукавом?" },
-      { "text": "Na zimę lepsza jest koszula {0}.", "answer": "z długim rękawem", "accept": ["z długimi rękawami"], "ru": "На зиму лучше рубашка с длинным рукавом." }
-    ],
-    "distractors": [
-      { "text": "z długim rękawu", "kind": "case" },
-      { "text": "na długim rękawie", "kind": "prep" },
-      { "text": "z długiem rękawem", "kind": "other" }
-    ],
-    "rules": ["prep_z_instr"],
-    "note": "С коротким рукавом — z krótkim rękawem.",
     "verified": false
   },
   {

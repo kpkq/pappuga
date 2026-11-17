@@ -185,21 +185,32 @@
   {
     "id": "feelings-010",
     "topic": "feelings",
-    "pl": "stracić cierpliwość",
-    "ru": "потерять терпение",
-    "type": "collocation",
-    "level": "B2",
+    "pl": "nie mam do tego cierpliwości",
+    "ru": "у меня на это нет терпения",
+    "type": "phrase",
+    "level": "B1",
     "examples": [
-      { "text": "W końcu {0} i krzyknąłem.", "answer": "straciłem cierpliwość", "ru": "В конце концов я потерял терпение и закричал." },
-      { "text": "Uważaj, szef zaraz {0}.", "answer": "straci cierpliwość", "ru": "Осторожно, начальник сейчас потеряет терпение." }
+      { "text": "Robić na drutach? {0}.", "answer": "Nie mam do tego cierpliwości", "ru": "Вязать? У меня на это нет терпения." },
+      {
+        "text": "Mój mąż {0}, więc to ja wypełniam wszystkie formularze.",
+        "answer": "nie ma do tego cierpliwości",
+        "ru": "У моего мужа на это нет терпения, поэтому все бланки заполняю я."
+      },
+      {
+        "text": "Przepraszam, ale dziś już {0}.",
+        "answer": "nie mam do tego cierpliwości",
+        "ru": "Извините, но сегодня у меня на это уже нет терпения."
+      }
     ],
     "distractors": [
-      { "text": "zgubić cierpliwość", "kind": "word" },
-      { "text": "stracić cierpliwości", "kind": "case" },
-      { "text": "stracić cierpliwością", "kind": "case" }
+      { "text": "nie mam do tego cierpliwość", "kind": "case" },
+      { "text": "nie mam do tego cierpienia", "kind": "word" },
+      { "text": "nie mam dla tego cierpliwości", "kind": "prep" }
     ],
-    "rules": ["direct_object_acc"],
-    "l1Trap": "«Потерять» терпение — stracić, а не zgubić (zgubić — про вещи: zgubić klucze).",
+    "pattern": "mieć cierpliwość do kogoś / do czegoś; nie mieć cierpliwości do…",
+    "rules": ["neg_genitive", "prep_gen"],
+    "l1Trap": "По-русски «терпения на это», а по-польски do + Dopełniacz (do tego); и после nie mam само слово тоже в Dopełniacz: cierpliwości.",
+    "note": "Cierpliwość — терпение, а cierpienie — «страдание». Так же: nie mam do niego cierpliwości — у меня на него нет терпения.",
     "verified": false
   },
   {
@@ -285,26 +296,6 @@
       { "text": "co za lekkość", "kind": "word" }
     ],
     "note": "Co za… + Mianownik: co za dzień!, co za pech!",
-    "verified": false
-  },
-  {
-    "id": "feelings-015",
-    "topic": "feelings",
-    "pl": "to nie twoja wina",
-    "ru": "это не твоя вина",
-    "type": "phrase",
-    "level": "B1",
-    "accept": ["to nie jest twoja wina"],
-    "examples": [
-      { "text": "Nie przepraszaj, {0}.", "answer": "to nie twoja wina", "accept": ["to nie jest twoja wina"], "ru": "Не извиняйся, это не твоя вина." },
-      { "text": "{0}, że pociąg się spóźnił.", "answer": "To nie twoja wina", "accept": ["To nie jest twoja wina"], "ru": "Ты не виноват, что поезд опоздал." }
-    ],
-    "distractors": [
-      { "text": "to nie twojej winy", "kind": "case" },
-      { "text": "to nie twoją winą", "kind": "case" },
-      { "text": "to nie twoje wina", "kind": "other" }
-    ],
-    "rules": ["to_jest_nom"],
     "verified": false
   },
   {

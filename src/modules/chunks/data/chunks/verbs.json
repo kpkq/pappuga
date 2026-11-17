@@ -194,26 +194,6 @@
     "verified": false
   },
   {
-    "id": "verbs-010",
-    "topic": "verbs",
-    "pl": "wyjść za mąż",
-    "ru": "выйти замуж",
-    "type": "collocation",
-    "level": "B1",
-    "examples": [
-      { "text": "Siostra {0} w zeszłym roku.", "answer": "wyszła za mąż", "ru": "Сестра вышла замуж в прошлом году." },
-      { "text": "Kiedy {0}?", "answer": "wychodzisz za mąż", "ru": "Когда ты выходишь замуж?" }
-    ],
-    "distractors": [
-      { "text": "wyjść za męża", "kind": "case" },
-      { "text": "wyjść za mężem", "kind": "case" },
-      { "text": "wyjść zamuż", "kind": "other" }
-    ],
-    "pattern": "wyjść za kogoś (za mąż); ożenić się z kimś",
-    "note": "За кого — wyjść za Marka. Мужчина «женится на» — żeni się z Kasią.",
-    "verified": false
-  },
-  {
     "id": "verbs-011",
     "topic": "verbs",
     "pl": "tęsknię za tobą",

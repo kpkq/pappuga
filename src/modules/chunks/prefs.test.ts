@@ -37,10 +37,10 @@ describe('настройки чанков (этап 13)', () => {
   });
 
   it('квота и лимит новых в день', () => {
-    const errs = chunks.filter((c) => c.topic === 'work').slice(0, 10);
+    const errs = chunks.filter((c) => c.topic === 'formalities').slice(0, 10);
     const states = chunkStates(errs.map((c) => att(c.id, 'cloze', false, T0)), T0);
     const errIds = new Set(errs.map((c) => c.id));
-    const s = { ...DEFAULT_CHUNK_SETTINGS, topics: ['work'], count: 10 };
+    const s = { ...DEFAULT_CHUNK_SETTINGS, topics: ['formalities'], count: 10 };
     const newOf = (opts: BuildOptions) =>
       buildChunkExercises(chunks, s, rng(), states, new Map(), new Set(), opts).filter((e) => !errIds.has(e.chunk.id))
         .length;

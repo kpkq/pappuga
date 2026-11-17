@@ -309,26 +309,5 @@
     ],
     "note": "Так же: w razie potrzeby, w razie problemów. Na razie — совсем другое: «пока».",
     "verified": false
-  },
-  {
-    "id": "formalities-016",
-    "topic": "formalities",
-    "pl": "to mnie nie dotyczy",
-    "ru": "меня это не касается",
-    "type": "phrase",
-    "level": "B1",
-    "accept": ["mnie to nie dotyczy"],
-    "examples": [
-      { "text": "{0} — mam już kartę pobytu.", "answer": "To mnie nie dotyczy", "accept": ["Mnie to nie dotyczy"], "ru": "Меня это не касается — у меня уже есть карта побыту." },
-      { "text": "Myślałam, że {0}, ale się myliłam.", "answer": "to mnie nie dotyczy", "accept": ["mnie to nie dotyczy"], "ru": "Я думала, что меня это не касается, но ошибалась." }
-    ],
-    "distractors": [
-      { "text": "to mi nie dotyczy", "kind": "case" },
-      { "text": "to do mnie nie dotyczy", "kind": "prep" },
-      { "text": "to mnie nie dotyczy się", "kind": "other" }
-    ],
-    "pattern": "dotyczyć kogoś/czegoś",
-    "note": "В анкетах «nie dotyczy» — «неприменимо, не заполняется».",
-    "verified": false
   }
 ]

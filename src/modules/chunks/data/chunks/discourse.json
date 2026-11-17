@@ -155,26 +155,6 @@
     "verified": false
   },
   {
-    "id": "discourse-009",
-    "topic": "discourse",
-    "pl": "zamiast tego",
-    "ru": "вместо этого",
-    "type": "polyword",
-    "level": "B1",
-    "examples": [
-      { "text": "Miałem się uczyć, ale {0} oglądałem serial.", "answer": "zamiast tego", "ru": "Я собирался учиться, но вместо этого смотрел сериал." },
-      { "text": "Nie kupuj kwiatów, {0} kup książkę.", "answer": "zamiast tego", "ru": "Не покупай цветы, вместо этого купи книгу." }
-    ],
-    "distractors": [
-      { "text": "zamiast to", "kind": "case" },
-      { "text": "zamiast tym", "kind": "case" },
-      { "text": "na miejsce tego", "kind": "prep" }
-    ],
-    "pattern": "zamiast czegoś",
-    "rules": ["prep_gen"],
-    "verified": false
-  },
-  {
     "id": "discourse-010",
     "topic": "discourse",
     "pl": "jak się okazało",

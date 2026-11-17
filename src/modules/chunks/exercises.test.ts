@@ -215,11 +215,11 @@ describe('«Повторение»: порядок', () => {
 
 describe('«Умная»: квота новых', () => {
   it('ошибок больше, чем мест, — 5 мест всё равно новым', () => {
-    const work = chunks.filter((c) => c.topic === 'work');
-    const errs = work.slice(0, 10); // в теме 15 фраз: 10 ошибок + 5 новых
+    const formalities = chunks.filter((c) => c.topic === 'formalities');
+    const errs = formalities.slice(0, 10); // в теме 15 фраз: 10 ошибок + 5 новых
     const states = chunkStates(errs.map((c) => att(c.id, 'cloze', false, T0)), T0);
     const errIds = new Set(errs.map((c) => c.id));
-    const s = { ...DEFAULT_CHUNK_SETTINGS, topics: ['work'], count: 10 };
+    const s = { ...DEFAULT_CHUNK_SETTINGS, topics: ['formalities'], count: 10 };
     const exs = buildChunkExercises(chunks, s, rng(), states);
     expect(exs).toHaveLength(10);
     expect(exs.filter((e) => !errIds.has(e.chunk.id))).toHaveLength(5);

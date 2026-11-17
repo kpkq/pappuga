@@ -2,21 +2,39 @@
   {
     "id": "work-001",
     "topic": "work",
-    "pl": "mam spotkanie",
-    "ru": "у меня встреча",
-    "type": "collocation",
-    "level": "A1",
+    "pl": "spotkanie się przeciągnęło",
+    "ru": "встреча затянулась",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["spotkanie się przedłużyło"],
     "examples": [
-      { "text": "O dziesiątej {0} z szefem.", "answer": "mam spotkanie", "ru": "В десять у меня встреча с начальником." },
-      { "text": "Jutro {0} z klientem.", "answer": "mamy spotkanie", "ru": "Завтра у нас встреча с клиентом." }
+      {
+        "text": "Przepraszam za spóźnienie, {0}.",
+        "answer": "spotkanie się przeciągnęło",
+        "accept": ["spotkanie się przedłużyło"],
+        "ru": "Извините за опоздание, встреча затянулась."
+      },
+      {
+        "text": "Wróciłam do domu o ósmej, bo {0}.",
+        "answer": "spotkanie się przeciągnęło",
+        "accept": ["spotkanie się przedłużyło"],
+        "ru": "Я вернулась домой в восемь, потому что встреча затянулась."
+      },
+      {
+        "text": "Jeśli {0}, zadzwonię do ciebie.",
+        "answer": "spotkanie się przeciągnie",
+        "accept": ["spotkanie się przedłuży"],
+        "ru": "Если встреча затянется, я тебе позвоню."
+      }
     ],
     "distractors": [
-      { "text": "mam spotkaniem", "kind": "case" },
-      { "text": "mam na spotkanie", "kind": "prep" },
-      { "text": "mam spotkaniu", "kind": "case" }
+      { "text": "spotkanie się zaciągnęło", "kind": "word" },
+      { "text": "spotkanie przeciągnęło", "kind": "other" },
+      { "text": "spotkanie się przeciągało", "kind": "aspect" }
     ],
-    "rules": ["direct_object_acc"],
-    "l1Trap": "По-русски «у меня встреча», а по-польски через mieć: mam spotkanie.",
+    "pattern": "przeciągnąć się (o godzinę, do wieczora)",
+    "l1Trap": "«Затянуться» о встрече — przeciągnąć się, а не zaciągnąć się (это «затянуться сигаретой» или «завербоваться»); się обязательно.",
+    "note": "Так же: zebranie się przeciągnęło, rozmowa się przeciągnęła. «Затянулась на час» — przeciągnęło się o godzinę.",
     "verified": false
   },
   {
@@ -42,25 +60,6 @@
     ],
     "rules": ["location_loc"],
     "l1Trap": "По-русски «в отпуске», а по-польски na + Miejscownik: na urlopie.",
-    "verified": false
-  },
-  {
-    "id": "work-003",
-    "topic": "work",
-    "pl": "pracować z domu",
-    "ru": "работать из дома",
-    "type": "collocation",
-    "level": "A2",
-    "examples": [
-      { "text": "Dziś {0}.", "answer": "pracuję z domu", "ru": "Сегодня я работаю из дома." },
-      { "text": "W piątki {0}.", "answer": "pracujemy z domu", "ru": "По пятницам мы работаем из дома." }
-    ],
-    "distractors": [
-      { "text": "pracować z domem", "kind": "case" },
-      { "text": "pracować od domu", "kind": "prep" },
-      { "text": "pracować ze domu", "kind": "prep" }
-    ],
-    "rules": ["prep_gen"],
     "verified": false
   },
   {
@@ -105,32 +104,40 @@
   {
     "id": "work-006",
     "topic": "work",
-    "pl": "wysłać maila",
-    "ru": "отправить письмо (e-mail)",
+    "pl": "odpisać na maila",
+    "ru": "ответить на письмо (e-mail)",
     "type": "collocation",
-    "level": "A2",
-    "accept": ["wysłać mail"],
+    "level": "B1",
+    "accept": ["odpisać na mail", "odpowiedzieć na maila", "odpowiedzieć na mail"],
     "examples": [
       {
-        "text": "Zaraz {0} do klienta.",
-        "answer": "wyślę maila",
-        "accept": ["wyślę mail"],
-        "ru": "Сейчас отправлю письмо клиенту."
+        "text": "Nie zdążyłem jeszcze {0} od szefa.",
+        "answer": "odpisać na maila",
+        "accept": ["odpisać na mail", "odpowiedzieć na maila", "odpowiedzieć na mail"],
+        "ru": "Я ещё не успел ответить на письмо начальника."
       },
       {
-        "text": "Czy możesz {0} do szefa?",
-        "answer": "wysłać maila",
-        "accept": ["wysłać mail"],
-        "ru": "Можешь отправить письмо начальнику?"
+        "text": "{0} od razu, jak tylko go przeczytałam.",
+        "answer": "Odpisałam na maila",
+        "accept": ["Odpisałem na maila", "Odpisałam na mail", "Odpisałem na mail"],
+        "ru": "Я ответила на письмо сразу, как только его прочитала."
+      },
+      {
+        "text": "Przepraszam, że tak późno {0}.",
+        "answer": "odpisuję na maila",
+        "accept": ["odpisuję na mail", "odpowiadam na maila", "odpowiadam na mail"],
+        "ru": "Извините, что так поздно отвечаю на письмо."
       }
     ],
     "distractors": [
-      { "text": "wysłać mailowi", "kind": "case" },
-      { "text": "wysłać do maila", "kind": "prep" },
-      { "text": "wysłać mailu", "kind": "case" }
+      { "text": "odpisać maila", "kind": "prep" },
+      { "text": "odpisać na mailu", "kind": "case" },
+      { "text": "odpisać do maila", "kind": "prep" }
     ],
-    "rules": ["direct_object_acc"],
-    "note": "В разговорной речи mail склоняется как одушевлённое: wysłać maila (форма wysłać mail тоже верная).",
+    "pattern": "odpisać / odpowiedzieć na coś (na maila, na wiadomość)",
+    "rules": ["verb_na_acc"],
+    "l1Trap": "По-русски просто «ответить», а о письме поляки чаще говорят odpisać (ответить письменно); после него обязательно na + Biernik.",
+    "note": "Mail в разговорной речи склоняется как одушевлённое: odpisać na maila (na mail тоже верно).",
     "verified": false
   },
   {
@@ -249,23 +256,6 @@
     ],
     "rules": ["prep_po_loc"],
     "note": "Pracować po godzinach — работать сверхурочно.",
-    "verified": false
-  },
-  {
-    "id": "work-014", "topic": "work", "pl": "dostać awans", "ru": "получить повышение",
-    "type": "collocation", "level": "B1",
-    "accept": ["otrzymać awans"],
-    "examples": [
-      { "text": "Ewa {0} w zeszłym miesiącu.", "answer": "dostała awans", "accept": ["otrzymała awans"], "ru": "Эва получила повышение в прошлом месяце." },
-      { "text": "Jeśli {0}, zrobię imprezę.", "answer": "dostanę awans", "accept": ["otrzymam awans"], "ru": "Если я получу повышение, устрою вечеринку." }
-    ],
-    "distractors": [
-      { "text": "dostać awansu", "kind": "case" },
-      { "text": "dostać na awans", "kind": "prep" },
-      { "text": "dostać podwyżkę", "kind": "word" }
-    ],
-    "rules": ["direct_object_acc"],
-    "note": "Awans — повышение в должности; podwyżka — прибавка к зарплате.",
     "verified": false
   },
   {
