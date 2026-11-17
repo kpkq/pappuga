@@ -85,7 +85,8 @@ describe('подбор по статусам', () => {
   });
 
   it('у «Просклоняй» каждая клетка — отдельное задание', () => {
-    const [ex] = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ['decline'], count: 1 });
+    // существительное: lexeme:<лемма>:<число>:<падеж>; у прилагательного — adj:<лемма>:<форма> (adjectives.test.ts)
+    const [ex] = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ['decline'], pos: ['noun'], count: 1 });
     expect(ex.mode === 'decline' && ex.itemId.split(':')).toHaveLength(4);
   });
 });
@@ -95,7 +96,8 @@ describe('несколько режимов', () => {
     // фиксированный генератор: со случайным изредка выпадало всего 3 режима из 6 (кандидатов «Просклоняй» намного больше)
     let seed = 7;
     const rng = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ALL_MODES, count: 30 }, rng);
+    // без прилагательных: их клетки «Просклоняй» ещё сильнее перевешивают остальные режимы
+    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ALL_MODES, pos: ['noun', 'pron'], count: 30 }, rng);
     expect(new Set(exs.map((e) => e.mode)).size).toBeGreaterThanOrEqual(4);
     const items = exs.map((e) => (isSentenceExercise(e) ? `${e.sentence.id}#${e.slotIdx}` : e.itemId));
     expect(new Set(items).size).toBe(items.length);
@@ -122,10 +124,17 @@ describe('фильтр по числу', () => {
       const n = isSentenceExercise(e) ? e.slot.number : e.mode === 'decline' ? e.number : e.pronoun.number;
       expect(n).toBe('pl');
     }
-    const all = countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['decline'] });
-    const sg = countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['decline'], number: 'sg' });
-    const plN = countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['decline'], number: 'pl' });
-    expect(sg + plN).toBe(all);
+    const decl = { ...DEFAULT_SETTINGS, modes: ['decline' as const] };
+    const nouns = { ...decl, pos: ['noun' as const] };
+    expect(countAvailable(bank, { ...nouns, number: 'sg' }) + countAvailable(bank, { ...nouns, number: 'pl' })).toBe(
+      countAvailable(bank, nouns),
+    );
+    // у прилагательных одна форма может быть и ед., и мн. ч. (nowym — П. ед. и Д. мн.): с фильтром числа
+    // склеенная клетка распадается, поэтому ед. + мн. ≥ все
+    const adjs = { ...decl, pos: ['adj' as const] };
+    expect(countAvailable(bank, { ...adjs, number: 'sg' }) + countAvailable(bank, { ...adjs, number: 'pl' })).toBeGreaterThan(
+      countAvailable(bank, adjs),
+    );
   });
 });
 

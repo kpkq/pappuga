@@ -1,13 +1,15 @@
 import type { Attempt } from '../../../core/types';
 import { rulesById } from '../data';
 import { exercisePrompt, isSentenceExercise, type CasesExercise } from '../exercises';
-import { CASE_LABELS, NUMBER_LABELS } from '../labels';
+import { ADJ_COLUMN_LABELS, CASE_LABELS, NUMBER_LABELS } from '../labels';
 import type { Case } from '../types';
 
 /** Что показать в строке ошибки: подпись и было ли исключение. */
 function describe(ex: CasesExercise): { label: string; exception: boolean } {
   if (isSentenceExercise(ex))
     return { label: rulesById.get(ex.slot.rule)?.title ?? ex.slot.rule, exception: ex.slot.exception };
+  if (ex.mode === 'decline' && ex.adjective && ex.column)
+    return { label: `${CASE_LABELS[ex.case].pl}, ${ADJ_COLUMN_LABELS[ex.column].full}`, exception: false };
   if (ex.mode === 'decline')
     return {
       label: `${CASE_LABELS[ex.case].pl}, ${NUMBER_LABELS[ex.number]}`,

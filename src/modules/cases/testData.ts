@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { ContentBank } from './exercises';
-import type { Lexeme, Pronoun, Sentence } from './types';
+import type { Adjective, Lexeme, Pronoun, Sentence } from './types';
 
 const dataDir = join(import.meta.dirname, 'data');
 const read = <T>(p: string) => JSON.parse(readFileSync(p, 'utf8')) as T;
@@ -19,5 +19,6 @@ export function bankForTest(): ContentBank {
     sentences: sentencesForTest(),
     lexemes: read<Lexeme[]>(join(dataDir, 'lexemes.json')),
     pronouns: read<Pronoun[]>(join(dataDir, 'pronouns.json')),
+    adjectives: read<Adjective[]>(join(dataDir, 'adjectives.json')),
   };
 }

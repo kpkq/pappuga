@@ -3,7 +3,7 @@ import type { Attempt } from '../../../core/types';
 import { TypeAnswer } from '../../../ui/TypeAnswer';
 import { gradeDecline } from '../decline';
 import type { DeclineExercise } from '../exercises';
-import { CASE_LABELS, GENDER_LABELS, NUMBER_LABELS } from '../labels';
+import { ADJ_COLUMN_LABELS, CASE_LABELS, GENDER_LABELS, NUMBER_LABELS } from '../labels';
 
 export function Decline({
   ex,
@@ -17,6 +17,21 @@ export function Decline({
   const c = CASE_LABELS[ex.case];
   return (
     <div className="space-y-6">
+      {ex.adjective && ex.column ? (
+        <div className="space-y-1">
+          <p className="text-3xl font-semibold">
+            {ex.adjective.lemma} <span className="font-normal text-slate-500">{ex.lexeme.lemma}</span>
+            <span className="ml-3 text-base font-normal text-slate-500">
+              {ex.adjective.translation} · {ex.lexeme.translation}
+            </span>
+          </p>
+          <p className="text-xl">
+            → <b>{c.pl}</b>, {ADJ_COLUMN_LABELS[ex.column].full}
+            <span className="ml-2 text-base text-slate-500">({c.question})</span>
+          </p>
+          <p className="text-sm text-slate-500">Впиши только прилагательное — существительное показывает род.</p>
+        </div>
+      ) : (
       <div className="space-y-1">
         <p className="text-3xl font-semibold">
           {ex.lexeme.lemma}
@@ -29,6 +44,7 @@ export function Decline({
           <span className="ml-2 text-base text-slate-500">({c.question})</span>
         </p>
       </div>
+      )}
       <TypeAnswer
         disabled={attempt !== null}
         state={attempt ? (attempt.correct ? 'correct' : 'wrong') : undefined}

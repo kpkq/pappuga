@@ -5,6 +5,7 @@ import {
   buildExercises,
   countAvailable,
   DEFAULT_SETTINGS,
+  normalizePos,
   gradeTypeForm,
   type DeclineExercise,
   type PronounExercise,
@@ -139,9 +140,28 @@ describe('buildExercises для новых режимов', () => {
     expect(p.every((e) => e.mode === 'pronouns' && e.frame.includes('___'))).toBe(true);
   });
 
-  it('countAvailable и фильтр «только местоимения»', () => {
-    const pronSlots = countAvailable(bank, { ...DEFAULT_SETTINGS, onlyPronouns: true });
-    expect(pronSlots).toBe(bank.sentences.filter((s) => s.slots[0].pos === 'pron').length);
+  it('countAvailable и фильтр частей речи', () => {
+    const slotsOf = (pos: string[]) => bank.sentences.flatMap((s) => s.slots).filter((sl) => pos.includes(sl.pos)).length;
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pos: ['pron'] })).toBe(slotsOf(['pron']));
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pos: ['noun'] })).toBe(slotsOf(['noun']));
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pos: ['noun', 'pron'] })).toBe(slotsOf(['noun', 'pron']));
+    // ничего не выбрано — все слоты, в том числе числительные
+    expect(countAvailable(bank, DEFAULT_SETTINGS)).toBe(bank.sentences.flatMap((s) => s.slots).length);
     expect(countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['pronouns'] })).toBe(bank.pronouns.length * 9);
+  });
+
+  it('части речи отключают режимы', () => {
+    // «Местоимения» — только если выбраны местоимения (или ничего)
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['pronouns'], pos: ['noun'] })).toBe(0);
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['pronouns'], pos: ['pron', 'adj'] })).toBeGreaterThan(0);
+    // «Просклоняй» — только если выбраны существительные или прилагательные
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['decline'], pos: ['pron'] })).toBe(0);
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['decline'], pos: ['noun'] })).toBeGreaterThan(0);
+  });
+
+  it('normalizePos: все три части речи = ничего не выбрано', () => {
+    expect(normalizePos(['pron', 'noun', 'adj'])).toEqual([]);
+    expect(normalizePos(['pron', 'noun'])).toEqual(['noun', 'pron']);
+    expect(normalizePos(undefined)).toEqual([]);
   });
 });

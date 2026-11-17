@@ -1,10 +1,12 @@
 import {
+  ADJ_COLUMNS,
   CASES,
   FORM_VARIANTS,
   GENDERS,
   NUMBERS,
   POS_LIST,
   TRIGGER_TYPES,
+  type Adjective,
   type Lexeme,
   type Pronoun,
   type Reference,
@@ -145,6 +147,33 @@ export function validateLexemes(lexemes: Lexeme[]): ValidationResult {
         if (!forms || forms.length === 0 || !forms.every(isStr)) errors.push(`${at}: нет формы ${n}/${c}`);
       }
     }
+  });
+  return { errors, warnings: [] };
+}
+
+/** adjectives.json: таблица из Викисловаря целиком, леммы и rank уникальны, И. ед. м. р. = лемма. */
+export function validateAdjectives(adjectives: Adjective[]): ValidationResult {
+  const errors: string[] = [];
+  const seen = new Set<string>();
+  const ranks = new Map<number, string>();
+  adjectives.forEach((a, i) => {
+    const at = `adjective ${a?.lemma ?? `#${i}`}`;
+    if (!isStr(a.lemma)) errors.push(`${at}: нет lemma`);
+    else if (seen.has(a.lemma)) errors.push(`${at}: дубликат`);
+    else seen.add(a.lemma);
+    if (!isStr(a.translation)) errors.push(`${at}: нет translation`);
+    if (a.rank !== undefined) {
+      if (!Number.isInteger(a.rank) || a.rank < 1) errors.push(`${at}: rank должен быть целым ≥ 1`);
+      else if (ranks.has(a.rank)) errors.push(`${at}: rank ${a.rank} уже у «${ranks.get(a.rank)}»`);
+      else ranks.set(a.rank, a.lemma);
+    }
+    for (const col of ADJ_COLUMNS)
+      for (const c of CASES) {
+        const forms = formList(a.forms?.[col]?.[c]);
+        if (!forms || forms.length === 0 || !forms.every(isStr)) errors.push(`${at}: нет формы ${col}/${c}`);
+      }
+    const m = formList(a.forms?.['sg:m-anim']?.M);
+    if (m && isStr(a.lemma) && !m.includes(a.lemma)) errors.push(`${at}: И. ед. м. р. «${m.join(' / ')}» ≠ лемма`);
   });
   return { errors, warnings: [] };
 }

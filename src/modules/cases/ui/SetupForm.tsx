@@ -8,6 +8,7 @@ import {
   type CasesMode,
   isSentenceMode,
   NUMBER_FILTERS,
+  POS_FILTERS,
   TOP_WORDS_FILTERS,
   POOL_CHOICES,
   poolCounts,
@@ -191,6 +192,27 @@ export function SetupForm({
         </div>
       </section>
 
+      {eff.modes.some((m) => m !== 'pronouns') && (
+        <section className="space-y-2">
+          <h2 className="text-sm font-medium text-slate-500">
+            Части речи <span className="font-normal">(ничего не выбрано — все)</span>
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {POS_FILTERS.map((p) => (
+              <button
+                key={p.id}
+                className={chip(settings.pos.includes(p.id))}
+                role="checkbox"
+                aria-checked={settings.pos.includes(p.id)}
+                onClick={() => set({ pos: toggle(settings.pos, p.id) })}
+              >
+                {p.title}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
       {sentenceMode && (
         <details className="group rounded-lg border border-slate-200 bg-white" open={settings.rules.length > 0}>
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">
@@ -246,17 +268,6 @@ export function SetupForm({
               className="size-4 accent-brand-600"
             />
             Только исключения
-          </label>
-        )}
-        {sentenceMode && (
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={settings.onlyPronouns}
-              onChange={(e) => set({ onlyPronouns: e.target.checked })}
-              className="size-4 accent-brand-600"
-            />
-            Только местоимения
           </label>
         )}
         <div className="flex items-center gap-2" role="radiogroup" aria-label="Число">

@@ -133,3 +133,34 @@ export const lexemeForms = (lx: Lexeme, n: GNumber, c: Case): string[] => {
   const v = lx.forms[n]?.[c];
   return v === undefined ? [] : Array.isArray(v) ? v : [v];
 };
+
+/** Столбцы таблицы прилагательного — как в Викисловаре (ед. ч.: м. одуш. = м.-личн., м. неодуш., ж., ср.; мн. ч.: м.-личн., прочие). */
+export const ADJ_COLUMNS = ['sg:m-anim', 'sg:m-inan', 'sg:f', 'sg:n', 'pl:m-pers', 'pl:other'] as const;
+export type AdjColumn = (typeof ADJ_COLUMNS)[number];
+
+/** Прилагательное из adjectives.json — формы только из Викисловаря (scripts/wiktionary-adjectives.ts). */
+export interface Adjective {
+  lemma: string;
+  translation: string;
+  /** Место среди частотных прилагательных; нет — слово из ручного списка */
+  rank?: number;
+  forms: Record<AdjColumn, Record<Case, string | string[]>>;
+}
+
+/** В каком столбце таблицы прилагательного стоит форма для существительного этого рода и числа. */
+export function adjColumn(gender: Gender, n: GNumber): AdjColumn {
+  if (n === 'pl') return gender === 'm-pers' ? 'pl:m-pers' : 'pl:other';
+  if (gender === 'm-pers' || gender === 'm-anim') return 'sg:m-anim';
+  if (gender === 'm-inan') return 'sg:m-inan';
+  return gender === 'f' ? 'sg:f' : 'sg:n';
+}
+
+/** Формы клетки таблицы прилагательного. */
+export const adjColumnForms = (adj: Adjective, col: AdjColumn, c: Case): string[] => {
+  const v = adj.forms[col]?.[c];
+  return v === undefined ? [] : Array.isArray(v) ? v : [v];
+};
+
+/** Формы прилагательного, согласованного с существительным данного рода и числа. */
+export const adjForms = (adj: Adjective, gender: Gender, n: GNumber, c: Case): string[] =>
+  adjColumnForms(adj, adjColumn(gender, n), c);

@@ -2,11 +2,11 @@ import type { AttemptDraft } from '../../core/session/useSession';
 import { DEFAULT_SMART, poolOf, smartNewQuota, type ItemState, type Pool, type SmartOptions } from '../../core/srs';
 import type { Tag } from '../../core/types';
 import { checkTyped, normalize } from './answer';
-import { candidateCells, findCaseOfForm, makeDeclineExercise } from './decline';
+import { candidateAdjGroups, candidateCells, findCaseOfForm, makeAdjDeclineExercise, makeDeclineExercise } from './decline';
 import { itemKey, skillOfMode } from './progress';
 import { candidatePronounPrompts, makePronounExercise } from './pronounExercises';
 import { slotTags } from './tags';
-import type { Case, Distractor, FormVariant, GNumber, Lexeme, Pronoun, Sentence, Slot } from './types';
+import type { AdjColumn, Adjective, Case, Distractor, FormVariant, GNumber, Lexeme, Pos, Pronoun, Sentence, Slot } from './types';
 
 /** Режимы на основе предложений */
 export type SentenceMode = 'choose-form' | 'choose-case' | 'type-form' | 'find-error';
@@ -37,7 +37,7 @@ export const POOL_CHOICES: { id: PoolChoice; title: string; hint: string }[] = [
 
 /**
  * Фильтры сужают набор: если выбраны правила — участвуют только режимы с предложениями;
- * «Только исключения» — без местоимений; «Только местоимения» — без «Просклоняй».
+ * «Только исключения» — без местоимений; части речи — см. modeAllowed.
  */
 export interface SessionSettings {
   /** Выбранные режимы — подход собирается из всех выбранных вперемешку */
@@ -47,7 +47,8 @@ export interface SessionSettings {
   cases: Case[]; // пусто = все
   rules: string[]; // пусто = все
   onlyExceptions: boolean;
-  onlyPronouns: boolean;
+  /** Части речи (слоты предложений, слова «Просклоняй»); пусто = все, включая числительные */
+  pos: PosFilter[];
   /** Число: только ед., только мн. или все */
   number: NumberFilter;
   /** Закрепление в две фазы: сначала «Выбери форму», потом «Впиши форму» для тех же предложений */
@@ -63,6 +64,22 @@ export const TOP_WORDS_FILTERS: { id: number; title: string }[] = [
   { id: 0, title: 'Все' },
 ];
 
+/** Части речи в фильтре подхода (числительные — только когда не выбрано ничего). */
+export type PosFilter = Extract<Pos, 'noun' | 'adj' | 'pron'>;
+export const POS_FILTERS: { id: PosFilter; title: string }[] = [
+  { id: 'noun', title: 'Существительные' },
+  { id: 'adj', title: 'Прилагательные' },
+  { id: 'pron', title: 'Местоимения' },
+];
+/** Выбраны все части речи — то же, что «ничего не выбрано». */
+export const normalizePos = (pos: readonly PosFilter[] | undefined): PosFilter[] =>
+  !pos || POS_FILTERS.every((p) => pos.includes(p.id)) ? [] : POS_FILTERS.map((p) => p.id).filter((id) => pos.includes(id));
+/** Входит ли часть речи в фильтр (пустой фильтр или все три — всё, включая числительные). */
+export const posAllowed = (pos: readonly PosFilter[] | undefined, p: Pos) => {
+  const n = normalizePos(pos);
+  return !n.length || (n as readonly Pos[]).includes(p);
+};
+
 export type NumberFilter = 'all' | GNumber;
 export const NUMBER_FILTERS: { id: NumberFilter; title: string }[] = [
   { id: 'all', title: 'Все' },
@@ -77,7 +94,7 @@ export const DEFAULT_SETTINGS: SessionSettings = {
   cases: [],
   rules: [],
   onlyExceptions: false,
-  onlyPronouns: false,
+  pos: [],
   number: 'all',
   twoPhase: false,
   topWords: 0,
@@ -91,6 +108,8 @@ export interface ContentBank {
   sentences: Sentence[];
   lexemes: Lexeme[];
   pronouns: Pronoun[];
+  /** Нет — «Просклоняй» без прилагательных (старые тесты, сохранённые подходы) */
+  adjectives?: Adjective[];
 }
 
 export interface FormOption {
@@ -127,7 +146,12 @@ export interface DeclineExercise {
   mode: 'decline';
   key: string;
   itemId: string;
+  /** Существительное; у задания на прилагательное — существительное-якорь, по которому виден род */
   lexeme: Lexeme;
+  /** Задание на прилагательное: склоняется оно, а не lexeme */
+  adjective?: Adjective;
+  /** Столбец таблицы прилагательного (род и число) */
+  column?: AdjColumn;
   case: Case;
   number: GNumber;
   accepted: string[];
@@ -167,7 +191,7 @@ const newKey = (base: string, rng: Rng) => `${base}#${Math.floor(rng() * 1e9)}`;
 /** Все слоты предложений, подходящие под фильтры. */
 export function candidateSlots(
   sentences: Sentence[],
-  s: Pick<SessionSettings, 'cases' | 'rules' | 'onlyExceptions'> & { onlyPronouns?: boolean; number?: NumberFilter },
+  s: Pick<SessionSettings, 'cases' | 'rules' | 'onlyExceptions'> & { pos?: PosFilter[]; number?: NumberFilter },
 ) {
   const out: { sentence: Sentence; slotIdx: number }[] = [];
   for (const sentence of sentences) {
@@ -176,7 +200,7 @@ export function candidateSlots(
       if (s.number && s.number !== 'all' && slot.number !== s.number) return;
       if (s.rules.length && !s.rules.includes(slot.rule)) return;
       if (s.onlyExceptions && !slot.exception) return;
-      if (s.onlyPronouns && slot.pos !== 'pron') return;
+      if (!posAllowed(s.pos, slot.pos)) return;
       out.push({ sentence, slotIdx });
     });
   }
@@ -227,7 +251,8 @@ interface Candidate {
 function modeAllowed(mode: CasesMode, s: SessionSettings): boolean {
   if (s.rules.length && !isSentenceMode(mode)) return false;
   if (s.onlyExceptions && mode === 'pronouns') return false;
-  if (s.onlyPronouns && mode === 'decline') return false;
+  if (mode === 'pronouns' && !posAllowed(s.pos, 'pron')) return false;
+  if (mode === 'decline' && !posAllowed(s.pos, 'noun') && !posAllowed(s.pos, 'adj')) return false;
   return true;
 }
 
@@ -243,10 +268,14 @@ function candidates(bank: ContentBank, settings: SessionSettings): Candidate[] {
     if (!modeAllowed(mode, settings)) continue;
     const skill = skillOfMode(mode);
     if (mode === 'decline') {
-      for (const c of candidateCells(bank.lexemes, settings)) {
-        const itemId = `lexeme:${c.lexeme.lemma}:${c.number}:${c.case}`;
-        add(itemKey(skill, itemId), itemId, (rng) => makeDeclineExercise(c, newKey(itemId, rng)));
-      }
+      if (posAllowed(settings.pos, 'noun'))
+        for (const c of candidateCells(bank.lexemes, settings)) {
+          const itemId = `lexeme:${c.lexeme.lemma}:${c.number}:${c.case}`;
+          add(itemKey(skill, itemId), itemId, (rng) => makeDeclineExercise(c, newKey(itemId, rng)));
+        }
+      if (posAllowed(settings.pos, 'adj'))
+        for (const g of candidateAdjGroups(bank.adjectives ?? [], settings))
+          add(itemKey(skill, g.itemId), g.itemId, (rng) => makeAdjDeclineExercise(g, bank.lexemes, rng, newKey(g.itemId, rng)));
     } else if (mode === 'pronouns') {
       for (const p of candidatePronounPrompts(bank.pronouns, settings)) {
         const ex = makePronounExercise(p, '');
@@ -480,5 +509,6 @@ export function exercisePrompt(ex: CasesExercise): string {
   if (isSentenceExercise(ex))
     return ex.sentence.text.replace(/\{(\d+)\}/g, (_, i) => ex.sentence.slots[Number(i)]?.answer ?? '');
   if (ex.mode === 'pronouns') return `${ex.frame.replace('___', `(${ex.pronoun.lemma})`)}`;
+  if (ex.adjective) return `${ex.adjective.lemma} (${ex.lexeme.lemma})`;
   return `${ex.lexeme.lemma}`;
 }

@@ -10,7 +10,7 @@ import {
   type SmartOptions,
 } from '../../core/srs';
 import type { Attempt } from '../../core/types';
-import { ALL_MODES, type CasesMode } from './exercises';
+import { ALL_MODES, POS_FILTERS, type CasesMode, type PosFilter } from './exercises';
 import { attemptKey } from './progress';
 
 export { COUNT_CHOICES, nearestCount } from '../../core/prefs';
@@ -25,6 +25,8 @@ export interface CasesPrefs {
   knownAfterDays: number;
   /** Режимы, которые видны в форме подхода */
   visibleModes: CasesMode[];
+  /** Части речи, отмеченные при открытии формы подхода (все три = без фильтра) */
+  defaultPos: PosFilter[];
 }
 
 export const INTERVAL_PRESETS = [
@@ -40,10 +42,13 @@ export const DEFAULT_CASES_PREFS: CasesPrefs = {
   intervals: INTERVAL_DAYS,
   knownAfterDays: KNOWN_AFTER_DAYS,
   visibleModes: ALL_MODES,
+  defaultPos: POS_FILTERS.map((p) => p.id),
 };
 
 export const casesPrefs = prefsStore<CasesPrefs>('plapp.cases.prefs', DEFAULT_CASES_PREFS, (p) => {
   const modes = ALL_MODES.filter((m) => p.visibleModes.includes(m));
+  // в старых настройках поля нет — значит все части речи
+  const pos = POS_FILTERS.map((x) => x.id).filter((id) => (p.defaultPos ?? []).includes(id));
   return {
     newQuota: clampInt(p.newQuota, 0, 10, SMART_NEW_QUOTA),
     newPerDay: clampInt(p.newPerDay, 0, 500, 0),
@@ -51,6 +56,7 @@ export const casesPrefs = prefsStore<CasesPrefs>('plapp.cases.prefs', DEFAULT_CA
     intervals: sanitizeIntervals(p.intervals, INTERVAL_DAYS),
     knownAfterDays: clampInt(p.knownAfterDays, 2, 5, KNOWN_AFTER_DAYS),
     visibleModes: modes.length ? modes : ALL_MODES,
+    defaultPos: pos.length ? pos : DEFAULT_CASES_PREFS.defaultPos,
   };
 });
 

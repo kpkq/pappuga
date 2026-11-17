@@ -1,4 +1,4 @@
-import type { Case, FormVariant, Gender, GNumber, Pos, TriggerType } from './types';
+import type { AdjColumn, Case, FormVariant, Gender, GNumber, Pos, TriggerType } from './types';
 
 export const VARIANT_LABELS: Record<FormVariant, string> = {
   short: 'краткая форма',
@@ -42,4 +42,14 @@ export const TRIGGER_LABELS: Record<TriggerType, string> = {
   quantity: 'слово количества',
   construction: 'конструкция',
   none: 'без триггера',
+};
+
+/** Столбцы таблицы прилагательного: короткая подпись (шапка) и полная (подсказка). */
+export const ADJ_COLUMN_LABELS: Record<AdjColumn, { short: string; full: string }> = {
+  'sg:m-anim': { short: 'м. одуш.', full: 'ед. ч., м. р. одушевлённый (и лично-мужской)' },
+  'sg:m-inan': { short: 'м. неодуш.', full: 'ед. ч., м. р. неодушевлённый' },
+  'sg:f': { short: 'ж.', full: 'ед. ч., ж. р.' },
+  'sg:n': { short: 'ср.', full: 'ед. ч., ср. р.' },
+  'pl:m-pers': { short: 'м.-личн.', full: 'мн. ч., лично-мужской (о мужчинах и смешанных группах)' },
+  'pl:other': { short: 'прочие', full: 'мн. ч., все остальные (женщины, животные, вещи)' },
 };

@@ -1,9 +1,10 @@
 // Проверка контента модулей «Падежи» и «Чанки»: npm run validate
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Lexeme, Pronoun, Reference, Rule, Sentence } from '../src/modules/cases/types';
+import type { Adjective, Lexeme, Pronoun, Reference, Rule, Sentence } from '../src/modules/cases/types';
 import {
   coverageReport,
+  validateAdjectives,
   validateLexemes,
   validatePronouns,
   validateReference,
@@ -18,6 +19,7 @@ const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) 
 
 const rules = readJson<Rule[]>(join(dataDir, 'rules.json'));
 const lexemes = readJson<Lexeme[]>(join(dataDir, 'lexemes.json'));
+const adjectives = readJson<Adjective[]>(join(dataDir, 'adjectives.json'));
 const pronouns = readJson<Pronoun[]>(join(dataDir, 'pronouns.json'));
 const reference = readJson<Reference>(join(dataDir, 'reference.json'));
 const sentDir = join(dataDir, 'sentences');
@@ -36,6 +38,7 @@ const results = [
   validateRules(rules),
   validateSentences(sentences, rules),
   validateLexemes(lexemes),
+  validateAdjectives(adjectives),
   validatePronouns(pronouns),
   validateReference(reference),
   validateTopics(topics),
@@ -47,7 +50,7 @@ const warnings = results.flatMap((r) => r.warnings);
 console.log(`Правил: ${rules.length}`);
 console.log(coverageReport(sentences));
 console.log(
-  `Лексем для склонения: ${lexemes.length} (исключений: ${lexemes.filter((l) => l.exception).length}), местоимений: ${pronouns.length}`,
+  `Лексем для склонения: ${lexemes.length} (исключений: ${lexemes.filter((l) => l.exception).length}), местоимений: ${pronouns.length}, прилагательных: ${adjectives.length} (в топе: ${adjectives.filter((a) => a.rank).length})`,
 );
 console.log(chunksReport(chunks, topics));
 if (warnings.length) console.log(`\nПредупреждений: ${warnings.length} (непроверенные предложения и чанки)`);

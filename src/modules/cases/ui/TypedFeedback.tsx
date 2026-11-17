@@ -1,9 +1,10 @@
 import type { Attempt } from '../../../core/types';
 import { rulesById } from '../data';
 import type { DeclineExercise, PronounExercise } from '../exercises';
-import { CASE_LABELS, NUMBER_LABELS } from '../labels';
-import type { Case } from '../types';
-import { LexemeTable, PronounTable } from './ParadigmTable';
+import { isAdjAgreementError } from '../decline';
+import { ADJ_COLUMN_LABELS, CASE_LABELS, NUMBER_LABELS } from '../labels';
+import { lexemeForms, type Case } from '../types';
+import { AdjectiveTable, LexemeTable, PronounTable } from './ParadigmTable';
 import { ReferenceLink } from './ReferenceLink';
 
 /** Обратная связь для режимов с вводом: «Просклоняй» и «Местоимения». */
@@ -17,12 +18,15 @@ export function TypedFeedback({
   onNext: () => void;
 }) {
   const caseName = (c: Case) => `${CASE_LABELS[c].pl} (${CASE_LABELS[c].ru.toLowerCase()})`;
-  const exception = ex.mode === 'decline' && ex.lexeme.exception ? ex.lexeme.exceptionNote : undefined;
+  const adj = ex.mode === 'decline' ? ex.adjective : undefined;
+  const exception = ex.mode === 'decline' && !adj && ex.lexeme.exception ? ex.lexeme.exceptionNote : undefined;
   const given = attempt.givenCategory as Case | undefined;
 
   let wrongNote: string | null = null;
   if (!attempt.correct) {
     if (attempt.diacriticOnly) wrongNote = 'Почти верно — проверь польские буквы (ą, ę, ó, ł…).';
+    else if (ex.mode === 'decline' && adj && ex.column && isAdjAgreementError(adj, attempt.given ?? '', ex.column, ex.case))
+      wrongNote = `«${attempt.given}» — падеж верный, но не тот род или число: прилагательное согласуется с «${ex.lexeme.lemma}».`;
     else if (given && given === ex.case && ex.mode === 'pronouns')
       wrongNote =
         ex.context === 'prep'
@@ -60,9 +64,15 @@ export function TypedFeedback({
         <span className="text-slate-500">
           {' '}
           — {caseName(ex.case)}
-          {ex.mode === 'decline' && `, ${NUMBER_LABELS[ex.number]}`}
+          {ex.mode === 'decline' && (ex.column ? `, ${ADJ_COLUMN_LABELS[ex.column].full}` : `, ${NUMBER_LABELS[ex.number]}`)}
         </span>
       </p>
+      {ex.mode === 'decline' && adj && (
+        <p className="text-sm">
+          <span className="text-slate-500">Вместе: </span>
+          {ex.accepted[0]} {lexemeForms(ex.lexeme, ex.number, ex.case)[0]}
+        </p>
+      )}
 
       {exception && <p className="rounded-lg bg-violet-100 p-3 text-sm text-violet-900">{exception}</p>}
 
@@ -74,14 +84,20 @@ export function TypedFeedback({
       )}
 
       <div className="overflow-x-auto rounded-lg bg-white/70 p-2">
-        {ex.mode === 'decline' ? (
+        {ex.mode === 'decline' && adj && ex.column ? (
+          <AdjectiveTable adjective={adj} active={{ case: ex.case, column: ex.column }} />
+        ) : ex.mode === 'decline' ? (
           <LexemeTable lexeme={ex.lexeme} active={{ case: ex.case, number: ex.number }} />
         ) : (
           <PronounTable pronoun={ex.pronoun} active={{ case: ex.case, context: ex.context }} />
         )}
       </div>
 
-      {ex.mode === 'decline' ? (
+      {ex.mode === 'decline' && adj ? (
+        <a href="/rules?tab=adj" target="_blank" rel="noopener" className="inline-block text-sm text-brand-700 hover:underline">
+          📖 Прилагательные в справочнике ↗
+        </a>
+      ) : ex.mode === 'decline' ? (
         <ReferenceLink c={ex.case} />
       ) : (
         <a href="/rules?tab=pron" target="_blank" rel="noopener" className="inline-block text-sm text-brand-700 hover:underline">

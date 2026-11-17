@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "validate": "tsx scripts/validate-data.ts",
-    "lexemes:wiktionary": "tsx scripts/wiktionary-lexemes.ts"
+    "lexemes:wiktionary": "tsx scripts/wiktionary-lexemes.ts",
+    "adjectives:wiktionary": "tsx scripts/wiktionary-adjectives.ts"
   },
   "dependencies": {
     "dexie": "^4.4.7",

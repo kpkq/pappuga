@@ -1,7 +1,20 @@
 import type { AttemptDraft } from '../../core/session/useSession';
 import { checkTyped, normalize } from './answer';
 import type { DeclineExercise, SessionSettings } from './exercises';
-import { CASES, NUMBERS, lexemeForms, type Case, type GNumber, type Lexeme } from './types';
+import { pickOne, type Rng } from '../../core/random';
+import {
+  ADJ_COLUMNS,
+  adjColumnForms,
+  CASES,
+  NUMBERS,
+  lexemeForms,
+  type AdjColumn,
+  type Adjective,
+  type Case,
+  type Gender,
+  type GNumber,
+  type Lexeme,
+} from './types';
 
 export interface DeclineCell {
   lexeme: Lexeme;
@@ -76,7 +89,11 @@ export function findCaseOfForm(lexeme: Lexeme, form: string, prefer: GNumber, ex
 
 export function gradeDecline(ex: DeclineExercise, given: string): AttemptDraft {
   const { correct, diacriticOnly } = checkTyped(ex.accepted, given);
-  const givenCase = correct ? ex.case : findCaseOfForm(ex.lexeme, given, ex.number, ex.case);
+  const givenCase = correct
+    ? ex.case
+    : ex.adjective && ex.column
+      ? findAdjCaseOfForm(ex.adjective, given, ex.column, ex.case)
+      : findCaseOfForm(ex.lexeme, given, ex.number, ex.case);
   return {
     module: 'cases',
     mode: 'decline',
@@ -88,4 +105,120 @@ export function gradeDecline(ex: DeclineExercise, given: string): AttemptDraft {
     givenCategory: givenCase,
     diacriticOnly: diacriticOnly || undefined,
   };
+}
+
+// ——— Прилагательные ———
+
+export const adjColumnNumber = (col: AdjColumn): GNumber => (col.startsWith('pl') ? 'pl' : 'sg');
+
+/** Одна клетка таблицы прилагательного. */
+export interface AdjCell {
+  column: AdjColumn;
+  case: Case;
+}
+
+/**
+ * Задание «Просклоняй» для прилагательного — одна форма: клетки с одинаковыми формами склеены
+ * (nowego = Р. м./ср. ед. = В. м. одуш.), при показе выбирается одна из них. Не спрашиваем
+ * И. ед. м. р. (это сама лемма) и Wołacz (у прилагательных всегда = Mianownik).
+ */
+export interface AdjGroup {
+  adjective: Adjective;
+  itemId: string;
+  forms: string[];
+  cells: AdjCell[];
+}
+
+export function candidateAdjGroups(
+  adjectives: Adjective[],
+  s: Pick<SessionSettings, 'cases' | 'onlyExceptions'> & {
+    number?: SessionSettings['number'];
+    topWords?: SessionSettings['topWords'];
+  },
+): AdjGroup[] {
+  // у прилагательных из словаря нет исключений
+  if (s.onlyExceptions) return [];
+  const out: AdjGroup[] = [];
+  for (const adjective of adjectives) {
+    if (s.topWords && (adjective.rank === undefined || adjective.rank > s.topWords)) continue;
+    const groups = new Map<string, AdjGroup>();
+    for (const column of ADJ_COLUMNS)
+      for (const c of CASES) {
+        if (c === 'W') continue;
+        if (c === 'M' && (column === 'sg:m-anim' || column === 'sg:m-inan')) continue;
+        if (s.number && s.number !== 'all' && adjColumnNumber(column) !== s.number) continue;
+        if (s.cases.length && !s.cases.includes(c)) continue;
+        const forms = adjColumnForms(adjective, column, c);
+        const key = forms.join('/');
+        const g = groups.get(key);
+        if (g) g.cells.push({ column, case: c });
+        else groups.set(key, { adjective, itemId: `adj:${adjective.lemma}:${key}`, forms, cells: [{ column, case: c }] });
+      }
+    out.push(...groups.values());
+  }
+  return out;
+}
+
+/** Роды существительного-якоря для столбца таблицы прилагательного. */
+const ANCHOR_GENDERS: Record<AdjColumn, Gender[]> = {
+  'sg:m-anim': ['m-pers', 'm-anim'],
+  'sg:m-inan': ['m-inan'],
+  'sg:f': ['f'],
+  'sg:n': ['n'],
+  'pl:m-pers': ['m-pers'],
+  'pl:other': ['m-anim', 'm-inan', 'f', 'n'],
+};
+
+/** Существительное, по которому виден род: частотное, без исключений, с нужным числом. */
+export function anchorNoun(lexemes: Lexeme[], column: AdjColumn, rng: Rng = Math.random): Lexeme {
+  const genders = ANCHOR_GENDERS[column];
+  const fits = (l: Lexeme) => genders.includes(l.gender) && (adjColumnNumber(column) === 'sg' || !!l.forms.pl);
+  const common = lexemes.filter((l) => fits(l) && !l.exception && l.rank !== undefined && l.rank <= 150);
+  const pool = common.length ? common : lexemes.filter(fits);
+  return pickOne(pool, rng);
+}
+
+export function makeAdjDeclineExercise(g: AdjGroup, lexemes: Lexeme[], rng: Rng, key: string): DeclineExercise {
+  const cell = pickOne(g.cells, rng);
+  const lexeme = anchorNoun(lexemes, cell.column, rng);
+  const number = adjColumnNumber(cell.column);
+  return {
+    mode: 'decline',
+    key,
+    itemId: g.itemId,
+    lexeme,
+    adjective: g.adjective,
+    column: cell.column,
+    case: cell.case,
+    number,
+    accepted: g.forms,
+    tags: [
+      'module:cases',
+      `case:${cell.case}`,
+      `number:${number}`,
+      `gender:${lexeme.gender}`,
+      'pos:adj',
+      `lemma:${g.adjective.lemma}`,
+      'mode:decline',
+    ],
+  };
+}
+
+/**
+ * Какого падежа введённая форма прилагательного: сначала в том же столбце, потом в других.
+ * Если форма того же падежа, но другого рода/числа — undefined (это ошибка согласования, не падежа).
+ */
+export function findAdjCaseOfForm(adj: Adjective, form: string, column: AdjColumn, exclude: Case): Case | undefined {
+  const g = normalize(form);
+  const has = (col: AdjColumn, c: Case) => adjColumnForms(adj, col, c).some((f) => normalize(f) === g);
+  for (const c of CASES) if (c !== exclude && c !== 'W' && has(column, c)) return c;
+  if (ADJ_COLUMNS.some((col) => has(col, exclude))) return undefined;
+  for (const col of ADJ_COLUMNS) for (const c of CASES) if (c !== 'W' && has(col, c)) return c;
+  return undefined;
+}
+
+/** Введённая форма — того же падежа, но другого рода/числа (ошибка согласования). */
+export function isAdjAgreementError(adj: Adjective, form: string, column: AdjColumn, c: Case): boolean {
+  const g = normalize(form);
+  return ADJ_COLUMNS.some((col) => col !== column && adjColumnForms(adj, col, c).some((f) => normalize(f) === g));
 }

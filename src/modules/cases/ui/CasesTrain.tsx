@@ -14,6 +14,7 @@ import {
   buildTwoPhase,
   DEFAULT_SETTINGS,
   isSentenceMode,
+  normalizePos,
   rebuildExercises,
   type CasesExercise,
   type SessionSettings,
@@ -26,12 +27,16 @@ import { useProgress } from '../useProgress';
 
 const SETTINGS_KEY = 'plapp.cases.settings'; // ключ от рабочего названия PLapp — не менять
 
-/** Сохранённый выбор, приведённый к настройкам: только видимые режимы и разрешённые длины подхода. */
+/**
+ * Сохранённый выбор, приведённый к настройкам: только видимые режимы, разрешённые длины подхода;
+ * части речи при открытии формы — всегда из настроек («части речи по умолчанию»).
+ */
 function fitPrefs(s: SessionSettings): SessionSettings {
   const prefs = casesPrefs.load();
   const modes = s.modes.filter((m) => prefs.visibleModes.includes(m));
   return {
     ...s,
+    pos: normalizePos(prefs.defaultPos),
     modes: modes.length ? modes : [prefs.visibleModes[0]],
     count: prefs.counts.includes(s.count) ? s.count : nearestCount(s.count, prefs.counts),
   };
@@ -45,7 +50,9 @@ function loadSavedSettings(): SessionSettings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (raw) {
-      const saved = JSON.parse(raw) as Partial<SessionSettings> & { mode?: string };
+      const saved = JSON.parse(raw) as Partial<SessionSettings> & { mode?: string; onlyPronouns?: boolean };
+      // старый флажок «Только местоимения» заменён фильтром частей речи (он всё равно берётся из настроек)
+      delete saved.onlyPronouns;
       // старый формат: один режим (или «Микс» из двух режимов выбора)
       if (!saved.modes?.length && saved.mode)
         saved.modes =
@@ -89,7 +96,7 @@ export default function CasesTrain() {
     // правила работают только в режимах с предложениями — если таких не выбрано, берём «Выбери форму»
     const modes = preset.rules?.length && !loaded.modes.some(isSentenceMode) ? ['choose-form' as const] : loaded.modes;
     // пресет «Тренировать это» сбрасывает фильтры; «Две фазы» остаётся, только если пресет её не отключает
-    return { ...loaded, modes, cases: [], rules: [], onlyExceptions: false, onlyPronouns: false, ...preset };
+    return { ...loaded, modes, cases: [], rules: [], onlyExceptions: false, pos: [], ...preset };
   });
   // Незаконченный подход продолжаем сразу, если не пришли с пресетом (тогда — предложим на экране настройки)
   const [saved, setSaved] = useState<ActiveSession | null>(() => loadActiveSession());

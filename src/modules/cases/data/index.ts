@@ -1,4 +1,5 @@
-import type { Lexeme, Pronoun, Reference, Rule, Sentence } from '../types';
+import type { Adjective, Lexeme, Pronoun, Reference, Rule, Sentence } from '../types';
+import adjectivesJson from './adjectives.json';
 import lexemesJson from './lexemes.json';
 import pronounsJson from './pronouns.json';
 import referenceJson from './reference.json';
@@ -9,6 +10,7 @@ export const reference = referenceJson as Reference;
 export const rules = rulesJson as Rule[];
 export const lexemes = lexemesJson as Lexeme[];
 export const pronouns = pronounsJson as Pronoun[];
+export const adjectives = adjectivesJson as Adjective[];
 export const rulesById = new Map(rules.map((r) => [r.id, r]));
 
 const sentenceFiles = import.meta.glob<Sentence[]>('./sentences/*.json', {
@@ -18,4 +20,4 @@ const sentenceFiles = import.meta.glob<Sentence[]>('./sentences/*.json', {
 
 export const sentences: Sentence[] = Object.values(sentenceFiles).flat();
 
-export const bank = { sentences, lexemes, pronouns };
+export const bank = { sentences, lexemes, pronouns, adjectives };

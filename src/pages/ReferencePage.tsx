@@ -1,13 +1,15 @@
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { pronouns, reference, rules, sentences } from '../modules/cases/data';
 import { CASE_LABELS } from '../modules/cases/labels';
+import { AdjectiveCaseLine, AdjectivesReference } from '../modules/cases/ui/AdjectivesReference';
 import { CASES, GENDERS, type Case, type Gender, type RefEnding } from '../modules/cases/types';
 
-type Tab = 'summary' | Case | 'pron';
+type Tab = 'summary' | Case | 'pron' | 'adj';
 const TABS: { id: Tab; label: string }[] = [
   { id: 'summary', label: 'Сводка' },
   ...CASES.map((c) => ({ id: c as Tab, label: CASE_LABELS[c].pl })),
   { id: 'pron', label: 'Местоимения' },
+  { id: 'adj', label: 'Прилагательные' },
 ];
 
 const GENDER_SHORT: Record<Gender, { title: string; hint: string }> = {
@@ -48,7 +50,8 @@ export default function ReferencePage() {
 
       {tab === 'summary' && <SummaryTab onOpen={open} />}
       {tab === 'pron' && <PronounsTab />}
-      {tab !== 'summary' && tab !== 'pron' && <CaseTab c={tab} />}
+      {tab === 'adj' && <AdjectivesReference />}
+      {tab !== 'summary' && tab !== 'pron' && tab !== 'adj' && <CaseTab c={tab} />}
     </div>
   );
 }
@@ -196,6 +199,7 @@ function CaseTab({ c }: { c: Case }) {
             </tbody>
           </table>
         </div>
+        <AdjectiveCaseLine c={c} />
       </section>
 
       <section className="space-y-2 rounded-xl border border-beak-300 bg-beak-300/20 p-4">
