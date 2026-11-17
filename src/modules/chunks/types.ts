@@ -31,6 +31,16 @@ export interface ChunkExample {
   ru: string;
 }
 
+/**
+ * Вариант чанка (SPEC §12.2): та же модель с другим наполнением — «złożyć wniosek o wizę» к «…o kartę pobytu».
+ * Перевод пишется целиком, без шаблонов: в обоих языках слово в слоте меняет форму.
+ */
+export interface ChunkVariant {
+  pl: string;
+  ru: string;
+  accept?: string[];
+}
+
 export interface ChunkDistractor {
   text: string;
   kind: DistractorKind;
@@ -45,6 +55,8 @@ export interface Chunk {
   type: ChunkType;
   level: Level;
   accept?: string[];
+  /** Другие наполнения той же модели; «Продукция» спрашивает случайный из основного и вариантов */
+  variants?: ChunkVariant[];
   examples: ChunkExample[];
   distractors: ChunkDistractor[];
   /** Управление: "dziękować komuś za coś" */

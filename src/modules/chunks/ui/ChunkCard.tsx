@@ -13,6 +13,18 @@ export function ChunkDetails({ chunk, showHeader = true }: { chunk: Chunk; showH
           <div className="text-slate-600">{chunk.ru}</div>
         </div>
       )}
+      {chunk.variants && chunk.variants.length > 0 && (
+        <div className="text-sm">
+          <div className="text-slate-500">Так же:</div>
+          <ul className="mt-1 space-y-0.5">
+            {chunk.variants.map((v) => (
+              <li key={v.pl}>
+                <b lang="pl">{v.pl}</b> <span className="text-slate-500">— {v.ru}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {chunk.pattern && (
         <div className="text-sm">
           <span className="text-slate-500">Управление: </span>

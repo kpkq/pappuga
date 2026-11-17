@@ -24,6 +24,7 @@
 - `note` — короткое пояснение по-русски, если нужно;
 - `id` — `{topic}-001`, `{topic}-002`, … (продолжай нумерацию, если в теме уже есть чанки; существующие id не меняй);
 - `pl` — в нижнем регистре, без точки в конце (кроме имён собственных);
+- `variants` — если у чанка есть модель с подставляемой частью (złożyć wniosek o kartę pobytu / o wizę / o zasiłek; wymienić na większy rozmiar / na inny kolor), добавь 1–3 варианта: каждый — целая польская фраза и **свой** целый перевод (`{ "pl": "...", "ru": "...", "accept"?: [...] }`); ядро чанка в вариантах не меняется, меняется только наполнение; не добавляй варианты ради количества;
 - `verified: false`.
 
 Ответ — строго JSON-массив объектов по схеме:
@@ -37,6 +38,7 @@ interface Chunk {
   type: 'polyword' | 'collocation' | 'phrase' | 'frame';
   level: 'A1' | 'A2' | 'B1' | 'B2';
   accept?: string[];
+  variants?: { pl: string; ru: string; accept?: string[] }[];
   examples: { text: string; answer: string; accept?: string[]; ru: string }[];
   distractors: { text: string; kind: 'case' | 'prep' | 'order' | 'word' | 'aspect' | 'other' }[];
   pattern?: string;

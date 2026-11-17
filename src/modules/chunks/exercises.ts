@@ -61,13 +61,18 @@ export interface ClozeExercise extends Base {
 }
 export interface ProduceExercise extends Base {
   mode: 'produce';
+  /** Номер варианта в chunk.variants (с 1); нет — основная фраза */
+  variant?: number;
 }
 export type ChunkExercise = ClozeExercise | ProduceExercise;
 
 export function makeExercise(chunk: Chunk, mode: ChunkMode, rng: Rng = Math.random, intro = false): ChunkExercise {
   const base = { key: `${mode}:${chunk.id}`, chunk, intro };
   if (mode === 'cloze') return { ...base, mode, example: pickOne(chunk.examples, rng) };
-  return { ...base, mode };
+  // основная фраза — тоже вариант: выбираем поровну среди всех
+  const count = chunk.variants?.length ?? 0;
+  const n = count ? Math.floor(rng() * (count + 1)) : 0;
+  return n > 0 ? { ...base, key: `${base.key}:${n}`, mode, variant: n } : { ...base, mode };
 }
 
 /** Чанки под фильтры настройки. Отмеченные «Уже знаю» не участвуют никогда. */
@@ -167,10 +172,19 @@ export const rebuildExercises = (exs: ChunkExercise[], rng: Rng = Math.random, k
     rng,
   ).map((e) => makeExercise(e.chunk, e.mode, rng, false));
 
+/** Что спрашивает «Продукция»: основная фраза или выбранный вариант. */
+export function produceTarget(ex: ProduceExercise): { pl: string; ru: string; accept: string[] } {
+  const v = ex.variant ? ex.chunk.variants?.[ex.variant - 1] : undefined;
+  return v
+    ? { pl: v.pl, ru: v.ru, accept: v.accept ?? [] }
+    : { pl: ex.chunk.pl, ru: ex.chunk.ru, accept: ex.chunk.accept ?? [] };
+}
+
 /** Верные ответы для ввода: основной + допустимые. */
 export function acceptedFor(ex: ClozeExercise | ProduceExercise): string[] {
   if (ex.mode === 'cloze') return [ex.example.answer, ...(ex.example.accept ?? [])];
-  return [ex.chunk.pl, ...(ex.chunk.accept ?? [])];
+  const t = produceTarget(ex);
+  return [t.pl, ...t.accept];
 }
 
 /**
@@ -194,7 +208,8 @@ export const maxHintLevel = (answer: string) =>
   Math.max(0, ...answer.split(/\s+/).map((w) => [...w].filter((ch) => /\p{L}/u.test(ch)).length));
 
 /** Текст для подсказки: в «Пропуске» — ответ примера, в «Продукции» — сама фраза. */
-export const hintSource = (ex: ClozeExercise | ProduceExercise) => (ex.mode === 'cloze' ? ex.example.answer : ex.chunk.pl);
+export const hintSource = (ex: ClozeExercise | ProduceExercise) =>
+  ex.mode === 'cloze' ? ex.example.answer : produceTarget(ex).pl;
 
 /** Бесплатный уровень подсказки: в «Пропуске» первые буквы видны сразу (если не отключено в настройках). */
 export const freeHintLevel = (ex: ClozeExercise | ProduceExercise, freeFirstLetters = true) =>
@@ -215,7 +230,11 @@ export function gradeTyped(
     lenient && checked.errorKind === 'diacritic'
       ? { ...checked, correct: true, errorKind: undefined, diacriticOnly: true }
       : checked;
-  const tags = [...chunkTags(ex.chunk, ex.mode), ...(hinted ? [HINTED] : [])];
+  const tags = [
+    ...chunkTags(ex.chunk, ex.mode),
+    ...(ex.mode === 'produce' && ex.variant ? [`variant:${ex.variant}`] : []),
+    ...(hinted ? [HINTED] : []),
+  ];
   return {
     module: 'chunks',
     mode: ex.mode,

@@ -9,6 +9,7 @@ import {
   hintSource,
   isHinted,
   maxHintLevel,
+  produceTarget,
   type ClozeExercise,
   type ProduceExercise,
 } from '../exercises';
@@ -57,7 +58,7 @@ export function Typed({
       ) : (
         <div>
           <p className="text-sm text-slate-500">Напиши по-польски:</p>
-          <p className="text-2xl font-semibold">{ex.chunk.ru}</p>
+          <p className="text-2xl font-semibold">{produceTarget(ex).ru}</p>
         </div>
       )}
 

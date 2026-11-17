@@ -6,6 +6,11 @@
     "ru": "подать на карту побыту (вид на жительство)",
     "type": "collocation",
     "level": "B1",
+    "variants": [
+      { "pl": "złożyć wniosek o wizę", "ru": "подать на визу" },
+      { "pl": "złożyć wniosek o zasiłek", "ru": "подать на пособие" },
+      { "pl": "złożyć wniosek o przedłużenie pobytu", "ru": "подать на продление пребывания" }
+    ],
     "examples": [
       { "text": "W marcu {0}.", "answer": "złożyłem wniosek o kartę pobytu", "accept": ["złożyłam wniosek o kartę pobytu"], "ru": "В марте я подал на карту побыту." },
       { "text": "Muszę {0} przed końcem wizy.", "answer": "złożyć wniosek o kartę pobytu", "ru": "Мне нужно подать на карту побыту до конца визы." },

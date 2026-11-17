@@ -10,6 +10,7 @@ import {
   gradeTyped,
   makeExercise,
   rebuildExercises,
+  produceTarget,
   selfAccept,
   undoSelfAccept,
   type ClozeExercise,
@@ -222,5 +223,35 @@ describe('«Умная»: квота новых', () => {
     const exs = buildChunkExercises(chunks, s, rng(), states);
     expect(exs).toHaveLength(10);
     expect(exs.filter((e) => !errIds.has(e.chunk.id))).toHaveLength(5);
+  });
+});
+
+describe('варианты чанка', () => {
+  const base = chunks.find((c) => c.id === 'formalities-001')!;
+  const withVariants = {
+    ...base,
+    variants: [
+      { pl: 'złożyć wniosek o wizę', ru: 'подать на визу' },
+      { pl: 'złożyć wniosek o zasiłek', ru: 'подать на пособие', accept: ['złożyć podanie o zasiłek'] },
+    ],
+  };
+  it('«Продукция» спрашивает основную фразу или любой вариант', () => {
+    const r = rng();
+    const seen = new Set(Array.from({ length: 30 }, () => (makeExercise(withVariants, 'produce', r) as ProduceExercise).variant ?? 0));
+    expect(seen).toEqual(new Set([0, 1, 2]));
+  });
+  it('проверка и подсказка — по выбранному варианту, в тегах номер варианта', () => {
+    const ex: ProduceExercise = { key: 'k', chunk: withVariants, intro: false, mode: 'produce', variant: 2 };
+    expect(produceTarget(ex)).toMatchObject({ pl: 'złożyć wniosek o zasiłek', ru: 'подать на пособие' });
+    expect(gradeTyped(ex, 'złożyć podanie o zasiłek').correct).toBe(true);
+    const wrong = gradeTyped(ex, 'złożyć wniosek o kartę pobytu');
+    expect(wrong.correct).toBe(false);
+    expect(wrong.tags).toContain('variant:2');
+    expect(hintMask(produceTarget(ex).pl, 1)).toBe('z_____ w______ o z______');
+  });
+  it('без вариантов — как раньше, без тега', () => {
+    const ex = makeExercise(base, 'produce', rng()) as ProduceExercise;
+    expect(ex.variant).toBeUndefined();
+    expect(gradeTyped(ex, base.pl).tags.some((t) => t.startsWith('variant:'))).toBe(false);
   });
 });

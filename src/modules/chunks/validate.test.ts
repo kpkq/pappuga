@@ -35,6 +35,12 @@ describe('validateChunks', () => {
     expect(validateChunks(chunks, topics, ruleIds).errors).toEqual([]);
   });
   it('accepts a good chunk', () => expect(errorsOf(good())).toEqual([]));
+  it('checks variants: own translation, no repeats', () => {
+    expect(errorsOf({ ...good(), variants: [{ pl: 'płacę gotówką', ru: 'плачу наличными' }] })).toEqual([]);
+    expect(errorsOf({ ...good(), variants: [{ pl: 'płacę gotówką', ru: 'плачу картой' }] }).join()).toMatch(/совпадает с основным/);
+    expect(errorsOf({ ...good(), variants: [{ pl: 'Płacę kartą', ru: 'другое' }] }).join()).toMatch(/повтор/);
+    expect(errorsOf({ ...good(), variants: [] }).join()).toMatch(/непустой/);
+  });
   it('rejects unknown topic and rule', () => {
     expect(errorsOf({ ...good(), topic: 'nope' }).join()).toMatch(/неизвестная тема/);
     expect(errorsOf({ ...good(), rules: ['nope'] }).join()).toMatch(/неизвестное правило/);

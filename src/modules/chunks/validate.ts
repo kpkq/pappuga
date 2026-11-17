@@ -45,6 +45,22 @@ export function validateChunks(chunks: Chunk[], topics: Topic[], ruleIds: Set<st
     if (!oneOf(CHUNK_TYPES, c.type)) err(`неизвестный type «${c.type}»`);
     if (!oneOf(LEVELS, c.level)) err(`неизвестный level «${c.level}»`);
     if (c.accept !== undefined && !strList(c.accept)) err('accept — массив строк');
+    if (c.variants !== undefined) {
+      if (!Array.isArray(c.variants) || !c.variants.length) err('variants — непустой массив');
+      else {
+        const pls = new Set([c.pl, ...(c.accept ?? [])].filter(isStr).map(normalize));
+        c.variants.forEach((v, j) => {
+          const vat = `вариант ${j + 1}`;
+          if (!isStr(v?.pl)) return err(`${vat}: нет pl`);
+          if (!isStr(v.ru)) err(`${vat}: нет ru`);
+          else if (v.ru.trim() === c.ru?.trim()) err(`${vat}: перевод совпадает с основным`);
+          if (v.accept !== undefined && !strList(v.accept)) err(`${vat}: accept — массив строк`);
+          const n = normalize(v.pl);
+          if (pls.has(n)) err(`${vat}: повтор основной фразы или другого варианта`);
+          pls.add(n);
+        });
+      }
+    }
     if (typeof c.verified !== 'boolean') err('нет verified');
     else if (!c.verified) warnings.push(`${at}: не проверен`);
     for (const k of ['pattern', 'l1Trap', 'note'] as const)
