@@ -1,8 +1,16 @@
 [
-  {"id": "state_dat-001", "text": "Czy {0} nie jest zimno?", "translation": "Ребёнку не холодно?", "verified": false, "source": "llm",
+  {"id": "state_dat-001", "text": "Czy {1} {0} nie jest zimno?", "translation": "Маленькому ребёнку не холодно?", "verified": false, "source": "llm",
    "slots": [{"answer": "dziecku", "lemma": "dziecko", "case": "C", "number": "sg", "gender": "n", "pos": "noun",
      "trigger": {"type": "construction", "word": "jest zimno"}, "rule": "state_dat", "exception": false,
-     "distractors": [{"form": "dziecka", "case": "D", "number": "sg"}, {"form": "dziecko", "case": "M", "number": "sg"}, {"form": "dzieckiem", "case": "N", "number": "sg"}]}]},
+     "distractors": [{"form": "dziecka", "case": "D", "number": "sg"}, {"form": "dziecko", "case": "M", "number": "sg"}, {"form": "dzieckiem", "case": "N", "number": "sg"}]}, {
+      "answer": "małemu", "lemma": "mały", "case": "C", "number": "sg", "gender": "n", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "construction", "word": "jest zimno" }, "rule": "state_dat", "exception": false,
+      "distractors": [
+        { "form": "małej", "case": "C", "number": "sg", "gender": "f" },
+        { "form": "małym", "case": "Ms", "number": "sg" },
+        { "form": "małego", "case": "D", "number": "sg" }
+      ]
+    }]},
   {"id": "state_dat-002", "text": "Latem {0} jest za gorąco.", "translation": "Летом бабушке слишком жарко.", "verified": false, "source": "llm",
    "slots": [{"answer": "babci", "lemma": "babcia", "case": "C", "number": "sg", "gender": "f", "pos": "noun",
      "trigger": {"type": "construction", "word": "jest za gorąco"}, "rule": "state_dat", "exception": false,
@@ -20,5 +28,48 @@
   {"id":"state_dat-007","text":"Czy {0} nie jest zimno w tym pokoju?","translation":"Вам не холодно в этой комнате?","verified":false,"source":"llm","slots":[{"answer":"wam","lemma":"wy","case":"C","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"jest zimno"},"rule":"state_dat","exception":false,"distractors":[{"form":"was","case":"B","number":"pl"},{"form":"wami","case":"N","number":"pl"},{"form":"wy","case":"M","number":"pl"}]}]},
   {"id":"state_dat-008","text":"Po długim spacerze chciało {0} się pić.","translation":"После долгой прогулки нам захотелось пить.","verified":false,"source":"llm","slots":[{"answer":"nam","lemma":"my","case":"C","number":"pl","gender":"f","pos":"pron","trigger":{"type":"construction","word":"chciało się"},"rule":"state_dat","exception":false,"distractors":[{"form":"nas","case":"B","number":"pl"},{"form":"nami","case":"N","number":"pl"},{"form":"my","case":"M","number":"pl"}]}]},
   {"id":"state_dat-009","text":"{0} jest przykro, że nie przyjechałeś.","translation":"Маме обидно, что ты не приехал.","verified":false,"source":"llm","slots":[{"answer":"Mamie","lemma":"mama","case":"C","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"jest przykro"},"rule":"state_dat","exception":false,"distractors":[{"form":"Mama","case":"M","number":"sg"},{"form":"Mamę","case":"B","number":"sg"},{"form":"Mamą","case":"N","number":"sg"}]}]},
-  {"id":"state_dat-010","text":"{0} jest nudno na tej lekcji.","translation":"Ученикам скучно на этом уроке.","verified":false,"source":"llm","slots":[{"answer":"Uczniom","lemma":"uczeń","case":"C","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"jest nudno"},"rule":"state_dat","exception":false,"distractors":[{"form":"Uczniowie","case":"M","number":"pl"},{"form":"Uczniów","case":"D","number":"pl"},{"form":"Uczniami","case":"N","number":"pl"}]}]}
+  {"id":"state_dat-010","text":"{0} jest nudno na tej lekcji.","translation":"Ученикам скучно на этом уроке.","verified":false,"source":"llm","slots":[{"answer":"Uczniom","lemma":"uczeń","case":"C","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"jest nudno"},"rule":"state_dat","exception":false,"distractors":[{"form":"Uczniowie","case":"M","number":"pl"},{"form":"Uczniów","case":"D","number":"pl"},{"form":"Uczniami","case":"N","number":"pl"}]}]},
+  {
+    "id": "state_dat-011", "text": "Tym {1} {0} jest bardzo zimno.", "translation": "Этим бедным людям очень холодно.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "ludziom", "lemma": "człowiek", "case": "C", "number": "pl", "gender": "m-pers", "pos": "noun",
+      "trigger": { "type": "construction", "word": "jest zimno" }, "rule": "state_dat", "exception": true,
+      "exceptionNote": "człowiek → мн. ч. ludzie (другой корень): ludzi, ludziom, ludźmi, o ludziach",
+      "distractors": [
+        { "form": "ludziach", "case": "Ms", "number": "pl" },
+        { "form": "ludzi", "case": "D", "number": "pl" },
+        { "form": "ludźmi", "case": "N", "number": "pl" }
+      ]
+    }, {
+      "answer": "biednym", "lemma": "biedny", "case": "C", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "construction", "word": "jest zimno" }, "rule": "state_dat", "exception": false,
+      "distractors": [
+        { "form": "biednemu", "case": "C", "number": "sg", "gender": "m-anim" },
+        { "form": "biednych", "case": "Ms", "number": "pl" },
+        { "form": "biednymi", "case": "N", "number": "pl" }
+      ]
+    }]
+  },
+  {
+    "id": "state_dat-012", "text": "Mojemu {1} {0} jest smutno bez nas.", "translation": "Моему старому псу грустно без нас.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "psu", "lemma": "pies", "case": "C", "number": "sg", "gender": "m-anim", "pos": "noun",
+      "trigger": { "type": "construction", "word": "jest smutno" }, "rule": "state_dat", "exception": false,
+      "distractors": [
+        { "form": "psie", "case": "Ms", "number": "sg" },
+        { "form": "psa", "case": "D", "number": "sg" },
+        { "form": "psem", "case": "N", "number": "sg" }
+      ]
+    }, {
+      "answer": "staremu", "lemma": "stary", "case": "C", "number": "sg", "gender": "m-anim", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "construction", "word": "jest smutno" }, "rule": "state_dat", "exception": false,
+      "distractors": [
+        { "form": "starej", "case": "C", "number": "sg", "gender": "f" },
+        { "form": "starym", "case": "Ms", "number": "sg" },
+        { "form": "starego", "case": "D", "number": "sg" }
+      ]
+    }]
+  }
 ]

@@ -1,8 +1,16 @@
 [
-  {"id": "verb_instr-001", "text": "Interesuję się {0}.", "translation": "Я интересуюсь историей.", "verified": false, "source": "llm",
+  {"id": "verb_instr-001", "text": "Interesuję się {1} {0}.", "translation": "Я интересуюсь польской историей.", "verified": false, "source": "llm",
    "slots": [{"answer": "historią", "lemma": "historia", "case": "N", "number": "sg", "gender": "f", "pos": "noun",
      "trigger": {"type": "verb", "word": "interesować się"}, "rule": "verb_instr", "exception": false,
-     "distractors": [{"form": "historię", "case": "B", "number": "sg"}, {"form": "historii", "case": "D", "number": "sg"}, {"form": "historia", "case": "M", "number": "sg"}]}]},
+     "distractors": [{"form": "historię", "case": "B", "number": "sg"}, {"form": "historii", "case": "D", "number": "sg"}, {"form": "historia", "case": "M", "number": "sg"}]}, {
+      "answer": "polską", "lemma": "polski", "case": "N", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "verb", "word": "interesować się" }, "rule": "verb_instr", "exception": false,
+      "distractors": [
+        { "form": "polskim", "case": "N", "number": "sg", "gender": "m-inan" },
+        { "form": "polskiej", "case": "Ms", "number": "sg" },
+        { "form": "polska", "case": "M", "number": "sg" }
+      ]
+    }]},
   {"id": "verb_instr-002", "text": "Moja siostra opiekuje się {0}.", "translation": "Моя сестра присматривает за детьми.", "verified": false, "source": "llm",
    "slots": [{"answer": "dziećmi", "lemma": "dziecko", "case": "N", "number": "pl", "gender": "n", "pos": "noun",
      "trigger": {"type": "verb", "word": "opiekować się"}, "rule": "verb_instr", "exception": true,
@@ -17,10 +25,32 @@
      "trigger": {"type": "verb", "word": "zajmować się"}, "rule": "verb_instr", "exception": false, "tags": ["alternation"],
      "distractors": [{"form": "ogród", "case": "B", "number": "sg"}, {"form": "ogrodu", "case": "D", "number": "sg"}, {"form": "ogrodzie", "case": "Ms", "number": "sg"}]}]},
   {"id":"verb_instr-005","text":"Kto opiekuje się twoim {0}?","translation":"Кто присматривает за твоей собакой?","verified":false,"source":"llm","slots":[{"answer":"psem","lemma":"pies","case":"N","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"opiekować się"},"rule":"verb_instr","exception":false,"tags":["alternation"],"distractors":[{"form":"psa","case":"B","number":"sg"},{"form":"pies","case":"M","number":"sg"},{"form":"psu","case":"C","number":"sg"}]}]},
-  {"id":"verb_instr-006","text":"Mój brat interesuje się {0}.","translation":"Мой брат интересуется машинами.","verified":false,"source":"llm","slots":[{"answer":"samochodami","lemma":"samochód","case":"N","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"interesować się"},"rule":"verb_instr","exception":false,"tags":["alternation"],"distractors":[{"form":"samochody","case":"B","number":"pl"},{"form":"samochodów","case":"D","number":"pl"},{"form":"samochodu","case":"D","number":"sg"}]}]},
+  {"id":"verb_instr-006","text":"Mój brat interesuje się {1} {0}.","translation":"Мой брат интересуется быстрыми машинами.","verified":false,"source":"llm","slots":[{"answer":"samochodami","lemma":"samochód","case":"N","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"interesować się"},"rule":"verb_instr","exception":false,"tags":["alternation"],"distractors":[{"form":"samochody","case":"B","number":"pl"},{"form":"samochodów","case":"D","number":"pl"},{"form":"samochodu","case":"D","number":"sg"}]},{"answer":"szybkimi","lemma":"szybki","case":"N","number":"pl","gender":"m-inan","pos":"adj","trigger":{"type":"verb","word":"interesować się"},"rule":"verb_instr","exception":false,"distractors":[{"form":"szybką","case":"N","number":"sg","gender":"f"},{"form":"szybkich","case":"Ms","number":"pl"},{"form":"szybkie","case":"B","number":"pl"}],"agreesWith":0}]},
   {"id":"verb_instr-007","text":"Pielęgniarka opiekuje się {0}.","translation":"Медсестра ухаживает за пациентами.","verified":false,"source":"llm","slots":[{"answer":"pacjentami","lemma":"pacjent","case":"N","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"opiekować się"},"rule":"verb_instr","exception":false,"distractors":[{"form":"pacjenci","case":"M","number":"pl"},{"form":"pacjentów","case":"B","number":"pl"},{"form":"pacjentom","case":"C","number":"pl"}]}]},
   {"id":"verb_instr-008","text":"Zajmuję się {0}.","translation":"Я занимаюсь фотографией.","verified":false,"source":"llm","slots":[{"answer":"fotografią","lemma":"fotografia","case":"N","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"zajmować się"},"rule":"verb_instr","exception":false,"distractors":[{"form":"fotografię","case":"B","number":"sg"},{"form":"fotografii","case":"D","number":"sg"},{"form":"fotografia","case":"M","number":"sg"}]}]},
   {"id":"verb_instr-009","text":"Kto rządzi tym {0}?","translation":"Кто управляет этой страной?","verified":false,"source":"llm","slots":[{"answer":"krajem","lemma":"kraj","case":"N","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"rządzić"},"rule":"verb_instr","exception":false,"distractors":[{"form":"kraj","case":"B","number":"sg"},{"form":"kraju","case":"D","number":"sg"},{"form":"kraje","case":"B","number":"pl"}]}]},
-  {"id":"verb_instr-010","text":"Mój syn interesuje się {0}.","translation":"Мой сын интересуется животными.","verified":false,"source":"llm","slots":[{"answer":"zwierzętami","lemma":"zwierzę","case":"N","number":"pl","gender":"n","pos":"noun","trigger":{"type":"verb","word":"interesować się"},"rule":"verb_instr","exception":true,"exceptionNote":"zwierzę → основа zwierzęci- / zwierzęt-: zwierzęcia, zwierzęciem; мн. ч. zwierzęta, zwierząt, zwierzętami","distractors":[{"form":"zwierzęta","case":"B","number":"pl"},{"form":"zwierząt","case":"D","number":"pl"},{"form":"zwierzętom","case":"C","number":"pl"}]}]},
-  {"id":"verb_instr-011","text":"Kto zajmie się {0}, kiedy wyjedziemy?","translation":"Кто займётся котом, когда мы уедем?","verified":false,"source":"llm","slots":[{"answer":"kotem","lemma":"kot","case":"N","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"zajmować się"},"rule":"verb_instr","exception":false,"distractors":[{"form":"kot","case":"M","number":"sg"},{"form":"kota","case":"B","number":"sg"},{"form":"kotu","case":"C","number":"sg"}]}]}
+  {"id":"verb_instr-010","text":"Mój syn interesuje się {1} {0}.","translation":"Мой сын интересуется дикими животными.","verified":false,"source":"llm","slots":[{"answer":"zwierzętami","lemma":"zwierzę","case":"N","number":"pl","gender":"n","pos":"noun","trigger":{"type":"verb","word":"interesować się"},"rule":"verb_instr","exception":true,"exceptionNote":"zwierzę → основа zwierzęci- / zwierzęt-: zwierzęcia, zwierzęciem; мн. ч. zwierzęta, zwierząt, zwierzętami","distractors":[{"form":"zwierzęta","case":"B","number":"pl"},{"form":"zwierząt","case":"D","number":"pl"},{"form":"zwierzętom","case":"C","number":"pl"}]},{"answer":"dzikimi","lemma":"dziki","case":"N","number":"pl","gender":"n","pos":"adj","trigger":{"type":"verb","word":"interesować się"},"rule":"verb_instr","exception":false,"distractors":[{"form":"dziką","case":"N","number":"sg","gender":"f"},{"form":"dzikich","case":"Ms","number":"pl"},{"form":"dzikie","case":"B","number":"pl"}],"agreesWith":0}]},
+  {"id":"verb_instr-011","text":"Kto zajmie się {0}, kiedy wyjedziemy?","translation":"Кто займётся котом, когда мы уедем?","verified":false,"source":"llm","slots":[{"answer":"kotem","lemma":"kot","case":"N","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"zajmować się"},"rule":"verb_instr","exception":false,"distractors":[{"form":"kot","case":"M","number":"sg"},{"form":"kota","case":"B","number":"sg"},{"form":"kotu","case":"C","number":"sg"}]}]},
+  {
+    "id": "verb_instr-012", "text": "Moja mama opiekuje się {1} {0}.", "translation": "Моя мама ухаживает за больным ребёнком.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "dzieckiem", "lemma": "dziecko", "case": "N", "number": "sg", "gender": "n", "pos": "noun",
+      "trigger": { "type": "verb", "word": "opiekować się" }, "rule": "verb_instr", "exception": true,
+      "exceptionNote": "dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach",
+      "distractors": [
+        { "form": "dziecku", "case": "Ms", "number": "sg" },
+        { "form": "dziecko", "case": "B", "number": "sg" },
+        { "form": "dziecka", "case": "D", "number": "sg" }
+      ]
+    }, {
+      "answer": "chorym", "lemma": "chory", "case": "N", "number": "sg", "gender": "n", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "verb", "word": "opiekować się" }, "rule": "verb_instr", "exception": false,
+      "distractors": [
+        { "form": "chorą", "case": "N", "number": "sg", "gender": "f" },
+        { "form": "chore", "case": "B", "number": "sg" },
+        { "form": "chorego", "case": "D", "number": "sg" }
+      ]
+    }]
+  }
 ]

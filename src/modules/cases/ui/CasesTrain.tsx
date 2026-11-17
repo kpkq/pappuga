@@ -37,6 +37,7 @@ function fitPrefs(s: SessionSettings): SessionSettings {
   return {
     ...s,
     pos: normalizePos(prefs.defaultPos),
+    pairsOnly: prefs.defaultPairsOnly,
     modes: modes.length ? modes : [prefs.visibleModes[0]],
     count: prefs.counts.includes(s.count) ? s.count : nearestCount(s.count, prefs.counts),
   };
@@ -96,7 +97,7 @@ export default function CasesTrain() {
     // правила работают только в режимах с предложениями — если таких не выбрано, берём «Выбери форму»
     const modes = preset.rules?.length && !loaded.modes.some(isSentenceMode) ? ['choose-form' as const] : loaded.modes;
     // пресет «Тренировать это» сбрасывает фильтры; «Две фазы» остаётся, только если пресет её не отключает
-    return { ...loaded, modes, cases: [], rules: [], onlyExceptions: false, pos: [], ...preset };
+    return { ...loaded, modes, cases: [], rules: [], onlyExceptions: false, pos: [], pairsOnly: false, ...preset };
   });
   // Незаконченный подход продолжаем сразу, если не пришли с пресетом (тогда — предложим на экране настройки)
   const [saved, setSaved] = useState<ActiveSession | null>(() => loadActiveSession());

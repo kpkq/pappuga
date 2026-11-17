@@ -1,6 +1,6 @@
 [
   {
-    "id": "byc_instr-001", "text": "Mój brat jest {0}.", "translation": "Мой брат — врач.",
+    "id": "byc_instr-001", "text": "Mój brat jest {1} {0}.", "translation": "Мой брат — хороший врач.",
     "verified": false, "source": "llm",
     "slots": [{
       "answer": "lekarzem", "lemma": "lekarz", "case": "N", "number": "sg", "gender": "m-pers", "pos": "noun",
@@ -10,10 +10,18 @@
         { "form": "lekarza", "case": "D", "number": "sg" },
         { "form": "lekarzu", "case": "Ms", "number": "sg" }
       ]
+    }, {
+      "answer": "dobrym", "lemma": "dobry", "case": "N", "number": "sg", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "construction", "word": "być" }, "rule": "byc_instr", "exception": false,
+      "distractors": [
+        { "form": "dobrą", "case": "N", "number": "sg", "gender": "f" },
+        { "form": "dobrego", "case": "B", "number": "sg" },
+        { "form": "dobremu", "case": "C", "number": "sg" }
+      ]
     }]
   },
   {
-    "id": "byc_instr-002", "text": "Moja siostra została {0}.", "translation": "Моя сестра стала учительницей.",
+    "id": "byc_instr-002", "text": "Moja siostra została {1} {0}.", "translation": "Моя сестра стала отличной учительницей.",
     "verified": false, "source": "llm",
     "slots": [{
       "answer": "nauczycielką", "lemma": "nauczycielka", "case": "N", "number": "sg", "gender": "f", "pos": "noun",
@@ -22,6 +30,14 @@
         { "form": "nauczycielka", "case": "M", "number": "sg" },
         { "form": "nauczycielkę", "case": "B", "number": "sg" },
         { "form": "nauczycielce", "case": "C", "number": "sg" }
+      ]
+    }, {
+      "answer": "świetną", "lemma": "świetny", "case": "N", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "construction", "word": "zostać" }, "rule": "byc_instr", "exception": false,
+      "distractors": [
+        { "form": "świetnym", "case": "N", "number": "sg", "gender": "m-inan" },
+        { "form": "świetnej", "case": "Ms", "number": "sg" },
+        { "form": "świetna", "case": "M", "number": "sg" }
       ]
     }]
   },
@@ -40,7 +56,7 @@
     }]
   },
   {
-    "id": "byc_instr-004", "text": "Jesteśmy dobrymi {0}.", "translation": "Мы хорошие друзья.",
+    "id": "byc_instr-004", "text": "Jesteśmy {1} {0}.", "translation": "Мы хорошие друзья.",
     "verified": false, "source": "llm",
     "slots": [{
       "answer": "przyjaciółmi", "lemma": "przyjaciel", "case": "N", "number": "pl", "gender": "m-pers", "pos": "noun",
@@ -51,13 +67,21 @@
         { "form": "przyjaciół", "case": "D", "number": "pl" },
         { "form": "przyjacielem", "case": "N", "number": "sg" }
       ]
+    }, {
+      "answer": "dobrymi", "lemma": "dobry", "case": "N", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "construction", "word": "być" }, "rule": "byc_instr", "exception": false,
+      "distractors": [
+        { "form": "dobrym", "case": "N", "number": "sg", "gender": "m-anim" },
+        { "form": "dobrych", "case": "Ms", "number": "pl" },
+        { "form": "dobrzy", "case": "M", "number": "pl" }
+      ]
     }]
   },
   {"id":"byc_instr-005","text":"Mój syn chce zostać {0}.","translation":"Мой сын хочет стать ветеринаром.","verified":false,"source":"llm","slots":[{"answer":"weterynarzem","lemma":"weterynarz","case":"N","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"zostać"},"rule":"byc_instr","exception":false,"distractors":[{"form":"weterynarz","case":"M","number":"sg"},{"form":"weterynarza","case":"D","number":"sg"},{"form":"weterynarzowi","case":"C","number":"sg"}]}]},
-  {"id":"byc_instr-006","text":"Burek jest bardzo mądrym {0}.","translation":"Бурек — очень умный пёс.","verified":false,"source":"llm","slots":[{"answer":"psem","lemma":"pies","case":"N","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"construction","word":"być"},"rule":"byc_instr","exception":false,"tags":["alternation"],"distractors":[{"form":"pies","case":"M","number":"sg"},{"form":"psa","case":"D","number":"sg"},{"form":"psu","case":"C","number":"sg"}]}]},
+  {"id":"byc_instr-006","text":"Burek jest bardzo {1} {0}.","translation":"Бурек — очень умный пёс.","verified":false,"source":"llm","slots":[{"answer":"psem","lemma":"pies","case":"N","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"construction","word":"być"},"rule":"byc_instr","exception":false,"tags":["alternation"],"distractors":[{"form":"pies","case":"M","number":"sg"},{"form":"psa","case":"D","number":"sg"},{"form":"psu","case":"C","number":"sg"}]},{"answer":"mądrym","lemma":"mądry","case":"N","number":"sg","gender":"m-anim","pos":"adj","trigger":{"type":"construction","word":"być"},"rule":"byc_instr","exception":false,"distractors":[{"form":"mądrą","case":"N","number":"sg","gender":"f"},{"form":"mądrego","case":"B","number":"sg"},{"form":"mądremu","case":"C","number":"sg"}],"agreesWith":0}]},
   {"id":"byc_instr-007","text":"Moi rodzice są {0}.","translation":"Мои родители — учителя.","verified":false,"source":"llm","slots":[{"answer":"nauczycielami","lemma":"nauczyciel","case":"N","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"być"},"rule":"byc_instr","exception":false,"distractors":[{"form":"nauczyciele","case":"M","number":"pl"},{"form":"nauczycieli","case":"D","number":"pl"},{"form":"nauczycielem","case":"N","number":"sg"}]}]},
   {"id":"byc_instr-008","text":"Wieloryb jest {0}, a nie rybą.","translation":"Кит — млекопитающее, а не рыба.","verified":false,"source":"llm","slots":[{"answer":"ssakiem","lemma":"ssak","case":"N","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"construction","word":"być"},"rule":"byc_instr","exception":false,"distractors":[{"form":"ssak","case":"M","number":"sg"},{"form":"ssaka","case":"D","number":"sg"},{"form":"ssaki","case":"M","number":"pl"}]}]},
   {"id":"byc_instr-009","text":"Kraków był kiedyś {0} Polski.","translation":"Краков когда-то был столицей Польши.","verified":false,"source":"llm","slots":[{"answer":"stolicą","lemma":"stolica","case":"N","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"być"},"rule":"byc_instr","exception":false,"distractors":[{"form":"stolica","case":"M","number":"sg"},{"form":"stolicę","case":"B","number":"sg"},{"form":"stolicy","case":"D","number":"sg"}]}]},
-  {"id":"byc_instr-010","text":"Jesteście naszymi {0}.","translation":"Вы наши гости.","verified":false,"source":"llm","slots":[{"answer":"gośćmi","lemma":"gość","case":"N","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"być"},"rule":"byc_instr","exception":true,"exceptionNote":"gość, мн. ч.: goście, gości, gościom, gośćmi (не gościami)","distractors":[{"form":"goście","case":"M","number":"pl"},{"form":"gości","case":"D","number":"pl"},{"form":"gościem","case":"N","number":"sg"}]}]},
-  {"id":"byc_instr-011","text":"Ona jest jeszcze {0}.","translation":"Она ещё ребёнок.","verified":false,"source":"llm","slots":[{"answer":"dzieckiem","lemma":"dziecko","case":"N","number":"sg","gender":"n","pos":"noun","trigger":{"type":"construction","word":"być"},"rule":"byc_instr","exception":false,"distractors":[{"form":"dziecko","case":"M","number":"sg"},{"form":"dziecka","case":"D","number":"sg"},{"form":"dziecku","case":"C","number":"sg"}]}]}
+  {"id":"byc_instr-010","text":"Jesteście naszymi {1} {0}.","translation":"Вы наши дорогие гости.","verified":false,"source":"llm","slots":[{"answer":"gośćmi","lemma":"gość","case":"N","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"być"},"rule":"byc_instr","exception":true,"exceptionNote":"gość, мн. ч.: goście, gości, gościom, gośćmi (не gościami)","distractors":[{"form":"goście","case":"M","number":"pl"},{"form":"gości","case":"D","number":"pl"},{"form":"gościem","case":"N","number":"sg"}]},{"answer":"drogimi","lemma":"drogi","case":"N","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"być"},"rule":"byc_instr","exception":false,"distractors":[{"form":"drogim","case":"N","number":"sg","gender":"m-anim"},{"form":"drogich","case":"Ms","number":"pl"},{"form":"drodzy","case":"M","number":"pl"}],"agreesWith":0}]},
+  {"id":"byc_instr-011","text":"Ona jest jeszcze {1} {0}.","translation":"Она ещё маленький ребёнок.","verified":false,"source":"llm","slots":[{"answer":"dzieckiem","lemma":"dziecko","case":"N","number":"sg","gender":"n","pos":"noun","trigger":{"type":"construction","word":"być"},"rule":"byc_instr","exception":false,"distractors":[{"form":"dziecko","case":"M","number":"sg"},{"form":"dziecka","case":"D","number":"sg"},{"form":"dziecku","case":"C","number":"sg"}]},{"answer":"małym","lemma":"mały","case":"N","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"być"},"rule":"byc_instr","exception":false,"distractors":[{"form":"małą","case":"N","number":"sg","gender":"f"},{"form":"małe","case":"B","number":"sg"},{"form":"małego","case":"D","number":"sg"}],"agreesWith":0}]}
 ]

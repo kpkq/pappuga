@@ -36,7 +36,7 @@ const chunks = readdirSync(chunkFilesDir)
 
 const results = [
   validateRules(rules),
-  validateSentences(sentences, rules),
+  validateSentences(sentences, rules, adjectives),
   validateLexemes(lexemes),
   validateAdjectives(adjectives),
   validatePronouns(pronouns),

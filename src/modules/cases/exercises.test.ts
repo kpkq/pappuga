@@ -24,10 +24,12 @@ const seeded = (seed = 1) => () => {
 
 const bank = bankForTest();
 const all = bank.sentences;
+/** Заданий-слотов больше, чем предложений: прилагательное — второй слот. */
+const slotCount = all.reduce((n, s) => n + s.slots.length, 0);
 
 describe('candidateSlots', () => {
   it('фильтрует по падежам, правилам и исключениям', () => {
-    expect(candidateSlots(all, { cases: [], rules: [], onlyExceptions: false })).toHaveLength(all.length);
+    expect(candidateSlots(all, { cases: [], rules: [], onlyExceptions: false })).toHaveLength(slotCount);
     const d = candidateSlots(all, { cases: ['D'], rules: [], onlyExceptions: false });
     expect(d.every(({ sentence, slotIdx }) => sentence.slots[slotIdx].case === 'D')).toBe(true);
     const ex = candidateSlots(all, { cases: [], rules: [], onlyExceptions: true });
@@ -53,6 +55,14 @@ describe('buildExercises', () => {
   it('в «Выбери форму» 4 варианта, ровно один верный, ответ среди них', () => {
     const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, count: 30 }, seeded()) as ChooseFormExercise[];
     for (const e of exs) {
+      if (e.pairOptions) {
+        // пара: 4 словосочетания, верное ровно одно
+        expect(e.pairOptions).toHaveLength(4);
+        const right = e.pairOptions.filter((o) => o.noun.correct && o.adj.correct);
+        expect(right).toHaveLength(1);
+        expect([right[0].adj.form, right[0].noun.form]).toEqual([e.pair!.slot.answer, e.slot.answer]);
+        continue;
+      }
       expect(e.options).toHaveLength(4);
       expect(e.options.filter((o) => o.correct)).toHaveLength(1);
       expect(e.options.find((o) => o.correct)!.form).toBe(e.slot.answer);
@@ -122,8 +132,10 @@ describe('«Повторение»: порядок', () => {
       });
     });
     const freshItem = `${slots[0].sentence.id}#${slots[0].slotIdx}`;
-    const exs = buildExercises(bank, { ...settings, count: slots.length - 1 }, seeded(), states) as SentenceExercise[];
-    expect(exs).toHaveLength(slots.length - 1);
+    // одно предложение — один раз за подход, поэтому считаем предложения, а не слоты
+    const sentenceCount = new Set(slots.map(({ sentence }) => sentence.id)).size;
+    const exs = buildExercises(bank, { ...settings, count: sentenceCount - 1 }, seeded(), states) as SentenceExercise[];
+    expect(exs).toHaveLength(sentenceCount - 1);
     expect(exs.map((e) => `${e.sentence.id}#${e.slotIdx}`)).not.toContain(freshItem);
   });
 });

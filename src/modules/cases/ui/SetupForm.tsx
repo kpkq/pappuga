@@ -9,6 +9,7 @@ import {
   isSentenceMode,
   NUMBER_FILTERS,
   POS_FILTERS,
+  PAIRS_FILTER,
   TOP_WORDS_FILTERS,
   POOL_CHOICES,
   poolCounts,
@@ -201,15 +202,31 @@ export function SetupForm({
             {POS_FILTERS.map((p) => (
               <button
                 key={p.id}
-                className={chip(settings.pos.includes(p.id))}
+                className={chip(!settings.pairsOnly && settings.pos.includes(p.id))}
                 role="checkbox"
-                aria-checked={settings.pos.includes(p.id)}
-                onClick={() => set({ pos: toggle(settings.pos, p.id) })}
+                aria-checked={!settings.pairsOnly && settings.pos.includes(p.id)}
+                onClick={() =>
+                  set({ pairsOnly: false, pos: settings.pairsOnly ? [p.id] : toggle(settings.pos, p.id) })
+                }
               >
                 {p.title}
               </button>
             ))}
+            {/* «Словосочетания» — взаимоисключающий вариант: выбор снимает остальные, и наоборот */}
+            <button
+              className={chip(!!settings.pairsOnly)}
+              role="checkbox"
+              aria-checked={!!settings.pairsOnly}
+              onClick={() => set({ pairsOnly: !settings.pairsOnly, pos: [] })}
+            >
+              {PAIRS_FILTER.title}
+            </button>
           </div>
+          {settings.pairsOnly && (
+            <p className="text-xs text-slate-500">
+              Только пары: склоняешь прилагательное и существительное вместе (nowy dom → nowym domu).
+            </p>
+          )}
         </section>
       )}
 

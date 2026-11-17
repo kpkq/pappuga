@@ -7,10 +7,18 @@
    "slots": [{"answer": "profesorze", "lemma": "profesor", "case": "W", "number": "sg", "gender": "m-pers", "pos": "noun",
      "trigger": {"type": "construction", "word": "panie"}, "rule": "vocative", "exception": false,
      "distractors": [{"form": "profesor", "case": "M", "number": "sg"}, {"form": "profesora", "case": "D", "number": "sg"}, {"form": "profesorem", "case": "N", "number": "sg"}]}]},
-  {"id": "vocative-003", "text": "Dziękuję ci, {0}!", "translation": "Спасибо тебе, друг!", "verified": false, "source": "llm",
+  {"id": "vocative-003", "text": "Dziękuję ci, {1} {0}!", "translation": "Спасибо тебе, дорогой друг!", "verified": false, "source": "llm",
    "slots": [{"answer": "przyjacielu", "lemma": "przyjaciel", "case": "W", "number": "sg", "gender": "m-pers", "pos": "noun",
      "trigger": {"type": "construction", "word": "обращение"}, "rule": "vocative", "exception": false,
-     "distractors": [{"form": "przyjaciel", "case": "M", "number": "sg"}, {"form": "przyjacielem", "case": "N", "number": "sg"}, {"form": "przyjacielowi", "case": "C", "number": "sg"}]}]},
+     "distractors": [{"form": "przyjaciel", "case": "M", "number": "sg"}, {"form": "przyjacielem", "case": "N", "number": "sg"}, {"form": "przyjacielowi", "case": "C", "number": "sg"}]}, {
+      "answer": "drogi", "lemma": "drogi", "case": "W", "number": "sg", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "construction", "word": "обращение" }, "rule": "vocative", "exception": false,
+      "distractors": [
+        { "form": "droga", "case": "W", "number": "sg", "gender": "f" },
+        { "form": "drogiego", "case": "D", "number": "sg" },
+        { "form": "drogim", "case": "N", "number": "sg" }
+      ]
+    }]},
   {"id": "vocative-004", "text": "{0}, chodź tutaj!", "translation": "Кася, иди сюда!", "verified": false, "source": "llm",
    "slots": [{"answer": "Kasiu", "lemma": "Kasia", "case": "W", "number": "sg", "gender": "f", "pos": "noun",
      "trigger": {"type": "construction", "word": "обращение"}, "rule": "vocative", "exception": false,
@@ -24,5 +32,49 @@
   {"id":"vocative-008","text":"{0}, siadajcie do stołu!","translation":"Дети, садитесь за стол!","verified":false,"source":"llm","slots":[{"answer":"Dzieci","lemma":"dziecko","case":"W","number":"pl","gender":"n","pos":"noun","trigger":{"type":"construction","word":"обращение"},"rule":"vocative","exception":true,"exceptionNote":"dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach","distractors":[{"form":"Dzieciom","case":"C","number":"pl"},{"form":"Dziećmi","case":"N","number":"pl"},{"form":"Dziecko","case":"M","number":"sg"}]}]},
   {"id":"vocative-009","text":"Drodzy {0}!","translation":"Дорогие друзья!","verified":false,"source":"llm","slots":[{"answer":"przyjaciele","lemma":"przyjaciel","case":"W","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"обращение"},"rule":"vocative","exception":true,"exceptionNote":"przyjaciel, мн. ч.: przyjaciele, przyjaciół, przyjaciołom, przyjaciółmi, o przyjaciołach","distractors":[{"form":"przyjaciół","case":"D","number":"pl"},{"form":"przyjaciołom","case":"C","number":"pl"},{"form":"przyjacielu","case":"W","number":"sg"}]}]},
   {"id":"vocative-010","text":"{0}, obudź się!","translation":"Доченька, проснись!","verified":false,"source":"llm","slots":[{"answer":"Córeczko","lemma":"córeczka","case":"W","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"обращение"},"rule":"vocative","exception":false,"distractors":[{"form":"Córeczka","case":"M","number":"sg"},{"form":"Córeczkę","case":"B","number":"sg"},{"form":"Córeczką","case":"N","number":"sg"}]}]},
-  {"id":"vocative-011","text":"{0}, nie płacz!","translation":"Детка, не плачь!","verified":false,"source":"llm","slots":[{"answer":"Dziecko","lemma":"dziecko","case":"W","number":"sg","gender":"n","pos":"noun","trigger":{"type":"construction","word":"обращение"},"rule":"vocative","exception":false,"distractors":[{"form":"Dziecka","case":"D","number":"sg"},{"form":"Dziecku","case":"C","number":"sg"},{"form":"Dzieckiem","case":"N","number":"sg"}]}]}
+  {"id":"vocative-011","text":"{0}, nie płacz!","translation":"Детка, не плачь!","verified":false,"source":"llm","slots":[{"answer":"Dziecko","lemma":"dziecko","case":"W","number":"sg","gender":"n","pos":"noun","trigger":{"type":"construction","word":"обращение"},"rule":"vocative","exception":false,"distractors":[{"form":"Dziecka","case":"D","number":"sg"},{"form":"Dziecku","case":"C","number":"sg"},{"form":"Dzieckiem","case":"N","number":"sg"}]}]},
+  {
+    "id": "vocative-012", "text": "Moja {1} {0}, jak się masz?", "translation": "Моя дорогая сестра, как дела?",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "siostro", "lemma": "siostra", "case": "W", "number": "sg", "gender": "f", "pos": "noun",
+      "trigger": { "type": "construction", "word": "обращение" }, "rule": "vocative", "exception": true,
+      "exceptionNote": "siostra: o siostrze (r → rz), Dopełniacz мн. ч. sióstr (o → ó)",
+      "distractors": [
+        { "form": "siostra", "case": "M", "number": "sg" },
+        { "form": "siostry", "case": "D", "number": "sg" },
+        { "form": "siostrą", "case": "N", "number": "sg" }
+      ]
+    }, {
+      "answer": "droga", "lemma": "drogi", "case": "W", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "construction", "word": "обращение" }, "rule": "vocative", "exception": false,
+      "distractors": [
+        { "form": "drogi", "case": "W", "number": "sg", "gender": "m-inan" },
+        { "form": "drogiej", "case": "D", "number": "sg" },
+        { "form": "drogą", "case": "N", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "vocative-013", "text": "Witajcie, {1} {0}!", "translation": "Здравствуйте, дорогие друзья!",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "przyjaciele", "lemma": "przyjaciel", "case": "W", "number": "pl", "gender": "m-pers", "pos": "noun",
+      "trigger": { "type": "construction", "word": "обращение" }, "rule": "vocative", "exception": true,
+      "exceptionNote": "przyjaciel, мн. ч.: przyjaciele, przyjaciół, przyjaciołom, przyjaciółmi, o przyjaciołach",
+      "distractors": [
+        { "form": "przyjaciół", "case": "D", "number": "pl" },
+        { "form": "przyjaciółmi", "case": "N", "number": "pl" },
+        { "form": "przyjaciołom", "case": "C", "number": "pl" }
+      ]
+    }, {
+      "answer": "drodzy", "lemma": "drogi", "case": "W", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "construction", "word": "обращение" }, "rule": "vocative", "exception": false,
+      "distractors": [
+        { "form": "drogie", "case": "W", "number": "pl", "gender": "f" },
+        { "form": "drogich", "case": "D", "number": "pl" },
+        { "form": "drogimi", "case": "N", "number": "pl" }
+      ]
+    }]
+  }
 ]

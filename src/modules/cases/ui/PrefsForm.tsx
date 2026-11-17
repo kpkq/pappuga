@@ -1,5 +1,5 @@
 import { MultiChoice, PrefRow, PrefsSection, SelectionRows, usePrefs } from '../../../ui/prefsControls';
-import { CASES_MODES, POS_FILTERS } from '../exercises';
+import { CASES_MODES, PAIRS_FILTER, POS_FILTERS, type PosFilter } from '../exercises';
 import { casesPrefs, INTERVAL_PRESETS } from '../prefs';
 
 /** Раздел «Падежи» на странице настроек. */
@@ -15,11 +15,23 @@ export function CasesPrefsForm() {
           onChange={(visibleModes) => set({ visibleModes })}
         />
       </PrefRow>
-      <PrefRow label="Части речи по умолчанию" hint="Что отмечено при открытии настройки подхода; все три — без фильтра">
-        <MultiChoice
-          value={value.defaultPos}
-          options={POS_FILTERS}
-          onChange={(defaultPos) => set({ defaultPos })}
+      <PrefRow
+        label="Части речи по умолчанию"
+        hint="Что отмечено при открытии настройки подхода; все три — без фильтра; «Словосочетания» — только пары"
+      >
+        <MultiChoice<PosFilter | 'pairs'>
+          value={value.defaultPairsOnly ? [PAIRS_FILTER.id] : value.defaultPos}
+          options={[...POS_FILTERS, PAIRS_FILTER]}
+          onChange={(v) => {
+            const prev = value.defaultPairsOnly ? [PAIRS_FILTER.id] : value.defaultPos;
+            const added = v.filter((x) => !(prev as string[]).includes(x));
+            // «Словосочетания» снимает остальные чипы, любой другой чип снимает «Словосочетания»
+            if (added.includes(PAIRS_FILTER.id)) set({ defaultPairsOnly: true });
+            else {
+              const pos = v.filter((x): x is PosFilter => x !== PAIRS_FILTER.id);
+              set(value.defaultPairsOnly ? { defaultPairsOnly: false, defaultPos: added as PosFilter[] } : { defaultPos: pos });
+            }
+          }}
         />
       </PrefRow>
     </PrefsSection>

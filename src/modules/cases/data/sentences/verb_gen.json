@@ -13,7 +13,7 @@
     }]
   },
   {
-    "id": "verb_gen-002", "text": "Codziennie słucham {0}.", "translation": "Я каждый день слушаю музыку.",
+    "id": "verb_gen-002", "text": "Codziennie słucham {1} {0}.", "translation": "Я каждый день слушаю спокойную музыку.",
     "verified": false, "source": "llm",
     "slots": [{
       "answer": "muzyki", "lemma": "muzyka", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
@@ -22,6 +22,14 @@
         { "form": "muzykę", "case": "B", "number": "sg" },
         { "form": "muzyka", "case": "M", "number": "sg" },
         { "form": "muzyką", "case": "N", "number": "sg" }
+      ]
+    }, {
+      "answer": "spokojnej", "lemma": "spokojny", "case": "D", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "verb", "word": "słuchać" }, "rule": "verb_gen", "exception": false,
+      "distractors": [
+        { "form": "spokojnego", "case": "D", "number": "sg", "gender": "m-inan" },
+        { "form": "spokojną", "case": "B", "number": "sg" },
+        { "form": "spokojna", "case": "M", "number": "sg" }
       ]
     }]
   },
@@ -39,7 +47,7 @@
     }]
   },
   {
-    "id": "verb_gen-004", "text": "Mój syn boi się {0}.", "translation": "Мой сын боится собак.",
+    "id": "verb_gen-004", "text": "Mój syn boi się {1} {0}.", "translation": "Мой сын боится больших собак.",
     "verified": false, "source": "llm",
     "slots": [{
       "answer": "psów", "lemma": "pies", "case": "D", "number": "pl", "gender": "m-anim", "pos": "noun",
@@ -50,13 +58,42 @@
         { "form": "pies", "case": "M", "number": "sg" },
         { "form": "psami", "case": "N", "number": "pl" }
       ]
+    }, {
+      "answer": "dużych", "lemma": "duży", "case": "D", "number": "pl", "gender": "m-anim", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "verb", "word": "bać się" }, "rule": "verb_gen", "exception": false,
+      "distractors": [
+        { "form": "dużej", "case": "D", "number": "sg", "gender": "f" },
+        { "form": "duże", "case": "B", "number": "pl" },
+        { "form": "dużym", "case": "C", "number": "pl" }
+      ]
     }]
   },
   {"id":"verb_gen-005","text":"Szukam mojego {0}.","translation":"Я ищу своего кота.","verified":false,"source":"llm","slots":[{"answer":"kota","lemma":"kot","case":"D","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"szukać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"kot","case":"M","number":"sg"},{"form":"kotem","case":"N","number":"sg"},{"form":"koty","case":"M","number":"pl"}]}]},
-  {"id":"verb_gen-006","text":"Potrzebuję nowego {0}.","translation":"Мне нужен новый телефон.","verified":false,"source":"llm","slots":[{"answer":"telefonu","lemma":"telefon","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"potrzebować"},"rule":"verb_gen","exception":false,"distractors":[{"form":"telefon","case":"B","number":"sg"},{"form":"telefonem","case":"N","number":"sg"},{"form":"telefonie","case":"Ms","number":"sg"}]}]},
+  {"id":"verb_gen-006","text":"Potrzebuję {1} {0}.","translation":"Мне нужен новый телефон.","verified":false,"source":"llm","slots":[{"answer":"telefonu","lemma":"telefon","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"potrzebować"},"rule":"verb_gen","exception":false,"distractors":[{"form":"telefon","case":"B","number":"sg"},{"form":"telefonem","case":"N","number":"sg"},{"form":"telefonie","case":"Ms","number":"sg"}]},{"answer":"nowego","lemma":"nowy","case":"D","number":"sg","gender":"m-inan","pos":"adj","trigger":{"type":"verb","word":"potrzebować"},"rule":"verb_gen","exception":false,"distractors":[{"form":"nowej","case":"D","number":"sg","gender":"f"},{"form":"nowy","case":"B","number":"sg"},{"form":"nowym","case":"Ms","number":"sg"}],"agreesWith":0}]},
   {"id":"verb_gen-007","text":"Moja córka boi się {0}.","translation":"Моя дочь боится лошадей.","verified":false,"source":"llm","slots":[{"answer":"koni","lemma":"koń","case":"D","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"bać się"},"rule":"verb_gen","exception":true,"exceptionNote":"koń, мн. ч.: konie, koni (не koniów), koniom, końmi, o koniach","distractors":[{"form":"konie","case":"B","number":"pl"},{"form":"końmi","case":"N","number":"pl"},{"form":"konia","case":"D","number":"sg"}]}]},
   {"id":"verb_gen-008","text":"Pilnuj {0}, kiedy mnie nie ma.","translation":"Присматривай за детьми, когда меня нет.","verified":false,"source":"llm","slots":[{"answer":"dzieci","lemma":"dziecko","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"verb","word":"pilnować"},"rule":"verb_gen","exception":true,"exceptionNote":"dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach","distractors":[{"form":"dzieciom","case":"C","number":"pl"},{"form":"dziećmi","case":"N","number":"pl"},{"form":"dziecko","case":"B","number":"sg"}]}]},
   {"id":"verb_gen-009","text":"Życzę wam {0}!","translation":"Желаю вам счастья!","verified":false,"source":"llm","slots":[{"answer":"szczęścia","lemma":"szczęście","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"verb","word":"życzyć"},"rule":"verb_gen","exception":false,"distractors":[{"form":"szczęście","case":"B","number":"sg"},{"form":"szczęściem","case":"N","number":"sg"},{"form":"szczęściu","case":"C","number":"sg"}]}]},
   {"id":"verb_gen-010","text":"Używam {0} do pracy.","translation":"Я использую компьютер для работы.","verified":false,"source":"llm","slots":[{"answer":"komputera","lemma":"komputer","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"używać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"komputer","case":"B","number":"sg"},{"form":"komputerem","case":"N","number":"sg"},{"form":"komputerze","case":"Ms","number":"sg"}]}]},
-  {"id":"verb_gen-011","text":"Zawsze słuchaj swoich {0}.","translation":"Всегда слушайся своих родителей.","verified":false,"source":"llm","slots":[{"answer":"rodziców","lemma":"rodzic","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"słuchać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"rodzice","case":"M","number":"pl"},{"form":"rodzicom","case":"C","number":"pl"},{"form":"rodzicami","case":"N","number":"pl"}]}]}
+  {"id":"verb_gen-011","text":"Zawsze słuchaj swoich {0}.","translation":"Всегда слушайся своих родителей.","verified":false,"source":"llm","slots":[{"answer":"rodziców","lemma":"rodzic","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"słuchać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"rodzice","case":"M","number":"pl"},{"form":"rodzicom","case":"C","number":"pl"},{"form":"rodzicami","case":"N","number":"pl"}]}]},
+  {
+    "id": "verb_gen-012", "text": "Szukam {1} {0}.", "translation": "Я ищу недорогую квартиру.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "mieszkania", "lemma": "mieszkanie", "case": "D", "number": "sg", "gender": "n", "pos": "noun",
+      "trigger": { "type": "verb", "word": "szukać" }, "rule": "verb_gen", "exception": false,
+      "distractors": [
+        { "form": "mieszkanie", "case": "B", "number": "sg" },
+        { "form": "mieszkaniu", "case": "Ms", "number": "sg" },
+        { "form": "mieszkaniem", "case": "N", "number": "sg" }
+      ]
+    }, {
+      "answer": "taniego", "lemma": "tani", "case": "D", "number": "sg", "gender": "n", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "verb", "word": "szukać" }, "rule": "verb_gen", "exception": false,
+      "distractors": [
+        { "form": "taniej", "case": "D", "number": "sg", "gender": "f" },
+        { "form": "tanie", "case": "B", "number": "sg" },
+        { "form": "tanim", "case": "Ms", "number": "sg" }
+      ]
+    }]
+  }
 ]

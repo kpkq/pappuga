@@ -68,7 +68,92 @@
   },
   {"id":"prep_gen-006","text":"Kupiłem karmę dla {0}.","translation":"Я купил корм для кота.","verified":false,"source":"llm","slots":[{"answer":"kota","lemma":"kot","case":"D","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"prep","word":"dla"},"rule":"prep_gen","exception":false,"distractors":[{"form":"kot","case":"M","number":"sg"},{"form":"kotem","case":"N","number":"sg"},{"form":"kotu","case":"C","number":"sg"}]}]},
   {"id":"prep_gen-007","text":"W niedzielę jedziemy do {0}.","translation":"В воскресенье мы едем к бабушке с дедушкой.","verified":false,"source":"llm","slots":[{"answer":"dziadków","lemma":"dziadek","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"prep","word":"do"},"rule":"prep_gen","exception":false,"distractors":[{"form":"dziadkowie","case":"M","number":"pl"},{"form":"dziadkom","case":"C","number":"pl"},{"form":"dziadkami","case":"N","number":"pl"}]}]},
-  {"id":"prep_gen-008","text":"Czekam na ciebie koło {0}.","translation":"Я жду тебя возле кинотеатра.","verified":false,"source":"llm","slots":[{"answer":"kina","lemma":"kino","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"koło"},"rule":"prep_gen","exception":false,"distractors":[{"form":"kino","case":"M","number":"sg"},{"form":"kinem","case":"N","number":"sg"},{"form":"kinie","case":"Ms","number":"sg"}]}]},
+  {"id":"prep_gen-008","text":"Czekam na ciebie koło {1} {0}.","translation":"Я жду тебя возле старого кинотеатра.","verified":false,"source":"llm","slots":[{"answer":"kina","lemma":"kino","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"koło"},"rule":"prep_gen","exception":false,"distractors":[{"form":"kino","case":"M","number":"sg"},{"form":"kinem","case":"N","number":"sg"},{"form":"kinie","case":"Ms","number":"sg"}]},{"answer":"starego","lemma":"stary","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"prep","word":"koło"},"rule":"prep_gen","exception":false,"distractors":[{"form":"starej","case":"D","number":"sg","gender":"f"},{"form":"stare","case":"B","number":"sg"},{"form":"starym","case":"Ms","number":"sg"}],"agreesWith":0}]},
   {"id":"prep_gen-009","text":"Nie wychodź z domu bez {0}.","translation":"Не выходи из дома без ключей.","verified":false,"source":"llm","slots":[{"answer":"kluczy","lemma":"klucz","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"bez"},"rule":"prep_gen","exception":false,"distractors":[{"form":"klucze","case":"M","number":"pl"},{"form":"kluczami","case":"N","number":"pl"},{"form":"klucza","case":"D","number":"sg"}]}]},
-  {"id":"prep_gen-010","text":"Dostałam list od {0}.","translation":"Я получила письмо от родителей.","verified":false,"source":"llm","slots":[{"answer":"rodziców","lemma":"rodzic","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"prep","word":"od"},"rule":"prep_gen","exception":false,"distractors":[{"form":"rodzice","case":"M","number":"pl"},{"form":"rodzicom","case":"C","number":"pl"},{"form":"rodzicami","case":"N","number":"pl"}]}]}
+  {"id":"prep_gen-010","text":"Dostałam list od {0}.","translation":"Я получила письмо от родителей.","verified":false,"source":"llm","slots":[{"answer":"rodziców","lemma":"rodzic","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"prep","word":"od"},"rule":"prep_gen","exception":false,"distractors":[{"form":"rodzice","case":"M","number":"pl"},{"form":"rodzicom","case":"C","number":"pl"},{"form":"rodzicami","case":"N","number":"pl"}]}]},
+  {
+    "id": "prep_gen-011", "text": "Jedziemy do {1} {0}.", "translation": "Мы едем в большой город.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "miasta", "lemma": "miasto", "case": "D", "number": "sg", "gender": "n", "pos": "noun",
+      "trigger": { "type": "prep", "word": "do" }, "rule": "prep_gen", "exception": false,
+      "distractors": [
+        { "form": "miasto", "case": "B", "number": "sg" },
+        { "form": "mieście", "case": "Ms", "number": "sg" },
+        { "form": "miastu", "case": "C", "number": "sg" }
+      ]
+    }, {
+      "answer": "dużego", "lemma": "duży", "case": "D", "number": "sg", "gender": "n", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "prep", "word": "do" }, "rule": "prep_gen", "exception": false,
+      "distractors": [
+        { "form": "dużej", "case": "D", "number": "sg", "gender": "f" },
+        { "form": "duże", "case": "B", "number": "sg" },
+        { "form": "dużym", "case": "Ms", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "prep_gen-012", "text": "Kupiłem prezent dla mojej {1} {0}.", "translation": "Я купил подарок для моей маленькой сестры.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "siostry", "lemma": "siostra", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
+      "trigger": { "type": "prep", "word": "dla" }, "rule": "prep_gen", "exception": true,
+      "exceptionNote": "siostra: o siostrze (r → rz), Dopełniacz мн. ч. sióstr (o → ó)",
+      "distractors": [
+        { "form": "siostrę", "case": "B", "number": "sg" },
+        { "form": "siostra", "case": "M", "number": "sg" },
+        { "form": "siostrze", "case": "Ms", "number": "sg" }
+      ]
+    }, {
+      "answer": "małej", "lemma": "mały", "case": "D", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "prep", "word": "dla" }, "rule": "prep_gen", "exception": false,
+      "distractors": [
+        { "form": "małego", "case": "D", "number": "sg", "gender": "m-inan" },
+        { "form": "małą", "case": "B", "number": "sg" },
+        { "form": "mała", "case": "M", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "prep_gen-013", "text": "Wracam z {1} {0} o szóstej.", "translation": "Я возвращаюсь с новой работы в шесть.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "pracy", "lemma": "praca", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
+      "trigger": { "type": "prep", "word": "z (откуда)" }, "rule": "prep_gen", "exception": false,
+      "distractors": [
+        { "form": "pracę", "case": "B", "number": "sg" },
+        { "form": "praca", "case": "M", "number": "sg" },
+        { "form": "pracą", "case": "N", "number": "sg" }
+      ]
+    }, {
+      "answer": "nowej", "lemma": "nowy", "case": "D", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "prep", "word": "z (откуда)" }, "rule": "prep_gen", "exception": false,
+      "distractors": [
+        { "form": "nowego", "case": "D", "number": "sg", "gender": "m-inan" },
+        { "form": "nową", "case": "B", "number": "sg" },
+        { "form": "nowa", "case": "M", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "prep_gen-014", "text": "Mieszkam niedaleko {1} {0}.", "translation": "Я живу недалеко от большого леса.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "lasu", "lemma": "las", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun",
+      "trigger": { "type": "prep", "word": "niedaleko" }, "rule": "prep_gen", "exception": false,
+      "distractors": [
+        { "form": "las", "case": "B", "number": "sg" },
+        { "form": "lesie", "case": "Ms", "number": "sg" },
+        { "form": "lasowi", "case": "C", "number": "sg" }
+      ]
+    }, {
+      "answer": "dużego", "lemma": "duży", "case": "D", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "prep", "word": "niedaleko" }, "rule": "prep_gen", "exception": false,
+      "distractors": [
+        { "form": "dużej", "case": "D", "number": "sg", "gender": "f" },
+        { "form": "duży", "case": "B", "number": "sg" },
+        { "form": "dużym", "case": "Ms", "number": "sg" }
+      ]
+    }]
+  }
 ]

@@ -1,12 +1,28 @@
 [
-  {"id": "prep_dat-001", "text": "Dzięki {0} zdałem egzamin.", "translation": "Благодаря другу я сдал экзамен.", "verified": false, "source": "llm",
+  {"id": "prep_dat-001", "text": "Dzięki {1} {0} zdałem egzamin.", "translation": "Благодаря хорошему другу я сдал экзамен.", "verified": false, "source": "llm",
    "slots": [{"answer": "przyjacielowi", "lemma": "przyjaciel", "case": "C", "number": "sg", "gender": "m-pers", "pos": "noun",
      "trigger": {"type": "prep", "word": "dzięki"}, "rule": "prep_dat", "exception": false,
-     "distractors": [{"form": "przyjaciela", "case": "D", "number": "sg"}, {"form": "przyjacielem", "case": "N", "number": "sg"}, {"form": "przyjaciel", "case": "M", "number": "sg"}]}]},
-  {"id": "prep_dat-002", "text": "Wszyscy byli przeciwko temu {0}.", "translation": "Все были против этой идеи.", "verified": false, "source": "llm",
+     "distractors": [{"form": "przyjaciela", "case": "D", "number": "sg"}, {"form": "przyjacielem", "case": "N", "number": "sg"}, {"form": "przyjaciel", "case": "M", "number": "sg"}]}, {
+      "answer": "dobremu", "lemma": "dobry", "case": "C", "number": "sg", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "prep", "word": "dzięki" }, "rule": "prep_dat", "exception": false,
+      "distractors": [
+        { "form": "dobrej", "case": "C", "number": "sg", "gender": "f" },
+        { "form": "dobrym", "case": "Ms", "number": "sg" },
+        { "form": "dobrego", "case": "D", "number": "sg" }
+      ]
+    }]},
+  {"id": "prep_dat-002", "text": "Wszyscy byli przeciwko temu {1} {0}.", "translation": "Все были против этой глупой идеи.", "verified": false, "source": "llm",
    "slots": [{"answer": "pomysłowi", "lemma": "pomysł", "case": "C", "number": "sg", "gender": "m-inan", "pos": "noun",
      "trigger": {"type": "prep", "word": "przeciwko"}, "rule": "prep_dat", "exception": false,
-     "distractors": [{"form": "pomysłu", "case": "D", "number": "sg"}, {"form": "pomysł", "case": "M", "number": "sg"}, {"form": "pomyśle", "case": "Ms", "number": "sg"}]}]},
+     "distractors": [{"form": "pomysłu", "case": "D", "number": "sg"}, {"form": "pomysł", "case": "M", "number": "sg"}, {"form": "pomyśle", "case": "Ms", "number": "sg"}]}, {
+      "answer": "głupiemu", "lemma": "głupi", "case": "C", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "prep", "word": "przeciwko" }, "rule": "prep_dat", "exception": false,
+      "distractors": [
+        { "form": "głupiej", "case": "C", "number": "sg", "gender": "f" },
+        { "form": "głupim", "case": "Ms", "number": "sg" },
+        { "form": "głupiego", "case": "D", "number": "sg" }
+      ]
+    }]},
   {"id": "prep_dat-003", "text": "Zrobiłem to wbrew {0}.", "translation": "Я сделал это вопреки родителям.", "verified": false, "source": "llm",
    "slots": [{"answer": "rodzicom", "lemma": "rodzic", "case": "C", "number": "pl", "gender": "m-pers", "pos": "noun",
      "trigger": {"type": "prep", "word": "wbrew"}, "rule": "prep_dat", "exception": false,
@@ -20,5 +36,26 @@
   {"id":"prep_dat-007","text":"Mieszkańcy protestują przeciwko {0} autostrady.","translation":"Жители протестуют против строительства автострады.","verified":false,"source":"llm","slots":[{"answer":"budowie","lemma":"budowa","case":"C","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"przeciwko"},"rule":"prep_dat","exception":false,"distractors":[{"form":"budowy","case":"D","number":"sg"},{"form":"budowę","case":"B","number":"sg"},{"form":"budową","case":"N","number":"sg"}]}]},
   {"id":"prep_dat-008","text":"Dzięki {0} szybko zdałem egzamin.","translation":"Благодаря урокам с репетитором я быстро сдал экзамен.","verified":false,"source":"llm","slots":[{"answer":"korepetycjom","lemma":"korepetycje","case":"C","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"dzięki"},"rule":"prep_dat","exception":false,"distractors":[{"form":"korepetycji","case":"D","number":"pl"},{"form":"korepetycjami","case":"N","number":"pl"},{"form":"korepetycje","case":"M","number":"pl"}]}]},
   {"id":"prep_dat-009","text":"Wbrew {0} lekarza wróciłem do pracy.","translation":"Вопреки рекомендациям врача я вернулся на работу.","verified":false,"source":"llm","slots":[{"answer":"zaleceniom","lemma":"zalecenie","case":"C","number":"pl","gender":"n","pos":"noun","trigger":{"type":"prep","word":"wbrew"},"rule":"prep_dat","exception":false,"distractors":[{"form":"zaleceń","case":"D","number":"pl"},{"form":"zaleceniami","case":"N","number":"pl"},{"form":"zalecenia","case":"M","number":"pl"}]}]},
-  {"id":"prep_dat-010","text":"Dzięki {0} szybko znaleźliśmy mieszkanie.","translation":"Благодаря соседям мы быстро нашли квартиру.","verified":false,"source":"llm","slots":[{"answer":"sąsiadom","lemma":"sąsiad","case":"C","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"prep","word":"dzięki"},"rule":"prep_dat","exception":false,"distractors":[{"form":"sąsiadów","case":"D","number":"pl"},{"form":"sąsiadami","case":"N","number":"pl"},{"form":"sąsiedzi","case":"M","number":"pl"}]}]}
+  {"id":"prep_dat-010","text":"Dzięki {0} szybko znaleźliśmy mieszkanie.","translation":"Благодаря соседям мы быстро нашли квартиру.","verified":false,"source":"llm","slots":[{"answer":"sąsiadom","lemma":"sąsiad","case":"C","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"prep","word":"dzięki"},"rule":"prep_dat","exception":false,"distractors":[{"form":"sąsiadów","case":"D","number":"pl"},{"form":"sąsiadami","case":"N","number":"pl"},{"form":"sąsiedzi","case":"M","number":"pl"}]}]},
+  {
+    "id": "prep_dat-011", "text": "Łódka płynęła ku {1} {0}.", "translation": "Лодка плыла к далёкому берегу.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "brzegowi", "lemma": "brzeg", "case": "C", "number": "sg", "gender": "m-inan", "pos": "noun",
+      "trigger": { "type": "prep", "word": "ku" }, "rule": "prep_dat", "exception": false,
+      "distractors": [
+        { "form": "brzegu", "case": "Ms", "number": "sg" },
+        { "form": "brzegiem", "case": "N", "number": "sg" },
+        { "form": "brzeg", "case": "B", "number": "sg" }
+      ]
+    }, {
+      "answer": "dalekiemu", "lemma": "daleki", "case": "C", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "prep", "word": "ku" }, "rule": "prep_dat", "exception": false,
+      "distractors": [
+        { "form": "dalekiej", "case": "C", "number": "sg", "gender": "f" },
+        { "form": "dalekim", "case": "Ms", "number": "sg" },
+        { "form": "dalekiego", "case": "D", "number": "sg" }
+      ]
+    }]
+  }
 ]

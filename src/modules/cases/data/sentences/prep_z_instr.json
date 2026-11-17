@@ -13,7 +13,7 @@
     }]
   },
   {
-    "id": "prep_z_instr-002", "text": "Piję kawę z {0}.", "translation": "Я пью кофе с молоком.",
+    "id": "prep_z_instr-002", "text": "Piję kawę z {1} {0}.", "translation": "Я пью кофе с холодным молоком.",
     "verified": false, "source": "llm",
     "slots": [{
       "answer": "mlekiem", "lemma": "mleko", "case": "N", "number": "sg", "gender": "n", "pos": "noun",
@@ -23,10 +23,18 @@
         { "form": "mleka", "case": "D", "number": "sg" },
         { "form": "mleku", "case": "Ms", "number": "sg" }
       ]
+    }, {
+      "answer": "zimnym", "lemma": "zimny", "case": "N", "number": "sg", "gender": "n", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "prep", "word": "z (с чем?)" }, "rule": "prep_z_instr", "exception": false,
+      "distractors": [
+        { "form": "zimną", "case": "N", "number": "sg", "gender": "f" },
+        { "form": "zimne", "case": "B", "number": "sg" },
+        { "form": "zimnego", "case": "D", "number": "sg" }
+      ]
     }]
   },
   {
-    "id": "prep_z_instr-003", "text": "Lubię rozmawiać z {0}.", "translation": "Я люблю разговаривать с людьми.",
+    "id": "prep_z_instr-003", "text": "Lubię rozmawiać z {1} {0}.", "translation": "Я люблю разговаривать с умными людьми.",
     "verified": false, "source": "llm",
     "slots": [{
       "answer": "ludźmi", "lemma": "człowiek", "case": "N", "number": "pl", "gender": "m-pers", "pos": "noun",
@@ -36,6 +44,14 @@
         { "form": "ludzie", "case": "M", "number": "pl" },
         { "form": "ludzi", "case": "D", "number": "pl" },
         { "form": "człowiekiem", "case": "N", "number": "sg" }
+      ]
+    }, {
+      "answer": "mądrymi", "lemma": "mądry", "case": "N", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "prep", "word": "z (с кем?)" }, "rule": "prep_z_instr", "exception": false,
+      "distractors": [
+        { "form": "mądrym", "case": "N", "number": "sg", "gender": "m-anim" },
+        { "form": "mądrych", "case": "Ms", "number": "pl" },
+        { "form": "mądrzy", "case": "M", "number": "pl" }
       ]
     }]
   },
@@ -54,9 +70,9 @@
     }]
   },
   {"id":"prep_z_instr-005","text":"Mieszkam z dwoma {0}.","translation":"Я живу с двумя котами.","verified":false,"source":"llm","slots":[{"answer":"kotami","lemma":"kot","case":"N","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"prep","word":"z (с кем?)"},"rule":"prep_z_instr","exception":false,"distractors":[{"form":"koty","case":"B","number":"pl"},{"form":"kotów","case":"D","number":"pl"},{"form":"kotem","case":"N","number":"sg"}]}]},
-  {"id":"prep_z_instr-006","text":"Wczoraj rozmawiałem z {0}.","translation":"Вчера я разговаривал с соседкой.","verified":false,"source":"llm","slots":[{"answer":"sąsiadką","lemma":"sąsiadka","case":"N","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"z (с кем?)"},"rule":"prep_z_instr","exception":false,"distractors":[{"form":"sąsiadka","case":"M","number":"sg"},{"form":"sąsiadkę","case":"B","number":"sg"},{"form":"sąsiadki","case":"D","number":"sg"}]}]},
+  {"id":"prep_z_instr-006","text":"Wczoraj rozmawiałem z {1} {0}.","translation":"Вчера я разговаривал с новой соседкой.","verified":false,"source":"llm","slots":[{"answer":"sąsiadką","lemma":"sąsiadka","case":"N","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"z (с кем?)"},"rule":"prep_z_instr","exception":false,"distractors":[{"form":"sąsiadka","case":"M","number":"sg"},{"form":"sąsiadkę","case":"B","number":"sg"},{"form":"sąsiadki","case":"D","number":"sg"}]},{"answer":"nową","lemma":"nowy","case":"N","number":"sg","gender":"f","pos":"adj","trigger":{"type":"prep","word":"z (с кем?)"},"rule":"prep_z_instr","exception":false,"distractors":[{"form":"nowym","case":"N","number":"sg","gender":"m-inan"},{"form":"nowej","case":"Ms","number":"sg"},{"form":"nowa","case":"M","number":"sg"}],"agreesWith":0}]},
   {"id":"prep_z_instr-007","text":"Jem chleb z {0}.","translation":"Я ем хлеб с маслом.","verified":false,"source":"llm","slots":[{"answer":"masłem","lemma":"masło","case":"N","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"z (с чем?)"},"rule":"prep_z_instr","exception":false,"distractors":[{"form":"masło","case":"B","number":"sg"},{"form":"masła","case":"D","number":"sg"},{"form":"maśle","case":"Ms","number":"sg"}]}]},
-  {"id":"prep_z_instr-008","text":"Pojechaliśmy na wakacje z {0}.","translation":"Мы поехали в отпуск с друзьями.","verified":false,"source":"llm","slots":[{"answer":"przyjaciółmi","lemma":"przyjaciel","case":"N","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"prep","word":"z (с кем?)"},"rule":"prep_z_instr","exception":true,"exceptionNote":"przyjaciel, мн. ч.: przyjaciele, przyjaciół, przyjaciołom, przyjaciółmi, o przyjaciołach","distractors":[{"form":"przyjaciele","case":"M","number":"pl"},{"form":"przyjaciół","case":"D","number":"pl"},{"form":"przyjacielem","case":"N","number":"sg"}]}]},
+  {"id":"prep_z_instr-008","text":"Pojechaliśmy na wakacje z {1} {0}.","translation":"Мы поехали в отпуск с хорошими друзьями.","verified":false,"source":"llm","slots":[{"answer":"przyjaciółmi","lemma":"przyjaciel","case":"N","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"prep","word":"z (с кем?)"},"rule":"prep_z_instr","exception":true,"exceptionNote":"przyjaciel, мн. ч.: przyjaciele, przyjaciół, przyjaciołom, przyjaciółmi, o przyjaciołach","distractors":[{"form":"przyjaciele","case":"M","number":"pl"},{"form":"przyjaciół","case":"D","number":"pl"},{"form":"przyjacielem","case":"N","number":"sg"}]},{"answer":"dobrymi","lemma":"dobry","case":"N","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"prep","word":"z (с кем?)"},"rule":"prep_z_instr","exception":false,"distractors":[{"form":"dobrym","case":"N","number":"sg","gender":"m-anim"},{"form":"dobrych","case":"Ms","number":"pl"},{"form":"dobrzy","case":"M","number":"pl"}],"agreesWith":0}]},
   {"id":"prep_z_instr-009","text":"Poproszę herbatę z {0}.","translation":"Чай с лимоном, пожалуйста.","verified":false,"source":"llm","slots":[{"answer":"cytryną","lemma":"cytryna","case":"N","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"z (с чем?)"},"rule":"prep_z_instr","exception":false,"distractors":[{"form":"cytryna","case":"M","number":"sg"},{"form":"cytrynę","case":"B","number":"sg"},{"form":"cytryny","case":"D","number":"sg"}]}]},
   {"id":"prep_z_instr-010","text":"Chcę pokój z {0} na morze.","translation":"Я хочу номер с видом на море.","verified":false,"source":"llm","slots":[{"answer":"widokiem","lemma":"widok","case":"N","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"z (с чем?)"},"rule":"prep_z_instr","exception":false,"distractors":[{"form":"widok","case":"B","number":"sg"},{"form":"widoku","case":"D","number":"sg"},{"form":"widoki","case":"B","number":"pl"}]}]}
 ]

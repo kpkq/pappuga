@@ -27,6 +27,8 @@ export interface CasesPrefs {
   visibleModes: CasesMode[];
   /** Части речи, отмеченные при открытии формы подхода (все три = без фильтра) */
   defaultPos: PosFilter[];
+  /** При открытии формы подхода выбран чип «Словосочетания» (вместо defaultPos) */
+  defaultPairsOnly: boolean;
 }
 
 export const INTERVAL_PRESETS = [
@@ -43,6 +45,7 @@ export const DEFAULT_CASES_PREFS: CasesPrefs = {
   knownAfterDays: KNOWN_AFTER_DAYS,
   visibleModes: ALL_MODES,
   defaultPos: POS_FILTERS.map((p) => p.id),
+  defaultPairsOnly: false,
 };
 
 export const casesPrefs = prefsStore<CasesPrefs>('plapp.cases.prefs', DEFAULT_CASES_PREFS, (p) => {
@@ -57,6 +60,7 @@ export const casesPrefs = prefsStore<CasesPrefs>('plapp.cases.prefs', DEFAULT_CA
     knownAfterDays: clampInt(p.knownAfterDays, 2, 5, KNOWN_AFTER_DAYS),
     visibleModes: modes.length ? modes : ALL_MODES,
     defaultPos: pos.length ? pos : DEFAULT_CASES_PREFS.defaultPos,
+    defaultPairsOnly: p.defaultPairsOnly === true,
   };
 });
 

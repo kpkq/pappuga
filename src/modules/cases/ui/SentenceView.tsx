@@ -40,11 +40,14 @@ export function SentenceView({
   sentence,
   slotIdx,
   active,
+  pair,
   highlightTrigger = false,
 }: {
   sentence: Sentence;
   slotIdx: number;
   active: ReactNode;
+  /** Второй пропуск парного задания: номер слота и что в нём показать */
+  pair?: { slotIdx: number; active: ReactNode };
   highlightTrigger?: boolean;
 }) {
   const trigger = highlightTrigger ? triggerBase(sentence.slots[slotIdx].trigger.word) : undefined;
@@ -56,6 +59,7 @@ export function SentenceView({
         if (!m) return <span key={i}>{withTrigger(part, trigger, String(i))}</span>;
         const idx = Number(m[1]);
         if (idx === slotIdx) return <span key={i}>{active}</span>;
+        if (pair && idx === pair.slotIdx) return <span key={i}>{pair.active}</span>;
         return <span key={i}>{sentence.slots[idx]?.answer}</span>;
       })}
     </p>

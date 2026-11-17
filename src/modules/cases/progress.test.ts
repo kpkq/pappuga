@@ -17,6 +17,14 @@ import { attemptKey, itemKey, skillOfMode } from './progress';
 import { bankForTest } from './testData';
 
 const bank = bankForTest();
+/**
+ * Задания по предложениям — это слоты; но при всех частях речи пара «прилагательное + существительное»
+ * — одно задание, поэтому слоты-прилагательные при существительном не считаем.
+ */
+const slotCount = bank.sentences.reduce(
+  (n, s) => n + s.slots.filter((sl) => !(sl.pos === 'adj' && sl.agreesWith !== undefined)).length,
+  0,
+);
 const DAY = 86_400_000;
 const now = new Date(2026, 10, 14, 12).getTime();
 let n = 0;
@@ -57,12 +65,12 @@ describe('подбор по статусам', () => {
 
   it('poolCounts', () => {
     const c = poolCounts(bank, DEFAULT_SETTINGS, states);
-    expect(c).toMatchObject({ errors: 1, due: 1, rest: 1, learning: 2, new: bank.sentences.length - 3 });
+    expect(c).toMatchObject({ errors: 1, due: 1, rest: 1, learning: 2, new: slotCount - 3 });
   });
 
   it('статус выбора не влияет на режимы ввода', () => {
     const c = poolCounts(bank, { ...DEFAULT_SETTINGS, modes: ['type-form'] }, states);
-    expect(c.new).toBe(bank.sentences.length);
+    expect(c.new).toBe(slotCount);
   });
 
   it('умный подбор: сначала ошибка и повторение, сегодняшнее — в самом конце', () => {
@@ -80,8 +88,8 @@ describe('подбор по статусам', () => {
     // «Повторение» — всё решённое верно: и с подошедшим сроком (s2), и решённое сегодня (s3), без ошибок
     expect(due.map((e) => e.sentence.id).sort()).toEqual([s2.id, s3.id].sort());
     expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pool: 'due' }, states)).toBe(2);
-    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pool: 'new' }, states)).toBe(bank.sentences.length - 3);
-    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pool: 'all' }, states)).toBe(bank.sentences.length);
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pool: 'new' }, states)).toBe(slotCount - 3);
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pool: 'all' }, states)).toBe(slotCount);
   });
 
   it('у «Просклоняй» каждая клетка — отдельное задание', () => {
@@ -165,7 +173,7 @@ describe('«Две фазы»', () => {
 });
 
 describe('«Найди ошибку»', () => {
-  const [ex] = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ['find-error'], count: 1 }) as FindErrorExercise[];
+  const [ex] = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ['find-error'], pos: ['noun'], count: 1 }) as FindErrorExercise[];
 
   it('подставляет один из дистракторов', () => {
     expect(ex.slot.distractors.map((d) => d.form)).toContain(ex.wrong.form);
@@ -183,7 +191,7 @@ describe('«Найди ошибку»', () => {
       correct: true,
       givenCategory: ex.slot.case,
     });
-    const other = ex.slot.distractors.find((d) => d.form !== ex.wrong.form)!;
+    const other = ex.slot.distractors.find((d) => d.form !== ex.wrong.form && !d.gender)!; // не ошибка согласования
     const d = gradeFindError(ex, { found: true, clicked: ex.wrong.form, typed: other.form });
     expect(d).toMatchObject({ correct: false, givenCategory: other.case });
     expect(d.tags).toContain('error-found');

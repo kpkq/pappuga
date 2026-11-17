@@ -90,7 +90,7 @@ export function AdjectivesReference() {
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 className="text-2xl font-bold">Прилагательные</h2>
         <button
-          onClick={() => navigate('/train/cases', { state: { preset: { modes: ['decline'], pos: ['adj'] } } })}
+          onClick={() => navigate('/train/cases', { state: { preset: { modes: ['choose-form', 'decline'], pos: ['adj'] } } })}
           className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
         >
           Тренировать прилагательные

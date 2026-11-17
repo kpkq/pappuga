@@ -88,6 +88,30 @@ export function findCaseOfForm(lexeme: Lexeme, form: string, prefer: GNumber, ex
 }
 
 export function gradeDecline(ex: DeclineExercise, given: string): AttemptDraft {
+  if (ex.phrase) {
+    // «nowym domu»: первое слово — прилагательное, остальное — существительное
+    const w = given.trim().split(/\s+/).filter(Boolean);
+    const adjGiven = w[0] ?? '';
+    const nounGiven = w.slice(1).join(' ');
+    const { phrase, ...adjEx } = ex;
+    const noun = checkTyped(phrase.accepted, nounGiven);
+    return {
+      ...gradeDecline(adjEx, adjGiven),
+      parts: [
+        {
+          module: 'cases',
+          mode: 'decline',
+          itemId: phrase.itemId,
+          tags: phrase.tags,
+          correct: noun.correct,
+          expected: phrase.accepted.join(' / '),
+          given: nounGiven,
+          givenCategory: noun.correct ? ex.case : findCaseOfForm(ex.lexeme, nounGiven, ex.number, ex.case),
+          diacriticOnly: noun.diacriticOnly || undefined,
+        },
+      ],
+    };
+  }
   const { correct, diacriticOnly } = checkTyped(ex.accepted, given);
   const givenCase = correct
     ? ex.case
@@ -178,11 +202,19 @@ export function anchorNoun(lexemes: Lexeme[], column: AdjColumn, rng: Rng = Math
   return pickOne(pool, rng);
 }
 
-export function makeAdjDeclineExercise(g: AdjGroup, lexemes: Lexeme[], rng: Rng, key: string): DeclineExercise {
+/**
+ * Задание на прилагательное. phrase — пара: существительное-якорь тоже склоняется
+ * («nowy dom → Ms» → «nowym domu»), его клетка — вторая попытка.
+ */
+export function makeAdjDeclineExercise(g: AdjGroup, lexemes: Lexeme[], rng: Rng, key: string, phrase = false): DeclineExercise {
   const cell = pickOne(g.cells, rng);
   const lexeme = anchorNoun(lexemes, cell.column, rng);
   const number = adjColumnNumber(cell.column);
+  const nounCell = phrase
+    ? makeDeclineExercise({ lexeme, case: cell.case, number }, key)
+    : undefined;
   return {
+    ...(nounCell ? { phrase: { itemId: nounCell.itemId, accepted: nounCell.accepted, tags: nounCell.tags } } : {}),
     mode: 'decline',
     key,
     itemId: g.itemId,

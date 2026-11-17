@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePastView } from '../../../core/session/usePastView';
 import { useSession, type AttemptDraft } from '../../../core/session/useSession';
 import { useAutoAdvance } from '../../../ui/prefs';
-import type { Attempt } from '../../../core/types';
+import { attemptOk, flatAttempts, type Attempt } from '../../../core/types';
 import { BackButton, PastViewBar, PastViewPinned, PinnedButton } from '../../../ui/PastView';
 import { isSentenceExercise, type CasesExercise } from '../exercises';
 import { ChooseCase } from '../modes/ChooseCase';
@@ -113,7 +113,7 @@ export function Session({
     return () => window.removeEventListener('keydown', onKey);
   }, [current, next, reviewing]);
 
-  useAutoAdvance(!!current?.correct && !reviewing, next);
+  useAutoAdvance(!!current && attemptOk(current) && !reviewing, next);
 
 
   // новый вопрос — к началу страницы (на телефоне после длинной обратной связи ты внизу)
@@ -123,7 +123,8 @@ export function Session({
 
   const ex = s.item;
   if (!ex) return null;
-  const correctSoFar = attempts.filter((a) => a.correct).length;
+  // по словам: у парного задания — два ответа
+  const correctSoFar = flatAttempts(attempts).filter((a) => a.correct).length;
 
   // номер вопроса внутри фазы
   const numIn = (i: number) => (phaseSize ? (i >= phaseSize ? i - phaseSize : i) + 1 : i + 1);
@@ -154,7 +155,7 @@ export function Session({
   }
 
   if (atPhaseBreak) {
-    const p1 = attempts.slice(0, phaseSize);
+    const p1 = flatAttempts(attempts.slice(0, phaseSize));
     const ok = p1.filter((a) => a.correct).length;
     return (
       <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-center">
@@ -213,7 +214,7 @@ export function Session({
       {current && (
         <PinnedButton
           onClick={next}
-          className={`text-white ${current.correct ? 'bg-brand-600 active:bg-brand-700' : 'bg-slate-900 active:bg-slate-700'}`}
+          className={`text-white ${attemptOk(current) ? 'bg-brand-600 active:bg-brand-700' : 'bg-slate-900 active:bg-slate-700'}`}
         >
           Дальше →
         </PinnedButton>

@@ -2,11 +2,20 @@ import type { AttemptDraft } from '../../core/session/useSession';
 import { DEFAULT_SMART, poolOf, smartNewQuota, type ItemState, type Pool, type SmartOptions } from '../../core/srs';
 import type { Tag } from '../../core/types';
 import { checkTyped, normalize } from './answer';
-import { candidateAdjGroups, candidateCells, findCaseOfForm, makeAdjDeclineExercise, makeDeclineExercise } from './decline';
+import {
+  candidateAdjGroups,
+  candidateCells,
+  findAdjCaseOfForm,
+  findCaseOfForm,
+  isAdjAgreementError,
+  makeAdjDeclineExercise,
+  makeDeclineExercise,
+} from './decline';
 import { itemKey, skillOfMode } from './progress';
 import { candidatePronounPrompts, makePronounExercise } from './pronounExercises';
 import { slotTags } from './tags';
-import type { AdjColumn, Adjective, Case, Distractor, FormVariant, GNumber, Lexeme, Pos, Pronoun, Sentence, Slot } from './types';
+import { adjColumn } from './types';
+import type { AdjColumn, Adjective, Case, Distractor, FormVariant, Gender, GNumber, Lexeme, Pos, Pronoun, Sentence, Slot } from './types';
 
 /** Режимы на основе предложений */
 export type SentenceMode = 'choose-form' | 'choose-case' | 'type-form' | 'find-error';
@@ -49,6 +58,11 @@ export interface SessionSettings {
   onlyExceptions: boolean;
   /** Части речи (слоты предложений, слова «Просклоняй»); пусто = все, включая числительные */
   pos: PosFilter[];
+  /**
+   * Чип «Словосочетания»: только пары «прилагательное + существительное» одним заданием;
+   * при нём `pos` не учитывается. Нет в старых сохранённых настройках.
+   */
+  pairsOnly?: boolean;
   /** Число: только ед., только мн. или все */
   number: NumberFilter;
   /** Закрепление в две фазы: сначала «Выбери форму», потом «Впиши форму» для тех же предложений */
@@ -80,6 +94,14 @@ export const posAllowed = (pos: readonly PosFilter[] | undefined, p: Pos) => {
   return !n.length || (n as readonly Pos[]).includes(p);
 };
 
+/** Четвёртый чип частей речи — «Словосочетания»: взаимоисключающий с остальными. */
+export const PAIRS_FILTER = { id: 'pairs', title: 'Словосочетания (прил. + сущ.)' } as const;
+/**
+ * Выбраны ли «Словосочетания»: только пары «прилагательное + существительное»
+ * (предложения без прилагательного, местоимения и «Просклоняй» отдельного существительного не идут).
+ */
+export const pairsOnlyOn = (s: Pick<SessionSettings, 'pairsOnly'>) => !!s.pairsOnly;
+
 export type NumberFilter = 'all' | GNumber;
 export const NUMBER_FILTERS: { id: NumberFilter; title: string }[] = [
   { id: 'all', title: 'Все' },
@@ -95,6 +117,7 @@ export const DEFAULT_SETTINGS: SessionSettings = {
   rules: [],
   onlyExceptions: false,
   pos: [],
+  pairsOnly: false,
   number: 'all',
   twoPhase: false,
   topWords: 0,
@@ -117,7 +140,16 @@ export interface FormOption {
   case: Case;
   number: GNumber;
   variant?: FormVariant;
+  /** Прилагательное другого рода (ошибка согласования) */
+  gender?: Gender;
   correct: boolean;
+}
+
+/** Второе слово парного задания (прилагательное при существительном): свой слот, свои теги. */
+export interface PairPart {
+  slotIdx: number;
+  slot: Slot;
+  tags: Tag[];
 }
 
 interface SentenceExerciseBase {
@@ -126,10 +158,24 @@ interface SentenceExerciseBase {
   slotIdx: number;
   slot: Slot;
   tags: Tag[];
+  /**
+   * Парное задание: прилагательное и существительное — оба пропуски (slot — существительное,
+   * pair — прилагательное). Ответ пишет две попытки — по каждому слову.
+   */
+  pair?: PairPart;
 }
+
+/** Вариант «Выбери форму» для пары: словосочетание целиком, каждое слово — верное или нет. */
+export interface PairOption {
+  noun: FormOption;
+  adj: FormOption;
+}
+
 export interface ChooseFormExercise extends SentenceExerciseBase {
   mode: 'choose-form';
+  /** У парного задания пусто — варианты в pairOptions */
   options: FormOption[];
+  pairOptions?: PairOption[];
 }
 export interface ChooseCaseExercise extends SentenceExerciseBase {
   mode: 'choose-case';
@@ -156,6 +202,8 @@ export interface DeclineExercise {
   number: GNumber;
   accepted: string[];
   tags: Tag[];
+  /** Пара «прилагательное + существительное»: склоняются оба слова, lexeme — вторая часть ответа */
+  phrase?: { itemId: string; accepted: string[]; tags: Tag[] };
 }
 export type PronounContext = 'plain' | 'prep';
 export interface PronounExercise {
@@ -236,6 +284,65 @@ export function makeExercise(
   return { ...base, mode, options };
 }
 
+/** Пара слотов предложения: прилагательное, согласованное с существительным nounIdx. */
+export const adjSlotFor = (sentence: Sentence, nounIdx: number): number =>
+  sentence.slots.findIndex((s) => s.pos === 'adj' && s.agreesWith === nounIdx);
+
+const formOf = (s: { answer: string; case: Case; number: GNumber }): FormOption => ({
+  form: s.answer,
+  case: s.case,
+  number: s.number,
+  correct: true,
+});
+const wrongOf = (d: Distractor): FormOption => ({ ...d, correct: false });
+
+/** Парное задание: существительное nounIdx и его прилагательное adjIdx — оба пропуски. */
+export function makePairExercise(
+  sentence: Sentence,
+  nounIdx: number,
+  adjIdx: number,
+  mode: 'choose-form' | 'type-form',
+  rng: Rng = Math.random,
+): ChooseFormExercise | TypeFormExercise {
+  const slot = sentence.slots[nounIdx];
+  const adj = sentence.slots[adjIdx];
+  const base = {
+    key: newKey(`${sentence.id}#${nounIdx}+${adjIdx}#${mode}`, rng),
+    sentence,
+    slotIdx: nounIdx,
+    slot,
+    tags: [...slotTags(slot), `mode:${mode}`],
+    pair: { slotIdx: adjIdx, slot: adj, tags: [...slotTags(adj), `mode:${mode}`] },
+  };
+  if (mode === 'type-form') return { ...base, mode };
+  // варианты: верное; прилагательное другого рода; неверное существительное; оба в другом падеже
+  const agree = adj.distractors.find((d) => d.gender !== undefined && d.case === adj.case);
+  const adjCase = adj.distractors.filter((d) => d !== agree);
+  const opts: PairOption[] = [{ noun: formOf(slot), adj: formOf(adj) }];
+  if (agree) opts.push({ noun: formOf(slot), adj: wrongOf(agree) });
+  opts.push({ noun: wrongOf(slot.distractors[0]), adj: formOf(adj) });
+  for (const d of adjCase) {
+    const n = slot.distractors.find((x) => x.case === d.case && x.number === d.number) ?? slot.distractors[1];
+    opts.push({ noun: wrongOf(n), adj: wrongOf(d) });
+  }
+  for (const n of slot.distractors) opts.push({ noun: wrongOf(n), adj: wrongOf(adjCase[0] ?? adj.distractors[0]) });
+  const seen = new Set<string>();
+  const unique = opts.filter((o) => {
+    const k = `${o.adj.form} ${o.noun.form}`;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+  return { ...base, mode, options: [], pairOptions: shuffle(unique.slice(0, 4), rng) };
+}
+
+/** Порядок слов пары в предложении: прилагательное перед существительным или после. */
+export const pairOrder = (ex: SentenceExercise): ('noun' | 'adj')[] => {
+  if (!ex.pair) return ['noun'];
+  const t = ex.sentence.text;
+  return t.indexOf(`{${ex.pair.slotIdx}}`) < t.indexOf(`{${ex.slotIdx}}`) ? ['adj', 'noun'] : ['noun', 'adj'];
+};
+
 /**
  * Кандидат в подход: ключ для статусов (навык + задание), само задание (item — чтобы одно и то же
  * предложение не попало в подход дважды разными режимами) и варианты, как его показать.
@@ -243,7 +350,11 @@ export function makeExercise(
  */
 interface Candidate {
   key: string;
+  /** Ключи остальных слов парного задания — группа по прогрессу берётся худшая */
+  extraKeys?: string[];
   item: string;
+  /** Что не повторяется в подходе: предложение целиком (в нём может быть два слота), иначе — само задание */
+  group: string;
   builds: ((rng: Rng) => CasesExercise)[];
 }
 
@@ -251,41 +362,67 @@ interface Candidate {
 function modeAllowed(mode: CasesMode, s: SessionSettings): boolean {
   if (s.rules.length && !isSentenceMode(mode)) return false;
   if (s.onlyExceptions && mode === 'pronouns') return false;
-  if (mode === 'pronouns' && !posAllowed(s.pos, 'pron')) return false;
+  if (mode === 'pronouns' && (!posAllowed(s.pos, 'pron') || pairsOnlyOn(s))) return false;
   if (mode === 'decline' && !posAllowed(s.pos, 'noun') && !posAllowed(s.pos, 'adj')) return false;
   return true;
 }
 
-function candidates(bank: ContentBank, settings: SessionSettings): Candidate[] {
+function candidates(bank: ContentBank, given: SessionSettings): Candidate[] {
+  const onlyPairs = pairsOnlyOn(given);
+  // «Словосочетания» — оба слова пары, остальные чипы не учитываются
+  const settings: SessionSettings = onlyPairs ? { ...given, pos: ['noun', 'adj'] } : given;
   const byKey = new Map<string, Candidate>();
-  const add = (key: string, item: string, build: (rng: Rng) => CasesExercise) => {
+  const add = (key: string, item: string, build: (rng: Rng) => CasesExercise, group = item, extraKeys?: string[]) => {
     const c = byKey.get(key);
-    if (c) c.builds.push(build);
-    else byKey.set(key, { key, item, builds: [build] });
+    if (c) {
+      c.builds.push(build);
+      if (extraKeys) c.extraKeys = [...new Set([...(c.extraKeys ?? []), ...extraKeys])];
+    } else byKey.set(key, { key, item, group, builds: [build], ...(extraKeys ? { extraKeys } : {}) });
   };
+  // выбраны и существительные, и прилагательные — пара из предложения становится одним заданием
+  const pairs = posAllowed(settings.pos, 'noun') && posAllowed(settings.pos, 'adj');
 
   for (const mode of settings.modes) {
     if (!modeAllowed(mode, settings)) continue;
     const skill = skillOfMode(mode);
     if (mode === 'decline') {
-      if (posAllowed(settings.pos, 'noun'))
+      if (posAllowed(settings.pos, 'noun') && !onlyPairs)
         for (const c of candidateCells(bank.lexemes, settings)) {
           const itemId = `lexeme:${c.lexeme.lemma}:${c.number}:${c.case}`;
           add(itemKey(skill, itemId), itemId, (rng) => makeDeclineExercise(c, newKey(itemId, rng)));
         }
       if (posAllowed(settings.pos, 'adj'))
         for (const g of candidateAdjGroups(bank.adjectives ?? [], settings))
-          add(itemKey(skill, g.itemId), g.itemId, (rng) => makeAdjDeclineExercise(g, bank.lexemes, rng, newKey(g.itemId, rng)));
+          add(itemKey(skill, g.itemId), g.itemId, (rng) =>
+            makeAdjDeclineExercise(g, bank.lexemes, rng, newKey(g.itemId, rng), pairs),
+          );
     } else if (mode === 'pronouns') {
       for (const p of candidatePronounPrompts(bank.pronouns, settings)) {
         const ex = makePronounExercise(p, '');
         add(itemKey(skill, ex.itemId), ex.itemId, (rng) => ({ ...ex, key: newKey(ex.itemId, rng) }));
       }
     } else {
-      for (const { sentence, slotIdx } of candidateSlots(bank.sentences, settings))
-        add(itemKey(skill, sentence.id, slotIdx), `${sentence.id}#${slotIdx}`, (rng) =>
-          makeExercise(sentence, slotIdx, mode, rng),
-        );
+      for (const { sentence, slotIdx } of candidateSlots(bank.sentences, settings)) {
+        const slot = sentence.slots[slotIdx];
+        // при паре прилагательное идёт вместе со своим существительным
+        if (pairs && slot.pos === 'adj' && slot.agreesWith !== undefined) continue;
+        const adjIdx = pairs && slot.pos === 'noun' ? adjSlotFor(sentence, slotIdx) : -1;
+        const key = itemKey(skill, sentence.id, slotIdx);
+        const item = `${sentence.id}#${slotIdx}`;
+        if (adjIdx < 0) {
+          if (onlyPairs) continue;
+          add(key, item, (rng) => makeExercise(sentence, slotIdx, mode, rng), sentence.id);
+          continue;
+        }
+        const extra = [itemKey(skill, sentence.id, adjIdx)];
+        if (mode === 'choose-form' || mode === 'type-form')
+          add(key, item, (rng) => makePairExercise(sentence, slotIdx, adjIdx, mode, rng), sentence.id, extra);
+        else if (mode === 'find-error')
+          // ошибка — в одном из двух слов
+          add(key, item, (rng) => makeExercise(sentence, rng() < 0.5 ? slotIdx : adjIdx, mode, rng), sentence.id, extra);
+        // «Определи падеж»: у пары падеж один — спрашиваем по существительному
+        else add(key, item, (rng) => makeExercise(sentence, slotIdx, mode, rng), sentence.id);
+      }
     }
   }
   return [...byKey.values()];
@@ -303,11 +440,22 @@ export interface PoolCounts {
   known: number;
 }
 
+const POOL_RANK: Record<Pool, number> = { errors: 0, due: 1, new: 2, rest: 3 };
+/** Состояние кандидата: у парного — худшее из двух слов (ошибка у любого → «Ошибки»). */
+function candState(c: Candidate, states: StateMap): ItemState | undefined {
+  let best = states.get(c.key);
+  for (const k of c.extraKeys ?? []) {
+    const st = states.get(k);
+    if (POOL_RANK[poolOf(st)] < POOL_RANK[poolOf(best)]) best = st;
+  }
+  return best;
+}
+
 /** Сколько заданий в каждой группе — для экрана настройки и главной. */
 export function poolCounts(bank: ContentBank, settings: SessionSettings, states: StateMap = new Map()): PoolCounts {
   const c: PoolCounts = { total: 0, new: 0, errors: 0, due: 0, rest: 0, learning: 0, known: 0 };
   for (const cand of candidates(bank, settings)) {
-    const st = states.get(cand.key);
+    const st = candState(cand, states);
     c.total++;
     c[poolOf(st)]++;
     if (st?.status === 'learning') c.learning++;
@@ -326,7 +474,7 @@ function inPool(choice: PoolChoice, p: Pool): boolean {
 /** Сколько разных заданий (предложений / клеток) доступно под настройки с учётом группы. */
 export function countAvailable(bank: ContentBank, s: SessionSettings, states: StateMap = new Map()): number {
   const items = new Set<string>();
-  for (const c of candidates(bank, s)) if (inPool(s.pool, poolOf(states.get(c.key)))) items.add(c.item);
+  for (const c of candidates(bank, s)) if (inPool(s.pool, poolOf(candState(c, states)))) items.add(c.item);
   return items.size;
 }
 
@@ -363,11 +511,11 @@ export function buildExercises(
   if (pool === 'all') picked = shuffle(cands, rng);
   else {
     const groups: Record<Pool, Candidate[]> = { errors: [], due: [], new: [], rest: [] };
-    for (const c of cands) groups[poolOf(states.get(c.key))].push(c);
+    for (const c of cands) groups[poolOf(candState(c, states))].push(c);
     // Когда предложение видели последний раз — по любому навыку (выбор и ввод — одно предложение).
     const lastSeen = new Map<string, number>();
     for (const c of cands) {
-      const ts = states.get(c.key)?.lastTs ?? 0;
+      const ts = Math.max(...[c.key, ...(c.extraKeys ?? [])].map((k) => states.get(k)?.lastTs ?? 0));
       if (ts > (lastSeen.get(c.item) ?? 0)) lastSeen.set(c.item, ts);
     }
     // Остальные — от давно не виденных к недавним. Не по сроку: только что решённое получает срок
@@ -382,14 +530,14 @@ export function buildExercises(
     else if (pool === 'due') picked = [...shuffle(groups.due, rng), ...rest];
     else picked = shuffle(groups[pool], rng);
   }
-  // одно предложение — один раз за подход, даже если выбрано несколько режимов
+  // одно предложение — один раз за подход, даже если выбрано несколько режимов или в нём два слота
   const seen = new Set<string>();
   const chosen: Candidate[] = [];
   const take = (list: Candidate[], limit: number) => {
     for (const c of list) {
       if (chosen.length >= limit) break;
-      if (seen.has(c.item)) continue;
-      seen.add(c.item);
+      if (seen.has(c.group)) continue;
+      seen.add(c.group);
       chosen.push(c);
     }
   };
@@ -410,15 +558,20 @@ export function buildTwoPhase(
   smart: SmartOptions = DEFAULT_SMART,
 ): { exercises: SentenceExercise[]; phaseSize: number } {
   const picked = buildExercises(bank, effectiveSettings(settings), rng, states, smart) as SentenceExercise[];
-  const phase1 = picked.map((e) => makeExercise(e.sentence, e.slotIdx, 'choose-form', rng));
-  const phase2 = shuffle(picked, rng).map((e) => makeExercise(e.sentence, e.slotIdx, 'type-form', rng));
+  const again = (e: SentenceExercise, mode: 'choose-form' | 'type-form') =>
+    e.pair ? makePairExercise(e.sentence, e.slotIdx, e.pair.slotIdx, mode, rng) : makeExercise(e.sentence, e.slotIdx, mode, rng);
+  const phase1 = picked.map((e) => again(e, 'choose-form'));
+  const phase2 = shuffle(picked, rng).map((e) => again(e, 'type-form'));
   return { exercises: [...phase1, ...phase2], phaseSize: picked.length };
 }
 
 /** Те же задания заново (для «Повторить ошибки»), с перемешанными вариантами. */
 export function rebuildExercises(exs: CasesExercise[], rng: Rng = Math.random): CasesExercise[] {
   return shuffle(exs, rng).map((e) => {
-    if (isSentenceExercise(e)) return makeExercise(e.sentence, e.slotIdx, e.mode, rng);
+    if (isSentenceExercise(e))
+      return e.pair && (e.mode === 'choose-form' || e.mode === 'type-form')
+        ? makePairExercise(e.sentence, e.slotIdx, e.pair.slotIdx, e.mode, rng)
+        : makeExercise(e.sentence, e.slotIdx, e.mode, rng);
     return { ...e, key: newKey(e.key, rng) };
   });
 }
@@ -427,13 +580,44 @@ function draftBase(ex: SentenceExercise) {
   return { module: 'cases', mode: ex.mode, itemId: ex.sentence.id, slot: ex.slotIdx, tags: ex.tags };
 }
 
+/** Ошибка согласования: прилагательное в верном падеже, но другого рода или числа. */
+const AGREEMENT_TAG = 'error-kind:agreement';
+
+/** Попытка по одному слову выбора: согласование — не путаница падежей. */
+function chosenDraft(ex: SentenceExercise, slotIdx: number, slot: Slot, tags: Tag[], o: FormOption): AttemptDraft {
+  const agreement = !o.correct && o.gender !== undefined && o.case === slot.case;
+  return {
+    module: 'cases',
+    mode: ex.mode,
+    itemId: ex.sentence.id,
+    slot: slotIdx,
+    tags: agreement ? [...tags, AGREEMENT_TAG] : tags,
+    correct: o.correct,
+    expected: slot.answer,
+    given: o.form,
+    givenCategory: agreement ? undefined : o.case,
+  };
+}
+
+/** «Выбери форму» для пары: две попытки — по существительному и по прилагательному. */
+export function gradeChooseFormPair(ex: ChooseFormExercise, o: PairOption): AttemptDraft {
+  const p = ex.pair!;
+  return {
+    ...chosenDraft(ex, ex.slotIdx, ex.slot, ex.tags, o.noun),
+    parts: [chosenDraft(ex, p.slotIdx, p.slot, p.tags, o.adj)],
+  };
+}
+
 export function gradeChooseForm(ex: ChooseFormExercise, option: FormOption): AttemptDraft {
+  const agreement = !option.correct && option.gender !== undefined && option.case === ex.slot.case;
   return {
     ...draftBase(ex),
+    ...(agreement ? { tags: [...ex.tags, AGREEMENT_TAG] } : {}),
     correct: option.correct,
     expected: ex.slot.answer,
     given: option.form,
-    givenCategory: option.case,
+    // согласование — не путаница падежей: в матрицу не идёт
+    givenCategory: agreement ? undefined : option.case,
   };
 }
 
@@ -447,25 +631,68 @@ export function gradeChooseCase(ex: ChooseCaseExercise, picked: Case): AttemptDr
   };
 }
 
-/** Падеж введённой формы: по дистракторам предложения, затем по таблице слова из словаря. */
-function caseOfTyped(slot: Slot, given: string, lexemes: Lexeme[]): Case | undefined {
-  const g = normalize(given);
-  const fromDistractor = slot.distractors.find((d) => normalize(d.form) === g)?.case;
-  if (fromDistractor) return fromDistractor;
-  const lx = lexemes.find((l) => l.lemma === slot.lemma);
-  return lx ? findCaseOfForm(lx, given, slot.number, slot.case) : undefined;
+/** Словари для разбора неверного ввода: таблицы существительных и прилагательных. */
+export interface Dictionary {
+  lexemes: Lexeme[];
+  adjectives?: Adjective[];
 }
 
-/** «Впиши форму»: точная проверка с учётом диакритики. */
-export function gradeTypeForm(ex: TypeFormExercise, given: string, lexemes: Lexeme[] = []): AttemptDraft {
-  const { correct, diacriticOnly } = checkTyped([ex.slot.answer], given);
+/**
+ * Разбор введённой формы: какого она падежа (по дистракторам, затем по таблице из словаря)
+ * или это ошибка согласования (прилагательное верного падежа, но другого рода/числа).
+ */
+function typedError(slot: Slot, given: string, dict: Dictionary): { givenCategory?: Case; agreement?: boolean } {
+  const g = normalize(given);
+  if (slot.pos === 'adj') {
+    const adj = dict.adjectives?.find((a) => a.lemma === slot.lemma);
+    const col = adjColumn(slot.gender, slot.number);
+    const d = slot.distractors.find((x) => normalize(x.form) === g);
+    if ((d?.gender !== undefined && d.case === slot.case) || (adj && isAdjAgreementError(adj, given, col, slot.case)))
+      return { agreement: true };
+    if (d) return { givenCategory: d.case };
+    return { givenCategory: adj ? findAdjCaseOfForm(adj, given, col, slot.case) : undefined };
+  }
+  const fromDistractor = slot.distractors.find((d) => normalize(d.form) === g)?.case;
+  if (fromDistractor) return { givenCategory: fromDistractor };
+  const lx = dict.lexemes.find((l) => l.lemma === slot.lemma);
+  return { givenCategory: lx ? findCaseOfForm(lx, given, slot.number, slot.case) : undefined };
+}
+
+const asDict = (d: Dictionary | Lexeme[]): Dictionary => (Array.isArray(d) ? { lexemes: d } : d);
+
+/** Проверка введённого слова для одного слота. */
+function typedDraft(ex: SentenceExercise, slotIdx: number, slot: Slot, tags: Tag[], given: string, dict: Dictionary): AttemptDraft {
+  const { correct, diacriticOnly } = checkTyped([slot.answer], given);
+  const err = correct || diacriticOnly ? {} : typedError(slot, given, dict);
   return {
-    ...draftBase(ex),
+    module: 'cases',
+    mode: ex.mode,
+    itemId: ex.sentence.id,
+    slot: slotIdx,
+    tags: err.agreement ? [...tags, AGREEMENT_TAG] : tags,
     correct,
-    expected: ex.slot.answer,
+    expected: slot.answer,
     given: given.trim(),
-    givenCategory: correct ? ex.slot.case : caseOfTyped(ex.slot, given, lexemes),
+    givenCategory: correct ? slot.case : err.givenCategory,
     diacriticOnly: diacriticOnly || undefined,
+  };
+}
+
+/** Делит ввод «dużym mieście» на слова пары в порядке предложения (лишние слова — ко второму). */
+export function splitPair(given: string): [string, string] {
+  const w = given.trim().split(/\s+/).filter(Boolean);
+  return [w[0] ?? '', w.slice(1).join(' ')];
+}
+
+/** «Впиши форму»: точная проверка с учётом диакритики. У пары — оба слова, две попытки. */
+export function gradeTypeForm(ex: TypeFormExercise, given: string, dict: Dictionary | Lexeme[] = []): AttemptDraft {
+  const d = asDict(dict);
+  if (!ex.pair) return typedDraft(ex, ex.slotIdx, ex.slot, ex.tags, given, d);
+  const [first, second] = splitPair(given);
+  const [nounGiven, adjGiven] = pairOrder(ex)[0] === 'adj' ? [second, first] : [first, second];
+  return {
+    ...typedDraft(ex, ex.slotIdx, ex.slot, ex.tags, nounGiven, d),
+    parts: [typedDraft(ex, ex.pair.slotIdx, ex.pair.slot, ex.pair.tags, adjGiven, d)],
   };
 }
 
@@ -476,7 +703,7 @@ export function gradeTypeForm(ex: TypeFormExercise, given: string, lexemes: Lexe
 export function gradeFindError(
   ex: FindErrorExercise,
   r: { found: boolean; clicked: string; typed?: string },
-  lexemes: Lexeme[] = [],
+  dict: Dictionary | Lexeme[] = [],
 ): AttemptDraft {
   if (!r.found)
     return {
@@ -488,13 +715,14 @@ export function gradeFindError(
     };
   const typed = r.typed ?? '';
   const { correct, diacriticOnly } = checkTyped([ex.slot.answer], typed);
+  const err = correct || diacriticOnly ? {} : typedError(ex.slot, typed, asDict(dict));
   return {
     ...draftBase(ex),
-    tags: [...ex.tags, 'error-found'],
+    tags: [...ex.tags, 'error-found', ...(err.agreement ? [AGREEMENT_TAG] : [])],
     correct,
     expected: ex.slot.answer,
     given: typed.trim(),
-    givenCategory: correct ? ex.slot.case : caseOfTyped(ex.slot, typed, lexemes),
+    givenCategory: correct ? ex.slot.case : err.givenCategory,
     diacriticOnly: diacriticOnly || undefined,
   };
 }

@@ -3,10 +3,18 @@
    "slots": [{"answer": "pracy", "lemma": "praca", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
      "trigger": {"type": "quantity", "word": "dużo"}, "rule": "quantity_gen", "exception": false,
      "distractors": [{"form": "pracę", "case": "B", "number": "sg"}, {"form": "praca", "case": "M", "number": "sg"}, {"form": "pracą", "case": "N", "number": "sg"}]}]},
-  {"id": "quantity_gen-002", "text": "Poproszę szklankę {0}.", "translation": "Стакан воды, пожалуйста.", "verified": false, "source": "llm",
+  {"id": "quantity_gen-002", "text": "Poproszę szklankę {1} {0}.", "translation": "Стакан холодной воды, пожалуйста.", "verified": false, "source": "llm",
    "slots": [{"answer": "wody", "lemma": "woda", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
      "trigger": {"type": "quantity", "word": "szklankę"}, "rule": "quantity_gen", "exception": false,
-     "distractors": [{"form": "wodę", "case": "B", "number": "sg"}, {"form": "woda", "case": "M", "number": "sg"}, {"form": "wodą", "case": "N", "number": "sg"}]}]},
+     "distractors": [{"form": "wodę", "case": "B", "number": "sg"}, {"form": "woda", "case": "M", "number": "sg"}, {"form": "wodą", "case": "N", "number": "sg"}]}, {
+      "answer": "zimnej", "lemma": "zimny", "case": "D", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "quantity", "word": "szklankę" }, "rule": "quantity_gen", "exception": false,
+      "distractors": [
+        { "form": "zimnego", "case": "D", "number": "sg", "gender": "m-inan" },
+        { "form": "zimną", "case": "B", "number": "sg" },
+        { "form": "zimna", "case": "M", "number": "sg" }
+      ]
+    }]},
   {"id": "quantity_gen-003", "text": "Ile masz {0}?", "translation": "Сколько тебе лет?", "verified": false, "source": "llm",
    "slots": [{"answer": "lat", "lemma": "rok", "case": "D", "number": "pl", "gender": "m-inan", "pos": "noun",
      "trigger": {"type": "quantity", "word": "ile"}, "rule": "quantity_gen", "exception": true,
@@ -16,13 +24,64 @@
    "slots": [{"answer": "mleka", "lemma": "mleko", "case": "D", "number": "sg", "gender": "n", "pos": "noun",
      "trigger": {"type": "quantity", "word": "trochę"}, "rule": "quantity_gen", "exception": false,
      "distractors": [{"form": "mleko", "case": "M", "number": "sg"}, {"form": "mlekiem", "case": "N", "number": "sg"}, {"form": "mleku", "case": "Ms", "number": "sg"}]}]},
-  {"id": "quantity_gen-005", "text": "Kupiłem kilo {0}.", "translation": "Я купил кило яблок.", "verified": false, "source": "llm",
+  {"id": "quantity_gen-005", "text": "Kupiłem kilo {1} {0}.", "translation": "Я купил кило красных яблок.", "verified": false, "source": "llm",
    "slots": [{"answer": "jabłek", "lemma": "jabłko", "case": "D", "number": "pl", "gender": "n", "pos": "noun",
      "trigger": {"type": "quantity", "word": "kilo"}, "rule": "quantity_gen", "exception": false,
-     "distractors": [{"form": "jabłka", "case": "M", "number": "pl"}, {"form": "jabłkami", "case": "N", "number": "pl"}, {"form": "jabłko", "case": "M", "number": "sg"}]}]},
+     "distractors": [{"form": "jabłka", "case": "M", "number": "pl"}, {"form": "jabłkami", "case": "N", "number": "pl"}, {"form": "jabłko", "case": "M", "number": "sg"}]}, {
+      "answer": "czerwonych", "lemma": "czerwony", "case": "D", "number": "pl", "gender": "n", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "quantity", "word": "kilo" }, "rule": "quantity_gen", "exception": false,
+      "distractors": [
+        { "form": "czerwonej", "case": "D", "number": "sg", "gender": "f" },
+        { "form": "czerwone", "case": "B", "number": "pl" },
+        { "form": "czerwonym", "case": "C", "number": "pl" }
+      ]
+    }]},
   {"id":"quantity_gen-006","text":"Babcia ma na wsi dużo {0}.","translation":"У бабушки в деревне много животных.","verified":false,"source":"llm","slots":[{"answer":"zwierząt","lemma":"zwierzę","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"quantity","word":"dużo"},"rule":"quantity_gen","exception":true,"exceptionNote":"zwierzę → основа zwierzęci- / zwierzęt-: zwierzęcia, zwierzęciem; мн. ч. zwierzęta, zwierząt, zwierzętami","distractors":[{"form":"zwierzęta","case":"M","number":"pl"},{"form":"zwierzętami","case":"N","number":"pl"},{"form":"zwierzę","case":"M","number":"sg"}]}]},
   {"id":"quantity_gen-007","text":"Ilu {0} jest w klasie?","translation":"Сколько учеников в классе?","verified":false,"source":"llm","slots":[{"answer":"uczniów","lemma":"uczeń","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"quantity","word":"ilu"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"uczniowie","case":"M","number":"pl"},{"form":"uczniom","case":"C","number":"pl"},{"form":"uczniami","case":"N","number":"pl"}]}]},
   {"id":"quantity_gen-008","text":"Na drzewie siedzi kilka {0}.","translation":"На дереве сидят несколько воробьёв.","verified":false,"source":"llm","slots":[{"answer":"wróbli","lemma":"wróbel","case":"D","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"quantity","word":"kilka"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"wróble","case":"M","number":"pl"},{"form":"wróblami","case":"N","number":"pl"},{"form":"wróbla","case":"D","number":"sg"}]}]},
   {"id":"quantity_gen-009","text":"Mam bardzo mało {0}.","translation":"У меня очень мало времени.","verified":false,"source":"llm","slots":[{"answer":"czasu","lemma":"czas","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"quantity","word":"mało"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"czas","case":"B","number":"sg"},{"form":"czasem","case":"N","number":"sg"},{"form":"czasie","case":"Ms","number":"sg"}]}]},
-  {"id":"quantity_gen-010","text":"Poproszę butelkę {0}.","translation":"Бутылку сока, пожалуйста.","verified":false,"source":"llm","slots":[{"answer":"soku","lemma":"sok","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"quantity","word":"butelkę"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"sok","case":"M","number":"sg"},{"form":"sokiem","case":"N","number":"sg"},{"form":"soki","case":"M","number":"pl"}]}]}
+  {"id":"quantity_gen-010","text":"Poproszę butelkę {0}.","translation":"Бутылку сока, пожалуйста.","verified":false,"source":"llm","slots":[{"answer":"soku","lemma":"sok","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"quantity","word":"butelkę"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"sok","case":"M","number":"sg"},{"form":"sokiem","case":"N","number":"sg"},{"form":"soki","case":"M","number":"pl"}]}]},
+  {
+    "id": "quantity_gen-011", "text": "Mam dużo {1} {0}.", "translation": "У меня много свободного времени.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "czasu", "lemma": "czas", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun",
+      "trigger": { "type": "quantity", "word": "dużo" }, "rule": "quantity_gen", "exception": false,
+      "distractors": [
+        { "form": "czas", "case": "B", "number": "sg" },
+        { "form": "czasie", "case": "Ms", "number": "sg" },
+        { "form": "czasowi", "case": "C", "number": "sg" }
+      ]
+    }, {
+      "answer": "wolnego", "lemma": "wolny", "case": "D", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "quantity", "word": "dużo" }, "rule": "quantity_gen", "exception": false,
+      "distractors": [
+        { "form": "wolnej", "case": "D", "number": "sg", "gender": "f" },
+        { "form": "wolny", "case": "B", "number": "sg" },
+        { "form": "wolnym", "case": "Ms", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "quantity_gen-012", "text": "W parku jest dużo {1} {0}.", "translation": "В парке много маленьких детей.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "dzieci", "lemma": "dziecko", "case": "D", "number": "pl", "gender": "n", "pos": "noun",
+      "trigger": { "type": "quantity", "word": "dużo" }, "rule": "quantity_gen", "exception": true,
+      "exceptionNote": "dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach",
+      "distractors": [
+        { "form": "dzieciach", "case": "Ms", "number": "pl" },
+        { "form": "dzieciom", "case": "C", "number": "pl" },
+        { "form": "dziećmi", "case": "N", "number": "pl" }
+      ]
+    }, {
+      "answer": "małych", "lemma": "mały", "case": "D", "number": "pl", "gender": "n", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "quantity", "word": "dużo" }, "rule": "quantity_gen", "exception": false,
+      "distractors": [
+        { "form": "małej", "case": "D", "number": "sg", "gender": "f" },
+        { "form": "małe", "case": "B", "number": "pl" },
+        { "form": "małym", "case": "C", "number": "pl" }
+      ]
+    }]
+  }
 ]

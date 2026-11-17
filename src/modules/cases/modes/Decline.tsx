@@ -20,7 +20,8 @@ export function Decline({
       {ex.adjective && ex.column ? (
         <div className="space-y-1">
           <p className="text-3xl font-semibold">
-            {ex.adjective.lemma} <span className="font-normal text-slate-500">{ex.lexeme.lemma}</span>
+            {ex.adjective.lemma}{' '}
+            <span className={ex.phrase ? '' : 'font-normal text-slate-500'}>{ex.lexeme.lemma}</span>
             <span className="ml-3 text-base font-normal text-slate-500">
               {ex.adjective.translation} · {ex.lexeme.translation}
             </span>
@@ -29,7 +30,11 @@ export function Decline({
             → <b>{c.pl}</b>, {ADJ_COLUMN_LABELS[ex.column].full}
             <span className="ml-2 text-base text-slate-500">({c.question})</span>
           </p>
-          <p className="text-sm text-slate-500">Впиши только прилагательное — существительное показывает род.</p>
+          <p className="text-sm text-slate-500">
+            {ex.phrase
+              ? 'Впиши оба слова через пробел: прилагательное и существительное.'
+              : 'Впиши только прилагательное — существительное показывает род.'}
+          </p>
         </div>
       ) : (
       <div className="space-y-1">
@@ -47,7 +52,8 @@ export function Decline({
       )}
       <TypeAnswer
         disabled={attempt !== null}
-        state={attempt ? (attempt.correct ? 'correct' : 'wrong') : undefined}
+        state={attempt ? (attempt.correct && (attempt.parts ?? []).every((p) => p.correct) ? 'correct' : 'wrong') : undefined}
+        placeholder={ex.phrase ? 'Введи оба слова…' : undefined}
         onSubmit={(v) => onAnswer(gradeDecline(ex, v))}
       />
     </div>

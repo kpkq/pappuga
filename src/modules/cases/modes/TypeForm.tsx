@@ -1,9 +1,26 @@
 import type { AttemptDraft } from '../../../core/session/useSession';
 import type { Attempt } from '../../../core/types';
 import { TypeAnswer } from '../../../ui/TypeAnswer';
-import { lexemes } from '../data';
-import { gradeTypeForm, type TypeFormExercise } from '../exercises';
+import { adjectives, lexemes } from '../data';
+import { gradeTypeForm, pairOrder, type TypeFormExercise } from '../exercises';
+import type { Slot } from '../types';
 import { NumberHint, SentenceView } from '../ui/SentenceView';
+
+/** Пропуск с леммой до ответа, после — ответ (и зачёркнутый неверный ввод). */
+function Gap({ slot, attempt }: { slot: Slot; attempt: Attempt | undefined | null }) {
+  if (!attempt)
+    return (
+      <span className="inline-block min-w-24 border-b-2 border-slate-400 text-center text-base text-slate-400">
+        {slot.lemma}
+      </span>
+    );
+  if (attempt.correct) return <b className="text-emerald-700">{slot.answer}</b>;
+  return (
+    <>
+      <s className="text-rose-600">{attempt.given || '—'}</s> <b className="text-emerald-700">{slot.answer}</b>
+    </>
+  );
+}
 
 export function TypeForm({
   ex,
@@ -14,29 +31,36 @@ export function TypeForm({
   attempt: Attempt | null;
   onAnswer: (d: AttemptDraft) => void;
 }) {
-  const active = !attempt ? (
-    <span className="inline-block min-w-24 border-b-2 border-slate-400 text-center text-base text-slate-400">
-      {ex.slot.lemma}
-    </span>
-  ) : attempt.correct ? (
-    <b className="text-emerald-700">{ex.slot.answer}</b>
-  ) : (
-    <>
-      <s className="text-rose-600">{attempt.given}</s> <b className="text-emerald-700">{ex.slot.answer}</b>
-    </>
-  );
+  const pair = ex.pair;
+  const ok = attempt && attempt.correct && (attempt.parts ?? []).every((p) => p.correct);
+  const order = pairOrder(ex);
+  const lemmas = order.map((w) => (w === 'adj' ? pair!.slot.lemma : ex.slot.lemma));
 
   return (
     <div className="space-y-6">
-      <SentenceView sentence={ex.sentence} slotIdx={ex.slotIdx} active={active} highlightTrigger={attempt !== null} />
-      <p className="text-sm text-slate-500">
-        Напиши нужную форму слова <b>{ex.slot.lemma}</b>
-        <NumberHint number={ex.slot.number} />
-      </p>
+      <SentenceView
+        sentence={ex.sentence}
+        slotIdx={ex.slotIdx}
+        active={<Gap slot={ex.slot} attempt={attempt} />}
+        pair={pair && { slotIdx: pair.slotIdx, active: <Gap slot={pair.slot} attempt={attempt?.parts?.[0] ?? (attempt ? null : undefined)} /> }}
+        highlightTrigger={attempt !== null}
+      />
+      {pair ? (
+        <p className="text-sm text-slate-500">
+          Впиши оба слова через пробел, по порядку: <b>{lemmas.join(' + ')}</b>
+          <NumberHint number={ex.slot.number} />
+        </p>
+      ) : (
+        <p className="text-sm text-slate-500">
+          Напиши нужную форму слова <b>{ex.slot.lemma}</b>
+          <NumberHint number={ex.slot.number} />
+        </p>
+      )}
       <TypeAnswer
         disabled={attempt !== null}
-        state={attempt ? (attempt.correct ? 'correct' : 'wrong') : undefined}
-        onSubmit={(v) => onAnswer(gradeTypeForm(ex, v, lexemes))}
+        state={attempt ? (ok ? 'correct' : 'wrong') : undefined}
+        placeholder={pair ? 'Введи оба слова…' : undefined}
+        onSubmit={(v) => onAnswer(gradeTypeForm(ex, v, { lexemes, adjectives }))}
       />
     </div>
   );

@@ -3,8 +3,12 @@ import { attemptStore } from '../attempts/store';
 import { newId } from '../id';
 import type { Attempt } from '../types';
 
-/** То, что модуль знает об ответе. id, время и длительность проставляет ядро. */
-export type AttemptDraft = Omit<Attempt, 'id' | 'ts' | 'ms'>;
+type Draft = Omit<Attempt, 'id' | 'ts' | 'ms' | 'parts' | 'partOf'>;
+/**
+ * То, что модуль знает об ответе. id, время и длительность проставляет ядро.
+ * parts — составной ответ (несколько слов в одном задании): каждая часть — своя попытка.
+ */
+export type AttemptDraft = Draft & { parts?: Draft[] };
 
 /**
  * Движок подхода: текущее задание, приём ответа, запись попытки, переход дальше.
@@ -25,18 +29,21 @@ export function useSession<E>(items: E[], initialAttempts: Attempt[] = []) {
 
   const answer = useCallback((draft: AttemptDraft) => {
     if (answered.current) return;
-    const attempt: Attempt = {
-      ...draft,
-      id: newId(),
-      ts: Date.now(),
-      ms: Math.round(performance.now() - shownAt.current),
-    };
+    const { parts: partDrafts, ...main } = draft;
+    const ts = Date.now();
+    const ms = Math.round(performance.now() - shownAt.current);
+    const id = newId();
+    const parts: Attempt[] = (partDrafts ?? []).map((p) => ({ ...p, id: newId(), ts, ms, partOf: id }));
+    const attempt: Attempt = { ...main, id, ts, ms, ...(parts.length ? { parts } : {}) };
     // помечаем ответ только когда попытка собрана — если что-то упадёт выше, можно нажать ещё раз
     answered.current = true;
     currentRef.current = attempt;
     setCurrent(attempt);
     setAttempts((prev) => [...prev, attempt]);
-    attemptStore.add(attempt).catch((err) => console.error('Не удалось сохранить попытку', err));
+    // в хранилище каждая часть — отдельная запись (статистика по каждому слову)
+    const stored: Attempt[] = [{ ...main, id, ts, ms }, ...parts];
+    for (const a of stored)
+      attemptStore.add(a).catch((err) => console.error('Не удалось сохранить попытку', err));
   }, []);
 
   const next = useCallback(() => {

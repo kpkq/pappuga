@@ -1,25 +1,71 @@
 [
-  {"id": "to_jest_nom-001", "text": "To jest mój {0}.", "translation": "Это мой друг.", "verified": false, "source": "llm",
+  {"id": "to_jest_nom-001", "text": "To jest mój {1} {0}.", "translation": "Это мой хороший друг.", "verified": false, "source": "llm",
    "slots": [{"answer": "przyjaciel", "lemma": "przyjaciel", "case": "M", "number": "sg", "gender": "m-pers", "pos": "noun",
      "trigger": {"type": "construction", "word": "to jest"}, "rule": "to_jest_nom", "exception": false,
-     "distractors": [{"form": "przyjacielem", "case": "N", "number": "sg"}, {"form": "przyjaciela", "case": "D", "number": "sg"}, {"form": "przyjacielowi", "case": "C", "number": "sg"}]}]},
-  {"id": "to_jest_nom-002", "text": "To jest nasza nowa {0}.", "translation": "Это наша новая учительница.", "verified": false, "source": "llm",
+     "distractors": [{"form": "przyjacielem", "case": "N", "number": "sg"}, {"form": "przyjaciela", "case": "D", "number": "sg"}, {"form": "przyjacielowi", "case": "C", "number": "sg"}]}, {
+      "answer": "dobry", "lemma": "dobry", "case": "M", "number": "sg", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "construction", "word": "to jest" }, "rule": "to_jest_nom", "exception": false,
+      "distractors": [
+        { "form": "dobra", "case": "M", "number": "sg", "gender": "f" },
+        { "form": "dobrego", "case": "B", "number": "sg" },
+        { "form": "dobrym", "case": "N", "number": "sg" }
+      ]
+    }]},
+  {"id": "to_jest_nom-002", "text": "To jest nasza {1} {0}.", "translation": "Это наша новая учительница.", "verified": false, "source": "llm",
    "slots": [{"answer": "nauczycielka", "lemma": "nauczycielka", "case": "M", "number": "sg", "gender": "f", "pos": "noun",
      "trigger": {"type": "construction", "word": "to jest"}, "rule": "to_jest_nom", "exception": false,
-     "distractors": [{"form": "nauczycielką", "case": "N", "number": "sg"}, {"form": "nauczycielkę", "case": "B", "number": "sg"}, {"form": "nauczycielki", "case": "D", "number": "sg"}]}]},
+     "distractors": [{"form": "nauczycielką", "case": "N", "number": "sg"}, {"form": "nauczycielkę", "case": "B", "number": "sg"}, {"form": "nauczycielki", "case": "D", "number": "sg"}]}, {
+      "answer": "nowa", "lemma": "nowy", "case": "M", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "construction", "word": "to jest" }, "rule": "to_jest_nom", "exception": false,
+      "distractors": [
+        { "form": "nowy", "case": "M", "number": "sg", "gender": "m-inan" },
+        { "form": "nową", "case": "B", "number": "sg" },
+        { "form": "nowej", "case": "D", "number": "sg" }
+      ]
+    }]},
   {"id": "to_jest_nom-003", "text": "To są moje {0}.", "translation": "Это мои дети.", "verified": false, "source": "llm",
    "slots": [{"answer": "dzieci", "lemma": "dziecko", "case": "M", "number": "pl", "gender": "n", "pos": "noun",
      "trigger": {"type": "construction", "word": "to są"}, "rule": "to_jest_nom", "exception": true,
      "exceptionNote": "dziecko, мн. ч.: dzieci, dzieci, dzieciom, dziećmi, o dzieciach (M и D мн. ч. совпадают)",
      "distractors": [{"form": "dziećmi", "case": "N", "number": "pl"}, {"form": "dzieciom", "case": "C", "number": "pl"}, {"form": "dziecko", "case": "M", "number": "sg"}]}]},
-  {"id": "to_jest_nom-004", "text": "To był bardzo dobry {0}.", "translation": "Это был очень хороший фильм.", "verified": false, "source": "llm",
+  {"id": "to_jest_nom-004", "text": "To był bardzo {1} {0}.", "translation": "Это был очень хороший фильм.", "verified": false, "source": "llm",
    "slots": [{"answer": "film", "lemma": "film", "case": "M", "number": "sg", "gender": "m-inan", "pos": "noun",
      "trigger": {"type": "construction", "word": "to był"}, "rule": "to_jest_nom", "exception": false,
-     "distractors": [{"form": "filmem", "case": "N", "number": "sg"}, {"form": "filmu", "case": "D", "number": "sg"}, {"form": "filmie", "case": "Ms", "number": "sg"}]}]},
+     "distractors": [{"form": "filmem", "case": "N", "number": "sg"}, {"form": "filmu", "case": "D", "number": "sg"}, {"form": "filmie", "case": "Ms", "number": "sg"}]}, {
+      "answer": "dobry", "lemma": "dobry", "case": "M", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "construction", "word": "to był" }, "rule": "to_jest_nom", "exception": false,
+      "distractors": [
+        { "form": "dobra", "case": "M", "number": "sg", "gender": "f" },
+        { "form": "dobrego", "case": "D", "number": "sg" },
+        { "form": "dobrym", "case": "N", "number": "sg" }
+      ]
+    }]},
   {"id":"to_jest_nom-005","text":"To jest mój {0} Burek.","translation":"Это мой пёс Бурек.","verified":false,"source":"llm","slots":[{"answer":"pies","lemma":"pies","case":"M","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"construction","word":"to jest"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"psem","case":"N","number":"sg"},{"form":"psa","case":"D","number":"sg"},{"form":"psu","case":"C","number":"sg"}]}]},
   {"id":"to_jest_nom-006","text":"To są nasze {0}, Mruczek i Puszek.","translation":"Это наши коты, Мручек и Пушек.","verified":false,"source":"llm","slots":[{"answer":"koty","lemma":"kot","case":"M","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"construction","word":"to są"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"kotami","case":"N","number":"pl"},{"form":"kotów","case":"D","number":"pl"},{"form":"kot","case":"M","number":"sg"}]}]},
-  {"id":"to_jest_nom-007","text":"To jest bardzo stare {0}.","translation":"Это очень старый город.","verified":false,"source":"llm","slots":[{"answer":"miasto","lemma":"miasto","case":"M","number":"sg","gender":"n","pos":"noun","trigger":{"type":"construction","word":"to jest"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"miastem","case":"N","number":"sg"},{"form":"miasta","case":"D","number":"sg"},{"form":"mieście","case":"Ms","number":"sg"}]}]},
+  {"id":"to_jest_nom-007","text":"To jest bardzo {1} {0}.","translation":"Это очень старый город.","verified":false,"source":"llm","slots":[{"answer":"miasto","lemma":"miasto","case":"M","number":"sg","gender":"n","pos":"noun","trigger":{"type":"construction","word":"to jest"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"miastem","case":"N","number":"sg"},{"form":"miasta","case":"D","number":"sg"},{"form":"mieście","case":"Ms","number":"sg"}]},{"answer":"stare","lemma":"stary","case":"M","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"to jest"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"stara","case":"M","number":"sg","gender":"f"},{"form":"starego","case":"D","number":"sg"},{"form":"starym","case":"N","number":"sg"}],"agreesWith":0}]},
   {"id":"to_jest_nom-008","text":"To są moi {0} ze studiów.","translation":"Это мои приятели по учёбе.","verified":false,"source":"llm","slots":[{"answer":"koledzy","lemma":"kolega","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"to są"},"rule":"to_jest_nom","exception":true,"exceptionNote":"kolega — м. р. на -a: koledze, kolegę, kolego; мн. ч. koledzy (g → dz)","distractors":[{"form":"kolegami","case":"N","number":"pl"},{"form":"kolegów","case":"D","number":"pl"},{"form":"kolega","case":"M","number":"sg"}]}]},
   {"id":"to_jest_nom-009","text":"To jest {0} mojego brata.","translation":"Это квартира моего брата.","verified":false,"source":"llm","slots":[{"answer":"mieszkanie","lemma":"mieszkanie","case":"M","number":"sg","gender":"n","pos":"noun","trigger":{"type":"construction","word":"to jest"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"mieszkaniem","case":"N","number":"sg"},{"form":"mieszkania","case":"D","number":"sg"},{"form":"mieszkaniu","case":"Ms","number":"sg"}]}]},
-  {"id":"to_jest_nom-010","text":"To są {0} z wakacji.","translation":"Это фотографии с отпуска.","verified":false,"source":"llm","slots":[{"answer":"zdjęcia","lemma":"zdjęcie","case":"M","number":"pl","gender":"n","pos":"noun","trigger":{"type":"construction","word":"to są"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"zdjęciami","case":"N","number":"pl"},{"form":"zdjęć","case":"D","number":"pl"},{"form":"zdjęcie","case":"M","number":"sg"}]}]}
+  {"id":"to_jest_nom-010","text":"To są {0} z wakacji.","translation":"Это фотографии с отпуска.","verified":false,"source":"llm","slots":[{"answer":"zdjęcia","lemma":"zdjęcie","case":"M","number":"pl","gender":"n","pos":"noun","trigger":{"type":"construction","word":"to są"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"zdjęciami","case":"N","number":"pl"},{"form":"zdjęć","case":"D","number":"pl"},{"form":"zdjęcie","case":"M","number":"sg"}]}]},
+  {
+    "id": "to_jest_nom-011", "text": "To są moi {1} {0}.", "translation": "Это мои новые коллеги.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "koledzy", "lemma": "kolega", "case": "M", "number": "pl", "gender": "m-pers", "pos": "noun",
+      "trigger": { "type": "construction", "word": "to są" }, "rule": "to_jest_nom", "exception": true,
+      "exceptionNote": "kolega — м. р. на -a: koledze, kolegę, kolego; мн. ч. koledzy (g → dz)",
+      "distractors": [
+        { "form": "kolegów", "case": "B", "number": "pl" },
+        { "form": "kolegami", "case": "N", "number": "pl" },
+        { "form": "kolegom", "case": "C", "number": "pl" }
+      ]
+    }, {
+      "answer": "nowi", "lemma": "nowy", "case": "M", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "construction", "word": "to są" }, "rule": "to_jest_nom", "exception": false,
+      "distractors": [
+        { "form": "nowe", "case": "M", "number": "pl", "gender": "f" },
+        { "form": "nowych", "case": "B", "number": "pl" },
+        { "form": "nowymi", "case": "N", "number": "pl" }
+      ]
+    }]
+  }
 ]

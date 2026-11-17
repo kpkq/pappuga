@@ -22,6 +22,21 @@ export function TypedFeedback({
   const exception = ex.mode === 'decline' && !adj && ex.lexeme.exception ? ex.lexeme.exceptionNote : undefined;
   const given = attempt.givenCategory as Case | undefined;
 
+  const lemma = ex.mode === 'decline' ? ex.lexeme.lemma : '';
+  const nounPart = ex.mode === 'decline' && ex.phrase ? attempt.parts?.[0] : undefined;
+  const allOk = attempt.correct && (attempt.parts ?? []).every((p) => p.correct);
+  let nounNote: string | null = null;
+  if (nounPart && !nounPart.correct) {
+    const gc = nounPart.givenCategory as Case | undefined;
+    nounNote = !nounPart.given
+      ? `Существительное «${lemma}» не вписано.`
+      : nounPart.diacriticOnly
+        ? `«${nounPart.given}» — почти верно, проверь польские буквы.`
+        : gc
+          ? `«${nounPart.given}» — это ${caseName(gc)}.`
+          : `Формы «${nounPart.given}» нет в таблице слова «${lemma}».`;
+  }
+
   let wrongNote: string | null = null;
   if (!attempt.correct) {
     if (attempt.diacriticOnly) wrongNote = 'Почти верно — проверь польские буквы (ą, ę, ó, ł…).';
@@ -43,12 +58,18 @@ export function TypedFeedback({
   return (
     <div
       className={`space-y-4 rounded-xl border p-5 ${
-        attempt.correct ? 'border-emerald-300 bg-emerald-50' : 'border-rose-300 bg-rose-50'
+        allOk ? 'border-emerald-300 bg-emerald-50' : 'border-rose-300 bg-rose-50'
       }`}
     >
       <div className="flex items-baseline justify-between gap-4">
-        <div className={`text-lg font-semibold ${attempt.correct ? 'text-emerald-700' : 'text-rose-700'}`}>
-          {attempt.correct ? '✓ Верно' : attempt.diacriticOnly ? '≈ Почти' : '✗ Неверно'}
+        <div className={`text-lg font-semibold ${allOk ? 'text-emerald-700' : 'text-rose-700'}`}>
+          {allOk
+            ? '✓ Верно'
+            : nounPart && (attempt.correct || nounPart.correct)
+              ? '½ Одно слово верно'
+              : attempt.diacriticOnly
+                ? '≈ Почти'
+                : '✗ Неверно'}
         </div>
         {exception && (
           <span className="rounded-full bg-violet-600 px-2.5 py-0.5 text-xs font-medium text-white">Исключение</span>
@@ -56,6 +77,7 @@ export function TypedFeedback({
       </div>
 
       {wrongNote && <p className="text-rose-800">{wrongNote}</p>}
+      {nounNote && <p className="text-rose-800">{nounNote}</p>}
 
       <p className="text-sm">
         <span className="text-slate-500">Правильно: </span>
@@ -69,8 +91,10 @@ export function TypedFeedback({
       </p>
       {ex.mode === 'decline' && adj && (
         <p className="text-sm">
-          <span className="text-slate-500">Вместе: </span>
-          {ex.accepted[0]} {lexemeForms(ex.lexeme, ex.number, ex.case)[0]}
+          <span className="text-slate-500">{ex.phrase ? 'Правильно вместе: ' : 'Вместе: '}</span>
+          <b>
+            {ex.accepted[0]} {lexemeForms(ex.lexeme, ex.number, ex.case)[0]}
+          </b>
         </p>
       )}
 
@@ -85,7 +109,10 @@ export function TypedFeedback({
 
       <div className="overflow-x-auto rounded-lg bg-white/70 p-2">
         {ex.mode === 'decline' && adj && ex.column ? (
-          <AdjectiveTable adjective={adj} active={{ case: ex.case, column: ex.column }} />
+          <div className="space-y-3">
+            <AdjectiveTable adjective={adj} active={{ case: ex.case, column: ex.column }} />
+            {ex.phrase && <LexemeTable lexeme={ex.lexeme} active={{ case: ex.case, number: ex.number }} />}
+          </div>
         ) : ex.mode === 'decline' ? (
           <LexemeTable lexeme={ex.lexeme} active={{ case: ex.case, number: ex.number }} />
         ) : (

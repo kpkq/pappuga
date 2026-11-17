@@ -145,8 +145,14 @@ describe('buildExercises для новых режимов', () => {
     expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pos: ['pron'] })).toBe(slotsOf(['pron']));
     expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pos: ['noun'] })).toBe(slotsOf(['noun']));
     expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pos: ['noun', 'pron'] })).toBe(slotsOf(['noun', 'pron']));
-    // ничего не выбрано — все слоты, в том числе числительные
-    expect(countAvailable(bank, DEFAULT_SETTINGS)).toBe(bank.sentences.flatMap((s) => s.slots).length);
+    // ничего не выбрано — все слоты, в том числе числительные; пара «прил. + сущ.» — одно задание
+    const paired = bank.sentences.flatMap((s) => s.slots).filter((sl) => sl.pos === 'adj' && sl.agreesWith !== undefined).length;
+    expect(countAvailable(bank, DEFAULT_SETTINGS)).toBe(bank.sentences.flatMap((s) => s.slots).length - paired);
+    // сущ. + прил. — все существительные, пара — одно задание; «Только словосочетания» — только пары
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pos: ['noun', 'adj'] })).toBe(slotsOf(['noun']));
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pairsOnly: true })).toBe(paired);
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pos: ['adj'], pairsOnly: true })).toBe(paired);
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pos: ['noun', 'pron'], pairsOnly: true })).toBe(paired); // чипы при «Словосочетаниях» не учитываются;
     expect(countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['pronouns'] })).toBe(bank.pronouns.length * 9);
   });
 

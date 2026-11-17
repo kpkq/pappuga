@@ -5,9 +5,72 @@
   {"id":"verb_na_acc-004","text":"Rodzice nie zgodzili się na {0}.","translation":"Родители не согласились на экскурсию.","verified":false,"source":"llm","slots":[{"answer":"wycieczkę","lemma":"wycieczka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"zgodzić się na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"wycieczki","case":"D","number":"sg"},{"form":"wycieczce","case":"Ms","number":"sg"},{"form":"wycieczką","case":"N","number":"sg"}]}]},
   {"id":"verb_na_acc-005","text":"Czekamy na {0}.","translation":"Мы ждём врача.","verified":false,"source":"llm","slots":[{"answer":"lekarza","lemma":"lekarz","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"czekać na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"lekarz","case":"M","number":"sg"},{"form":"lekarzowi","case":"C","number":"sg"},{"form":"lekarzem","case":"N","number":"sg"}]}]},
   {"id":"verb_na_acc-006","text":"Długo czekaliśmy na {0}.","translation":"Мы долго ждали автобус.","verified":false,"source":"llm","slots":[{"answer":"autobus","lemma":"autobus","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"czekać na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"autobusu","case":"D","number":"sg"},{"form":"autobusie","case":"Ms","number":"sg"},{"form":"autobusem","case":"N","number":"sg"}]}]},
-  {"id":"verb_na_acc-007","text":"Uważaj na {0}, on gryzie.","translation":"Осторожно с собакой, она кусается.","verified":false,"source":"llm","slots":[{"answer":"psa","lemma":"pies","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"uważać na"},"rule":"verb_na_acc","exception":false,"tags":["alternation"],"distractors":[{"form":"psie","case":"Ms","number":"sg"},{"form":"psu","case":"C","number":"sg"},{"form":"psem","case":"N","number":"sg"}]}]},
+  {"id":"verb_na_acc-007","text":"Uważaj na {1} {0}, on gryzie.","translation":"Осторожно с чёрной собакой, она кусается.","verified":false,"source":"llm","slots":[{"answer":"psa","lemma":"pies","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"uważać na"},"rule":"verb_na_acc","exception":false,"tags":["alternation"],"distractors":[{"form":"psie","case":"Ms","number":"sg"},{"form":"psu","case":"C","number":"sg"},{"form":"psem","case":"N","number":"sg"}]},{"answer":"czarnego","lemma":"czarny","case":"B","number":"sg","gender":"m-anim","pos":"adj","trigger":{"type":"verb","word":"uważać na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"czarną","case":"B","number":"sg","gender":"f"},{"form":"czarny","case":"M","number":"sg"},{"form":"czarnym","case":"N","number":"sg"}],"agreesWith":0}]},
   {"id":"verb_na_acc-008","text":"Dzieci patrzyły na {0} w zoo.","translation":"Дети смотрели на животных в зоопарке.","verified":false,"source":"llm","slots":[{"answer":"zwierzęta","lemma":"zwierzę","case":"B","number":"pl","gender":"n","pos":"noun","trigger":{"type":"verb","word":"patrzeć na"},"rule":"verb_na_acc","exception":true,"exceptionNote":"zwierzę → основа zwierzęci- / zwierzęt-: zwierzęcia, zwierzęciem; мн. ч. zwierzęta, zwierząt, zwierzętami","distractors":[{"form":"zwierząt","case":"D","number":"pl"},{"form":"zwierzętach","case":"Ms","number":"pl"},{"form":"zwierzętami","case":"N","number":"pl"}]}]},
   {"id":"verb_na_acc-009","text":"Babcia czeka na {0}.","translation":"Бабушка ждёт внуков.","verified":false,"source":"llm","slots":[{"answer":"wnuków","lemma":"wnuk","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"czekać na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"wnukowie","case":"M","number":"pl"},{"form":"wnukom","case":"C","number":"pl"},{"form":"wnukami","case":"N","number":"pl"}]}]},
   {"id":"verb_na_acc-010","text":"Liczę na twoją {0}.","translation":"Я рассчитываю на твою помощь.","verified":false,"source":"llm","slots":[{"answer":"pomoc","lemma":"pomoc","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"liczyć na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"pomocy","case":"D","number":"sg"},{"form":"pomocą","case":"N","number":"sg"},{"form":"pomoce","case":"B","number":"pl"}]}]},
-  {"id":"verb_na_acc-011","text":"Nie zgadzam się na takie {0}.","translation":"Я не согласен на такие условия.","verified":false,"source":"llm","slots":[{"answer":"warunki","lemma":"warunek","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"zgadzać się na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"warunków","case":"D","number":"pl"},{"form":"warunkach","case":"Ms","number":"pl"},{"form":"warunkami","case":"N","number":"pl"}]}]}
+  {"id":"verb_na_acc-011","text":"Nie zgadzam się na takie {0}.","translation":"Я не согласен на такие условия.","verified":false,"source":"llm","slots":[{"answer":"warunki","lemma":"warunek","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"zgadzać się na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"warunków","case":"D","number":"pl"},{"form":"warunkach","case":"Ms","number":"pl"},{"form":"warunkami","case":"N","number":"pl"}]}]},
+  {
+    "id": "verb_na_acc-012", "text": "Czekam na {1} {0}.", "translation": "Я жду последний поезд.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "pociąg", "lemma": "pociąg", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun",
+      "trigger": { "type": "verb", "word": "czekać na" }, "rule": "verb_na_acc", "exception": false,
+      "distractors": [
+        { "form": "pociągu", "case": "D", "number": "sg" },
+        { "form": "pociągiem", "case": "N", "number": "sg" },
+        { "form": "pociągowi", "case": "C", "number": "sg" }
+      ]
+    }, {
+      "answer": "ostatni", "lemma": "ostatni", "case": "B", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "verb", "word": "czekać na" }, "rule": "verb_na_acc", "exception": false,
+      "distractors": [
+        { "form": "ostatnią", "case": "B", "number": "sg", "gender": "f" },
+        { "form": "ostatniego", "case": "D", "number": "sg" },
+        { "form": "ostatnim", "case": "N", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "verb_na_acc-013", "text": "Patrz na tego {1} {0}!", "translation": "Посмотри на эту большую собаку!",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "psa", "lemma": "pies", "case": "B", "number": "sg", "gender": "m-anim", "pos": "noun",
+      "trigger": { "type": "verb", "word": "patrzeć na" }, "rule": "verb_na_acc", "exception": false,
+      "distractors": [
+        { "form": "pies", "case": "M", "number": "sg" },
+        { "form": "psem", "case": "N", "number": "sg" },
+        { "form": "psie", "case": "Ms", "number": "sg" }
+      ]
+    }, {
+      "answer": "dużego", "lemma": "duży", "case": "B", "number": "sg", "gender": "m-anim", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "verb", "word": "patrzeć na" }, "rule": "verb_na_acc", "exception": false,
+      "distractors": [
+        { "form": "dużą", "case": "B", "number": "sg", "gender": "f" },
+        { "form": "duży", "case": "M", "number": "sg" },
+        { "form": "dużym", "case": "N", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "verb_na_acc-014", "text": "Czekamy na {1} {0}.", "translation": "Мы ждём нового врача.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "lekarza", "lemma": "lekarz", "case": "B", "number": "sg", "gender": "m-pers", "pos": "noun",
+      "trigger": { "type": "verb", "word": "czekać na" }, "rule": "verb_na_acc", "exception": false,
+      "distractors": [
+        { "form": "lekarz", "case": "M", "number": "sg" },
+        { "form": "lekarzem", "case": "N", "number": "sg" },
+        { "form": "lekarzu", "case": "Ms", "number": "sg" }
+      ]
+    }, {
+      "answer": "nowego", "lemma": "nowy", "case": "B", "number": "sg", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "verb", "word": "czekać na" }, "rule": "verb_na_acc", "exception": false,
+      "distractors": [
+        { "form": "nową", "case": "B", "number": "sg", "gender": "f" },
+        { "form": "nowy", "case": "M", "number": "sg" },
+        { "form": "nowym", "case": "N", "number": "sg" }
+      ]
+    }]
+  }
 ]

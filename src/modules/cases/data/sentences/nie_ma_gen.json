@@ -8,5 +8,47 @@
   {"id":"nie_ma_gen-007","text":"Na drzewie nie było już {0}.","translation":"На дереве уже не было птиц.","verified":false,"source":"llm","slots":[{"answer":"ptaków","lemma":"ptak","case":"D","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"negation","word":"nie było"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"ptaki","case":"M","number":"pl"},{"form":"ptakami","case":"N","number":"pl"},{"form":"ptaka","case":"D","number":"sg"}]}]},
   {"id":"nie_ma_gen-008","text":"{0} nie ma w domu od rana.","translation":"Кота нет дома с утра.","verified":false,"source":"llm","slots":[{"answer":"Kota","lemma":"kot","case":"D","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"negation","word":"nie ma"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"Kot","case":"M","number":"sg"},{"form":"Kotem","case":"N","number":"sg"},{"form":"Kotu","case":"C","number":"sg"}]}]},
   {"id":"nie_ma_gen-009","text":"W tej wsi nie ma {0}.","translation":"В этой деревне нет школы.","verified":false,"source":"llm","slots":[{"answer":"szkoły","lemma":"szkoła","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"negation","word":"nie ma"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"szkoła","case":"M","number":"sg"},{"form":"szkołę","case":"B","number":"sg"},{"form":"szkole","case":"Ms","number":"sg"}]}]},
-  {"id":"nie_ma_gen-010","text":"W kinie nie było wolnych {0}.","translation":"В кинотеатре не было свободных мест.","verified":false,"source":"llm","slots":[{"answer":"miejsc","lemma":"miejsce","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"negation","word":"nie było"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"miejsca","case":"M","number":"pl"},{"form":"miejscach","case":"Ms","number":"pl"},{"form":"miejsce","case":"M","number":"sg"}]}]}
+  {"id":"nie_ma_gen-010","text":"W kinie nie było {1} {0}.","translation":"В кинотеатре не было свободных мест.","verified":false,"source":"llm","slots":[{"answer":"miejsc","lemma":"miejsce","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"negation","word":"nie było"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"miejsca","case":"M","number":"pl"},{"form":"miejscach","case":"Ms","number":"pl"},{"form":"miejsce","case":"M","number":"sg"}]},{"answer":"wolnych","lemma":"wolny","case":"D","number":"pl","gender":"n","pos":"adj","trigger":{"type":"negation","word":"nie było"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"wolnej","case":"D","number":"sg","gender":"f"},{"form":"wolne","case":"B","number":"pl"},{"form":"wolnym","case":"C","number":"pl"}],"agreesWith":0}]},
+  {
+    "id": "nie_ma_gen-011", "text": "W tym mieście nie ma {1} {0}.", "translation": "В этом городе нет хорошей школы.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "szkoły", "lemma": "szkoła", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
+      "trigger": { "type": "negation", "word": "nie ma" }, "rule": "nie_ma_gen", "exception": false,
+      "distractors": [
+        { "form": "szkołę", "case": "B", "number": "sg" },
+        { "form": "szkoła", "case": "M", "number": "sg" },
+        { "form": "szkole", "case": "Ms", "number": "sg" }
+      ]
+    }, {
+      "answer": "dobrej", "lemma": "dobry", "case": "D", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "negation", "word": "nie ma" }, "rule": "nie_ma_gen", "exception": false,
+      "distractors": [
+        { "form": "dobrego", "case": "D", "number": "sg", "gender": "m-inan" },
+        { "form": "dobrą", "case": "B", "number": "sg" },
+        { "form": "dobra", "case": "M", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "nie_ma_gen-012", "text": "Wczoraj w domu nie było {1} {0}.", "translation": "Вчера дома не было горячей воды.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "wody", "lemma": "woda", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
+      "trigger": { "type": "negation", "word": "nie było" }, "rule": "nie_ma_gen", "exception": false,
+      "distractors": [
+        { "form": "wodę", "case": "B", "number": "sg" },
+        { "form": "woda", "case": "M", "number": "sg" },
+        { "form": "wodzie", "case": "Ms", "number": "sg" }
+      ]
+    }, {
+      "answer": "ciepłej", "lemma": "ciepły", "case": "D", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "negation", "word": "nie było" }, "rule": "nie_ma_gen", "exception": false,
+      "distractors": [
+        { "form": "ciepłego", "case": "D", "number": "sg", "gender": "m-inan" },
+        { "form": "ciepłą", "case": "B", "number": "sg" },
+        { "form": "ciepła", "case": "M", "number": "sg" }
+      ]
+    }]
+  }
 ]

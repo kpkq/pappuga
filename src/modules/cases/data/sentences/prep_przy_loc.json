@@ -1,8 +1,16 @@
 [
-  {"id": "prep_przy_loc-001", "text": "Lubię siedzieć przy {0}.", "translation": "Я люблю сидеть у окна.", "verified": false, "source": "llm",
+  {"id": "prep_przy_loc-001", "text": "Lubię siedzieć przy {1} {0}.", "translation": "Я люблю сидеть у открытого окна.", "verified": false, "source": "llm",
    "slots": [{"answer": "oknie", "lemma": "okno", "case": "Ms", "number": "sg", "gender": "n", "pos": "noun",
      "trigger": {"type": "prep", "word": "przy"}, "rule": "prep_przy_loc", "exception": false,
-     "distractors": [{"form": "okno", "case": "B", "number": "sg"}, {"form": "okna", "case": "D", "number": "sg"}, {"form": "oknem", "case": "N", "number": "sg"}]}]},
+     "distractors": [{"form": "okno", "case": "B", "number": "sg"}, {"form": "okna", "case": "D", "number": "sg"}, {"form": "oknem", "case": "N", "number": "sg"}]}, {
+      "answer": "otwartym", "lemma": "otwarty", "case": "Ms", "number": "sg", "gender": "n", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "prep", "word": "przy" }, "rule": "prep_przy_loc", "exception": false,
+      "distractors": [
+        { "form": "otwartej", "case": "Ms", "number": "sg", "gender": "f" },
+        { "form": "otwartego", "case": "D", "number": "sg" },
+        { "form": "otwartemu", "case": "C", "number": "sg" }
+      ]
+    }]},
   {"id": "prep_przy_loc-002", "text": "Rozmawialiśmy przy {0}.", "translation": "Мы разговаривали за ужином.", "verified": false, "source": "llm",
    "slots": [{"answer": "kolacji", "lemma": "kolacja", "case": "Ms", "number": "sg", "gender": "f", "pos": "noun",
      "trigger": {"type": "prep", "word": "przy"}, "rule": "prep_przy_loc", "exception": false,
@@ -19,7 +27,50 @@
   {"id":"prep_przy_loc-005","text":"Pies śpi przy {0}.","translation":"Собака спит у камина.","verified":false,"source":"llm","slots":[{"answer":"kominku","lemma":"kominek","case":"Ms","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"distractors":[{"form":"kominek","case":"B","number":"sg"},{"form":"kominka","case":"D","number":"sg"},{"form":"kominkiem","case":"N","number":"sg"}]}]},
   {"id":"prep_przy_loc-006","text":"Przy {0} jest przystanek.","translation":"У вокзала есть остановка.","verified":false,"source":"llm","slots":[{"answer":"dworcu","lemma":"dworzec","case":"Ms","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"tags":["alternation"],"distractors":[{"form":"dworzec","case":"B","number":"sg"},{"form":"dworca","case":"D","number":"sg"},{"form":"dworcem","case":"N","number":"sg"}]}]},
   {"id":"prep_przy_loc-007","text":"Nie kłóćcie się przy {0}!","translation":"Не ссорьтесь при гостях!","verified":false,"source":"llm","slots":[{"answer":"gościach","lemma":"gość","case":"Ms","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"distractors":[{"form":"goście","case":"M","number":"pl"},{"form":"gości","case":"D","number":"pl"},{"form":"gośćmi","case":"N","number":"pl"}]}]},
-  {"id":"prep_przy_loc-008","text":"Przy {0} stała ławka.","translation":"У дороги стояла скамейка.","verified":false,"source":"llm","slots":[{"answer":"drodze","lemma":"droga","case":"Ms","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"tags":["alternation"],"distractors":[{"form":"drogę","case":"B","number":"sg"},{"form":"drogi","case":"D","number":"sg"},{"form":"drogą","case":"N","number":"sg"}]}]},
+  {"id":"prep_przy_loc-008","text":"Przy {1} {0} stała ławka.","translation":"У узкой дороги стояла скамейка.","verified":false,"source":"llm","slots":[{"answer":"drodze","lemma":"droga","case":"Ms","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"tags":["alternation"],"distractors":[{"form":"drogę","case":"B","number":"sg"},{"form":"drogi","case":"D","number":"sg"},{"form":"drogą","case":"N","number":"sg"}]},{"answer":"wąskiej","lemma":"wąski","case":"Ms","number":"sg","gender":"f","pos":"adj","trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"distractors":[{"form":"wąskim","case":"Ms","number":"sg","gender":"m-inan"},{"form":"wąską","case":"N","number":"sg"},{"form":"wąska","case":"M","number":"sg"}],"agreesWith":0}]},
   {"id":"prep_przy_loc-009","text":"Przy {0} siedzieli turyści.","translation":"За столиками сидели туристы.","verified":false,"source":"llm","slots":[{"answer":"stolikach","lemma":"stolik","case":"Ms","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"distractors":[{"form":"stoliki","case":"B","number":"pl"},{"form":"stolików","case":"D","number":"pl"},{"form":"stolikami","case":"N","number":"pl"}]}]},
-  {"id":"prep_przy_loc-010","text":"Przy {0} trzeba uważać.","translation":"Рядом с лошадьми нужно быть осторожным.","verified":false,"source":"llm","slots":[{"answer":"koniach","lemma":"koń","case":"Ms","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"distractors":[{"form":"konie","case":"B","number":"pl"},{"form":"koni","case":"D","number":"pl"},{"form":"końmi","case":"N","number":"pl"}]}]}
+  {"id":"prep_przy_loc-010","text":"Przy {0} trzeba uważać.","translation":"Рядом с лошадьми нужно быть осторожным.","verified":false,"source":"llm","slots":[{"answer":"koniach","lemma":"koń","case":"Ms","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"distractors":[{"form":"konie","case":"B","number":"pl"},{"form":"koni","case":"D","number":"pl"},{"form":"końmi","case":"N","number":"pl"}]}]},
+  {
+    "id": "prep_przy_loc-011", "text": "Usiądźmy przy {1} {0}.", "translation": "Давай сядем за большой стол.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "stole", "lemma": "stół", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun",
+      "trigger": { "type": "prep", "word": "przy" }, "rule": "prep_przy_loc", "exception": false,
+      "distractors": [
+        { "form": "stołem", "case": "N", "number": "sg" },
+        { "form": "stołu", "case": "D", "number": "sg" },
+        { "form": "stołowi", "case": "C", "number": "sg" }
+      ]
+    }, {
+      "answer": "dużym", "lemma": "duży", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "prep", "word": "przy" }, "rule": "prep_przy_loc", "exception": false,
+      "distractors": [
+        { "form": "dużej", "case": "Ms", "number": "sg", "gender": "f" },
+        { "form": "dużego", "case": "D", "number": "sg" },
+        { "form": "dużemu", "case": "C", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "prep_przy_loc-012", "text": "Nie mów o tym przy {1} {0}.", "translation": "Не говори об этом при маленьких детях.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "dzieciach", "lemma": "dziecko", "case": "Ms", "number": "pl", "gender": "n", "pos": "noun",
+      "trigger": { "type": "prep", "word": "przy" }, "rule": "prep_przy_loc", "exception": true,
+      "exceptionNote": "dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach",
+      "distractors": [
+        { "form": "dziećmi", "case": "N", "number": "pl" },
+        { "form": "dzieci", "case": "D", "number": "pl" },
+        { "form": "dzieciom", "case": "C", "number": "pl" }
+      ]
+    }, {
+      "answer": "małych", "lemma": "mały", "case": "Ms", "number": "pl", "gender": "n", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "prep", "word": "przy" }, "rule": "prep_przy_loc", "exception": false,
+      "distractors": [
+        { "form": "małej", "case": "Ms", "number": "sg", "gender": "f" },
+        { "form": "małymi", "case": "N", "number": "pl" },
+        { "form": "małym", "case": "C", "number": "pl" }
+      ]
+    }]
+  }
 ]

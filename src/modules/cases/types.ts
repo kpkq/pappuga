@@ -31,6 +31,11 @@ export interface Distractor {
   number: GNumber;
   /** Обязателен, если падеж и число совпадают с ответом (та же клетка, другая форма). */
   variant?: FormVariant;
+  /**
+   * Только у прилагательных: форма другого рода (ошибка согласования). Тогда падеж и число могут
+   * совпадать с ответом: dużej вместо dużym (w dużym mieście).
+   */
+  gender?: Gender;
 }
 
 export interface Slot {
@@ -46,6 +51,8 @@ export interface Slot {
   exceptionNote?: string;
   distractors: Distractor[];
   tags?: string[];
+  /** Только у прилагательного: номер слота существительного, с которым оно согласуется (падеж, число, род те же). */
+  agreesWith?: number;
 }
 
 export interface Sentence {

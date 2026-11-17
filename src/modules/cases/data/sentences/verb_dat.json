@@ -1,6 +1,6 @@
 [
   {
-    "id": "verb_dat-001", "text": "Często pomagam {0}.", "translation": "Я часто помогаю бабушке.",
+    "id": "verb_dat-001", "text": "Często pomagam {1} {0}.", "translation": "Я часто помогаю больной бабушке.",
     "verified": false, "source": "llm",
     "slots": [{
       "answer": "babci", "lemma": "babcia", "case": "C", "number": "sg", "gender": "f", "pos": "noun",
@@ -9,6 +9,14 @@
         { "form": "babcię", "case": "B", "number": "sg" },
         { "form": "babcią", "case": "N", "number": "sg" },
         { "form": "babcia", "case": "M", "number": "sg" }
+      ]
+    }, {
+      "answer": "chorej", "lemma": "chory", "case": "C", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "verb", "word": "pomagać" }, "rule": "verb_dat", "exception": false,
+      "distractors": [
+        { "form": "choremu", "case": "C", "number": "sg", "gender": "m-inan" },
+        { "form": "chorą", "case": "N", "number": "sg" },
+        { "form": "chora", "case": "M", "number": "sg" }
       ]
     }]
   },
@@ -39,7 +47,7 @@
     }]
   },
   {
-    "id": "verb_dat-004", "text": "Ufam swoim {0}.", "translation": "Я доверяю своим друзьям.",
+    "id": "verb_dat-004", "text": "Ufam swoim {1} {0}.", "translation": "Я доверяю своим старым друзьям.",
     "verified": false, "source": "llm",
     "slots": [{
       "answer": "przyjaciołom", "lemma": "przyjaciel", "case": "C", "number": "pl", "gender": "m-pers", "pos": "noun",
@@ -49,6 +57,14 @@
         { "form": "przyjaciół", "case": "D", "number": "pl" },
         { "form": "przyjaciele", "case": "M", "number": "pl" },
         { "form": "przyjaciółmi", "case": "N", "number": "pl" }
+      ]
+    }, {
+      "answer": "starym", "lemma": "stary", "case": "C", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "verb", "word": "ufać" }, "rule": "verb_dat", "exception": false,
+      "distractors": [
+        { "form": "staremu", "case": "C", "number": "sg", "gender": "m-anim" },
+        { "form": "starych", "case": "Ms", "number": "pl" },
+        { "form": "starymi", "case": "N", "number": "pl" }
       ]
     }]
   },
@@ -71,5 +87,49 @@
   {"id":"verb_dat-008","text":"Nie wierzę tym {0}.","translation":"Я не верю этим политикам.","verified":false,"source":"llm","slots":[{"answer":"politykom","lemma":"polityk","case":"C","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"wierzyć"},"rule":"verb_dat","exception":false,"distractors":[{"form":"politycy","case":"M","number":"pl"},{"form":"polityków","case":"D","number":"pl"},{"form":"politykami","case":"N","number":"pl"}]}]},
   {"id":"verb_dat-009","text":"Kupiłam {0} nową lalkę.","translation":"Я купила дочке новую куклу.","verified":false,"source":"llm","slots":[{"answer":"córce","lemma":"córka","case":"C","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"kupić (komuś)"},"rule":"verb_dat","exception":false,"tags":["alternation"],"distractors":[{"form":"córki","case":"D","number":"sg"},{"form":"córkę","case":"B","number":"sg"},{"form":"córką","case":"N","number":"sg"}]}]},
   {"id":"verb_dat-010","text":"Lubię pomagać {0}.","translation":"Я люблю помогать животным.","verified":false,"source":"llm","slots":[{"answer":"zwierzętom","lemma":"zwierzę","case":"C","number":"pl","gender":"n","pos":"noun","trigger":{"type":"verb","word":"pomagać"},"rule":"verb_dat","exception":true,"exceptionNote":"zwierzę → основа zwierzęci- / zwierzęt-: zwierzęcia, zwierzęciem; мн. ч. zwierzęta, zwierząt, zwierzętami","distractors":[{"form":"zwierzęta","case":"B","number":"pl"},{"form":"zwierząt","case":"D","number":"pl"},{"form":"zwierzętami","case":"N","number":"pl"}]}]},
-  {"id":"verb_dat-011","text":"Hałas przeszkadza {0}.","translation":"Шум мешает соседу.","verified":false,"source":"llm","slots":[{"answer":"sąsiadowi","lemma":"sąsiad","case":"C","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"przeszkadzać"},"rule":"verb_dat","exception":false,"distractors":[{"form":"sąsiada","case":"B","number":"sg"},{"form":"sąsiadem","case":"N","number":"sg"},{"form":"sąsiad","case":"M","number":"sg"}]}]}
+  {"id":"verb_dat-011","text":"Hałas przeszkadza {0}.","translation":"Шум мешает соседу.","verified":false,"source":"llm","slots":[{"answer":"sąsiadowi","lemma":"sąsiad","case":"C","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"przeszkadzać"},"rule":"verb_dat","exception":false,"distractors":[{"form":"sąsiada","case":"B","number":"sg"},{"form":"sąsiadem","case":"N","number":"sg"},{"form":"sąsiad","case":"M","number":"sg"}]}]},
+  {
+    "id": "verb_dat-012", "text": "Pomagam {1} {0} w pracy.", "translation": "Я помогаю новому коллеге в работе.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "koledze", "lemma": "kolega", "case": "C", "number": "sg", "gender": "m-pers", "pos": "noun",
+      "trigger": { "type": "verb", "word": "pomagać" }, "rule": "verb_dat", "exception": true,
+      "exceptionNote": "kolega — м. р. на -a: koledze, kolegę, kolego; мн. ч. koledzy (g → dz)",
+      "distractors": [
+        { "form": "kolegi", "case": "D", "number": "sg" },
+        { "form": "kolegą", "case": "N", "number": "sg" },
+        { "form": "kolegę", "case": "B", "number": "sg" }
+      ]
+    }, {
+      "answer": "nowemu", "lemma": "nowy", "case": "C", "number": "sg", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "verb", "word": "pomagać" }, "rule": "verb_dat", "exception": false,
+      "distractors": [
+        { "form": "nowej", "case": "C", "number": "sg", "gender": "f" },
+        { "form": "nowym", "case": "Ms", "number": "sg" },
+        { "form": "nowego", "case": "D", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "verb_dat-013", "text": "Dziękuję moim {1} {0} za wszystko.", "translation": "Благодарю моих дорогих друзей за всё.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "przyjaciołom", "lemma": "przyjaciel", "case": "C", "number": "pl", "gender": "m-pers", "pos": "noun",
+      "trigger": { "type": "verb", "word": "dziękować" }, "rule": "verb_dat", "exception": true,
+      "exceptionNote": "przyjaciel, мн. ч.: przyjaciele, przyjaciół, przyjaciołom, przyjaciółmi, o przyjaciołach",
+      "distractors": [
+        { "form": "przyjaciołach", "case": "Ms", "number": "pl" },
+        { "form": "przyjaciół", "case": "D", "number": "pl" },
+        { "form": "przyjaciółmi", "case": "N", "number": "pl" }
+      ]
+    }, {
+      "answer": "drogim", "lemma": "drogi", "case": "C", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "verb", "word": "dziękować" }, "rule": "verb_dat", "exception": false,
+      "distractors": [
+        { "form": "drogiemu", "case": "C", "number": "sg", "gender": "m-anim" },
+        { "form": "drogich", "case": "Ms", "number": "pl" },
+        { "form": "drogimi", "case": "N", "number": "pl" }
+      ]
+    }]
+  }
 ]

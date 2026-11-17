@@ -7,6 +7,28 @@
   {"id":"boli_acc-006","text":"{0} boli brzuch.","translation":"У детей болит живот.","verified":false,"source":"llm","slots":[{"answer":"Dzieci","lemma":"dziecko","case":"B","number":"pl","gender":"n","pos":"noun","trigger":{"type":"verb","word":"boleć"},"rule":"boli_acc","exception":true,"exceptionNote":"dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach","distractors":[{"form":"Dzieciom","case":"C","number":"pl"},{"form":"Dziećmi","case":"N","number":"pl"},{"form":"Dziecku","case":"C","number":"sg"}]}]},
   {"id":"boli_acc-007","text":"Czy {0} coś boli?","translation":"У тебя что-то болит?","verified":false,"source":"llm","slots":[{"answer":"cię","lemma":"ty","case":"B","number":"sg","gender":"f","pos":"pron","trigger":{"type":"verb","word":"boleć"},"rule":"boli_acc","exception":false,"distractors":[{"form":"ci","case":"C","number":"sg"},{"form":"tobą","case":"N","number":"sg"},{"form":"ty","case":"M","number":"sg"}]}]},
   {"id":"boli_acc-008","text":"{0} bolą kolana.","translation":"У бабушки болят колени.","verified":false,"source":"llm","slots":[{"answer":"Babcię","lemma":"babcia","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"boleć"},"rule":"boli_acc","exception":false,"distractors":[{"form":"Babci","case":"C","number":"sg"},{"form":"Babcią","case":"N","number":"sg"},{"form":"Babcia","case":"M","number":"sg"}]}]},
-  {"id":"boli_acc-009","text":"Chyba {0} boli łapa.","translation":"Кажется, у собаки болит лапа.","verified":false,"source":"llm","slots":[{"answer":"psa","lemma":"pies","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"boleć"},"rule":"boli_acc","exception":false,"tags":["alternation"],"distractors":[{"form":"psu","case":"C","number":"sg"},{"form":"pies","case":"M","number":"sg"},{"form":"psem","case":"N","number":"sg"}]}]},
-  {"id":"boli_acc-010","text":"Sport bardzo interesuje {0}.","translation":"Мальчиков очень интересует спорт.","verified":false,"source":"llm","slots":[{"answer":"chłopców","lemma":"chłopiec","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"interesować"},"rule":"boli_acc","exception":true,"exceptionNote":"chłopiec → основа chłopc-: chłopca, chłopcu; звательный chłopcze; мн. ч. chłopcy","distractors":[{"form":"chłopcom","case":"C","number":"pl"},{"form":"chłopcy","case":"M","number":"pl"},{"form":"chłopcami","case":"N","number":"pl"}]}]}
+  {"id":"boli_acc-009","text":"Chyba {1} {0} boli łapa.","translation":"Кажется, у старого пса болит лапа.","verified":false,"source":"llm","slots":[{"answer":"psa","lemma":"pies","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"boleć"},"rule":"boli_acc","exception":false,"tags":["alternation"],"distractors":[{"form":"psu","case":"C","number":"sg"},{"form":"pies","case":"M","number":"sg"},{"form":"psem","case":"N","number":"sg"}]},{"answer":"starego","lemma":"stary","case":"B","number":"sg","gender":"m-anim","pos":"adj","trigger":{"type":"verb","word":"boleć"},"rule":"boli_acc","exception":false,"distractors":[{"form":"starą","case":"B","number":"sg","gender":"f"},{"form":"stary","case":"M","number":"sg"},{"form":"starym","case":"N","number":"sg"}],"agreesWith":0}]},
+  {"id":"boli_acc-010","text":"Sport bardzo interesuje {1} {0}.","translation":"Молодых парней очень интересует спорт.","verified":false,"source":"llm","slots":[{"answer":"chłopców","lemma":"chłopiec","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"interesować"},"rule":"boli_acc","exception":true,"exceptionNote":"chłopiec → основа chłopc-: chłopca, chłopcu; звательный chłopcze; мн. ч. chłopcy","distractors":[{"form":"chłopcom","case":"C","number":"pl"},{"form":"chłopcy","case":"M","number":"pl"},{"form":"chłopcami","case":"N","number":"pl"}]},{"answer":"młodych","lemma":"młody","case":"B","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"verb","word":"interesować"},"rule":"boli_acc","exception":false,"distractors":[{"form":"młode","case":"B","number":"pl","gender":"f"},{"form":"młodzi","case":"M","number":"pl"},{"form":"młodymi","case":"N","number":"pl"}],"agreesWith":0}]},
+  {
+    "id": "boli_acc-011", "text": "Mojego {1} {0} boli brzuch.", "translation": "У моего маленького сына болит живот.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "syna", "lemma": "syn", "case": "B", "number": "sg", "gender": "m-pers", "pos": "noun",
+      "trigger": { "type": "verb", "word": "boleć" }, "rule": "boli_acc", "exception": true,
+      "exceptionNote": "syn: Ms и W на -u (o synu, synu!), мн. ч. synowie",
+      "distractors": [
+        { "form": "syn", "case": "M", "number": "sg" },
+        { "form": "synem", "case": "N", "number": "sg" },
+        { "form": "synu", "case": "Ms", "number": "sg" }
+      ]
+    }, {
+      "answer": "małego", "lemma": "mały", "case": "B", "number": "sg", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "verb", "word": "boleć" }, "rule": "boli_acc", "exception": false,
+      "distractors": [
+        { "form": "małą", "case": "B", "number": "sg", "gender": "f" },
+        { "form": "mały", "case": "M", "number": "sg" },
+        { "form": "małym", "case": "N", "number": "sg" }
+      ]
+    }]
+  }
 ]

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { AttemptDraft } from '../../../core/session/useSession';
 import type { Attempt } from '../../../core/types';
 import { TypeAnswer } from '../../../ui/TypeAnswer';
-import { lexemes } from '../data';
+import { adjectives, lexemes } from '../data';
 import { NUMBER_LABELS } from '../labels';
 import { gradeFindError, type FindErrorExercise } from '../exercises';
 
@@ -94,7 +94,7 @@ export function FindError({
           <TypeAnswer
             disabled={answered}
             state={attempt ? (attempt.correct ? 'correct' : 'wrong') : undefined}
-            onSubmit={(v) => onAnswer(gradeFindError(ex, { found: true, clicked: ex.wrong.form, typed: v }, lexemes))}
+            onSubmit={(v) => onAnswer(gradeFindError(ex, { found: true, clicked: ex.wrong.form, typed: v }, { lexemes, adjectives }))}
           />
         </div>
       )}

@@ -1,5 +1,7 @@
 import {
   ADJ_COLUMNS,
+  adjColumn,
+  adjForms,
   CASES,
   FORM_VARIANTS,
   GENDERS,
@@ -41,7 +43,7 @@ export function validateRules(rules: Rule[]): ValidationResult {
   return { errors, warnings: [] };
 }
 
-function validateSlot(slot: Slot, at: string, rules: Map<string, Rule>, errors: string[]) {
+function validateSlot(slot: Slot, at: string, rules: Map<string, Rule>, errors: string[], adjs?: Map<string, Adjective>) {
   if (!isStr(slot.answer)) errors.push(`${at}: нет answer`);
   if (!isStr(slot.lemma)) errors.push(`${at}: нет lemma`);
   if (!oneOf(CASES, slot.case)) errors.push(`${at}: некорректный case "${slot.case}"`);
@@ -79,15 +81,64 @@ function validateSlot(slot: Slot, at: string, rules: Map<string, Rule>, errors: 
     if (!oneOf(NUMBERS, d.number)) errors.push(`${dat}: некорректный number`);
     if (d.variant !== undefined && !oneOf(FORM_VARIANTS, d.variant))
       errors.push(`${dat}: некорректный variant "${d.variant}"`);
-    if (d.case === slot.case && d.number === slot.number && !d.variant)
-      errors.push(`${dat}: тот же падеж и число, что у ответа (укажи variant, если это другая форма)`);
+    if (d.gender !== undefined) {
+      if (slot.pos !== 'adj') errors.push(`${dat}: gender у дистрактора бывает только у прилагательного`);
+      else if (!oneOf(GENDERS, d.gender)) errors.push(`${dat}: некорректный gender "${d.gender}"`);
+    }
+    const otherColumn =
+      slot.pos === 'adj' &&
+      oneOf(GENDERS, d.gender) &&
+      oneOf(GENDERS, slot.gender) &&
+      oneOf(NUMBERS, d.number) &&
+      adjColumn(d.gender, d.number) !== adjColumn(slot.gender, slot.number);
+    if (d.case === slot.case && d.number === slot.number && !d.variant && !otherColumn)
+      errors.push(`${dat}: тот же падеж и число, что у ответа (укажи variant, а у прилагательного — другой gender)`);
+  });
+
+  if (slot.pos === 'adj' && adjs) validateAdjSlot(slot, at, adjs, errors);
+}
+
+/** Слот-прилагательное: ответ и дистракторы — формы из adjectives.json (Викисловарь), в своих клетках. */
+function validateAdjSlot(slot: Slot, at: string, adjs: Map<string, Adjective>, errors: string[]) {
+  const adj = adjs.get(slot.lemma);
+  if (!adj) return errors.push(`${at}: прилагательного «${slot.lemma}» нет в adjectives.json`);
+  if (!oneOf(GENDERS, slot.gender) || !oneOf(NUMBERS, slot.number) || !oneOf(CASES, slot.case)) return;
+  const want = adjForms(adj, slot.gender, slot.number, slot.case);
+  if (!want.includes(slot.answer))
+    errors.push(`${at}: «${slot.answer}» — не та форма «${slot.lemma}», по словарю: ${want.join(' / ')}`);
+  (slot.distractors ?? []).forEach((d, j) => {
+    const g = d.gender ?? slot.gender;
+    if (!oneOf(GENDERS, g) || !oneOf(NUMBERS, d.number) || !oneOf(CASES, d.case)) return;
+    const forms = adjForms(adj, g, d.number, d.case);
+    if (!forms.includes(d.form))
+      errors.push(`${at}.distractors[${j}]: «${d.form}» не ${d.case} ${d.number} ${g} у «${slot.lemma}» (по словарю: ${forms.join(' / ')})`);
   });
 }
 
-export function validateSentences(sentences: Sentence[], rules: Rule[]): ValidationResult {
+/** Связка прилагательное → существительное в одном предложении. */
+function validateAgreement(s: Sentence, at: string, errors: string[]) {
+  s.slots.forEach((slot, k) => {
+    const sat = `${at}.slots[${k}]`;
+    if (slot.pos !== 'adj') {
+      if (slot.agreesWith !== undefined) errors.push(`${sat}: agreesWith бывает только у прилагательного`);
+      return;
+    }
+    const n = slot.agreesWith;
+    if (n === undefined || !Number.isInteger(n) || n === k || !s.slots[n])
+      return errors.push(`${sat}: agreesWith должен указывать на слот существительного`);
+    const noun = s.slots[n];
+    if (noun.pos !== 'noun') errors.push(`${sat}: agreesWith указывает на слот ${n}, а он не существительное`);
+    for (const f of ['case', 'number', 'gender', 'rule'] as const)
+      if (noun[f] !== slot[f]) errors.push(`${sat}: ${f} «${slot[f]}» не совпадает с существительным «${noun[f]}»`);
+  });
+}
+
+/** adjectives — для проверки слотов-прилагательных по словарю (без него проверяется только связка). */
+export function validateSentences(sentences: Sentence[], rules: Rule[], adjectives?: Adjective[]): ValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
   const ruleMap = new Map(rules.map((r) => [r.id, r]));
+  const adjMap = adjectives && new Map(adjectives.map((a) => [a.lemma, a]));
   const ids = new Set<string>();
 
   sentences.forEach((s, i) => {
@@ -110,7 +161,8 @@ export function validateSentences(sentences: Sentence[], rules: Rule[]): Validat
     if (sorted.join(',') !== expected.join(','))
       errors.push(`${at}: плейсхолдеры {${sorted.join('},{')}} не соответствуют ${s.slots.length} слотам`);
 
-    s.slots.forEach((slot, k) => validateSlot(slot, `${at}.slots[${k}]`, ruleMap, errors));
+    s.slots.forEach((slot, k) => validateSlot(slot, `${at}.slots[${k}]`, ruleMap, errors, adjMap));
+    validateAgreement(s, at, errors);
     if (!s.verified) warnings.push(`${at}: не проверено человеком`);
   });
 

@@ -55,7 +55,49 @@
   {"id":"motion_acc-005","text":"W sobotę jedziemy na {0}.","translation":"В субботу мы едем в деревню.","verified":false,"source":"llm","slots":[{"answer":"wieś","lemma":"wieś","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"wsi","case":"Ms","number":"sg"},{"form":"wsią","case":"N","number":"sg"},{"form":"wsie","case":"B","number":"pl"}]}]},
   {"id":"motion_acc-006","text":"Dzieci wybiegły na {0}.","translation":"Дети выбежали во двор.","verified":false,"source":"llm","slots":[{"answer":"podwórko","lemma":"podwórko","case":"B","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"podwórku","case":"Ms","number":"sg"},{"form":"podwórka","case":"D","number":"sg"},{"form":"podwórkiem","case":"N","number":"sg"}]}]},
   {"id":"motion_acc-007","text":"W sobotę idziemy z dziećmi na {0}.","translation":"В субботу мы с детьми идём за покупками.","verified":false,"source":"llm","slots":[{"answer":"zakupy","lemma":"zakupy","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"zakupach","case":"Ms","number":"pl"},{"form":"zakupów","case":"D","number":"pl"},{"form":"zakupami","case":"N","number":"pl"}]}]},
-  {"id":"motion_acc-008","text":"Kot wskoczył na {0}.","translation":"Кот запрыгнул на шкаф.","verified":false,"source":"llm","slots":[{"answer":"szafę","lemma":"szafa","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"szafie","case":"Ms","number":"sg"},{"form":"szafy","case":"D","number":"sg"},{"form":"szafą","case":"N","number":"sg"}]}]},
-  {"id":"motion_acc-009","text":"Idę na {0} z psem.","translation":"Я иду на прогулку с собакой.","verified":false,"source":"llm","slots":[{"answer":"spacer","lemma":"spacer","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"spacerze","case":"Ms","number":"sg"},{"form":"spaceru","case":"D","number":"sg"},{"form":"spacerem","case":"N","number":"sg"}]}]},
-  {"id":"motion_acc-010","text":"Zapisałem syna na {0} angielskiego.","translation":"Я записал сына на уроки английского.","verified":false,"source":"llm","slots":[{"answer":"lekcje","lemma":"lekcja","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"lekcjach","case":"Ms","number":"pl"},{"form":"lekcji","case":"D","number":"pl"},{"form":"lekcjami","case":"N","number":"pl"}]}]}
+  {"id":"motion_acc-008","text":"Kot wskoczył na {1} {0}.","translation":"Кот запрыгнул на высокий шкаф.","verified":false,"source":"llm","slots":[{"answer":"szafę","lemma":"szafa","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"szafie","case":"Ms","number":"sg"},{"form":"szafy","case":"D","number":"sg"},{"form":"szafą","case":"N","number":"sg"}]},{"answer":"wysoką","lemma":"wysoki","case":"B","number":"sg","gender":"f","pos":"adj","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"wysoki","case":"B","number":"sg","gender":"m-inan"},{"form":"wysoka","case":"M","number":"sg"},{"form":"wysokiej","case":"D","number":"sg"}],"agreesWith":0}]},
+  {"id":"motion_acc-009","text":"Idę na {1} {0} z psem.","translation":"Я иду на долгую прогулку с собакой.","verified":false,"source":"llm","slots":[{"answer":"spacer","lemma":"spacer","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"spacerze","case":"Ms","number":"sg"},{"form":"spaceru","case":"D","number":"sg"},{"form":"spacerem","case":"N","number":"sg"}]},{"answer":"długi","lemma":"długi","case":"B","number":"sg","gender":"m-inan","pos":"adj","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"długą","case":"B","number":"sg","gender":"f"},{"form":"długiego","case":"D","number":"sg"},{"form":"długim","case":"N","number":"sg"}],"agreesWith":0}]},
+  {"id":"motion_acc-010","text":"Zapisałem syna na {0} angielskiego.","translation":"Я записал сына на уроки английского.","verified":false,"source":"llm","slots":[{"answer":"lekcje","lemma":"lekcja","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"lekcjach","case":"Ms","number":"pl"},{"form":"lekcji","case":"D","number":"pl"},{"form":"lekcjami","case":"N","number":"pl"}]}]},
+  {
+    "id": "motion_acc-011", "text": "Dzieci wybiegły na {1} {0}.", "translation": "Дети выбежали на широкую улицу.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "ulicę", "lemma": "ulica", "case": "B", "number": "sg", "gender": "f", "pos": "noun",
+      "trigger": { "type": "prep", "word": "na (куда?)" }, "rule": "motion_acc", "exception": false,
+      "distractors": [
+        { "form": "ulica", "case": "M", "number": "sg" },
+        { "form": "ulicy", "case": "D", "number": "sg" },
+        { "form": "ulicą", "case": "N", "number": "sg" }
+      ]
+    }, {
+      "answer": "szeroką", "lemma": "szeroki", "case": "B", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "prep", "word": "na (куда?)" }, "rule": "motion_acc", "exception": false,
+      "distractors": [
+        { "form": "szeroki", "case": "B", "number": "sg", "gender": "m-inan" },
+        { "form": "szeroka", "case": "M", "number": "sg" },
+        { "form": "szerokiej", "case": "D", "number": "sg" }
+      ]
+    }]
+  },
+  {
+    "id": "motion_acc-012", "text": "Wieczorem wychodzę z psem na {1} {0}.", "translation": "Вечером я выхожу с собакой на тихую улицу.",
+    "verified": false, "source": "llm",
+    "slots": [{
+      "answer": "ulicę", "lemma": "ulica", "case": "B", "number": "sg", "gender": "f", "pos": "noun",
+      "trigger": { "type": "prep", "word": "na (куда?)" }, "rule": "motion_acc", "exception": false,
+      "distractors": [
+        { "form": "ulica", "case": "M", "number": "sg" },
+        { "form": "ulicy", "case": "D", "number": "sg" },
+        { "form": "ulicą", "case": "N", "number": "sg" }
+      ]
+    }, {
+      "answer": "cichą", "lemma": "cichy", "case": "B", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0,
+      "trigger": { "type": "prep", "word": "na (куда?)" }, "rule": "motion_acc", "exception": false,
+      "distractors": [
+        { "form": "cichy", "case": "B", "number": "sg", "gender": "m-inan" },
+        { "form": "cicha", "case": "M", "number": "sg" },
+        { "form": "cichej", "case": "D", "number": "sg" }
+      ]
+    }]
+  }
 ]
