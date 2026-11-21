@@ -41,7 +41,7 @@ export function ChunkSetupForm({
   onUnmarkAllKnown: () => void;
   onChange: (s: ChunkSettings) => void;
   onStart: () => void;
-  onTrainTopic: (topicId: string) => void;
+  onTrainTopic: (topicIds: string[]) => void;
 }) {
   const set = (patch: Partial<ChunkSettings>) => onChange({ ...settings, ...patch });
   const levelsInData = useMemo(() => LEVELS.filter((l) => chunks.some((c) => c.level === l)), []);
@@ -90,7 +90,7 @@ export function ChunkSetupForm({
           states={states}
           known={known}
           selected={settings.topics}
-          onToggle={(id) => set({ topics: toggle(settings.topics, id) })}
+          onChange={(topics) => set({ topics })}
           onTrain={onTrainTopic}
         />
       </section>

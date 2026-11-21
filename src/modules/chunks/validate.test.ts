@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import rulesJson from '../cases/data/rules.json';
 import type { Rule } from '../cases/types';
-import { chunks, topics } from './data';
+import { chunks, groups, topics } from './data';
 import type { Chunk } from './types';
 import { validateChunks, validateTopics } from './validate';
 
@@ -31,7 +31,7 @@ const errorsOf = (c: Chunk) => validateChunks([c], topics, ruleIds).errors;
 
 describe('validateChunks', () => {
   it('accepts the bundled data', () => {
-    expect(validateTopics(topics).errors).toEqual([]);
+    expect(validateTopics(topics, groups).errors).toEqual([]);
     expect(validateChunks(chunks, topics, ruleIds).errors).toEqual([]);
   });
   it('accepts a good chunk', () => expect(errorsOf(good())).toEqual([]));

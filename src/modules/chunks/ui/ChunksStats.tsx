@@ -6,17 +6,57 @@ import type { Attempt } from '../../../core/types';
 import { ProgressBar } from '../../../ui/ProgressBar';
 import { AccuracyBars, Card, pct, StatTile } from '../../../ui/stats';
 import { rulesById } from '../../cases/data';
-import { chunks, chunksById, topics } from '../data';
+import { chunks, chunksById, topicGrid } from '../data';
+import { titleInGroup } from '../groups';
 import { MODE_INFO } from '../exercises';
 import { useKnownMarks } from '../knownMarks';
-import { ERROR_KIND_LABELS, TYPE_LABELS } from '../labels';
+import { ERROR_KIND_LABELS, topicsCount, TYPE_LABELS } from '../labels';
 import { chunkSrs } from '../prefs';
-import { chunkStates, LADDER, progressCounts } from '../progress';
+import { chunkStates, LADDER, progressCounts, type StateMap } from '../progress';
 import { errorKindCounts, myVariants, problemChunks, selfAcceptedShare } from '../stats';
 import { CHUNK_TYPES, LEVELS, type ChunkErrorKind } from '../types';
 import type { ChunkPreset } from './ChunksTrain';
 
 const toMap = (bs: Bucket[]) => new Map(bs.map((b) => [b.key, b]));
+
+/** Строка блока «По темам»: тема или группа тем (SPEC §12.6). */
+interface TopicRow {
+  key: string;
+  title: string;
+  subtitle?: string;
+  topicIds: string[];
+  bucket?: Bucket;
+  counts: ReturnType<typeof progressCounts>;
+  children?: TopicRow[];
+}
+
+function topicRows(byTopic: Map<string, Bucket>, states: StateMap, known: ReadonlySet<string>): TopicRow[] {
+  const row = (key: string, title: string, topicIds: string[]): TopicRow => {
+    const bs = topicIds.map((id) => byTopic.get(id)).filter((b): b is Bucket => !!b);
+    const total = bs.reduce((n, b) => n + b.total, 0);
+    const correct = bs.reduce((n, b) => n + b.correct, 0);
+    return {
+      key,
+      title,
+      topicIds,
+      bucket: total ? { key, total, correct, accuracy: correct / total } : undefined,
+      counts: progressCounts(
+        chunks.filter((c) => topicIds.includes(c.topic)).map((c) => c.id),
+        states,
+        known,
+      ),
+    };
+  };
+  return topicGrid.map((e) =>
+    e.kind === 'topic'
+      ? row(e.topic.id, e.topic.title, [e.topic.id])
+      : {
+          ...row(`group:${e.group.id}`, e.group.title, e.topics.map((t) => t.id)),
+          subtitle: topicsCount(e.topics.length),
+          children: e.topics.map((t) => row(t.id, titleInGroup(t, e.group), [t.id])),
+        },
+  );
+}
 
 /** 1 ответ, 3 ответа, 5 ответов. */
 function answers(n: number): string {
@@ -70,15 +110,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
       all: overall(attempts),
       streak: streak(attempts),
       manual: selfAcceptedShare(attempts),
-      topics: topics.map((t) => ({
-        topic: t,
-        bucket: byTopic.get(t.id),
-        counts: progressCounts(
-          chunks.filter((c) => c.topic === t.id).map((c) => c.id),
-          states,
-          known,
-        ),
-      })),
+      topics: topicRows(byTopic, states, known),
       problems: problemChunks(attempts, { known }),
       kinds: errorKindCounts(attempts),
       variants: myVariants(attempts),
@@ -150,25 +182,8 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
 
       <Card title="По темам" hint="Точность ответов и где сейчас фразы темы">
         <ul className="divide-y divide-slate-100">
-          {s.topics.map(({ topic, bucket, counts }) => (
-            <li key={topic.id} className="space-y-2 py-3">
-              <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-                <span>
-                  <span className="font-medium">{topic.title}</span>
-                  <span className="text-slate-500">
-                    {' · '}
-                    {bucket ? `${pct(bucket.accuracy)} (${bucket.correct} из ${bucket.total})` : 'ещё не тренировал'}
-                  </span>
-                </span>
-                <button
-                  onClick={() => train({ preset: { topics: [topic.id] }, start: true })}
-                  className="shrink-0 rounded-lg border border-brand-600 px-3 py-1 text-brand-700 hover:bg-brand-50"
-                >
-                  Тренировать
-                </button>
-              </div>
-              <ProgressBar counts={counts} />
-            </li>
+          {s.topics.map((r) => (
+            <TopicRowItem key={r.key} row={r} onTrain={(ids) => train({ preset: { topics: ids }, start: true })} />
           ))}
         </ul>
       </Card>
@@ -299,5 +314,50 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
         )}
       </Card>
     </div>
+  );
+}
+
+function TopicRowItem({ row, onTrain, nested }: { row: TopicRow; onTrain: (topicIds: string[]) => void; nested?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const { title, subtitle, bucket, counts, children } = row;
+  return (
+    <li className={`space-y-2 ${nested ? 'py-2' : 'py-3'}`}>
+      <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+        <span className="flex items-center gap-1">
+          {children && (
+            <button
+              onClick={() => setOpen((o) => !o)}
+              aria-expanded={open}
+              aria-label={open ? `Свернуть «${title}»` : `Раскрыть «${title}»`}
+              className="-ml-1 flex size-6 shrink-0 items-center justify-center rounded text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+            >
+              <span className={`inline-block transition-transform ${open ? 'rotate-90' : ''}`}>▸</span>
+            </button>
+          )}
+          <span>
+            <span className="font-medium">{title}</span>
+            {subtitle && <span className="text-slate-500"> · {subtitle}</span>}
+            <span className="text-slate-500">
+              {' · '}
+              {bucket ? `${pct(bucket.accuracy)} (${bucket.correct} из ${bucket.total})` : 'ещё не тренировал'}
+            </span>
+          </span>
+        </span>
+        <button
+          onClick={() => onTrain(row.topicIds)}
+          className="shrink-0 rounded-lg border border-brand-600 px-3 py-1 text-brand-700 hover:bg-brand-50"
+        >
+          Тренировать
+        </button>
+      </div>
+      <ProgressBar counts={counts} />
+      {children && open && (
+        <ul className="divide-y divide-slate-100 border-l-2 border-slate-100 pl-4">
+          {children.map((c) => (
+            <TopicRowItem key={c.key} row={c} onTrain={onTrain} nested />
+          ))}
+        </ul>
+      )}
+    </li>
   );
 }

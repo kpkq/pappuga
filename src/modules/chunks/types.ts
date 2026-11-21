@@ -19,6 +19,14 @@ export interface Topic {
   id: string;
   title: string;
   order: number;
+  /** id группы из groups.json — только для показа (SPEC §12.1) */
+  group?: string;
+}
+
+/** Группа близких тем («Одежда»). Место в сетке — по первой теме группы. */
+export interface TopicGroup {
+  id: string;
+  title: string;
 }
 
 export interface ChunkExample {

@@ -1,5 +1,5 @@
 import { normalize } from './check';
-import { CHUNK_TYPES, DISTRACTOR_KINDS, LEVELS, type Chunk, type Topic } from './types';
+import { CHUNK_TYPES, DISTRACTOR_KINDS, LEVELS, type Chunk, type Topic, type TopicGroup } from './types';
 
 export interface ValidationResult {
   errors: string[];
@@ -15,8 +15,17 @@ const strList = (v: unknown): v is string[] => Array.isArray(v) && v.every(isStr
 export const MAX_WORDS = 4;
 const wordCount = (s: string) => s.trim().split(/\s+/).length;
 
-export function validateTopics(topics: Topic[]): ValidationResult {
+export function validateTopics(topics: Topic[], groups: TopicGroup[] = []): ValidationResult {
   const errors: string[] = [];
+  const groupIds = new Set<string>();
+  groups.forEach((g, i) => {
+    const at = `groups[${i}] (${g?.id ?? '?'})`;
+    if (!isStr(g.id)) errors.push(`${at}: нет id`);
+    else if (groupIds.has(g.id)) errors.push(`${at}: повтор id`);
+    else groupIds.add(g.id);
+    if (!isStr(g.title)) errors.push(`${at}: нет title`);
+    else if (g.id && !topics.some((t) => t.group === g.id)) errors.push(`${at}: в группе нет ни одной темы`);
+  });
   const seen = new Set<string>();
   topics.forEach((t, i) => {
     const at = `topics[${i}] (${t?.id ?? '?'})`;
@@ -25,6 +34,7 @@ export function validateTopics(topics: Topic[]): ValidationResult {
     else seen.add(t.id);
     if (!isStr(t.title)) errors.push(`${at}: нет title`);
     if (typeof t.order !== 'number') errors.push(`${at}: order должен быть числом`);
+    if (t.group !== undefined && !groupIds.has(t.group)) errors.push(`${at}: неизвестная группа «${t.group}»`);
   });
   return { errors, warnings: [] };
 }

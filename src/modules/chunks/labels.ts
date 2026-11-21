@@ -21,11 +21,18 @@ export const ERROR_KIND_LABELS: Record<ChunkErrorKind, string> = {
   ending: 'не то окончание',
 };
 
-/** 1 фраза, 3 фразы, 5 фраз. */
-export function phrases(n: number): string {
+const plural = (n: number, one: string, few: string, many: string) => {
   const m10 = n % 10;
   const m100 = n % 100;
-  if (m10 === 1 && m100 !== 11) return `${n} фраза`;
-  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return `${n} фразы`;
-  return `${n} фраз`;
+  if (m10 === 1 && m100 !== 11) return `${n} ${one}`;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return `${n} ${few}`;
+  return `${n} ${many}`;
+};
+
+/** 1 тема, 3 темы, 5 тем. */
+export const topicsCount = (n: number) => plural(n, 'тема', 'темы', 'тем');
+
+/** 1 фраза, 3 фразы, 5 фраз. */
+export function phrases(n: number): string {
+  return plural(n, 'фраза', 'фразы', 'фраз');
 }

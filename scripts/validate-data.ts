@@ -11,7 +11,7 @@ import {
   validateRules,
   validateSentences,
 } from '../src/modules/cases/validate';
-import type { Chunk, Topic } from '../src/modules/chunks/types';
+import type { Chunk, Topic, TopicGroup } from '../src/modules/chunks/types';
 import { chunksReport, validateChunks, validateTopics } from '../src/modules/chunks/validate';
 
 const dataDir = join(import.meta.dirname, '..', 'src', 'modules', 'cases', 'data');
@@ -29,6 +29,7 @@ const sentences = readdirSync(sentDir)
 
 const chunksDir = join(import.meta.dirname, '..', 'src', 'modules', 'chunks', 'data');
 const topics = readJson<Topic[]>(join(chunksDir, 'topics.json'));
+const topicGroups = readJson<TopicGroup[]>(join(chunksDir, 'groups.json'));
 const chunkFilesDir = join(chunksDir, 'chunks');
 const chunks = readdirSync(chunkFilesDir)
   .filter((f) => f.endsWith('.json'))
@@ -41,7 +42,7 @@ const results = [
   validateAdjectives(adjectives),
   validatePronouns(pronouns),
   validateReference(reference),
-  validateTopics(topics),
+  validateTopics(topics, topicGroups),
   validateChunks(chunks, topics, new Set(rules.map((r) => r.id))),
 ];
 const errors = results.flatMap((r) => r.errors);

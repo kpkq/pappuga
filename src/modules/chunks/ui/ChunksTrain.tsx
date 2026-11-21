@@ -136,8 +136,8 @@ export default function ChunksTrain() {
     [launch, states, last, known],
   );
 
-  const trainTopic = (topicId: string) => {
-    const s = { ...settings, topics: [topicId] };
+  const trainTopic = (topicIds: string[]) => {
+    const s = { ...settings, topics: topicIds };
     setSettings(s);
     start(s);
   };

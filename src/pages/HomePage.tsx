@@ -197,8 +197,8 @@ export default function HomePage() {
         <TopicGrid
           states={chunkStates}
           known={knownChunks}
-          onTrain={(id) =>
-            navigate('/train/chunks', { state: { preset: { topics: [id] }, start: true } satisfies ChunkPreset })
+          onTrain={(ids) =>
+            navigate('/train/chunks', { state: { preset: { topics: ids }, start: true } satisfies ChunkPreset })
           }
         />
       </section>
