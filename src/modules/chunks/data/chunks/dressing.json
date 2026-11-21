@@ -1,0 +1,469 @@
+[
+  {
+    "id": "dressing-001",
+    "topic": "dressing",
+    "pl": "ubrać się ciepło",
+    "ru": "тепло одеться",
+    "type": "collocation",
+    "level": "A2",
+    "accept": ["ciepło się ubrać"],
+    "variants": [
+      { "pl": "ubrać się elegancko", "ru": "нарядно одеться", "accept": ["elegancko się ubrać"] },
+      { "pl": "ubrać się sportowo", "ru": "одеться по-спортивному", "accept": ["sportowo się ubrać"] }
+    ],
+    "examples": [
+      { "text": "Na dworze mróz, {0}!", "answer": "ubierz się ciepło", "accept": ["ciepło się ubierz"], "ru": "На улице мороз, оденься тепло!" },
+      { "text": "Rano {0}, a potem było mi za gorąco.", "answer": "ubrałem się ciepło", "accept": ["ubrałam się ciepło", "ciepło się ubrałem", "ciepło się ubrałam"], "ru": "Утром я тепло оделся, а потом мне было слишком жарко." }
+    ],
+    "distractors": [
+      { "text": "ubrać ciepło", "kind": "other" },
+      { "text": "ubrać się ciepły", "kind": "word" },
+      { "text": "założyć się ciepło", "kind": "word" }
+    ],
+    "l1Trap": "«Одеться» → ubrać się (обязательно с się); «тепло» — наречие ciepło.",
+    "verified": false
+  },
+  {
+    "id": "dressing-002",
+    "topic": "dressing",
+    "pl": "ubrać się na cebulkę",
+    "ru": "одеться слоями («капустой»)",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "W górach pogoda szybko się zmienia, lepiej {0}.", "answer": "ubrać się na cebulkę", "ru": "В горах погода быстро меняется, лучше одеться слоями." },
+      { "text": "{0}, więc w biurze po prostu zdjęłam sweter.", "answer": "Ubrałam się na cebulkę", "accept": ["Ubrałem się na cebulkę"], "ru": "Я оделась слоями, так что в офисе просто сняла свитер." }
+    ],
+    "distractors": [
+      { "text": "ubrać się jak cebula", "kind": "word" },
+      { "text": "ubrać się w cebulkę", "kind": "prep" },
+      { "text": "ubrać się na cebulce", "kind": "case" }
+    ],
+    "l1Trap": "По-русски одеваются «капустой», а по-польски — «луковкой»: na cebulkę (na + Biernik).",
+    "note": "Несколько тонких слоёв, которые легко снять, когда станет тепло.",
+    "verified": false
+  },
+  {
+    "id": "dressing-003",
+    "topic": "dressing",
+    "pl": "założyć kurtkę",
+    "ru": "надеть куртку",
+    "type": "collocation",
+    "level": "A2",
+    "accept": ["włożyć kurtkę"],
+    "variants": [
+      { "pl": "założyć czapkę", "ru": "надеть шапку", "accept": ["włożyć czapkę"] },
+      { "pl": "założyć okulary", "ru": "надеть очки", "accept": ["włożyć okulary"] }
+    ],
+    "examples": [
+      { "text": "Zimno, {0}.", "answer": "załóż kurtkę", "accept": ["włóż kurtkę"], "ru": "Холодно, надень куртку." },
+      { "text": "{0} i wyszedł bez słowa.", "answer": "Założył kurtkę", "accept": ["Włożył kurtkę"], "ru": "Он надел куртку и вышел, не сказав ни слова." }
+    ],
+    "distractors": [
+      { "text": "założyć kurtka", "kind": "case" },
+      { "text": "ubrać się kurtkę", "kind": "other" },
+      { "text": "założyć kurtką", "kind": "case" }
+    ],
+    "pattern": "założyć / włożyć coś",
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Надеть» что-то → założyć или włożyć + Biernik; ubrać się — это «одеться» (самому), без дополнения.",
+    "note": "«Ubrać kurtkę» часто слышно в разговоре, но многие нормативисты считают это ошибкой — надёжнее założyć / włożyć kurtkę. Ubrać — кого-то: ubrać dziecko.",
+    "verified": false
+  },
+  {
+    "id": "dressing-004",
+    "topic": "dressing",
+    "pl": "zdjąć buty",
+    "ru": "снять обувь",
+    "type": "collocation",
+    "level": "A2",
+    "variants": [
+      { "pl": "zdjąć kurtkę", "ru": "снять куртку" },
+      { "pl": "zdjąć czapkę", "ru": "снять шапку" }
+    ],
+    "examples": [
+      { "text": "Proszę {0} w przedpokoju.", "answer": "zdjąć buty", "ru": "Пожалуйста, снимите обувь в прихожей." },
+      { "text": "{0}, podłoga jest umyta.", "answer": "Zdejmij buty", "ru": "Сними обувь, пол вымыт." }
+    ],
+    "distractors": [
+      { "text": "zdjąć butów", "kind": "case" },
+      { "text": "zdejmić buty", "kind": "other" },
+      { "text": "snąć buty", "kind": "word" }
+    ],
+    "pattern": "zdjąć coś",
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Обувь» в быту — просто buty; «снять» — zdjąć, повелительное — zdejmij.",
+    "verified": false
+  },
+  {
+    "id": "dressing-005",
+    "topic": "dressing",
+    "pl": "rozebrać się do pasa",
+    "ru": "раздеться по пояс",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "rozebrać się do bielizny", "ru": "раздеться до белья" }
+    ],
+    "examples": [
+      { "text": "Proszę {0}, osłucham pana.", "answer": "rozebrać się do pasa", "accept": ["się rozebrać do pasa"], "ru": "Разденьтесь, пожалуйста, по пояс, я вас послушаю." },
+      { "text": "{0} i położyłem się na kozetce.", "answer": "Rozebrałem się do pasa", "accept": ["Rozebrałam się do pasa"], "ru": "Я разделся по пояс и лёг на кушетку." }
+    ],
+    "distractors": [
+      { "text": "rozebrać się po pas", "kind": "prep" },
+      { "text": "rozebrać się do pas", "kind": "case" },
+      { "text": "rozdziać się do pasa", "kind": "word" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "«По пояс» → do pasa (do + Dopełniacz), а не po pas.",
+    "note": "Rozebrać kogoś — раздеть кого-то: rozebrać dziecko.",
+    "verified": false
+  },
+  {
+    "id": "dressing-006",
+    "topic": "dressing",
+    "pl": "przebrać się w dres",
+    "ru": "переодеться в спортивный костюм",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "przebrać się w piżamę", "ru": "переодеться в пижаму" }
+    ],
+    "examples": [
+      { "text": "Po pracy od razu {0}.", "answer": "przebieram się w dres", "ru": "После работы я сразу переодеваюсь в спортивный костюм." },
+      { "text": "Daj mi minutę, {0}.", "answer": "przebiorę się w dres", "ru": "Дай мне минуту, я переоденусь в спортивный костюм." }
+    ],
+    "distractors": [
+      { "text": "przebrać się na dres", "kind": "prep" },
+      { "text": "przebrać się w dresie", "kind": "case" },
+      { "text": "przeodziać się w dres", "kind": "word" }
+    ],
+    "pattern": "przebrać się w coś",
+    "rules": ["prep_acc"],
+    "l1Trap": "«Переодеться» → przebrać się (приставка prze-); во что — w + Biernik: w dres, w piżamę.",
+    "note": "Przebrać się za kogoś — нарядиться кем-то: przebrać się za pirata.",
+    "verified": false
+  },
+  {
+    "id": "dressing-007",
+    "topic": "dressing",
+    "pl": "powiesić kurtkę na wieszaku",
+    "ru": "повесить куртку на вешалку",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "powiesić płaszcz na wieszaku", "ru": "повесить пальто на вешалку" },
+      { "pl": "powiesić koszulę w szafie", "ru": "повесить рубашку в шкаф" }
+    ],
+    "examples": [
+      { "text": "{0}, nie rzucaj jej na krzesło.", "answer": "Powieś kurtkę na wieszaku", "ru": "Повесь куртку на вешалку, не бросай её на стул." },
+      { "text": "{0} i poszedłem do kuchni.", "answer": "Powiesiłem kurtkę na wieszaku", "accept": ["Powiesiłam kurtkę na wieszaku"], "ru": "Я повесил куртку на вешалку и пошёл на кухню." }
+    ],
+    "distractors": [
+      { "text": "powiesić kurtkę na wieszaka", "kind": "case" },
+      { "text": "powiesić kurtkę w wieszaku", "kind": "prep" },
+      { "text": "położyć kurtkę na wieszaku", "kind": "word" }
+    ],
+    "pattern": "powiesić coś na czymś / w czymś",
+    "rules": ["location_loc"],
+    "l1Trap": "По-русски «повесить куда? — на вешалку» (В. п.), а по-польски обычно «gdzie?» — Miejscownik: na wieszaku, w szafie.",
+    "note": "В разговоре слышно и «powiesić na wieszak», но нормативно — na wieszaku.",
+    "verified": false
+  },
+  {
+    "id": "dressing-008",
+    "topic": "dressing",
+    "pl": "złożyć ubrania",
+    "ru": "сложить одежду",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["poskładać ubrania"],
+    "variants": [
+      { "pl": "złożyć sweter", "ru": "сложить свитер" },
+      { "pl": "złożyć pranie", "ru": "сложить постиранное бельё", "accept": ["poskładać pranie"] }
+    ],
+    "examples": [
+      { "text": "Zanim pójdziesz spać, {0}.", "answer": "złóż ubrania", "accept": ["poskładaj ubrania"], "ru": "Прежде чем идти спать, сложи одежду." },
+      { "text": "{0} i schowała je do szafy.", "answer": "Złożyła ubrania", "accept": ["Poskładała ubrania"], "ru": "Она сложила одежду и убрала её в шкаф." }
+    ],
+    "distractors": [
+      { "text": "położyć ubrania", "kind": "word" },
+      { "text": "złożyć ubraniami", "kind": "case" },
+      { "text": "złożyć ubrań", "kind": "case" }
+    ],
+    "pattern": "złożyć coś",
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Сложить» вещи → złożyć / poskładać; położyć — это «положить».",
+    "verified": false
+  },
+  {
+    "id": "dressing-009",
+    "topic": "dressing",
+    "pl": "schować do szafy",
+    "ru": "убрать в шкаф",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["schować w szafie"],
+    "variants": [
+      { "pl": "schować do szuflady", "ru": "убрать в ящик" }
+    ],
+    "examples": [
+      { "text": "Swetry {0}, już jest ciepło.", "answer": "schowaj do szafy", "accept": ["schowaj w szafie"], "ru": "Свитера убери в шкаф, уже тепло." },
+      { "text": "Zimowe kurtki {0} w kwietniu.", "answer": "schowałam do szafy", "accept": ["schowałem do szafy", "schowałam w szafie", "schowałem w szafie"], "ru": "Зимние куртки я убрала в шкаф в апреле." }
+    ],
+    "distractors": [
+      { "text": "ubrać do szafy", "kind": "word" },
+      { "text": "schować na szafę", "kind": "prep" },
+      { "text": "schować do szafie", "kind": "case" }
+    ],
+    "pattern": "schować coś do czegoś",
+    "rules": ["prep_gen"],
+    "l1Trap": "«Убрать» ≠ ubrać (по-польски это «одеть»)! Убрать в шкаф — schować do szafy (do + Dopełniacz).",
+    "verified": false
+  },
+  {
+    "id": "dressing-010",
+    "topic": "dressing",
+    "pl": "ubrać dziecko",
+    "ru": "одеть ребёнка",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "ubrać córkę", "ru": "одеть дочку" }
+    ],
+    "examples": [
+      { "text": "Muszę jeszcze {0} i wychodzimy.", "answer": "ubrać dziecko", "ru": "Мне ещё нужно одеть ребёнка, и выходим." },
+      { "text": "{0} ciepło, bo mocno wieje.", "answer": "Ubierz dziecko", "ru": "Одень ребёнка тепло, сильный ветер." }
+    ],
+    "distractors": [
+      { "text": "ubrać się dziecko", "kind": "other" },
+      { "text": "założyć dziecko", "kind": "word" },
+      { "text": "ubrać dziecku", "kind": "case" }
+    ],
+    "pattern": "ubrać kogoś",
+    "rules": ["direct_object_acc"],
+    "l1Trap": "Как в русском: одеть кого — ubrać kogoś (Biernik), без się.",
+    "note": "Одеть кого-то — ubrać kogoś; надеть что-то — założyć coś; одеться самому — ubrać się.",
+    "verified": false
+  },
+  {
+    "id": "dressing-011",
+    "topic": "dressing",
+    "pl": "w czym pójdziesz",
+    "ru": "в чём ты пойдёшь?",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "w czym mam iść", "ru": "в чём мне идти?" }
+    ],
+    "examples": [
+      { "text": "{0} na wesele?", "answer": "W czym pójdziesz", "ru": "В чём ты пойдёшь на свадьбу?" },
+      { "text": "Nie wiem, {0} jutro do pracy.", "answer": "w czym pójdę", "ru": "Не знаю, в чём пойду завтра на работу." }
+    ],
+    "distractors": [
+      { "text": "w co pójdziesz", "kind": "case" },
+      { "text": "czym pójdziesz", "kind": "prep" },
+      { "text": "w kim pójdziesz", "kind": "word" }
+    ],
+    "l1Trap": "«В чём» об одежде → w czym (w + Miejscownik), как в русском; czym pojedziesz — это «на чём поедешь».",
+    "verified": false
+  },
+  {
+    "id": "dressing-012",
+    "topic": "dressing",
+    "pl": "chodzić w dżinsach",
+    "ru": "ходить в джинсах",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["nosić dżinsy", "chodzić w jeansach", "nosić jeansy"],
+    "variants": [
+      { "pl": "chodzić w okularach", "ru": "ходить в очках", "accept": ["nosić okulary"] },
+      { "pl": "chodzić w garniturze", "ru": "ходить в костюме", "accept": ["nosić garnitur"] }
+    ],
+    "examples": [
+      { "text": "W pracy {0}.", "answer": "chodzę w dżinsach", "accept": ["noszę dżinsy", "chodzę w jeansach", "noszę jeansy"], "ru": "На работе я хожу в джинсах." },
+      { "text": "On zawsze {0}, nawet latem.", "answer": "chodzi w dżinsach", "accept": ["nosi dżinsy", "chodzi w jeansach", "nosi jeansy"], "ru": "Он всегда ходит в джинсах, даже летом." }
+    ],
+    "distractors": [
+      { "text": "chodzić w dżinsy", "kind": "case" },
+      { "text": "chodzić na dżinsach", "kind": "prep" },
+      { "text": "chodzić z dżinsami", "kind": "prep" }
+    ],
+    "pattern": "chodzić w czymś; nosić coś",
+    "l1Trap": "«Ходить в джинсах» → chodzić w dżinsach (w + Miejscownik), не w dżinsy.",
+    "verified": false
+  },
+  {
+    "id": "dressing-013",
+    "topic": "dressing",
+    "pl": "wstawić pranie",
+    "ru": "поставить стирку",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["nastawić pranie"],
+    "examples": [
+      { "text": "Wieczorem {0}.", "answer": "wstawię pranie", "accept": ["nastawię pranie"], "ru": "Вечером поставлю стирку." },
+      { "text": "{0}? — Nie, jeszcze nie zdążyłem.", "answer": "Wstawiłeś pranie", "accept": ["Wstawiłaś pranie", "Nastawiłeś pranie", "Nastawiłaś pranie"], "ru": "Ты поставил стирку? — Нет, ещё не успел." }
+    ],
+    "distractors": [
+      { "text": "postawić pranie", "kind": "word" },
+      { "text": "wstawić prania", "kind": "case" },
+      { "text": "wstawić praniem", "kind": "case" }
+    ],
+    "l1Trap": "«Поставить стирку» → wstawić / nastawić pranie, а не postawić.",
+    "note": "Pranie — и стирка, и бельё после неё.",
+    "verified": false
+  },
+  {
+    "id": "dressing-014",
+    "topic": "dressing",
+    "pl": "rozwiesić pranie",
+    "ru": "развесить бельё",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "zdjąć pranie", "ru": "снять бельё с сушилки" }
+    ],
+    "examples": [
+      { "text": "Pomóż mi {0} na balkonie.", "answer": "rozwiesić pranie", "ru": "Помоги мне развесить бельё на балконе." },
+      { "text": "{0} i wyszła do sklepu.", "answer": "Rozwiesiła pranie", "ru": "Она развесила бельё и пошла в магазин." }
+    ],
+    "distractors": [
+      { "text": "rozwiesić prania", "kind": "case" },
+      { "text": "rozwieszyć pranie", "kind": "other" },
+      { "text": "rozwiesić praniu", "kind": "case" }
+    ],
+    "l1Trap": "«Бельё» после стирки обычно называют pranie; bielizna — прежде всего нижнее бельё (хотя rozwiesić bieliznę тоже говорят).",
+    "verified": false
+  },
+  {
+    "id": "dressing-015",
+    "topic": "dressing",
+    "pl": "wyprasować koszulę",
+    "ru": "погладить рубашку",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "wyprasować spodnie", "ru": "погладить брюки" }
+    ],
+    "examples": [
+      { "text": "Muszę {0} na jutro.", "answer": "wyprasować koszulę", "ru": "Мне надо погладить рубашку на завтра." },
+      { "text": "{0} i poszedł na rozmowę o pracę.", "answer": "Wyprasował koszulę", "ru": "Он погладил рубашку и пошёл на собеседование." }
+    ],
+    "distractors": [
+      { "text": "pogłaskać koszulę", "kind": "word" },
+      { "text": "wyprasować koszuli", "kind": "case" },
+      { "text": "wyprasować koszulą", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Погладить» утюгом → wyprasować; pogłaskać — погладить кошку или по голове.",
+    "verified": false
+  },
+  {
+    "id": "dressing-016",
+    "topic": "dressing",
+    "pl": "zapiąć kurtkę",
+    "ru": "застегнуть куртку",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "zapiąć guzik", "ru": "застегнуть пуговицу" },
+      { "pl": "rozpiąć kurtkę", "ru": "расстегнуть куртку" }
+    ],
+    "examples": [
+      { "text": "{0}, jest zimno.", "answer": "Zapnij kurtkę", "ru": "Застегни куртку, холодно." },
+      { "text": "Nie mogę {0}, zamek się zaciął.", "answer": "zapiąć kurtki", "ru": "Не могу застегнуть куртку, молния заела." }
+    ],
+    "distractors": [
+      { "text": "zastegnąć kurtkę", "kind": "word" },
+      { "text": "zapiąć kurtka", "kind": "case" },
+      { "text": "zapiąć się kurtkę", "kind": "other" }
+    ],
+    "rules": ["direct_object_acc", "neg_genitive"],
+    "l1Trap": "После отрицания дополнение — в Dopełniaczu: nie mogę zapiąć kurtki (не kurtkę).",
+    "verified": false
+  },
+  {
+    "id": "dressing-017",
+    "topic": "dressing",
+    "pl": "zawiązać buty",
+    "ru": "завязать шнурки",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["zawiązać sznurówki"],
+    "examples": [
+      { "text": "{0}, bo się przewrócisz.", "answer": "Zawiąż buty", "accept": ["Zawiąż sznurówki"], "ru": "Завяжи шнурки, а то упадёшь." },
+      { "text": "Synek już sam umie {0}.", "answer": "zawiązać buty", "accept": ["zawiązać sznurówki"], "ru": "Сынок уже сам умеет завязывать шнурки." }
+    ],
+    "distractors": [
+      { "text": "związać buty", "kind": "word" },
+      { "text": "zawiązać butów", "kind": "case" },
+      { "text": "zawiązać na buty", "kind": "prep" }
+    ],
+    "l1Trap": "По-русски завязывают шнурки, а по-польски часто «ботинки»: zawiązać buty; так же нормально zawiązać sznurówki.",
+    "note": "Развязались шнурки — rozwiązały mi się buty / sznurówki.",
+    "verified": false
+  },
+  {
+    "id": "dressing-018",
+    "topic": "dressing",
+    "pl": "na lewą stronę",
+    "ru": "наизнанку",
+    "type": "polyword",
+    "level": "B1",
+    "examples": [
+      { "text": "Masz bluzkę założoną {0}.", "answer": "na lewą stronę", "ru": "У тебя блузка надета наизнанку." },
+      { "text": "Rano w pośpiechu włożyłem koszulkę {0}.", "answer": "na lewą stronę", "ru": "Утром в спешке я надел футболку наизнанку." }
+    ],
+    "distractors": [
+      { "text": "w lewą stronę", "kind": "prep" },
+      { "text": "na prawą stronę", "kind": "word" },
+      { "text": "na lewa strona", "kind": "case" }
+    ],
+    "rules": ["prep_acc"],
+    "l1Trap": "«Наизнанку» → na lewą stronę (na + Biernik), дословно «на левую сторону»; лицевая сторона — prawa strona.",
+    "verified": false
+  },
+  {
+    "id": "dressing-019",
+    "topic": "dressing",
+    "pl": "wywabić plamę",
+    "ru": "вывести пятно",
+    "type": "collocation",
+    "level": "B2",
+    "accept": ["usunąć plamę"],
+    "examples": [
+      { "text": "Czym można {0} po winie?", "answer": "wywabić plamę", "accept": ["usunąć plamę"], "ru": "Чем можно вывести пятно от вина?" },
+      { "text": "Niestety nie udało mi się {0}.", "answer": "wywabić plamy", "accept": ["usunąć plamy"], "ru": "К сожалению, мне не удалось вывести пятно." }
+    ],
+    "distractors": [
+      { "text": "wyprowadzić plamę", "kind": "word" },
+      { "text": "wywabić plamą", "kind": "case" },
+      { "text": "wynieść plamę", "kind": "word" }
+    ],
+    "rules": ["direct_object_acc", "neg_genitive"],
+    "l1Trap": "«Вывести пятно» → wywabić plamę, а не wyprowadzić; после nie udało się — Dopełniacz: plamy.",
+    "verified": false
+  },
+  {
+    "id": "dressing-020",
+    "topic": "dressing",
+    "pl": "skurczył się w praniu",
+    "ru": "сел при стирке",
+    "type": "phrase",
+    "level": "B2",
+    "accept": ["zbiegł się w praniu", "skurczył się po praniu"],
+    "examples": [
+      { "text": "Sweter {0} i jest teraz za mały.", "answer": "skurczył się w praniu", "accept": ["zbiegł się w praniu", "skurczył się po praniu"], "ru": "Свитер сел при стирке и теперь слишком маленький." },
+      { "text": "Ta koszulka {0}.", "answer": "skurczyła się w praniu", "accept": ["zbiegła się w praniu", "skurczyła się po praniu"], "ru": "Эта футболка села при стирке." }
+    ],
+    "distractors": [
+      { "text": "usiadł w praniu", "kind": "word" },
+      { "text": "skurczył się w pranie", "kind": "case" },
+      { "text": "skurczył się na praniu", "kind": "prep" }
+    ],
+    "l1Trap": "«Свитер сел» → skurczył się (дословно «сжался»), не usiadł; при стирке — w praniu (w + Miejscownik).",
+    "note": "Род глагола — по вещи: sweter skurczył się, koszulka skurczyła się, spodnie skurczyły się.",
+    "verified": false
+  }
+]
