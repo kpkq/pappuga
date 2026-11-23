@@ -57,5 +57,16 @@
         { "form": "dalekiego", "case": "D", "number": "sg" }
       ]
     }]
-  }
+  },
+  {"id": "prep_dat-012", "text": "Dzięki {1} {0} szybko wyzdrowiałem.", "translation": "Благодаря хорошему врачу я быстро выздоровел.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "lekarce", "lemma": "lekarka", "case": "C", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "dzięki"}, "rule": "prep_dat", "exception": false, "distractors": [{"form": "lekarkę", "case": "B", "number": "sg"}, {"form": "lekarki", "case": "D", "number": "sg"}, {"form": "lekarka", "case": "M", "number": "sg"}]},
+     {"answer": "dobrej", "lemma": "dobry", "case": "C", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "dzięki"}, "rule": "prep_dat", "exception": false, "distractors": [{"form": "dobremu", "case": "C", "number": "sg", "gender": "m-inan"}, {"form": "dobrą", "case": "B", "number": "sg"}, {"form": "dobra", "case": "M", "number": "sg"}]}]},
+  {"id": "prep_dat-013", "text": "Mieszkańcy są przeciwko {1} {0}.", "translation": "Жители против нового аэропорта.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "lotnisku", "lemma": "lotnisko", "case": "C", "number": "sg", "gender": "n", "pos": "noun", "trigger": {"type": "prep", "word": "przeciwko"}, "rule": "prep_dat", "exception": false, "distractors": [{"form": "lotnisko", "case": "B", "number": "sg"}, {"form": "lotniska", "case": "D", "number": "sg"}, {"form": "lotniskiem", "case": "N", "number": "sg"}]},
+     {"answer": "nowemu", "lemma": "nowy", "case": "C", "number": "sg", "gender": "n", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "przeciwko"}, "rule": "prep_dat", "exception": false, "distractors": [{"form": "nowej", "case": "C", "number": "sg", "gender": "f"}, {"form": "nowe", "case": "B", "number": "sg"}, {"form": "nowego", "case": "D", "number": "sg"}]}]},
+  {"id": "prep_dat-014", "text": "Dzięki {0} znalazłam pracę.", "translation": "Благодаря двоюродному брату я нашла работу.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "kuzynowi", "lemma": "kuzyn", "case": "C", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "prep", "word": "dzięki"}, "rule": "prep_dat", "exception": false, "distractors": [{"form": "kuzyna", "case": "B", "number": "sg"}, {"form": "kuzyn", "case": "M", "number": "sg"}, {"form": "kuzynem", "case": "N", "number": "sg"}]}]}
 ]

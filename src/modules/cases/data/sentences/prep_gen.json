@@ -155,5 +155,41 @@
         { "form": "dużym", "case": "Ms", "number": "sg" }
       ]
     }]
-  }
+  },
+  {"id": "prep_gen-015", "text": "Muszę jeszcze iść do {0}.", "translation": "Мне ещё нужно сходить в аптеку.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "apteki", "lemma": "apteka", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "do"}, "rule": "prep_gen", "exception": false, "distractors": [{"form": "aptekę", "case": "B", "number": "sg"}, {"form": "apteka", "case": "M", "number": "sg"}, {"form": "apteką", "case": "N", "number": "sg"}]}]},
+  {"id": "prep_gen-016", "text": "To prezent dla {1} {0}.", "translation": "Это подарок для маленькой внучки.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "wnuczki", "lemma": "wnuczka", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "dla"}, "rule": "prep_gen", "exception": false, "distractors": [{"form": "wnuczkę", "case": "B", "number": "sg"}, {"form": "wnuczka", "case": "M", "number": "sg"}, {"form": "wnuczką", "case": "N", "number": "sg"}]},
+     {"answer": "małej", "lemma": "mały", "case": "D", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "dla"}, "rule": "prep_gen", "exception": false, "distractors": [{"form": "małego", "case": "D", "number": "sg", "gender": "m-inan"}, {"form": "małą", "case": "B", "number": "sg"}, {"form": "mała", "case": "M", "number": "sg"}]}]},
+  {"id": "prep_gen-017", "text": "Wczoraj byliśmy u {0}.", "translation": "Вчера мы были у тёти.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "cioci", "lemma": "ciocia", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "u"}, "rule": "prep_gen", "exception": false, "distractors": [{"form": "ciocię", "case": "B", "number": "sg"}, {"form": "ciocia", "case": "M", "number": "sg"}, {"form": "ciocią", "case": "N", "number": "sg"}]}]},
+  {"id": "prep_gen-018", "text": "Piję herbatę bez {0}.", "translation": "Я пью чай без сахара.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "cukru", "lemma": "cukier", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "bez"}, "rule": "prep_gen", "exception": true, "exceptionNote": "cukier — беглое -ie-: cukru, cukrem, w cukrze", "distractors": [{"form": "cukier", "case": "B", "number": "sg"}, {"form": "cukrem", "case": "N", "number": "sg"}, {"form": "cukrowi", "case": "C", "number": "sg"}]}]},
+  {"id": "prep_gen-019", "text": "Dziś wracam z {0} dopiero o szóstej.", "translation": "Сегодня я возвращаюсь из офиса только в шесть.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "biura", "lemma": "biuro", "case": "D", "number": "sg", "gender": "n", "pos": "noun", "trigger": {"type": "prep", "word": "z (откуда)"}, "rule": "prep_gen", "exception": false, "distractors": [{"form": "biuro", "case": "B", "number": "sg"}, {"form": "biurem", "case": "N", "number": "sg"}, {"form": "biuru", "case": "C", "number": "sg"}]}]},
+  {"id": "prep_gen-020", "text": "Mieszkamy obok {1} {0}.", "translation": "Мы живём рядом с большим парком.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "parku", "lemma": "park", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "obok"}, "rule": "prep_gen", "exception": false, "distractors": [{"form": "park", "case": "B", "number": "sg"}, {"form": "parkiem", "case": "N", "number": "sg"}, {"form": "parkowi", "case": "C", "number": "sg"}]},
+     {"answer": "dużego", "lemma": "duży", "case": "D", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "obok"}, "rule": "prep_gen", "exception": false, "distractors": [{"form": "dużej", "case": "D", "number": "sg", "gender": "f"}, {"form": "duży", "case": "B", "number": "sg"}, {"form": "dużym", "case": "N", "number": "sg"}]}]},
+  {"id": "prep_gen-021", "text": "Podczas {0} nie wolno rozmawiać.", "translation": "Во время экзамена нельзя разговаривать.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "egzaminu", "lemma": "egzamin", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "podczas"}, "rule": "prep_gen", "exception": false, "distractors": [{"form": "egzamin", "case": "B", "number": "sg"}, {"form": "egzaminem", "case": "N", "number": "sg"}, {"form": "egzaminowi", "case": "C", "number": "sg"}]}]},
+  {"id": "prep_gen-022", "text": "Dostałam paczkę od {0}.", "translation": "Я получила посылку от двоюродной сестры.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "kuzynki", "lemma": "kuzynka", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "od"}, "rule": "prep_gen", "exception": false, "distractors": [{"form": "kuzynkę", "case": "B", "number": "sg"}, {"form": "kuzynka", "case": "M", "number": "sg"}, {"form": "kuzynką", "case": "N", "number": "sg"}]}]},
+  {"id": "prep_gen-023", "text": "Zamiast {0} wypiłam herbatę.", "translation": "Вместо кофе я выпила чай.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "kawy", "lemma": "kawa", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "zamiast"}, "rule": "prep_gen", "exception": false, "distractors": [{"form": "kawę", "case": "B", "number": "sg"}, {"form": "kawa", "case": "M", "number": "sg"}, {"form": "kawą", "case": "N", "number": "sg"}]}]},
+  {"id": "prep_gen-024", "text": "Idziemy do {1} {0} na rogu.", "translation": "Мы идём в новое кафе на углу.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "kawiarni", "lemma": "kawiarnia", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "do"}, "rule": "prep_gen", "exception": false, "distractors": [{"form": "kawiarnię", "case": "B", "number": "sg"}, {"form": "kawiarnia", "case": "M", "number": "sg"}, {"form": "kawiarnią", "case": "N", "number": "sg"}]},
+     {"answer": "nowej", "lemma": "nowy", "case": "D", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "do"}, "rule": "prep_gen", "exception": false, "distractors": [{"form": "nowego", "case": "D", "number": "sg", "gender": "m-inan"}, {"form": "nową", "case": "B", "number": "sg"}, {"form": "nowa", "case": "M", "number": "sg"}]}]},
+  {"id": "prep_gen-025", "text": "To miasto jest popularne wśród {0}.", "translation": "Этот город популярен среди студентов.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "studentów", "lemma": "student", "case": "D", "number": "pl", "gender": "m-pers", "pos": "noun", "trigger": {"type": "prep", "word": "wśród"}, "rule": "prep_gen", "exception": false, "distractors": [{"form": "studenci", "case": "M", "number": "pl"}, {"form": "studentami", "case": "N", "number": "pl"}, {"form": "studentom", "case": "C", "number": "pl"}]}]}
 ]

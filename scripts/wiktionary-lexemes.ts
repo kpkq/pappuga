@@ -131,7 +131,25 @@ function analyse(title: string, wikitext: string): Omit<Candidate, 'rank' | 'fre
 
 const fmtForms = (v: string | string[] | undefined) => (Array.isArray(v) ? v.join(' / ') : v ?? '—');
 
+/** --words kawa,herbata — только эти слова (вне частотного списка) → <out>/words.json для ручного переноса в lexemes.json. */
+async function onlyWords(list: string[]) {
+  const pages = await fetchPages(list);
+  const out: Omit<Candidate, 'rank' | 'freqRank'>[] = [];
+  for (const w of list) {
+    const a = analyse(w, pages.get(w) ?? '');
+    if (!a) { console.log(`- ${w}: не существительное или нет статьи`); continue; }
+    if (a.skip) console.log(`- ${w}: ${a.skip}`);
+    else console.log(`+ ${w} — ${a.gender ?? '?'} — ${a.translation ?? '?'}${a.singularOnly ? ' — только ед. ч.' : ''}${a.suspicious.length ? ` — проверить: ${a.suspicious.join(' | ')}` : ''}`);
+    out.push(a);
+  }
+  mkdirSync(OUT, { recursive: true });
+  writeFileSync(join(OUT, 'words.json'), JSON.stringify(out, null, 1));
+  console.log(`готово: ${join(OUT, 'words.json')}`);
+}
+
 async function main() {
+  const only = arg('--words', '');
+  if (only) return onlyWords(only.split(',').map((w) => w.trim()).filter(Boolean));
   const freq = await frequencyList();
   if (freq.length < 1000) throw new Error('частотный список не распознан');
   const existing: Lexeme[] = JSON.parse(readFileSync('src/modules/cases/data/lexemes.json', 'utf8'));

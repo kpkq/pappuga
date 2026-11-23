@@ -82,5 +82,12 @@
         { "form": "starym", "case": "C", "number": "pl" }
       ]
     }]
-  }
+  },
+  {"id": "numeral_gen-013", "text": "Kupiłam sześć {0}.", "translation": "Я купила шесть яблок.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "jabłek", "lemma": "jabłko", "case": "D", "number": "pl", "gender": "n", "pos": "noun", "trigger": {"type": "numeral", "word": "sześć"}, "rule": "numeral_gen", "exception": false, "distractors": [{"form": "jabłka", "case": "B", "number": "pl"}, {"form": "jabłkami", "case": "N", "number": "pl"}, {"form": "jabłkom", "case": "C", "number": "pl"}]}]},
+  {"id": "numeral_gen-014", "text": "Przed dworcem stoi pięć {1} {0}.", "translation": "Перед вокзалом стоят пять красных автобусов.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "autobusów", "lemma": "autobus", "case": "D", "number": "pl", "gender": "m-inan", "pos": "noun", "trigger": {"type": "numeral", "word": "pięć"}, "rule": "numeral_gen", "exception": false, "distractors": [{"form": "autobusy", "case": "B", "number": "pl"}, {"form": "autobusami", "case": "N", "number": "pl"}, {"form": "autobusom", "case": "C", "number": "pl"}]},
+     {"answer": "czerwonych", "lemma": "czerwony", "case": "D", "number": "pl", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "numeral", "word": "pięć"}, "rule": "numeral_gen", "exception": false, "distractors": [{"form": "czerwonej", "case": "D", "number": "sg", "gender": "f"}, {"form": "czerwone", "case": "B", "number": "pl"}, {"form": "czerwonymi", "case": "N", "number": "pl"}]}]}
 ]

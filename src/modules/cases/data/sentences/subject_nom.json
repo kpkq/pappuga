@@ -51,5 +51,9 @@
         { "form": "młodej", "case": "D", "number": "sg" }
       ]
     }]
-  }
+  },
+  {"id": "subject_nom-012", "text": "W tym sklepie pracuje {1} {0}.", "translation": "В этом магазине работает молодой продавец.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "sprzedawca", "lemma": "sprzedawca", "case": "M", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "none", "word": ""}, "rule": "subject_nom", "exception": false, "distractors": [{"form": "sprzedawcę", "case": "B", "number": "sg"}, {"form": "sprzedawcy", "case": "D", "number": "sg"}, {"form": "sprzedawcą", "case": "N", "number": "sg"}]},
+     {"answer": "młody", "lemma": "młody", "case": "M", "number": "sg", "gender": "m-pers", "pos": "adj", "agreesWith": 0, "trigger": {"type": "none", "word": ""}, "rule": "subject_nom", "exception": false, "distractors": [{"form": "młoda", "case": "M", "number": "sg", "gender": "f"}, {"form": "młodego", "case": "B", "number": "sg"}, {"form": "młodym", "case": "N", "number": "sg"}]}]}
 ]

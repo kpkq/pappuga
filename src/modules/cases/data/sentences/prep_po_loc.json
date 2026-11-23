@@ -59,5 +59,8 @@
         { "form": "długiemu", "case": "C", "number": "sg" }
       ]
     }]
-  }
+  },
+  {"id": "prep_po_loc-013", "text": "W niedzielę spacerujemy po {0}.", "translation": "В воскресенье мы гуляем по парку.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "parku", "lemma": "park", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "po (где?)"}, "rule": "prep_po_loc", "exception": false, "distractors": [{"form": "parkiem", "case": "N", "number": "sg"}, {"form": "parkowi", "case": "C", "number": "sg"}, {"form": "park", "case": "B", "number": "sg"}]}]}
 ]

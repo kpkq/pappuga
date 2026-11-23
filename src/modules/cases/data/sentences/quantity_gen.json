@@ -83,5 +83,25 @@
         { "form": "małym", "case": "C", "number": "pl" }
       ]
     }]
-  }
+  },
+  {"id": "quantity_gen-013", "text": "Kup jeszcze kawałek {0}.", "translation": "Купи ещё кусок сыра.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "sera", "lemma": "ser", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "quantity", "word": "kawałek"}, "rule": "quantity_gen", "exception": false, "distractors": [{"form": "ser", "case": "B", "number": "sg"}, {"form": "serem", "case": "N", "number": "sg"}, {"form": "serowi", "case": "C", "number": "sg"}]}]},
+  {"id": "quantity_gen-014", "text": "Rano wypiłem dwie filiżanki {0}.", "translation": "Утром я выпил две чашки кофе.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "kawy", "lemma": "kawa", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "quantity", "word": "filiżanki"}, "rule": "quantity_gen", "exception": false, "distractors": [{"form": "kawę", "case": "B", "number": "sg"}, {"form": "kawa", "case": "M", "number": "sg"}, {"form": "kawą", "case": "N", "number": "sg"}]}]},
+  {"id": "quantity_gen-015", "text": "W parku rośnie dużo {1} {0}.", "translation": "В парке растёт много красивых цветов.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "kwiatów", "lemma": "kwiat", "case": "D", "number": "pl", "gender": "m-inan", "pos": "noun", "trigger": {"type": "quantity", "word": "dużo"}, "rule": "quantity_gen", "exception": false, "distractors": [{"form": "kwiaty", "case": "B", "number": "pl"}, {"form": "kwiatami", "case": "N", "number": "pl"}, {"form": "kwiatom", "case": "C", "number": "pl"}]},
+     {"answer": "pięknych", "lemma": "piękny", "case": "D", "number": "pl", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "quantity", "word": "dużo"}, "rule": "quantity_gen", "exception": false, "distractors": [{"form": "pięknej", "case": "D", "number": "sg", "gender": "f"}, {"form": "piękne", "case": "B", "number": "pl"}, {"form": "pięknymi", "case": "N", "number": "pl"}]}]},
+  {"id": "quantity_gen-016", "text": "Ilu {0} pracuje w tej firmie?", "translation": "Сколько водителей работает в этой фирме?", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "kierowców", "lemma": "kierowca", "case": "D", "number": "pl", "gender": "m-pers", "pos": "noun", "trigger": {"type": "quantity", "word": "ilu"}, "rule": "quantity_gen", "exception": true, "exceptionNote": "kierowca — м. р. на -a: kierowcy, kierowcę, kierowcą; мн. ч. kierowcy, kierowców", "distractors": [{"form": "kierowcy", "case": "M", "number": "pl"}, {"form": "kierowcami", "case": "N", "number": "pl"}, {"form": "kierowcom", "case": "C", "number": "pl"}]}]},
+  {"id": "quantity_gen-017", "text": "Zostało jeszcze trochę {0}.", "translation": "Осталось ещё немного салата.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "sałatki", "lemma": "sałatka", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "quantity", "word": "trochę"}, "rule": "quantity_gen", "exception": false, "distractors": [{"form": "sałatkę", "case": "B", "number": "sg"}, {"form": "sałatka", "case": "M", "number": "sg"}, {"form": "sałatką", "case": "N", "number": "sg"}]}]},
+  {"id": "quantity_gen-018", "text": "Kupiłam butelkę {1} {0}.", "translation": "Я купила бутылку красного вина.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "wina", "lemma": "wino", "case": "D", "number": "sg", "gender": "n", "pos": "noun", "trigger": {"type": "quantity", "word": "butelkę"}, "rule": "quantity_gen", "exception": false, "distractors": [{"form": "wino", "case": "B", "number": "sg"}, {"form": "winem", "case": "N", "number": "sg"}, {"form": "winu", "case": "C", "number": "sg"}]},
+     {"answer": "czerwonego", "lemma": "czerwony", "case": "D", "number": "sg", "gender": "n", "pos": "adj", "agreesWith": 0, "trigger": {"type": "quantity", "word": "butelkę"}, "rule": "quantity_gen", "exception": false, "distractors": [{"form": "czerwonej", "case": "D", "number": "sg", "gender": "f"}, {"form": "czerwone", "case": "B", "number": "sg"}, {"form": "czerwonym", "case": "N", "number": "sg"}]}]}
 ]

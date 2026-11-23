@@ -50,5 +50,21 @@
         { "form": "ciepła", "case": "M", "number": "sg" }
       ]
     }]
-  }
+  },
+  {"id": "nie_ma_gen-013", "text": "W lodówce nie ma {0}.", "translation": "В холодильнике нет масла.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "masła", "lemma": "masło", "case": "D", "number": "sg", "gender": "n", "pos": "noun", "trigger": {"type": "negation", "word": "nie ma"}, "rule": "nie_ma_gen", "exception": false, "distractors": [{"form": "masło", "case": "B", "number": "sg"}, {"form": "masłem", "case": "N", "number": "sg"}, {"form": "masłu", "case": "C", "number": "sg"}]}]},
+  {"id": "nie_ma_gen-014", "text": "W kasie nie było {1} {0}.", "translation": "В кассе не было дешёвых билетов.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "biletów", "lemma": "bilet", "case": "D", "number": "pl", "gender": "m-inan", "pos": "noun", "trigger": {"type": "negation", "word": "nie było"}, "rule": "nie_ma_gen", "exception": false, "distractors": [{"form": "bilety", "case": "B", "number": "pl"}, {"form": "biletami", "case": "N", "number": "pl"}, {"form": "biletom", "case": "C", "number": "pl"}]},
+     {"answer": "tanich", "lemma": "tani", "case": "D", "number": "pl", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "negation", "word": "nie było"}, "rule": "nie_ma_gen", "exception": false, "distractors": [{"form": "taniej", "case": "D", "number": "sg", "gender": "f"}, {"form": "tanie", "case": "B", "number": "pl"}, {"form": "tanimi", "case": "N", "number": "pl"}]}]},
+  {"id": "nie_ma_gen-015", "text": "Jutro nie będzie {0}.", "translation": "Завтра не будет экзамена.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "egzaminu", "lemma": "egzamin", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "negation", "word": "nie będzie"}, "rule": "nie_ma_gen", "exception": false, "distractors": [{"form": "egzamin", "case": "B", "number": "sg"}, {"form": "egzaminem", "case": "N", "number": "sg"}, {"form": "egzaminowi", "case": "C", "number": "sg"}]}]},
+  {"id": "nie_ma_gen-016", "text": "W naszym mieście nie ma {0}.", "translation": "В нашем городе нет аэропорта.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "lotniska", "lemma": "lotnisko", "case": "D", "number": "sg", "gender": "n", "pos": "noun", "trigger": {"type": "negation", "word": "nie ma"}, "rule": "nie_ma_gen", "exception": false, "distractors": [{"form": "lotnisko", "case": "B", "number": "sg"}, {"form": "lotniskiem", "case": "N", "number": "sg"}, {"form": "lotnisku", "case": "C", "number": "sg"}]}]},
+  {"id": "nie_ma_gen-017", "text": "Niestety, dziś nie ma {0}.", "translation": "К сожалению, сегодня нет стоматолога.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "dentysty", "lemma": "dentysta", "case": "D", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "negation", "word": "nie ma"}, "rule": "nie_ma_gen", "exception": true, "exceptionNote": "dentysta — м. р. на -a: dentysty, dentyście, dentystę, dentystą; мн. ч. dentyści, dentystów", "distractors": [{"form": "dentystę", "case": "B", "number": "sg"}, {"form": "dentysta", "case": "M", "number": "sg"}, {"form": "dentystą", "case": "N", "number": "sg"}]}]}
 ]

@@ -99,5 +99,19 @@
         { "form": "cichej", "case": "D", "number": "sg" }
       ]
     }]
-  }
+  },
+  {"id": "motion_acc-013", "text": "Latem jedziemy w {1} {0}.", "translation": "Летом мы едем в высокие горы.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "góry", "lemma": "góra", "case": "B", "number": "pl", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "w (куда?)"}, "rule": "motion_acc", "exception": false, "distractors": [{"form": "gór", "case": "D", "number": "pl"}, {"form": "górami", "case": "N", "number": "pl"}, {"form": "górom", "case": "C", "number": "pl"}]},
+     {"answer": "wysokie", "lemma": "wysoki", "case": "B", "number": "pl", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "w (куда?)"}, "rule": "motion_acc", "exception": false, "distractors": [{"form": "wysokich", "case": "B", "number": "pl", "gender": "m-pers"}, {"form": "wysokimi", "case": "N", "number": "pl"}, {"form": "wysokim", "case": "C", "number": "pl"}]}]},
+  {"id": "motion_acc-014", "text": "Wieczorem idziemy na {1} {0}.", "translation": "Вечером мы идём на новый фильм.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "film", "lemma": "film", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "na (куда?)"}, "rule": "motion_acc", "exception": false, "distractors": [{"form": "filmu", "case": "D", "number": "sg"}, {"form": "filmem", "case": "N", "number": "sg"}, {"form": "filmowi", "case": "C", "number": "sg"}]},
+     {"answer": "nowy", "lemma": "nowy", "case": "B", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "na (куда?)"}, "rule": "motion_acc", "exception": false, "distractors": [{"form": "nową", "case": "B", "number": "sg", "gender": "f"}, {"form": "nowego", "case": "D", "number": "sg"}, {"form": "nowym", "case": "N", "number": "sg"}]}]},
+  {"id": "motion_acc-015", "text": "Jutro rano jadę na {0}.", "translation": "Завтра утром я еду в аэропорт.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "lotnisko", "lemma": "lotnisko", "case": "B", "number": "sg", "gender": "n", "pos": "noun", "trigger": {"type": "prep", "word": "na (куда?)"}, "rule": "motion_acc", "exception": false, "distractors": [{"form": "lotniska", "case": "D", "number": "sg"}, {"form": "lotniskiem", "case": "N", "number": "sg"}, {"form": "lotnisku", "case": "C", "number": "sg"}]}]},
+  {"id": "motion_acc-016", "text": "Po śniadaniu idziemy na {0}.", "translation": "После завтрака мы идём на пляж.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "plażę", "lemma": "plaża", "case": "B", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "na (куда?)"}, "rule": "motion_acc", "exception": false, "distractors": [{"form": "plaży", "case": "D", "number": "sg"}, {"form": "plaża", "case": "M", "number": "sg"}, {"form": "plażą", "case": "N", "number": "sg"}]}]}
 ]

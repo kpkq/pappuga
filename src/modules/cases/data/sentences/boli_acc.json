@@ -30,5 +30,11 @@
         { "form": "małym", "case": "N", "number": "sg" }
       ]
     }]
-  }
+  },
+  {"id": "boli_acc-012", "text": "Od rana boli {0} gardło.", "translation": "С утра у пациента болит горло.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "pacjenta", "lemma": "pacjent", "case": "B", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "verb", "word": "boleć"}, "rule": "boli_acc", "exception": false, "distractors": [{"form": "pacjent", "case": "M", "number": "sg"}, {"form": "pacjentem", "case": "N", "number": "sg"}, {"form": "pacjentowi", "case": "C", "number": "sg"}]}]},
+  {"id": "boli_acc-013", "text": "Historia bardzo interesuje mojego {0}.", "translation": "Моего внука очень интересует история.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "wnuka", "lemma": "wnuk", "case": "B", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "verb", "word": "interesować"}, "rule": "boli_acc", "exception": false, "distractors": [{"form": "wnuk", "case": "M", "number": "sg"}, {"form": "wnukiem", "case": "N", "number": "sg"}, {"form": "wnukowi", "case": "C", "number": "sg"}]}]}
 ]

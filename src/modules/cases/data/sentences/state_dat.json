@@ -71,5 +71,15 @@
         { "form": "starego", "case": "D", "number": "sg" }
       ]
     }]
-  }
+  },
+  {"id": "state_dat-013", "text": "Czy {1} {0} nie jest za gorąco?", "translation": "Маленькому хомяку не слишком жарко?", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "chomikowi", "lemma": "chomik", "case": "C", "number": "sg", "gender": "m-anim", "pos": "noun", "trigger": {"type": "construction", "word": "jest za gorąco"}, "rule": "state_dat", "exception": false, "distractors": [{"form": "chomika", "case": "B", "number": "sg"}, {"form": "chomik", "case": "M", "number": "sg"}, {"form": "chomikiem", "case": "N", "number": "sg"}]},
+     {"answer": "małemu", "lemma": "mały", "case": "C", "number": "sg", "gender": "m-anim", "pos": "adj", "agreesWith": 0, "trigger": {"type": "construction", "word": "jest za gorąco"}, "rule": "state_dat", "exception": false, "distractors": [{"form": "małej", "case": "C", "number": "sg", "gender": "f"}, {"form": "małego", "case": "B", "number": "sg"}, {"form": "mały", "case": "M", "number": "sg"}]}]},
+  {"id": "state_dat-014", "text": "Po spacerze {0} było zimno.", "translation": "После прогулки внучке было холодно.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "wnuczce", "lemma": "wnuczka", "case": "C", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "construction", "word": "było zimno"}, "rule": "state_dat", "exception": false, "distractors": [{"form": "wnuczkę", "case": "B", "number": "sg"}, {"form": "wnuczki", "case": "D", "number": "sg"}, {"form": "wnuczka", "case": "M", "number": "sg"}]}]},
+  {"id": "state_dat-015", "text": "Na tej lekcji {0} było nudno.", "translation": "На этом уроке студентам было скучно.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "studentom", "lemma": "student", "case": "C", "number": "pl", "gender": "m-pers", "pos": "noun", "trigger": {"type": "construction", "word": "było nudno"}, "rule": "state_dat", "exception": false, "distractors": [{"form": "studentów", "case": "B", "number": "pl"}, {"form": "studenci", "case": "M", "number": "pl"}, {"form": "studentami", "case": "N", "number": "pl"}]}]}
 ]

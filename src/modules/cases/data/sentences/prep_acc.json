@@ -106,5 +106,22 @@
         { "form": "całym", "case": "N", "number": "sg" }
       ]
     }]
-  }
+  },
+  {"id": "prep_acc-015", "text": "Dziękuję za {1} {0}!", "translation": "Спасибо за красивые цветы!", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "kwiaty", "lemma": "kwiat", "case": "B", "number": "pl", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "za (за что?)"}, "rule": "prep_acc", "exception": false, "distractors": [{"form": "kwiatów", "case": "D", "number": "pl"}, {"form": "kwiatami", "case": "N", "number": "pl"}, {"form": "kwiatom", "case": "C", "number": "pl"}]},
+     {"answer": "piękne", "lemma": "piękny", "case": "B", "number": "pl", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "za (за что?)"}, "rule": "prep_acc", "exception": false, "distractors": [{"form": "pięknych", "case": "B", "number": "pl", "gender": "m-pers"}, {"form": "pięknymi", "case": "N", "number": "pl"}, {"form": "pięknym", "case": "C", "number": "pl"}]}]},
+  {"id": "prep_acc-016", "text": "Babcia zawsze martwi się o {0}.", "translation": "Бабушка всегда беспокоится о внучке.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "wnuczkę", "lemma": "wnuczka", "case": "B", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "o (martwić się o)"}, "rule": "prep_acc", "exception": false, "distractors": [{"form": "wnuczki", "case": "D", "number": "sg"}, {"form": "wnuczka", "case": "M", "number": "sg"}, {"form": "wnuczką", "case": "N", "number": "sg"}]}]},
+  {"id": "prep_acc-017", "text": "Poproszę o {1} {0}.", "translation": "Будьте добры, зелёный чай.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "herbatę", "lemma": "herbata", "case": "B", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "o (prosić o)"}, "rule": "prep_acc", "exception": false, "distractors": [{"form": "herbaty", "case": "D", "number": "sg"}, {"form": "herbata", "case": "M", "number": "sg"}, {"form": "herbatą", "case": "N", "number": "sg"}]},
+     {"answer": "zieloną", "lemma": "zielony", "case": "B", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "o (prosić o)"}, "rule": "prep_acc", "exception": false, "distractors": [{"form": "zielony", "case": "B", "number": "sg", "gender": "m-inan"}, {"form": "zielonej", "case": "D", "number": "sg"}, {"form": "zielona", "case": "M", "number": "sg"}]}]},
+  {"id": "prep_acc-018", "text": "Do domu idziemy przez {0}.", "translation": "Домой мы идём через парк.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "park", "lemma": "park", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "przez"}, "rule": "prep_acc", "exception": false, "distractors": [{"form": "parku", "case": "D", "number": "sg"}, {"form": "parkiem", "case": "N", "number": "sg"}, {"form": "parkowi", "case": "C", "number": "sg"}]}]},
+  {"id": "prep_acc-019", "text": "Koledzy pytali mnie o {0}.", "translation": "Коллеги спрашивали меня об экзамене.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "egzamin", "lemma": "egzamin", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "o (pytać o)"}, "rule": "prep_acc", "exception": false, "distractors": [{"form": "egzaminu", "case": "D", "number": "sg"}, {"form": "egzaminem", "case": "N", "number": "sg"}, {"form": "egzaminowi", "case": "C", "number": "sg"}]}]}
 ]

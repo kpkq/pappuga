@@ -76,5 +76,8 @@
         { "form": "ostrego", "case": "D", "number": "sg" }
       ]
     }]
-  }
+  },
+  {"id": "tool_instr-015", "text": "Do szkoły jeżdżę {0}.", "translation": "В школу я езжу на велосипеде.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "rowerem", "lemma": "rower", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "construction", "word": "jeździć (чем?)"}, "rule": "tool_instr", "exception": false, "distractors": [{"form": "rower", "case": "M", "number": "sg"}, {"form": "rowerze", "case": "Ms", "number": "sg"}, {"form": "roweru", "case": "D", "number": "sg"}]}]}
 ]

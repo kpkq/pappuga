@@ -72,5 +72,19 @@
         { "form": "nowym", "case": "N", "number": "sg" }
       ]
     }]
-  }
+  },
+  {"id": "verb_na_acc-015", "text": "Czekamy na {0} od rana.", "translation": "Мы ждём механика с утра.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "mechanika", "lemma": "mechanik", "case": "B", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "verb", "word": "czekać na"}, "rule": "verb_na_acc", "exception": false, "distractors": [{"form": "mechanik", "case": "M", "number": "sg"}, {"form": "mechanikiem", "case": "N", "number": "sg"}, {"form": "mechanikowi", "case": "C", "number": "sg"}]}]},
+  {"id": "verb_na_acc-016", "text": "Uważaj na {0}, jest bardzo gorąca.", "translation": "Осторожно с чаем, он очень горячий.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "herbatę", "lemma": "herbata", "case": "B", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "uważać na"}, "rule": "verb_na_acc", "exception": false, "distractors": [{"form": "herbaty", "case": "D", "number": "sg"}, {"form": "herbata", "case": "M", "number": "sg"}, {"form": "herbatą", "case": "N", "number": "sg"}]}]},
+  {"id": "verb_na_acc-017", "text": "Wszyscy patrzyli na jej {1} {0}.", "translation": "Все смотрели на её красное платье.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "sukienkę", "lemma": "sukienka", "case": "B", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "patrzeć na"}, "rule": "verb_na_acc", "exception": false, "distractors": [{"form": "sukienki", "case": "D", "number": "sg"}, {"form": "sukienka", "case": "M", "number": "sg"}, {"form": "sukienką", "case": "N", "number": "sg"}]},
+     {"answer": "czerwoną", "lemma": "czerwony", "case": "B", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "patrzeć na"}, "rule": "verb_na_acc", "exception": false, "distractors": [{"form": "czerwony", "case": "B", "number": "sg", "gender": "m-inan"}, {"form": "czerwonej", "case": "D", "number": "sg"}, {"form": "czerwona", "case": "M", "number": "sg"}]}]},
+  {"id": "verb_na_acc-018", "text": "Firma liczy na {1} {0}.", "translation": "Фирма рассчитывает на новых клиентов.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "klientów", "lemma": "klient", "case": "B", "number": "pl", "gender": "m-pers", "pos": "noun", "trigger": {"type": "verb", "word": "liczyć na"}, "rule": "verb_na_acc", "exception": false, "distractors": [{"form": "klienci", "case": "M", "number": "pl"}, {"form": "klientami", "case": "N", "number": "pl"}, {"form": "klientom", "case": "C", "number": "pl"}]},
+     {"answer": "nowych", "lemma": "nowy", "case": "B", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "liczyć na"}, "rule": "verb_na_acc", "exception": false, "distractors": [{"form": "nowe", "case": "B", "number": "pl", "gender": "f"}, {"form": "nowi", "case": "M", "number": "pl"}, {"form": "nowymi", "case": "N", "number": "pl"}]}]}
 ]

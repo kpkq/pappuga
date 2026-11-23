@@ -51,5 +51,14 @@
         { "form": "mała", "case": "M", "number": "sg" }
       ]
     }]
-  }
+  },
+  {"id": "affected_dat-013", "text": "W autobusie ukradli {0} portfel.", "translation": "В автобусе у подруги украли кошелёк.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "koleżance", "lemma": "koleżanka", "case": "C", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "construction", "word": "ukraść (у кого?)"}, "rule": "affected_dat", "exception": false, "distractors": [{"form": "koleżankę", "case": "B", "number": "sg"}, {"form": "koleżanki", "case": "D", "number": "sg"}, {"form": "koleżanka", "case": "M", "number": "sg"}]}]},
+  {"id": "affected_dat-014", "text": "Zepsuł się {0} komputer.", "translation": "У учителя сломался компьютер.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "nauczycielowi", "lemma": "nauczyciel", "case": "C", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "construction", "word": "zepsuć się (у кого?)"}, "rule": "affected_dat", "exception": false, "distractors": [{"form": "nauczyciela", "case": "B", "number": "sg"}, {"form": "nauczyciel", "case": "M", "number": "sg"}, {"form": "nauczycielem", "case": "N", "number": "sg"}]}]},
+  {"id": "affected_dat-015", "text": "Wczoraj uciekł {0} pies.", "translation": "Вчера у дяди убежала собака.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "wujkowi", "lemma": "wujek", "case": "C", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "construction", "word": "uciec (у кого?)"}, "rule": "affected_dat", "exception": false, "distractors": [{"form": "wujka", "case": "B", "number": "sg"}, {"form": "wujek", "case": "M", "number": "sg"}, {"form": "wujkiem", "case": "N", "number": "sg"}]}]}
 ]

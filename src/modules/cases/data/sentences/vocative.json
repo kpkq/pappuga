@@ -76,5 +76,11 @@
         { "form": "drogimi", "case": "N", "number": "pl" }
       ]
     }]
-  }
+  },
+  {"id": "vocative-014", "text": "Dziękuję za obiad, {0}!", "translation": "Спасибо за обед, тётя!", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "ciociu", "lemma": "ciocia", "case": "W", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "construction", "word": "обращение"}, "rule": "vocative", "exception": false, "distractors": [{"form": "ciocia", "case": "M", "number": "sg"}, {"form": "ciocią", "case": "N", "number": "sg"}, {"form": "ciocię", "case": "B", "number": "sg"}]}]},
+  {"id": "vocative-015", "text": "Dobranoc, {0}!", "translation": "Спокойной ночи, дядя!", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "wujku", "lemma": "wujek", "case": "W", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "construction", "word": "обращение"}, "rule": "vocative", "exception": false, "distractors": [{"form": "wujek", "case": "M", "number": "sg"}, {"form": "wujkiem", "case": "N", "number": "sg"}, {"form": "wujka", "case": "B", "number": "sg"}]}]}
 ]

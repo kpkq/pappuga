@@ -52,5 +52,21 @@
         { "form": "małym", "case": "C", "number": "pl" }
       ]
     }]
-  }
+  },
+  {"id": "possession_gen-013", "text": "To jest samochód naszego {0}.", "translation": "Это машина нашего учителя.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "nauczyciela", "lemma": "nauczyciel", "case": "D", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "construction", "word": "samochód"}, "rule": "possession_gen", "exception": false, "distractors": [{"form": "nauczyciel", "case": "M", "number": "sg"}, {"form": "nauczycielem", "case": "N", "number": "sg"}, {"form": "nauczycielowi", "case": "C", "number": "sg"}]}]},
+  {"id": "possession_gen-014", "text": "Telefon mojej {0} ciągle dzwoni.", "translation": "Телефон моей подруги постоянно звонит.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "koleżanki", "lemma": "koleżanka", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "construction", "word": "telefon"}, "rule": "possession_gen", "exception": false, "distractors": [{"form": "koleżankę", "case": "B", "number": "sg"}, {"form": "koleżanka", "case": "M", "number": "sg"}, {"form": "koleżanką", "case": "N", "number": "sg"}]}]},
+  {"id": "possession_gen-015", "text": "Dzieci {1} {0} bawią się w ogrodzie.", "translation": "Дети новых соседей играют в саду.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "sąsiadów", "lemma": "sąsiad", "case": "D", "number": "pl", "gender": "m-pers", "pos": "noun", "trigger": {"type": "construction", "word": "dzieci"}, "rule": "possession_gen", "exception": false, "distractors": [{"form": "sąsiedzi", "case": "M", "number": "pl"}, {"form": "sąsiadami", "case": "N", "number": "pl"}, {"form": "sąsiadom", "case": "C", "number": "pl"}]},
+     {"answer": "nowych", "lemma": "nowy", "case": "D", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0, "trigger": {"type": "construction", "word": "dzieci"}, "rule": "possession_gen", "exception": false, "distractors": [{"form": "nowej", "case": "D", "number": "sg", "gender": "f"}, {"form": "nowi", "case": "M", "number": "pl"}, {"form": "nowymi", "case": "N", "number": "pl"}]}]},
+  {"id": "possession_gen-016", "text": "Cena {0} znowu wzrosła.", "translation": "Цена сахара снова выросла.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "cukru", "lemma": "cukier", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "construction", "word": "cena"}, "rule": "possession_gen", "exception": true, "exceptionNote": "cukier — беглое -ie-: cukru, cukrem, w cukrze", "distractors": [{"form": "cukier", "case": "B", "number": "sg"}, {"form": "cukrem", "case": "N", "number": "sg"}, {"form": "cukrowi", "case": "C", "number": "sg"}]}]},
+  {"id": "possession_gen-017", "text": "Gabinet {0} jest na drugim piętrze.", "translation": "Кабинет стоматолога на втором этаже.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "dentysty", "lemma": "dentysta", "case": "D", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "construction", "word": "gabinet"}, "rule": "possession_gen", "exception": true, "exceptionNote": "dentysta — м. р. на -a: dentysty, dentyście, dentystę, dentystą; мн. ч. dentyści, dentystów", "distractors": [{"form": "dentystę", "case": "B", "number": "sg"}, {"form": "dentysta", "case": "M", "number": "sg"}, {"form": "dentystą", "case": "N", "number": "sg"}]}]}
 ]

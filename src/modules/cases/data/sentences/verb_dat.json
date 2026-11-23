@@ -131,5 +131,57 @@
         { "form": "drogimi", "case": "N", "number": "pl" }
       ]
     }]
-  }
+  },
+  {"id": "verb_dat-014", "text": "W soboty pomagam {1} {0} robić zakupy.", "translation": "По субботам я помогаю старой соседке делать покупки.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "sąsiadce", "lemma": "sąsiadka", "case": "C", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "pomagać"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "sąsiadkę", "case": "B", "number": "sg"}, {"form": "sąsiadki", "case": "D", "number": "sg"}, {"form": "sąsiadka", "case": "M", "number": "sg"}]},
+     {"answer": "starej", "lemma": "stary", "case": "C", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "pomagać"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "staremu", "case": "C", "number": "sg", "gender": "m-inan"}, {"form": "starą", "case": "B", "number": "sg"}, {"form": "stara", "case": "M", "number": "sg"}]}]},
+  {"id": "verb_dat-015", "text": "Podziękuj {0} za obiad.", "translation": "Поблагодари тётю за обед.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "cioci", "lemma": "ciocia", "case": "C", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "dziękować"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "ciocię", "case": "B", "number": "sg"}, {"form": "ciocia", "case": "M", "number": "sg"}, {"form": "ciocią", "case": "N", "number": "sg"}]}]},
+  {"id": "verb_dat-016", "text": "Daj {0} trochę wody.", "translation": "Дай хомяку немного воды.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "chomikowi", "lemma": "chomik", "case": "C", "number": "sg", "gender": "m-anim", "pos": "noun", "trigger": {"type": "verb", "word": "dać"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "chomika", "case": "B", "number": "sg"}, {"form": "chomik", "case": "M", "number": "sg"}, {"form": "chomikiem", "case": "N", "number": "sg"}]}]},
+  {"id": "verb_dat-017", "text": "Ufam swojemu {0}.", "translation": "Я доверяю своему врачу.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "lekarzowi", "lemma": "lekarz", "case": "C", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "verb", "word": "ufać"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "lekarza", "case": "B", "number": "sg"}, {"form": "lekarz", "case": "M", "number": "sg"}, {"form": "lekarzem", "case": "N", "number": "sg"}]}]},
+  {"id": "verb_dat-018", "text": "Kupiłem {0} rower na urodziny.", "translation": "Я купил внуку велосипед на день рождения.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "wnukowi", "lemma": "wnuk", "case": "C", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "verb", "word": "kupić (komuś)"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "wnuka", "case": "B", "number": "sg"}, {"form": "wnuk", "case": "M", "number": "sg"}, {"form": "wnukiem", "case": "N", "number": "sg"}]}]},
+  {"id": "verb_dat-019", "text": "Ta sukienka bardzo podoba się mojej {0}.", "translation": "Моей двоюродной сестре очень нравится это платье.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "kuzynce", "lemma": "kuzynka", "case": "C", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "podobać się"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "kuzynkę", "case": "B", "number": "sg"}, {"form": "kuzynki", "case": "D", "number": "sg"}, {"form": "kuzynka", "case": "M", "number": "sg"}]}]},
+  {"id": "verb_dat-020", "text": "Pokaż {0} drogę na dworzec.", "translation": "Покажи водителю дорогу на вокзал.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "kierowcy", "lemma": "kierowca", "case": "C", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "verb", "word": "pokazać"}, "rule": "verb_dat", "exception": true, "exceptionNote": "kierowca — м. р. на -a: kierowcy, kierowcę, kierowcą; мн. ч. kierowcy, kierowców", "distractors": [{"form": "kierowcę", "case": "B", "number": "sg"}, {"form": "kierowca", "case": "M", "number": "sg"}, {"form": "kierowcą", "case": "N", "number": "sg"}]}]},
+  {"id": "verb_dat-021", "text": "Co wieczór czytam {0} bajkę.", "translation": "Каждый вечер я читаю детям сказку.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "dzieciom", "lemma": "dziecko", "case": "C", "number": "pl", "gender": "n", "pos": "noun", "trigger": {"type": "verb", "word": "czytać (komuś)"}, "rule": "verb_dat", "exception": true, "exceptionNote": "dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach", "distractors": [{"form": "dzieci", "case": "B", "number": "pl"}, {"form": "dziećmi", "case": "N", "number": "pl"}, {"form": "dzieciach", "case": "Ms", "number": "pl"}]}]},
+  {"id": "verb_dat-022", "text": "Wysłałem {0} raport.", "translation": "Я отправил начальнику отчёт.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "szefowi", "lemma": "szef", "case": "C", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "verb", "word": "wysłać (komuś)"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "szefa", "case": "B", "number": "sg"}, {"form": "szef", "case": "M", "number": "sg"}, {"form": "szefem", "case": "N", "number": "sg"}]}]},
+  {"id": "verb_dat-023", "text": "Pacjenci ufają {1} {0}.", "translation": "Пациенты доверяют приветливым медсёстрам.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "pielęgniarkom", "lemma": "pielęgniarka", "case": "C", "number": "pl", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "ufać"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "pielęgniarki", "case": "B", "number": "pl"}, {"form": "pielęgniarek", "case": "D", "number": "pl"}, {"form": "pielęgniarkami", "case": "N", "number": "pl"}]},
+     {"answer": "miłym", "lemma": "miły", "case": "C", "number": "pl", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "ufać"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "miłej", "case": "C", "number": "sg", "gender": "f"}, {"form": "miłe", "case": "B", "number": "pl"}, {"form": "miłych", "case": "D", "number": "pl"}]}]},
+  {"id": "verb_dat-024", "text": "Głośna muzyka przeszkadza {0}.", "translation": "Громкая музыка мешает пациентам.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "pacjentom", "lemma": "pacjent", "case": "C", "number": "pl", "gender": "m-pers", "pos": "noun", "trigger": {"type": "verb", "word": "przeszkadzać"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "pacjentów", "case": "B", "number": "pl"}, {"form": "pacjenci", "case": "M", "number": "pl"}, {"form": "pacjentami", "case": "N", "number": "pl"}]}]},
+  {"id": "verb_dat-025", "text": "Odpowiedz {0} na pytanie.", "translation": "Ответь учительнице на вопрос.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "nauczycielce", "lemma": "nauczycielka", "case": "C", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "odpowiedzieć"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "nauczycielkę", "case": "B", "number": "sg"}, {"form": "nauczycielki", "case": "D", "number": "sg"}, {"form": "nauczycielka", "case": "M", "number": "sg"}]}]},
+  {"id": "verb_dat-026", "text": "Pożycz {0} parasol.", "translation": "Одолжи подруге зонт.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "koleżance", "lemma": "koleżanka", "case": "C", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "pożyczyć (komuś)"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "koleżankę", "case": "B", "number": "sg"}, {"form": "koleżanki", "case": "D", "number": "sg"}, {"form": "koleżanka", "case": "M", "number": "sg"}]}]},
+  {"id": "verb_dat-027", "text": "Sprzedałem stary samochód {0}.", "translation": "Я продал старую машину механику.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "mechanikowi", "lemma": "mechanik", "case": "C", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "verb", "word": "sprzedać (komuś)"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "mechanika", "case": "B", "number": "sg"}, {"form": "mechanik", "case": "M", "number": "sg"}, {"form": "mechanikiem", "case": "N", "number": "sg"}]}]},
+  {"id": "verb_dat-028", "text": "Kelner przyniósł {1} {0} menu.", "translation": "Официант принёс новым клиентам меню.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "klientom", "lemma": "klient", "case": "C", "number": "pl", "gender": "m-pers", "pos": "noun", "trigger": {"type": "verb", "word": "przynieść (komuś)"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "klientów", "case": "B", "number": "pl"}, {"form": "klienci", "case": "M", "number": "pl"}, {"form": "klientami", "case": "N", "number": "pl"}]},
+     {"answer": "nowym", "lemma": "nowy", "case": "C", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "przynieść (komuś)"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "nowej", "case": "C", "number": "sg", "gender": "f"}, {"form": "nowych", "case": "B", "number": "pl"}, {"form": "nowi", "case": "M", "number": "pl"}]}]},
+  {"id": "verb_dat-029", "text": "Opowiedz {1} {0} o swojej pracy.", "translation": "Расскажи маленькому брату о своей работе.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "bratu", "lemma": "brat", "case": "C", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "verb", "word": "opowiedzieć"}, "rule": "verb_dat", "exception": true, "exceptionNote": "brat, мн. ч.: bracia, braci, braciom, braćmi, o braciach", "distractors": [{"form": "brata", "case": "B", "number": "sg"}, {"form": "brat", "case": "M", "number": "sg"}, {"form": "bratem", "case": "N", "number": "sg"}]},
+     {"answer": "małemu", "lemma": "mały", "case": "C", "number": "sg", "gender": "m-pers", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "opowiedzieć"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "małej", "case": "C", "number": "sg", "gender": "f"}, {"form": "małego", "case": "B", "number": "sg"}, {"form": "mały", "case": "M", "number": "sg"}]}]}
 ]

@@ -49,5 +49,9 @@
         { "form": "nowemu", "case": "C", "number": "sg" }
       ]
     }]
-  }
+  },
+  {"id": "prep_o_loc-012", "text": "Długo rozmawialiśmy o {1} {0}.", "translation": "Мы долго говорили о новом фильме.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "filmie", "lemma": "film", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "o (о чём?)"}, "rule": "prep_o_loc", "exception": false, "distractors": [{"form": "filmem", "case": "N", "number": "sg"}, {"form": "filmowi", "case": "C", "number": "sg"}, {"form": "film", "case": "B", "number": "sg"}]},
+     {"answer": "nowym", "lemma": "nowy", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "o (о чём?)"}, "rule": "prep_o_loc", "exception": false, "distractors": [{"form": "nowej", "case": "Ms", "number": "sg", "gender": "f"}, {"form": "nowemu", "case": "C", "number": "sg"}, {"form": "nowy", "case": "B", "number": "sg"}]}]}
 ]
