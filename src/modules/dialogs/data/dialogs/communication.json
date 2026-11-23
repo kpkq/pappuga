@@ -1,0 +1,138 @@
+[
+  {
+    "id": "communication-01",
+    "theme": "communication",
+    "title": "Наконец дозвонился",
+    "setting": "Друг Марек звонит тебе по телефону. Вы на «ты».",
+    "level": "A2",
+    "roles": { "A": { "name": "Marek" }, "B": { "name": "Ty", "user": true } },
+    "lines": [
+      { "who": "A", "text": "Halo? Cześć, w końcu! Od rana nie mogę się do ciebie dodzwonić.", "ru": "Алло? Привет, наконец-то! С утра не могу до тебя дозвониться.", "chunks": ["contacts-008"] },
+      {
+        "who": "B",
+        "text": "Sorry, telefon mi się rozładował.",
+        "ru": "Извини, у меня разрядился телефон.",
+        "gap": {
+          "traps": [
+            { "text": "Sorry, telefon u mnie się rozładował.", "kind": "calque", "why": "«у меня разрядился» — по-польски дательный: telefon mi się rozładował" },
+            { "text": "Sorry, telefon mi się rozładowała.", "kind": "agreement", "why": "telefon — мужского рода: rozładował" }
+          ]
+        }
+      },
+      { "who": "A", "text": "Nic się nie stało. Słuchaj, idziemy w sobotę do kina?", "ru": "Ничего страшного. Слушай, идём в субботу в кино?" },
+      {
+        "who": "B",
+        "text": "Chętnie! Na jaki film?",
+        "ru": "С удовольствием! На какой фильм?",
+        "gap": {
+          "traps": [
+            { "text": "Chętnie! W jaki film?", "kind": "prep", "why": "в кино идут na film (как и na koncert)" },
+            { "text": "Chętnie! Na jakim filmie?", "kind": "case", "why": "iść na что — винительный: na jaki film", "rules": ["motion_acc"] }
+          ]
+        }
+      },
+      { "who": "A", "text": "Na tę nową komedię, o której ci mówiłem.", "ru": "На ту новую комедию, о которой я тебе говорил." },
+      { "who": "B", "text": "Aaa, super. O której?", "ru": "А, супер. Во сколько?" },
+      {
+        "who": "A",
+        "text": "O dwudziestej. Spotkajmy się przed kinem.",
+        "ru": "В восемь вечера. Встретимся перед кинотеатром.",
+        "gap": {
+          "traps": [
+            { "text": "W dwudziestej. Spotkajmy się przed kinem.", "kind": "calque", "why": "«в восемь» — по-польски o: o dwudziestej" },
+            { "text": "O dwudziestej. Spotkajmy się przed kino.", "kind": "case", "why": "przed (где?) — творительный: przed kinem", "rules": ["prep_place_instr"] }
+          ]
+        }
+      },
+      { "who": "B", "text": "Pasuje.", "ru": "Подходит." },
+      { "who": "A", "text": "Super. Gdyby coś się zmieniło, daj znać.", "ru": "Супер. Если что-то изменится, дай знать.", "chunks": ["contacts-005"] },
+      {
+        "who": "B",
+        "text": "Jasne, dam znać. Na razie!",
+        "ru": "Конечно, дам знать. Пока!",
+        "gap": {
+          "traps": [
+            { "text": "Oczywiście, dam Panu znać. Do widzenia!", "kind": "register", "why": "с другом на «ты»: «Pan» и «do widzenia» звучат официально" },
+            { "text": "Jasne, dam znać. Smacznego!", "kind": "pragmatics", "why": "«Smacznego» — «приятного аппетита», а не прощание" }
+          ]
+        }
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "communication-02",
+    "theme": "communication",
+    "title": "Новости о Томеке",
+    "setting": "Ты в кафе с подругой Олей, обсуждаете общего знакомого. Вы на «ты».",
+    "level": "B1",
+    "roles": { "A": { "name": "Ola" }, "B": { "name": "Ty", "user": true } },
+    "lines": [
+      { "who": "A", "text": "Wiesz, co u Tomka?", "ru": "Знаешь, как дела у Томека?" },
+      {
+        "who": "B",
+        "text": "Nie mam pojęcia. Nie mamy już kontaktu.",
+        "ru": "Понятия не имею. Мы больше не общаемся.",
+        "gap": {
+          "traps": [
+            { "text": "Nie mam pojęcia. Nie mamy już kontakt.", "kind": "case", "why": "после отрицания — родительный: nie mamy kontaktu", "rules": ["neg_genitive"] },
+            { "text": "Nie mam pojęcia. Nie mamy już związku.", "kind": "false-friend", "why": "związek — «отношения, союз»; «связь, контакт» — kontakt" }
+          ]
+        }
+      },
+      { "who": "A", "text": "Słyszałam, że rzucił pracę i wyjechał do Hiszpanii.", "ru": "Я слышала, что он бросил работу и уехал в Испанию.", "chunks": ["contacts-014", "career-010"] },
+      { "who": "B", "text": "Serio? Kto ci o tym powiedział?", "ru": "Серьёзно? Кто тебе об этом сказал?" },
+      { "who": "A", "text": "Jego siostra. Podobno jest tam bardzo szczęśliwy.", "ru": "Его сестра. Говорят, он там очень счастлив." },
+      {
+        "who": "B",
+        "text": "Jak będziesz z nią rozmawiać, pozdrów go ode mnie.",
+        "ru": "Когда будешь с ней говорить, передай ему привет от меня.",
+        "chunks": ["contacts-012"],
+        "gap": {
+          "traps": [
+            { "text": "Jak będziesz z nią rozmawiać, pozdrów mu ode mnie.", "kind": "case", "why": "pozdrowić кого — винительный: go (по-русски «передай ему»)", "rules": ["direct_object_acc"] },
+            { "text": "Jak będziesz z nią rozmawiać, pozdrów go od mnie.", "kind": "prep", "why": "перед mnie предлог od получает -e: ode mnie" }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Jasne, przekażę. A co u ciebie słychać?",
+        "ru": "Конечно, передам. А у тебя что нового?",
+        "chunks": ["contacts-013"],
+        "gap": {
+          "traps": [
+            { "text": "Jasne, przekazuję. A co u ciebie słychać?", "kind": "aspect", "why": "przekazuję — «передаю (сейчас)»; обещание на будущее — przekażę" },
+            { "text": "Jasne, przekażę. A co u niego słychać?", "kind": "pragmatics", "why": "о Томеке уже поговорили — Оля спрашивает про тебя" }
+          ]
+        }
+      },
+      {
+        "who": "B",
+        "text": "Wszystko po staremu, mam dużo na głowie w pracy.",
+        "ru": "Всё по-старому, на работе много забот.",
+        "chunks": ["work-012"],
+        "gap": {
+          "traps": [
+            { "text": "Wszystko po staremu, mam dużo na głowę w pracy.", "kind": "case", "why": "na (где?) — местный: na głowie", "rules": ["location_loc"] },
+            { "text": "Wszystko po staremu, mam dużo na głowie na pracy.", "kind": "calque", "why": "«на работе» — по-польски w pracy" }
+          ]
+        }
+      },
+      { "who": "A", "text": "To może w weekend gdzieś wyskoczymy?", "ru": "Может, на выходных куда-нибудь выберемся?" },
+      {
+        "who": "B",
+        "text": "Bardzo chętnie, odezwę się w piątek.",
+        "ru": "С удовольствием, я объявлюсь в пятницу.",
+        "chunks": ["contacts-006"],
+        "gap": {
+          "traps": [
+            { "text": "Bardzo chętnie, odezwę się w piątku.", "kind": "case", "why": "день недели «когда?» — w + винительный: w piątek", "rules": ["time_w_acc"] },
+            { "text": "Bardzo chętnie, odezwę się w zeszły piątek.", "kind": "pragmatics", "why": "«в прошлую пятницу» не сочетается с будущим «odezwę się»" }
+          ]
+        }
+      }
+    ],
+    "verified": false
+  }
+]

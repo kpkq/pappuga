@@ -1,6 +1,6 @@
 // Реестр учебных модулей. Ядро про него не знает — это слой приложения (страницы, навигация).
 
-export type ModuleId = 'cases' | 'chunks';
+export type ModuleId = 'cases' | 'chunks' | 'dialogs';
 
 export interface ModuleInfo {
   id: ModuleId;
@@ -25,6 +25,13 @@ export const MODULES: ModuleInfo[] = [
     emoji: '💬',
     hint: 'Готовые фразы по темам: работа, магазин, кафе — учишь, как говорят на самом деле',
     ready: true,
+  },
+  {
+    id: 'dialogs',
+    title: 'Диалоги',
+    emoji: '🗣️',
+    hint: 'Собери сценку из реплик: выбери, что уместно сказать, и не попадись в ловушки',
+    ready: false,
   },
 ];
 

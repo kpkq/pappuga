@@ -1,0 +1,135 @@
+[
+  {
+    "id": "job-01",
+    "theme": "job",
+    "title": "Собеседование",
+    "setting": "Ты — кандидатка на собеседовании в отделе продаж. Рекрутерка — на «Вы» (Pani).",
+    "level": "B1",
+    "roles": { "A": { "name": "Rekruterka" }, "B": { "name": "Ty", "user": true } },
+    "lines": [
+      { "who": "A", "text": "Dzień dobry, proszę usiąść. Proszę powiedzieć coś o sobie.", "ru": "Здравствуйте, садитесь. Расскажите немного о себе." },
+      {
+        "who": "B",
+        "text": "Od pięciu lat pracuję w sprzedaży.",
+        "ru": "Я пять лет работаю в продажах.",
+        "chunks": ["career-011"],
+        "gap": {
+          "traps": [
+            { "text": "Od pięć lat pracuję w sprzedaży.", "kind": "case", "why": "od + родительный: od pięciu lat", "rules": ["prep_gen"] },
+            { "text": "Od pięciu lat pracuję w sprzedażach.", "kind": "calque", "why": "«в продажах» — по-польски в единственном числе: w sprzedaży" }
+          ]
+        }
+      },
+      { "who": "A", "text": "Dlaczego właśnie nasza firma?", "ru": "Почему именно наша компания?" },
+      {
+        "who": "B",
+        "text": "Chcę się rozwijać, a u Państwa jest taka możliwość.",
+        "ru": "Я хочу развиваться, а у вас есть такая возможность.",
+        "gap": {
+          "traps": [
+            { "text": "Chcę się rozwijać, a u ciebie jest taka możliwość.", "kind": "register", "why": "на собеседовании — на «Вы»: u Państwa (о компании)" },
+            { "text": "Chcę mniej pracować, a u Państwa jest taka możliwość.", "kind": "pragmatics", "why": "грамматически верно, но так на собеседовании не отвечают" }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Rozumiem. Od kiedy mogłaby Pani zacząć?",
+        "ru": "Понимаю. С какого времени вы могли бы начать?",
+        "gap": {
+          "traps": [
+            { "text": "Rozumiem. Od kiedy mógłby Pani zacząć?", "kind": "agreement", "why": "к женщине — Pani mogłaby (женский род)" },
+            { "text": "Rozumiem. Od kiedy mogłabyś zacząć?", "kind": "register", "why": "рекрутер обращается на «Вы» — Pani, а не «ty»" }
+          ]
+        }
+      },
+      {
+        "who": "B",
+        "text": "Od przyszłego miesiąca. Mam miesięczny okres wypowiedzenia.",
+        "ru": "Со следующего месяца. У меня месячный срок уведомления об увольнении.",
+        "gap": {
+          "traps": [
+            { "text": "Z przyszłego miesiąca. Mam miesięczny okres wypowiedzenia.", "kind": "calque", "why": "«со следующего месяца» — по-польски od: od przyszłego miesiąca" },
+            { "text": "Od przyszły miesiąc. Mam miesięczny okres wypowiedzenia.", "kind": "case", "why": "od + родительный: od przyszłego miesiąca", "rules": ["prep_gen"] }
+          ]
+        }
+      },
+      { "who": "A", "text": "Dobrze. A jakie ma Pani oczekiwania finansowe?", "ru": "Хорошо. А какие у вас финансовые ожидания?" },
+      {
+        "who": "B",
+        "text": "Około ośmiu tysięcy złotych brutto.",
+        "ru": "Около восьми тысяч злотых брутто.",
+        "gap": {
+          "traps": [
+            { "text": "Około osiem tysięcy złotych brutto.", "kind": "case", "why": "około + родительный: około ośmiu tysięcy", "rules": ["prep_gen"] },
+            { "text": "A ile Pani zarabia?", "kind": "pragmatics", "why": "спрашивают о твоих ожиданиях, а не о зарплате рекрутерки" }
+          ]
+        }
+      },
+      { "who": "A", "text": "Dziękuję. Odezwiemy się do Pani w ciągu tygodnia.", "ru": "Спасибо. Мы свяжемся с вами в течение недели." },
+      { "who": "B", "text": "Dziękuję bardzo, do widzenia.", "ru": "Большое спасибо, до свидания." }
+    ],
+    "verified": false
+  },
+  {
+    "id": "job-02",
+    "theme": "job",
+    "title": "Отпроситься у начальника",
+    "setting": "Ты заходишь к начальнику, пану Мареку, попросить выходной. Вы на «Вы».",
+    "level": "A2",
+    "roles": { "A": { "name": "Pan Marek" }, "B": { "name": "Ty", "user": true } },
+    "lines": [
+      { "who": "A", "text": "Tak, proszę wejść.", "ru": "Да, войдите." },
+      {
+        "who": "B",
+        "text": "Panie Marku, ma Pan chwilę?",
+        "ru": "Пан Марек, у вас есть минутка?",
+        "gap": {
+          "traps": [
+            { "text": "Pan Marek, ma Pan chwilę?", "kind": "case", "why": "в обращении — звательный падеж: Panie Marku", "rules": ["vocative"] },
+            { "text": "Panie Marku, masz chwilę?", "kind": "register", "why": "к начальнику на «Вы» — ma Pan, а не masz" }
+          ]
+        }
+      },
+      { "who": "A", "text": "Jasne, o co chodzi?", "ru": "Конечно, в чём дело?" },
+      {
+        "who": "B",
+        "text": "Czy mogę wziąć wolne w piątek?",
+        "ru": "Можно мне взять выходной в пятницу?",
+        "chunks": ["work-004"],
+        "gap": {
+          "traps": [
+            { "text": "Czy mogę wziąć wolny w piątek?", "kind": "agreement", "why": "«выходной» как существительное — wolne (средний род)" },
+            { "text": "Czy mogę wziąć wolne wczoraj?", "kind": "pragmatics", "why": "отпроситься можно на будущее, а не на «вчера»" }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "A co z raportem? Termin mija w poniedziałek.",
+        "ru": "А что с отчётом? Срок истекает в понедельник.",
+        "chunks": ["formalities-007"],
+        "gap": {
+          "traps": [
+            { "text": "A co z raportem? Termin mija w poniedziałku.", "kind": "case", "why": "день недели «когда?» — w + винительный: w poniedziałek", "rules": ["time_w_acc"] },
+            { "text": "A co z raport? Termin mija w poniedziałek.", "kind": "case", "why": "z (= с чем) — творительный: z raportem", "rules": ["prep_z_instr"] }
+          ]
+        }
+      },
+      {
+        "who": "B",
+        "text": "Skończę go do czwartku, obiecuję.",
+        "ru": "Я закончу его к четвергу, обещаю.",
+        "gap": {
+          "traps": [
+            { "text": "Kończę go do czwartku, obiecuję.", "kind": "aspect", "why": "обещают результат — совершенный вид: skończę" },
+            { "text": "Skończę go do przyszłego roku, obiecuję.", "kind": "pragmatics", "why": "срок — понедельник; «к следующему году» начальника не устроит" }
+          ]
+        }
+      },
+      { "who": "A", "text": "No dobrze, w takim razie nie ma sprawy.", "ru": "Ну хорошо, тогда без проблем." },
+      { "who": "B", "text": "Dziękuję bardzo!", "ru": "Большое спасибо!" }
+    ],
+    "verified": false
+  }
+]

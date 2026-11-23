@@ -1,4 +1,4 @@
-// Проверка контента модулей «Падежи» и «Чанки»: npm run validate
+// Проверка контента модулей «Падежи», «Чанки» и «Диалоги»: npm run validate
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Adjective, Lexeme, Pronoun, Reference, Rule, Sentence } from '../src/modules/cases/types';
@@ -13,6 +13,9 @@ import {
 } from '../src/modules/cases/validate';
 import type { Chunk, Topic, TopicGroup } from '../src/modules/chunks/types';
 import { chunksReport, validateChunks, validateTopics } from '../src/modules/chunks/validate';
+import { mainThemes } from '../src/modules/dialogs/themes';
+import type { Dialog } from '../src/modules/dialogs/types';
+import { dialogsReport, validateDialogs } from '../src/modules/dialogs/validate';
 
 const dataDir = join(import.meta.dirname, '..', 'src', 'modules', 'cases', 'data');
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
@@ -35,6 +38,12 @@ const chunks = readdirSync(chunkFilesDir)
   .filter((f) => f.endsWith('.json'))
   .flatMap((f) => readJson<Chunk[]>(join(chunkFilesDir, f)));
 
+const dialogsDir = join(import.meta.dirname, '..', 'src', 'modules', 'dialogs', 'data', 'dialogs');
+const dialogs = readdirSync(dialogsDir)
+  .filter((f) => f.endsWith('.json'))
+  .flatMap((f) => readJson<Dialog[]>(join(dialogsDir, f)));
+const themes = mainThemes([...topics].sort((a, b) => a.order - b.order), topicGroups);
+
 const results = [
   validateRules(rules),
   validateSentences(sentences, rules, adjectives),
@@ -44,6 +53,7 @@ const results = [
   validateReference(reference),
   validateTopics(topics, topicGroups),
   validateChunks(chunks, topics, new Set(rules.map((r) => r.id))),
+  validateDialogs(dialogs, themes, new Set(rules.map((r) => r.id)), new Set(chunks.map((c) => c.id))),
 ];
 const errors = results.flatMap((r) => r.errors);
 const warnings = results.flatMap((r) => r.warnings);
@@ -54,7 +64,8 @@ console.log(
   `Лексем для склонения: ${lexemes.length} (исключений: ${lexemes.filter((l) => l.exception).length}), местоимений: ${pronouns.length}, прилагательных: ${adjectives.length} (в топе: ${adjectives.filter((a) => a.rank).length})`,
 );
 console.log(chunksReport(chunks, topics));
-if (warnings.length) console.log(`\nПредупреждений: ${warnings.length} (непроверенные предложения и чанки)`);
+console.log(dialogsReport(dialogs, themes));
+if (warnings.length) console.log(`\nПредупреждений: ${warnings.length} (непроверенные предложения, чанки и диалоги)`);
 
 if (errors.length) {
   console.error(`\n❌ Ошибок: ${errors.length}`);

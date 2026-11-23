@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
 import CasesStats from '../modules/cases/ui/CasesStats';
 import ChunksStats from '../modules/chunks/ui/ChunksStats';
+import DialogsSoon from '../modules/dialogs/ui/DialogsSoon';
 import { DEFAULT_MODULE, isModuleId, statsPath } from '../modules/registry';
 import { ModuleTabs } from '../ui/ModuleTabs';
 
@@ -14,7 +15,7 @@ export default function StatsPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Статистика</h1>
       <ModuleTabs active={module} hrefOf={statsPath} />
-      {module === 'cases' ? <CasesStats /> : <ChunksStats />}
+      {module === 'cases' ? <CasesStats /> : module === 'chunks' ? <ChunksStats /> : <DialogsSoon />}
     </div>
   );
 }
