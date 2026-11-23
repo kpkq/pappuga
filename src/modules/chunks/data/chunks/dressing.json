@@ -307,7 +307,7 @@
     ],
     "distractors": [
       { "text": "postawić pranie", "kind": "word" },
-      { "text": "wstawić prania", "kind": "case" },
+      { "text": "wstawić praniu", "kind": "case" },
       { "text": "wstawić praniem", "kind": "case" }
     ],
     "l1Trap": "«Поставить стирку» → wstawić / nastawić pranie, а не postawić.",
@@ -329,7 +329,7 @@
       { "text": "{0} i wyszła do sklepu.", "answer": "Rozwiesiła pranie", "ru": "Она развесила бельё и пошла в магазин." }
     ],
     "distractors": [
-      { "text": "rozwiesić prania", "kind": "case" },
+      { "text": "rozwiesić praniem", "kind": "case" },
       { "text": "rozwieszyć pranie", "kind": "other" },
       { "text": "rozwiesić praniu", "kind": "case" }
     ],

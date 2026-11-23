@@ -26,27 +26,6 @@
     "verified": false
   },
   {
-    "id": "feelings-002",
-    "topic": "feelings",
-    "pl": "nie mogę się doczekać",
-    "ru": "не могу дождаться",
-    "type": "frame",
-    "level": "B1",
-    "examples": [
-      { "text": "{0} wakacji!", "answer": "Nie mogę się doczekać", "ru": "Не могу дождаться каникул!" },
-      { "text": "Dzieci {0} świąt.", "answer": "nie mogą się doczekać", "ru": "Дети не могут дождаться праздников." }
-    ],
-    "distractors": [
-      { "text": "nie mogę się zaczekać", "kind": "word" },
-      { "text": "nie mogę się doczekiwać", "kind": "aspect" },
-      { "text": "nie mogę doczekać", "kind": "other" }
-    ],
-    "pattern": "nie móc się doczekać czegoś",
-    "rules": ["verb_gen"],
-    "note": "Обязательно с się; дополнение — в Dopełniaczu: wakacji, weekendu.",
-    "verified": false
-  },
-  {
     "id": "feelings-003",
     "topic": "feelings",
     "pl": "szkoda gadać",
@@ -166,96 +145,6 @@
     "verified": false
   },
   {
-    "id": "feelings-009",
-    "topic": "feelings",
-    "pl": "jest mi przykro",
-    "ru": "мне жаль",
-    "type": "phrase",
-    "level": "B1",
-    "accept": ["przykro mi"],
-    "examples": [
-      { "text": "{0}, że tak wyszło.", "answer": "Jest mi przykro", "accept": ["Przykro mi"], "ru": "Мне жаль, что так вышло." },
-      { "text": "{0}, ale nie mogę ci pomóc.", "answer": "Jest mi przykro", "accept": ["Przykro mi"], "ru": "Мне жаль, но я не могу тебе помочь." }
-    ],
-    "distractors": [
-      { "text": "jest mnie przykro", "kind": "case" },
-      { "text": "jestem przykro", "kind": "other" },
-      { "text": "jest mi przykry", "kind": "other" }
-    ],
-    "rules": ["state_dat"],
-    "l1Trap": "Как и «мне жаль» — безлично, с Celownikiem: jest mi przykro, а не jestem.",
-    "verified": false
-  },
-  {
-    "id": "feelings-010",
-    "topic": "feelings",
-    "pl": "nie mam cierpliwości",
-    "ru": "у меня нет терпения",
-    "type": "phrase",
-    "level": "B1",
-    "examples": [
-      { "text": "Robić na drutach? Nie, {0}.", "answer": "nie mam cierpliwości", "ru": "Вязать? Нет, у меня нет терпения." },
-      { "text": "Mój mąż {0} do formularzy, więc to ja je wypełniam.", "answer": "nie ma cierpliwości", "ru": "У моего мужа нет терпения к бланкам, поэтому заполняю их я." },
-      { "text": "Przepraszam, ale dziś już {0}.", "answer": "nie mam cierpliwości", "ru": "Извините, но сегодня у меня уже нет терпения." }
-    ],
-    "distractors": [
-      { "text": "nie mam cierpliwość", "kind": "case" },
-      { "text": "nie mam cierpienia", "kind": "word" },
-      { "text": "nie jest mi cierpliwości", "kind": "other" }
-    ],
-    "pattern": "mieć cierpliwość do kogoś / do czegoś; nie mieć cierpliwości do…",
-    "rules": ["neg_genitive", "prep_gen"],
-    "l1Trap": "После nie mam — Dopełniacz: cierpliwości (не cierpliwość); «терпения к чему-то» → do + Dopełniacz: do formularzy.",
-    "note": "Cierpliwość — терпение, а cierpienie — «страдание».",
-    "verified": false
-  },
-  {
-    "id": "feelings-011",
-    "topic": "feelings",
-    "pl": "cieszę się, że",
-    "ru": "я рад, что",
-    "type": "frame",
-    "level": "B1",
-    "accept": ["cieszę się z tego, że"],
-    "examples": [
-      { "text": "{0} wszystko się udało.", "answer": "Cieszę się, że", "accept": ["Cieszę się z tego, że"], "ru": "Я рад, что всё получилось." },
-      { "text": "Mama {0} wracasz do domu.", "answer": "cieszy się, że", "accept": ["cieszy się z tego, że"], "ru": "Мама рада, что ты возвращаешься домой." }
-    ],
-    "distractors": [
-      { "text": "raduję się, że", "kind": "word" },
-      { "text": "cieszę się, co", "kind": "word" },
-      { "text": "cieszę, że", "kind": "other" }
-    ],
-    "pattern": "cieszyć się z czegoś; cieszyć się na coś",
-    "l1Trap": "«Я рад» — прилагательное, а по-польски глагол: cieszę się.",
-    "verified": false
-  },
-  {
-    "id": "feelings-012",
-    "topic": "feelings",
-    "pl": "cieszę się na urlop",
-    "ru": "жду не дождусь отпуска (радуюсь предстоящему)",
-    "type": "collocation",
-    "level": "B2",
-    "variants": [
-      { "pl": "cieszę się na wakacje", "ru": "радуюсь предстоящим каникулам" },
-      { "pl": "cieszę się na święta", "ru": "радуюсь предстоящим праздникам" }
-    ],
-    "examples": [
-      { "text": "Już {0} w Grecji.", "answer": "cieszę się na urlop", "ru": "Я уже предвкушаю отпуск в Греции." },
-      { "text": "Wszyscy {0}.", "answer": "cieszymy się na urlop", "ru": "Мы все радуемся предстоящему отпуску." }
-    ],
-    "distractors": [
-      { "text": "cieszę się za urlop", "kind": "prep" },
-      { "text": "cieszę się o urlop", "kind": "prep" },
-      { "text": "cieszę się na urlopu", "kind": "case" }
-    ],
-    "pattern": "cieszyć się na coś (будущее) / z czegoś (уже есть)",
-    "rules": ["verb_na_acc"],
-    "note": "Cieszyć się na coś — о том, что будет; z czegoś — о том, что уже есть; czymś — «наслаждаться, пользоваться» (cieszyć się zdrowiem).",
-    "verified": false
-  },
-  {
     "id": "feelings-013",
     "topic": "feelings",
     "pl": "nie przejmuj się",
@@ -299,29 +188,63 @@
     "verified": false
   },
   {
-    "id": "feelings-016",
+    "id": "feelings-017",
     "topic": "feelings",
-    "pl": "zrobiło mi się głupio",
-    "ru": "мне стало неловко",
+    "pl": "nie do wiary",
+    "ru": "невероятно, не может быть",
     "type": "phrase",
-    "level": "B2",
-    "accept": ["głupio mi się zrobiło"],
-    "variants": [
-      { "pl": "zrobiło mi się zimno", "ru": "мне стало холодно", "accept": ["zimno mi się zrobiło"] },
-      { "pl": "zrobiło mi się słabo", "ru": "мне стало дурно", "accept": ["słabo mi się zrobiło"] }
-    ],
+    "level": "B1",
+    "accept": ["nie do uwierzenia"],
     "examples": [
-      { "text": "Kiedy zobaczyłem jej minę, {0}.", "answer": "zrobiło mi się głupio", "accept": ["Głupio mi się zrobiło"], "ru": "Когда я увидел её лицо, мне стало неловко." },
-      { "text": "{0}, że zapomniałem o jej urodzinach.", "answer": "Zrobiło mi się głupio", "accept": ["Głupio mi się zrobiło"], "ru": "Мне стало неловко, что я забыл о её дне рождения." }
+      { "text": "{0}! Wygraliśmy!", "answer": "Nie do wiary", "accept": ["Nie do uwierzenia"], "ru": "Невероятно! Мы выиграли!" },
+      { "text": "To {0}, jak szybko rosną dzieci.", "answer": "nie do wiary", "accept": ["nie do uwierzenia"], "ru": "Просто невероятно, как быстро растут дети." }
     ],
     "distractors": [
-      { "text": "stało mi się głupio", "kind": "word" },
-      { "text": "zrobiło mnie się głupio", "kind": "case" },
-      { "text": "zrobiłem się głupio", "kind": "other" }
+      { "text": "nie do wiarę", "kind": "case" },
+      { "text": "nie dla wiary", "kind": "prep" },
+      { "text": "nie do wierzenia", "kind": "word" }
     ],
-    "pattern": "zrobiło się komuś zimno / słabo / głupio",
-    "rules": ["state_dat"],
-    "l1Trap": "«Мне стало…» → zrobiło mi się… (дословно «сделалось»), а не stało się.",
+    "rules": ["prep_gen"],
+    "l1Trap": "Дословно «не до веры»: do + Dopełniacz — do wiary.",
+    "verified": false
+  },
+  {
+    "id": "feelings-018",
+    "topic": "feelings",
+    "pl": "no coś ty",
+    "ru": "да ты что!",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["no co ty"],
+    "examples": [
+      { "text": "{0}! Naprawdę się żenisz?", "answer": "No coś ty", "accept": ["No co ty"], "ru": "Да ты что! Правда женишься?" },
+      { "text": "Przeszkadzam? — {0}, wejdź.", "answer": "No coś ty", "accept": ["No co ty"], "ru": "Я не мешаю? — Да ты что, заходи." }
+    ],
+    "distractors": [
+      { "text": "no czto ty", "kind": "word" },
+      { "text": "no czym ty", "kind": "case" },
+      { "text": "no czego ty", "kind": "case" }
+    ],
+    "note": "Удивление или вежливое возражение: «да брось, что ты».",
+    "verified": false
+  },
+  {
+    "id": "feelings-019",
+    "topic": "feelings",
+    "pl": "trudno się mówi",
+    "ru": "что поделаешь",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "Nie dostałem tej pracy, ale {0}.", "answer": "trudno się mówi", "accept": ["trudno"], "ru": "Я не получил эту работу, но что поделаешь." },
+      { "text": "Uciekł nam pociąg? {0}.", "answer": "Trudno się mówi", "accept": ["Trudno"], "ru": "Мы опоздали на поезд? Что поделаешь." }
+    ],
+    "distractors": [
+      { "text": "trudno mówić", "kind": "other" },
+      { "text": "trudno się powie", "kind": "aspect" },
+      { "text": "trudno się gada", "kind": "word" }
+    ],
+    "note": "Часто просто: Trudno.",
     "verified": false
   }
 ]

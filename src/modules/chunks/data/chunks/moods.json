@@ -1,0 +1,306 @@
+[
+  {
+    "id": "feelings-002",
+    "topic": "moods",
+    "pl": "nie mogę się doczekać",
+    "ru": "не могу дождаться",
+    "type": "frame",
+    "level": "B1",
+    "examples": [
+      { "text": "{0} wakacji!", "answer": "Nie mogę się doczekać", "ru": "Не могу дождаться каникул!" },
+      { "text": "Dzieci {0} świąt.", "answer": "nie mogą się doczekać", "ru": "Дети не могут дождаться праздников." }
+    ],
+    "distractors": [
+      { "text": "nie mogę się zaczekać", "kind": "word" },
+      { "text": "nie mogę się doczekiwać", "kind": "aspect" },
+      { "text": "nie mogę doczekać", "kind": "other" }
+    ],
+    "pattern": "nie móc się doczekać czegoś",
+    "rules": ["verb_gen"],
+    "note": "Обязательно с się; дополнение — в Dopełniaczu: wakacji, weekendu.",
+    "verified": false
+  },
+  {
+    "id": "feelings-009",
+    "topic": "moods",
+    "pl": "jest mi przykro",
+    "ru": "мне жаль",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["przykro mi"],
+    "examples": [
+      { "text": "{0}, że tak wyszło.", "answer": "Jest mi przykro", "accept": ["Przykro mi"], "ru": "Мне жаль, что так вышло." },
+      { "text": "{0}, ale nie mogę ci pomóc.", "answer": "Jest mi przykro", "accept": ["Przykro mi"], "ru": "Мне жаль, но я не могу тебе помочь." }
+    ],
+    "distractors": [
+      { "text": "jest mnie przykro", "kind": "case" },
+      { "text": "jestem przykro", "kind": "other" },
+      { "text": "jest mi przykry", "kind": "other" }
+    ],
+    "rules": ["state_dat"],
+    "l1Trap": "Как и «мне жаль» — безлично, с Celownikiem: jest mi przykro, а не jestem.",
+    "verified": false
+  },
+  {
+    "id": "feelings-010",
+    "topic": "moods",
+    "pl": "nie mam cierpliwości",
+    "ru": "у меня нет терпения",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "Robić na drutach? Nie, {0}.", "answer": "nie mam cierpliwości", "ru": "Вязать? Нет, у меня нет терпения." },
+      { "text": "Mój mąż {0} do formularzy, więc to ja je wypełniam.", "answer": "nie ma cierpliwości", "ru": "У моего мужа нет терпения к бланкам, поэтому заполняю их я." },
+      { "text": "Przepraszam, ale dziś już {0}.", "answer": "nie mam cierpliwości", "ru": "Извините, но сегодня у меня уже нет терпения." }
+    ],
+    "distractors": [
+      { "text": "nie mam cierpliwość", "kind": "case" },
+      { "text": "nie mam cierpienia", "kind": "word" },
+      { "text": "nie jest mi cierpliwości", "kind": "other" }
+    ],
+    "pattern": "mieć cierpliwość do kogoś / do czegoś; nie mieć cierpliwości do…",
+    "rules": ["neg_genitive", "prep_gen"],
+    "l1Trap": "После nie mam — Dopełniacz: cierpliwości (не cierpliwość); «терпения к чему-то» → do + Dopełniacz: do formularzy.",
+    "note": "Cierpliwość — терпение, а cierpienie — «страдание».",
+    "verified": false
+  },
+  {
+    "id": "feelings-011",
+    "topic": "moods",
+    "pl": "cieszę się, że",
+    "ru": "я рад, что",
+    "type": "frame",
+    "level": "B1",
+    "accept": ["cieszę się z tego, że"],
+    "examples": [
+      { "text": "{0} wszystko się udało.", "answer": "Cieszę się, że", "accept": ["Cieszę się z tego, że"], "ru": "Я рад, что всё получилось." },
+      { "text": "Mama {0} wracasz do domu.", "answer": "cieszy się, że", "accept": ["cieszy się z tego, że"], "ru": "Мама рада, что ты возвращаешься домой." }
+    ],
+    "distractors": [
+      { "text": "raduję się, że", "kind": "word" },
+      { "text": "cieszę się, co", "kind": "word" },
+      { "text": "cieszę, że", "kind": "other" }
+    ],
+    "pattern": "cieszyć się z czegoś; cieszyć się na coś",
+    "l1Trap": "«Я рад» — прилагательное, а по-польски глагол: cieszę się.",
+    "verified": false
+  },
+  {
+    "id": "feelings-012",
+    "topic": "moods",
+    "pl": "cieszę się na urlop",
+    "ru": "жду не дождусь отпуска (радуюсь предстоящему)",
+    "type": "collocation",
+    "level": "B2",
+    "variants": [
+      { "pl": "cieszę się na wakacje", "ru": "радуюсь предстоящим каникулам" },
+      { "pl": "cieszę się na święta", "ru": "радуюсь предстоящим праздникам" }
+    ],
+    "examples": [
+      { "text": "Już {0} w Grecji.", "answer": "cieszę się na urlop", "ru": "Я уже предвкушаю отпуск в Греции." },
+      { "text": "Wszyscy {0}.", "answer": "cieszymy się na urlop", "ru": "Мы все радуемся предстоящему отпуску." }
+    ],
+    "distractors": [
+      { "text": "cieszę się za urlop", "kind": "prep" },
+      { "text": "cieszę się o urlop", "kind": "prep" },
+      { "text": "cieszę się na urlopu", "kind": "case" }
+    ],
+    "pattern": "cieszyć się na coś (будущее) / z czegoś (уже есть)",
+    "rules": ["verb_na_acc"],
+    "note": "Cieszyć się na coś — о том, что будет; z czegoś — о том, что уже есть; czymś — «наслаждаться, пользоваться» (cieszyć się zdrowiem).",
+    "verified": false
+  },
+  {
+    "id": "feelings-016",
+    "topic": "moods",
+    "pl": "zrobiło mi się głupio",
+    "ru": "мне стало неловко",
+    "type": "phrase",
+    "level": "B2",
+    "accept": ["głupio mi się zrobiło"],
+    "variants": [
+      { "pl": "zrobiło mi się zimno", "ru": "мне стало холодно", "accept": ["zimno mi się zrobiło"] },
+      { "pl": "zrobiło mi się słabo", "ru": "мне стало дурно", "accept": ["słabo mi się zrobiło"] }
+    ],
+    "examples": [
+      { "text": "Kiedy zobaczyłem jej minę, {0}.", "answer": "zrobiło mi się głupio", "accept": ["Głupio mi się zrobiło"], "ru": "Когда я увидел её лицо, мне стало неловко." },
+      { "text": "{0}, że zapomniałem o jej urodzinach.", "answer": "Zrobiło mi się głupio", "accept": ["Głupio mi się zrobiło"], "ru": "Мне стало неловко, что я забыл о её дне рождения." }
+    ],
+    "distractors": [
+      { "text": "stało mi się głupio", "kind": "word" },
+      { "text": "zrobiło mnie się głupio", "kind": "case" },
+      { "text": "zrobiłem się głupio", "kind": "other" }
+    ],
+    "pattern": "zrobiło się komuś zimno / słabo / głupio",
+    "rules": ["state_dat"],
+    "l1Trap": "«Мне стало…» → zrobiło mi się… (дословно «сделалось»), а не stało się.",
+    "verified": false
+  },
+  {
+    "id": "moods-001",
+    "topic": "moods",
+    "pl": "denerwuję się przed egzaminem",
+    "ru": "я нервничаю перед экзаменом",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["stresuję się przed egzaminem"],
+    "variants": [
+      { "pl": "denerwuję się przed rozmową", "ru": "я нервничаю перед разговором" }
+    ],
+    "examples": [
+      { "text": "Zawsze {0}.", "answer": "denerwuję się przed egzaminem", "accept": ["stresuję się przed egzaminem"], "ru": "Я всегда нервничаю перед экзаменом." },
+      { "text": "Nie {0}, wszystko będzie dobrze.", "answer": "denerwuj się przed egzaminem", "accept": ["stresuj się przed egzaminem"], "ru": "Не нервничай перед экзаменом, всё будет хорошо." }
+    ],
+    "distractors": [
+      { "text": "denerwuję się przed egzaminu", "kind": "case" },
+      { "text": "nerwuję się przed egzaminem", "kind": "word" },
+      { "text": "denerwuję się do egzaminu", "kind": "prep" }
+    ],
+    "pattern": "denerwować się przed czymś",
+    "l1Trap": "«Перед чем» → przed + Narzędnik: przed egzaminem.",
+    "note": "Denerwować się — и «нервничать», и «злиться»; denerwować kogoś — «злить, раздражать».",
+    "verified": false
+  },
+  {
+    "id": "moods-002",
+    "topic": "moods",
+    "pl": "jestem na niego zły",
+    "ru": "я на него злюсь",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["jestem na niego zła", "jestem zły na niego", "jestem zła na niego"],
+    "variants": [
+      { "pl": "jestem na nią zła", "ru": "я на неё злюсь", "accept": ["jestem na nią zły", "jestem zła na nią", "jestem zły na nią"] },
+      { "pl": "jestem zły na siebie", "ru": "я злюсь на себя", "accept": ["jestem zła na siebie"] }
+    ],
+    "examples": [
+      { "text": "{0}, bo znowu się spóźnił.", "answer": "Jestem na niego zły", "accept": ["Jestem na niego zła", "Jestem zły na niego", "Jestem zła na niego"], "ru": "Я на него злюсь, потому что он опять опоздал." },
+      { "text": "Nie {0}, po prostu jestem zmęczony.", "answer": "jestem na ciebie zły", "accept": ["jestem na ciebie zła", "jestem zły na ciebie", "jestem zła na ciebie"], "ru": "Я не злюсь на тебя, просто устал." }
+    ],
+    "distractors": [
+      { "text": "jestem na jego zły", "kind": "case" },
+      { "text": "jestem na niego złym", "kind": "case" },
+      { "text": "jestem zły z niego", "kind": "prep" }
+    ],
+    "pattern": "być złym na kogoś",
+    "rules": ["verb_na_acc", "pron_after_prep"],
+    "l1Trap": "«Злиться на кого» → być złym na kogoś (na + Biernik); после предлога — niego, не jego.",
+    "verified": false
+  },
+  {
+    "id": "moods-003",
+    "topic": "moods",
+    "pl": "jest mi wstyd",
+    "ru": "мне стыдно",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["wstyd mi", "wstydzę się"],
+    "variants": [
+      { "pl": "jest mi smutno", "ru": "мне грустно", "accept": ["smutno mi"] }
+    ],
+    "examples": [
+      { "text": "{0}, że tak powiedziałem.", "answer": "Jest mi wstyd", "accept": ["Wstyd mi", "Wstydzę się"], "ru": "Мне стыдно, что я так сказал." },
+      { "text": "Bardzo {0} za wczoraj.", "answer": "mi wstyd", "accept": ["jest mi wstyd"], "ru": "Мне очень стыдно за вчерашнее." }
+    ],
+    "distractors": [
+      { "text": "jestem wstyd", "kind": "other" },
+      { "text": "mam wstyd", "kind": "word" },
+      { "text": "jest mnie wstyd", "kind": "case" }
+    ],
+    "rules": ["state_dat"],
+    "l1Trap": "«Мне стыдно» → jest mi wstyd / wstyd mi (Celownik), а не jestem.",
+    "verified": false
+  },
+  {
+    "id": "moods-004",
+    "topic": "moods",
+    "pl": "jestem w dobrym humorze",
+    "ru": "я в хорошем настроении",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["jestem w dobrym nastroju", "mam dobry humor"],
+    "variants": [
+      { "pl": "jestem w złym humorze", "ru": "я в плохом настроении", "accept": ["jestem w złym nastroju", "mam zły humor"] }
+    ],
+    "examples": [
+      { "text": "Dziś {0}, wszystko mi się udaje.", "answer": "jestem w dobrym humorze", "accept": ["jestem w dobrym nastroju", "mam dobry humor"], "ru": "Сегодня я в хорошем настроении, у меня всё получается." },
+      { "text": "Widać, że {0}.", "answer": "jesteś w dobrym humorze", "accept": ["jesteś w dobrym nastroju", "masz dobry humor"], "ru": "Видно, что ты в хорошем настроении." }
+    ],
+    "distractors": [
+      { "text": "jestem w dobry humor", "kind": "case" },
+      { "text": "jestem na dobrym humorze", "kind": "prep" },
+      { "text": "jestem w dobrym nastrojeniu", "kind": "word" }
+    ],
+    "l1Trap": "«Настроение» → humor или nastrój; «в настроении» — w + Miejscownik: w dobrym humorze.",
+    "note": "Humor — не только «юмор»: mieć poczucie humoru — иметь чувство юмора.",
+    "verified": false
+  },
+  {
+    "id": "moods-005",
+    "topic": "moods",
+    "pl": "złości mnie to",
+    "ru": "меня это злит",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "wkurza mnie to", "ru": "меня это бесит (разг.)" },
+      { "pl": "denerwuje mnie to", "ru": "меня это раздражает" }
+    ],
+    "examples": [
+      { "text": "{0}, że nikt nie sprząta.", "answer": "Złości mnie to", "ru": "Меня злит, что никто не убирает." },
+      { "text": "Strasznie {0}.", "answer": "mnie to złości", "ru": "Меня это ужасно злит." }
+    ],
+    "distractors": [
+      { "text": "złości mi to", "kind": "case" },
+      { "text": "złości mnie tym", "kind": "case" },
+      { "text": "zli mnie to", "kind": "word" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Меня это злит» → złości mnie to (mnie — Biernik, как в русском).",
+    "verified": false
+  },
+  {
+    "id": "moods-006",
+    "topic": "moods",
+    "pl": "jestem zawiedziony wynikiem",
+    "ru": "я разочарован результатом",
+    "type": "phrase",
+    "level": "B2",
+    "accept": ["jestem zawiedziona wynikiem", "jestem rozczarowany wynikiem", "jestem rozczarowana wynikiem"],
+    "variants": [
+      { "pl": "jestem zawiedziony filmem", "ru": "я разочарован фильмом", "accept": ["jestem zawiedziona filmem", "jestem rozczarowany filmem", "jestem rozczarowana filmem"] }
+    ],
+    "examples": [
+      { "text": "Szczerze mówiąc, {0}.", "answer": "jestem zawiedziony wynikiem", "accept": ["jestem zawiedziona wynikiem", "jestem rozczarowany wynikiem", "jestem rozczarowana wynikiem"], "ru": "Честно говоря, я разочарован результатом." },
+      { "text": "Wszyscy {0}.", "answer": "są zawiedzeni wynikiem", "accept": ["są rozczarowani wynikiem"], "ru": "Все разочарованы результатом." }
+    ],
+    "distractors": [
+      { "text": "jestem zawiedziony w wyniku", "kind": "prep" },
+      { "text": "jestem zawiedziony wynik", "kind": "case" },
+      { "text": "jestem rozczarowany na wynik", "kind": "prep" }
+    ],
+    "pattern": "być zawiedzionym / rozczarowanym czymś",
+    "l1Trap": "«Разочарован в чём / чем» → zawiedziony (rozczarowany) czymś — Narzędnik, без предлога.",
+    "verified": false
+  },
+  {
+    "id": "moods-007",
+    "topic": "moods",
+    "pl": "mam doła",
+    "ru": "у меня хандра (разг.)",
+    "type": "phrase",
+    "level": "B2",
+    "accept": ["jestem w dołku"],
+    "examples": [
+      { "text": "Od tygodnia {0}.", "answer": "mam doła", "accept": ["jestem w dołku"], "ru": "Уже неделю у меня хандра." },
+      { "text": "Co się stało? {0}?", "answer": "Masz doła", "accept": ["Jesteś w dołku"], "ru": "Что случилось? Хандришь?" }
+    ],
+    "distractors": [
+      { "text": "mam dół", "kind": "case" },
+      { "text": "mam dołu", "kind": "case" },
+      { "text": "mam jamę", "kind": "word" }
+    ],
+    "l1Trap": "Разговорное mieć doła: dół («яма») здесь в Biernik на -a, как у одушевлённых (ср. mieć kaca); mam dół — «у меня есть яма».",
+    "verified": false
+  }
+]

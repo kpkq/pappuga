@@ -1,0 +1,295 @@
+[
+  {
+    "id": "work-007",
+    "topic": "career",
+    "pl": "czym się zajmujesz",
+    "ru": "чем ты занимаешься (по работе)",
+    "type": "phrase",
+    "level": "A2",
+    "examples": [
+      { "text": "{0}? – Jestem programistą.", "answer": "Czym się zajmujesz", "ru": "Чем ты занимаешься? — Я программист." },
+      { "text": "Pani Anno, {0}?", "answer": "czym się pani zajmuje", "ru": "Пани Анна, чем вы занимаетесь?" }
+    ],
+    "distractors": [
+      { "text": "co się zajmujesz", "kind": "case" },
+      { "text": "czego się zajmujesz", "kind": "case" },
+      { "text": "czym zajmujesz", "kind": "other" }
+    ],
+    "pattern": "zajmować się czymś",
+    "rules": ["verb_instr"],
+    "verified": false
+  },
+  {
+    "id": "work-011",
+    "topic": "career",
+    "pl": "złożyć wypowiedzenie",
+    "ru": "подать заявление об уходе",
+    "type": "collocation",
+    "level": "B2",
+    "accept": ["dać wypowiedzenie"],
+    "examples": [
+      { "text": "W zeszłym tygodniu {0}.", "answer": "złożyłem wypowiedzenie", "accept": ["złożyłam wypowiedzenie", "dałem wypowiedzenie", "dałam wypowiedzenie"], "ru": "На прошлой неделе я подал заявление об уходе." },
+      { "text": "Myślisz, że ona {0}?", "answer": "złoży wypowiedzenie", "accept": ["da wypowiedzenie"], "ru": "Думаешь, она уволится?" }
+    ],
+    "distractors": [
+      { "text": "podać wypowiedzenie", "kind": "word" },
+      { "text": "złożyć wypowiedzeniem", "kind": "case" },
+      { "text": "składać wypowiedzenie", "kind": "aspect" }
+    ],
+    "l1Trap": "«Подать» заявление → złożyć, а не podać.",
+    "note": "Так же: złożyć wniosek, złożyć podanie, złożyć reklamację.",
+    "verified": false
+  },
+  {
+    "id": "career-001",
+    "topic": "career",
+    "pl": "szukać pracy",
+    "ru": "искать работу",
+    "type": "collocation",
+    "level": "A2",
+    "variants": [
+      { "pl": "szukać nowej pracy", "ru": "искать новую работу" }
+    ],
+    "examples": [
+      { "text": "Od miesiąca {0}.", "answer": "szukam pracy", "ru": "Уже месяц ищу работу." },
+      { "text": "Mój brat {0} jako kierowca.", "answer": "szuka pracy", "ru": "Мой брат ищет работу водителем." }
+    ],
+    "distractors": [
+      { "text": "szukać pracę", "kind": "case" },
+      { "text": "szukać za pracą", "kind": "prep" },
+      { "text": "poszukać pracę", "kind": "case" }
+    ],
+    "pattern": "szukać czegoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "По-русски «ищу работу» — В. п., а szukać требует Dopełniacz: szukam pracy.",
+    "verified": false
+  },
+  {
+    "id": "career-002",
+    "topic": "career",
+    "pl": "wysłać CV",
+    "ru": "отправить резюме",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["przesłać CV"],
+    "variants": [
+      { "pl": "wysłać list motywacyjny", "ru": "отправить сопроводительное письмо" }
+    ],
+    "examples": [
+      { "text": "{0} do kilku firm.", "answer": "Wysłałem CV", "accept": ["Wysłałam CV", "Przesłałem CV", "Przesłałam CV"], "ru": "Я отправил резюме в несколько фирм." },
+      { "text": "Proszę {0} na ten adres.", "answer": "wysłać CV", "accept": ["przesłać CV"], "ru": "Пожалуйста, отправьте резюме на этот адрес." }
+    ],
+    "distractors": [
+      { "text": "wysłać rezume", "kind": "word" },
+      { "text": "wysłać CV na firmę", "kind": "prep" },
+      { "text": "wysłać CV w firmę", "kind": "prep" }
+    ],
+    "l1Trap": "«Резюме» по-польски — CV (не склоняется); «в фирму» — do firmy.",
+    "note": "Читается «си-ви» или «це-фау».",
+    "verified": false
+  },
+  {
+    "id": "career-003",
+    "topic": "career",
+    "pl": "iść na rozmowę kwalifikacyjną",
+    "ru": "идти на собеседование",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["iść na rozmowę o pracę", "iść na rozmowę rekrutacyjną"],
+    "examples": [
+      { "text": "Jutro {0}, trzymaj kciuki.", "answer": "idę na rozmowę kwalifikacyjną", "accept": ["idę na rozmowę o pracę", "idę na rozmowę rekrutacyjną"], "ru": "Завтра иду на собеседование, держи за меня кулачки." },
+      { "text": "Wczoraj {0} i chyba dobrze poszło.", "answer": "byłem na rozmowie kwalifikacyjnej", "accept": ["byłam na rozmowie kwalifikacyjnej", "byłem na rozmowie o pracę", "byłam na rozmowie o pracę", "byłem na rozmowie rekrutacyjnej", "byłam na rozmowie rekrutacyjnej"], "ru": "Вчера я был на собеседовании, и, кажется, всё прошло хорошо." }
+    ],
+    "distractors": [
+      { "text": "iść na wywiad", "kind": "word" },
+      { "text": "iść do rozmowy kwalifikacyjnej", "kind": "prep" },
+      { "text": "iść na rozmowie kwalifikacyjnej", "kind": "case" }
+    ],
+    "rules": ["motion_acc"],
+    "l1Trap": "«Собеседование» → rozmowa kwalifikacyjna (wywiad — интервью журналисту); куда? na + Biernik, где? na + Miejscownik: byłem na rozmowie.",
+    "verified": false
+  },
+  {
+    "id": "career-004",
+    "topic": "career",
+    "pl": "podpisać umowę o pracę",
+    "ru": "подписать трудовой договор",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "podpisać umowę zlecenie", "ru": "подписать договор поручения (umowa zlecenie)", "accept": ["podpisać umowę-zlecenie"] }
+    ],
+    "examples": [
+      { "text": "W piątek {0} na czas nieokreślony.", "answer": "podpisałem umowę o pracę", "accept": ["podpisałam umowę o pracę"], "ru": "В пятницу я подписал бессрочный трудовой договор." },
+      { "text": "Przed rozpoczęciem pracy trzeba {0}.", "answer": "podpisać umowę o pracę", "ru": "Перед началом работы нужно подписать трудовой договор." }
+    ],
+    "distractors": [
+      { "text": "podpisać umowę na pracę", "kind": "prep" },
+      { "text": "podpisać umowa o pracę", "kind": "case" },
+      { "text": "podpisać kontrakt pracy", "kind": "word" }
+    ],
+    "rules": ["prep_acc"],
+    "l1Trap": "«Трудовой договор» → umowa o pracę (o + Biernik).",
+    "verified": false
+  },
+  {
+    "id": "career-005",
+    "topic": "career",
+    "pl": "być na okresie próbnym",
+    "ru": "быть на испытательном сроке",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["być w okresie próbnym"],
+    "examples": [
+      { "text": "Jeszcze {0}, więc nie mogę wziąć urlopu.", "answer": "jestem na okresie próbnym", "accept": ["jestem w okresie próbnym"], "ru": "Я ещё на испытательном сроке, поэтому не могу взять отпуск." },
+      { "text": "Przez trzy miesiące {0}.", "answer": "byłem na okresie próbnym", "accept": ["byłam na okresie próbnym", "byłem w okresie próbnym", "byłam w okresie próbnym"], "ru": "Три месяца я был на испытательном сроке." }
+    ],
+    "distractors": [
+      { "text": "być na okres próbny", "kind": "case" },
+      { "text": "być na terminie próbnym", "kind": "word" },
+      { "text": "być na okresie próbowym", "kind": "word" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "«Испытательный срок» → okres próbny (не termin); где? — na okresie próbnym (Miejscownik).",
+    "verified": false
+  },
+  {
+    "id": "career-006",
+    "topic": "career",
+    "pl": "pracować na pół etatu",
+    "ru": "работать на полставки",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "pracować na cały etat", "ru": "работать на полную ставку", "accept": ["pracować na pełny etat", "pracować na pełen etat"] }
+    ],
+    "examples": [
+      { "text": "Studiuję i {0}.", "answer": "pracuję na pół etatu", "ru": "Я учусь и работаю на полставки." },
+      { "text": "Od września będzie {0}.", "answer": "pracować na pół etatu", "ru": "С сентября она будет работать на полставки." }
+    ],
+    "distractors": [
+      { "text": "pracować na pół stawki", "kind": "word" },
+      { "text": "pracować w pół etatu", "kind": "prep" },
+      { "text": "pracować na pół etatem", "kind": "case" }
+    ],
+    "l1Trap": "«Ставка» → etat: na pół etatu, na cały etat.",
+    "verified": false
+  },
+  {
+    "id": "career-007",
+    "topic": "career",
+    "pl": "dostać podwyżkę",
+    "ru": "получить прибавку к зарплате",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["otrzymać podwyżkę"],
+    "variants": [
+      { "pl": "dostać awans", "ru": "получить повышение", "accept": ["otrzymać awans"] },
+      { "pl": "dostać premię", "ru": "получить премию", "accept": ["otrzymać premię"] }
+    ],
+    "examples": [
+      { "text": "W końcu {0}!", "answer": "dostałem podwyżkę", "accept": ["dostałam podwyżkę"], "ru": "Наконец-то я получил прибавку!" },
+      { "text": "Jeśli nie {0}, zmienię pracę.", "answer": "dostanę podwyżki", "ru": "Если не получу прибавку, сменю работу." }
+    ],
+    "distractors": [
+      { "text": "dostać podwyżka", "kind": "case" },
+      { "text": "dostać na podwyżkę", "kind": "prep" },
+      { "text": "dostać przybawkę", "kind": "word" }
+    ],
+    "rules": ["direct_object_acc", "neg_genitive"],
+    "l1Trap": "«Прибавка» → podwyżka; после отрицания — Dopełniacz: nie dostanę podwyżki.",
+    "verified": false
+  },
+  {
+    "id": "career-008",
+    "topic": "career",
+    "pl": "zwolnili mnie z pracy",
+    "ru": "меня уволили с работы",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["zwolniono mnie z pracy"],
+    "variants": [
+      { "pl": "zwolnili go z pracy", "ru": "его уволили с работы", "accept": ["zwolniono go z pracy"] }
+    ],
+    "examples": [
+      { "text": "{0}, bo firma zbankrutowała.", "answer": "Zwolnili mnie z pracy", "accept": ["Zwolniono mnie z pracy"], "ru": "Меня уволили с работы, потому что фирма обанкротилась." },
+      { "text": "Boję się, że {0}.", "answer": "zwolnią mnie z pracy", "ru": "Боюсь, что меня уволят с работы." }
+    ],
+    "distractors": [
+      { "text": "uwolnili mnie z pracy", "kind": "word" },
+      { "text": "zwolnili mi z pracy", "kind": "case" },
+      { "text": "zwolnili mnie od pracy", "kind": "prep" }
+    ],
+    "pattern": "zwolnić kogoś z pracy",
+    "l1Trap": "«Уволить» → zwolnić (uwolnić — «освободить»); безличное «меня уволили» → zwolnili mnie.",
+    "note": "Zwolnić — ещё и «притормозить»; zwolnienie lekarskie — больничный.",
+    "verified": false
+  },
+  {
+    "id": "career-009",
+    "topic": "career",
+    "pl": "pracować zdalnie",
+    "ru": "работать удалённо",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "pracować z domu", "ru": "работать из дома" }
+    ],
+    "examples": [
+      { "text": "Dwa dni w tygodniu {0}.", "answer": "pracuję zdalnie", "ru": "Два дня в неделю я работаю удалённо." },
+      { "text": "Od pandemii cała firma {0}.", "answer": "pracuje zdalnie", "ru": "С начала пандемии вся фирма работает удалённо." }
+    ],
+    "distractors": [
+      { "text": "pracować udalnie", "kind": "word" },
+      { "text": "pracować zdalny", "kind": "word" },
+      { "text": "pracować odlegle", "kind": "word" }
+    ],
+    "l1Trap": "«Удалённо» → zdalnie (от zdalny — дистанционный).",
+    "verified": false
+  },
+  {
+    "id": "career-010",
+    "topic": "career",
+    "pl": "rzucić pracę",
+    "ru": "бросить работу",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Mam dość, {0}!", "answer": "rzucam pracę", "ru": "С меня хватит, бросаю работу!" },
+      { "text": "{0} i otworzył własną firmę.", "answer": "Rzucił pracę", "ru": "Он бросил работу и открыл собственную фирму." }
+    ],
+    "distractors": [
+      { "text": "brosić pracę", "kind": "word" },
+      { "text": "rzucić pracy", "kind": "case" },
+      { "text": "rzucić z pracy", "kind": "prep" }
+    ],
+    "pattern": "rzucić coś",
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Бросить» что-то → rzucić + Biernik: rzucić pracę, rzucić palenie.",
+    "verified": false
+  },
+  {
+    "id": "career-011",
+    "topic": "career",
+    "pl": "mam doświadczenie w sprzedaży",
+    "ru": "у меня есть опыт в продажах",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "mam doświadczenie w marketingu", "ru": "у меня есть опыт в маркетинге" },
+      { "pl": "nie mam doświadczenia", "ru": "у меня нет опыта" }
+    ],
+    "examples": [
+      { "text": "{0}, pracowałem pięć lat w sklepie.", "answer": "Mam doświadczenie w sprzedaży", "ru": "У меня есть опыт в продажах, я пять лет работал в магазине." },
+      { "text": "Szukamy osoby, która {0}.", "answer": "ma doświadczenie w sprzedaży", "ru": "Мы ищем человека с опытом в продажах." }
+    ],
+    "distractors": [
+      { "text": "mam doświadczenie w sprzedaż", "kind": "case" },
+      { "text": "mam opyt w sprzedaży", "kind": "word" },
+      { "text": "mam doświadczenie na sprzedaży", "kind": "prep" }
+    ],
+    "pattern": "mieć doświadczenie w czymś",
+    "l1Trap": "«Опыт» → doświadczenie; в чём — w + Miejscownik: w sprzedaży; «нет опыта» — nie mam doświadczenia (Dopełniacz).",
+    "verified": false
+  }
+]

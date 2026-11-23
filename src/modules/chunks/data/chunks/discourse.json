@@ -78,25 +78,6 @@
     "verified": false
   },
   {
-    "id": "discourse-005",
-    "topic": "discourse",
-    "pl": "w końcu",
-    "ru": "наконец; в конце концов",
-    "type": "polyword",
-    "level": "B1",
-    "examples": [
-      { "text": "{0} się udało!", "answer": "W końcu", "ru": "Наконец получилось!" },
-      { "text": "To {0} twoja decyzja.", "answer": "w końcu", "ru": "Это в конце концов твоё решение." }
-    ],
-    "distractors": [
-      { "text": "na końcu", "kind": "prep" },
-      { "text": "w koniec", "kind": "case" },
-      { "text": "w końcu końców", "kind": "other" }
-    ],
-    "note": "Na końcu — «в конце (очереди, списка, улицы)», а w końcu — «наконец; в конце концов». Ещё есть koniec końców — «в конечном счёте».",
-    "verified": false
-  },
-  {
     "id": "discourse-006",
     "topic": "discourse",
     "pl": "poza tym",
@@ -288,6 +269,26 @@
       { "text": "więcej tego", "kind": "word" },
       { "text": "co więcej tego", "kind": "other" }
     ],
+    "verified": false
+  },
+  {
+    "id": "work-005",
+    "topic": "discourse",
+    "pl": "chodzi o to, że",
+    "ru": "дело в том, что",
+    "type": "frame",
+    "level": "B1",
+    "examples": [
+      { "text": "{0} projekt jest opóźniony.", "answer": "Chodzi o to, że", "ru": "Дело в том, что проект задерживается." },
+      { "text": "Nie mogę przyjść. {0} jestem chory.", "answer": "Chodzi o to, że", "ru": "Я не могу прийти. Дело в том, что я болен." }
+    ],
+    "distractors": [
+      { "text": "chodzi o tym, że", "kind": "case" },
+      { "text": "chodzi to, że", "kind": "prep" },
+      { "text": "chodzi na to, że", "kind": "prep" }
+    ],
+    "pattern": "chodzi o coś",
+    "rules": ["prep_acc"],
     "verified": false
   }
 ]

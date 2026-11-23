@@ -1,0 +1,271 @@
+[
+  {
+    "id": "banking-001",
+    "topic": "banking",
+    "pl": "otworzyć konto w banku",
+    "ru": "открыть счёт в банке",
+    "type": "collocation",
+    "level": "A2",
+    "accept": ["założyć konto w banku", "otworzyć rachunek w banku", "założyć rachunek w banku", "otworzyć konto bankowe"],
+    "examples": [
+      { "text": "Chcę {0}.", "answer": "otworzyć konto w banku", "accept": ["założyć konto w banku", "otworzyć rachunek w banku"], "ru": "Я хочу открыть счёт в банке." },
+      { "text": "{0}, żeby dostawać pensję.", "answer": "Otworzyłem konto w banku", "accept": ["Otworzyłam konto w banku", "Założyłem konto w banku", "Założyłam konto w banku", "Otworzyłem rachunek w banku", "Otworzyłam rachunek w banku"], "ru": "Я открыл счёт в банке, чтобы получать зарплату." }
+    ],
+    "distractors": [
+      { "text": "otkryć konto w banku", "kind": "word" },
+      { "text": "otworzyć konto na banku", "kind": "prep" },
+      { "text": "otworzyć kontem w banku", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "«Счёт» в банке → konto (или rachunek); «в банке» — w banku (Miejscownik).",
+    "verified": false
+  },
+  {
+    "id": "banking-002",
+    "topic": "banking",
+    "pl": "zrobić przelew",
+    "ru": "сделать перевод (денег)",
+    "type": "collocation",
+    "level": "A2",
+    "accept": ["wykonać przelew"],
+    "variants": [
+      { "pl": "zrobić przelew na konto", "ru": "перевести деньги на счёт" }
+    ],
+    "examples": [
+      { "text": "Zaraz {0} za mieszkanie.", "answer": "zrobię przelew", "accept": ["wyślę przelew"], "ru": "Сейчас сделаю перевод за квартиру." },
+      { "text": "{0} wczoraj, pieniądze powinny już być.", "answer": "Zrobiłem przelew", "accept": ["Zrobiłam przelew", "Wysłałem przelew", "Wysłałam przelew"], "ru": "Я сделал перевод вчера, деньги уже должны прийти." }
+    ],
+    "distractors": [
+      { "text": "zrobić perewod", "kind": "word" },
+      { "text": "zrobić przelewu", "kind": "case" },
+      { "text": "zrobić na przelew", "kind": "prep" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "Денежный «перевод» → przelew; tłumaczenie — перевод текста.",
+    "verified": false
+  },
+  {
+    "id": "banking-003",
+    "topic": "banking",
+    "pl": "wypłacić pieniądze z bankomatu",
+    "ru": "снять деньги в банкомате",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["wypłacić pieniądze w bankomacie", "wybrać pieniądze z bankomatu", "podjąć pieniądze z bankomatu", "wyciągnąć pieniądze z bankomatu"],
+    "variants": [
+      { "pl": "wypłacić pieniądze z konta", "ru": "снять деньги со счёта" }
+    ],
+    "examples": [
+      { "text": "Muszę {0}.", "answer": "wypłacić pieniądze z bankomatu", "accept": ["wypłacić pieniądze w bankomacie", "wybrać pieniądze z bankomatu", "podjąć pieniądze z bankomatu", "wyciągnąć pieniądze z bankomatu"], "ru": "Мне нужно снять деньги в банкомате." },
+      { "text": "{0} i poszedłem na zakupy.", "answer": "Wypłaciłem pieniądze z bankomatu", "accept": ["Wypłaciłam pieniądze z bankomatu", "Wypłaciłem pieniądze w bankomacie", "Wypłaciłam pieniądze w bankomacie"], "ru": "Я снял деньги в банкомате и пошёл за покупками." }
+    ],
+    "distractors": [
+      { "text": "zdjąć pieniądze z bankomatu", "kind": "word" },
+      { "text": "wypłacić pieniądze od bankomatu", "kind": "prep" },
+      { "text": "wypłacić pieniędzy z bankomatu", "kind": "case" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "«Снять деньги» → wypłacić pieniądze (не zdjąć); из банкомата — z + Dopełniacz.",
+    "verified": false
+  },
+  {
+    "id": "banking-004",
+    "topic": "banking",
+    "pl": "zablokować kartę",
+    "ru": "заблокировать карту",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["zastrzec kartę"],
+    "examples": [
+      { "text": "Zgubiłem portfel, muszę {0}.", "answer": "zablokować kartę", "accept": ["zastrzec kartę"], "ru": "Я потерял кошелёк, мне нужно заблокировать карту." },
+      { "text": "Bank {0}, bo ktoś próbował jej użyć.", "answer": "zablokował mi kartę", "ru": "Банк заблокировал мне карту, потому что кто-то пытался ею воспользоваться." }
+    ],
+    "distractors": [
+      { "text": "zablokować karcie", "kind": "case" },
+      { "text": "zablokować kartą", "kind": "case" },
+      { "text": "zakryć kartę", "kind": "word" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "Как в русском: zablokować + Biernik — kartę.",
+    "note": "При потере карты в банке говорят и zastrzec kartę.",
+    "verified": false
+  },
+  {
+    "id": "banking-005",
+    "topic": "banking",
+    "pl": "płacić kartą",
+    "ru": "платить картой",
+    "type": "collocation",
+    "level": "A2",
+    "variants": [
+      { "pl": "płacić gotówką", "ru": "платить наличными" },
+      { "pl": "płacić telefonem", "ru": "платить телефоном" }
+    ],
+    "examples": [
+      { "text": "Czy mogę {0}?", "answer": "zapłacić kartą", "ru": "Можно заплатить картой?" },
+      { "text": "Zawsze {0}.", "answer": "płacę kartą", "ru": "Я всегда плачу картой." }
+    ],
+    "distractors": [
+      { "text": "płacić na kartę", "kind": "prep" },
+      { "text": "płacić kartę", "kind": "case" },
+      { "text": "płacić z kartą", "kind": "prep" }
+    ],
+    "rules": ["tool_instr"],
+    "l1Trap": "Как в русском: чем — Narzędnik: kartą; «наличными» → gotówką.",
+    "verified": false
+  },
+  {
+    "id": "banking-006",
+    "topic": "banking",
+    "pl": "nadać paczkę",
+    "ru": "отправить посылку (на почте)",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["wysłać paczkę"],
+    "variants": [
+      { "pl": "nadać list polecony", "ru": "отправить заказное письмо", "accept": ["wysłać list polecony"] }
+    ],
+    "examples": [
+      { "text": "Idę na pocztę {0}.", "answer": "nadać paczkę", "accept": ["wysłać paczkę"], "ru": "Я иду на почту отправить посылку." },
+      { "text": "{0} wczoraj, powinna dojść jutro.", "answer": "Nadałem paczkę", "accept": ["Nadałam paczkę", "Wysłałem paczkę", "Wysłałam paczkę"], "ru": "Я отправил посылку вчера, она должна прийти завтра." }
+    ],
+    "distractors": [
+      { "text": "odprawić paczkę", "kind": "word" },
+      { "text": "nadać paczką", "kind": "case" },
+      { "text": "nadać na paczkę", "kind": "prep" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Отправить посылку» на почте → nadać paczkę (или wysłać); odprawić — «отпустить, выпроводить».",
+    "verified": false
+  },
+  {
+    "id": "banking-007",
+    "topic": "banking",
+    "pl": "odebrać paczkę",
+    "ru": "забрать (получить) посылку",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "odebrać przesyłkę", "ru": "забрать отправление" }
+    ],
+    "examples": [
+      { "text": "Muszę {0} z paczkomatu.", "answer": "odebrać paczkę", "ru": "Мне нужно забрать посылку из почтомата." },
+      { "text": "{0} na poczcie.", "answer": "Odebrałam paczkę", "accept": ["Odebrałem paczkę"], "ru": "Я забрала посылку на почте." }
+    ],
+    "distractors": [
+      { "text": "wybrać paczkę", "kind": "word" },
+      { "text": "odebrać paczką", "kind": "case" },
+      { "text": "odebrać na paczkę", "kind": "prep" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Забрать посылку» → odebrać paczkę; wybrać — «выбрать».",
+    "note": "Paczkomat — постамат (шкаф для посылок).",
+    "verified": false
+  },
+  {
+    "id": "banking-008",
+    "topic": "banking",
+    "pl": "dostałem awizo",
+    "ru": "мне пришло извещение (с почты)",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["dostałam awizo"],
+    "examples": [
+      { "text": "{0}, muszę iść na pocztę.", "answer": "Dostałem awizo", "accept": ["Dostałam awizo"], "ru": "Мне пришло извещение, нужно идти на почту." },
+      { "text": "Wczoraj {0} na list polecony.", "answer": "dostałam awizo", "accept": ["dostałem awizo"], "ru": "Вчера мне пришло извещение на заказное письмо." }
+    ],
+    "distractors": [
+      { "text": "dostałem awizu", "kind": "case" },
+      { "text": "dostałem izwieszczenie", "kind": "word" },
+      { "text": "dostałem na awizo", "kind": "prep" }
+    ],
+    "l1Trap": "«Извещение» с почты → awizo (среднего рода): dostałem awizo.",
+    "note": "Awizo оставляет почтальон, если не застал дома: посылку или письмо надо забрать на почте. Склоняется: awiza, o awizie, мн. awiza.",
+    "verified": false
+  },
+  {
+    "id": "banking-009",
+    "topic": "banking",
+    "pl": "zapłacić rachunki",
+    "ru": "оплатить счета",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["opłacić rachunki"],
+    "variants": [
+      { "pl": "zapłacić za prąd", "ru": "заплатить за электричество" }
+    ],
+    "examples": [
+      { "text": "Do piątku muszę {0}.", "answer": "zapłacić rachunki", "accept": ["opłacić rachunki"], "ru": "До пятницы мне нужно оплатить счета." },
+      { "text": "{0} przez internet.", "answer": "Płacę rachunki", "accept": ["Opłacam rachunki"], "ru": "Счета я оплачиваю через интернет." }
+    ],
+    "distractors": [
+      { "text": "zapłacić rachunków", "kind": "case" },
+      { "text": "zapłacić rachunkami", "kind": "case" },
+      { "text": "zapłacić czeki", "kind": "word" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Оплатить счета» → zapłacić rachunki (без za) или opłacić rachunki; «заплатить за свет» → zapłacić za prąd.",
+    "verified": false
+  },
+  {
+    "id": "banking-010",
+    "topic": "banking",
+    "pl": "wpłacić pieniądze na konto",
+    "ru": "внести деньги на счёт",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Muszę {0}.", "answer": "wpłacić pieniądze na konto", "ru": "Мне нужно внести деньги на счёт." },
+      { "text": "{0} w oddziale banku.", "answer": "Wpłaciłem pieniądze na konto", "accept": ["Wpłaciłam pieniądze na konto"], "ru": "Я внёс деньги на счёт в отделении банка." }
+    ],
+    "distractors": [
+      { "text": "położyć pieniądze na konto", "kind": "word" },
+      { "text": "wpłacić pieniądze w konto", "kind": "prep" },
+      { "text": "wpłacić pieniądze na koncie", "kind": "case" }
+    ],
+    "rules": ["prep_acc"],
+    "l1Trap": "Wpłacić — «внести», wypłacić — «снять»; куда? — na + Biernik: na konto.",
+    "verified": false
+  },
+  {
+    "id": "banking-011",
+    "topic": "banking",
+    "pl": "nie mam drobnych",
+    "ru": "у меня нет мелочи",
+    "type": "phrase",
+    "level": "A2",
+    "examples": [
+      { "text": "Przepraszam, {0}, mogę zapłacić kartą?", "answer": "nie mam drobnych", "ru": "Извините, у меня нет мелочи, можно заплатить картой?" },
+      { "text": "Masz może drobne? — Niestety {0}.", "answer": "nie mam drobnych", "ru": "У тебя случайно нет мелочи? — К сожалению, нет." }
+    ],
+    "distractors": [
+      { "text": "nie mam drobne", "kind": "case" },
+      { "text": "nie mam małych", "kind": "word" },
+      { "text": "nie mam mełoczy", "kind": "word" }
+    ],
+    "rules": ["neg_genitive"],
+    "l1Trap": "«Мелочь» → drobne (мн. ч.); после nie mam — Dopełniacz: drobnych.",
+    "verified": false
+  },
+  {
+    "id": "banking-012",
+    "topic": "banking",
+    "pl": "podaj mi numer konta",
+    "ru": "скажи мне номер счёта",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["podaj mi numer rachunku"],
+    "examples": [
+      { "text": "{0}, zrobię ci przelew.", "answer": "Podaj mi numer konta", "accept": ["Podaj mi numer rachunku"], "ru": "Скажи мне номер счёта, я сделаю тебе перевод." },
+      { "text": "Proszę {0}.", "answer": "podać numer konta", "accept": ["podać numer rachunku"], "ru": "Пожалуйста, укажите номер счёта." }
+    ],
+    "distractors": [
+      { "text": "podaj mi numer konto", "kind": "case" },
+      { "text": "podaj mi numer kontu", "kind": "case" },
+      { "text": "daj mi numer schetu", "kind": "word" }
+    ],
+    "rules": ["possession_gen"],
+    "l1Trap": "«Номер счёта» → numer konta (Dopełniacz); «сообщить, указать» данные — podać.",
+    "verified": false
+  }
+]

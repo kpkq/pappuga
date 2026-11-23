@@ -1,1 +1,10 @@
-[{ "id": "clothing", "title": "Одежда" }]
+[
+  { "id": "job", "title": "Работа" },
+  { "id": "views", "title": "Мнение" },
+  { "id": "linking", "title": "Связки речи" },
+  { "id": "government", "title": "Управление глаголов" },
+  { "id": "emotions", "title": "Эмоции" },
+  { "id": "clothing", "title": "Одежда" },
+  { "id": "paperwork", "title": "Формальности" },
+  { "id": "communication", "title": "Связь и общение" }
+]

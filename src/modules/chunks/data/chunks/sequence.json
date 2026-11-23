@@ -1,0 +1,228 @@
+[
+  {
+    "id": "discourse-005",
+    "topic": "sequence",
+    "pl": "w końcu",
+    "ru": "наконец; в конце концов",
+    "type": "polyword",
+    "level": "B1",
+    "examples": [
+      { "text": "{0} się udało!", "answer": "W końcu", "ru": "Наконец получилось!" },
+      { "text": "To {0} twoja decyzja.", "answer": "w końcu", "ru": "Это в конце концов твоё решение." }
+    ],
+    "distractors": [
+      { "text": "na końcu", "kind": "prep" },
+      { "text": "w koniec", "kind": "case" },
+      { "text": "w końcu końców", "kind": "other" }
+    ],
+    "note": "Na końcu — «в конце (очереди, списка, улицы)», а w końcu — «наконец; в конце концов». Ещё есть koniec końców — «в конечном счёте».",
+    "verified": false
+  },
+  {
+    "id": "sequence-001",
+    "topic": "sequence",
+    "pl": "na początku",
+    "ru": "вначале, сначала",
+    "type": "polyword",
+    "level": "A2",
+    "variants": [
+      { "pl": "na końcu", "ru": "в конце" }
+    ],
+    "examples": [
+      { "text": "{0} było trudno, potem się przyzwyczaiłem.", "answer": "Na początku", "accept": ["Z początku", "Początkowo"], "ru": "Сначала было трудно, потом я привык." },
+      { "text": "{0} filmu nic nie rozumiałem.", "answer": "Na początku", "ru": "В начале фильма я ничего не понимал." }
+    ],
+    "distractors": [
+      { "text": "w początku", "kind": "prep" },
+      { "text": "na początkiem", "kind": "case" },
+      { "text": "na początki", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "«В начале» → na początku (na + Miejscownik), не w początku.",
+    "verified": false
+  },
+  {
+    "id": "sequence-002",
+    "topic": "sequence",
+    "pl": "od razu",
+    "ru": "сразу",
+    "type": "polyword",
+    "level": "A2",
+    "examples": [
+      { "text": "Zadzwoń {0}, jak dojedziesz.", "answer": "od razu", "ru": "Позвони сразу, как доедешь." },
+      { "text": "{0} wiedziałem, że coś jest nie tak.", "answer": "Od razu", "ru": "Я сразу понял, что что-то не так." }
+    ],
+    "distractors": [
+      { "text": "od raza", "kind": "case" },
+      { "text": "z razu", "kind": "prep" },
+      { "text": "srazu", "kind": "word" }
+    ],
+    "l1Trap": "«Сразу» → od razu (два слова).",
+    "verified": false
+  },
+  {
+    "id": "sequence-003",
+    "topic": "sequence",
+    "pl": "na razie",
+    "ru": "пока (что)",
+    "type": "polyword",
+    "level": "A2",
+    "accept": ["póki co"],
+    "examples": [
+      { "text": "{0} mieszkam u brata.", "answer": "Na razie", "accept": ["Póki co"], "ru": "Пока что я живу у брата." },
+      { "text": "{0} nic nie wiadomo.", "answer": "Na razie", "accept": ["Póki co"], "ru": "Пока ничего не известно." }
+    ],
+    "distractors": [
+      { "text": "poka", "kind": "word" },
+      { "text": "na raz", "kind": "other" },
+      { "text": "do razu", "kind": "prep" }
+    ],
+    "l1Trap": "«Пока что» → na razie; «Na razie!» — ещё и «Пока!» при прощании.",
+    "verified": false
+  },
+  {
+    "id": "sequence-004",
+    "topic": "sequence",
+    "pl": "w międzyczasie",
+    "ru": "тем временем, в это время",
+    "type": "polyword",
+    "level": "B1",
+    "examples": [
+      { "text": "Ja gotuję, a ty {0} nakryj do stołu.", "answer": "w międzyczasie", "accept": ["tymczasem"], "ru": "Я готовлю, а ты тем временем накрой на стол." },
+      { "text": "{0} zdążyłem zrobić zakupy.", "answer": "W międzyczasie", "accept": ["Tymczasem"], "ru": "Тем временем я успел сделать покупки." }
+    ],
+    "distractors": [
+      { "text": "w między czasie", "kind": "other" },
+      { "text": "między czasem", "kind": "word" },
+      { "text": "w międzyczasu", "kind": "case" }
+    ],
+    "note": "Пишется слитно: w międzyczasie.",
+    "verified": false
+  },
+  {
+    "id": "sequence-005",
+    "topic": "sequence",
+    "pl": "dopiero jutro",
+    "ru": "только завтра (не раньше)",
+    "type": "polyword",
+    "level": "B1",
+    "variants": [
+      { "pl": "dopiero wieczorem", "ru": "только вечером (не раньше)" },
+      { "pl": "dopiero teraz", "ru": "только сейчас (наконец)" }
+    ],
+    "examples": [
+      { "text": "Wyniki będą {0}.", "answer": "dopiero jutro", "ru": "Результаты будут только завтра." },
+      { "text": "Szef wraca {0}.", "answer": "dopiero jutro", "ru": "Начальник вернётся только завтра." }
+    ],
+    "distractors": [
+      { "text": "tylko jutro", "kind": "word" },
+      { "text": "jedynie jutro", "kind": "word" },
+      { "text": "dopiero jutra", "kind": "case" }
+    ],
+    "l1Trap": "«Только завтра» в смысле «не раньше» → dopiero jutro; tylko jutro — «лишь завтра (один день)».",
+    "verified": false
+  },
+  {
+    "id": "sequence-006",
+    "topic": "sequence",
+    "pl": "od czasu do czasu",
+    "ru": "время от времени",
+    "type": "polyword",
+    "level": "B1",
+    "accept": ["co jakiś czas"],
+    "examples": [
+      { "text": "{0} chodzę na basen.", "answer": "Od czasu do czasu", "accept": ["Co jakiś czas"], "ru": "Время от времени я хожу в бассейн." },
+      { "text": "Spotykamy się {0}.", "answer": "od czasu do czasu", "accept": ["co jakiś czas"], "ru": "Мы встречаемся время от времени." }
+    ],
+    "distractors": [
+      { "text": "od czas do czasu", "kind": "case" },
+      { "text": "z czasu do czasu", "kind": "prep" },
+      { "text": "czas od czasu", "kind": "order" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "Как в русском: od + Dopełniacz … do + Dopełniacz.",
+    "verified": false
+  },
+  {
+    "id": "sequence-007",
+    "topic": "sequence",
+    "pl": "prędzej czy później",
+    "ru": "рано или поздно",
+    "type": "polyword",
+    "level": "B1",
+    "examples": [
+      { "text": "{0} się dowie.", "answer": "Prędzej czy później", "ru": "Рано или поздно он узнает." },
+      { "text": "To musiało się stać {0}.", "answer": "prędzej czy później", "ru": "Рано или поздно это должно было случиться." }
+    ],
+    "distractors": [
+      { "text": "rano czy późno", "kind": "word" },
+      { "text": "prędzej albo później", "kind": "word" },
+      { "text": "szybciej czy później", "kind": "word" }
+    ],
+    "l1Trap": "«Рано или поздно» → prędzej czy później (дословно «скорее или позже»); rano — «утром».",
+    "verified": false
+  },
+  {
+    "id": "sequence-008",
+    "topic": "sequence",
+    "pl": "w ostatniej chwili",
+    "ru": "в последний момент",
+    "type": "polyword",
+    "level": "B1",
+    "accept": ["w ostatnim momencie"],
+    "examples": [
+      { "text": "Zdążyłem na pociąg {0}.", "answer": "w ostatniej chwili", "accept": ["w ostatnim momencie"], "ru": "Я успел на поезд в последний момент." },
+      { "text": "Zawsze wszystko robi {0}.", "answer": "w ostatniej chwili", "accept": ["w ostatnim momencie"], "ru": "Он всегда всё делает в последний момент." }
+    ],
+    "distractors": [
+      { "text": "w ostatni moment", "kind": "case" },
+      { "text": "na ostatniej chwili", "kind": "prep" },
+      { "text": "w ostatniej chwile", "kind": "case" }
+    ],
+    "rules": ["time_w_loc"],
+    "l1Trap": "«Момент» здесь чаще → chwila: w ostatniej chwili (w + Miejscownik); w ostatnim momencie тоже встречается.",
+    "verified": false
+  },
+  {
+    "id": "sequence-009",
+    "topic": "sequence",
+    "pl": "na bieżąco",
+    "ru": "в курсе; своевременно, по ходу дела",
+    "type": "polyword",
+    "level": "B2",
+    "examples": [
+      { "text": "Informuj mnie {0}.", "answer": "na bieżąco", "ru": "Держи меня в курсе." },
+      { "text": "Staram się {0} z wiadomościami.", "answer": "być na bieżąco", "ru": "Я стараюсь быть в курсе новостей." }
+    ],
+    "distractors": [
+      { "text": "w kursie", "kind": "word" },
+      { "text": "po bieżąco", "kind": "prep" },
+      { "text": "na bieżące", "kind": "case" }
+    ],
+    "l1Trap": "«Быть в курсе» → być na bieżąco (z czymś); w kursie — дословная калька, так не говорят.",
+    "verified": false
+  },
+  {
+    "id": "sequence-010",
+    "topic": "sequence",
+    "pl": "zanim wyjdziesz",
+    "ru": "прежде чем выйдешь (уйдёшь)",
+    "type": "frame",
+    "level": "B1",
+    "variants": [
+      { "pl": "zanim zaczniemy", "ru": "прежде чем мы начнём" }
+    ],
+    "examples": [
+      { "text": "{0}, zamknij okno.", "answer": "Zanim wyjdziesz", "ru": "Прежде чем выйдешь, закрой окно." },
+      { "text": "Zadzwoń, {0} z domu.", "answer": "zanim wyjdziesz", "ru": "Позвони, прежде чем выйдешь из дома." }
+    ],
+    "distractors": [
+      { "text": "zanim nie wyjdziesz", "kind": "other" },
+      { "text": "za nim wyjdziesz", "kind": "other" },
+      { "text": "zanim wychodzisz", "kind": "aspect" }
+    ],
+    "l1Trap": "После zanim — обычно совершенный вид в будущем: zanim wyjdziesz; без nie (не калька «пока не уйдёшь»).",
+    "note": "Za nim (раздельно) — «за ним».",
+    "verified": false
+  }
+]

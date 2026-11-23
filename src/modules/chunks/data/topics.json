@@ -1,11 +1,18 @@
 [
-  { "id": "work", "title": "Работа", "order": 3 },
-  { "id": "opinion", "title": "Мнение и спор", "order": 4 },
-  { "id": "discourse", "title": "Связки и логика речи", "order": 5 },
-  { "id": "verbs", "title": "Управление глаголов", "order": 6 },
-  { "id": "feelings", "title": "Эмоции и реакции", "order": 7 },
-  { "id": "clothes", "title": "Одежда: выбор и покупка", "order": 8, "group": "clothing" },
-  { "id": "dressing", "title": "Одежда: одеться и убрать", "order": 9, "group": "clothing" },
-  { "id": "formalities", "title": "Ведомства и документы", "order": 10 },
-  { "id": "contacts", "title": "Связь и общение", "order": 11 }
+  { "id": "work", "title": "Работа: в офисе", "order": 3, "group": "job" },
+  { "id": "career", "title": "Работа: поиск и карьера", "order": 4, "group": "job" },
+  { "id": "opinion", "title": "Мнение: высказать мнение", "order": 5, "group": "views" },
+  { "id": "debate", "title": "Мнение: согласие и спор", "order": 6, "group": "views" },
+  { "id": "discourse", "title": "Связки речи: логика", "order": 7, "group": "linking" },
+  { "id": "sequence", "title": "Связки речи: время и порядок", "order": 8, "group": "linking" },
+  { "id": "verbs", "title": "Управление глаголов: с предлогом", "order": 9, "group": "government" },
+  { "id": "verbcase", "title": "Управление глаголов: без предлога", "order": 10, "group": "government" },
+  { "id": "feelings", "title": "Эмоции: реакции и реплики", "order": 11, "group": "emotions" },
+  { "id": "moods", "title": "Эмоции: чувства и состояния", "order": 12, "group": "emotions" },
+  { "id": "clothes", "title": "Одежда: выбор и покупка", "order": 13, "group": "clothing" },
+  { "id": "dressing", "title": "Одежда: одеться и убрать", "order": 14, "group": "clothing" },
+  { "id": "formalities", "title": "Формальности: ведомства и документы", "order": 15, "group": "paperwork" },
+  { "id": "banking", "title": "Формальности: банк и почта", "order": 16, "group": "paperwork" },
+  { "id": "contacts", "title": "Связь и общение: телефон и сообщения", "order": 17, "group": "communication" },
+  { "id": "talking", "title": "Связь и общение: разговор и новости", "order": 18, "group": "communication" }
 ]

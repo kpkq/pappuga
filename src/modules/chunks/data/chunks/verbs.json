@@ -26,108 +26,6 @@
     "verified": false
   },
   {
-    "id": "verbs-002",
-    "topic": "verbs",
-    "pl": "słuchać muzyki",
-    "ru": "слушать музыку",
-    "type": "collocation",
-    "level": "B1",
-    "variants": [
-      { "pl": "słuchać radia", "ru": "слушать радио" },
-      { "pl": "słuchać podcastów", "ru": "слушать подкасты" }
-    ],
-    "examples": [
-      { "text": "Lubię {0} w samochodzie.", "answer": "słuchać muzyki", "ru": "Я люблю слушать музыку в машине." },
-      { "text": "{0}, kiedy biegam.", "answer": "Słucham muzyki", "ru": "Я слушаю музыку, когда бегаю." }
-    ],
-    "distractors": [
-      { "text": "słuchać muzykę", "kind": "case" },
-      { "text": "słuchać muzyką", "kind": "case" },
-      { "text": "słuchać do muzyki", "kind": "prep" }
-    ],
-    "pattern": "słuchać kogoś / czegoś",
-    "rules": ["verb_gen"],
-    "l1Trap": "По-русски «слушать музыку» — В. п., а słuchać требует Dopełniacz: słucham muzyki, słuchaj mamy.",
-    "verified": false
-  },
-  {
-    "id": "verbs-003",
-    "topic": "verbs",
-    "pl": "uczyć się polskiego",
-    "ru": "учить польский",
-    "type": "collocation",
-    "level": "B1",
-    "variants": [
-      { "pl": "uczyć się angielskiego", "ru": "учить английский" },
-      { "pl": "uczyć się matematyki", "ru": "учить математику" }
-    ],
-    "examples": [
-      { "text": "Od roku {0}.", "answer": "uczę się polskiego", "ru": "Я учу польский уже год." },
-      { "text": "Dlaczego {0}?", "answer": "uczysz się polskiego", "ru": "Почему ты учишь польский?" }
-    ],
-    "distractors": [
-      { "text": "uczyć się polski", "kind": "case" },
-      { "text": "uczyć się polskim", "kind": "case" },
-      { "text": "uczyć polskiego", "kind": "other" }
-    ],
-    "pattern": "uczyć się czegoś; uczyć kogoś czegoś",
-    "rules": ["verb_gen"],
-    "l1Trap": "«Учу польский» — В. п., а uczyć się требует Dopełniacz: uczę się polskiego. Без się — «преподавать».",
-    "verified": false
-  },
-  {
-    "id": "verbs-004",
-    "topic": "verbs",
-    "pl": "używać telefonu",
-    "ru": "пользоваться телефоном",
-    "type": "collocation",
-    "level": "B1",
-    "variants": [
-      { "pl": "używać komputera", "ru": "пользоваться компьютером" },
-      { "pl": "używać słownika", "ru": "пользоваться словарём" }
-    ],
-    "examples": [
-      { "text": "Proszę nie {0} podczas jazdy.", "answer": "używać telefonu", "accept": ["korzystać z telefonu"], "ru": "Пожалуйста, не пользуйтесь телефоном за рулём." },
-      { "text": "W weekendy rzadko {0}.", "answer": "używam telefonu", "accept": ["korzystam z telefonu"], "ru": "По выходным я редко пользуюсь телефоном." }
-    ],
-    "distractors": [
-      { "text": "używać telefonem", "kind": "case" },
-      { "text": "używać telefon", "kind": "case" },
-      { "text": "korzystać telefonem", "kind": "prep" }
-    ],
-    "pattern": "używać czegoś; korzystać z czegoś",
-    "rules": ["verb_gen"],
-    "l1Trap": "«Пользоваться телефоном» — Т. п., «использовать телефон» — В. п., а używać требует Dopełniacz: używać telefonu.",
-    "note": "Синоним — korzystać z telefonu.",
-    "verified": false
-  },
-  {
-    "id": "verbs-005",
-    "topic": "verbs",
-    "pl": "potrzebuję pomocy",
-    "ru": "мне нужна помощь",
-    "type": "phrase",
-    "level": "B1",
-    "accept": ["potrzebna mi pomoc"],
-    "variants": [
-      { "pl": "potrzebuję czasu", "ru": "мне нужно время", "accept": ["potrzebny mi czas"] },
-      { "pl": "potrzebuję twojej rady", "ru": "мне нужен твой совет", "accept": ["potrzebna mi twoja rada"] }
-    ],
-    "examples": [
-      { "text": "{0}, możesz przyjść?", "answer": "Potrzebuję pomocy", "accept": ["Potrzebna mi pomoc"], "ru": "Мне нужна помощь, можешь прийти?" },
-      { "text": "Czy pan {0}?", "answer": "potrzebuje pomocy", "ru": "Вам нужна помощь?" }
-    ],
-    "distractors": [
-      { "text": "potrzebuję pomoc", "kind": "case" },
-      { "text": "potrzebuję pomocą", "kind": "case" },
-      { "text": "mnie potrzebna pomoc", "kind": "order" }
-    ],
-    "pattern": "potrzebować czegoś",
-    "rules": ["verb_gen"],
-    "l1Trap": "«Мне нужна помощь» → чаще potrzebuję + Dopełniacz (potrzebuję pomocy); возможно и potrzebna mi pomoc.",
-    "verified": false
-  },
-  {
     "id": "verbs-006",
     "topic": "verbs",
     "pl": "czekać na autobus",
@@ -278,56 +176,6 @@
     "verified": false
   },
   {
-    "id": "verbs-013",
-    "topic": "verbs",
-    "pl": "przyjrzeć się sprawie",
-    "ru": "присмотреться к делу, рассмотреть вопрос",
-    "type": "collocation",
-    "level": "B2",
-    "variants": [
-      { "pl": "przyjrzeć się problemowi", "ru": "разобраться в проблеме" },
-      { "pl": "przyjrzeć się umowie", "ru": "внимательно изучить договор" }
-    ],
-    "examples": [
-      { "text": "Musimy {0} jeszcze raz.", "answer": "przyjrzeć się sprawie", "ru": "Нам нужно ещё раз присмотреться к делу." },
-      { "text": "Komisja {0} w przyszłym tygodniu.", "answer": "przyjrzy się sprawie", "ru": "Комиссия рассмотрит вопрос на следующей неделе." }
-    ],
-    "distractors": [
-      { "text": "przyjrzeć się do sprawy", "kind": "prep" },
-      { "text": "przyjrzeć się sprawę", "kind": "case" },
-      { "text": "przyglądać się sprawie", "kind": "aspect" }
-    ],
-    "pattern": "przyjrzeć się komuś / czemuś",
-    "rules": ["verb_dat"],
-    "l1Trap": "«Присмотреться к делу» (к + Д.) → przyjrzeć się + Celownik без предлога: przyjrzeć się sprawie.",
-    "verified": false
-  },
-  {
-    "id": "verbs-014",
-    "topic": "verbs",
-    "pl": "gratuluję ci awansu",
-    "ru": "поздравляю тебя с повышением",
-    "type": "phrase",
-    "level": "B1",
-    "variants": [
-      { "pl": "gratuluję ci nowej pracy", "ru": "поздравляю тебя с новой работой" },
-      { "pl": "gratuluję wam ślubu", "ru": "поздравляю вас со свадьбой" }
-    ],
-    "examples": [
-      { "text": "{0}! Zasłużyłeś.", "answer": "Gratuluję ci awansu", "ru": "Поздравляю тебя с повышением! Ты заслужил." },
-      { "text": "Szczerze {0}, pani Ewo.", "answer": "gratuluję pani awansu", "ru": "Искренне поздравляю вас с повышением, пани Эва." }
-    ],
-    "distractors": [
-      { "text": "gratuluję cię z awansem", "kind": "case" },
-      { "text": "gratuluję ci z awansem", "kind": "prep" },
-      { "text": "gratuluję ci awans", "kind": "case" }
-    ],
-    "pattern": "gratulować komuś czegoś",
-    "rules": ["verb_dat", "verb_gen"],
-    "l1Trap": "«Поздравляю тебя с…» → gratuluję + Celownik (komu) + Dopełniacz (czego), без z.",
-    "verified": false
-  },
-  {
     "id": "verbs-015",
     "topic": "verbs",
     "pl": "przyzwyczaić się do klimatu",
@@ -374,6 +222,81 @@
     ],
     "pattern": "zakochać się w kimś / w czymś",
     "l1Trap": "«Влюбиться в Краков» (в + В.) → zakochać się w + Miejscownik: w Krakowie, w niej.",
+    "verified": false
+  },
+  {
+    "id": "verbs-017",
+    "topic": "verbs",
+    "pl": "liczę na ciebie",
+    "ru": "я на тебя рассчитываю",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "liczę na twoją pomoc", "ru": "я рассчитываю на твою помощь" }
+    ],
+    "examples": [
+      { "text": "{0}, nie zawiedź mnie.", "answer": "Liczę na ciebie", "ru": "Я на тебя рассчитываю, не подведи меня." },
+      { "text": "Zawsze możesz {0}.", "answer": "liczyć na mnie", "ru": "Ты всегда можешь на меня рассчитывать." }
+    ],
+    "distractors": [
+      { "text": "liczę na tobie", "kind": "case" },
+      { "text": "liczę o ciebie", "kind": "prep" },
+      { "text": "liczę na tobą", "kind": "case" }
+    ],
+    "pattern": "liczyć na kogoś / na coś",
+    "rules": ["verb_na_acc", "pron_after_prep"],
+    "l1Trap": "Как в русском: na + Biernik; после предлога обычно полная форма: na ciebie (na cię — устар., книжн.).",
+    "verified": false
+  },
+  {
+    "id": "verbs-018",
+    "topic": "verbs",
+    "pl": "przygotować się do egzaminu",
+    "ru": "подготовиться к экзамену",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "przygotować się do rozmowy", "ru": "подготовиться к разговору" },
+      { "pl": "przygotować się do podróży", "ru": "подготовиться к поездке" }
+    ],
+    "examples": [
+      { "text": "Cały weekend {0}.", "answer": "przygotowuję się do egzaminu", "ru": "Все выходные я готовлюсь к экзамену." },
+      { "text": "Muszę dobrze {0}.", "answer": "przygotować się do egzaminu", "ru": "Мне нужно хорошо подготовиться к экзамену." }
+    ],
+    "distractors": [
+      { "text": "przygotować się do egzaminem", "kind": "case" },
+      { "text": "przygotować się egzaminowi", "kind": "case" },
+      { "text": "podgotować się do egzaminu", "kind": "word" }
+    ],
+    "pattern": "przygotować się do czegoś",
+    "rules": ["prep_gen"],
+    "l1Trap": "«Готовиться к чему» (к + Д.) → do + Dopełniacz: do egzaminu.",
+    "verified": false
+  },
+  {
+    "id": "verbs-019",
+    "topic": "verbs",
+    "pl": "dbać o zdrowie",
+    "ru": "заботиться о здоровье",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["dbać o swoje zdrowie"],
+    "variants": [
+      { "pl": "dbać o siebie", "ru": "заботиться о себе" },
+      { "pl": "dbać o rodzinę", "ru": "заботиться о семье" }
+    ],
+    "examples": [
+      { "text": "Musisz bardziej {0}.", "answer": "dbać o zdrowie", "accept": ["dbać o swoje zdrowie"], "ru": "Тебе нужно больше заботиться о здоровье." },
+      { "text": "Od roku {0}: biegam i dobrze jem.", "answer": "dbam o zdrowie", "accept": ["dbam o swoje zdrowie"], "ru": "Уже год я забочусь о здоровье: бегаю и хорошо питаюсь." }
+    ],
+    "distractors": [
+      { "text": "dbać o zdrowiu", "kind": "case" },
+      { "text": "dbać za zdrowie", "kind": "prep" },
+      { "text": "zabotić się o zdrowie", "kind": "word" }
+    ],
+    "pattern": "dbać o kogoś / o coś",
+    "rules": ["prep_acc"],
+    "l1Trap": "«Заботиться о чём» (о + П.) → dbać o + Biernik: o zdrowie (не o zdrowiu).",
     "verified": false
   }
 ]

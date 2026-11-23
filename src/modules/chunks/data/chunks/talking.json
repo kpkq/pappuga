@@ -1,0 +1,325 @@
+[
+  {
+    "id": "contacts-004",
+    "topic": "talking",
+    "pl": "muszę z nim porozmawiać",
+    "ru": "мне нужно с ним поговорить",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["muszę porozmawiać z nim"],
+    "variants": [
+      { "pl": "muszę z nią porozmawiać", "ru": "мне нужно с ней поговорить", "accept": ["muszę porozmawiać z nią"] },
+      { "pl": "muszę porozmawiać z szefem", "ru": "мне нужно поговорить с начальником", "accept": ["muszę z szefem porozmawiać"] }
+    ],
+    "examples": [
+      { "text": "{0}, zanim podejmę decyzję.", "answer": "Muszę z nim porozmawiać", "accept": ["Muszę porozmawiać z nim"], "ru": "Мне нужно с ним поговорить, прежде чем принять решение." },
+      { "text": "To ważne, {0} jeszcze dziś.", "answer": "muszę z nim porozmawiać", "accept": ["muszę porozmawiać z nim"], "ru": "Это важно, мне нужно поговорить с ним ещё сегодня." }
+    ],
+    "distractors": [
+      { "text": "muszę z jego porozmawiać", "kind": "case" },
+      { "text": "muszę z niego porozmawiać", "kind": "case" },
+      { "text": "muszę mu porozmawiać", "kind": "prep" }
+    ],
+    "pattern": "porozmawiać z kimś o czymś",
+    "rules": ["prep_z_instr", "pron_after_prep"],
+    "note": "После предлога местоимение в n-форме: z nim, z nią, z nimi.",
+    "verified": false
+  },
+  {
+    "id": "contacts-010",
+    "topic": "talking",
+    "pl": "powiedziałem mu o tym",
+    "ru": "я сказал ему об этом",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["powiedziałam mu o tym"],
+    "variants": [
+      { "pl": "powiedziałem jej o tym", "ru": "я сказал ей об этом", "accept": ["powiedziałam jej o tym"] },
+      { "pl": "powiedziałem szefowi o problemie", "ru": "я сказал начальнику о проблеме", "accept": ["powiedziałam szefowi o problemie"] }
+    ],
+    "examples": [
+      { "text": "Już {0}, nie martw się.", "answer": "powiedziałem mu o tym", "accept": ["powiedziałam mu o tym"], "ru": "Я уже сказал ему об этом, не волнуйся." },
+      { "text": "Dlaczego nie {0}?", "answer": "powiedziałeś mu o tym", "accept": ["powiedziałaś mu o tym"], "ru": "Почему ты не сказал ему об этом?" }
+    ],
+    "distractors": [
+      { "text": "powiedziałem go o tym", "kind": "case" },
+      { "text": "powiedziałem mu o to", "kind": "case" },
+      { "text": "powiedziałem jemu o tym", "kind": "order" }
+    ],
+    "pattern": "powiedzieć komuś o czymś",
+    "rules": ["verb_dat", "prep_o_loc", "pron_short_long"],
+    "note": "Без ударения — краткое mu; jemu — только с логическим ударением («именно ему»).",
+    "verified": false
+  },
+  {
+    "id": "contacts-011",
+    "topic": "talking",
+    "pl": "opowiedz mi o sobie",
+    "ru": "расскажи мне о себе",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "opowiedz o swojej pracy", "ru": "расскажи о своей работе" },
+      { "pl": "opowiedz mi o wakacjach", "ru": "расскажи мне, как прошёл отпуск" }
+    ],
+    "examples": [
+      { "text": "{0}, nic o tobie nie wiem.", "answer": "Opowiedz mi o sobie", "ru": "Расскажи мне о себе, я ничего о тебе не знаю." },
+      { "text": "Na początek proszę {0}.", "answer": "opowiedzieć o sobie", "ru": "Для начала расскажите, пожалуйста, о себе." }
+    ],
+    "distractors": [
+      { "text": "rozkaż mi o sobie", "kind": "word" },
+      { "text": "opowiedz mi o siebie", "kind": "case" },
+      { "text": "opowiedz mnie o sobie", "kind": "case" }
+    ],
+    "pattern": "opowiedzieć komuś o czymś",
+    "rules": ["prep_o_loc"],
+    "l1Trap": "«Расскажи» → opowiedz (rozkazać — «приказать»); «о себе» → o sobie (Miejscownik).",
+    "verified": false
+  },
+  {
+    "id": "contacts-012",
+    "topic": "talking",
+    "pl": "pozdrów ode mnie mamę",
+    "ru": "передай маме привет от меня",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["pozdrów mamę ode mnie", "przekaż mamie pozdrowienia ode mnie"],
+    "variants": [
+      { "pl": "pozdrów ode mnie rodziców", "ru": "передай родителям привет от меня", "accept": ["pozdrów rodziców ode mnie", "przekaż rodzicom pozdrowienia ode mnie"] },
+      { "pl": "pozdrów ode mnie żonę", "ru": "передай жене привет от меня", "accept": ["pozdrów żonę ode mnie", "przekaż żonie pozdrowienia ode mnie"] }
+    ],
+    "examples": [
+      { "text": "No to cześć, {0}!", "answer": "pozdrów ode mnie mamę", "accept": ["pozdrów mamę ode mnie", "przekaż mamie pozdrowienia ode mnie"], "ru": "Ну пока, передай маме привет от меня!" },
+      { "text": "Jak będziesz w domu, {0}.", "answer": "pozdrów ode mnie mamę", "accept": ["pozdrów mamę ode mnie", "przekaż mamie pozdrowienia ode mnie"], "ru": "Когда будешь дома, передай маме привет от меня." }
+    ],
+    "distractors": [
+      { "text": "pozdrów ode mnie mamie", "kind": "case" },
+      { "text": "przekaż mamie cześć", "kind": "word" },
+      { "text": "pozdrów od mnie mamę", "kind": "other" }
+    ],
+    "pattern": "pozdrowić kogoś (od kogoś); przekazać komuś pozdrowienia",
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Передай маме привет» — Д. п., а pozdrowić требует Biernik: pozdrów mamę; «от меня» — ode mnie.",
+    "verified": false
+  },
+  {
+    "id": "contacts-013",
+    "topic": "talking",
+    "pl": "przekażę mu",
+    "ru": "я ему передам",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "przekażę jej", "ru": "я ей передам" },
+      { "pl": "przekażę szefowi", "ru": "я передам начальнику" }
+    ],
+    "examples": [
+      { "text": "— Proszę powiedzieć, że dzwoniłem. — Dobrze, {0}.", "answer": "przekażę mu", "ru": "— Скажите, пожалуйста, что я звонил. — Хорошо, я ему передам." },
+      { "text": "{0}, jak tylko wróci.", "answer": "Przekażę mu", "ru": "Я ему передам, как только он вернётся." }
+    ],
+    "distractors": [
+      { "text": "przekażę go", "kind": "case" },
+      { "text": "przekażę jemu", "kind": "order" },
+      { "text": "przekazuję mu", "kind": "aspect" }
+    ],
+    "pattern": "przekazać komuś coś (wiadomość, informację)",
+    "rules": ["verb_dat", "pron_short_long"],
+    "note": "Краткое mu стоит после глагола; jemu — только с ударением («передам именно ему»).",
+    "verified": false
+  },
+  {
+    "id": "contacts-014",
+    "topic": "talking",
+    "pl": "słyszałem, że",
+    "ru": "я слышал, что",
+    "type": "frame",
+    "level": "B1",
+    "accept": ["słyszałam, że"],
+    "examples": [
+      { "text": "{0} zmieniasz pracę.", "answer": "Słyszałem, że", "accept": ["Słyszałam, że"], "ru": "Я слышал, что ты меняешь работу." },
+      { "text": "{0} Ania wychodzi za mąż.", "answer": "Słyszałem, że", "accept": ["Słyszałam, że"], "ru": "Я слышал, что Аня выходит замуж." }
+    ],
+    "distractors": [
+      { "text": "słyszałem, co", "kind": "word" },
+      { "text": "słuchałem, że", "kind": "word" },
+      { "text": "słyszałem tak, że", "kind": "other" }
+    ],
+    "l1Trap": "«Я слышал, что…» → słyszałem, że (союз że, а не co); słuchać — это «слушать».",
+    "note": "Слышать — słyszeć, слушать — słuchać (+ Dopełniacz).",
+    "verified": false
+  },
+  {
+    "id": "contacts-015",
+    "topic": "talking",
+    "pl": "podsłuchać rozmowę",
+    "ru": "подслушать разговор",
+    "type": "collocation",
+    "level": "B2",
+    "examples": [
+      { "text": "Przypadkiem {0} sąsiadów.", "answer": "podsłuchałem rozmowę", "accept": ["podsłuchałam rozmowę"], "ru": "Я случайно подслушал разговор соседей." },
+      { "text": "Mów ciszej, ktoś może {0}.", "answer": "podsłuchać naszą rozmowę", "ru": "Говори тише, кто-нибудь может подслушать наш разговор." }
+    ],
+    "distractors": [
+      { "text": "podsłuchać rozmową", "kind": "case" },
+      { "text": "podsłuchać za rozmową", "kind": "prep" },
+      { "text": "posłuchać rozmowę", "kind": "word" }
+    ],
+    "pattern": "podsłuchać coś / kogoś",
+    "rules": ["direct_object_acc"],
+    "note": "Подслушивать (процесс) — podsłuchiwać. Posłuchać — «послушать» (+ Dopełniacz).",
+    "verified": false
+  },
+  {
+    "id": "contacts-018",
+    "topic": "talking",
+    "pl": "straciłem z nim kontakt",
+    "ru": "я потерял с ним связь",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["straciłam z nim kontakt", "straciłem kontakt z nim", "straciłam kontakt z nim"],
+    "variants": [
+      { "pl": "straciłem z nią kontakt", "ru": "я потерял с ней связь", "accept": ["straciłam z nią kontakt", "straciłem kontakt z nią", "straciłam kontakt z nią"] },
+      { "pl": "straciliśmy ze sobą kontakt", "ru": "мы потеряли связь друг с другом", "accept": ["straciliśmy kontakt", "straciłyśmy ze sobą kontakt"] }
+    ],
+    "examples": [
+      { "text": "Po studiach {0}.", "answer": "straciłem z nim kontakt", "accept": ["straciłam z nim kontakt", "straciłem kontakt z nim", "straciłam kontakt z nim"], "ru": "После учёбы я потерял с ним связь." },
+      { "text": "Szkoda, że {0}.", "answer": "straciłeś z nim kontakt", "accept": ["straciłaś z nim kontakt", "straciłeś kontakt z nim", "straciłaś kontakt z nim"], "ru": "Жаль, что ты потерял с ним связь." }
+    ],
+    "distractors": [
+      { "text": "straciłem z nim związek", "kind": "word" },
+      { "text": "zgubiłem z nim kontakt", "kind": "word" },
+      { "text": "straciłem z jego kontakt", "kind": "case" }
+    ],
+    "pattern": "mieć / stracić z kimś kontakt",
+    "rules": ["prep_z_instr", "pron_after_prep"],
+    "l1Trap": "«Связь» с человеком → kontakt (związek — «отношения, союз»); «потерять» — stracić, не zgubić.",
+    "verified": false
+  },
+  {
+    "id": "talking-001",
+    "topic": "talking",
+    "pl": "zmienić temat",
+    "ru": "сменить тему",
+    "type": "collocation",
+    "level": "A2",
+    "examples": [
+      { "text": "Nie chcę o tym mówić, {0}.", "answer": "zmieńmy temat", "ru": "Не хочу об этом говорить, давай сменим тему." },
+      { "text": "Zawsze {0}, kiedy pytam o pieniądze.", "answer": "zmienia temat", "ru": "Он всегда меняет тему, когда я спрашиваю про деньги." }
+    ],
+    "distractors": [
+      { "text": "zmienić tematu", "kind": "case" },
+      { "text": "zmienić na temat", "kind": "prep" },
+      { "text": "smienić temat", "kind": "word" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "Как в русском: zmienić + Biernik — temat.",
+    "verified": false
+  },
+  {
+    "id": "talking-002",
+    "topic": "talking",
+    "pl": "nie przerywaj mi",
+    "ru": "не перебивай меня",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "przepraszam, że przerywam", "ru": "извини, что перебиваю" }
+    ],
+    "examples": [
+      { "text": "{0}, daj mi skończyć.", "answer": "Nie przerywaj mi", "ru": "Не перебивай меня, дай мне закончить." },
+      { "text": "Ciągle {0}, to niegrzeczne.", "answer": "mi przerywasz", "ru": "Ты постоянно меня перебиваешь, это невежливо." }
+    ],
+    "distractors": [
+      { "text": "nie przerywaj mnie", "kind": "case" },
+      { "text": "nie przerwij mi", "kind": "aspect" },
+      { "text": "nie perebiwaj mi", "kind": "word" }
+    ],
+    "pattern": "przerywać komuś",
+    "rules": ["verb_dat"],
+    "l1Trap": "«Перебивать кого» (В. п.) → przerywać komuś (Celownik): nie przerywaj mi.",
+    "verified": false
+  },
+  {
+    "id": "talking-003",
+    "topic": "talking",
+    "pl": "dojść do słowa",
+    "ru": "вставить слово (в разговоре)",
+    "type": "collocation",
+    "level": "B2",
+    "accept": ["dojść do głosu"],
+    "examples": [
+      { "text": "Przy nim nie można {0}.", "answer": "dojść do słowa", "accept": ["dojść do głosu"], "ru": "При нём слова не вставишь." },
+      { "text": "Wszyscy krzyczeli, nie mogłem {0}.", "answer": "dojść do słowa", "accept": ["dojść do głosu"], "ru": "Все кричали, я не мог вставить ни слова." }
+    ],
+    "distractors": [
+      { "text": "dojść do słowo", "kind": "case" },
+      { "text": "dojść na słowo", "kind": "prep" },
+      { "text": "wstawić słowo", "kind": "word" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "«Вставить слово» → dojść do słowa (дословно «дойти до слова»).",
+    "note": "Wstawić się za kimś — «заступиться за кого-то».",
+    "verified": false
+  },
+  {
+    "id": "talking-004",
+    "topic": "talking",
+    "pl": "plotkować o sąsiadach",
+    "ru": "сплетничать о соседях",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Babcia lubi {0}.", "answer": "plotkować o sąsiadach", "ru": "Бабушка любит сплетничать о соседях." },
+      { "text": "Przestańcie {0}!", "answer": "plotkować o sąsiadach", "ru": "Перестаньте сплетничать о соседях!" }
+    ],
+    "distractors": [
+      { "text": "plotkować o sąsiadów", "kind": "case" },
+      { "text": "plotkować na sąsiadów", "kind": "prep" },
+      { "text": "spletniczać o sąsiadach", "kind": "word" }
+    ],
+    "pattern": "plotkować o kimś",
+    "rules": ["prep_o_loc"],
+    "l1Trap": "«Сплетничать» → plotkować (plotka — сплетня); о ком — o + Miejscownik.",
+    "verified": false
+  },
+  {
+    "id": "talking-005",
+    "topic": "talking",
+    "pl": "prosto z mostu",
+    "ru": "прямо, без обиняков",
+    "type": "polyword",
+    "level": "B2",
+    "examples": [
+      { "text": "Lubię, kiedy ktoś mówi {0}.", "answer": "prosto z mostu", "ru": "Мне нравится, когда говорят прямо." },
+      { "text": "Powiem ci {0}: to zły pomysł.", "answer": "prosto z mostu", "ru": "Скажу тебе прямо: это плохая идея." }
+    ],
+    "distractors": [
+      { "text": "prosto z mosta", "kind": "case" },
+      { "text": "prosto od mostu", "kind": "prep" },
+      { "text": "wprost z mosta", "kind": "case" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "Дословно «прямо с моста»: z + Dopełniacz — z mostu.",
+    "verified": false
+  },
+  {
+    "id": "talking-006",
+    "topic": "talking",
+    "pl": "nie owijaj w bawełnę",
+    "ru": "не ходи вокруг да около",
+    "type": "phrase",
+    "level": "B2",
+    "examples": [
+      { "text": "{0}, powiedz, co się stało.", "answer": "Nie owijaj w bawełnę", "ru": "Не ходи вокруг да около, скажи, что случилось." },
+      { "text": "Nie będę {0}: musimy się rozstać.", "answer": "owijać w bawełnę", "ru": "Не буду ходить вокруг да около: нам нужно расстаться." }
+    ],
+    "distractors": [
+      { "text": "nie owijaj w bawełny", "kind": "case" },
+      { "text": "nie owijaj na bawełnę", "kind": "prep" },
+      { "text": "nie zawijaj w bawełnę", "kind": "word" }
+    ],
+    "rules": ["prep_acc"],
+    "l1Trap": "Дословно «не заворачивай в хлопок»: w + Biernik — w bawełnę.",
+    "verified": false
+  }
+]

@@ -1,0 +1,379 @@
+[
+  {
+    "id": "verbs-002",
+    "topic": "verbcase",
+    "pl": "słuchać muzyki",
+    "ru": "слушать музыку",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "słuchać radia", "ru": "слушать радио" },
+      { "pl": "słuchać podcastów", "ru": "слушать подкасты" }
+    ],
+    "examples": [
+      { "text": "Lubię {0} w samochodzie.", "answer": "słuchać muzyki", "ru": "Я люблю слушать музыку в машине." },
+      { "text": "{0}, kiedy biegam.", "answer": "Słucham muzyki", "ru": "Я слушаю музыку, когда бегаю." }
+    ],
+    "distractors": [
+      { "text": "słuchać muzykę", "kind": "case" },
+      { "text": "słuchać muzyką", "kind": "case" },
+      { "text": "słuchać do muzyki", "kind": "prep" }
+    ],
+    "pattern": "słuchać kogoś / czegoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "По-русски «слушать музыку» — В. п., а słuchać требует Dopełniacz: słucham muzyki, słuchaj mamy.",
+    "verified": false
+  },
+  {
+    "id": "verbs-003",
+    "topic": "verbcase",
+    "pl": "uczyć się polskiego",
+    "ru": "учить польский",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "uczyć się angielskiego", "ru": "учить английский" },
+      { "pl": "uczyć się matematyki", "ru": "учить математику" }
+    ],
+    "examples": [
+      { "text": "Od roku {0}.", "answer": "uczę się polskiego", "ru": "Я учу польский уже год." },
+      { "text": "Dlaczego {0}?", "answer": "uczysz się polskiego", "ru": "Почему ты учишь польский?" }
+    ],
+    "distractors": [
+      { "text": "uczyć się polski", "kind": "case" },
+      { "text": "uczyć się polskim", "kind": "case" },
+      { "text": "uczyć polskiego", "kind": "other" }
+    ],
+    "pattern": "uczyć się czegoś; uczyć kogoś czegoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "«Учу польский» — В. п., а uczyć się требует Dopełniacz: uczę się polskiego. Без się — «преподавать».",
+    "verified": false
+  },
+  {
+    "id": "verbs-004",
+    "topic": "verbcase",
+    "pl": "używać telefonu",
+    "ru": "пользоваться телефоном",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "używać komputera", "ru": "пользоваться компьютером" },
+      { "pl": "używać słownika", "ru": "пользоваться словарём" }
+    ],
+    "examples": [
+      { "text": "Proszę nie {0} podczas jazdy.", "answer": "używać telefonu", "accept": ["korzystać z telefonu"], "ru": "Пожалуйста, не пользуйтесь телефоном за рулём." },
+      { "text": "W weekendy rzadko {0}.", "answer": "używam telefonu", "accept": ["korzystam z telefonu"], "ru": "По выходным я редко пользуюсь телефоном." }
+    ],
+    "distractors": [
+      { "text": "używać telefonem", "kind": "case" },
+      { "text": "używać telefon", "kind": "case" },
+      { "text": "korzystać telefonem", "kind": "prep" }
+    ],
+    "pattern": "używać czegoś; korzystać z czegoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "«Пользоваться телефоном» — Т. п., «использовать телефон» — В. п., а używać требует Dopełniacz: używać telefonu.",
+    "note": "Синоним — korzystać z telefonu.",
+    "verified": false
+  },
+  {
+    "id": "verbs-005",
+    "topic": "verbcase",
+    "pl": "potrzebuję pomocy",
+    "ru": "мне нужна помощь",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["potrzebna mi pomoc"],
+    "variants": [
+      { "pl": "potrzebuję czasu", "ru": "мне нужно время", "accept": ["potrzebny mi czas"] },
+      { "pl": "potrzebuję twojej rady", "ru": "мне нужен твой совет", "accept": ["potrzebna mi twoja rada"] }
+    ],
+    "examples": [
+      { "text": "{0}, możesz przyjść?", "answer": "Potrzebuję pomocy", "accept": ["Potrzebna mi pomoc"], "ru": "Мне нужна помощь, можешь прийти?" },
+      { "text": "Czy pan {0}?", "answer": "potrzebuje pomocy", "ru": "Вам нужна помощь?" }
+    ],
+    "distractors": [
+      { "text": "potrzebuję pomoc", "kind": "case" },
+      { "text": "potrzebuję pomocą", "kind": "case" },
+      { "text": "mnie potrzebna pomoc", "kind": "order" }
+    ],
+    "pattern": "potrzebować czegoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "«Мне нужна помощь» → чаще potrzebuję + Dopełniacz (potrzebuję pomocy); возможно и potrzebna mi pomoc.",
+    "verified": false
+  },
+  {
+    "id": "verbs-013",
+    "topic": "verbcase",
+    "pl": "przyjrzeć się sprawie",
+    "ru": "присмотреться к делу, рассмотреть вопрос",
+    "type": "collocation",
+    "level": "B2",
+    "variants": [
+      { "pl": "przyjrzeć się problemowi", "ru": "разобраться в проблеме" },
+      { "pl": "przyjrzeć się umowie", "ru": "внимательно изучить договор" }
+    ],
+    "examples": [
+      { "text": "Musimy {0} jeszcze raz.", "answer": "przyjrzeć się sprawie", "ru": "Нам нужно ещё раз присмотреться к делу." },
+      { "text": "Komisja {0} w przyszłym tygodniu.", "answer": "przyjrzy się sprawie", "ru": "Комиссия рассмотрит вопрос на следующей неделе." }
+    ],
+    "distractors": [
+      { "text": "przyjrzeć się do sprawy", "kind": "prep" },
+      { "text": "przyjrzeć się sprawę", "kind": "case" },
+      { "text": "przyglądać się sprawie", "kind": "aspect" }
+    ],
+    "pattern": "przyjrzeć się komuś / czemuś",
+    "rules": ["verb_dat"],
+    "l1Trap": "«Присмотреться к делу» (к + Д.) → przyjrzeć się + Celownik без предлога: przyjrzeć się sprawie.",
+    "verified": false
+  },
+  {
+    "id": "verbs-014",
+    "topic": "verbcase",
+    "pl": "gratuluję ci awansu",
+    "ru": "поздравляю тебя с повышением",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "gratuluję ci nowej pracy", "ru": "поздравляю тебя с новой работой" },
+      { "pl": "gratuluję wam ślubu", "ru": "поздравляю вас со свадьбой" }
+    ],
+    "examples": [
+      { "text": "{0}! Zasłużyłeś.", "answer": "Gratuluję ci awansu", "ru": "Поздравляю тебя с повышением! Ты заслужил." },
+      { "text": "Szczerze {0}, pani Ewo.", "answer": "gratuluję pani awansu", "ru": "Искренне поздравляю вас с повышением, пани Эва." }
+    ],
+    "distractors": [
+      { "text": "gratuluję cię z awansem", "kind": "case" },
+      { "text": "gratuluję ci z awansem", "kind": "prep" },
+      { "text": "gratuluję ci awans", "kind": "case" }
+    ],
+    "pattern": "gratulować komuś czegoś",
+    "rules": ["verb_dat", "verb_gen"],
+    "l1Trap": "«Поздравляю тебя с…» → gratuluję + Celownik (komu) + Dopełniacz (czego), без z.",
+    "verified": false
+  },
+  {
+    "id": "verbcase-001",
+    "topic": "verbcase",
+    "pl": "spróbuj tego ciasta",
+    "ru": "попробуй этот пирог",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["skosztuj tego ciasta", "popróbuj tego ciasta"],
+    "variants": [
+      { "pl": "spróbuj tej zupy", "ru": "попробуй этот суп" }
+    ],
+    "examples": [
+      { "text": "{0}, sama upiekłam.", "answer": "Spróbuj tego ciasta", "accept": ["Skosztuj tego ciasta", "Popróbuj tego ciasta"], "ru": "Попробуй этот пирог, я сама испекла." },
+      { "text": "Czy mogę {0}?", "answer": "spróbować tego ciasta", "accept": ["skosztować tego ciasta", "popróbować tego ciasta"], "ru": "Можно попробовать этот пирог?" }
+    ],
+    "distractors": [
+      { "text": "spróbuj tym ciastem", "kind": "case" },
+      { "text": "wypróbuj to ciasto", "kind": "word" },
+      { "text": "spróbuj od tego ciasta", "kind": "prep" }
+    ],
+    "pattern": "spróbować czegoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "«Попробовать что» (на вкус, В. п.) → spróbować czegoś (Dopełniacz): tego ciasta.",
+    "note": "В разговоре слышно и «spróbuj to ciasto», но по норме — spróbuj tego ciasta.",
+    "verified": false
+  },
+  {
+    "id": "verbcase-002",
+    "topic": "verbcase",
+    "pl": "pilnować dziecka",
+    "ru": "присматривать за ребёнком",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "pilnować bagażu", "ru": "присматривать за багажом" }
+    ],
+    "examples": [
+      { "text": "Babcia {0}, a my idziemy do kina.", "answer": "pilnuje dziecka", "ru": "Бабушка присматривает за ребёнком, а мы идём в кино." },
+      { "text": "Kto będzie {0}?", "answer": "pilnować dziecka", "ru": "Кто будет присматривать за ребёнком?" }
+    ],
+    "distractors": [
+      { "text": "pilnować za dzieckiem", "kind": "prep" },
+      { "text": "pilnować dziecko", "kind": "case" },
+      { "text": "pilnować dzieckiem", "kind": "case" }
+    ],
+    "pattern": "pilnować kogoś / czegoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "«Присматривать за кем» → pilnować kogoś — без предлога, Dopełniacz.",
+    "verified": false
+  },
+  {
+    "id": "verbcase-003",
+    "topic": "verbcase",
+    "pl": "uczyć dzieci angielskiego",
+    "ru": "учить детей английскому",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "uczyć dorosłych polskiego", "ru": "учить взрослых польскому" }
+    ],
+    "examples": [
+      { "text": "Moja siostra {0} w szkole.", "answer": "uczy dzieci angielskiego", "ru": "Моя сестра учит детей английскому в школе." },
+      { "text": "Lubię {0}.", "answer": "uczyć dzieci angielskiego", "ru": "Мне нравится учить детей английскому." }
+    ],
+    "distractors": [
+      { "text": "uczyć dzieci angielskiemu", "kind": "case" },
+      { "text": "uczyć dzieciom angielskiego", "kind": "case" },
+      { "text": "uczyć dzieci na angielski", "kind": "prep" }
+    ],
+    "pattern": "uczyć kogoś czegoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "«Учить кого чему» (Д. п.) → uczyć kogoś czegoś (Dopełniacz): angielskiego.",
+    "verified": false
+  },
+  {
+    "id": "verbcase-004",
+    "topic": "verbcase",
+    "pl": "zazdroszczę ci",
+    "ru": "я тебе завидую",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "zazdroszczę ci urlopu", "ru": "завидую твоему отпуску" },
+      { "pl": "zazdroszczę mu talentu", "ru": "завидую его таланту" }
+    ],
+    "examples": [
+      { "text": "Jedziesz do Włoch? {0}!", "answer": "Zazdroszczę ci", "ru": "Едешь в Италию? Завидую тебе!" },
+      { "text": "Szczerze {0}.", "answer": "ci zazdroszczę", "accept": ["zazdroszczę ci"], "ru": "Честно, я тебе завидую." }
+    ],
+    "distractors": [
+      { "text": "zazdroszczę cię", "kind": "case" },
+      { "text": "zazdroszczę na ciebie", "kind": "prep" },
+      { "text": "zawiduję ci", "kind": "word" }
+    ],
+    "pattern": "zazdrościć komuś czegoś",
+    "rules": ["verb_dat", "verb_gen"],
+    "l1Trap": "«Завидовать кому чему» → zazdrościć komuś (Celownik) czegoś (Dopełniacz!): zazdroszczę ci urlopu (не urlopowi).",
+    "verified": false
+  },
+  {
+    "id": "verbcase-005",
+    "topic": "verbcase",
+    "pl": "przestrzegać przepisów",
+    "ru": "соблюдать правила",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "przestrzegać zasad", "ru": "соблюдать правила (принципы)" },
+      { "pl": "przestrzegać diety", "ru": "соблюдать диету" }
+    ],
+    "examples": [
+      { "text": "W pracy trzeba {0}.", "answer": "przestrzegać przepisów", "ru": "На работе нужно соблюдать правила." },
+      { "text": "Kierowcy powinni {0} drogowych.", "answer": "przestrzegać przepisów", "ru": "Водители должны соблюдать правила дорожного движения." }
+    ],
+    "distractors": [
+      { "text": "przestrzegać przepisy", "kind": "case" },
+      { "text": "przestrzegać za przepisami", "kind": "prep" },
+      { "text": "zachowywać przepisy", "kind": "word" }
+    ],
+    "pattern": "przestrzegać czegoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "«Соблюдать что» (В. п.) → przestrzegać czegoś (Dopełniacz): przepisów.",
+    "note": "Przestrzegać kogoś przed czymś — «предостерегать».",
+    "verified": false
+  },
+  {
+    "id": "verbcase-006",
+    "topic": "verbcase",
+    "pl": "bronić swojego zdania",
+    "ru": "отстаивать своё мнение",
+    "type": "collocation",
+    "level": "B2",
+    "variants": [
+      { "pl": "bronić siostry", "ru": "защищать сестру" }
+    ],
+    "examples": [
+      { "text": "Ona zawsze {0}.", "answer": "broni swojego zdania", "ru": "Она всегда отстаивает своё мнение." },
+      { "text": "Nie bój się {0}.", "answer": "bronić swojego zdania", "ru": "Не бойся отстаивать своё мнение." }
+    ],
+    "distractors": [
+      { "text": "bronić swoje zdanie", "kind": "case" },
+      { "text": "bronić swoim zdaniem", "kind": "case" },
+      { "text": "bronić o swoje zdanie", "kind": "prep" }
+    ],
+    "pattern": "bronić kogoś / czegoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "«Защищать кого/что» (В. п.) → bronić kogoś / czegoś (Dopełniacz).",
+    "verified": false
+  },
+  {
+    "id": "verbcase-007",
+    "topic": "verbcase",
+    "pl": "słuchać się rodziców",
+    "ru": "слушаться родителей",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["słuchać rodziców"],
+    "variants": [
+      { "pl": "słuchać się mamy", "ru": "слушаться мамы", "accept": ["słuchać mamy"] }
+    ],
+    "examples": [
+      { "text": "Dzieci powinny {0}.", "answer": "słuchać się rodziców", "accept": ["słuchać rodziców"], "ru": "Дети должны слушаться родителей." },
+      { "text": "Jako nastolatek nie {0}.", "answer": "słuchał się rodziców", "accept": ["słuchał rodziców"], "ru": "Подростком он не слушался родителей." }
+    ],
+    "distractors": [
+      { "text": "słuchać się rodzicom", "kind": "case" },
+      { "text": "słuchać się rodzice", "kind": "case" },
+      { "text": "słuchać się od rodziców", "kind": "prep" }
+    ],
+    "pattern": "słuchać się kogoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "«Слушаться кого» → słuchać (się) kogoś + Dopełniacz; вариант с się — разговорный.",
+    "verified": false
+  },
+  {
+    "id": "verbcase-008",
+    "topic": "verbcase",
+    "pl": "opiekować się babcią",
+    "ru": "ухаживать за бабушкой",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "opiekować się dziećmi", "ru": "присматривать за детьми" },
+      { "pl": "opiekować się psem", "ru": "заботиться о собаке" }
+    ],
+    "examples": [
+      { "text": "Od roku {0}.", "answer": "opiekuję się babcią", "ru": "Уже год я ухаживаю за бабушкой." },
+      { "text": "Kto będzie {0}, kiedy wyjedziesz?", "answer": "opiekować się babcią", "ru": "Кто будет ухаживать за бабушкой, когда ты уедешь?" }
+    ],
+    "distractors": [
+      { "text": "opiekować się za babcią", "kind": "prep" },
+      { "text": "opiekować się babci", "kind": "case" },
+      { "text": "opiekować babcią", "kind": "other" }
+    ],
+    "pattern": "opiekować się kimś",
+    "rules": ["verb_instr"],
+    "l1Trap": "«Ухаживать за кем» → opiekować się kimś — без предлога, Narzędnik.",
+    "verified": false
+  },
+  {
+    "id": "verbcase-009",
+    "topic": "verbcase",
+    "pl": "nienawidzę poniedziałków",
+    "ru": "ненавижу понедельники",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["nie znoszę poniedziałków"],
+    "variants": [
+      { "pl": "nienawidzę kłamstwa", "ru": "ненавижу ложь", "accept": ["nie znoszę kłamstwa"] },
+      { "pl": "nienawidzę zimy", "ru": "ненавижу зиму", "accept": ["nie znoszę zimy"] }
+    ],
+    "examples": [
+      { "text": "{0}, zawsze jestem zmęczony.", "answer": "Nienawidzę poniedziałków", "accept": ["Nie znoszę poniedziałków"], "ru": "Ненавижу понедельники, вечно я уставший." },
+      { "text": "Mój szef {0}.", "answer": "nienawidzi poniedziałków", "accept": ["nie znosi poniedziałków"], "ru": "Мой начальник ненавидит понедельники." }
+    ],
+    "distractors": [
+      { "text": "nienawidzę poniedziałki", "kind": "case" },
+      { "text": "nienawidzę poniedziałkami", "kind": "case" },
+      { "text": "nienawidzę na poniedziałki", "kind": "prep" }
+    ],
+    "pattern": "nienawidzić kogoś / czegoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "«Ненавидеть что» (В. п.) → nienawidzić czegoś (Dopełniacz): poniedziałków.",
+    "verified": false
+  }
+]
