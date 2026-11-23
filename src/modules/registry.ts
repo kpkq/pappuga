@@ -31,7 +31,7 @@ export const MODULES: ModuleInfo[] = [
     title: 'Диалоги',
     emoji: '🗣️',
     hint: 'Собери сценку из реплик: выбери, что уместно сказать, и не попадись в ловушки',
-    ready: false,
+    ready: true,
   },
 ];
 
