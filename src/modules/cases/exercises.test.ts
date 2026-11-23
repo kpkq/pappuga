@@ -85,7 +85,11 @@ describe('buildExercises', () => {
 
 describe('оценка ответа', () => {
   it('«Выбери форму»: неверный вариант записывает падеж дистрактора', () => {
-    const [e] = buildExercises(bank, { ...DEFAULT_SETTINGS, count: 1 }, seeded()) as ChooseFormExercise[];
+    // парные задания (прилагательное + существительное) держат варианты в pairOptions — берём одиночное
+    const e = (buildExercises(bank, { ...DEFAULT_SETTINGS, count: 30 }, seeded()) as ChooseFormExercise[]).find(
+      (x) => x.mode === 'choose-form' && !x.pair,
+    )!;
+    expect(e).toBeDefined();
     const wrong = e.options.find((o) => !o.correct)!;
     const d = gradeChooseForm(e, wrong);
     expect(d.correct).toBe(false);
