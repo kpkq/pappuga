@@ -4,6 +4,7 @@ import { pronouns, reference, rules, sentences } from '../modules/cases/data';
 import { CASE_LABELS } from '../modules/cases/labels';
 import { AdjectiveCaseLine, AdjectivesReference } from '../modules/cases/ui/AdjectivesReference';
 import { CaseGuide, CasePicker, CaseSituations, caseGuideSummary, GUIDE_VIEWS } from '../modules/cases/ui/CaseGuide';
+import { situationAnchor } from '../modules/cases/guideLink';
 import { CASES, GENDERS, type Case, type Gender, type RefEnding } from '../modules/cases/types';
 import { localized, t } from '../core/i18n';
 
@@ -174,11 +175,17 @@ function CaseTab({ c }: { c: Case }) {
   for (const s of sentences) for (const sl of s.slots) countByRule.set(sl.rule, (countByRule.get(sl.rule) ?? 0) + 1);
   const parts = CASE_PARTS.filter((p) => p.id !== 'rules' || caseRules.length > 0);
 
-  // Ссылка вида ?tab=B#endings (из обратной связи) — сразу к разделу
+  // Ссылки из обратной связи: ?tab=B#endings — к разделу, ?tab=B#s-b-po — к ситуации (она подсвечена)
+  const anchor = hash.slice(1);
+  const highlight = anchor.startsWith('s-') ? anchor.slice(2) : undefined;
   useEffect(() => {
-    const id = hash.slice(1);
-    if (CASE_PARTS.some((p) => p.id === id)) document.getElementById(partId(id))?.scrollIntoView({ block: 'start' });
-  }, [c, hash]);
+    const el = CASE_PARTS.some((p) => p.id === anchor)
+      ? document.getElementById(partId(anchor))
+      : highlight
+        ? document.getElementById(situationAnchor(highlight))
+        : null;
+    el?.scrollIntoView({ block: 'start' });
+  }, [c, anchor, highlight]);
 
   return (
     <article className="space-y-8">
@@ -225,7 +232,7 @@ function CaseTab({ c }: { c: Case }) {
             )}
           </div>
         )}
-        <CaseSituations c={c} />
+        <CaseSituations c={c} highlight={highlight} />
       </section>
 
       <section id={partId('endings')} className="scroll-mt-4 space-y-4">

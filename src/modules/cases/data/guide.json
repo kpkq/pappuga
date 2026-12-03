@@ -499,6 +499,9 @@
             }
           ],
           "rule": "prep_gen",
+          "triggers": [
+            "do"
+          ],
           "trap": true
         },
         {
@@ -515,7 +518,11 @@
               "ru": "Я получил письмо от мамы."
             }
           ],
-          "rule": "prep_gen"
+          "rule": "prep_gen",
+          "triggers": [
+            "z",
+            "od"
+          ]
         },
         {
           "id": "d-preps",
@@ -535,7 +542,21 @@
               "ru": "Это подарок для жены."
             }
           ],
-          "rule": "prep_gen"
+          "rule": "prep_gen",
+          "triggers": [
+            "u",
+            "bez",
+            "dla",
+            "obok",
+            "koło",
+            "około",
+            "niedaleko",
+            "naprzeciwko",
+            "zamiast",
+            "oprócz",
+            "według",
+            "wśród"
+          ]
         },
         {
           "id": "d-time",
@@ -555,7 +576,12 @@
               "ru": "Я сделаю это в течение недели."
             }
           ],
-          "rule": "prep_gen"
+          "rule": "prep_gen",
+          "triggers": [
+            "podczas",
+            "w ciągu",
+            "w czasie"
+          ]
         },
         {
           "id": "d-od-compare",
@@ -929,6 +955,9 @@
             }
           ],
           "rule": "prep_o_acc",
+          "triggers": [
+            "o"
+          ],
           "trap": true
         },
         {
@@ -1004,6 +1033,9 @@
             }
           ],
           "rule": "prep_acc",
+          "triggers": [
+            "przez"
+          ],
           "trap": true
         },
         {
@@ -1024,7 +1056,10 @@
               "ru": "Я считаю его другом."
             }
           ],
-          "rule": "prep_acc"
+          "rule": "prep_acc",
+          "triggers": [
+            "za"
+          ]
         },
         {
           "id": "b-za-time",
@@ -1057,7 +1092,10 @@
               "ru": "Что на обед?"
             }
           ],
-          "rule": "prep_acc"
+          "rule": "prep_acc",
+          "triggers": [
+            "na"
+          ]
         },
         {
           "id": "b-na-verbs",
@@ -1143,7 +1181,10 @@
               "ru": "Ты играешь в теннис?"
             }
           ],
-          "rule": "prep_acc"
+          "rule": "prep_acc",
+          "triggers": [
+            "w"
+          ]
         }
       ]
     },

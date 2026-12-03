@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { guide, sentences } from '../data';
 import { CASE_LABELS } from '../labels';
+import { situationAnchor } from '../guideLink';
 import { CASES, type Case, type GuideItem, type GuidePrepUse } from '../types';
 import { t } from '../../../core/i18n';
 
@@ -61,14 +62,14 @@ export function CasePicker({ active, onPick, onSummary }: { active?: Case; onPic
   );
 }
 
-/** Ситуации-сигналы падежа (раздел «Когда ставить» на странице падежа). */
-export function CaseSituations({ c, items }: { c: Case; items?: GuideItem[] }) {
+/** Ситуации-сигналы падежа (раздел «Когда ставить» на странице падежа); highlight — id ситуации из ссылки обратной связи. */
+export function CaseSituations({ c, items, highlight }: { c: Case; items?: GuideItem[]; highlight?: string }) {
   const gc = guide.cases.find((x) => x.case === c);
   if (!gc) return null;
   return (
     <div className="space-y-3">
       {(items ?? gc.items).map((it) => (
-        <ItemCard key={it.id} it={it} />
+        <ItemCard key={it.id} it={it} highlighted={it.id === highlight} />
       ))}
     </div>
   );
@@ -238,11 +239,16 @@ function PrepsView({ onOpenCase }: { onOpenCase: (c: Case) => void }) {
   );
 }
 
-function ItemCard({ it }: { it: GuideItem }) {
+function ItemCard({ it, highlighted = false }: { it: GuideItem; highlighted?: boolean }) {
   const navigate = useNavigate();
   const tasks = it.rule ? (countByRule().get(it.rule) ?? 0) : 0;
   return (
-    <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-4">
+    <div
+      id={situationAnchor(it.id)}
+      className={`scroll-mt-4 space-y-2 rounded-xl border bg-white p-4 ${
+        highlighted ? 'border-beak-500 ring-2 ring-beak-300' : 'border-slate-200'
+      }`}
+    >
       <div className="flex items-start justify-between gap-3">
         <h4 className="font-semibold">{it.signal}</h4>
         {it.trap && (

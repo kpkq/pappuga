@@ -42,6 +42,8 @@ function PairFeedback({ ex, attempt, onNext }: { ex: SentenceExercise; attempt: 
   const rows: { slot: Slot; a: Attempt | undefined; noun?: Slot }[] = pairOrder(ex).map((w) =>
     w === 'adj' ? { slot: pair.slot, a: adjA, noun: ex.slot } : { slot: ex.slot, a: attempt },
   );
+  // Хоть одно слово в другом падеже — ошибка выбора падежа; иначе ошибка (если есть) — в форме
+  const caseError = [attempt, adjA].some((a) => a && !a.correct && a.givenCategory && a.givenCategory !== ex.slot.case);
   return (
     <div className={`space-y-4 rounded-xl border p-5 ${ok ? 'border-emerald-300 bg-emerald-50' : 'border-rose-300 bg-rose-50'}`}>
       <div className="flex items-baseline justify-between gap-4">
@@ -108,7 +110,7 @@ function PairFeedback({ ex, attempt, onNext }: { ex: SentenceExercise; attempt: 
         </div>
       )}
 
-      <ReferenceLink c={ex.slot.case} />
+      <ReferenceLink c={ex.slot.case} slot={ex.slot} formError={!ok && !caseError} />
 
       <button
         onClick={onNext}
@@ -137,11 +139,15 @@ export function Feedback({
   const agreement = attempt.tags.includes('error-kind:agreement');
 
   let wrongNote: string | null = null;
+  // Падеж выбран верно, но форма не та → ссылка на окончания, а не на «Когда ставить»
+  let formError = false;
   if (!attempt.correct) {
     if (agreement && noun) {
       wrongNote = agreementNote(attempt.given, noun);
+      formError = true;
     } else if (ex.mode === 'choose-form') {
       const opt = ex.options.find((o) => o.form === attempt.given);
+      formError = opt?.case === slot.case;
       if (opt)
         wrongNote = `${t({ ru: `«${opt.form}» — это`, pl: `„${opt.form}” to` })} ${caseName(opt.case)}, ${NUMBER_LABELS[opt.number]}${
           opt.variant ? `, ${VARIANT_LABELS[opt.variant]}` : ''
@@ -154,6 +160,7 @@ export function Feedback({
       });
     } else if (ex.mode === 'type-form' || ex.mode === 'find-error') {
       const gc = attempt.givenCategory as Case | undefined;
+      formError = !!attempt.diacriticOnly || !gc || gc === slot.case;
       wrongNote = attempt.diacriticOnly
         ? t(DIACRITIC_NOTE)
         : gc
@@ -227,7 +234,7 @@ export function Feedback({
         </div>
       )}
 
-      <ReferenceLink c={slot.case} />
+      <ReferenceLink c={slot.case} slot={slot} formError={formError} />
 
       <button
         onClick={onNext}
