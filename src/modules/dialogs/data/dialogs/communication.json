@@ -44,6 +44,18 @@
               "text": "Sorry, telefon mi się rozładowywał.",
               "kind": "aspect",
               "why": "разрядился (результат) — совершенный вид: rozładował się"
+            },
+            {
+              "text": "Sorry, telefon mi się naładował.",
+              "kind": "pragmatics",
+              "why": "naładował się — зарядился, наоборот; разрядился — rozładował się",
+              "sense": true
+            },
+            {
+              "text": "Przebacz, telefon mi się rozładował.",
+              "kind": "false-friend",
+              "why": "przebaczyć — простить (грех, обиду), слишком торжественно; «извини» — sorry / przepraszam",
+              "sense": true
             }
           ]
         }
@@ -77,6 +89,18 @@
               "text": "Chętnie! Do jakiego filmu?",
               "kind": "prep",
               "why": "в кино идут do kina, но на фильм — na film"
+            },
+            {
+              "text": "Ochoczo! Na jaki film?",
+              "kind": "false-friend",
+              "why": "ochoczo — рьяно, с жаром, как ответ не говорят; «с удовольствием» — chętnie",
+              "sense": true
+            },
+            {
+              "text": "Chętnie! A na jaki obraz?",
+              "kind": "false-friend",
+              "why": "obraz — картина (живопись); фильм — film",
+              "sense": true
             }
           ]
         }
@@ -111,6 +135,18 @@
               "text": "Aaa, szkoda. O której?",
               "kind": "pragmatics",
               "why": "szkoda — «жаль», а тебя зовут в кино на комедию"
+            },
+            {
+              "text": "Aaa, super. Która godzina?",
+              "kind": "pragmatics",
+              "why": "Która godzina? — «который сейчас час?»; «во сколько?» — o której?",
+              "sense": true
+            },
+            {
+              "text": "Aaa, super. W ile?",
+              "kind": "calque",
+              "why": "«во сколько?» — o której?; w ile так не говорят",
+              "sense": true
             }
           ]
         }
@@ -139,6 +175,18 @@
               "text": "O dwudziesta. Spotkajmy się przed kinem.",
               "kind": "case",
               "why": "время «во сколько» — o + местный: o dwudziestej"
+            },
+            {
+              "text": "O dwadzieścia. Spotkajmy się przed kinem.",
+              "kind": "calque",
+              "why": "время — порядковым числительным: o dwudziestej",
+              "sense": true
+            },
+            {
+              "text": "O dwudziestej. Napotkajmy się przed kinem.",
+              "kind": "false-friend",
+              "why": "napotkać — случайно наткнуться; договориться встретиться — spotkać się",
+              "sense": true
             }
           ]
         }
@@ -168,6 +216,18 @@
               "text": "Nie pasuje.",
               "kind": "pragmatics",
               "why": "Марек отвечает «Super» — время тебе подошло"
+            },
+            {
+              "text": "Urządza mnie.",
+              "kind": "false-friend",
+              "why": "urządzać — обставлять (квартиру), устраивать (праздник); «меня устраивает» — pasuje mi",
+              "sense": true
+            },
+            {
+              "text": "Godzi się.",
+              "kind": "false-friend",
+              "why": "godzi się — «подобает, прилично»; «годится» — pasuje",
+              "sense": true
             }
           ]
         }
@@ -201,12 +261,23 @@
               "text": "Jasne, daję znać. Na razie!",
               "kind": "aspect",
               "why": "daję znać — «даю знать (сейчас)»; обещание — dam znać"
+            },
+            {
+              "text": "Jasne, dam wiedzieć. Na razie!",
+              "kind": "calque",
+              "why": "«дам знать» — dam znać",
+              "sense": true
+            },
+            {
+              "text": "Jasne, dam znać. Szczęśliwie!",
+              "kind": "calque",
+              "why": "szczęśliwie — «счастливым образом»; прощание «счастливо!» — na razie / trzymaj się",
+              "sense": true
             }
           ]
         }
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "communication-02",
@@ -256,6 +327,18 @@
               "rules": [
                 "neg_genitive"
               ]
+            },
+            {
+              "text": "Nie mam pojęcia. Już nie obcujemy.",
+              "kind": "false-friend",
+              "why": "obcować — книжное «общаться» (с природой, искусством); «мы не общаемся» — nie mamy kontaktu",
+              "sense": true
+            },
+            {
+              "text": "Nie mam pojęcia. Zgubiliśmy kontakt.",
+              "kind": "calque",
+              "why": "zgubić — потерять (вещь); потерять связь — stracić kontakt",
+              "sense": true
             }
           ]
         }
@@ -294,6 +377,18 @@
               "text": "Serio? Kto pani o tym powiedział?",
               "kind": "register",
               "why": "с подругой на «ты» — ci, а не pani"
+            },
+            {
+              "text": "Serio? Kto ci to rozkazał?",
+              "kind": "false-friend",
+              "why": "rozkazać — приказать; рассказать — powiedzieć / opowiedzieć",
+              "sense": true
+            },
+            {
+              "text": "Serio? Kto ci to skazał?",
+              "kind": "false-friend",
+              "why": "skazać — осудить (в суде); сказать — powiedzieć",
+              "sense": true
             }
           ]
         }
@@ -330,6 +425,18 @@
               "text": "Jak będziesz z nią rozmawiać, pozdrów go od siebie.",
               "kind": "pragmatics",
               "why": "od siebie — «от себя (от Оли)»; привет от тебя — ode mnie"
+            },
+            {
+              "text": "Jak będziesz z nią rozmawiać, przekaż mu przywitanie ode mnie.",
+              "kind": "calque",
+              "why": "przywitanie — приветствие при встрече; «передай привет» — pozdrów / przekaż pozdrowienia",
+              "sense": true
+            },
+            {
+              "text": "Jak będziesz z nią mówić, pozdrów go ode mnie.",
+              "kind": "calque",
+              "why": "«говорить с кем-то» — rozmawiać z; mówić — говорить вообще",
+              "sense": true
             }
           ]
         }
@@ -358,6 +465,18 @@
               "text": "Jasne, przekażę. A co z tobą słychać?",
               "kind": "calque",
               "why": "«что с тобой» — co z tobą (что случилось?); «как дела» — co u ciebie słychać"
+            },
+            {
+              "text": "Jasne, przekażę. A jak twoje dzieła?",
+              "kind": "false-friend",
+              "why": "dzieło — произведение (искусства); «как дела?» — co słychać?",
+              "sense": true
+            },
+            {
+              "text": "Jasne, przekażę. A co u ciebie świeżego?",
+              "kind": "calque",
+              "why": "świeży — о продуктах; «что нового?» — co słychać? / co nowego?",
+              "sense": true
             }
           ]
         }
@@ -389,6 +508,18 @@
               "text": "Wszystko po staremu, mam dużo w głowie w pracy.",
               "kind": "prep",
               "why": "устойчиво: mieć dużo na głowie"
+            },
+            {
+              "text": "Wszystko po starym, mam dużo na głowie w pracy.",
+              "kind": "calque",
+              "why": "po starym — «после старого»; по-старому — po staremu",
+              "sense": true
+            },
+            {
+              "text": "Wszystko po staremu, pracy mam po gardło.",
+              "kind": "calque",
+              "why": "«по горло» — po uszy",
+              "sense": true
             }
           ]
         }
@@ -425,12 +556,23 @@
               "text": "Bardzo chętnie, odezwę się na piątek.",
               "kind": "prep",
               "why": "«в пятницу» — w piątek"
+            },
+            {
+              "text": "Bardzo chętnie, objawię się w piątek.",
+              "kind": "false-friend",
+              "why": "objawić się — явиться (о чуде, святом); «объявлюсь» — odezwę się",
+              "sense": true
+            },
+            {
+              "text": "Bardzo chętnie, wyjdę na związek w piątek.",
+              "kind": "calque",
+              "why": "związek — союз, отношения; «выйду на связь» — odezwę się",
+              "sense": true
             }
           ]
         }
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "communication-03",
@@ -486,6 +628,18 @@
               "rules": [
                 "location_loc"
               ]
+            },
+            {
+              "text": "Ja ciebie też słabo słucham! Jestem w tunelu.",
+              "kind": "false-friend",
+              "why": "słuchać — слушать; слышать — słyszeć",
+              "sense": true
+            },
+            {
+              "text": "Ja ciebie też! Jestem w tunelu, związek zły.",
+              "kind": "false-friend",
+              "why": "związek — отношения, союз; плохая связь — słaby zasięg",
+              "sense": true
             }
           ]
         }
@@ -524,6 +678,18 @@
               "text": "Nie mogę teraz rozmawiać przez telefon. Oddzwaniam później.",
               "kind": "aspect",
               "why": "обещание — совершенный вид: oddzwonię"
+            },
+            {
+              "text": "Teraz jest mi niewygodnie rozmawiać przez telefon. Oddzwonię później.",
+              "kind": "calque",
+              "why": "niewygodnie — физически неудобно (тесно, жёстко); «неудобно говорить» — nie mogę teraz rozmawiać",
+              "sense": true
+            },
+            {
+              "text": "Teraz mi nie z ręki rozmawiać przez telefon. Oddzwonię później.",
+              "kind": "calque",
+              "why": "«не с руки» по-польски не говорят — nie mogę teraz rozmawiać",
+              "sense": true
             }
           ]
         }
@@ -563,6 +729,18 @@
               "rules": [
                 "prep_place_instr"
               ]
+            },
+            {
+              "text": "Jasne, wieczorem będę na łączności.",
+              "kind": "calque",
+              "why": "łączność — связь как техника (радиосвязь); «на связи» — pod telefonem",
+              "sense": true
+            },
+            {
+              "text": "Jasne, wieczorem będę przy trąbce.",
+              "kind": "false-friend",
+              "why": "trąbka — труба (инструмент), хобот; телефонная трубка — słuchawka",
+              "sense": true
             }
           ]
         }
@@ -603,12 +781,23 @@
               "text": "Dobrze, zapiszę go. Do widzenia!",
               "kind": "register",
               "why": "с другом прощаются na razie / cześć; do widzenia — официально"
+            },
+            {
+              "text": "Dobrze, nagram go. Na razie!",
+              "kind": "calque",
+              "why": "nagrać — записать на диктофон или видео; записать номер — zapisać",
+              "sense": true
+            },
+            {
+              "text": "Dobrze, zapiszę go do siebie. Na razie!",
+              "kind": "calque",
+              "why": "«запишу себе» — zapiszę go sobie; do siebie — «к себе»",
+              "sense": true
             }
           ]
         }
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "communication-04",
@@ -664,6 +853,18 @@
               "text": "Naprawdę? Przecież nikt nie miał z nim związku od lat!",
               "kind": "false-friend",
               "why": "związek — отношения, союз; связь между людьми — kontakt"
+            },
+            {
+              "text": "Naprawdę? Przecież nikt z nim nie obcował od lat!",
+              "kind": "false-friend",
+              "why": "obcować — книжное «общаться» (с природой, искусством); связь с человеком — kontakt",
+              "sense": true
+            },
+            {
+              "text": "Prawda? Przecież nikt nie miał z nim kontaktu od lat!",
+              "kind": "false-friend",
+              "why": "Prawda? — «не так ли?»; удивление «правда?» — naprawdę? / serio?",
+              "sense": true
             }
           ]
         }
@@ -703,6 +904,18 @@
               "text": "Niech pani napisze do niego, że ja też przyjdę.",
               "kind": "register",
               "why": "с подругой — на «ты»"
+            },
+            {
+              "text": "Napisz do niego, co ja też przyjdę.",
+              "kind": "calque",
+              "why": "co — «что» в вопросе; союз «что» — że",
+              "sense": true
+            },
+            {
+              "text": "Napisz do niego pismo, że ja też przyjdę.",
+              "kind": "false-friend",
+              "why": "pismo — официальное письмо, документ; сообщение — wiadomość",
+              "sense": true
             }
           ],
           "accept": [
@@ -748,6 +961,18 @@
               "rules": [
                 "prep_o_loc"
               ]
+            },
+            {
+              "text": "Super. A skazałaś o tym Ewie?",
+              "kind": "false-friend",
+              "why": "skazać — осудить (в суде); сказать — powiedzieć",
+              "sense": true
+            },
+            {
+              "text": "Super. A doniosłaś o tym Ewie?",
+              "kind": "false-friend",
+              "why": "donieść — донести (сообщить властям); сказать подруге — powiedzieć",
+              "sense": true
             }
           ]
         }
@@ -785,6 +1010,18 @@
               "text": "Typowa Ewa! To napiszę do ciebie wczoraj, dobrze?",
               "kind": "pragmatics",
               "why": "договариваются на будущее: jutro, а не wczoraj"
+            },
+            {
+              "text": "Typowa Ewa! To napiszę do ciebie jutro, idzie?",
+              "kind": "calque",
+              "why": "«идёт?» (договорились?) — pasuje? / dobrze?; idzie — «идёт пешком»",
+              "sense": true
+            },
+            {
+              "text": "Typiczna Ewa! To napiszę do ciebie jutro, dobrze?",
+              "kind": "calque",
+              "why": "«типичная» — typowa; typiczna — такого слова нет",
+              "sense": true
             }
           ]
         },
@@ -800,8 +1037,7 @@
           "contacts-011"
         ]
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "communication-05",
@@ -854,6 +1090,18 @@
               "text": "Basiu, uwielbiam plotkować o sąsiadach.",
               "kind": "pragmatics",
               "why": "ты мягко отказываешься, а не поддерживаешь"
+            },
+            {
+              "text": "Basiu, nie kocham plotkować o sąsiadach.",
+              "kind": "calque",
+              "why": "kochać — любить (человека); «не люблю (делать что-то)» — nie lubię",
+              "sense": true
+            },
+            {
+              "text": "Basiu, nie lubię przemywać kości sąsiadom.",
+              "kind": "calque",
+              "why": "«перемывать косточки» по-польски не говорят — plotkować / obgadywać",
+              "sense": true
             }
           ]
         }
@@ -894,6 +1142,18 @@
               "text": "Dobrze, mówić prosto z mostu.",
               "kind": "agreement",
               "why": "это просьба к ней — повелительное наклонение: mów"
+            },
+            {
+              "text": "Dobrze, mów w czoło.",
+              "kind": "calque",
+              "why": "«в лоб» (прямо) — prosto z mostu / wprost",
+              "sense": true
+            },
+            {
+              "text": "Dobrze, mów prawdę-matkę.",
+              "kind": "calque",
+              "why": "«правду-матку» по-польски нет — mów prosto z mostu",
+              "sense": true
             }
           ]
         }
@@ -927,6 +1187,18 @@
               "text": "Nie owiń w bawełnę!",
               "kind": "aspect",
               "why": "в отрицательном повелении — несовершенный вид: nie owijaj"
+            },
+            {
+              "text": "Nie chodź wokół i około!",
+              "kind": "calque",
+              "why": "«ходить вокруг да около» — owijać w bawełnę; około — «примерно»",
+              "sense": true
+            },
+            {
+              "text": "Nie ciągnij kota za ogon!",
+              "kind": "calque",
+              "why": "«не тяни кота за хвост» по-польски не говорят — nie owijaj w bawełnę / nie przeciągaj",
+              "sense": true
             }
           ]
         }
@@ -964,6 +1236,18 @@
               "text": "O! No to niech pani opowiada wszystko!",
               "kind": "register",
               "why": "с подругой на «ты» — opowiadaj, а не niech pani opowiada"
+            },
+            {
+              "text": "O! No to rozkazuj wszystko!",
+              "kind": "false-friend",
+              "why": "rozkazywać — приказывать; рассказывать — opowiadać",
+              "sense": true
+            },
+            {
+              "text": "O! No to opowiadaj wszystko, nikomu nie skażę!",
+              "kind": "false-friend",
+              "why": "skazać — осудить (в суде); «не скажу» — nie powiem",
+              "sense": true
             }
           ]
         },
@@ -971,7 +1255,6 @@
           "talking-001"
         ]
       }
-    ],
-    "verified": false
+    ]
   }
 ]

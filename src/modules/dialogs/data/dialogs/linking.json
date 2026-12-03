@@ -50,6 +50,18 @@
               "text": "Tak, ale w ostatniej chwili odwoływali pociąg.",
               "kind": "aspect",
               "why": "разовое событие — совершенный вид: odwołali"
+            },
+            {
+              "text": "Tak, ale w ostatniej chwili odmienili pociąg.",
+              "kind": "false-friend",
+              "why": "odmienić — изменить, преобразить (и склонять слово); отменить — odwołać",
+              "sense": true
+            },
+            {
+              "text": "Tak, ale w ostatniej chwili odwołali pojazd.",
+              "kind": "false-friend",
+              "why": "pojazd — транспортное средство; поезд — pociąg",
+              "sense": true
             }
           ]
         }
@@ -83,6 +95,18 @@
               "text": "Od razu kupiliśmy bilety na pociąg.",
               "kind": "pragmatics",
               "why": "поезд как раз отменили — нужен другой транспорт"
+            },
+            {
+              "text": "Z razu kupiliśmy bilety na autobus.",
+              "kind": "calque",
+              "why": "«сразу» — od razu; z razu — нет такого",
+              "sense": true
+            },
+            {
+              "text": "Od razu kupiliśmy bilety na autobus — w kasie na dworze.",
+              "kind": "false-friend",
+              "why": "na dworze — на улице; на вокзале — na dworcu",
+              "sense": true
             }
           ]
         }
@@ -123,6 +147,18 @@
               "text": "Tak. Na raz nie oddali pieniędzy, przelew będzie dopiero jutro.",
               "kind": "false-friend",
               "why": "«пока» — na razie; na raz — «за один раз»"
+            },
+            {
+              "text": "Tak. Na razie nie wrócili pieniędzy, przelew będzie dopiero jutro.",
+              "kind": "false-friend",
+              "why": "wrócić — вернуться (самому); вернуть деньги — oddać / zwrócić",
+              "sense": true
+            },
+            {
+              "text": "Tak. Na razie nie oddali pieniędzy, przekład będzie dopiero jutro.",
+              "kind": "false-friend",
+              "why": "przekład — перевод книги; денежный перевод — przelew",
+              "sense": true
             }
           ]
         }
@@ -160,6 +196,18 @@
               "text": "W końcu dojechaliśmy, ale bardzo wcześnie.",
               "kind": "pragmatics",
               "why": "«но» после «в конце концов» — значит, поздно"
+            },
+            {
+              "text": "W końcu końców dojechaliśmy, ale bardzo późno.",
+              "kind": "calque",
+              "why": "«в конце концов» — w końcu (или koniec końców)",
+              "sense": true
+            },
+            {
+              "text": "W końcu dobraliśmy się, ale bardzo późno.",
+              "kind": "false-friend",
+              "why": "dobrać się (do czegoś) — добраться до чего-то тайком, приставать; доехать — dojechać",
+              "sense": true
             }
           ]
         }
@@ -202,6 +250,18 @@
               "text": "Sprawdzam wszystko w realnym czasie w aplikacji.",
               "kind": "calque",
               "why": "«в реальном времени» — na bieżąco (или w czasie rzeczywistym)"
+            },
+            {
+              "text": "Sprawdzam wszystko na bieżąco w przyłożeniu.",
+              "kind": "false-friend",
+              "why": "przyłożenie — прикладывание (силы); приложение в телефоне — aplikacja",
+              "sense": true
+            },
+            {
+              "text": "Sprawdzam wszystko na bieżąco w załączniku.",
+              "kind": "false-friend",
+              "why": "załącznik — приложение к письму; приложение в телефоне — aplikacja",
+              "sense": true
             }
           ]
         },
@@ -209,8 +269,7 @@
           "sequence-009"
         ]
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "linking-02",
@@ -260,6 +319,18 @@
               "text": "Dobrze, mimo że nie będzie za drogo.",
               "kind": "pragmatics",
               "why": "mimo że — «хотя»: это уступка, а нужно условие"
+            },
+            {
+              "text": "Dobrze, z warunkiem, że nie będzie za drogo.",
+              "kind": "calque",
+              "why": "«с условием / при условии» — pod warunkiem",
+              "sense": true
+            },
+            {
+              "text": "Dobrze, pod warunkiem, że będzie nam po kieszeni.",
+              "kind": "calque",
+              "why": "«по карману» — na naszą kieszeń",
+              "sense": true
             }
           ]
         }
@@ -297,6 +368,18 @@
               "text": "Na dodatek możemy brać rowery.",
               "kind": "aspect",
               "why": "разовое действие — wziąć"
+            },
+            {
+              "text": "Na przydatek możemy wziąć rowery.",
+              "kind": "calque",
+              "why": "przydatek — придаток; «в придачу» — na dodatek",
+              "sense": true
+            },
+            {
+              "text": "Z wierzchu możemy wziąć rowery.",
+              "kind": "calque",
+              "why": "z wierzchu — сверху (на поверхности); «сверху ещё» (вдобавок) — na dodatek",
+              "sense": true
             }
           ],
           "accept": [
@@ -345,6 +428,18 @@
               "rules": [
                 "time_w_loc"
               ]
+            },
+            {
+              "text": "W łączności z tym możemy pojechać w góry we wrześniu.",
+              "kind": "calque",
+              "why": "łączność — связь (техническая); «в связи с этим» — w związku z tym",
+              "sense": true
+            },
+            {
+              "text": "W związku z tym możemy zjechać w góry we wrześniu.",
+              "kind": "false-friend",
+              "why": "zjechać — съехать (вниз); съездить — pojechać",
+              "sense": true
             }
           ]
         }
@@ -382,12 +477,23 @@
               "text": "Super, a ja sprawdzi pociągi.",
               "kind": "agreement",
               "why": "я проверю — sprawdzę; sprawdzi — «он проверит»"
+            },
+            {
+              "text": "Super, a ja sprawdzę grafik pociągów.",
+              "kind": "false-friend",
+              "why": "grafik — график смен на работе; расписание поездов — rozkład jazdy",
+              "sense": true
+            },
+            {
+              "text": "Super, a ja sprawdzę rozpisanie pociągów.",
+              "kind": "calque",
+              "why": "«расписание» — rozkład jazdy; rozpisanie — «расписывание»",
+              "sense": true
             }
           ]
         }
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "linking-03",
@@ -437,6 +543,18 @@
               "text": "Tak, o ile wiem, to był awaria w piwnicy.",
               "kind": "agreement",
               "why": "awaria — женский род: to była awaria"
+            },
+            {
+              "text": "Tak, o ile wiem, to była awaria w podwalu.",
+              "kind": "false-friend",
+              "why": "podwale — пространство у городской стены (улица Podwale); подвал — piwnica",
+              "sense": true
+            },
+            {
+              "text": "Tak, o ile wiem, to był wypadek w piwnicy.",
+              "kind": "false-friend",
+              "why": "wypadek — несчастный случай, ДТП; техническая авария — awaria",
+              "sense": true
             }
           ]
         }
@@ -477,6 +595,18 @@
               "text": "Tym bardziej trzeba dzwonić do administracji.",
               "kind": "aspect",
               "why": "один конкретный звонок — zadzwonić"
+            },
+            {
+              "text": "Tym bardziej trzeba zadzwonić do kompanii zarządzającej.",
+              "kind": "false-friend",
+              "why": "kompania — рота, компания друзей; управляющая компания — administracja / zarządca",
+              "sense": true
+            },
+            {
+              "text": "Tym bardziej trzeba pozwolić do administracji.",
+              "kind": "false-friend",
+              "why": "pozwolić — позволить; позвонить — zadzwonić",
+              "sense": true
             }
           ]
         }
@@ -516,6 +646,18 @@
               "rules": [
                 "direct_object_acc"
               ]
+            },
+            {
+              "text": "To na wszelki wypadek kupię czopki.",
+              "kind": "false-friend",
+              "why": "czopki — свечи (лекарство); свечи для света — świeczki",
+              "sense": true
+            },
+            {
+              "text": "To na wypadek czego kupię świeczki.",
+              "kind": "calque",
+              "why": "«на случай чего» — na wszelki wypadek / w razie czego",
+              "sense": true
             }
           ]
         }
@@ -552,6 +694,18 @@
               "text": "Dziękuję, pan też niech da znać w razie problemów.",
               "kind": "register",
               "why": "с соседом Бартеком на «ты»"
+            },
+            {
+              "text": "Dzięki, ty też daj znać, jeśli co.",
+              "kind": "calque",
+              "why": "«если что» — w razie czego",
+              "sense": true
+            },
+            {
+              "text": "Dzięki, ty też się obracaj w razie problemów.",
+              "kind": "false-friend",
+              "why": "obracać się — вращаться, поворачиваться; «обращайся» — daj znać / zwróć się do mnie",
+              "sense": true
             }
           ]
         },
@@ -559,7 +713,6 @@
           "contacts-005"
         ]
       }
-    ],
-    "verified": false
+    ]
   }
 ]

@@ -51,13 +51,27 @@ export const acceptedOf = (d: Dialog, lineIdx: number): string[] => {
   return [l.text, ...(l.gap?.accept ?? [])];
 };
 
+/** Сколько ловушек показывать в «Выборе»: вместе с верной репликой — 4 варианта. */
+export const SHOWN_TRAPS = 3;
+
+/**
+ * Ловушки для «Выбора»: SHOWN_TRAPS штук, хотя бы одна на форму и одна смысловая (если такие есть),
+ * остальные — случайно из оставшихся. Так варианты сбалансированы и меняются от прохождения к прохождению.
+ */
+export function pickTraps<T extends { sense?: true }>(traps: T[], rng: Rng = Math.random): T[] {
+  if (traps.length <= SHOWN_TRAPS) return traps;
+  const [form, sense] = [traps.filter((t) => !t.sense), traps.filter((t) => t.sense)].map((g) => shuffle(g, rng));
+  const picked = [form.shift(), sense.shift()].filter((t): t is T => t !== undefined);
+  return [...picked, ...shuffle([...form, ...sense], rng)].slice(0, SHOWN_TRAPS);
+}
+
 export function buildGapExercises(d: Dialog, mode: DialogMode = 'choose-line', rng: Rng = Math.random): GapExercise[] {
   const run = Date.now().toString(36);
   return gapLines(d).map((i) => {
     const line = d.lines[i];
     const options: GapOption[] = [
       { text: line.text, correct: true },
-      ...line.gap!.traps.map((t) => ({ text: t.text, correct: false, kind: t.kind, why: t.why, rules: t.rules })),
+      ...pickTraps(line.gap!.traps, rng).map((t) => ({ text: t.text, correct: false, kind: t.kind, why: t.why, rules: t.rules })),
     ];
     return { key: `${d.id}#${i}#${mode}#${run}`, dialogId: d.id, mode, lineIdx: i, options: shuffle(options, rng) };
   });

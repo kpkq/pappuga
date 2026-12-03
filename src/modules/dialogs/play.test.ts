@@ -46,6 +46,16 @@ describe('buildGapExercises', () => {
       expect(e.options.find((o) => o.correct)!.text).toBe(d.lines[e.lineIdx].text);
     }
   });
+  it('shows 3 of 5 traps: at least one form trap and one sense trap', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      for (const e of buildGapExercises(d, 'choose-line', seeded(seed))) {
+        const traps = d.lines[e.lineIdx].gap!.traps;
+        const shown = e.options.filter((o) => !o.correct).map((o) => traps.find((t) => t.text === o.text)!);
+        expect(shown.some((t) => t.sense)).toBe(true);
+        expect(shown.some((t) => !t.sense)).toBe(true);
+      }
+    }
+  });
 });
 
 describe('gradeGap', () => {
@@ -60,7 +70,9 @@ describe('gradeGap', () => {
     expect(a.tags.some((t) => t.startsWith('trap:'))).toBe(false);
   });
   it('wrong answer: trap kind in givenCategory and tags, rules as rel-rule', () => {
-    const wrong = ex.options.find((o) => !o.correct && o.rules)!;
+    // ловушки показываются выборочно — берём ловушку с правилом прямо из данных
+    const t = d.lines[ex.lineIdx].gap!.traps.find((x) => x.rules)!;
+    const wrong = { text: t.text, correct: false, kind: t.kind, why: t.why, rules: t.rules };
     const a = gradeGap(d, ex, wrong);
     expect(a.correct).toBe(false);
     expect(a.givenCategory).toBe(wrong.kind);

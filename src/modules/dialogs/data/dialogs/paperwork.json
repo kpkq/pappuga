@@ -44,6 +44,18 @@
               "text": "Mam umówioną wizytę o karcie pobytu.",
               "kind": "prep",
               "why": "«по поводу чего» — w sprawie + родительный"
+            },
+            {
+              "text": "Mam zapis w sprawie karty pobytu.",
+              "kind": "false-friend",
+              "why": "zapis — запись в документе, завещательный отказ; запись на приём — umówiona wizyta",
+              "sense": true
+            },
+            {
+              "text": "Mam umówioną wizytę po powodzie karty pobytu.",
+              "kind": "false-friend",
+              "why": "powódź — наводнение; «по поводу» — w sprawie",
+              "sense": true
             }
           ]
         }
@@ -77,6 +89,18 @@
               "text": "Dziękuję bardzo. Tu jest wszystko.",
               "kind": "pragmatics",
               "why": "отдавая документы, говорят proszę, а не «спасибо»"
+            },
+            {
+              "text": "Nie ma za co. Tu jest wszystko.",
+              "kind": "pragmatics",
+              "why": "nie ma za co — ответ на «спасибо»; когда протягиваешь — proszę",
+              "sense": true
+            },
+            {
+              "text": "Proszę bardzo. Tu jest wszystko, o co prosiliście.",
+              "kind": "register",
+              "why": "prosiliście — «вы» многим; чиновнице — o co Pani prosiła",
+              "sense": true
             }
           ]
         }
@@ -108,6 +132,18 @@
               "text": "Niestety brakuje jednego dokumentu – umowy na pracę.",
               "kind": "prep",
               "why": "трудовой договор — umowa o pracę"
+            },
+            {
+              "text": "Niestety nie starcza jednego dokumentu – umowy o pracę.",
+              "kind": "false-friend",
+              "why": "starczać — хватать по количеству (денег, времени); недостаёт документа — brakuje",
+              "sense": true
+            },
+            {
+              "text": "Ku żalowi brakuje jednego dokumentu – umowy o pracę.",
+              "kind": "calque",
+              "why": "«к сожалению» — niestety; ku żalowi — нет такого",
+              "sense": true
             }
           ]
         }
@@ -139,6 +175,18 @@
               "text": "Rozumiem. Do kiedy mogę ją dostarczać?",
               "kind": "aspect",
               "why": "dostarczać — «доставлять (регулярно)»; один раз донести — dostarczyć"
+            },
+            {
+              "text": "Rozumiem. Do jakiej liczby mogę ją dostarczyć?",
+              "kind": "false-friend",
+              "why": "liczba — число (количество); «до какого числа» — do kiedy",
+              "sense": true
+            },
+            {
+              "text": "Rozumiem. Do kiedy mogę ją donieść?",
+              "kind": "false-friend",
+              "why": "donieść — донести (сообщить властям), поднести остаток; донести документ — dostarczyć",
+              "sense": true
             }
           ]
         }
@@ -176,6 +224,18 @@
               "text": "A czy możesz wysłać ją pocztą?",
               "kind": "register",
               "why": "с чиновницей на «Вы», и спрашиваешь, можешь ли ты сам: czy mogę"
+            },
+            {
+              "text": "A czy mogę wysłać ją po poczcie?",
+              "kind": "calque",
+              "why": "«по почте» — pocztą",
+              "sense": true
+            },
+            {
+              "text": "A czy mogę ją odprawić pocztą?",
+              "kind": "false-friend",
+              "why": "odprawić — отпустить, прогнать, отслужить (мессу); отправить — wysłać",
+              "sense": true
             }
           ]
         }
@@ -209,12 +269,23 @@
               "rules": [
                 "prep_acc"
               ]
+            },
+            {
+              "text": "Świetnie, dziękuję Wam za pomoc. Do widzenia.",
+              "kind": "register",
+              "why": "Wam — «вам» многим людям; одной чиновнице — dziękuję (Pani)",
+              "sense": true
+            },
+            {
+              "text": "Świetnie, dziękuję za pomoc. Wszystkiego najlepszego!",
+              "kind": "pragmatics",
+              "why": "Wszystkiego najlepszego! — поздравление (с днём рождения); на прощание — Do widzenia",
+              "sense": true
             }
           ]
         }
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "paperwork-02",
@@ -264,6 +335,18 @@
               "text": "Chyba ukradli mi kartę i chcę ją zablokowywać.",
               "kind": "aspect",
               "why": "нужен разовый результат — совершенный вид: zablokować"
+            },
+            {
+              "text": "Każe się, ukradli mi kartę i chcę ją zablokować.",
+              "kind": "false-friend",
+              "why": "kazać — велеть; «кажется» — chyba / wydaje mi się",
+              "sense": true
+            },
+            {
+              "text": "Chyba ukradli mi kartkę i chcę ją zablokować.",
+              "kind": "false-friend",
+              "why": "kartka — листок бумаги, открытка; банковская карточка — karta",
+              "sense": true
             }
           ]
         }
@@ -299,6 +382,18 @@
               "text": "Dziękuję, oto paszport.",
               "kind": "pragmatics",
               "why": "отдавая документ, говорят proszę, а не «спасибо»"
+            },
+            {
+              "text": "Proszę, oto świadectwo osobowości.",
+              "kind": "calque",
+              "why": "osobowość — личность (характер); удостоверение личности — dowód osobisty",
+              "sense": true
+            },
+            {
+              "text": "Proszę, oto paszport — sprawdźcie.",
+              "kind": "register",
+              "why": "sprawdźcie — «вы» многим; консультантке — proszę sprawdzić",
+              "sense": true
             }
           ]
         }
@@ -327,6 +422,18 @@
               "rules": [
                 "direct_object_acc"
               ]
+            },
+            {
+              "text": "Karta jest już zablokowana. Zakazać nową?",
+              "kind": "false-friend",
+              "why": "zakazać — запретить; заказать — zamówić",
+              "sense": true
+            },
+            {
+              "text": "Karta jest już zablokowana. Zarezerwować nową?",
+              "kind": "calque",
+              "why": "zarezerwować — забронировать (столик, номер); заказать карту — zamówić",
+              "sense": true
             }
           ]
         }
@@ -352,6 +459,18 @@
               "text": "Tak, daj. Ile to kosztuje?",
               "kind": "register",
               "why": "«daj» — на «ты» и резко; в банке — poproszę"
+            },
+            {
+              "text": "Tak, zakażę. Ile to kosztuje?",
+              "kind": "false-friend",
+              "why": "zakazać — запретить; закажу — zamówię / poproszę",
+              "sense": true
+            },
+            {
+              "text": "Tak, poproszę. W ile mi się to obejdzie?",
+              "kind": "false-friend",
+              "why": "obejść się — обойтись без чего-то; «во сколько обойдётся» — ile to kosztuje",
+              "sense": true
             }
           ]
         }
@@ -388,6 +507,18 @@
               "text": "A jak do tego czasu wpłacę pieniądze?",
               "kind": "pragmatics",
               "why": "wpłacić — «внести (на счёт)», а снять — wypłacić"
+            },
+            {
+              "text": "A jak do tych por wypłacę pieniądze?",
+              "kind": "calque",
+              "why": "do tej pory — «до сих пор»; «до тех пор» — do tego czasu",
+              "sense": true
+            },
+            {
+              "text": "A jak do tego czasu wypłacę naliczone pieniądze?",
+              "kind": "false-friend",
+              "why": "naliczony — начисленный (проценты, сбор); наличные — gotówka",
+              "sense": true
             }
           ]
         }
@@ -428,12 +559,23 @@
               "text": "Świetnie, dzięki za pomoc, kochana.",
               "kind": "register",
               "why": "с консультанткой на «Вы» — без «dzięki» и «kochana»"
+            },
+            {
+              "text": "Świetnie, bardzo dziękuję za pomoc, Pani jest bardzo lubieżna.",
+              "kind": "false-friend",
+              "why": "lubieżny — похотливый; любезный — uprzejmy",
+              "sense": true
+            },
+            {
+              "text": "Świetnie, bardzo dziękuję za podporę.",
+              "kind": "false-friend",
+              "why": "podpora — опора, подпорка; помощь — pomoc",
+              "sense": true
             }
           ]
         }
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "paperwork-03",
@@ -483,6 +625,18 @@
               "text": "Cześć, chcę złożyć wniosek o wizę.",
               "kind": "register",
               "why": "в учреждении — Dzień dobry, а не «cześć»"
+            },
+            {
+              "text": "Dzień dobry, chcę złożyć oświadczenie o wizę.",
+              "kind": "false-friend",
+              "why": "oświadczenie — заявление-декларация (утверждаю, что…); заявление-просьба — wniosek",
+              "sense": true
+            },
+            {
+              "text": "Witajcie, chcę złożyć wniosek o wizę.",
+              "kind": "register",
+              "why": "Witajcie — «привет всем»; к чиновнику — Dzień dobry",
+              "sense": true
             }
           ]
         }
@@ -525,6 +679,18 @@
               "text": "Już mam. Czy mogę zapełnić wniosek długopisem?",
               "kind": "calque",
               "why": "заполнить бланк — wypełnić; zapełnić — «наполнить»"
+            },
+            {
+              "text": "Już mam. Czy mogę wypełnić wniosek rączką?",
+              "kind": "false-friend",
+              "why": "rączka — ручка (детская, дверная); ручка для письма — długopis",
+              "sense": true
+            },
+            {
+              "text": "Już mam. Czy mogę wypełnić wniosek od ręki?",
+              "kind": "false-friend",
+              "why": "od ręki — сразу, на месте; «от руки» — odręcznie / ręcznie",
+              "sense": true
             }
           ]
         }
@@ -561,6 +727,18 @@
               "text": "Dobrze. A kiedy będzie decyzja, kochana?",
               "kind": "register",
               "why": "к чиновнице — без фамильярности"
+            },
+            {
+              "text": "Dobrze. A kiedy przyjmą decyzję?",
+              "kind": "calque",
+              "why": "przyjąć — принять (гостя, лекарство); принять решение — podjąć decyzję",
+              "sense": true
+            },
+            {
+              "text": "Dobrze. A kiedy będzie wyrok?",
+              "kind": "false-friend",
+              "why": "wyrok — приговор суда; решение по заявлению — decyzja",
+              "sense": true
             }
           ]
         }
@@ -599,6 +777,18 @@
               "text": "A jeśli decyzja była negatywna?",
               "kind": "pragmatics",
               "why": "решения ещё нет — будущее время: będzie"
+            },
+            {
+              "text": "A jeśli decyzja będzie ujemna?",
+              "kind": "false-friend",
+              "why": "ujemny — отрицательный о числе, температуре; отказ — negatywna decyzja",
+              "sense": true
+            },
+            {
+              "text": "A jeśli mi odkażą?",
+              "kind": "false-friend",
+              "why": "odkazić — продезинфицировать; откажут — odmówią",
+              "sense": true
             }
           ]
         }
@@ -638,12 +828,23 @@
               "text": "Dziękuję. Mam nadzieję, że uda się załatwiać sprawę bez problemów.",
               "kind": "aspect",
               "why": "один результат — załatwić"
+            },
+            {
+              "text": "Dziękuję. Mam nadzieję, że uda się załatwić dzieło bez problemów.",
+              "kind": "false-friend",
+              "why": "dzieło — произведение (искусства); дело — sprawa",
+              "sense": true
+            },
+            {
+              "text": "Dziękuję. Mam nadzieję, że uda się załatwić sprawę bez zapinki.",
+              "kind": "false-friend",
+              "why": "zapinka — застёжка, брошь; «без запинки» — bez problemów / gładko",
+              "sense": true
             }
           ]
         }
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "paperwork-04",
@@ -693,6 +894,18 @@
               "text": "Wiem, zameldowałem się jutro na pobyt czasowy.",
               "kind": "pragmatics",
               "why": "«завтра» — будущее: zamelduję się"
+            },
+            {
+              "text": "Wiem, zamelduję się jutro na pobyt chwilowy.",
+              "kind": "calque",
+              "why": "chwilowy — мгновенный, минутный; временная регистрация — pobyt czasowy",
+              "sense": true
+            },
+            {
+              "text": "Wiem, uformuję jutro meldunek czasowy.",
+              "kind": "false-friend",
+              "why": "uformować — сформировать, придать форму; оформить — załatwić / zameldować się",
+              "sense": true
             }
           ]
         }
@@ -732,6 +945,18 @@
               "text": "Tak, szef obiecał, że pociągnie mi umowę.",
               "kind": "calque",
               "why": "продлить — przedłużyć; pociągnąć — потянуть"
+            },
+            {
+              "text": "Tak, naczelnik obiecał, że przedłuży mi umowę.",
+              "kind": "false-friend",
+              "why": "naczelnik — начальник учреждения (почты, тюрьмы); начальник на работе — szef",
+              "sense": true
+            },
+            {
+              "text": "Tak, szef obwieścił, że przedłuży mi umowę.",
+              "kind": "false-friend",
+              "why": "obwieścić — объявить, огласить; обещать — obiecać",
+              "sense": true
             }
           ]
         }
@@ -771,6 +996,18 @@
               "text": "Naprawdę? Zgodnie z przepisami, proszę pani?",
               "kind": "register",
               "why": "с коллегой — на «ты»"
+            },
+            {
+              "text": "Naprawdę? Zgodnie z zakonem?",
+              "kind": "false-friend",
+              "why": "zakon — монашеский орден; закон — prawo / przepisy",
+              "sense": true
+            },
+            {
+              "text": "Prawda? Zgodnie z przepisami?",
+              "kind": "false-friend",
+              "why": "Prawda? — «не так ли?»; удивление «правда?» — naprawdę?",
+              "sense": true
             }
           ]
         }
@@ -811,12 +1048,23 @@
               "text": "Mam. Podaj mi numer konta, zrobię ci przelew za bilety do koncertu.",
               "kind": "prep",
               "why": "билеты на что — bilety na koncert"
+            },
+            {
+              "text": "Mam. Skaż mi numer konta, zrobię ci przelew za bilety na koncert.",
+              "kind": "false-friend",
+              "why": "skazać — осудить (в суде); скажи — podaj / powiedz",
+              "sense": true
+            },
+            {
+              "text": "Mam. Podaj mi numer konta, przetłumaczę ci pieniądze za bilety na koncert.",
+              "kind": "false-friend",
+              "why": "przetłumaczyć — перевести текст; перевести деньги — zrobić przelew",
+              "sense": true
             }
           ]
         }
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "paperwork-05",
@@ -867,6 +1115,18 @@
               "text": "Dzień dobry, chcę odbierać paczkę. Oto awizo.",
               "kind": "aspect",
               "why": "разовое действие — odebrać"
+            },
+            {
+              "text": "Dzień dobry, chcę odebrać paczkę. Oto ogłoszenie.",
+              "kind": "false-friend",
+              "why": "ogłoszenie — объявление; извещение о посылке — awizo",
+              "sense": true
+            },
+            {
+              "text": "Dzień dobry, chcę odebrać pakiet. Oto awizo.",
+              "kind": "false-friend",
+              "why": "pakiet — пакет услуг или акций; посылка — paczka",
+              "sense": true
             }
           ]
         }
@@ -903,6 +1163,18 @@
               "text": "Tak, chcę też nadać ten paczkę do Niemiec.",
               "kind": "agreement",
               "why": "paczka — женский род: tę"
+            },
+            {
+              "text": "Tak, chcę też odprawić tę paczkę do Niemiec.",
+              "kind": "false-friend",
+              "why": "odprawić — отпустить, прогнать, отслужить (мессу); отправить посылку — nadać / wysłać",
+              "sense": true
+            },
+            {
+              "text": "Tak, chcę też nadać tę paczkę do Germanii.",
+              "kind": "false-friend",
+              "why": "Germania — древняя Германия (римская провинция); страна — Niemcy",
+              "sense": true
             }
           ]
         }
@@ -943,6 +1215,18 @@
               "text": "Kartą, bo nie mam małych.",
               "kind": "calque",
               "why": "мелочь — drobne"
+            },
+            {
+              "text": "Kartą, bo nie mam drobiazgów.",
+              "kind": "false-friend",
+              "why": "drobiazg — мелочь в смысле «пустяк, безделушка»; мелочь-деньги — drobne",
+              "sense": true
+            },
+            {
+              "text": "Kartą, bo nie mam reszty.",
+              "kind": "pragmatics",
+              "why": "reszta — сдача (её даёт кассир); у тебя нет мелочи — nie mam drobnych",
+              "sense": true
             }
           ]
         }
@@ -986,11 +1270,22 @@
               "rules": [
                 "direct_object_acc"
               ]
+            },
+            {
+              "text": "Świetnie, to zapłacę rachunek za tok.",
+              "kind": "false-friend",
+              "why": "tok — ход (дела: w toku); электричество — prąd",
+              "sense": true
+            },
+            {
+              "text": "Świetnie, to wypłacę rachunek za prąd.",
+              "kind": "false-friend",
+              "why": "wypłacić — снять деньги, выдать зарплату; оплатить счёт — zapłacić rachunek",
+              "sense": true
             }
           ]
         }
       }
-    ],
-    "verified": false
+    ]
   }
 ]
