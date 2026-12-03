@@ -176,6 +176,35 @@
         "who": "B",
         "text": "Sprawdzam wszystko na bieżąco w aplikacji.",
         "ru": "Я слежу за всем в приложении в реальном времени.",
+        "gap": {
+          "task": "Скажи, что следишь за всем в приложении — по ходу дела.",
+          "accept": [
+            "Wszystko sprawdzam na bieżąco w aplikacji."
+          ],
+          "traps": [
+            {
+              "text": "Sprawdzam wszystko na bieżąco w aplikację.",
+              "kind": "case",
+              "why": "w (где?) — Miejscownik: w aplikacji",
+              "rules": [
+                "location_loc"
+              ]
+            },
+            {
+              "text": "Sprawdzam wszystkiego na bieżąco w aplikacji.",
+              "kind": "case",
+              "why": "sprawdzać что? — Biernik: wszystko",
+              "rules": [
+                "direct_object_acc"
+              ]
+            },
+            {
+              "text": "Sprawdzam wszystko w realnym czasie w aplikacji.",
+              "kind": "calque",
+              "why": "«в реальном времени» — na bieżąco (или w czasie rzeczywistym)"
+            }
+          ]
+        },
         "chunks": [
           "sequence-009"
         ]
@@ -328,7 +357,34 @@
       {
         "who": "B",
         "text": "Super, a ja sprawdzę pociągi.",
-        "ru": "Супер, а я посмотрю поезда."
+        "ru": "Супер, а я посмотрю поезда.",
+        "gap": {
+          "task": "Скажи, что тогда ты посмотришь поезда.",
+          "accept": [
+            "Super, to ja sprawdzę pociągi.",
+            "Świetnie, a ja sprawdzę pociągi."
+          ],
+          "traps": [
+            {
+              "text": "Super, a ja sprawdzę pociągów.",
+              "kind": "case",
+              "why": "sprawdzić что? — Biernik: pociągi",
+              "rules": [
+                "direct_object_acc"
+              ]
+            },
+            {
+              "text": "Super, a ja popatrzę pociągi.",
+              "kind": "calque",
+              "why": "«посмотреть (проверить)» — sprawdzić; popatrzeć — «поглядеть», и то na coś"
+            },
+            {
+              "text": "Super, a ja sprawdzi pociągi.",
+              "kind": "agreement",
+              "why": "я проверю — sprawdzę; sprawdzi — «он проверит»"
+            }
+          ]
+        }
       }
     ],
     "verified": false
@@ -476,6 +532,29 @@
         "who": "B",
         "text": "Dzięki, ty też daj znać w razie problemów.",
         "ru": "Спасибо, ты тоже дай знать, если будут проблемы.",
+        "gap": {
+          "task": "Поблагодари и скажи, чтобы он тоже дал знать, если будут проблемы.",
+          "accept": [
+            "Dzięki, daj znać w razie problemów."
+          ],
+          "traps": [
+            {
+              "text": "Dzięki, ty też daj znać w razie problemy.",
+              "kind": "case",
+              "why": "w razie чего? — Dopełniacz: w razie problemów"
+            },
+            {
+              "text": "Dzięki, ty też daj wiedzieć w razie problemów.",
+              "kind": "calque",
+              "why": "«дай знать» — daj znać"
+            },
+            {
+              "text": "Dziękuję, pan też niech da znać w razie problemów.",
+              "kind": "register",
+              "why": "с соседом Бартеком на «ты»"
+            }
+          ]
+        },
         "chunks": [
           "contacts-005"
         ]

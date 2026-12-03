@@ -59,7 +59,34 @@
       {
         "who": "B",
         "text": "Tak, proszę bardzo.",
-        "ru": "Да, пожалуйста."
+        "ru": "Да, пожалуйста.",
+        "gap": {
+          "task": "Скажи, что чек есть, и протяни его продавщице.",
+          "accept": [
+            "Tak, proszę.",
+            "Tak, mam paragon."
+          ],
+          "traps": [
+            {
+              "text": "Tak, mam paragonu.",
+              "kind": "case",
+              "why": "mieć что? — Biernik: mam paragon",
+              "rules": [
+                "direct_object_acc"
+              ]
+            },
+            {
+              "text": "Tak, masz.",
+              "kind": "register",
+              "why": "с продавщицей на «Вы» — proszę, а не masz («на, держи»)"
+            },
+            {
+              "text": "Nie, proszę bardzo.",
+              "kind": "pragmatics",
+              "why": "чек есть — значит, tak, а не nie"
+            }
+          ]
+        }
       },
       {
         "who": "A",
@@ -92,7 +119,31 @@
       {
         "who": "B",
         "text": "Super, dziękuję.",
-        "ru": "Супер, спасибо."
+        "ru": "Супер, спасибо.",
+        "gap": {
+          "task": "Обрадуйся и поблагодари.",
+          "accept": [
+            "Super, dziękuję bardzo.",
+            "Świetnie, dziękuję."
+          ],
+          "traps": [
+            {
+              "text": "Super, dziękuje.",
+              "kind": "agreement",
+              "why": "я благодарю — dziękuję; dziękuje — «он благодарит»"
+            },
+            {
+              "text": "Super, dzięki ci.",
+              "kind": "register",
+              "why": "dzięki ci — по-дружески; с продавщицей на «Вы» — dziękuję"
+            },
+            {
+              "text": "Super, przepraszam.",
+              "kind": "pragmatics",
+              "why": "извиняться не за что — нужно поблагодарить"
+            }
+          ]
+        }
       },
       {
         "who": "A",
@@ -256,7 +307,34 @@
       {
         "who": "B",
         "text": "Dobrze, mamo.",
-        "ru": "Хорошо, мама."
+        "ru": "Хорошо, мама.",
+        "gap": {
+          "task": "Шутливо согласись, назвав Касю «мамой».",
+          "accept": [
+            "Dobra, mamo.",
+            "Dobrze, mamusiu."
+          ],
+          "traps": [
+            {
+              "text": "Dobrze, mama.",
+              "kind": "case",
+              "why": "в обращении — звательный падеж: mamo",
+              "rules": [
+                "vocative"
+              ]
+            },
+            {
+              "text": "Dobry, mamo.",
+              "kind": "calque",
+              "why": "«хорошо» в значении «ладно» — наречие dobrze; dobry — прилагательное «добрый»"
+            },
+            {
+              "text": "Nie, mamo.",
+              "kind": "pragmatics",
+              "why": "нужно согласиться, а не отказаться"
+            }
+          ]
+        }
       },
       {
         "who": "A",
@@ -289,7 +367,33 @@
       {
         "who": "B",
         "text": "Spokojnie, włożę zimowe buty.",
-        "ru": "Спокойно, надену зимние ботинки."
+        "ru": "Спокойно, надену зимние ботинки.",
+        "gap": {
+          "task": "Успокой её: наденешь зимние ботинки.",
+          "accept": [
+            "Spokojnie, założę zimowe buty."
+          ],
+          "traps": [
+            {
+              "text": "Spokojnie, włożę zimowych butów.",
+              "kind": "case",
+              "why": "włożyć что? — Biernik: zimowe buty",
+              "rules": [
+                "direct_object_acc"
+              ]
+            },
+            {
+              "text": "Spokojnie, ubiorę zimowe buty.",
+              "kind": "calque",
+              "why": "ubrać — одеть кого-то; обувь и одежду на себя — włożyć / założyć"
+            },
+            {
+              "text": "Spokojnie, pójdę w trampkach.",
+              "kind": "pragmatics",
+              "why": "как раз кед Кася и боится — это не успокоит"
+            }
+          ]
+        }
       },
       {
         "who": "A",
@@ -466,7 +570,33 @@
       {
         "who": "B",
         "text": "Trzysta złotych.",
-        "ru": "Триста злотых."
+        "ru": "Триста злотых.",
+        "gap": {
+          "task": "Назови цену: триста злотых.",
+          "accept": [
+            "Kosztuje trzysta złotych."
+          ],
+          "traps": [
+            {
+              "text": "Trzysta złote.",
+              "kind": "case",
+              "why": "после 300 — Dopełniacz мн. ч.: trzysta złotych",
+              "rules": [
+                "numeral_gen"
+              ]
+            },
+            {
+              "text": "Trzysta złotych, ale dla ciebie taniej.",
+              "kind": "register",
+              "why": "с покупателем на «Вы» — не «для тебя»"
+            },
+            {
+              "text": "Rozmiar L.",
+              "kind": "pragmatics",
+              "why": "спросили цену, а не размер"
+            }
+          ]
+        }
       },
       {
         "who": "A",
@@ -660,6 +790,26 @@
         "who": "B",
         "text": "Jasne, zawiążę mu je na podwójny supeł.",
         "ru": "Конечно, завяжу ему на двойной узел.",
+        "gap": {
+          "task": "Пообещай завязать Стасю шнурки на двойной узел.",
+          "traps": [
+            {
+              "text": "Jasne, zawiążę go na podwójny supeł.",
+              "kind": "case",
+              "why": "кому? — ему: mu (Celownik); go — «его» (Biernik), будто завяжешь самого Стася"
+            },
+            {
+              "text": "Jasne, wiążę mu je na podwójny supeł.",
+              "kind": "aspect",
+              "why": "обещание на потом — совершенный вид: zawiążę"
+            },
+            {
+              "text": "Jasne, rozwiążę mu je na podwójny supeł.",
+              "kind": "pragmatics",
+              "why": "rozwiązać — развязать, а просили завязать"
+            }
+          ]
+        },
         "chunks": [
           "dressing-017"
         ]

@@ -178,7 +178,34 @@
       {
         "who": "B",
         "text": "Dziękuję bardzo, do widzenia.",
-        "ru": "Большое спасибо, до свидания."
+        "ru": "Большое спасибо, до свидания.",
+        "gap": {
+          "task": "Поблагодари и попрощайся.",
+          "accept": [
+            "Dziękuję, do widzenia.",
+            "Bardzo dziękuję, do widzenia."
+          ],
+          "traps": [
+            {
+              "text": "Dziękuję bardzo Panią, do widzenia.",
+              "kind": "case",
+              "why": "dziękować komu? — Celownik: dziękuję Pani",
+              "rules": [
+                "verb_dat"
+              ]
+            },
+            {
+              "text": "Dziękuję bardzo, na razie.",
+              "kind": "register",
+              "why": "na razie — по-дружески; на собеседовании — do widzenia"
+            },
+            {
+              "text": "Proszę bardzo, do widzenia.",
+              "kind": "pragmatics",
+              "why": "proszę bardzo — «пожалуйста», а нужно поблагодарить"
+            }
+          ]
+        }
       }
     ],
     "verified": false
@@ -332,7 +359,35 @@
       {
         "who": "B",
         "text": "Dziękuję bardzo!",
-        "ru": "Большое спасибо!"
+        "ru": "Большое спасибо!",
+        "gap": {
+          "task": "Поблагодари начальника.",
+          "accept": [
+            "Bardzo dziękuję!",
+            "Dziękuję bardzo, Panie Marku!",
+            "Dziękuję!"
+          ],
+          "traps": [
+            {
+              "text": "Dziękuję bardzo Pana!",
+              "kind": "case",
+              "why": "dziękować komu? — Celownik: dziękuję Panu",
+              "rules": [
+                "verb_dat"
+              ]
+            },
+            {
+              "text": "Dzięki, stary!",
+              "kind": "register",
+              "why": "с начальником на «Вы» — dziękuję, без «stary»"
+            },
+            {
+              "text": "Przepraszam bardzo!",
+              "kind": "pragmatics",
+              "why": "начальник отпустил — нужно поблагодарить, а не извиниться"
+            }
+          ]
+        }
       }
     ],
     "verified": false
@@ -700,8 +755,34 @@
       },
       {
         "who": "B",
-        "text": "U nas można pracować zdalnie i co roku dostać podwyżkę.",
+        "text": "U nas można pracować zdalnie i co roku dostawać podwyżkę.",
         "ru": "У нас можно работать удалённо и каждый год получать прибавку.",
+        "gap": {
+          "task": "Похвастайся: у вас можно работать удалённо и каждый год получать прибавку.",
+          "accept": [
+            "U nas można pracować zdalnie i co roku dostać podwyżkę."
+          ],
+          "traps": [
+            {
+              "text": "U nas można pracować zdalnie i co rok dostawać podwyżkę.",
+              "kind": "case",
+              "why": "«каждый год» — co roku (Dopełniacz)"
+            },
+            {
+              "text": "U nas można pracować odlegle i co roku dostawać podwyżkę.",
+              "kind": "calque",
+              "why": "работать удалённо — pracować zdalnie; odlegle — «далеко»"
+            },
+            {
+              "text": "U nas można pracować zdalnie i co roku dostawać podwyżka.",
+              "kind": "case",
+              "why": "dostawać что? — Biernik: podwyżkę",
+              "rules": [
+                "direct_object_acc"
+              ]
+            }
+          ]
+        },
         "chunks": [
           "career-009",
           "career-007"

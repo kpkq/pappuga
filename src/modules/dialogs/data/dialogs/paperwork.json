@@ -56,7 +56,30 @@
       {
         "who": "B",
         "text": "Proszę bardzo. Tu jest wszystko.",
-        "ru": "Пожалуйста. Здесь всё."
+        "ru": "Пожалуйста. Здесь всё.",
+        "gap": {
+          "task": "Отдай документы и скажи, что здесь всё.",
+          "accept": [
+            "Proszę. Tu jest wszystko."
+          ],
+          "traps": [
+            {
+              "text": "Proszę bardzo. Tu są wszystko.",
+              "kind": "agreement",
+              "why": "wszystko — ед. ч., ср. р.: tu jest wszystko"
+            },
+            {
+              "text": "Masz. Tu jest wszystko.",
+              "kind": "register",
+              "why": "с чиновницей на «Вы» — proszę, а не masz"
+            },
+            {
+              "text": "Dziękuję bardzo. Tu jest wszystko.",
+              "kind": "pragmatics",
+              "why": "отдавая документы, говорят proszę, а не «спасибо»"
+            }
+          ]
+        }
       },
       {
         "who": "A",
@@ -128,7 +151,34 @@
       {
         "who": "B",
         "text": "A czy mogę wysłać ją pocztą?",
-        "ru": "А можно отправить его почтой?"
+        "ru": "А можно отправить его почтой?",
+        "gap": {
+          "task": "Спроси, можно ли отправить договор почтой.",
+          "accept": [
+            "Czy mogę wysłać ją pocztą?",
+            "A czy mogę ją wysłać pocztą?"
+          ],
+          "traps": [
+            {
+              "text": "A czy mogę wysłać ją pocztę?",
+              "kind": "case",
+              "why": "чем? каким способом — Narzędnik: pocztą",
+              "rules": [
+                "tool_instr"
+              ]
+            },
+            {
+              "text": "A czy mogę wysłać go pocztą?",
+              "kind": "agreement",
+              "why": "umowa — ж. р.: wysłać ją"
+            },
+            {
+              "text": "A czy możesz wysłać ją pocztą?",
+              "kind": "register",
+              "why": "с чиновницей на «Вы», и спрашиваешь, можешь ли ты сам: czy mogę"
+            }
+          ]
+        }
       },
       {
         "who": "A",
@@ -226,7 +276,32 @@
       {
         "who": "B",
         "text": "Proszę, oto paszport.",
-        "ru": "Пожалуйста, вот паспорт."
+        "ru": "Пожалуйста, вот паспорт.",
+        "gap": {
+          "task": "Протяни паспорт: «Пожалуйста, вот паспорт».",
+          "accept": [
+            "Proszę, to mój paszport.",
+            "Proszę bardzo, oto paszport.",
+            "Proszę, oto mój paszport."
+          ],
+          "traps": [
+            {
+              "text": "Proszę, oto paszportu.",
+              "kind": "case",
+              "why": "oto + Mianownik: oto paszport"
+            },
+            {
+              "text": "Masz, oto paszport.",
+              "kind": "register",
+              "why": "с консультанткой на «Вы» — proszę, а не masz"
+            },
+            {
+              "text": "Dziękuję, oto paszport.",
+              "kind": "pragmatics",
+              "why": "отдавая документ, говорят proszę, а не «спасибо»"
+            }
+          ]
+        }
       },
       {
         "who": "A",
@@ -325,7 +400,37 @@
       {
         "who": "B",
         "text": "Świetnie, bardzo dziękuję za pomoc.",
-        "ru": "Отлично, большое спасибо за помощь."
+        "ru": "Отлично, большое спасибо за помощь.",
+        "gap": {
+          "task": "Обрадуйся и поблагодари за помощь.",
+          "accept": [
+            "Świetnie, dziękuję za pomoc.",
+            "Świetnie, dziękuję bardzo za pomoc."
+          ],
+          "traps": [
+            {
+              "text": "Świetnie, bardzo dziękuję za pomocy.",
+              "kind": "case",
+              "why": "dziękować za что? — Biernik: za pomoc",
+              "rules": [
+                "prep_acc"
+              ]
+            },
+            {
+              "text": "Świetnie, bardzo dziękuję dla pomocy.",
+              "kind": "prep",
+              "why": "благодарят za coś, а не dla",
+              "rules": [
+                "prep_acc"
+              ]
+            },
+            {
+              "text": "Świetnie, dzięki za pomoc, kochana.",
+              "kind": "register",
+              "why": "с консультанткой на «Вы» — без «dzięki» и «kochana»"
+            }
+          ]
+        }
       }
     ],
     "verified": false
@@ -393,7 +498,36 @@
       {
         "who": "B",
         "text": "Już mam. Czy mogę wypełnić wniosek długopisem?",
-        "ru": "Уже взял(а). Можно заполнить заявление ручкой?"
+        "ru": "Уже взял(а). Можно заполнить заявление ручкой?",
+        "gap": {
+          "task": "Скажи, что талончик уже есть, и спроси, можно ли заполнить заявление ручкой.",
+          "accept": [
+            "Już mam. Mogę wypełnić wniosek długopisem?"
+          ],
+          "traps": [
+            {
+              "text": "Już mam. Czy mogę wypełnić wniosek długopis?",
+              "kind": "case",
+              "why": "чем? — Narzędnik: długopisem",
+              "rules": [
+                "tool_instr"
+              ]
+            },
+            {
+              "text": "Już mam. Czy mogę wypełnić wniosek z długopisem?",
+              "kind": "prep",
+              "why": "инструмент — Narzędnik без z: długopisem",
+              "rules": [
+                "tool_instr"
+              ]
+            },
+            {
+              "text": "Już mam. Czy mogę zapełnić wniosek długopisem?",
+              "kind": "calque",
+              "why": "заполнить бланк — wypełnić; zapełnić — «наполнить»"
+            }
+          ]
+        }
       },
       {
         "who": "A",
@@ -443,7 +577,31 @@
       {
         "who": "B",
         "text": "A jeśli decyzja będzie negatywna?",
-        "ru": "А если решение будет отрицательным?"
+        "ru": "А если решение будет отрицательным?",
+        "gap": {
+          "task": "Спроси, что будет, если решение будет отрицательным.",
+          "accept": [
+            "A jeżeli decyzja będzie negatywna?",
+            "A co, jeśli decyzja będzie negatywna?"
+          ],
+          "traps": [
+            {
+              "text": "A jeśli decyzja będzie negatywny?",
+              "kind": "agreement",
+              "why": "decyzja — ж. р.: negatywna"
+            },
+            {
+              "text": "A jeśli decyzja będzie negatywną?",
+              "kind": "case",
+              "why": "после być прилагательное — в Mianowniku: negatywna"
+            },
+            {
+              "text": "A jeśli decyzja była negatywna?",
+              "kind": "pragmatics",
+              "why": "решения ещё нет — будущее время: będzie"
+            }
+          ]
+        }
       },
       {
         "who": "A",

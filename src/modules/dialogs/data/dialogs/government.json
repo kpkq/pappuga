@@ -183,7 +183,34 @@
       {
         "who": "B",
         "text": "Nie ma za co, mamo. Pa!",
-        "ru": "Не за что, мама. Пока!"
+        "ru": "Не за что, мама. Пока!",
+        "gap": {
+          "task": "Ответь маме, что не за что, и попрощайся.",
+          "accept": [
+            "Nie ma sprawy, mamo. Pa!",
+            "Nie ma za co, mamo. Cześć!"
+          ],
+          "traps": [
+            {
+              "text": "Nie ma za co, mama. Pa!",
+              "kind": "case",
+              "why": "в обращении — звательный падеж: mamo",
+              "rules": [
+                "vocative"
+              ]
+            },
+            {
+              "text": "Nie za co, mamo. Pa!",
+              "kind": "calque",
+              "why": "«не за что» — nie ma za co"
+            },
+            {
+              "text": "Nie ma za co, mamo. Do widzenia!",
+              "kind": "register",
+              "why": "с мамой не прощаются официальным do widzenia"
+            }
+          ]
+        }
       }
     ],
     "verified": false
@@ -382,6 +409,32 @@
         "who": "B",
         "text": "Super, liczę na ciebie!",
         "ru": "Супер, я на тебя рассчитываю!",
+        "gap": {
+          "task": "Обрадуйся и скажи, что рассчитываешь на него.",
+          "traps": [
+            {
+              "text": "Super, liczę na tobie!",
+              "kind": "case",
+              "why": "liczyć na kogo? — Biernik: na ciebie",
+              "rules": [
+                "verb_na_acc"
+              ]
+            },
+            {
+              "text": "Super, liczę ciebie!",
+              "kind": "prep",
+              "why": "«рассчитывать на» — liczyć na; liczyć kogoś — «пересчитывать»",
+              "rules": [
+                "verb_na_acc"
+              ]
+            },
+            {
+              "text": "Super, liczę na pana!",
+              "kind": "register",
+              "why": "с одногруппником на «ты» — na ciebie"
+            }
+          ]
+        },
         "chunks": [
           "verbs-017"
         ]
@@ -584,6 +637,35 @@
         "who": "B",
         "text": "Jasne. Zosia słucha się rodziców, to i mnie posłucha.",
         "ru": "Конечно. Зося слушается родителей — значит, и меня послушает.",
+        "gap": {
+          "task": "Скажи, что Зося слушается родителей — значит, послушает и тебя.",
+          "accept": [
+            "Jasne. Zosia słucha rodziców, to i mnie posłucha."
+          ],
+          "traps": [
+            {
+              "text": "Jasne. Zosia słucha się rodzicom, to i mnie posłucha.",
+              "kind": "case",
+              "why": "słuchać się kogo? — Dopełniacz: rodziców",
+              "rules": [
+                "verb_gen"
+              ]
+            },
+            {
+              "text": "Jasne. Zosia słucha się rodziców, to i mi posłucha.",
+              "kind": "case",
+              "why": "posłuchać kogo? — Dopełniacz: mnie; mi — Celownik",
+              "rules": [
+                "verb_gen"
+              ]
+            },
+            {
+              "text": "Jasne. Zosia słyszy rodziców, to i mnie usłyszy.",
+              "kind": "calque",
+              "why": "«слушаться» — słuchać (się); słyszeć — просто «слышать»"
+            }
+          ]
+        },
         "chunks": [
           "verbcase-007"
         ]

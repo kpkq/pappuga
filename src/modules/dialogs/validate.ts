@@ -16,8 +16,9 @@ const strList = (v: unknown): v is string[] => Array.isArray(v) && v.every(isStr
 /** Ограничения на размер диалога (SPEC §13.2). */
 export const LINES_MIN = 6;
 export const LINES_MAX = 12;
-export const GAPS_MIN = 3;
-export const GAPS_MAX = 5;
+/** Каждая реплика пользователя — пропуск, их не меньше USER_GAPS_MIN; у собеседника — не больше PARTNER_GAPS_MAX. */
+export const USER_GAPS_MIN = 3;
+export const PARTNER_GAPS_MAX = 2;
 export const TRAPS_PER_GAP = 3;
 
 /**
@@ -59,9 +60,14 @@ export function validateDialogs(
     if (!Array.isArray(d.lines)) return err('нет lines');
     if (d.lines.length < LINES_MIN || d.lines.length > LINES_MAX)
       err(`реплик ${d.lines.length}, нужно ${LINES_MIN}–${LINES_MAX}`);
-    const gaps = d.lines.filter((l) => l?.gap !== undefined).length;
-    if (gaps < GAPS_MIN || gaps > GAPS_MAX) err(`пропусков ${gaps}, нужно ${GAPS_MIN}–${GAPS_MAX}`);
-    if (gaps * 2 > d.lines.length) err('пропусков больше половины реплик');
+    const userRole = roles && (['A', 'B'] as const).find((r) => roles[r]?.user === true);
+    if (userRole) {
+      const mine = d.lines.map((l, j) => [l, j] as const).filter(([l]) => l?.who === userRole);
+      for (const [l, j] of mine) if (l.gap === undefined) err(`реплика ${j + 1}: реплика пользователя должна быть пропуском`);
+      if (mine.length < USER_GAPS_MIN) err(`реплик пользователя ${mine.length}, нужно не меньше ${USER_GAPS_MIN}`);
+      const partnerGaps = d.lines.filter((l) => l?.who !== userRole && l?.gap !== undefined).length;
+      if (partnerGaps > PARTNER_GAPS_MAX) err(`пропусков у собеседника ${partnerGaps}, можно не больше ${PARTNER_GAPS_MAX}`);
+    }
     if (d.lines[0]?.gap) err('первая реплика не может быть пропуском');
 
     d.lines.forEach((l, j) => {

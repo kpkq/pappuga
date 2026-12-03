@@ -183,6 +183,35 @@
         "who": "B",
         "text": "Wydaje mi się, że przesadzasz z komplementami.",
         "ru": "Мне кажется, ты перебарщиваешь с комплиментами.",
+        "gap": {
+          "task": "Скажи, что, по-твоему, она перебарщивает с комплиментами.",
+          "accept": [
+            "Wydaje mi się, że przesadzasz z tymi komplementami."
+          ],
+          "traps": [
+            {
+              "text": "Wydaje mnie się, że przesadzasz z komplementami.",
+              "kind": "case",
+              "why": "без ударения — краткая форма: wydaje mi się",
+              "rules": [
+                "pron_short_long"
+              ]
+            },
+            {
+              "text": "Wydaje mi się, że przesadzasz komplementami.",
+              "kind": "prep",
+              "why": "przesadzać z czymś — нужен предлог z",
+              "rules": [
+                "prep_z_instr"
+              ]
+            },
+            {
+              "text": "Wydaje mi się, że pani przesadza z komplementami.",
+              "kind": "register",
+              "why": "с подругой на «ты» — przesadzasz"
+            }
+          ]
+        },
         "chunks": [
           "opinion-001"
         ]
@@ -390,6 +419,35 @@
         "who": "B",
         "text": "To zależy od ciebie — ty płacisz za benzynę!",
         "ru": "Это зависит от тебя — бензин оплачиваешь ты!",
+        "gap": {
+          "task": "Пошути: это зависит от него — ведь бензин оплачивает он.",
+          "accept": [
+            "To zależy od ciebie, przecież ty płacisz za benzynę!"
+          ],
+          "traps": [
+            {
+              "text": "To zależy od ciebie — ty płacisz za benzyną!",
+              "kind": "case",
+              "why": "płacić za что? — Biernik: za benzynę",
+              "rules": [
+                "prep_acc"
+              ]
+            },
+            {
+              "text": "To zależy od tobie — ty płacisz za benzynę!",
+              "kind": "case",
+              "why": "od + Dopełniacz: od ciebie",
+              "rules": [
+                "prep_gen"
+              ]
+            },
+            {
+              "text": "To zależy na ciebie — ty płacisz za benzynę!",
+              "kind": "prep",
+              "why": "зависеть от — zależeć od"
+            }
+          ]
+        },
         "chunks": [
           "debate-004"
         ]

@@ -114,24 +114,26 @@ describe('gradeTyped', () => {
 describe('dialogStatus', () => {
   const gaps = gapLines(d);
   const run = (...ok: boolean[]) => ok.map((c, i) => att(gaps[i], c));
+  // полное прохождение: заданные ответы в начале, остальные пропуски — верно
+  const full = (...head: boolean[]) => run(...head, ...Array<boolean>(gaps.length - head.length).fill(true));
   it('new / started / done / errors', () => {
     expect(dialogStatus(d, [])).toBe('new');
     expect(dialogStatus(d, run(true, true))).toBe('started');
-    expect(dialogStatus(d, run(true, true, true, true))).toBe('done');
+    expect(dialogStatus(d, full())).toBe('done');
     expect(dialogStatus(d, run(true, false))).toBe('errors');
   });
   it('typo-accepted is not a mistake', () => {
-    const r = run(true, false, true, true);
+    const r = full(true, false);
     r[1] = { ...r[1], tags: ['typo-accepted'] };
     expect(dialogStatus(d, r)).toBe('done');
   });
   it('the latest run decides; an unfinished clean run keeps the previous result', () => {
-    expect(dialogStatus(d, [...run(true, false, true, true), ...run(true, true, true, true)])).toBe('done');
-    expect(dialogStatus(d, [...run(true, true, true, true), ...run(true, false)])).toBe('errors');
-    expect(dialogStatus(d, [...run(true, false, true, true), ...run(true)])).toBe('errors');
+    expect(dialogStatus(d, [...full(true, false), ...full()])).toBe('done');
+    expect(dialogStatus(d, [...full(), ...run(true, false)])).toBe('errors');
+    expect(dialogStatus(d, [...full(true, false), ...run(true)])).toBe('errors');
   });
   it('dialogStatuses ignores other modules and sorts by time', () => {
-    const list = [...run(true, true, true, true)].reverse();
+    const list = [...full()].reverse();
     const other = { ...att(gaps[0], false), module: 'chunks' };
     expect(dialogStatuses([d], [...list, other]).get(d.id)).toBe('done');
   });

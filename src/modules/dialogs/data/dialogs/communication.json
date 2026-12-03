@@ -89,7 +89,31 @@
       {
         "who": "B",
         "text": "Aaa, super. O której?",
-        "ru": "А, супер. Во сколько?"
+        "ru": "А, супер. Во сколько?",
+        "gap": {
+          "task": "Обрадуйся и спроси, во сколько.",
+          "accept": [
+            "Super. O której?",
+            "Aaa, super. O której godzinie?"
+          ],
+          "traps": [
+            {
+              "text": "Aaa, super. W której?",
+              "kind": "prep",
+              "why": "«во сколько?» — o której"
+            },
+            {
+              "text": "Aaa, super. Ile czasu?",
+              "kind": "calque",
+              "why": "«во сколько?» — o której; ile czasu — «сколько это длится»"
+            },
+            {
+              "text": "Aaa, szkoda. O której?",
+              "kind": "pragmatics",
+              "why": "szkoda — «жаль», а тебя зовут в кино на комедию"
+            }
+          ]
+        }
       },
       {
         "who": "A",
@@ -122,7 +146,31 @@
       {
         "who": "B",
         "text": "Pasuje.",
-        "ru": "Подходит."
+        "ru": "Подходит.",
+        "gap": {
+          "task": "Скажи, что тебе подходит.",
+          "accept": [
+            "Pasuje mi.",
+            "Pasuje, do zobaczenia."
+          ],
+          "traps": [
+            {
+              "text": "Podchodzi.",
+              "kind": "false-friend",
+              "why": "«подходит» — pasuje; podchodzi — «подходит ближе»"
+            },
+            {
+              "text": "Pasuję.",
+              "kind": "agreement",
+              "why": "pasuje — «подходит» (это); pasuję — «я пасую»"
+            },
+            {
+              "text": "Nie pasuje.",
+              "kind": "pragmatics",
+              "why": "Марек отвечает «Super» — время тебе подошло"
+            }
+          ]
+        }
       },
       {
         "who": "A",
@@ -224,7 +272,31 @@
       {
         "who": "B",
         "text": "Serio? Kto ci o tym powiedział?",
-        "ru": "Серьёзно? Кто тебе об этом сказал?"
+        "ru": "Серьёзно? Кто тебе об этом сказал?",
+        "gap": {
+          "task": "Удивись и спроси, кто ей об этом сказал.",
+          "accept": [
+            "Serio? Kto ci to powiedział?",
+            "Naprawdę? Kto ci o tym powiedział?"
+          ],
+          "traps": [
+            {
+              "text": "Serio? Kto cię o tym powiedział?",
+              "kind": "case",
+              "why": "сказать кому? — Celownik: ci; cię — «тебя» (Biernik)"
+            },
+            {
+              "text": "Serio? Kto ci o tym powiedziała?",
+              "kind": "agreement",
+              "why": "после kto глагол в м. р.: kto powiedział"
+            },
+            {
+              "text": "Serio? Kto pani o tym powiedział?",
+              "kind": "register",
+              "why": "с подругой на «ты» — ci, а не pani"
+            }
+          ]
+        }
       },
       {
         "who": "A",
@@ -506,7 +578,34 @@
       {
         "who": "B",
         "text": "Dobrze, zapiszę go. Na razie!",
-        "ru": "Хорошо, запишу. Пока!"
+        "ru": "Хорошо, запишу. Пока!",
+        "gap": {
+          "task": "Скажи, что запишешь номер, и попрощайся.",
+          "accept": [
+            "Dobra, zapiszę go. Na razie!",
+            "Dobrze, zapiszę. Na razie!"
+          ],
+          "traps": [
+            {
+              "text": "Dobrze, zapiszę ją. Na razie!",
+              "kind": "agreement",
+              "why": "numer — м. р.: zapiszę go"
+            },
+            {
+              "text": "Dobrze, zapiszę jego. Na razie!",
+              "kind": "case",
+              "why": "без ударения — краткая форма go, а не jego",
+              "rules": [
+                "pron_short_long"
+              ]
+            },
+            {
+              "text": "Dobrze, zapiszę go. Do widzenia!",
+              "kind": "register",
+              "why": "с другом прощаются na razie / cześć; do widzenia — официально"
+            }
+          ]
+        }
       }
     ],
     "verified": false
@@ -665,6 +764,30 @@
         "who": "B",
         "text": "Typowa Ewa! To napiszę do ciebie jutro, dobrze?",
         "ru": "Типичная Ева! Тогда я тебе завтра напишу, хорошо?",
+        "gap": {
+          "task": "Скажи, что это так похоже на Еву, и предложи написать Касе завтра.",
+          "accept": [
+            "Typowa Ewa! To napiszę ci jutro, dobrze?",
+            "Typowa Ewa! Napiszę do ciebie jutro, dobrze?"
+          ],
+          "traps": [
+            {
+              "text": "Typowy Ewa! To napiszę do ciebie jutro, dobrze?",
+              "kind": "agreement",
+              "why": "Ewa — ж. р.: typowa"
+            },
+            {
+              "text": "Typowa Ewa! To napiszę na ciebie jutro, dobrze?",
+              "kind": "prep",
+              "why": "написать кому-то — do kogoś; napisać na kogoś — «написать донос»"
+            },
+            {
+              "text": "Typowa Ewa! To napiszę do ciebie wczoraj, dobrze?",
+              "kind": "pragmatics",
+              "why": "договариваются на будущее: jutro, а не wczoraj"
+            }
+          ]
+        },
         "chunks": [
           "contacts-002"
         ]
@@ -815,8 +938,35 @@
       },
       {
         "who": "B",
-        "text": "O! To może jednak zmienimy temat… Albo nie, opowiadaj wszystko!",
-        "ru": "О! Может, всё-таки сменим тему… Хотя нет, рассказывай всё!",
+        "text": "O! No to opowiadaj wszystko!",
+        "ru": "О! Ну тогда рассказывай всё!",
+        "gap": {
+          "task": "Удивись и попроси рассказать всё.",
+          "accept": [
+            "No to opowiadaj wszystko!",
+            "O! To opowiadaj wszystko!"
+          ],
+          "traps": [
+            {
+              "text": "O! No to opowiadaj wszystkiego!",
+              "kind": "case",
+              "why": "opowiadać что? — Biernik: wszystko",
+              "rules": [
+                "direct_object_acc"
+              ]
+            },
+            {
+              "text": "O! No to opowiadajcie wszystko!",
+              "kind": "agreement",
+              "why": "opowiadajcie — «рассказывайте» многим; подруга одна: opowiadaj"
+            },
+            {
+              "text": "O! No to niech pani opowiada wszystko!",
+              "kind": "register",
+              "why": "с подругой на «ты» — opowiadaj, а не niech pani opowiada"
+            }
+          ]
+        },
         "chunks": [
           "talking-001"
         ]

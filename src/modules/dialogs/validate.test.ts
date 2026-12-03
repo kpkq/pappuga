@@ -54,7 +54,14 @@ describe('validateDialogs', () => {
   });
   it('checks gap count and position', () => {
     const d = good();
-    expect(errorsOf({ ...d, lines: d.lines.slice(0, 4).concat(line('A', 'a'), line('B', 'b')) }).join()).toMatch(/пропусков 2/);
+    // реплика пользователя без пропуска
+    expect(errorsOf({ ...d, lines: d.lines.slice(0, 5).concat(line('B', 'b')) }).join()).toMatch(/реплика 6: реплика пользователя/);
+    // меньше трёх реплик пользователя
+    expect(errorsOf({ ...d, lines: d.lines.slice(0, 4).concat(line('A', 'a'), line('A', 'b')) }).join()).toMatch(/реплик пользователя 2/);
+    // у собеседника больше двух пропусков
+    const partner = (t: string): DialogLine => ({ ...gap(t, 'x', 'y', 'z'), who: 'A' });
+    const many = { ...d, lines: [d.lines[0], partner('Jeden.'), ...d.lines.slice(1), partner('Dwa.'), partner('Trzy.')] };
+    expect(errorsOf(many).join()).toMatch(/у собеседника 3/);
     const first = { ...d, lines: [gap('Dzień dobry.', 'a', 'b', 'c'), ...d.lines.slice(1)] };
     expect(errorsOf(first).join()).toMatch(/первая реплика/);
   });

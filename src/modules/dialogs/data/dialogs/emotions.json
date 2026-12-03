@@ -410,7 +410,36 @@
       {
         "who": "B",
         "text": "Do Chorwacji, na dwa tygodnie. A ty kiedy masz urlop?",
-        "ru": "В Хорватию, на две недели. А у тебя когда отпуск?"
+        "ru": "В Хорватию, на две недели. А у тебя когда отпуск?",
+        "gap": {
+          "task": "Скажи, что едешь в Хорватию на две недели, и спроси, когда отпуск у неё.",
+          "accept": [
+            "Do Chorwacji, na dwa tygodnie. A kiedy ty masz urlop?"
+          ],
+          "traps": [
+            {
+              "text": "Do Chorwacji, za dwa tygodnie. A ty kiedy masz urlop?",
+              "kind": "prep",
+              "why": "на срок — na dwa tygodnie; za dwa tygodnie — «через две недели»",
+              "rules": [
+                "prep_acc"
+              ]
+            },
+            {
+              "text": "W Chorwację, na dwa tygodnie. A ty kiedy masz urlop?",
+              "kind": "prep",
+              "why": "в страну (куда?) — do + Dopełniacz: do Chorwacji",
+              "rules": [
+                "prep_gen"
+              ]
+            },
+            {
+              "text": "Do Chorwacji, na dwa tygodnie. A pani kiedy ma urlop?",
+              "kind": "register",
+              "why": "с коллегой на «ты» — a ty, а не a pani"
+            }
+          ]
+        }
       },
       {
         "who": "A",
