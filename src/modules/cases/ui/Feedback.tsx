@@ -1,22 +1,36 @@
 import type { Attempt } from '../../../core/types';
 import { rulesById } from '../data';
 import { pairOrder, type SentenceExercise } from '../exercises';
-import { CASE_LABELS, GENDER_LABELS, NUMBER_LABELS, TRIGGER_LABELS, VARIANT_LABELS } from '../labels';
+import { caseName, GENDER_LABELS, NUMBER_LABELS, TRIGGER_LABELS, VARIANT_LABELS } from '../labels';
 import type { Case, Slot } from '../types';
 import { ReferenceLink } from './ReferenceLink';
+import { t } from '../../../core/i18n';
 
-const caseName = (c: Case) => `${CASE_LABELS[c].pl} (${CASE_LABELS[c].ru.toLowerCase()})`;
+const DIACRITIC_NOTE = {
+  ru: 'Почти верно — проверь польские буквы (ą, ę, ó, ł…).',
+  pl: 'Prawie dobrze — sprawdź polskie litery (ą, ę, ó, ł…).',
+};
+
+/** Ошибка согласования: падеж верный, но род или число — нет. */
+const agreementNote = (given: string, noun: Slot) =>
+  t({
+    ru: `«${given}» — падеж верный, но не тот род или число: прилагательное согласуется с «${noun.answer}» (${GENDER_LABELS[noun.gender]}, ${NUMBER_LABELS[noun.number]}).`,
+    pl: `„${given}” — przypadek dobry, ale nie ten rodzaj lub liczba: przymiotnik uzgadnia się z „${noun.answer}” (${GENDER_LABELS[noun.gender]}, ${NUMBER_LABELS[noun.number]}).`,
+  });
 
 /** Почему неверно — для одного слова (используется и в паре). */
 function wordNote(slot: Slot, a: Attempt, noun?: Slot): string | null {
   if (a.correct) return null;
   if (a.tags.includes('error-kind:agreement') && noun)
-    return `«${a.given}» — падеж верный, но не тот род или число: прилагательное согласуется с «${noun.answer}» (${GENDER_LABELS[noun.gender]}, ${NUMBER_LABELS[noun.number]}).`;
-  if (a.diacriticOnly) return 'Почти верно — проверь польские буквы (ą, ę, ó, ł…).';
+    return agreementNote(a.given, noun);
+  if (a.diacriticOnly) return t(DIACRITIC_NOTE);
   const gc = a.givenCategory as Case | undefined;
-  if (!a.given) return 'Слово не вписано.';
-  if (gc) return `«${a.given}» — это ${caseName(gc)}.`;
-  return `«${a.given}» — такой формы нет среди известных форм слова «${slot.lemma}».`;
+  if (!a.given) return t({ ru: 'Слово не вписано.', pl: 'Nie wpisano słowa.' });
+  if (gc) return t({ ru: `«${a.given}» — это ${caseName(gc)}.`, pl: `„${a.given}” to ${caseName(gc)}.` });
+  return t({
+    ru: `«${a.given}» — такой формы нет среди известных форм слова «${slot.lemma}».`,
+    pl: `„${a.given}” — nie ma takiej formy wśród znanych form słowa „${slot.lemma}”.`,
+  });
 }
 
 /** Обратная связь парного задания: по строке на каждое слово, правило — одно на двоих. */
@@ -32,10 +46,16 @@ function PairFeedback({ ex, attempt, onNext }: { ex: SentenceExercise; attempt: 
     <div className={`space-y-4 rounded-xl border p-5 ${ok ? 'border-emerald-300 bg-emerald-50' : 'border-rose-300 bg-rose-50'}`}>
       <div className="flex items-baseline justify-between gap-4">
         <div className={`text-lg font-semibold ${ok ? 'text-emerald-700' : 'text-rose-700'}`}>
-          {ok ? '✓ Верно' : attempt.correct || adjA?.correct ? '½ Одно слово верно' : '✗ Неверно'}
+          {ok
+            ? t({ ru: '✓ Верно', pl: '✓ Dobrze' })
+            : attempt.correct || adjA?.correct
+              ? t({ ru: '½ Одно слово верно', pl: '½ Jedno słowo dobrze' })
+              : t({ ru: '✗ Неверно', pl: '✗ Źle' })}
         </div>
         {ex.slot.exception && (
-          <span className="rounded-full bg-violet-600 px-2.5 py-0.5 text-xs font-medium text-white">Исключение</span>
+          <span className="rounded-full bg-violet-600 px-2.5 py-0.5 text-xs font-medium text-white">
+            {t({ ru: 'Исключение', pl: 'Wyjątek' })}
+          </span>
         )}
       </div>
 
@@ -47,7 +67,10 @@ function PairFeedback({ ex, attempt, onNext }: { ex: SentenceExercise; attempt: 
               <span className={a?.correct ? 'text-emerald-700' : 'text-rose-700'}>{a?.correct ? '✓' : '✗'}</span>{' '}
               <b>{slot.answer}</b>{' '}
               <span className="text-slate-500">
-                — {slot.pos === 'adj' ? 'прилагательное' : 'существительное'} от «{slot.lemma}»
+                —{' '}
+                {slot.pos === 'adj'
+                  ? t({ ru: `прилагательное от «${slot.lemma}»`, pl: `przymiotnik od „${slot.lemma}”` })
+                  : t({ ru: `существительное от «${slot.lemma}»`, pl: `rzeczownik od „${slot.lemma}”` })}
               </span>
               {note && <div className="text-rose-800">{note}</div>}
             </li>
@@ -56,20 +79,20 @@ function PairFeedback({ ex, attempt, onNext }: { ex: SentenceExercise; attempt: 
       </ul>
 
       <dl className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
-        <dt className="text-slate-500">Правильно</dt>
+        <dt className="text-slate-500">{t({ ru: 'Правильно', pl: 'Poprawnie' })}</dt>
         <dd>
           <b>{rows.map((r) => r.slot.answer).join(' ')}</b> — {caseName(ex.slot.case)}, {NUMBER_LABELS[ex.slot.number]},{' '}
           {GENDER_LABELS[ex.slot.gender]}
         </dd>
         {ex.slot.trigger.type !== 'none' && (
           <>
-            <dt className="text-slate-500">Почему</dt>
+            <dt className="text-slate-500">{t({ ru: 'Почему', pl: 'Dlaczego' })}</dt>
             <dd>
               {TRIGGER_LABELS[ex.slot.trigger.type]} <mark className="rounded bg-amber-200 px-1">{ex.slot.trigger.word}</mark>
             </dd>
           </>
         )}
-        <dt className="text-slate-500">Перевод</dt>
+        <dt className="text-slate-500">{t({ ru: 'Перевод', pl: 'Tłumaczenie' })}</dt>
         <dd>{ex.sentence.translation}</dd>
       </dl>
 
@@ -91,7 +114,7 @@ function PairFeedback({ ex, attempt, onNext }: { ex: SentenceExercise; attempt: 
         onClick={onNext}
         className="hidden rounded-lg bg-slate-900 px-5 py-2.5 font-medium text-white hover:bg-slate-700 sm:block"
       >
-        Дальше <span className="ml-1 text-xs text-slate-400">Enter</span>
+        {t({ ru: 'Дальше', pl: 'Dalej' })} <span className="ml-1 text-xs text-slate-400">Enter</span>
       </button>
     </div>
   );
@@ -116,26 +139,34 @@ export function Feedback({
   let wrongNote: string | null = null;
   if (!attempt.correct) {
     if (agreement && noun) {
-      wrongNote = `«${attempt.given}» — падеж верный, но не тот род или число: прилагательное согласуется с «${noun.answer}» (${GENDER_LABELS[noun.gender]}, ${NUMBER_LABELS[noun.number]}).`;
+      wrongNote = agreementNote(attempt.given, noun);
     } else if (ex.mode === 'choose-form') {
       const opt = ex.options.find((o) => o.form === attempt.given);
       if (opt)
-        wrongNote = `«${opt.form}» — это ${caseName(opt.case)}, ${NUMBER_LABELS[opt.number]}${
+        wrongNote = `${t({ ru: `«${opt.form}» — это`, pl: `„${opt.form}” to` })} ${caseName(opt.case)}, ${NUMBER_LABELS[opt.number]}${
           opt.variant ? `, ${VARIANT_LABELS[opt.variant]}` : ''
         }`;
     } else if (ex.mode === 'find-error' && attempt.tags.includes('error-missed')) {
-      wrongNote = `«${attempt.given}» стоит правильно. Ошибка была в слове «${ex.wrong.form}» — это ${caseName(
-        ex.wrong.case,
-      )}, ${NUMBER_LABELS[ex.wrong.number]}, а нужна форма «${slot.answer}».`;
+      const wc = `${caseName(ex.wrong.case)}, ${NUMBER_LABELS[ex.wrong.number]}`;
+      wrongNote = t({
+        ru: `«${attempt.given}» стоит правильно. Ошибка была в слове «${ex.wrong.form}» — это ${wc}, а нужна форма «${slot.answer}».`,
+        pl: `„${attempt.given}” jest poprawne. Błąd był w słowie „${ex.wrong.form}” — to ${wc}, a potrzebna jest forma „${slot.answer}”.`,
+      });
     } else if (ex.mode === 'type-form' || ex.mode === 'find-error') {
       const gc = attempt.givenCategory as Case | undefined;
       wrongNote = attempt.diacriticOnly
-        ? 'Почти верно — проверь польские буквы (ą, ę, ó, ł…).'
+        ? t(DIACRITIC_NOTE)
         : gc
-          ? `«${attempt.given}» — это ${caseName(gc)}`
-          : `«${attempt.given}» — такой формы нет среди известных форм этого слова`;
+          ? t({ ru: `«${attempt.given}» — это ${caseName(gc)}`, pl: `„${attempt.given}” to ${caseName(gc)}` })
+          : t({
+              ru: `«${attempt.given}» — такой формы нет среди известных форм этого слова`,
+              pl: `„${attempt.given}” — nie ma takiej formy wśród znanych form tego słowa`,
+            });
     } else {
-      wrongNote = `Ты выбрал ${caseName(attempt.given as Case)}`;
+      wrongNote = t({
+        ru: `Ты выбрал ${caseName(attempt.given as Case)}`,
+        pl: `Wybrano: ${caseName(attempt.given as Case)}`,
+      });
     }
   }
 
@@ -147,11 +178,11 @@ export function Feedback({
     >
       <div className="flex items-baseline justify-between gap-4">
         <div className={`text-lg font-semibold ${attempt.correct ? 'text-emerald-700' : 'text-rose-700'}`}>
-          {attempt.correct ? '✓ Верно' : '✗ Неверно'}
+          {attempt.correct ? t({ ru: '✓ Верно', pl: '✓ Dobrze' }) : t({ ru: '✗ Неверно', pl: '✗ Źle' })}
         </div>
         {slot.exception && (
           <span className="rounded-full bg-violet-600 px-2.5 py-0.5 text-xs font-medium text-white">
-            Исключение
+            {t({ ru: 'Исключение', pl: 'Wyjątek' })}
           </span>
         )}
       </div>
@@ -159,14 +190,14 @@ export function Feedback({
       {wrongNote && <p className="text-rose-800">{wrongNote}</p>}
 
       <dl className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
-        <dt className="text-slate-500">Правильно</dt>
+        <dt className="text-slate-500">{t({ ru: 'Правильно', pl: 'Poprawnie' })}</dt>
         <dd>
           <b>{slot.answer}</b> — {caseName(slot.case)}, {NUMBER_LABELS[slot.number]}
-          <span className="text-slate-500"> · от «{slot.lemma}»</span>
+          <span className="text-slate-500"> · {t({ ru: `от «${slot.lemma}»`, pl: `od „${slot.lemma}”` })}</span>
         </dd>
         {noun && (
           <>
-            <dt className="text-slate-500">Согласуется с</dt>
+            <dt className="text-slate-500">{t({ ru: 'Согласуется с', pl: 'Uzgadnia się z' })}</dt>
             <dd>
               {noun.answer} <span className="text-slate-500">— {GENDER_LABELS[noun.gender]}, {NUMBER_LABELS[noun.number]}</span>
             </dd>
@@ -174,13 +205,13 @@ export function Feedback({
         )}
         {slot.trigger.type !== 'none' && (
           <>
-            <dt className="text-slate-500">Почему</dt>
+            <dt className="text-slate-500">{t({ ru: 'Почему', pl: 'Dlaczego' })}</dt>
             <dd>
               {TRIGGER_LABELS[slot.trigger.type]} <mark className="rounded bg-amber-200 px-1">{slot.trigger.word}</mark>
             </dd>
           </>
         )}
-        <dt className="text-slate-500">Перевод</dt>
+        <dt className="text-slate-500">{t({ ru: 'Перевод', pl: 'Tłumaczenie' })}</dt>
         <dd>{ex.sentence.translation}</dd>
       </dl>
 
@@ -202,7 +233,7 @@ export function Feedback({
         onClick={onNext}
         className="hidden rounded-lg bg-slate-900 px-5 py-2.5 font-medium text-white hover:bg-slate-700 sm:block"
       >
-        Дальше <span className="ml-1 text-xs text-slate-400">Enter</span>
+        {t({ ru: 'Дальше', pl: 'Dalej' })} <span className="ml-1 text-xs text-slate-400">Enter</span>
       </button>
     </div>
   );

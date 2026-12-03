@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import type { Attempt } from './types';
 
 /**
@@ -56,16 +57,20 @@ export function parseBackup(text: string): ParseResult {
   try {
     raw = JSON.parse(text);
   } catch {
-    return { ok: false, error: 'Файл не похож на JSON.' };
+    return { ok: false, error: t({ ru: 'Файл не похож на JSON.', pl: 'Plik nie wygląda na JSON.' }) };
   }
-  if (!raw || typeof raw !== 'object') return { ok: false, error: 'Файл не похож на копию Pappuga.' };
+  if (!raw || typeof raw !== 'object') return { ok: false, error: t({ ru: 'Файл не похож на копию Pappuga.', pl: 'Plik nie wygląda na kopię Pappuga.' }) };
   const b = raw as Record<string, unknown>;
-  if (b.app !== BACKUP_APP) return { ok: false, error: 'Это не копия Pappuga.' };
+  if (b.app !== BACKUP_APP) return { ok: false, error: t({ ru: 'Это не копия Pappuga.', pl: 'To nie jest kopia Pappuga.' }) };
   if (!isNum(b.version) || b.version > BACKUP_VERSION)
-    return { ok: false, error: 'Копия сделана более новой версией приложения — обнови страницу.' };
-  if (!Array.isArray(b.attempts)) return { ok: false, error: 'В копии нет списка попыток.' };
+    return { ok: false, error: t({
+        ru: 'Копия сделана более новой версией приложения — обнови страницу.',
+        pl: 'Kopię zrobiono nowszą wersją aplikacji — odśwież stronę.',
+      }),
+    };
+  if (!Array.isArray(b.attempts)) return { ok: false, error: t({ ru: 'В копии нет списка попыток.', pl: 'W kopii brak listy odpowiedzi.' }) };
   const bad = b.attempts.findIndex((a) => !isAttempt(a));
-  if (bad >= 0) return { ok: false, error: `Попытка №${bad + 1} в копии повреждена.` };
+  if (bad >= 0) return { ok: false, error: t({ ru: `Попытка №${bad + 1} в копии повреждена.`, pl: `Odpowiedź nr ${bad + 1} w kopii jest uszkodzona.` }) };
   const storage: Record<string, string> = {};
   if (b.storage && typeof b.storage === 'object')
     for (const [k, v] of Object.entries(b.storage)) if (isBackupKey(k) && isStr(v)) storage[k] = v;

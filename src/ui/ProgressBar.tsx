@@ -1,3 +1,4 @@
+import { t } from '../core/i18n';
 /** Счётчики по статусам — у каждого модуля свои, форма общая. */
 export interface ProgressCounts {
   total: number;
@@ -21,10 +22,10 @@ export function ProgressBar({ counts }: { counts: ProgressCounts }) {
   const fresh = counts.new;
   const seg = (n: number) => `${(n / total) * 100}%`;
   const items = [
-    { n: known, label: 'выучено', cls: 'bg-brand-700' },
-    { n: learning, label: 'изучается', cls: 'bg-brand-200' },
-    { n: errors, label: 'ошибки', cls: 'bg-beak-500' },
-    { n: fresh, label: 'новые', cls: 'bg-slate-200' },
+    { n: known, label: t({ ru: 'выучено', pl: 'opanowane' }), cls: 'bg-brand-700' },
+    { n: learning, label: t({ ru: 'изучается', pl: 'w nauce' }), cls: 'bg-brand-200' },
+    { n: errors, label: t({ ru: 'ошибки', pl: 'błędy' }), cls: 'bg-beak-500' },
+    { n: fresh, label: t({ ru: 'новые', pl: 'nowe' }), cls: 'bg-slate-200' },
   ];
   return (
     <div className="space-y-1.5">
@@ -43,7 +44,7 @@ export function ProgressBar({ counts }: { counts: ProgressCounts }) {
             {it.label} {it.n}
           </span>
         ))}
-        {counts.due > 0 && <span className="text-brand-700">· на повторение сегодня: {counts.due}</span>}
+        {counts.due > 0 && <span className="text-brand-700">· {t({ ru: 'на повторение сегодня', pl: 'do powtórki dziś' })}: {counts.due}</span>}
       </div>
     </div>
   );

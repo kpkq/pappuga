@@ -16,6 +16,7 @@ import {
 import type { Dialog } from '../types';
 import { Feed } from './Feed';
 import { TypedGap } from './TypedGap';
+import { t } from '../../../core/i18n';
 
 /** Сколько реплик показать при старте: начало — первая реплика; продолжение — до текущего пропуска включительно. */
 function initialCount(exercises: GapExercise[], answered: number): number {
@@ -139,7 +140,7 @@ export function DialogPlay({
 
   const correctSoFar = attempts.filter((a) => a.correct).length;
   const gap = item ? dialog.lines[item.lineIdx] : undefined;
-  const label = done ? 'Итог →' : 'Дальше →';
+  const label = done ? t({ ru: 'Итог →', pl: 'Podsumowanie →' }) : t({ ru: 'Дальше →', pl: 'Dalej →' });
   // задание видно, пока отвечаешь, и в «Вводе» — до перехода дальше (рядом с проверкой)
   const showTask = !!item && !!gap?.gap && activeGap !== undefined && (choosing || typing);
 
@@ -149,18 +150,20 @@ export function DialogPlay({
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm text-slate-500">
           <span className="whitespace-nowrap">
             <span className="mr-2 rounded-full bg-brand-50 px-2 py-0.5 font-medium text-brand-700">
-              {typing ? 'Ввод' : 'Выбор'}
+              {typing ? t({ ru: 'Ввод', pl: 'Wpisywanie' }) : t({ ru: 'Выбор', pl: 'Wybór' })}
             </span>
-            Пропуски: {attempts.length} из {exercises.length}
+            {t({ ru: `Пропуски: ${attempts.length} из ${exercises.length}`, pl: `Luki: ${attempts.length} z ${exercises.length}` })}
           </span>
           <span className="flex items-center gap-3 sm:gap-4">
             <label className="flex cursor-pointer items-center gap-1.5">
               <input type="checkbox" checked={showRu} onChange={toggleRu} className="accent-brand-600" />
-              Переводы
+              {t({ ru: 'Переводы', pl: 'Tłumaczenia' })}
             </label>
-            <span className="whitespace-nowrap">Верно: {correctSoFar}</span>
+            <span className="whitespace-nowrap">
+              {t({ ru: 'Верно', pl: 'Dobrze' })}: {correctSoFar}
+            </span>
             <button onClick={onQuit} className="hover:text-slate-900">
-              Завершить
+              {t({ ru: 'Завершить', pl: 'Zakończ' })}
             </button>
           </span>
         </div>

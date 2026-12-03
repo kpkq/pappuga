@@ -4,6 +4,7 @@ import { TypeAnswer } from '../../../ui/TypeAnswer';
 import type { PronounExercise } from '../exercises';
 import { CASE_LABELS } from '../labels';
 import { gradePronoun } from '../pronounExercises';
+import { t } from '../../../core/i18n';
 
 export function Pronouns({
   ex,
@@ -31,8 +32,11 @@ export function Pronouns({
         {after}
       </p>
       <p className="text-sm text-slate-500">
-        Поставь <b>{ex.pronoun.lemma}</b> ({ex.pronoun.translation}) в {CASE_LABELS[ex.case].pl} ·{' '}
-        {ex.context === 'prep' ? 'после предлога' : 'без предлога'}
+        {t({ ru: 'Поставь', pl: 'Postaw' })} <b>{ex.pronoun.lemma}</b> ({ex.pronoun.translation}){' '}
+        {t({ ru: 'в', pl: 'w przypadku:' })} {CASE_LABELS[ex.case].pl} ·{' '}
+        {ex.context === 'prep'
+          ? t({ ru: 'после предлога', pl: 'po przyimku' })
+          : t({ ru: 'без предлога', pl: 'bez przyimka' })}
       </p>
       <TypeAnswer
         disabled={attempt !== null}

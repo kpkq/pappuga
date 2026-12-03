@@ -3,6 +3,7 @@ import { rulesById } from '../data';
 import { exercisePrompt, isSentenceExercise, type CasesExercise } from '../exercises';
 import { ADJ_COLUMN_LABELS, CASE_LABELS, NUMBER_LABELS } from '../labels';
 import type { Case } from '../types';
+import { t } from '../../../core/i18n';
 
 /** Что показать в строке ошибки: подпись и было ли исключение. */
 function describe(ex: CasesExercise): { label: string; exception: boolean } {
@@ -16,7 +17,7 @@ function describe(ex: CasesExercise): { label: string; exception: boolean } {
       exception: ex.lexeme.exception,
     };
   return {
-    label: `${CASE_LABELS[ex.case].pl}, ${ex.context === 'prep' ? 'после предлога' : 'без предлога'}`,
+    label: `${CASE_LABELS[ex.case].pl}, ${ex.context === 'prep' ? t({ ru: 'после предлога', pl: 'po przyimku' }) : t({ ru: 'без предлога', pl: 'bez przyimka' })}`,
     exception: false,
   };
 }
@@ -55,28 +56,34 @@ export function Summary({
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Итог подхода</h1>
+      <h1 className="text-2xl font-bold">{t({ ru: 'Итог подхода', pl: 'Podsumowanie serii' })}</h1>
       <div className="grid grid-cols-3 gap-3">
-        <Stat label="Точность" value={`${pct}%`} />
-        <Stat label="Верно" value={`${correct} / ${words.length}`} />
-        <Stat label="Среднее время" value={`${avgSec.toFixed(1)} с`} />
+        <Stat label={t({ ru: 'Точность', pl: 'Trafność' })} value={`${pct}%`} />
+        <Stat label={t({ ru: 'Верно', pl: 'Dobrze' })} value={`${correct} / ${words.length}`} />
+        <Stat label={t({ ru: 'Среднее время', pl: 'Średni czas' })} value={`${avgSec.toFixed(1)} ${t({ ru: 'с', pl: 's' })}`} />
       </div>
 
       {phases && (
         <div className="grid grid-cols-2 gap-3">
-          <Stat label="Фаза 1 · выбор" value={`${phases[0].ok} / ${phases[0].total}`} />
-          <Stat label="Фаза 2 · ввод" value={`${phases[1].ok} / ${phases[1].total}`} />
+          <Stat label={t({ ru: 'Фаза 1 · выбор', pl: 'Faza 1 · wybór' })} value={`${phases[0].ok} / ${phases[0].total}`} />
+          <Stat label={t({ ru: 'Фаза 2 · ввод', pl: 'Faza 2 · wpisywanie' })} value={`${phases[1].ok} / ${phases[1].total}`} />
           <p className="col-span-2 text-sm text-slate-500">
             {phases[1].ok >= phases[0].ok
-              ? 'Отлично — узнавание перешло в умение писать самому.'
-              : 'Выбрать из вариантов пока проще, чем написать самому — такие слова стоит повторить в режиме ввода.'}
+              ? t({
+                  ru: 'Отлично — узнавание перешло в умение писать самому.',
+                  pl: 'Świetnie — rozpoznawanie zamieniło się w umiejętność pisania.',
+                })
+              : t({
+                  ru: 'Выбрать из вариантов пока проще, чем написать самому — такие слова стоит повторить в режиме ввода.',
+                  pl: 'Wybór z wariantów jest na razie łatwiejszy niż pisanie — takie słowa warto powtórzyć w trybie wpisywania.',
+                })}
           </p>
         </div>
       )}
 
       {mistakes.length > 0 ? (
         <section className="space-y-2">
-          <h2 className="font-semibold">Ошибки</h2>
+          <h2 className="font-semibold">{t({ ru: 'Ошибки', pl: 'Błędy' })}</h2>
           <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
             {mistakes.map(({ ex, a }) => {
               const d = describe(ex);
@@ -90,7 +97,7 @@ export function Summary({
                         <s className="text-rose-600">{show(ex, w.given) || '—'}</s> →{' '}
                         <b className="text-emerald-700">{show(ex, w.expected)}</b>
                         <span className="text-slate-500"> · {d.label}</span>
-                        {d.exception && <span className="ml-2 text-violet-700">· исключение</span>}
+                        {d.exception && <span className="ml-2 text-violet-700">· {t({ ru: 'исключение', pl: 'wyjątek' })}</span>}
                       </div>
                     ))}
                 </li>
@@ -99,7 +106,7 @@ export function Summary({
           </ul>
         </section>
       ) : (
-        <p className="text-emerald-700">Без ошибок 🎉</p>
+        <p className="text-emerald-700">{t({ ru: 'Без ошибок', pl: 'Bez błędów' })} 🎉</p>
       )}
 
       <div className="flex flex-wrap gap-3">
@@ -108,17 +115,17 @@ export function Summary({
             onClick={() => onRepeatMistakes(mistakes.map((m) => m.ex))}
             className="rounded-lg bg-brand-600 px-5 py-2.5 font-medium text-white hover:bg-brand-700"
           >
-            Повторить ошибки ({mistakes.length})
+            {t({ ru: 'Повторить ошибки', pl: 'Powtórz błędy' })} ({mistakes.length})
           </button>
         )}
         <button
           onClick={onAgain}
           className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 font-medium hover:border-slate-400"
         >
-          Ещё подход
+          {t({ ru: 'Ещё подход', pl: 'Jeszcze jedna seria' })}
         </button>
         <button onClick={onSetup} className="px-3 py-2.5 text-slate-600 hover:text-slate-900">
-          Другие настройки
+          {t({ ru: 'Другие настройки', pl: 'Inne ustawienia' })}
         </button>
       </div>
     </div>

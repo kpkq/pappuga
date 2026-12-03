@@ -38,15 +38,22 @@
     "id": "prep_gen",
     "cases": ["D"],
     "title": "Предлоги с Dopełniaczem",
-    "explanation": "Всегда с Dopełniaczem: do, bez, dla, od, z (откуда), u, obok, koło, podczas, według, wśród, zamiast, naprzeciwko.",
+    "explanation": "Всегда с Dopełniaczem: do, bez, dla, od, z (откуда), u, obok, koło, podczas, według, wśród, zamiast, oprócz, naprzeciwko, niedaleko. Составные: z powodu, w ciągu, w czasie, na temat. od при сравнении: starszy od brata.",
     "examples": ["Idę do sklepu.", "Kawa bez cukru.", "Prezent dla mamy."]
   },
   {
     "id": "verb_gen",
     "cases": ["D"],
     "title": "Глаголы с Dopełniaczem",
-    "explanation": "Ряд глаголов управляет Dopełniaczem: szukać, potrzebować, słuchać, uczyć się, bać się, unikać, używać, pilnować, życzyć (komuś czegoś), spodziewać się. В русском многие из них требуют винительного — отсюда частые ошибки.",
+    "explanation": "Ряд глаголов управляет Dopełniaczem: szukać, potrzebować, słuchać, uczyć się, bać się, unikać, używać, pilnować, życzyć (komuś czegoś), spodziewać się. В русском многие из них требуют винительного — отсюда частые ошибки: nienawidzić (ненавидеть что), bronić (защищать кого), żałować (жалеть о чём), dotknąć (трогать что), zapomnieć (забыть что), spróbować (попробовать что), gratulować komuś czegoś (поздравлять кого с чем), uczyć kogoś czegoś (учить кого чему).",
     "examples": ["Szukam klucza.", "Słucham muzyki.", "Uczę się polskiego."]
+  },
+  {
+    "id": "verb_z_gen",
+    "cases": ["D"],
+    "title": "Глаголы с «z» + Dopełniacz",
+    "explanation": "Ряд глаголов требует z + Dopełniacz там, где в русском другой падеж или предлог: korzystać z (пользоваться чем), śmiać się z (смеяться над), cieszyć się z (радоваться чему), być dumnym z (гордиться кем), rezygnować z (отказываться от), żartować z (шутить над), słynąć z (славиться чем).",
+    "examples": ["Korzystam z internetu.", "Nie śmiej się ze mnie!", "Jestem dumny z syna."]
   },
   {
     "id": "quantity_gen",
@@ -61,6 +68,13 @@
     "title": "Числительные → Dopełniacz мн. ч.",
     "explanation": "После 5 и больше существительное стоит в Dopełniaczu множественного числа: pięć kotów, dwanaście kotów, dwadzieścia jeden kotów. Но составные на 2–4 (22–24, 32–34…) — как 2–4: Mianownik мн. ч. (dwadzieścia dwa koty). Лично-мужские существительные с любым числительным, включая dwóch, trzech, czterech, — в Dopełniaczu: dwóch studentów, pięciu lekarzy.",
     "examples": ["Pięć kotów.", "Dziesięć lat.", "Dwóch braci."]
+  },
+  {
+    "id": "numeral_collective_gen",
+    "cases": ["D"],
+    "title": "dwoje, troje, pięcioro… → Dopełniacz мн. ч.",
+    "explanation": "Собирательные числительные dwoje, troje, czworo, pięcioro… употребляются с детьми (dwoje dzieci), смешанными группами мужчин и женщин (dwoje studentów — студент и студентка) и некоторыми словами только во мн. ч. (dwoje drzwi). Существительное стоит в Dopełniaczu мн. ч., глагол в прошедшем времени — в ед. ч. ср. р.: przyszło troje dzieci.",
+    "examples": ["Mamy dwoje dzieci.", "Na spotkanie przyszło pięcioro studentów."]
   },
   {
     "id": "possession_gen",
@@ -112,6 +126,13 @@
     "examples": ["Widzę kota.", "Czytam książkę.", "Kocham mamę."]
   },
   {
+    "id": "acc_pl_virile",
+    "cases": ["B"],
+    "title": "Biernik мн. ч.: мужчины = Dopełniacz, остальные = Mianownik",
+    "explanation": "Во мн. ч. одушевлённость в польском — только у лично-мужских существительных: widzę studentów, znam tych chłopców (Biernik = Dopełniacz). Всё остальное, в том числе животные, — как Mianownik: widzę koty, karmię psy, znam te dziewczyny. Ловушка: по-русски «вижу котов», а по-польски widzę koty.",
+    "examples": ["Widzę koty na dachu.", "Znam tych studentów.", "Karmię psy sąsiada."]
+  },
+  {
     "id": "motion_acc",
     "cases": ["B"],
     "title": "w / na + направление → Biernik",
@@ -122,8 +143,29 @@
     "id": "prep_acc",
     "cases": ["B"],
     "title": "Предлоги с Biernikiem",
-    "explanation": "Biernik после: przez (через, в течение), za (за что: dziękuję za…), o (prosić o, pytać o, martwić się o), na (на срок: na tydzień), w (играть: grać w piłkę). Названия игр м. р. в Bierniku имеют форму как у одушевлённых: grać w tenisa, w brydża.",
+    "explanation": "Biernik после: przez (через: przez ulicę; из-за: przez ciebie się spóźniłem; в течение: przez tydzień), za (за что: dziękuję za…, płacić za; считать кем: uważam go za przyjaciela — в русском Творительный), na (на срок: na tydzień), w (играть: grać w piłkę; wierzyć w). Названия игр м. р. в Bierniku имеют форму как у одушевлённых: grać w tenisa, w brydża. o + Biernik (prosić o, dbać o) — отдельное правило.",
     "examples": ["Dziękuję za pomoc.", "Proszę o rachunek.", "Jadę na tydzień."]
+  },
+  {
+    "id": "prep_o_acc",
+    "cases": ["B"],
+    "title": "o + Biernik (prosić o, dbać o, chodzi o)",
+    "explanation": "Предлог o с Biernikiem — там, где в русском «о чём» с Предложным или вообще другой предлог: prosić o (просить что / о), pytać o (спрашивать про), martwić się o (беспокоиться за), dbać o (заботиться о), chodzi o (речь о), walczyć o (бороться за), starać się o (добиваться), kłócić się o (ссориться из-за). Также касание: oprzeć się o ścianę, uderzyć się o stół — и разница: o dwa lata starszy, o rozmiar mniejszy. Сравни: mówić o filmie — Miejscownik.",
+    "examples": ["Proszę o pomoc.", "Dbaj o zdrowie!", "Nie o to chodzi.", "Jestem o dwa lata starszy od brata."]
+  },
+  {
+    "id": "prep_po_acc",
+    "cases": ["B"],
+    "title": "po + Biernik = «за чем» (iść po chleb)",
+    "explanation": "po + Biernik значит «сходить, съездить за кем-то / чем-то»: idę po chleb (за хлебом), przyjadę po ciebie (заеду за тобой). Сравни: po pracy, po parku — Miejscownik («после», «по»).",
+    "examples": ["Idę do sklepu po mleko.", "Przyjadę po ciebie o ósmej."]
+  },
+  {
+    "id": "motion_place_acc",
+    "cases": ["B"],
+    "title": "nad / pod / przed / za / między (куда?) → Biernik",
+    "explanation": "С предлогами nad, pod, przed, za, między при движении (куда?) — Biernik, а при местоположении (где?) — Narzędnik: jedziemy nad morze ↔ mieszkamy nad morzem, kot wszedł pod łóżko ↔ kot śpi pod łóżkiem.",
+    "examples": ["Jedziemy nad morze.", "Kot wszedł pod łóżko.", "Schował się za drzewo."]
   },
   {
     "id": "time_acc",
@@ -136,7 +178,7 @@
     "id": "verb_na_acc",
     "cases": ["B"],
     "title": "Глаголы с «na» + Biernik",
-    "explanation": "Ряд глаголов требует na + Biernik: czekać na (ждать), patrzeć na (смотреть на), liczyć na (рассчитывать на), zgadzać się na (соглашаться на), uważać na (беречься, осторожно с…). В русском «ждать кого» — без предлога, а в польском обязательно czekać na kogoś. Падеж не меняется при отрицании: nie zgodzili się na wycieczkę.",
+    "explanation": "Ряд глаголов требует na + Biernik: czekać na (ждать), patrzeć na (смотреть на), liczyć na (рассчитывать на), zgadzać się na (соглашаться на), uważać na (беречься, осторожно с…). В русском «ждать кого» — без предлога, а в польском обязательно czekać na kogoś. Ещё ловушки: chorować na (болеть чем: choruje na grypę), głosować na (голосовать за), zasłużyć na (заслужить что). Падеж не меняется при отрицании: nie zgodzili się na wycieczkę.",
     "examples": ["Czekam na autobus.", "Patrz na mnie!", "Uważaj na samochody!"]
   },
   {
@@ -189,11 +231,25 @@
     "examples": ["Kot śpi pod stołem.", "Czekam przed szkołą."]
   },
   {
+    "id": "time_przed_instr",
+    "cases": ["N"],
+    "title": "przed + Narzędnik — время («перед», «до»)",
+    "explanation": "przed + Narzędnik о времени — «перед чем-то, раньше чего-то»: przed obiadem, przed egzaminem, przed wyjazdem. Ловушка: русское «до обеда» в значении «раньше» — po polsku przed obiadem; do obiadu — «вплоть до обеда».",
+    "examples": ["Myję ręce przed obiadem.", "Denerwuję się przed egzaminem."]
+  },
+  {
     "id": "verb_instr",
     "cases": ["N"],
     "title": "Глаголы с Narzędnikiem",
-    "explanation": "Narzędnik требуют: interesować się, zajmować się, opiekować się, kierować, rządzić. Внимание: cieszyć się + Narzędnik только в значении «пользоваться, обладать» (cieszyć się zdrowiem, popularnością); «радоваться чему-то» — cieszyć się z + Dopełniacz (cieszę się z prezentu). martwić się czymś возможно, но чаще martwić się o + Biernik.",
+    "explanation": "Narzędnik требуют: interesować się, zajmować się, opiekować się (заботиться о ком), kierować, rządzić, przejmować się (переживать из-за: nie przejmuj się tym), dzielić się (делиться чем), chwalić się (хвастаться чем). Внимание: cieszyć się + Narzędnik только в значении «пользоваться, обладать» (cieszyć się zdrowiem, popularnością); «радоваться чему-то» — cieszyć się z + Dopełniacz (cieszę się z prezentu). martwić się czymś возможно, но чаще martwić się o + Biernik.",
     "examples": ["Interesuję się historią.", "Opiekuję się babcią."]
+  },
+  {
+    "id": "verb_za_instr",
+    "cases": ["N"],
+    "title": "Глаголы с «za» + Narzędnik (tęsknić za)",
+    "explanation": "za + Narzędnik при глаголах: tęsknić za (скучать по), iść / chodzić za kimś (идти следом), rozglądać się za (подыскивать), przepadać za (обожать). Не путать с wyjść za mąż za kogoś — там Biernik.",
+    "examples": ["Tęsknię za tobą.", "Idź za mną!", "Rozglądam się za nowym mieszkaniem."]
   },
   {
     "id": "location_loc",
@@ -231,10 +287,31 @@
     "examples": ["W styczniu często pada śnieg.", "Urodziłam się w 1995 roku.", "W przyszłym tygodniu mam urlop."]
   },
   {
+    "id": "time_o_loc",
+    "cases": ["Ms"],
+    "title": "o + Miejscownik — время по часам (o piątej)",
+    "explanation": "Во сколько? — o + порядковое числительное ж. р. (godzina) в Miejscowniku: o piątej, o dwunastej, o której? Минуты — количественным числительным: o ósmej piętnaście. Сравни: od ósmej do szesnastej — Dopełniacz.",
+    "examples": ["Spotkajmy się o piątej.", "O której zaczyna się film?"]
+  },
+  {
+    "id": "verb_na_loc",
+    "cases": ["Ms"],
+    "title": "Глаголы с «na» + Miejscownik (zależy mi na)",
+    "explanation": "na + Miejscownik при глаголах: zależeć komuś na (быть важным: zależy mi na tym), znać się na (разбираться в), grać na (gitarze, pianinie), polegać na (заключаться в), oszczędzać na (экономить на), zarabiać na. Сравни: liczyć na kogoś, czekać na coś — Biernik.",
+    "examples": ["Zależy mi na tej pracy.", "Znam się na komputerach.", "Gram na gitarze."]
+  },
+  {
+    "id": "verb_w_loc",
+    "cases": ["Ms"],
+    "title": "Глаголы и обороты с «w» + Miejscownik",
+    "explanation": "w + Miejscownik при глаголах и оборотах: zakochać się w (влюбиться в кого — в русском Винительный), brać udział w (участвовать в), mieć doświadczenie w, specjalizować się w, chodzić w (czapce, dżinsach), być w (dobrym humorze).",
+    "examples": ["Zakochałem się w Krakowie.", "Biorę udział w konkursie.", "Chodzi w czapce nawet latem."]
+  },
+  {
     "id": "vocative",
     "cases": ["W"],
     "title": "Обращение → Wołacz",
-    "explanation": "При обращении к человеку используется Wołacz: Mamo!, Panie Janie!, Kasiu!, Przyjacielu!",
+    "explanation": "При обращении к человеку используется Wołacz: Mamo!, Panie Janie!, Kasiu!, Przyjacielu! Мужские имена: Marku!, Piotrze!, Pawle!, Tomku!; pan + должность: panie doktorze, panie kierowniku.",
     "examples": ["Mamo, gdzie jesteś?", "Dzień dobry, panie profesorze!"]
   },
   {

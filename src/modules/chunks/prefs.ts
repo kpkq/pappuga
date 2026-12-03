@@ -8,6 +8,7 @@ import {
   type SmartOptions,
 } from '../../core/srs';
 import { CHUNK_INTERVAL_DAYS, type ChunkSrs } from './progress';
+import { t } from '../../core/i18n';
 
 /** Настройки модуля «Чанки» (SPEC §10, этап 13). */
 export interface ChunkPrefs {
@@ -28,9 +29,9 @@ export interface ChunkPrefs {
 }
 
 export const CHUNK_INTERVAL_PRESETS = [
-  { id: 'dense', title: 'Плотно', days: [1, 1, 2, 3, 5] },
-  { id: 'normal', title: 'Обычно', days: CHUNK_INTERVAL_DAYS },
-  { id: 'sparse', title: 'Редко', days: [1, 3, 7, 14, 21] },
+  { id: 'dense', get title() { return t({ ru: 'Плотно', pl: 'Gęsto' }); }, days: [1, 1, 2, 3, 5] },
+  { id: 'normal', get title() { return t({ ru: 'Обычно', pl: 'Normalnie' }); }, days: CHUNK_INTERVAL_DAYS },
+  { id: 'sparse', get title() { return t({ ru: 'Редко', pl: 'Rzadko' }); }, days: [1, 3, 7, 14, 21] },
 ];
 
 export const DEFAULT_CHUNK_PREFS: ChunkPrefs = {

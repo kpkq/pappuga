@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import type { Adjective, Lexeme, Pronoun, Reference, Rule, Sentence } from '../src/modules/cases/types';
 import {
   coverageReport,
+  diversityWarnings,
   validateAdjectives,
   validateLexemes,
   validatePronouns,
@@ -60,6 +61,11 @@ const warnings = results.flatMap((r) => r.warnings);
 
 console.log(`Правил: ${rules.length}`);
 console.log(coverageReport(sentences));
+const diversity = diversityWarnings(sentences);
+if (diversity.length) {
+  console.log(`  ⚠ разнообразие (SPEC §9): ${diversity.length}`);
+  for (const w of diversity) console.log(`    - ${w}`);
+}
 console.log(
   `Лексем для склонения: ${lexemes.length} (исключений: ${lexemes.filter((l) => l.exception).length}), местоимений: ${pronouns.length}, прилагательных: ${adjectives.length} (в топе: ${adjectives.filter((a) => a.rank).length})`,
 );

@@ -15,6 +15,7 @@ import {
 } from '../exercises';
 import { chunkPrefs } from '../prefs';
 import { ExampleText, Gap } from '../ui/ExampleText';
+import { t } from '../../../core/i18n';
 
 /** Не уводить фокус из поля ввода при нажатии на лампочку (на телефоне спряталась бы клавиатура). */
 const keepFocus = (e: { preventDefault: () => void }) => e.preventDefault();
@@ -57,7 +58,7 @@ export function Typed({
         </div>
       ) : (
         <div>
-          <p className="text-sm text-slate-500">Напиши по-польски:</p>
+          <p className="text-sm text-slate-500">{t({ ru: 'Напиши по-польски:', pl: 'Napisz po polsku:' })}</p>
           <p className="text-2xl font-semibold">{produceTarget(ex).ru}</p>
         </div>
       )}
@@ -70,9 +71,12 @@ export function Typed({
             onClick={() => setLevel((l) => Math.min(l + 1, max))}
             disabled={level >= max}
             className="touch-manipulation rounded-lg border border-beak-400 bg-beak-300/30 px-3 py-1.5 text-slate-800 hover:bg-beak-300/60 disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400"
-            title="Открыть ещё по одной букве в каждом слове. Верный ответ с подсказкой не поднимает ступень."
+            title={t({
+              ru: 'Открыть ещё по одной букве в каждом слове. Верный ответ с подсказкой не поднимает ступень.',
+              pl: 'Odsłoń jeszcze jedną literę w każdym słowie. Poprawna odpowiedź z podpowiedzią nie podnosi poziomu.',
+            })}
           >
-            💡 {level > free ? 'Ещё букву' : 'Подсказка'}
+            💡 {level > free ? t({ ru: 'Ещё букву', pl: 'Jeszcze literę' }) : t({ ru: 'Подсказка', pl: 'Podpowiedź' })}
           </button>
           {mask && (
             <span className="font-mono text-base tracking-wider text-slate-700" lang="pl">
@@ -81,13 +85,17 @@ export function Typed({
           )}
         </div>
       ) : (
-        isHinted(attempt) && <p className="text-sm text-slate-500">💡 с подсказкой — ступень не поднимается</p>
+        isHinted(attempt) && <p className="text-sm text-slate-500">
+            💡 {t({ ru: 'с подсказкой — ступень не поднимается', pl: 'z podpowiedzią — poziom nie rośnie' })}
+          </p>
       )}
 
       <TypeAnswer
         disabled={answered}
         state={answered ? (attempt.correct ? 'correct' : 'wrong') : undefined}
-        placeholder={ex.mode === 'cloze' ? 'Впиши пропущенное…' : 'Фраза по-польски…'}
+        placeholder={
+          ex.mode === 'cloze' ? t({ ru: 'Впиши пропущенное…', pl: 'Wpisz brakujące…' }) : t({ ru: 'Фраза по-польски…', pl: 'Zwrot po polsku…' })
+        }
         onSubmit={(v) => onAnswer(gradeTyped(ex, v, level > free, prefs.lenientDiacritics))}
       />
     </div>

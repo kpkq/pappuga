@@ -6,6 +6,7 @@ import { isSelfAccepted, type ChunkExercise } from '../exercises';
 import { ERROR_KIND_LABELS } from '../labels';
 import type { ChunkErrorKind, TypedErrorKind } from '../types';
 import { ChunkDetails } from './ChunkCard';
+import { t } from '../../../core/i18n';
 
 /**
  * Обратная связь. Для ввода при ошибке — подсветка различий и «Я прав — засчитать» (клавиша Z),
@@ -64,18 +65,20 @@ export function ChunkFeedback({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="text-lg font-semibold">
           {accepted ? (
-            <span className="text-emerald-800">✓ Засчитано вручную</span>
+            <span className="text-emerald-800">{t({ ru: '✓ Засчитано вручную', pl: '✓ Zaliczone ręcznie' })}</span>
           ) : attempt.correct ? (
             <span className="text-emerald-800">
-              ✓ Верно
+              {t({ ru: '✓ Верно', pl: '✓ Dobrze' })}
               {attempt.diacriticOnly && (
-                <span className="ml-2 text-sm font-normal text-slate-600">— засчитано, но проверь диакритику</span>
+                <span className="ml-2 text-sm font-normal text-slate-600">
+                  — {t({ ru: 'засчитано, но проверь диакритику', pl: 'zaliczone, ale sprawdź znaki diakrytyczne' })}
+                </span>
               )}
             </span>
           ) : near ? (
-            <span className="text-slate-900">Почти верно</span>
+            <span className="text-slate-900">{t({ ru: 'Почти верно', pl: 'Prawie dobrze' })}</span>
           ) : (
-            <span className="text-rose-800">✗ Неверно</span>
+            <span className="text-rose-800">{t({ ru: '✗ Неверно', pl: '✗ Źle' })}</span>
           )}
           {kind && !attempt.correct && (
             <span className="ml-2 text-sm font-normal text-slate-600">— {ERROR_KIND_LABELS[kind]}</span>
@@ -86,9 +89,12 @@ export function ChunkFeedback({
             <button
               onClick={onSelfAccept}
               className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm hover:border-emerald-500 hover:text-emerald-800"
-              title="Ответ по сути верный (опечатка или другой правильный вариант) — засчитать"
+              title={t({
+                ru: 'Ответ по сути верный (опечатка или другой правильный вариант) — засчитать',
+                pl: 'Odpowiedź w istocie poprawna (literówka albo inny poprawny wariant) — zalicz',
+              })}
             >
-              Я прав — засчитать <kbd className="ml-1 text-xs text-slate-400">Z</kbd>
+              {t({ ru: 'Я прав — засчитать', pl: 'Mam rację — zalicz' })} <kbd className="ml-1 text-xs text-slate-400">Z</kbd>
             </button>
           )}
           {canUndo && (
@@ -96,14 +102,14 @@ export function ChunkFeedback({
               onClick={onUndo}
               className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm hover:border-slate-500"
             >
-              Отменить <kbd className="ml-1 text-xs text-slate-400">Z</kbd>
+              {t({ ru: 'Отменить', pl: 'Cofnij' })} <kbd className="ml-1 text-xs text-slate-400">Z</kbd>
             </button>
           )}
           <button
             onClick={onNext}
             className="hidden rounded-lg bg-slate-900 px-4 py-2 font-medium text-white hover:bg-slate-700 sm:block"
           >
-            Дальше <span className="ml-1 text-sm opacity-70">Enter</span>
+            {t({ ru: 'Дальше', pl: 'Dalej' })} <span className="ml-1 text-sm opacity-70">Enter</span>
           </button>
         </div>
       </div>
@@ -114,7 +120,10 @@ export function ChunkFeedback({
       )}
       {accepted && (
         <p className="text-xs text-slate-500">
-          Ответ засчитан как верный, а то, что ты ввёл, сохранено — потом такие варианты можно добавить в допустимые.
+          {t({
+            ru: 'Ответ засчитан как верный, а то, что ты ввёл, сохранено — потом такие варианты можно добавить в допустимые.',
+            pl: 'Odpowiedź zaliczona jako poprawna, a to, co wpisałeś, zostało zapisane — później takie warianty można dodać do dopuszczalnych.',
+          })}
         </p>
       )}
 
@@ -125,18 +134,21 @@ export function ChunkFeedback({
       <div className="text-sm">
         {known ? (
           <span className="text-slate-600">
-            ✓ Эта фраза больше не будет попадаться.{' '}
+            ✓ {t({ ru: 'Эта фраза больше не будет попадаться.', pl: 'Ten zwrot nie będzie się już pojawiał.' })}{' '}
             <button onClick={onToggleKnown} className="text-brand-700 hover:underline">
-              Вернуть
+              {t({ ru: 'Вернуть', pl: 'Przywróć' })}
             </button>
           </span>
         ) : (
           <button
             onClick={onToggleKnown}
             className="text-slate-500 underline-offset-2 hover:text-slate-900 hover:underline"
-            title="Фраза больше не будет попадаться в тренировках. Вернуть можно в настройке подхода."
+            title={t({
+              ru: 'Фраза больше не будет попадаться в тренировках. Вернуть можно в настройке подхода.',
+              pl: 'Zwrot nie będzie się już pojawiał w treningach. Przywrócić go można w ustawieniach serii.',
+            })}
           >
-            Уже знаю — не показывать
+            {t({ ru: 'Уже знаю — не показывать', pl: 'Już znam — nie pokazuj' })}
           </button>
         )}
       </div>

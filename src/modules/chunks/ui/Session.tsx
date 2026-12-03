@@ -8,6 +8,7 @@ import { MODE_INFO, selfAccept, undoSelfAccept, type ChunkExercise } from '../ex
 import { Typed } from '../modes/Typed';
 import { ChunkFeedback } from './ChunkFeedback';
 import { Intro } from './Intro';
+import { t } from '../../../core/i18n';
 
 const noop = () => {};
 
@@ -97,7 +98,7 @@ export function ChunkSession({
       const pastKnown = known.has(pastEx.chunk.id);
       return (
         <div className="space-y-8">
-          <PastViewBar nav={past} label={`Просмотр · вопрос ${viewIdx + 1} · ${MODE_INFO[pastEx.mode].title}`} />
+          <PastViewBar nav={past} label={`${t({ ru: 'Просмотр · вопрос', pl: 'Podgląd · pytanie' })} ${viewIdx + 1} · ${MODE_INFO[pastEx.mode].title}`} />
           <Typed key={`past-${viewIdx}`} ex={pastEx} attempt={pastAttempt} onAnswer={noop} />
           <ChunkFeedback
             ex={pastEx}
@@ -121,15 +122,17 @@ export function ChunkSession({
         <div className="flex items-center justify-between text-sm text-slate-500">
           <span>
             <span className="mr-2 rounded-full bg-brand-50 px-2 py-0.5 font-medium text-brand-700">
-              {showIntro ? 'Знакомство' : MODE_INFO[ex.mode].title}
+              {showIntro ? t({ ru: 'Знакомство', pl: 'Zapoznanie' }) : MODE_INFO[ex.mode].title}
             </span>
-            Вопрос {s.index + 1} из {s.total}
+            {t({ ru: `Вопрос ${s.index + 1} из ${s.total}`, pl: `Pytanie ${s.index + 1} z ${s.total}` })}
           </span>
           <span className="flex items-center gap-3 sm:gap-4">
             <BackButton onClick={past.back} disabled={!past.canBack} />
-            <span>Верно: {correctSoFar}</span>
+            <span>
+              {t({ ru: 'Верно', pl: 'Dobrze' })}: {correctSoFar}
+            </span>
             <button onClick={onQuit} className="hover:text-slate-900">
-              Завершить
+              {t({ ru: 'Завершить', pl: 'Zakończ' })}
             </button>
           </span>
         </div>
@@ -167,7 +170,7 @@ export function ChunkSession({
           onClick={next}
           className={`text-white ${current.correct ? 'bg-brand-600 active:bg-brand-700' : 'bg-slate-900 active:bg-slate-700'}`}
         >
-          Дальше →
+          {t({ ru: 'Дальше →', pl: 'Dalej →' })}
         </PinnedButton>
       )}
     </div>

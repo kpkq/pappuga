@@ -3,21 +3,23 @@ import { pronouns, reference, rules, sentences } from '../modules/cases/data';
 import { CASE_LABELS } from '../modules/cases/labels';
 import { AdjectiveCaseLine, AdjectivesReference } from '../modules/cases/ui/AdjectivesReference';
 import { CASES, GENDERS, type Case, type Gender, type RefEnding } from '../modules/cases/types';
+import { localized, t } from '../core/i18n';
 
 type Tab = 'summary' | Case | 'pron' | 'adj';
 const TABS: { id: Tab; label: string }[] = [
-  { id: 'summary', label: 'Сводка' },
+  { id: 'summary', get label() { return t({ ru: 'Сводка', pl: 'Przegląd' }); } },
   ...CASES.map((c) => ({ id: c as Tab, label: CASE_LABELS[c].pl })),
-  { id: 'pron', label: 'Местоимения' },
-  { id: 'adj', label: 'Прилагательные' },
+  { id: 'pron', get label() { return t({ ru: 'Местоимения', pl: 'Zaimki' }); } },
+  { id: 'adj', get label() { return t({ ru: 'Прилагательные', pl: 'Przymiotniki' }); } },
 ];
 
+const MASC = { ru: 'м. р.', pl: 'r. m.' };
 const GENDER_SHORT: Record<Gender, { title: string; hint: string }> = {
-  'm-pers': { title: 'м. р.', hint: 'люди' },
-  'm-anim': { title: 'м. р.', hint: 'животные' },
-  'm-inan': { title: 'м. р.', hint: 'предметы' },
-  f: { title: 'ж. р.', hint: '' },
-  n: { title: 'ср. р.', hint: '' },
+  'm-pers': localized({ title: MASC, hint: { ru: 'люди', pl: 'osoby' } }),
+  'm-anim': localized({ title: MASC, hint: { ru: 'животные', pl: 'zwierzęta' } }),
+  'm-inan': localized({ title: MASC, hint: { ru: 'предметы', pl: 'rzeczy' } }),
+  f: localized({ title: { ru: 'ж. р.', pl: 'r. ż.' }, hint: { ru: '', pl: '' } }),
+  n: localized({ title: { ru: 'ср. р.', pl: 'r. n.' }, hint: { ru: '', pl: '' } }),
 };
 
 export default function ReferencePage() {
@@ -31,8 +33,8 @@ export default function ReferencePage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Справочник</h1>
-      <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" aria-label="Разделы справочника">
+      <h1 className="text-2xl font-bold">{t({ ru: 'Справочник', pl: 'Kompendium' })}</h1>
+      <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" aria-label={t({ ru: 'Разделы справочника', pl: 'Działy kompendium' })}>
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -60,18 +62,20 @@ function SummaryTab({ onOpen }: { onOpen: (t: Tab) => void }) {
   return (
     <section className="space-y-3">
       <p className="text-sm text-slate-600">
-        Главные окончания на одном экране. Нажми на падеж, чтобы открыть подробности: предлоги, все варианты
-        окончаний, исключения и примеры.
+        {t({
+          ru: 'Главные окончания на одном экране. Нажми на падеж, чтобы открыть подробности: предлоги, все варианты окончаний, исключения и примеры.',
+          pl: 'Najważniejsze końcówki na jednym ekranie. Kliknij przypadek, aby zobaczyć szczegóły: przyimki, wszystkie warianty końcówek, wyjątki i przykłady.',
+        })}
       </p>
       <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
         <table className="w-full min-w-[36rem] text-sm">
           <thead className="bg-slate-50 text-left text-slate-500">
             <tr>
-              <th className="px-3 py-2 font-medium">Падеж</th>
-              <th className="px-3 py-2 font-medium">м. р. ед.</th>
-              <th className="px-3 py-2 font-medium">ж. р. ед.</th>
-              <th className="px-3 py-2 font-medium">ср. р. ед.</th>
-              <th className="px-3 py-2 font-medium">мн. ч.</th>
+              <th className="px-3 py-2 font-medium">{t({ ru: 'Падеж', pl: 'Przypadek' })}</th>
+              <th className="px-3 py-2 font-medium">{t({ ru: 'м. р. ед.', pl: 'r. m. l. poj.' })}</th>
+              <th className="px-3 py-2 font-medium">{t({ ru: 'ж. р. ед.', pl: 'r. ż. l. poj.' })}</th>
+              <th className="px-3 py-2 font-medium">{t({ ru: 'ср. р. ед.', pl: 'r. n. l. poj.' })}</th>
+              <th className="px-3 py-2 font-medium">{t({ ru: 'мн. ч.', pl: 'l. mn.' })}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -145,7 +149,7 @@ function CaseTab({ c }: { c: Case }) {
             onClick={() => navigate('/train/cases', { state: { preset: { cases: [c] } } })}
             className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
           >
-            Тренировать {CASE_LABELS[c].pl}
+            {t({ ru: 'Тренировать', pl: 'Ćwicz' })} {CASE_LABELS[c].pl}
           </button>
         </div>
         <p className="text-slate-700">{rc.usage}</p>
@@ -155,13 +159,13 @@ function CaseTab({ c }: { c: Case }) {
         <div className="grid gap-4 sm:grid-cols-2">
           {rc.prepositions.length > 0 && (
             <section className="space-y-2">
-              <h3 className="text-sm font-medium text-slate-500">Предлоги</h3>
+              <h3 className="text-sm font-medium text-slate-500">{t({ ru: 'Предлоги', pl: 'Przyimki' })}</h3>
               <Chips items={rc.prepositions} />
             </section>
           )}
           {rc.verbs.length > 0 && (
             <section className="space-y-2">
-              <h3 className="text-sm font-medium text-slate-500">Глаголы и конструкции</h3>
+              <h3 className="text-sm font-medium text-slate-500">{t({ ru: 'Глаголы и конструкции', pl: 'Czasowniki i konstrukcje' })}</h3>
               <Chips items={rc.verbs} />
             </section>
           )}
@@ -169,14 +173,14 @@ function CaseTab({ c }: { c: Case }) {
       )}
 
       <section className="space-y-2">
-        <h3 className="font-semibold">Окончания</h3>
+        <h3 className="font-semibold">{t({ ru: 'Окончания', pl: 'Końcówki' })}</h3>
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
           <table className="w-full text-sm">
             <thead className="bg-slate-50 text-left text-slate-500">
               <tr>
-                <th className="w-16 px-2 py-2 font-medium sm:w-28 sm:px-3">Род</th>
-                <th className="px-3 py-2 font-medium">ед. ч.</th>
-                <th className="px-3 py-2 font-medium">мн. ч.</th>
+                <th className="w-16 px-2 py-2 font-medium sm:w-28 sm:px-3">{t({ ru: 'Род', pl: 'Rodzaj' })}</th>
+                <th className="px-3 py-2 font-medium">{t({ ru: 'ед. ч.', pl: 'l. poj.' })}</th>
+                <th className="px-3 py-2 font-medium">{t({ ru: 'мн. ч.', pl: 'l. mn.' })}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -203,7 +207,7 @@ function CaseTab({ c }: { c: Case }) {
       </section>
 
       <section className="space-y-2 rounded-xl border border-beak-300 bg-beak-300/20 p-4">
-        <h3 className="font-semibold">Запомни</h3>
+        <h3 className="font-semibold">{t({ ru: 'Запомни', pl: 'Zapamiętaj' })}</h3>
         <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-700">
           {rc.notes.map((n) => (
             <li key={n}>{n}</li>
@@ -212,7 +216,7 @@ function CaseTab({ c }: { c: Case }) {
       </section>
 
       <section className="space-y-2">
-        <h3 className="font-semibold">Примеры</h3>
+        <h3 className="font-semibold">{t({ ru: 'Примеры', pl: 'Przykłady' })}</h3>
         <ul className="space-y-1.5">
           {rc.examples.map((e) => (
             <li key={e.pl} className="text-sm">
@@ -224,14 +228,14 @@ function CaseTab({ c }: { c: Case }) {
 
       {caseRules.length > 0 && (
         <section className="space-y-2">
-          <h3 className="font-semibold">Правила в тренажёре</h3>
+          <h3 className="font-semibold">{t({ ru: 'Правила в тренажёре', pl: 'Reguły w trenerze' })}</h3>
           <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
             {caseRules.map((r) => (
               <details key={r.id} className="group">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 hover:bg-slate-50">
                   <span className="font-medium">{r.title}</span>
                   <span className="flex shrink-0 items-center gap-3 text-xs text-slate-400">
-                    {countByRule.get(r.id) ?? 0} заданий
+                    {countByRule.get(r.id) ?? 0} {t({ ru: 'заданий', pl: 'zadań' })}
                     <span className="text-base transition group-open:rotate-180">▾</span>
                   </span>
                 </summary>
@@ -243,7 +247,7 @@ function CaseTab({ c }: { c: Case }) {
                       onClick={() => navigate('/train/cases', { state: { preset: { rules: [r.id] } } })}
                       className="text-brand-700 hover:underline"
                     >
-                      Тренировать это правило →
+                      {t({ ru: 'Тренировать это правило →', pl: 'Ćwicz tę regułę →' })}
                     </button>
                   )}
                 </div>
@@ -263,17 +267,18 @@ function PronounsTab() {
   return (
     <article className="space-y-6">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="text-2xl font-bold">Местоимения</h2>
+        <h2 className="text-2xl font-bold">{t({ ru: 'Местоимения', pl: 'Zaimki' })}</h2>
         <button
           onClick={() => navigate('/train/cases', { state: { preset: { modes: ['pronouns'] } } })}
           className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
         >
-          Тренировать местоимения
+          {t({ ru: 'Тренировать местоимения', pl: 'Ćwicz zaimki' })}
         </button>
       </div>
       <p className="text-sm text-slate-600">
-        В клетке: полная форма, <span className="text-slate-500">краткая (кратк.)</span> и{' '}
-        <b className="text-brand-700">после предлога</b>.
+        {t({ ru: 'В клетке: полная форма,', pl: 'W komórce: forma pełna,' })}{' '}
+        <span className="text-slate-500">{t({ ru: 'краткая (кратк.)', pl: 'krótka (krót.)' })}</span>{' '}
+        {t({ ru: 'и', pl: 'i' })} <b className="text-brand-700">{t({ ru: 'после предлога', pl: 'po przyimku' })}</b>.
       </p>
       <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
         <table className="w-full min-w-[44rem] text-sm">
@@ -302,7 +307,7 @@ function PronounsTab() {
                     <td key={p.lemma} className="px-3 py-2">
                       {empty && <div className="text-slate-300">—</div>}
                       {plain.length > 0 && <div>{plain.join(', ')}</div>}
-                      {short.length > 0 && <div className="text-slate-500">{short.join(', ')} (кратк.)</div>}
+                      {short.length > 0 && <div className="text-slate-500">{short.join(', ')} ({t({ ru: 'кратк.', pl: 'krót.' })})</div>}
                       {c !== 'M' && prep.length > 0 && <div className="font-semibold text-brand-700">{prep.join(', ')}</div>}
                     </td>
                   );
@@ -314,7 +319,7 @@ function PronounsTab() {
       </div>
 
       <section className="space-y-2 rounded-xl border border-beak-300 bg-beak-300/20 p-4">
-        <h3 className="font-semibold">Запомни</h3>
+        <h3 className="font-semibold">{t({ ru: 'Запомни', pl: 'Zapamiętaj' })}</h3>
         <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-700">
           {reference.pronounNotes.map((n) => (
             <li key={n}>{n}</li>
@@ -324,7 +329,7 @@ function PronounsTab() {
 
       {pronRules.length > 0 && (
         <section className="space-y-2">
-          <h3 className="font-semibold">Правила в тренажёре</h3>
+          <h3 className="font-semibold">{t({ ru: 'Правила в тренажёре', pl: 'Reguły w trenerze' })}</h3>
           {pronRules.map((r) => (
             <div key={r.id} className="rounded-xl border border-slate-200 bg-white p-4 text-sm">
               <div className="font-medium">{r.title}</div>

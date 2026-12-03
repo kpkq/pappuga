@@ -71,7 +71,7 @@
       { "text": "martwię o ciebie", "kind": "other" }
     ],
     "pattern": "martwić się o kogoś / o coś",
-    "rules": ["prep_acc"],
+    "rules": ["prep_o_acc"],
     "l1Trap": "«Волнуюсь за тебя / о тебе» → martwię się o + Biernik: o ciebie.",
     "verified": false
   },
@@ -97,7 +97,7 @@
       { "text": "zapytać się drogę", "kind": "prep" }
     ],
     "pattern": "(za)pytać kogoś o coś",
-    "rules": ["prep_acc"],
+    "rules": ["prep_o_acc"],
     "l1Trap": "«Спросить дорогу» — без предлога, а по-польски zapytać o + Biernik.",
     "verified": false
   },
@@ -295,7 +295,7 @@
       { "text": "zabotić się o zdrowie", "kind": "word" }
     ],
     "pattern": "dbać o kogoś / o coś",
-    "rules": ["prep_acc"],
+    "rules": ["prep_o_acc"],
     "l1Trap": "«Заботиться о чём» (о + П.) → dbać o + Biernik: o zdrowie (не o zdrowiu).",
     "verified": false
   }

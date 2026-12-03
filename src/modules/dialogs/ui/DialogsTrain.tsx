@@ -8,6 +8,7 @@ import { useDialogStatuses } from '../useDialogStatuses';
 import { DialogPlay } from './DialogPlay';
 import { DialogSummary } from './DialogSummary';
 import { DialogList, ThemeGrid } from './ThemePicker';
+import { t } from '../../../core/i18n';
 
 type Phase =
   | { name: 'themes' }
@@ -122,11 +123,14 @@ export default function DialogsTrain() {
       {saved && savedDialog && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 text-sm">
           <span>
-            Незаконченный диалог «{savedDialog.title}»: пройдено {saved.attempts.length} из {saved.exercises.length} пропусков.
+            {t({
+              ru: `Незаконченный диалог «${savedDialog.title}»: пройдено ${saved.attempts.length} из ${saved.exercises.length} пропусков.`,
+              pl: `Niedokończony dialog „${savedDialog.title}”: uzupełniono ${saved.attempts.length} z ${saved.exercises.length} luk.`,
+            })}
           </span>
           <span className="flex gap-2">
             <button onClick={resume} className="rounded-lg bg-brand-600 px-4 py-1.5 font-medium text-white hover:bg-brand-700">
-              Продолжить
+              {t({ ru: 'Продолжить', pl: 'Kontynuuj' })}
             </button>
             <button
               onClick={() => {
@@ -135,14 +139,16 @@ export default function DialogsTrain() {
               }}
               className="rounded-lg border border-slate-300 bg-white px-4 py-1.5 hover:border-slate-400"
             >
-              Сбросить
+              {t({ ru: 'Сбросить', pl: 'Odrzuć' })}
             </button>
           </span>
         </div>
       )}
       <p className="text-slate-600">
-        Выбери тему и диалог. На месте пропуска — задание: что нужно сказать. Выбери подходящую реплику из четырёх
-        (три — ловушки: падеж, калька с русского, не то обращение…) или напиши её сам.
+        {t({
+          ru: 'Выбери тему и диалог. На месте пропуска — задание: что нужно сказать. Выбери подходящую реплику из четырёх (три — ловушки: падеж, калька с русского, не то обращение…) или напиши её сам.',
+          pl: 'Wybierz temat i dialog. W miejscu luki jest zadanie: co trzeba powiedzieć. Wybierz właściwą kwestię z czterech (trzy to pułapki: przypadek, kalka z rosyjskiego, zła forma zwracania się…) albo napisz ją sam.',
+        })}
       </p>
       <ModeSwitch mode={mode} onChange={setMode} />
       <ThemeGrid statuses={statuses} onOpen={(theme) => setPhase({ name: 'list', theme })} />
@@ -153,7 +159,7 @@ export default function DialogsTrain() {
 /** Переключатель режима: «Выбор» из 4 или «Ввод» (SPEC §13). */
 function ModeSwitch({ mode, onChange }: { mode: DialogMode; onChange: (m: DialogMode) => void }) {
   return (
-    <div className="inline-flex rounded-lg border border-slate-200 bg-white p-1" role="radiogroup" aria-label="Режим">
+    <div className="inline-flex rounded-lg border border-slate-200 bg-white p-1" role="radiogroup" aria-label={t({ ru: 'Режим', pl: 'Tryb' })}>
       {DIALOG_MODES.map((m) => {
         const on = m.id === mode;
         return (

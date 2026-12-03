@@ -128,7 +128,7 @@
       { "text": "podpisać umowa o pracę", "kind": "case" },
       { "text": "podpisać kontrakt pracy", "kind": "word" }
     ],
-    "rules": ["prep_acc"],
+    "rules": ["prep_o_acc"],
     "l1Trap": "«Трудовой договор» → umowa o pracę (o + Biernik).",
     "verified": false
   },

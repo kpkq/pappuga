@@ -1,0 +1,25 @@
+[
+  {"id": "prep_acc-002", "text": "Proszę o {0}.", "translation": "Счёт, пожалуйста.", "verified": false, "source": "llm",
+   "slots": [{"answer": "rachunek", "lemma": "rachunek", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun",
+     "trigger": {"type": "prep", "word": "o (prosić o)"}, "rule": "prep_o_acc", "exception": false,
+     "distractors": [{"form": "rachunku", "case": "D", "number": "sg"}, {"form": "rachunkiem", "case": "N", "number": "sg"}, {"form": "rachunkowi", "case": "C", "number": "sg"}]}]},
+  {"id": "prep_acc-004", "text": "Martwię się o {0}.", "translation": "Я волнуюсь за сына.", "verified": false, "source": "llm",
+   "slots": [{"answer": "syna", "lemma": "syn", "case": "B", "number": "sg", "gender": "m-pers", "pos": "noun",
+     "trigger": {"type": "prep", "word": "o (martwić się o)"}, "rule": "prep_o_acc", "exception": false,
+     "distractors": [{"form": "synu", "case": "Ms", "number": "sg"}, {"form": "syn", "case": "M", "number": "sg"}, {"form": "synem", "case": "N", "number": "sg"}]}]},
+  {"id":"prep_acc-007","text":"Martwię się o swoje {0}.","translation":"Я беспокоюсь о своих детях.","verified":false,"source":"llm","slots":[{"answer":"dzieci","lemma":"dziecko","case":"B","number":"pl","gender":"n","pos":"noun","trigger":{"type":"prep","word":"o (martwić się o)"},"rule":"prep_o_acc","exception":true,"exceptionNote":"dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach","distractors":[{"form":"dzieciach","case":"Ms","number":"pl"},{"form":"dziećmi","case":"N","number":"pl"},{"form":"dzieciom","case":"C","number":"pl"}]}]},
+  {"id":"prep_acc-010","text":"Poprosiłem o dwie {0}.","translation":"Я попросил два кофе.","verified":false,"source":"llm","slots":[{"answer":"kawy","lemma":"kawa","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"o (prosić o)"},"rule":"prep_o_acc","exception":false,"distractors":[{"form":"kaw","case":"D","number":"pl"},{"form":"kawach","case":"Ms","number":"pl"},{"form":"kawami","case":"N","number":"pl"}]}]},
+  {"id": "prep_acc-013", "text": "Dzieci ciągle kłócą się o {0}.", "translation": "Дети постоянно ссорятся из-за компьютера.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "komputer", "lemma": "komputer", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "o (kłócić się o)"}, "rule": "prep_o_acc", "exception": false, "distractors": [{"form": "komputera", "case": "D", "number": "sg"}, {"form": "komputerem", "case": "N", "number": "sg"}, {"form": "komputerowi", "case": "C", "number": "sg"}]}]},
+  {"id": "prep_acc-016", "text": "Babcia zawsze martwi się o {0}.", "translation": "Бабушка всегда беспокоится о внучке.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "wnuczkę", "lemma": "wnuczka", "case": "B", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "o (martwić się o)"}, "rule": "prep_o_acc", "exception": false, "distractors": [{"form": "wnuczki", "case": "D", "number": "sg"}, {"form": "wnuczka", "case": "M", "number": "sg"}, {"form": "wnuczką", "case": "N", "number": "sg"}]}]},
+  {"id": "prep_acc-017", "text": "Poproszę o {1} {0}.", "translation": "Будьте добры, зелёный чай.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "herbatę", "lemma": "herbata", "case": "B", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "o (prosić o)"}, "rule": "prep_o_acc", "exception": false, "distractors": [{"form": "herbaty", "case": "D", "number": "sg"}, {"form": "herbata", "case": "M", "number": "sg"}, {"form": "herbatą", "case": "N", "number": "sg"}]},
+     {"answer": "zieloną", "lemma": "zielony", "case": "B", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "o (prosić o)"}, "rule": "prep_o_acc", "exception": false, "distractors": [{"form": "zielony", "case": "B", "number": "sg", "gender": "m-inan"}, {"form": "zielonej", "case": "D", "number": "sg"}, {"form": "zielona", "case": "M", "number": "sg"}]}]},
+  {"id": "prep_acc-019", "text": "Koledzy pytali mnie o {0}.", "translation": "Коллеги спрашивали меня об экзамене.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "egzamin", "lemma": "egzamin", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "o (pytać o)"}, "rule": "prep_o_acc", "exception": false, "distractors": [{"form": "egzaminu", "case": "D", "number": "sg"}, {"form": "egzaminem", "case": "N", "number": "sg"}, {"form": "egzaminowi", "case": "C", "number": "sg"}]}]}
+]

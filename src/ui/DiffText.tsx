@@ -1,4 +1,5 @@
 import { diffChars } from './diff';
+import { t } from '../core/i18n';
 
 /**
  * Две строки с подсветкой различий: «Ты написал» — лишнее зачёркнуто красным,
@@ -9,7 +10,7 @@ export function DiffText({ given, expected }: { given: string; expected: string 
   return (
     <div className="space-y-1 font-mono text-lg">
       <div className="flex flex-wrap items-baseline gap-x-3">
-        <span className="w-24 shrink-0 font-sans text-xs text-slate-500">Ты написал</span>
+        <span className="w-24 shrink-0 font-sans text-xs text-slate-500">{t({ ru: 'Ты написал', pl: 'Twoja odpowiedź' })}</span>
         <span className="whitespace-pre-wrap">
           {parts.map((p, i) =>
             p.op === 'ins' ? null : p.op === 'del' ? (
@@ -23,7 +24,7 @@ export function DiffText({ given, expected }: { given: string; expected: string 
         </span>
       </div>
       <div className="flex flex-wrap items-baseline gap-x-3">
-        <span className="w-24 shrink-0 font-sans text-xs text-slate-500">Правильно</span>
+        <span className="w-24 shrink-0 font-sans text-xs text-slate-500">{t({ ru: 'Правильно', pl: 'Poprawnie' })}</span>
         <span className="whitespace-pre-wrap">
           {parts.map((p, i) =>
             p.op === 'del' ? null : p.op === 'ins' ? (

@@ -5,6 +5,7 @@ import { titleInGroup } from '../groups';
 import { phrases, topicsCount } from '../labels';
 import { progressCounts, type StateMap } from '../progress';
 import type { Topic, TopicGroup } from '../types';
+import { t } from '../../../core/i18n';
 
 type Check = 'on' | 'off' | 'some';
 
@@ -147,7 +148,11 @@ function Card({
             <button
               onClick={expand.toggle}
               aria-expanded={expand.open}
-              aria-label={expand.open ? `Свернуть «${title}»` : `Раскрыть «${title}»`}
+              aria-label={
+                expand.open
+                  ? t({ ru: `Свернуть «${title}»`, pl: `Zwiń „${title}”` })
+                  : t({ ru: `Раскрыть «${title}»`, pl: `Rozwiń „${title}”` })
+              }
               className="-ml-1 flex size-6 shrink-0 items-center justify-center rounded text-slate-500 hover:bg-slate-100 hover:text-slate-800"
             >
               <span className={`inline-block transition-transform ${expand.open ? 'rotate-90' : ''}`}>▸</span>
@@ -184,7 +189,7 @@ function Card({
             disabled={!ids.length}
             className="rounded-lg bg-brand-600 px-3 py-1 text-sm font-medium text-white hover:bg-brand-700 disabled:bg-slate-300"
           >
-            Тренировать
+            {t({ ru: 'Тренировать', pl: 'Ćwicz' })}
           </button>
         </span>
       </div>

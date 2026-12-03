@@ -1,4 +1,5 @@
 import type { Attempt } from '../../core/types';
+import { localized } from '../../core/i18n';
 
 /**
  * Прогресс по заданиям считается раздельно для двух навыков:
@@ -10,10 +11,10 @@ export type Skill = 'recognition' | 'production';
 export const skillOfMode = (mode: string): Skill =>
   mode === 'choose-form' || mode === 'choose-case' || mode === 'mixed' ? 'recognition' : 'production';
 
-export const SKILL_LABELS: Record<Skill, string> = {
-  recognition: 'выбор',
-  production: 'ввод',
-};
+export const SKILL_LABELS: Record<Skill, string> = localized({
+  recognition: { ru: 'выбор', pl: 'wybór' },
+  production: { ru: 'ввод', pl: 'wpisywanie' },
+});
 
 /** Ключ задания для статусов: навык + id предложения/лексемы + номер слота. */
 export const itemKey = (skill: Skill, itemId: string, slot?: number) => `${skill}|${itemId}|${slot ?? ''}`;

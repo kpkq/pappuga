@@ -1,14 +1,18 @@
 import { MultiChoice, PrefRow, PrefsSection, SelectionRows, usePrefs } from '../../../ui/prefsControls';
 import { CASES_MODES, PAIRS_FILTER, POS_FILTERS, type PosFilter } from '../exercises';
 import { casesPrefs, INTERVAL_PRESETS } from '../prefs';
+import { t } from '../../../core/i18n';
 
 /** Раздел «Падежи» на странице настроек. */
 export function CasesPrefsForm() {
   const { value, set, reset } = usePrefs(casesPrefs);
   return (
-    <PrefsSection title="🧩 Падежи" onReset={reset}>
-      <SelectionRows value={value} set={set} presets={INTERVAL_PRESETS} itemWord="заданий" />
-      <PrefRow label="Режимы в настройке подхода" hint="Скрытые режимы не показываются при выборе">
+    <PrefsSection title={t({ ru: '🧩 Падежи', pl: '🧩 Przypadki' })} onReset={reset}>
+      <SelectionRows value={value} set={set} presets={INTERVAL_PRESETS} itemWord={t({ ru: 'заданий', pl: 'zadań' })} />
+      <PrefRow
+        label={t({ ru: 'Режимы в настройке подхода', pl: 'Tryby przy ustawianiu serii' })}
+        hint={t({ ru: 'Скрытые режимы не показываются при выборе', pl: 'Ukryte tryby nie są pokazywane przy wyborze' })}
+      >
         <MultiChoice
           value={value.visibleModes}
           options={CASES_MODES.map((m) => ({ id: m.id, title: m.title }))}
@@ -16,8 +20,11 @@ export function CasesPrefsForm() {
         />
       </PrefRow>
       <PrefRow
-        label="Части речи по умолчанию"
-        hint="Что отмечено при открытии настройки подхода; все три — без фильтра; «Словосочетания» — только пары"
+        label={t({ ru: 'Части речи по умолчанию', pl: 'Domyślne części mowy' })}
+        hint={t({
+          ru: 'Что отмечено при открытии настройки подхода; все три — без фильтра; «Словосочетания» — только пары',
+          pl: 'Co jest zaznaczone przy otwarciu ustawień serii; wszystkie trzy — bez filtra; „Związki” — tylko pary',
+        })}
       >
         <MultiChoice<PosFilter | 'pairs'>
           value={value.defaultPairsOnly ? [PAIRS_FILTER.id] : value.defaultPos}

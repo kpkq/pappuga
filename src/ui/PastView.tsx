@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { t } from '../core/i18n';
 
 /** Телефон: кнопка закреплена внизу экрана, над панелью браузера и «чёлкой» снизу */
 export function PinnedButton({
@@ -28,10 +29,10 @@ export function BackButton({ onClick, disabled }: { onClick: () => void; disable
     <button
       onClick={onClick}
       disabled={disabled}
-      title="Посмотреть предыдущее задание (изменить нельзя)"
+      title={t({ ru: 'Посмотреть предыдущее задание (изменить нельзя)', pl: 'Zobacz poprzednie zadanie (bez możliwości zmiany)' })}
       className="rounded-md px-1.5 py-0.5 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-30 disabled:hover:bg-transparent"
     >
-      ← Назад
+      ← {t({ ru: 'Назад', pl: 'Wstecz' })}
     </button>
   );
 }
@@ -44,16 +45,18 @@ export function PastViewBar({ nav, label }: { nav: Nav; label: ReactNode }) {
     <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-beak-300 bg-beak-300/25 px-3 py-2 text-sm text-slate-600">
       <span className="flex items-center gap-2">
         <BackButton onClick={nav.back} disabled={!nav.canBack} />
-        <span>{label} · изменить нельзя</span>
+        <span>
+          {label} · {t({ ru: 'изменить нельзя', pl: 'bez zmian' })}
+        </span>
       </span>
       <span className="flex items-center gap-2">
         {!nav.atLast && (
           <button onClick={nav.forward} className="rounded-md px-1.5 py-0.5 hover:bg-white hover:text-slate-900">
-            Вперёд →
+            {t({ ru: 'Вперёд →', pl: 'Dalej →' })}
           </button>
         )}
         <button onClick={nav.toCurrent} className="rounded-lg bg-slate-900 px-3 py-1 font-medium text-white hover:bg-slate-700">
-          К текущему <span className="ml-1 hidden text-xs text-slate-400 sm:inline">Esc</span>
+          {t({ ru: 'К текущему', pl: 'Do bieżącego' })} <span className="ml-1 hidden text-xs text-slate-400 sm:inline">Esc</span>
         </button>
       </span>
     </div>
@@ -64,7 +67,7 @@ export function PastViewBar({ nav, label }: { nav: Nav; label: ReactNode }) {
 export function PastViewPinned({ nav }: { nav: Nav }) {
   return (
     <PinnedButton onClick={nav.forward} className="bg-slate-900 text-white active:bg-slate-700">
-      {nav.atLast ? 'К текущему' : 'Вперёд →'}
+      {nav.atLast ? t({ ru: 'К текущему', pl: 'Do bieżącego' }) : t({ ru: 'Вперёд →', pl: 'Dalej →' })}
     </PinnedButton>
   );
 }

@@ -1,4 +1,5 @@
 // Реестр учебных модулей. Ядро про него не знает — это слой приложения (страницы, навигация).
+import { t } from '../core/i18n';
 
 export type ModuleId = 'cases' | 'chunks' | 'dialogs';
 
@@ -14,23 +15,44 @@ export interface ModuleInfo {
 export const MODULES: ModuleInfo[] = [
   {
     id: 'cases',
-    title: 'Падежи',
+    get title() {
+      return t({ ru: 'Падежи', pl: 'Przypadki' });
+    },
     emoji: '🧩',
-    hint: 'Склоняй, выбирай, вписывай — и смотри, в каком правиле ошибаешься',
+    get hint() {
+      return t({
+        ru: 'Склоняй, выбирай, вписывай — и смотри, в каком правиле ошибаешься',
+        pl: 'Odmieniaj, wybieraj, wpisuj — i sprawdzaj, z którą regułą masz kłopot',
+      });
+    },
     ready: true,
   },
   {
     id: 'chunks',
-    title: 'Чанки',
+    get title() {
+      return t({ ru: 'Чанки', pl: 'Zwroty' });
+    },
     emoji: '💬',
-    hint: 'Готовые фразы по темам: работа, магазин, кафе — учишь, как говорят на самом деле',
+    get hint() {
+      return t({
+        ru: 'Готовые фразы по темам: работа, магазин, кафе — учишь, как говорят на самом деле',
+        pl: 'Gotowe zwroty według tematów: praca, sklep, kawiarnia — uczysz się, jak naprawdę się mówi',
+      });
+    },
     ready: true,
   },
   {
     id: 'dialogs',
-    title: 'Диалоги',
+    get title() {
+      return t({ ru: 'Диалоги', pl: 'Dialogi' });
+    },
     emoji: '🗣️',
-    hint: 'Собери сценку из реплик: выбери, что уместно сказать, и не попадись в ловушки',
+    get hint() {
+      return t({
+        ru: 'Собери сценку из реплик: выбери, что уместно сказать, и не попадись в ловушки',
+        pl: 'Złóż scenkę z kwestii: wybierz, co wypada powiedzieć, i nie daj się złapać w pułapki',
+      });
+    },
     ready: true,
   },
 ];

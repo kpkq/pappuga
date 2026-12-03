@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { COUNT_CHOICES, parseIntervals, type PrefsStore } from '../core/prefs';
+import { t } from '../core/i18n';
 
 /** Элементы страницы настроек: строка, чипы, переключатель, интервалы. */
 
@@ -25,7 +26,7 @@ export function PrefsSection({
         <h2 className="text-lg font-semibold">{title}</h2>
         {onReset && (
           <button onClick={onReset} className="text-sm text-slate-500 hover:text-slate-900">
-            Сбросить к умолчаниям
+            {t({ ru: 'Сбросить к умолчаниям', pl: 'Przywróć domyślne' })}
           </button>
         )}
       </div>
@@ -149,13 +150,13 @@ export function IntervalsField({
               setError(false);
               onChange(p.days);
             }}
-            title={p.days.join(' → ') + ' дн.'}
+            title={p.days.join(' → ') + t({ ru: ' дн.', pl: ' dni' })}
           >
             {p.title}
           </button>
         ))}
         <button className={chip(manual || !preset)} onClick={() => setManual(true)}>
-          Вручную
+          {t({ ru: 'Вручную', pl: 'Ręcznie' })}
         </button>
       </div>
       {manual || !preset ? (
@@ -169,16 +170,24 @@ export function IntervalsField({
             className={`w-full max-w-xs rounded-lg border px-3 py-1.5 text-sm outline-none ${
               error ? 'border-rose-500 bg-rose-50' : 'border-slate-300 focus:border-slate-500'
             }`}
-            aria-label="Интервалы в днях через запятую"
+            aria-label={t({ ru: 'Интервалы в днях через запятую', pl: 'Odstępy w dniach, po przecinku' })}
           />
           <p className={`text-xs ${error ? 'text-rose-600' : 'text-slate-500'}`}>
             {error
-              ? 'Нужны целые числа дней от 1 до 365 по возрастанию, не больше 10 — например: 1, 3, 7, 14'
-              : 'Дни через запятую, по возрастанию. Enter или клик мимо — сохранить.'}
+              ? t({
+                  ru: 'Нужны целые числа дней от 1 до 365 по возрастанию, не больше 10 — например: 1, 3, 7, 14',
+                  pl: 'Potrzebne liczby całkowite dni od 1 do 365, rosnąco, najwyżej 10 — na przykład: 1, 3, 7, 14',
+                })
+              : t({
+                  ru: 'Дни через запятую, по возрастанию. Enter или клик мимо — сохранить.',
+                  pl: 'Dni po przecinku, rosnąco. Enter albo kliknięcie obok — zapisz.',
+                })}
           </p>
         </div>
       ) : (
-        <p className="text-xs text-slate-500">{value.join(' → ')} дн.</p>
+        <p className="text-xs text-slate-500">
+          {value.join(' → ')} {t({ ru: 'дн.', pl: 'dni' })}
+        </p>
       )}
     </div>
   );
@@ -222,13 +231,19 @@ export function SelectionRows<T extends SelectionPrefs>({
 }) {
   return (
     <>
-      <PrefRow label="Новые в «Умной»" hint="Сколько мест в подходе отдать новым (не больше половины подхода)">
+      <PrefRow
+        label={t({ ru: 'Новые в «Умной»', pl: 'Nowe w „Inteligentnej”' })}
+        hint={t({
+          ru: 'Сколько мест в подходе отдать новым (не больше половины подхода)',
+          pl: 'Ile miejsc w serii oddać nowym (nie więcej niż połowę serii)',
+        })}
+      >
         <span className="inline-flex items-center gap-2">
           <button
             className="size-8 rounded-full border border-slate-300 hover:border-slate-500 disabled:opacity-40"
             onClick={() => set({ newQuota: value.newQuota - 1 })}
             disabled={value.newQuota <= 0}
-            aria-label="Меньше"
+            aria-label={t({ ru: 'Меньше', pl: 'Mniej' })}
           >
             −
           </button>
@@ -237,36 +252,54 @@ export function SelectionRows<T extends SelectionPrefs>({
             className="size-8 rounded-full border border-slate-300 hover:border-slate-500 disabled:opacity-40"
             onClick={() => set({ newQuota: value.newQuota + 1 })}
             disabled={value.newQuota >= 10}
-            aria-label="Больше"
+            aria-label={t({ ru: 'Больше', pl: 'Więcej' })}
           >
             +
           </button>
         </span>
       </PrefRow>
       <PrefRow
-        label="Новых в день"
-        hint={`Сколько новых ${itemWord} «Умная» даёт за день. Группу «Новые» не ограничивает`}
+        label={t({ ru: 'Новых в день', pl: 'Nowych dziennie' })}
+        hint={t({
+          ru: `Сколько новых ${itemWord} «Умная» даёт за день. Группу «Новые» не ограничивает`,
+          pl: `Ile nowych ${itemWord} „Inteligentna” daje dziennie. Nie ogranicza grupy „Nowe”`,
+        })}
       >
         <Choice
           value={value.newPerDay}
-          options={NEW_PER_DAY.map((n) => ({ id: n, title: n ? String(n) : 'Без лимита' }))}
+          options={NEW_PER_DAY.map((n) => ({ id: n, title: n ? String(n) : t({ ru: 'Без лимита', pl: 'Bez limitu' }) }))}
           onChange={(n) => set({ newPerDay: n })}
         />
       </PrefRow>
-      <PrefRow label="Длина подхода" hint="Какие варианты показывать в настройке подхода">
+      <PrefRow
+        label={t({ ru: 'Длина подхода', pl: 'Długość serii' })}
+        hint={t({ ru: 'Какие варианты показывать в настройке подхода', pl: 'Jakie warianty pokazywać przy ustawianiu serii' })}
+      >
         <MultiChoice
           value={value.counts}
           options={COUNT_CHOICES.map((n) => ({ id: n, title: String(n) }))}
           onChange={(counts) => set({ counts })}
         />
       </PrefRow>
-      <PrefRow label="Интервалы повторения" hint="Через сколько дней повторять после 1-го, 2-го, … «верного» дня подряд">
+      <PrefRow
+        label={t({ ru: 'Интервалы повторения', pl: 'Odstępy powtórek' })}
+        hint={t({
+          ru: 'Через сколько дней повторять после 1-го, 2-го, … «верного» дня подряд',
+          pl: 'Po ilu dniach powtarzać po 1., 2., … „poprawnym” dniu z rzędu',
+        })}
+      >
         <IntervalsField value={value.intervals} presets={presets} onChange={(intervals) => set({ intervals })} />
       </PrefRow>
-      <PrefRow label="«Выучено» после" hint="Верно в столько разных дней подряд. Статусы пересчитаются по всей истории">
+      <PrefRow
+        label={t({ ru: '«Выучено» после', pl: '„Opanowane” po' })}
+        hint={t({
+          ru: 'Верно в столько разных дней подряд. Статусы пересчитаются по всей истории',
+          pl: 'Poprawnie w tylu różnych dniach z rzędu. Statusy przeliczą się dla całej historii',
+        })}
+      >
         <Choice
           value={value.knownAfterDays}
-          options={[2, 3, 4, 5].map((n) => ({ id: n, title: `${n} дн.` }))}
+          options={[2, 3, 4, 5].map((n) => ({ id: n, title: t({ ru: `${n} дн.`, pl: `${n} dni` }) }))}
           onChange={(n) => set({ knownAfterDays: n })}
         />
       </PrefRow>

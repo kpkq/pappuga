@@ -5,6 +5,7 @@ import { gradeChooseCase, type ChooseCaseExercise } from '../exercises';
 import { CASE_LABELS } from '../labels';
 import { CASES } from '../types';
 import { SentenceView } from '../ui/SentenceView';
+import { t } from '../../../core/i18n';
 
 export function ChooseCase({
   ex,
@@ -35,7 +36,9 @@ export function ChooseCase({
         highlightTrigger={answered}
         active={<b className="rounded bg-sky-100 px-1 text-sky-800">{ex.slot.answer}</b>}
       />
-      <p className="text-sm text-slate-500">В каком падеже выделенное слово?</p>
+      <p className="text-sm text-slate-500">
+        {t({ ru: 'В каком падеже выделенное слово?', pl: 'W jakim przypadku jest wyróżnione słowo?' })}
+      </p>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {CASES.map((c, i) => {
           let cls = 'border-slate-200 bg-white hover:border-slate-400';

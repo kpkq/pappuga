@@ -21,7 +21,7 @@
       { "text": "o rozmiar mniej", "kind": "word" }
     ],
     "pattern": "o ile większy / mniejszy (o rozmiar, o numer, o dwa lata)",
-    "rules": ["prep_acc"],
+    "rules": ["prep_o_acc"],
     "l1Trap": "«На размер меньше» → o rozmiar mniejszy: разница выражается через o + Biernik.",
     "note": "Прилагательное согласуется с вещью: o rozmiar mniejsze buty, mniejsza sukienka.",
     "verified": false

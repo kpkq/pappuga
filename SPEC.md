@@ -178,8 +178,10 @@ interface Attempt {
 **Dopełniacz**
 - `neg_genitive` — отрицание при переходном глаголе (nie mam kota)
 - `nie_ma_gen` — отсутствие: nie ma / nie było / nie będzie + D (mamy nie ma w domu)
-- `prep_gen` — do, bez, dla, od, z (откуда), u, obok, koło, podczas, według, wśród, zamiast
-- `verb_gen` — szukać, potrzebować, słuchać, uczyć się, bać się, unikać, używać, pilnować, życzyć
+- `prep_gen` — do, bez, dla, od, z (откуда), u, obok, koło, podczas, według, wśród, zamiast, oprócz, naprzeciwko, niedaleko; составные: z powodu, w ciągu, w czasie, na temat; od при сравнении (starszy od brata)
+- `verb_gen` — szukać, potrzebować, słuchać, uczyć się, bać się, unikać, używać, pilnować, życzyć; **ловушки (в русском — В. п. или предлог):** nienawidzić (ненавидеть что), bronić (защищать кого), żałować (жалеть о чём), dotknąć (трогать что), zapomnieć (забыть что), spróbować (попробовать что), gratulować komuś czegoś (поздравлять кого с чем), uczyć kogoś czegoś (учить кого чему)
+- `verb_z_gen` — z + D при глаголах, где в русском другой падеж или предлог: korzystać z (пользоваться чем), śmiać się z (смеяться над), cieszyć się z (радоваться чему), być dumnym z (гордиться кем), rezygnować z (отказываться от), żartować z (шутить над), słynąć z (славиться чем)
+- `numeral_collective_gen` — собирательные dwoje, troje, czworo, pięcioro… + D мн. (dwoje dzieci, troje dzieci, pięcioro rodzeństwa); в русском — «двое детей», но формы и сфера другие (дети, люди разного пола, парные предметы: dwoje drzwi)
 - `quantity_gen` — dużo, mało, trochę, ile, kilka + D; szklanka wody
 - `numeral_gen` — числительные 5+ → D мн. (pięć kotów), кроме составных на 2–4 (dwadzieścia dwa koty); męskoosobowe с любым числительным (dwóch studentów)
 - `possession_gen` — принадлежность (dom brata)
@@ -194,9 +196,13 @@ interface Attempt {
 **Biernik**
 - `direct_object_acc` — прямое дополнение (widzę kota)
 - `motion_acc` — w/na + B — направление (idę na pocztę)
-- `prep_acc` — przez, za (за что: dziękuję za), o (prosić o), na (срок: na tydzień)
+- `acc_pl_virile` — В. мн. ч.: мужчины = D (widzę studentów, znam tych chłopców), всё остальное, **в том числе животные**, = M (widzę koty, karmię psy, kupiłam jabłka). Ловушка: по-русски «вижу котов»
+- `prep_acc` — przez (через; из-за: przez ciebie się spóźniłem; в течение: przez tydzień), za (за что: dziękuję za, płacić za, przepraszać za; считать кем: uważam go za przyjaciela), na (срок: na tydzień), w (grać w, wierzyć w)
+- `prep_o_acc` — o + B (в русском — «о чём» с П. п. или другой предлог): prosić o, pytać o, martwić się o, dbać o, chodzi o, walczyć o, starać się o, kłócić się o, troszczyć się o; о касании: oprzeć się o ścianę, uderzyć się o stół; разница: o dwa lata starszy, o rozmiar mniejszy, droższy o sto złotych
+- `prep_po_acc` — po + B = «за кем / за чем» (сходить и принести): idę po chleb, przyjadę po ciebie, poszedł po lekarza
+- `motion_place_acc` — nad, pod, przed, za, między + B — направление (куда?): jedziemy nad morze, kot wszedł pod łóżko, wyjdź przed dom, schował się za drzewo, wpadł między krzesła
 - `time_acc` — длительность (cały dzień, całą sobotę)
-- `verb_na_acc` — глаголы с na + B (czekać na, patrzeć na, liczyć na)
+- `verb_na_acc` — глаголы с na + B (czekać na, patrzeć na, liczyć na, uważać na, zgadzać się na); **ловушки:** chorować / zachorować na (болеть чем: choruje na grypę), głosować na (голосовать за), zasłużyć na (заслужить что), narzekać na, być złym na, stać kogoś na (nie stać mnie na samochód)
 - `boli_acc` — boli mnie, interesuje mnie + B
 - `time_w_acc` — w + день недели (w poniedziałek)
 - `time_za_acc` — za + время = «через» (za godzinę)
@@ -206,7 +212,9 @@ interface Attempt {
 - `tool_instr` — орудие, транспорт (piszę długopisem, jadę autobusem)
 - `prep_z_instr` — z = «с кем/чем» (z bratem)
 - `prep_place_instr` — nad, pod, przed, za, między — место (статично)
-- `verb_instr` — interesować się, zajmować się, opiekować się, kierować
+- `time_przed_instr` — przed + N о времени: przed obiadem, przed egzaminem, przed wyjazdem, przed świętami
+- `verb_instr` — interesować się, zajmować się, opiekować się (заботиться о ком), kierować; также przejmować się (переживать из-за), dzielić się (делиться чем), chwalić się (хвастаться чем)
+- `verb_za_instr` — za + N при глаголах: tęsknić za (скучать по), iść / chodzić za kimś (идти следом), rozglądać się za (подыскивать), przepadać za (обожать). Не путать с wyjść za mąż za kogoś — там B
 
 **Miejscownik**
 - `location_loc` — w/na + Ms — место (w domu, na stole)
@@ -214,15 +222,20 @@ interface Attempt {
 - `prep_po_loc` — po (po lekcji, po mieście)
 - `prep_przy_loc` — przy
 - `time_w_loc` — w + месяц, год (w maju, w 1995 roku, w przyszłym tygodniu)
+- `time_o_loc` — o + Ms порядкового числительного — время по часам: o piątej, o której?, o dziesiątej trzydzieści, o północy («wpół do szóstej» — другая конструкция, в правило не входит)
+- `verb_na_loc` — na + Ms при глаголах: zależeć na (zależy mi na tym), znać się na (разбираться в), grać na (gitarze), polegać na (заключаться в), oszczędzać na (экономить на), zarabiać na
+- `verb_w_loc` — w + Ms при глаголах и оборотах: zakochać się w, brać udział w, mieć doświadczenie w, specjalizować się w, chodzić w (czapce, dżinsach), być w (ciąży, dobrym humorze)
 
 **Wołacz**
-- `vocative` — обращение (Panie Janie! Mamo!)
+- `vocative` — обращение (Panie Janie! Mamo!); в данных обязательно мужские имена (Marku, Piotrze, Pawle, Tomku, Janie) и pan/pani + должность
 
 **Местоимения** (доп. правила)
 - `pron_short_long` — краткие/полные формы (mi/mnie, cię/ciebie, go/jego) — полная под ударением и в начале
 - `pron_after_prep` — после предлога n-формы (do niego, z nią, o nim)
 
-Пары-«ловушки» для отдельной статистики: `motion_acc` ↔ `location_loc`, `direct_object_acc` ↔ `neg_genitive`, `byc_instr` ↔ `to_jest_nom`, `numeral_2_4_nom` ↔ `numeral_gen`, `time_w_acc` ↔ `time_w_loc`.
+Пары-«ловушки» для отдельной статистики: `motion_acc` ↔ `location_loc`, `direct_object_acc` ↔ `neg_genitive`, `byc_instr` ↔ `to_jest_nom`, `numeral_2_4_nom` ↔ `numeral_gen`, `time_w_acc` ↔ `time_w_loc`, `prep_o_acc` ↔ `prep_o_loc`, `motion_place_acc` ↔ `prep_place_instr`, `prep_po_acc` ↔ `prep_po_loc`, `verb_na_acc` ↔ `verb_na_loc`.
+
+Правила, добавленные на этапе 20 (`acc_pl_virile`, `prep_o_acc`, `prep_po_acc`, `motion_place_acc`, `verb_z_gen`, `numeral_collective_gen`, `time_przed_instr`, `verb_za_instr`, `time_o_loc`, `verb_na_loc`, `verb_w_loc`), выбраны там, где польское управление расходится с русским, — это главный источник ошибок русскоязычных. При пополнении остальных правил ловушки тоже в приоритете перед совпадающими с русским случаями (pomagać komuś, interesować się czymś).
 
 ### Исключения (обязательно покрыть)
 
@@ -297,6 +310,13 @@ przyjaciel (przyjaciele, przyjaciół), ksiądz (księdza, księża, księży), 
 **Процесс:**
 1. Генерация партией по одному правилу (10–20 предложений) через LLM по промпту ниже.
    Ориентиры по всему банку: ≥10 предложений на правило; мн. ч. ≈ 30%; m-anim ≥ 10% (животные, а также tenis, papieros, mail — с одушевлённым Biernikiem).
+   **Разнообразие и частотность** (этап 20):
+   - внутри правила одна лемма-ответ — не больше 2 раз, один триггер (глагол, предлог, конструкция) — не больше трети предложений; не повторять «рамку» предложения (Na stole leżą…, Kroję chleb…) даже в разных правилах;
+   - ответы — прежде всего из частотных лексем (`rank` в `lexemes.json`) и бытовой лексики взрослого (urząd, lekarz, mieszkanie, praca, sklep, transport, время); животные — источник m-anim, но не больше ~15% слотов правила, экзотику (słoń, kleszcz, chomik) не множить;
+   - для правил с вариантами (`motion_acc`: w / na; `state_dat`: zimno, dobrze, słabo, głupio, trudno, wygodnie…) — варианты примерно поровну;
+   - сначала ловушки, где польский расходится с русским, потом совпадающие случаи.
+   Валидатор в отчёте предупреждает (не ошибка) о превышении первых двух порогов (`diversityWarnings`): лемма считается по существительным и местоимениям (без прилагательных, без правил `pron_*`), триггер — по предложениям, начиная с 6 предложений в правиле. Если вариантов триггера у правила всего k = 2–4, порог — 1,5/k (w / na поровну — норма, 14 из 16 на «na» — нет).
+   Новое правило без предложений допустимо: в форме подхода его нет, в справочнике — «0 заданий» без кнопки тренировки.
 2. `npm run validate` — валидатор.
 3. Выборочная ручная проверка → `verified: true`.
 
@@ -411,6 +431,16 @@ przyjaciel (przyjaciele, przyjaciół), ksiądz (księdza, księża, księży), 
 - **Каждое слово оценивается отдельно:** ответ пишет две попытки (`Attempt`) — по существительному и по прилагательному, каждая со своими тегами, `slot`/`itemId` и прогрессом. В ядре: основная попытка задания и её части (`parts`, у каждой части `partOf` = id основной); в хранилище — отдельные записи, в подходе — одна основная на задание (порядок «задание ↔ попытка» не меняется). Задание «верно», только если верны оба слова (автопереход, «Повторить ошибки»); счётчики «Верно» в подходе и итоге считают слова. Группа задания по прогрессу — худшая из двух (ошибка у любого слова → «Ошибки»).
 
 *14e — статистика.* Срез по `pos:adj`, строка «ошибки согласования».
+
+**Этап 20 — расширение каталога правил и чистка контента** (не начат). По итогам ревизии банка: 547 предложений, 211 чанков; повторы рамок внутри правил, перекос в животных, нет конструкций, где управление расходится с русским.
+
+*20a — правила.* Новые правила из §5 (`acc_pl_virile`, `prep_o_acc`, `prep_po_acc`, `motion_place_acc`, `verb_z_gen`, `numeral_collective_gen`, `time_przed_instr`, `verb_za_instr`, `time_o_loc`, `verb_na_loc`, `verb_w_loc`) — в `rules.json` (заголовок, объяснение с русской параллелью, примеры) и в `reference.json` (ссылки с карточек падежей); новые пары-ловушки — в список §5 (в коде пары пока не используются; их срез в статистике — отдельной задачей). Предложения `prep_acc` с «o» переезжают в `prep_o_acc.json` **с прежними id** (`prep_acc-0NN`) — меняется только `rule`, история сохраняется. В валидаторе — предупреждения о разнообразии из §9.
+
+*20b — предложения на новые правила.* По 10–15 на каждое, формы — только из `lexemes.json` / `adjectives.json` (новые слова — через `scripts/wiktionary-lexemes.ts`). Для `time_o_loc` — порядковые числительные из `adjectives.json`. Сомнительные формы и обороты помечаются, а не выдумываются. Пополнить существующие правила ловушками из §5: `verb_gen` (nienawidzić, bronić, żałować, dotknąć, zapomnieć, gratulować), `verb_na_acc` (chorować na, głosować na), `prep_acc` (przez = из-за / в течение, uważać za), `verb_instr` (przejmować się), `vocative` (мужские имена), `byc_instr` (контраст с прилагательным: jest mądry ↔ jest mądrym człowiekiem).
+
+*20c — чистка.* Переписать повторяющиеся предложения (около 25: `tool_instr` — kroić ×5, «Na stole leżą…» ×4, `affected_dat`, `state_dat` — zimno/gorąco 11 из 15, `prep_o_loc` — «o nowym filmie» ×2, `motion_acc` — «na ulicę» ×2, `na` 19 из 22) и заменить часть животных частотной бытовой лексикой. Переписанные — `verified: false`. id переписанных предложений сохраняются, если правило то же.
+
+*20d — чанки.* Проставить новые правила чанкам без тега (tęsknię za tobą → `verb_za_instr`, zależy mi na tym → `verb_na_loc`, zakochać się w → `verb_w_loc`, chodzić w dżinsach → `verb_w_loc`), исправить неточные теги (brać udział w — не `neg_genitive`; nie stać mnie — не `verb_na_acc` как основной), убрать `direct_object_acc` там, где он не ловушка. Новые темы — здоровье и врач, еда / магазин / ресторан, транспорт, время и запись (o której, za kwadrans, wpół do), жильё; плюс чанки на ловушки управления (korzystać z, śmiać się z, znać się na, chorować na, głosować na, uważać kogoś za, dbać o).
 
 **Позже (не запланировано):** режим учителя (просмотр прогресса учеников) — только если приложением начнут пользоваться другие люди.
 
@@ -706,7 +736,7 @@ interface DialogTrap {
 - **Перевод реплики-пропуска до ответа не показывается** — только задание.
 - После выбора: верно — реплика встаёт в ленту с зелёной отметкой; неверно — выбранный вариант виден зачёркнутым с пояснением `why`, под ним верная реплика. Дальше — «Дальше».
 - **Режим «Ввод».** Проверка как у чанков (§12.4: регистр, пунктуация и лишние пробелы не важны, диакритика строгая), верными считаются `text` и `accept`. Если введённое совпало с ловушкой — показывается её `why`. При ошибке — подсветка различий с ближайшим верным вариантом.
-  - **Лампочка** 💡 — как в §12.4a: каждое нажатие открывает ещё одну букву в каждом слове верной реплики (первое — только прочерки по длине слов). Ответ с подсказкой — тег `hinted`.
+  - **Лампочка** 💡 — как в §12.4a: каждое нажатие открывает ещё одну букву в каждом слове верной реплики, остальные — прочерки по длине слов. Как в «Пропуске» у чанков, **первая ступень (первые буквы слов) видна сразу и бесплатно** — дословно угадать реплику без неё почти невозможно. Тег `hinted` и «💡 с подсказкой» — только если открыто больше первых букв.
   - **«Засчитать опечатку»** (клавиша `Z`) — предлагается, только если ответ отличается от ближайшего верного варианта **ровно на один символ** (пропущена, лишняя или не та буква, в том числе без диакритики). Нажатие правит ту же попытку: она остаётся **неверной** (`correct: false`), но получает тег `typo-accepted` — «ошибся, но это опечатка». Для статуса диалога такая попытка ошибкой не считается, в счёте и статистике идёт отдельно («с опечаткой»). Отменить можно до «Дальше».
 - **Перевод.** У каждой показанной реплики — кнопка «RU»; переключатель «Переводы» для всего диалога (по умолчанию выключен, запоминается в `plapp.dialogs.prefs`). У пропуска перевод появляется только после ответа.
 - В конце — весь диалог целиком (переводы по кнопке), «верно N из M» (+ «с опечаткой K»), список ошибок с пояснениями, кнопки «Ещё раз», «Следующий диалог», «К темам».
@@ -760,3 +790,14 @@ error-kind:typo|diacritic|ending|…  hinted  typo-accepted  rel-rule:<id пра
 **Этап 17 — Диалоги: статистика и связь с чанками.** Вкладка «Диалоги» (§13.4), ссылки на чанки в репликах и «Тренировать» (§13.5).
 
 **Этап 18 — (по желанию) озвучка.** Кнопка 🔊 у реплики и «прочитать весь диалог» через Web Speech API (`pl-PL`, голоса браузера, без файлов); разные голоса для двух ролей, если доступны. Нет польского голоса — кнопок нет.
+
+## 14. Язык интерфейса
+
+Интерфейс — на русском (по умолчанию) или польском; переключатель — два флага в шапке. Выбор хранится в `localStorage` (`plapp.lang`), `<html lang>` меняется вместе с ним.
+
+**Переводится:** оболочка (навигация, главная, настройки, статистика, итоги, кнопки, формы настройки подхода) и обратная связь в упражнениях (подписи падежей, родов, чисел, триггеров, сообщения «верно / неверно», пояснения, собранные кодом).
+**Не переводится (контент):** объяснения правил (`rules.json`, `reference.json`), переводы чанков, задания диалогов — остаются русскими при любом языке. Сообщения валидатора и комментарии в коде — тоже русские.
+
+Реализация — без библиотек: `src/core/i18n.ts` — `t({ ru, pl })` (обе строки рядом, TypeScript не даст забыть перевод), `tp(n, { ru: [1, 2, 5], pl: [1, 2, 5] })` для форм по числу (через `Intl.PluralRules`), `useLang()` для перерисовки при смене языка. Словари-константы (`CASE_LABELS` и т.п.) отдают строку на текущем языке через геттеры. Задание, созданное до смены языка, может досказать подсказку на прежнем — со следующего задания всё на новом.
+
+**Этап 19 — польский интерфейс.** Оболочка + обратная связь (по разделу выше).

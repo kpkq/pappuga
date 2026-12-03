@@ -24,6 +24,7 @@ import { Session } from './Session';
 import { SetupForm } from './SetupForm';
 import { Summary } from './Summary';
 import { useProgress } from '../useProgress';
+import { t } from '../../../core/i18n';
 
 const SETTINGS_KEY = 'plapp.cases.settings'; // ключ от рабочего названия PLapp — не менять
 
@@ -181,7 +182,10 @@ export default function CasesTrain() {
       {saved && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 text-sm">
           <span>
-            Есть незаконченный подход: отвечено {saved.attempts.length} из {saved.exercises.length}.
+            {t({
+              ru: `Есть незаконченный подход: отвечено ${saved.attempts.length} из ${saved.exercises.length}.`,
+              pl: `Masz niedokończoną serię: odpowiedzi ${saved.attempts.length} z ${saved.exercises.length}.`,
+            })}
           </span>
           <span className="flex gap-2">
             <button
@@ -191,7 +195,7 @@ export default function CasesTrain() {
               }}
               className="rounded-lg bg-brand-600 px-4 py-1.5 font-medium text-white hover:bg-brand-700"
             >
-              Продолжить
+              {t({ ru: 'Продолжить', pl: 'Kontynuuj' })}
             </button>
             <button
               onClick={() => {
@@ -200,7 +204,7 @@ export default function CasesTrain() {
               }}
               className="rounded-lg border border-slate-300 bg-white px-4 py-1.5 hover:border-slate-400"
             >
-              Сбросить
+              {t({ ru: 'Сбросить', pl: 'Odrzuć' })}
             </button>
           </span>
         </div>

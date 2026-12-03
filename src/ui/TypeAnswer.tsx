@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { uiPrefs } from './prefs';
+import { t } from '../core/i18n';
 
 const LETTERS = ['ą', 'ć', 'ę', 'ł', 'ń', 'ó', 'ś', 'ź', 'ż'];
 
@@ -12,7 +13,7 @@ export function TypeAnswer({
   disabled,
   state,
   onSubmit,
-  placeholder = 'Введи форму…',
+  placeholder = t({ ru: 'Введи форму…', pl: 'Wpisz formę…' }),
 }: {
   disabled: boolean;
   state?: 'correct' | 'wrong';
@@ -78,7 +79,7 @@ export function TypeAnswer({
           onMouseDown={keepFocus}
           className="touch-manipulation rounded-lg bg-slate-900 px-4 font-medium text-white hover:bg-slate-700 active:bg-slate-700 disabled:bg-slate-300"
         >
-          Проверить
+          {t({ ru: 'Проверить', pl: 'Sprawdź' })}
         </button>
       </div>
       {showKeys && (

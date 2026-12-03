@@ -2,10 +2,11 @@ import type { Attempt } from '../../../core/types';
 import { rulesById } from '../data';
 import type { DeclineExercise, PronounExercise } from '../exercises';
 import { isAdjAgreementError } from '../decline';
-import { ADJ_COLUMN_LABELS, CASE_LABELS, NUMBER_LABELS } from '../labels';
+import { ADJ_COLUMN_LABELS, caseName, NUMBER_LABELS } from '../labels';
 import { lexemeForms, type Case } from '../types';
 import { AdjectiveTable, LexemeTable, PronounTable } from './ParadigmTable';
 import { ReferenceLink } from './ReferenceLink';
+import { t } from '../../../core/i18n';
 
 /** Обратная связь для режимов с вводом: «Просклоняй» и «Местоимения». */
 export function TypedFeedback({
@@ -17,7 +18,6 @@ export function TypedFeedback({
   attempt: Attempt;
   onNext: () => void;
 }) {
-  const caseName = (c: Case) => `${CASE_LABELS[c].pl} (${CASE_LABELS[c].ru.toLowerCase()})`;
   const adj = ex.mode === 'decline' ? ex.adjective : undefined;
   const exception = ex.mode === 'decline' && !adj && ex.lexeme.exception ? ex.lexeme.exceptionNote : undefined;
   const given = attempt.givenCategory as Case | undefined;
@@ -29,26 +29,49 @@ export function TypedFeedback({
   if (nounPart && !nounPart.correct) {
     const gc = nounPart.givenCategory as Case | undefined;
     nounNote = !nounPart.given
-      ? `Существительное «${lemma}» не вписано.`
+      ? t({ ru: `Существительное «${lemma}» не вписано.`, pl: `Nie wpisano rzeczownika „${lemma}”.` })
       : nounPart.diacriticOnly
-        ? `«${nounPart.given}» — почти верно, проверь польские буквы.`
+        ? t({
+            ru: `«${nounPart.given}» — почти верно, проверь польские буквы.`,
+            pl: `„${nounPart.given}” — prawie dobrze, sprawdź polskie litery.`,
+          })
         : gc
-          ? `«${nounPart.given}» — это ${caseName(gc)}.`
-          : `Формы «${nounPart.given}» нет в таблице слова «${lemma}».`;
+          ? t({ ru: `«${nounPart.given}» — это ${caseName(gc)}.`, pl: `„${nounPart.given}” to ${caseName(gc)}.` })
+          : t({
+              ru: `Формы «${nounPart.given}» нет в таблице слова «${lemma}».`,
+              pl: `Formy „${nounPart.given}” nie ma w tabeli słowa „${lemma}”.`,
+            });
   }
 
   let wrongNote: string | null = null;
   if (!attempt.correct) {
-    if (attempt.diacriticOnly) wrongNote = 'Почти верно — проверь польские буквы (ą, ę, ó, ł…).';
+    if (attempt.diacriticOnly)
+      wrongNote = t({
+        ru: 'Почти верно — проверь польские буквы (ą, ę, ó, ł…).',
+        pl: 'Prawie dobrze — sprawdź polskie litery (ą, ę, ó, ł…).',
+      });
     else if (ex.mode === 'decline' && adj && ex.column && isAdjAgreementError(adj, attempt.given ?? '', ex.column, ex.case))
-      wrongNote = `«${attempt.given}» — падеж верный, но не тот род или число: прилагательное согласуется с «${ex.lexeme.lemma}».`;
+      wrongNote = t({
+        ru: `«${attempt.given}» — падеж верный, но не тот род или число: прилагательное согласуется с «${ex.lexeme.lemma}».`,
+        pl: `„${attempt.given}” — przypadek dobry, ale nie ten rodzaj lub liczba: przymiotnik uzgadnia się z „${ex.lexeme.lemma}”.`,
+      });
     else if (given && given === ex.case && ex.mode === 'pronouns')
       wrongNote =
         ex.context === 'prep'
-          ? `«${attempt.given}» — правильный падеж, но после предлога нужна форма с n-.`
-          : `«${attempt.given}» — правильный падеж, но эта форма бывает только после предлога.`;
-    else if (given) wrongNote = `«${attempt.given}» — это ${caseName(given)}.`;
-    else wrongNote = `Формы «${attempt.given}» нет в таблице этого слова.`;
+          ? t({
+              ru: `«${attempt.given}» — правильный падеж, но после предлога нужна форма с n-.`,
+              pl: `„${attempt.given}” — przypadek dobry, ale po przyimku potrzebna jest forma z n-.`,
+            })
+          : t({
+              ru: `«${attempt.given}» — правильный падеж, но эта форма бывает только после предлога.`,
+              pl: `„${attempt.given}” — przypadek dobry, ale ta forma występuje tylko po przyimku.`,
+            });
+    else if (given) wrongNote = t({ ru: `«${attempt.given}» — это ${caseName(given)}.`, pl: `„${attempt.given}” to ${caseName(given)}.` });
+    else
+      wrongNote = t({
+        ru: `Формы «${attempt.given}» нет в таблице этого слова.`,
+        pl: `Formy „${attempt.given}” nie ma w tabeli tego słowa.`,
+      });
   }
 
   const rule = ex.mode === 'pronouns' ? rulesById.get(ex.context === 'prep' ? 'pron_after_prep' : 'pron_short_long') : undefined;
@@ -64,15 +87,17 @@ export function TypedFeedback({
       <div className="flex items-baseline justify-between gap-4">
         <div className={`text-lg font-semibold ${allOk ? 'text-emerald-700' : 'text-rose-700'}`}>
           {allOk
-            ? '✓ Верно'
+            ? t({ ru: '✓ Верно', pl: '✓ Dobrze' })
             : nounPart && (attempt.correct || nounPart.correct)
-              ? '½ Одно слово верно'
+              ? t({ ru: '½ Одно слово верно', pl: '½ Jedno słowo dobrze' })
               : attempt.diacriticOnly
-                ? '≈ Почти'
-                : '✗ Неверно'}
+                ? t({ ru: '≈ Почти', pl: '≈ Prawie' })
+                : t({ ru: '✗ Неверно', pl: '✗ Źle' })}
         </div>
         {exception && (
-          <span className="rounded-full bg-violet-600 px-2.5 py-0.5 text-xs font-medium text-white">Исключение</span>
+          <span className="rounded-full bg-violet-600 px-2.5 py-0.5 text-xs font-medium text-white">
+            {t({ ru: 'Исключение', pl: 'Wyjątek' })}
+          </span>
         )}
       </div>
 
@@ -80,9 +105,9 @@ export function TypedFeedback({
       {nounNote && <p className="text-rose-800">{nounNote}</p>}
 
       <p className="text-sm">
-        <span className="text-slate-500">Правильно: </span>
+        <span className="text-slate-500">{t({ ru: 'Правильно', pl: 'Poprawnie' })}: </span>
         <b>{ex.accepted.join(' / ')}</b>
-        {ex.accepted.length > 1 && <span className="text-slate-500"> (подходит любая)</span>}
+        {ex.accepted.length > 1 && <span className="text-slate-500"> ({t({ ru: 'подходит любая', pl: 'każda pasuje' })})</span>}
         <span className="text-slate-500">
           {' '}
           — {caseName(ex.case)}
@@ -91,7 +116,7 @@ export function TypedFeedback({
       </p>
       {ex.mode === 'decline' && adj && (
         <p className="text-sm">
-          <span className="text-slate-500">{ex.phrase ? 'Правильно вместе: ' : 'Вместе: '}</span>
+          <span className="text-slate-500">{ex.phrase ? t({ ru: 'Правильно вместе: ', pl: 'Poprawnie razem: ' }) : t({ ru: 'Вместе: ', pl: 'Razem: ' })}</span>
           <b>
             {ex.accepted[0]} {lexemeForms(ex.lexeme, ex.number, ex.case)[0]}
           </b>
@@ -122,13 +147,13 @@ export function TypedFeedback({
 
       {ex.mode === 'decline' && adj ? (
         <a href="/rules?tab=adj" target="_blank" rel="noopener" className="inline-block text-sm text-brand-700 hover:underline">
-          📖 Прилагательные в справочнике ↗
+          📖 {t({ ru: 'Прилагательные в справочнике', pl: 'Przymiotniki w kompendium' })} ↗
         </a>
       ) : ex.mode === 'decline' ? (
         <ReferenceLink c={ex.case} />
       ) : (
         <a href="/rules?tab=pron" target="_blank" rel="noopener" className="inline-block text-sm text-brand-700 hover:underline">
-          📖 Все местоимения в справочнике ↗
+          📖 {t({ ru: 'Все местоимения в справочнике', pl: 'Wszystkie zaimki w kompendium' })} ↗
         </a>
       )}
 
@@ -136,7 +161,7 @@ export function TypedFeedback({
         onClick={onNext}
         className="hidden rounded-lg bg-slate-900 px-5 py-2.5 font-medium text-white hover:bg-slate-700 sm:block"
       >
-        Дальше <span className="ml-1 text-xs text-slate-400">Enter</span>
+        {t({ ru: 'Дальше', pl: 'Dalej' })} <span className="ml-1 text-xs text-slate-400">Enter</span>
       </button>
     </div>
   );

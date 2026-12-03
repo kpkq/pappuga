@@ -17,17 +17,11 @@ import { CASE_LABELS, POS_LABELS, TRIGGER_LABELS } from '../labels';
 import { presetFromTag, tagLabel } from '../statsLabels';
 import { CASES, POS_LIST, TRIGGER_TYPES } from '../types';
 import { AccuracyBars, Card, pct, StatTile } from '../../../ui/stats';
+import { t, tp, type PluralMsg } from '../../../core/i18n';
 
 const toMap = (bs: Bucket[]) => new Map(bs.map((b) => [b.key, b]));
 
-/** Русское склонение по числу: 1 ответ, 3 ответа, 5 ответов, 21 ответ. */
-function plural(n: number, one: string, few: string, many: string): string {
-  const m10 = n % 10;
-  const m100 = n % 100;
-  if (m10 === 1 && m100 !== 11) return one;
-  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
-  return many;
-}
+const ANSWERS = { ru: ['ответ', 'ответа', 'ответов'], pl: ['odpowiedź', 'odpowiedzi', 'odpowiedzi'] } satisfies PluralMsg;
 
 export default function CasesStats() {
   const [attempts, setAttempts] = useState<Attempt[] | null>(null);
@@ -42,15 +36,15 @@ export default function CasesStats() {
     load();
   }, []);
 
-  if (error) return <p className="text-rose-700">Не удалось прочитать статистику из браузера.</p>;
-  if (!attempts) return <p className="text-slate-500">Загрузка…</p>;
+  if (error) return <p className="text-rose-700">{t({ ru: 'Не удалось прочитать статистику из браузера.', pl: 'Nie udało się odczytać statystyk z przeglądarki.' })}</p>;
+  if (!attempts) return <p className="text-slate-500">{t({ ru: 'Загрузка…', pl: 'Ładowanie…' })}</p>;
   if (attempts.length === 0)
     return (
       <div className="space-y-4">
-        <h2 className="text-xl font-semibold">Падежи</h2>
-        <p className="text-slate-600">Пока нет ни одного ответа.</p>
+        <h2 className="text-xl font-semibold">{t({ ru: 'Падежи', pl: 'Przypadki' })}</h2>
+        <p className="text-slate-600">{t({ ru: 'Пока нет ни одного ответа.', pl: 'Na razie nie ma żadnej odpowiedzi.' })}</p>
         <Link to="/train/cases" className="inline-block rounded-lg bg-brand-600 px-5 py-2.5 font-medium text-white hover:bg-brand-700">
-          Начать тренировку
+          {t({ ru: 'Начать тренировку', pl: 'Zacznij trening' })}
         </Link>
       </div>
     );
@@ -103,13 +97,13 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-semibold">Падежи</h2>
+        <h2 className="text-xl font-semibold">{t({ ru: 'Падежи', pl: 'Przypadki' })}</h2>
         {!confirmReset && (
           <button
             onClick={() => setConfirmReset(true)}
             className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-600 hover:border-rose-400 hover:text-rose-700"
           >
-            Очистить статистику падежей
+            {t({ ru: 'Очистить статистику падежей', pl: 'Wyczyść statystyki przypadków' })}
           </button>
         )}
       </div>
@@ -117,37 +111,66 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
       {confirmReset && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm">
           <span className="text-rose-900">
-            Удалить {s.all.total === 1 ? 'единственный ответ' : `все ${s.all.total} ${plural(s.all.total, 'ответ', 'ответа', 'ответов')}`}?
-            Статистика и прогресс по падежам обнулятся (другие модули не затронуты), отменить это нельзя.
-            {resetError && <b className="block">Не удалось очистить — попробуй ещё раз.</b>}
+            {s.all.total === 1
+              ? t({ ru: 'Удалить единственный ответ?', pl: 'Usunąć jedyną odpowiedź?' })
+              : t({
+                  ru: `Удалить все ${s.all.total} ${tp(s.all.total, ANSWERS)}?`,
+                  pl: `Usunąć wszystkie ${s.all.total} ${tp(s.all.total, ANSWERS)}?`,
+                })}{' '}
+            {t({
+              ru: 'Статистика и прогресс по падежам обнулятся (другие модули не затронуты), отменить это нельзя.',
+              pl: 'Statystyki i postępy w przypadkach zostaną wyzerowane (inne moduły bez zmian). Tego nie da się cofnąć.',
+            })}
+            {resetError && (
+              <b className="block">{t({ ru: 'Не удалось очистить — попробуй ещё раз.', pl: 'Nie udało się wyczyścić — spróbuj jeszcze raz.' })}</b>
+            )}
           </span>
           <span className="flex gap-2">
             <button
               onClick={reset}
               className="rounded-lg bg-rose-600 px-4 py-1.5 font-medium text-white hover:bg-rose-700"
             >
-              Да, удалить
+              {t({ ru: 'Да, удалить', pl: 'Tak, usuń' })}
             </button>
             <button
               onClick={() => setConfirmReset(false)}
               className="rounded-lg border border-slate-300 bg-white px-4 py-1.5 hover:border-slate-400"
             >
-              Отмена
+              {t({ ru: 'Отмена', pl: 'Anuluj' })}
             </button>
           </span>
         </div>
       )}
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <StatTile label="Ответов" value={String(s.all.total)} />
-        <StatTile label="Точность" value={pct(s.all.accuracy)} hint={`${s.all.correct} ${plural(s.all.correct, 'верный', 'верных', 'верных')}`} />
-        <StatTile label="Серия" value={`${s.streak} дн.`} hint="дней подряд с занятиями" />
-        <StatTile label="Среднее время" value={`${(s.avgMs / 1000).toFixed(1)} с`} />
+        <StatTile label={t({ ru: 'Ответов', pl: 'Odpowiedzi' })} value={String(s.all.total)} />
+        <StatTile
+          label={t({ ru: 'Точность', pl: 'Trafność' })}
+          value={pct(s.all.accuracy)}
+          hint={`${s.all.correct} ${tp(s.all.correct, { ru: ['верный', 'верных', 'верных'], pl: ['poprawna', 'poprawne', 'poprawnych'] })}`}
+        />
+        <StatTile
+          label={t({ ru: 'Серия', pl: 'Seria' })}
+          value={`${s.streak} ${tp(s.streak, { ru: ['дн.', 'дн.', 'дн.'], pl: ['dzień', 'dni', 'dni'] })}`}
+          hint={t({ ru: 'дней подряд с занятиями', pl: 'dni nauki z rzędu' })}
+        />
+        <StatTile label={t({ ru: 'Среднее время', pl: 'Średni czas' })} value={`${(s.avgMs / 1000).toFixed(1)} ${t({ ru: 'с', pl: 's' })}`} />
       </div>
 
-      <Card title="Слабые места" hint="Худшая точность среди категорий, где не меньше 5 ответов">
+      <Card
+        title={t({ ru: 'Слабые места', pl: 'Słabe punkty' })}
+        hint={t({
+          ru: 'Худшая точность среди категорий, где не меньше 5 ответов',
+          pl: 'Najniższa trafność wśród kategorii z co najmniej 5 odpowiedziami',
+        })}
+      >
         {s.weak.length === 0 ? (
-          <p className="text-sm text-slate-500">Пока мало данных — нужно хотя бы 5 ответов в категории.</p>
+          <p className="text-sm text-slate-500">
+            {t({
+              ru: 'Пока мало данных — нужно хотя бы 5 ответов в категории.',
+              pl: 'Na razie za mało danych — potrzeba co najmniej 5 odpowiedzi w kategorii.',
+            })}
+          </p>
         ) : (
           <ul className="divide-y divide-slate-100">
             {s.weak.map((w) => (
@@ -156,7 +179,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
                   <span className="font-medium">{tagLabel(w.tag)}</span>
                   <span className="text-slate-500">
                     {' '}
-                    · {pct(w.accuracy)} ({w.correct} из {w.total})
+                    · {pct(w.accuracy)} ({w.correct} {t({ ru: 'из', pl: 'z' })} {w.total})
                   </span>
                 </span>
                 {presetFromTag(w.tag) && (
@@ -164,7 +187,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
                     onClick={() => train(w.tag)}
                     className="shrink-0 rounded-lg border border-brand-600 px-3 py-1 text-brand-700 hover:bg-brand-50"
                   >
-                    Тренировать
+                    {t({ ru: 'Тренировать', pl: 'Ćwicz' })}
                   </button>
                 )}
               </li>
@@ -174,10 +197,13 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
       </Card>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <Card title="По падежам">
+        <Card title={t({ ru: 'По падежам', pl: 'Według przypadków' })}>
           <AccuracyBars rows={CASES.map((c) => ({ key: c, label: CASE_LABELS[c].pl, bucket: s.cases.get(c) }))} />
         </Card>
-        <Card title="По типу триггера" hint="Что требовало падежа">
+        <Card
+          title={t({ ru: 'По типу триггера', pl: 'Według wyzwalacza' })}
+          hint={t({ ru: 'Что требовало падежа', pl: 'Co wymagało przypadku' })}
+        >
           <AccuracyBars
             rows={TRIGGER_TYPES.filter((t) => t !== 'none' || s.triggers.has(t)).map((t) => ({
               key: t,
@@ -186,28 +212,31 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
             }))}
           />
         </Card>
-        <Card title="Исключения и обычные слова">
+        <Card title={t({ ru: 'Исключения и обычные слова', pl: 'Wyjątki i zwykłe słowa' })}>
           <AccuracyBars
             rows={[
-              { key: 'exc', label: 'Исключения', bucket: s.exc.with.total ? s.exc.with : undefined },
-              { key: 'reg', label: 'Обычные', bucket: s.exc.without.total ? s.exc.without : undefined },
+              { key: 'exc', label: t({ ru: 'Исключения', pl: 'Wyjątki' }), bucket: s.exc.with.total ? s.exc.with : undefined },
+              { key: 'reg', label: t({ ru: 'Обычные', pl: 'Zwykłe' }), bucket: s.exc.without.total ? s.exc.without : undefined },
             ]}
           />
         </Card>
-        <Card title="По части речи">
+        <Card title={t({ ru: 'По части речи', pl: 'Według części mowy' })}>
           <AccuracyBars rows={POS_LIST.map((p) => ({ key: p, label: POS_LABELS[p], bucket: s.pos.get(p) }))} />
         </Card>
       </div>
 
       <Card
-        title="С чем ты путаешь падежи"
-        hint={`Строка — какой падеж был нужен, столбец — какой выбран. Только ошибки (${confTotal}).`}
+        title={t({ ru: 'С чем ты путаешь падежи', pl: 'Z czym mylisz przypadki' })}
+        hint={t({
+          ru: `Строка — какой падеж был нужен, столбец — какой выбран. Только ошибки (${confTotal}).`,
+          pl: `Wiersz — jaki przypadek był potrzebny, kolumna — jaki wybrano. Tylko błędy (${confTotal}).`,
+        })}
       >
         <div className="overflow-x-auto">
           <table className="text-sm">
             <thead>
               <tr>
-                <th className="p-1 text-left text-xs font-normal text-slate-400">нужен ↓ / выбран →</th>
+                <th className="p-1 text-left text-xs font-normal text-slate-400">{t({ ru: 'нужен ↓ / выбран →', pl: 'potrzebny ↓ / wybrany →' })}</th>
                 {CASES.map((c) => (
                   <th key={c} className="w-12 p-1 text-center font-medium" title={CASE_LABELS[c].pl}>
                     {c}
@@ -232,7 +261,10 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
                     return (
                       <td key={col} className="p-0.5">
                         <div
-                          title={`Нужен ${CASE_LABELS[row].pl}, выбран ${CASE_LABELS[col].pl}: ${v}`}
+                          title={t({
+                            ru: `Нужен ${CASE_LABELS[row].pl}, выбран ${CASE_LABELS[col].pl}: ${v}`,
+                            pl: `Potrzebny ${CASE_LABELS[row].pl}, wybrany ${CASE_LABELS[col].pl}: ${v}`,
+                          })}
                           className={`flex h-10 items-center justify-center rounded tabular-nums ${
                             v ? 'ring-slate-400 hover:ring-2' : 'bg-slate-50 text-slate-300'
                           } ${alpha > 0.55 ? 'text-white' : 'text-slate-800'}`}
@@ -250,13 +282,13 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
         </div>
       </Card>
 
-      <Card title="По правилам" hint="Сначала худшие">
+      <Card title={t({ ru: 'По правилам', pl: 'Według reguł' })} hint={t({ ru: 'Сначала худшие', pl: 'Najpierw najsłabsze' })}>
         <table className="w-full text-sm">
           <thead className="text-left text-slate-500">
             <tr>
-              <th className="py-1 font-normal">Правило</th>
-              <th className="py-1 text-right font-normal">Точность</th>
-              <th className="py-1 text-right font-normal">Ответов</th>
+              <th className="py-1 font-normal">{t({ ru: 'Правило', pl: 'Reguła' })}</th>
+              <th className="py-1 text-right font-normal">{t({ ru: 'Точность', pl: 'Trafność' })}</th>
+              <th className="py-1 text-right font-normal">{t({ ru: 'Ответов', pl: 'Odpowiedzi' })}</th>
               <th />
             </tr>
           </thead>
@@ -268,7 +300,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
                 <td className="py-1.5 text-right tabular-nums text-slate-500">{b.total}</td>
                 <td className="py-1.5 pl-3 text-right">
                   <button onClick={() => train(`rule:${b.key}`)} className="text-brand-700 hover:underline">
-                    тренировать
+                    {t({ ru: 'тренировать', pl: 'ćwicz' })}
                   </button>
                 </td>
               </tr>
@@ -277,12 +309,18 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
         </table>
       </Card>
 
-      <Card title="По дням" hint="Точность за день; наведи, чтобы увидеть детали (последние 30 дней с занятиями)">
+      <Card
+        title={t({ ru: 'По дням', pl: 'Według dni' })}
+        hint={t({
+          ru: 'Точность за день; наведи, чтобы увидеть детали (последние 30 дней с занятиями)',
+          pl: 'Trafność danego dnia; najedź, aby zobaczyć szczegóły (ostatnie 30 dni nauki)',
+        })}
+      >
         <div className="flex h-32 items-end gap-1 border-b border-slate-200">
           {s.days.map((d) => (
             <div
               key={d.key}
-              title={`${d.key}: ${pct(d.accuracy)} (${d.correct} из ${d.total})`}
+              title={`${d.key}: ${pct(d.accuracy)} (${d.correct} ${t({ ru: 'из', pl: 'z' })} ${d.total})`}
               className="group flex h-full max-w-10 flex-1 flex-col justify-end"
             >
               <div

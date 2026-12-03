@@ -1,38 +1,32 @@
+import { localized, tp } from '../../core/i18n';
 import type { ChunkErrorKind, ChunkType } from './types';
 
-export const TYPE_LABELS: Record<ChunkType, string> = {
-  polyword: 'Неизменяемые',
-  collocation: 'Сочетания',
-  phrase: 'Готовые фразы',
-  frame: 'Рамки',
-};
+export const TYPE_LABELS: Record<ChunkType, string> = localized({
+  polyword: { ru: 'Неизменяемые', pl: 'Nieodmienne' },
+  collocation: { ru: 'Сочетания', pl: 'Kolokacje' },
+  phrase: { ru: 'Готовые фразы', pl: 'Gotowe zwroty' },
+  frame: { ru: 'Рамки', pl: 'Ramy' },
+});
 
-export const ERROR_KIND_LABELS: Record<ChunkErrorKind, string> = {
-  case: 'не тот падеж',
-  prep: 'не тот предлог',
-  order: 'порядок слов',
-  word: 'не то слово',
-  aspect: 'не тот вид глагола',
-  other: 'другая ошибка',
-  diacritic: 'только диакритика',
-  typo: 'опечатка',
-  'missing-word': 'пропущено слово',
-  'extra-word': 'лишнее слово',
-  ending: 'не то окончание',
-};
-
-const plural = (n: number, one: string, few: string, many: string) => {
-  const m10 = n % 10;
-  const m100 = n % 100;
-  if (m10 === 1 && m100 !== 11) return `${n} ${one}`;
-  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return `${n} ${few}`;
-  return `${n} ${many}`;
-};
+export const ERROR_KIND_LABELS: Record<ChunkErrorKind, string> = localized({
+  case: { ru: 'не тот падеж', pl: 'zły przypadek' },
+  prep: { ru: 'не тот предлог', pl: 'zły przyimek' },
+  order: { ru: 'порядок слов', pl: 'szyk wyrazów' },
+  word: { ru: 'не то слово', pl: 'złe słowo' },
+  aspect: { ru: 'не тот вид глагола', pl: 'zły aspekt czasownika' },
+  other: { ru: 'другая ошибка', pl: 'inny błąd' },
+  diacritic: { ru: 'только диакритика', pl: 'tylko znaki diakrytyczne' },
+  typo: { ru: 'опечатка', pl: 'literówka' },
+  'missing-word': { ru: 'пропущено слово', pl: 'brakuje słowa' },
+  'extra-word': { ru: 'лишнее слово', pl: 'zbędne słowo' },
+  ending: { ru: 'не то окончание', pl: 'zła końcówka' },
+});
 
 /** 1 тема, 3 темы, 5 тем. */
-export const topicsCount = (n: number) => plural(n, 'тема', 'темы', 'тем');
+export const topicsCount = (n: number) =>
+  `${n} ${tp(n, { ru: ['тема', 'темы', 'тем'], pl: ['temat', 'tematy', 'tematów'] })}`;
 
 /** 1 фраза, 3 фразы, 5 фраз. */
 export function phrases(n: number): string {
-  return plural(n, 'фраза', 'фразы', 'фраз');
+  return `${n} ${tp(n, { ru: ['фраза', 'фразы', 'фраз'], pl: ['zwrot', 'zwroty', 'zwrotów'] })}`;
 }

@@ -4,6 +4,7 @@ import ChunksStats from '../modules/chunks/ui/ChunksStats';
 import DialogsSoon from '../modules/dialogs/ui/DialogsSoon';
 import { DEFAULT_MODULE, isModuleId, statsPath } from '../modules/registry';
 import { ModuleTabs } from '../ui/ModuleTabs';
+import { t } from '../core/i18n';
 
 /** /stats?module=chunks — статистика по модулю; без параметра — падежи. */
 export default function StatsPage() {
@@ -13,7 +14,7 @@ export default function StatsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Статистика</h1>
+      <h1 className="text-2xl font-bold">{t({ ru: 'Статистика', pl: 'Statystyki' })}</h1>
       <ModuleTabs active={module} hrefOf={statsPath} />
       {module === 'cases' ? <CasesStats /> : module === 'chunks' ? <ChunksStats /> : <DialogsSoon />}
     </div>

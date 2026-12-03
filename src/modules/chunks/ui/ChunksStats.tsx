@@ -16,6 +16,7 @@ import { chunkStates, LADDER, progressCounts, type StateMap } from '../progress'
 import { errorKindCounts, myVariants, problemChunks, selfAcceptedShare } from '../stats';
 import { CHUNK_TYPES, LEVELS, type ChunkErrorKind } from '../types';
 import type { ChunkPreset } from './ChunksTrain';
+import { t, tp } from '../../../core/i18n';
 
 const toMap = (bs: Bucket[]) => new Map(bs.map((b) => [b.key, b]));
 
@@ -60,11 +61,7 @@ function topicRows(byTopic: Map<string, Bucket>, states: StateMap, known: Readon
 
 /** 1 ответ, 3 ответа, 5 ответов. */
 function answers(n: number): string {
-  const m10 = n % 10;
-  const m100 = n % 100;
-  if (m10 === 1 && m100 !== 11) return `${n} ответ`;
-  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return `${n} ответа`;
-  return `${n} ответов`;
+  return `${n} ${tp(n, { ru: ['ответ', 'ответа', 'ответов'], pl: ['odpowiedź', 'odpowiedzi', 'odpowiedzi'] })}`;
 }
 
 /** Вкладка «Чанки» на странице статистики (SPEC §12.6). */
@@ -81,18 +78,18 @@ export default function ChunksStats() {
     load();
   }, []);
 
-  if (error) return <p className="text-rose-700">Не удалось прочитать статистику из браузера.</p>;
-  if (!attempts) return <p className="text-slate-500">Загрузка…</p>;
+  if (error) return <p className="text-rose-700">{t({ ru: 'Не удалось прочитать статистику из браузера.', pl: 'Nie udało się odczytać statystyk z przeglądarki.' })}</p>;
+  if (!attempts) return <p className="text-slate-500">{t({ ru: 'Загрузка…', pl: 'Ładowanie…' })}</p>;
   if (attempts.length === 0)
     return (
       <div className="space-y-4">
-        <h2 className="text-xl font-semibold">Чанки</h2>
-        <p className="text-slate-600">Пока нет ни одного ответа по чанкам.</p>
+        <h2 className="text-xl font-semibold">{t({ ru: 'Чанки', pl: 'Zwroty' })}</h2>
+        <p className="text-slate-600">{t({ ru: 'Пока нет ни одного ответа по чанкам.', pl: 'Na razie nie ma żadnej odpowiedzi ze zwrotów.' })}</p>
         <Link
           to="/train/chunks"
           className="inline-block rounded-lg bg-brand-600 px-5 py-2.5 font-medium text-white hover:bg-brand-700"
         >
-          Начать тренировку
+          {t({ ru: 'Начать тренировку', pl: 'Zacznij trening' })}
         </Link>
       </div>
     );
@@ -141,13 +138,13 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-semibold">Чанки</h2>
+        <h2 className="text-xl font-semibold">{t({ ru: 'Чанки', pl: 'Zwroty' })}</h2>
         {!confirmReset && (
           <button
             onClick={() => setConfirmReset(true)}
             className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-600 hover:border-rose-400 hover:text-rose-700"
           >
-            Очистить статистику чанков
+            {t({ ru: 'Очистить статистику чанков', pl: 'Wyczyść statystyki zwrotów' })}
           </button>
         )}
       </div>
@@ -155,32 +152,47 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
       {confirmReset && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm">
           <span className="text-rose-900">
-            Удалить {answers(s.all.total)} по чанкам? Статистика и прогресс по чанкам обнулятся (падежи и отметки «Уже
-            знаю» не затронуты), отменить это нельзя.
-            {resetError && <b className="block">Не удалось очистить — попробуй ещё раз.</b>}
+            {t({
+              ru: `Удалить ${answers(s.all.total)} по чанкам? Статистика и прогресс по чанкам обнулятся (падежи и отметки «Уже знаю» не затронуты), отменить это нельзя.`,
+              pl: `Usunąć ${answers(s.all.total)} ze zwrotów? Statystyki i postępy zwrotów zostaną wyzerowane (przypadki i oznaczenia „Już znam” bez zmian). Tego nie da się cofnąć.`,
+            })}
+            {resetError && (
+              <b className="block">{t({ ru: 'Не удалось очистить — попробуй ещё раз.', pl: 'Nie udało się wyczyścić — spróbuj jeszcze raz.' })}</b>
+            )}
           </span>
           <span className="flex gap-2">
             <button onClick={reset} className="rounded-lg bg-rose-600 px-4 py-1.5 font-medium text-white hover:bg-rose-700">
-              Да, удалить
+              {t({ ru: 'Да, удалить', pl: 'Tak, usuń' })}
             </button>
             <button
               onClick={() => setConfirmReset(false)}
               className="rounded-lg border border-slate-300 bg-white px-4 py-1.5 hover:border-slate-400"
             >
-              Отмена
+              {t({ ru: 'Отмена', pl: 'Anuluj' })}
             </button>
           </span>
         </div>
       )}
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <StatTile label="Ответов" value={String(s.all.total)} />
-        <StatTile label="Точность" value={pct(s.all.accuracy)} hint={`${s.all.correct} верно`} />
-        <StatTile label="Серия" value={`${s.streak} дн.`} hint="дней подряд с чанками" />
-        <StatTile label="Засчитано вручную" value={pct(s.manual.share)} hint={answers(s.manual.count)} />
+        <StatTile label={t({ ru: 'Ответов', pl: 'Odpowiedzi' })} value={String(s.all.total)} />
+        <StatTile
+          label={t({ ru: 'Точность', pl: 'Trafność' })}
+          value={pct(s.all.accuracy)}
+          hint={`${s.all.correct} ${t({ ru: 'верно', pl: 'poprawnie' })}`}
+        />
+        <StatTile
+          label={t({ ru: 'Серия', pl: 'Seria' })}
+          value={`${s.streak} ${tp(s.streak, { ru: ['дн.', 'дн.', 'дн.'], pl: ['dzień', 'dni', 'dni'] })}`}
+          hint={t({ ru: 'дней подряд с чанками', pl: 'dni ze zwrotami z rzędu' })}
+        />
+        <StatTile label={t({ ru: 'Засчитано вручную', pl: 'Zaliczone ręcznie' })} value={pct(s.manual.share)} hint={answers(s.manual.count)} />
       </div>
 
-      <Card title="По темам" hint="Точность ответов и где сейчас фразы темы">
+      <Card
+        title={t({ ru: 'По темам', pl: 'Według tematów' })}
+        hint={t({ ru: 'Точность ответов и где сейчас фразы темы', pl: 'Trafność odpowiedzi i na jakim etapie są zwroty tematu' })}
+      >
         <ul className="divide-y divide-slate-100">
           {s.topics.map((r) => (
             <TopicRowItem key={r.key} row={r} onTrain={(ids) => train({ preset: { topics: ids }, start: true })} />
@@ -188,9 +200,20 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
         </ul>
       </Card>
 
-      <Card title="Проблемные фразы" hint="Больше всего ошибок (не меньше 3 ответов). Отмеченные «Уже знаю» не показываются.">
+      <Card
+        title={t({ ru: 'Проблемные фразы', pl: 'Problematyczne zwroty' })}
+        hint={t({
+          ru: 'Больше всего ошибок (не меньше 3 ответов). Отмеченные «Уже знаю» не показываются.',
+          pl: 'Najwięcej błędów (co najmniej 3 odpowiedzi). Oznaczone „Już znam” nie są pokazywane.',
+        })}
+      >
         {s.problems.length === 0 ? (
-          <p className="text-sm text-slate-500">Пока нет — нужно хотя бы 3 ответа по фразе и хотя бы одна ошибка.</p>
+          <p className="text-sm text-slate-500">
+            {t({
+              ru: 'Пока нет — нужно хотя бы 3 ответа по фразе и хотя бы одна ошибка.',
+              pl: 'Na razie brak — potrzeba co najmniej 3 odpowiedzi do zwrotu i choć jednego błędu.',
+            })}
+          </p>
         ) : (
           <>
             <ul className="divide-y divide-slate-100">
@@ -203,7 +226,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
                       {c && <span className="text-slate-500"> — {c.ru}</span>}
                       {p.lastWrong && (
                         <span className="block text-xs text-slate-500">
-                          последний неверный ответ:{' '}
+                          {t({ ru: 'последний неверный ответ', pl: 'ostatnia błędna odpowiedź' })}:{' '}
                           <s className="text-rose-600" lang="pl">
                             {p.lastWrong}
                           </s>
@@ -211,7 +234,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
                       )}
                     </span>
                     <span className="tabular-nums text-slate-600">
-                      {p.errors} из {p.total} неверно · {pct(p.accuracy)}
+                      {t({ ru: `${p.errors} из ${p.total} неверно`, pl: `${p.errors} z ${p.total} błędnie` })} · {pct(p.accuracy)}
                     </span>
                   </li>
                 );
@@ -221,16 +244,22 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
               onClick={() => train({ ids: s.problems.map((p) => p.chunkId) })}
               className="rounded-lg bg-brand-600 px-4 py-2 font-medium text-white hover:bg-brand-700"
             >
-              Тренировать эти ({s.problems.length})
+              {t({ ru: 'Тренировать эти', pl: 'Ćwicz te' })} ({s.problems.length})
             </button>
           </>
         )}
       </Card>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <Card title="Типы ошибок" hint={`Что именно не так (${kindTotal}). Засчитанные вручную тоже здесь — видно опечатки.`}>
+        <Card
+          title={t({ ru: 'Типы ошибок', pl: 'Typy błędów' })}
+          hint={t({
+            ru: `Что именно не так (${kindTotal}). Засчитанные вручную тоже здесь — видно опечатки.`,
+            pl: `Co dokładnie jest nie tak (${kindTotal}). Zaliczone ręcznie też są tutaj — widać literówki.`,
+          })}
+        >
           {s.kinds.length === 0 ? (
-            <p className="text-sm text-slate-500">Ошибок пока не было.</p>
+            <p className="text-sm text-slate-500">{t({ ru: 'Ошибок пока не было.', pl: 'Na razie nie było błędów.' })}</p>
           ) : (
             <div className="space-y-1.5">
               {s.kinds.map((k) => (
@@ -245,13 +274,13 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
             </div>
           )}
         </Card>
-        <Card title="По ступеням">
+        <Card title={t({ ru: 'По ступеням', pl: 'Według poziomów' })}>
           <AccuracyBars rows={LADDER.map((m) => ({ key: m, label: MODE_INFO[m].title, bucket: s.modes.get(m) }))} />
         </Card>
-        <Card title="По типу фразы">
+        <Card title={t({ ru: 'По типу фразы', pl: 'Według typu zwrotu' })}>
           <AccuracyBars rows={CHUNK_TYPES.map((t) => ({ key: t, label: TYPE_LABELS[t], bucket: s.types.get(t) }))} />
         </Card>
-        <Card title="По уровню">
+        <Card title={t({ ru: 'По уровню', pl: 'Według poziomu CEFR' })}>
           <AccuracyBars
             rows={LEVELS.filter((l) => chunks.some((c) => c.level === l)).map((l) => ({
               key: l,
@@ -260,16 +289,25 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
             }))}
           />
         </Card>
-        <Card title="Ловушки русского" hint="Фразы, где по-польски не так, как по-русски">
+        <Card
+          title={t({ ru: 'Ловушки русского', pl: 'Pułapki z rosyjskiego' })}
+          hint={t({ ru: 'Фразы, где по-польски не так, как по-русски', pl: 'Zwroty, w których po polsku jest inaczej niż po rosyjsku' })}
+        >
           <AccuracyBars
             rows={[
-              { key: 'trap', label: 'С ловушкой', bucket: s.trap.with.total ? s.trap.with : undefined },
-              { key: 'plain', label: 'Остальные', bucket: s.trap.without.total ? s.trap.without : undefined },
+              { key: 'trap', label: t({ ru: 'С ловушкой', pl: 'Z pułapką' }), bucket: s.trap.with.total ? s.trap.with : undefined },
+              { key: 'plain', label: t({ ru: 'Остальные', pl: 'Pozostałe' }), bucket: s.trap.without.total ? s.trap.without : undefined },
             ]}
           />
         </Card>
         {s.rules.length > 0 && (
-          <Card title="Связанные правила падежей" hint="Точность во фразах, которые иллюстрируют правило; сначала худшие">
+          <Card
+            title={t({ ru: 'Связанные правила падежей', pl: 'Powiązane reguły przypadków' })}
+            hint={t({
+              ru: 'Точность во фразах, которые иллюстрируют правило; сначала худшие',
+              pl: 'Trafność w zwrotach ilustrujących regułę; najpierw najsłabsze',
+            })}
+          >
             <AccuracyBars
               rows={s.rules.map((b) => ({ key: b.key, label: rulesById.get(b.key)?.title ?? b.key, bucket: b }))}
             />
@@ -278,19 +316,24 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
       </div>
 
       <Card
-        title="Мои варианты"
-        hint="Ответы, которые ты засчитал вручную. Если вариант верный — его стоит добавить в accept этой фразы в JSON."
+        title={t({ ru: 'Мои варианты', pl: 'Moje warianty' })}
+        hint={t({
+          ru: 'Ответы, которые ты засчитал вручную. Если вариант верный — его стоит добавить в accept этой фразы в JSON.',
+          pl: 'Odpowiedzi zaliczone ręcznie. Jeśli wariant jest poprawny — warto dodać go do accept tego zwrotu w JSON.',
+        })}
       >
         {s.variants.length === 0 ? (
-          <p className="text-sm text-slate-500">Пока нет — появятся после «Я прав — засчитать».</p>
+          <p className="text-sm text-slate-500">
+            {t({ ru: 'Пока нет — появятся после «Я прав — засчитать».', pl: 'Na razie brak — pojawią się po „Mam rację — zalicz”.' })}
+          </p>
         ) : (
           <table className="w-full text-sm">
             <thead className="text-left text-slate-500">
               <tr>
-                <th className="py-1 font-normal">Фраза</th>
-                <th className="py-1 font-normal">Эталон</th>
-                <th className="py-1 font-normal">Ты написал</th>
-                <th className="py-1 text-right font-normal">Раз</th>
+                <th className="py-1 font-normal">{t({ ru: 'Фраза', pl: 'Zwrot' })}</th>
+                <th className="py-1 font-normal">{t({ ru: 'Эталон', pl: 'Wzorzec' })}</th>
+                <th className="py-1 font-normal">{t({ ru: 'Ты написал', pl: 'Twoja odpowiedź' })}</th>
+                <th className="py-1 text-right font-normal">{t({ ru: 'Раз', pl: 'Razy' })}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -328,7 +371,7 @@ function TopicRowItem({ row, onTrain, nested }: { row: TopicRow; onTrain: (topic
             <button
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
-              aria-label={open ? `Свернуть «${title}»` : `Раскрыть «${title}»`}
+              aria-label={open ? t({ ru: `Свернуть «${title}»`, pl: `Zwiń „${title}”` }) : t({ ru: `Раскрыть «${title}»`, pl: `Rozwiń „${title}”` })}
               className="-ml-1 flex size-6 shrink-0 items-center justify-center rounded text-slate-500 hover:bg-slate-100 hover:text-slate-800"
             >
               <span className={`inline-block transition-transform ${open ? 'rotate-90' : ''}`}>▸</span>
@@ -339,7 +382,9 @@ function TopicRowItem({ row, onTrain, nested }: { row: TopicRow; onTrain: (topic
             {subtitle && <span className="text-slate-500"> · {subtitle}</span>}
             <span className="text-slate-500">
               {' · '}
-              {bucket ? `${pct(bucket.accuracy)} (${bucket.correct} из ${bucket.total})` : 'ещё не тренировал'}
+              {bucket
+                ? `${pct(bucket.accuracy)} (${bucket.correct} ${t({ ru: 'из', pl: 'z' })} ${bucket.total})`
+                : t({ ru: 'ещё не тренировал', pl: 'jeszcze nie ćwiczone' })}
             </span>
           </span>
         </span>
@@ -347,7 +392,7 @@ function TopicRowItem({ row, onTrain, nested }: { row: TopicRow; onTrain: (topic
           onClick={() => onTrain(row.topicIds)}
           className="shrink-0 rounded-lg border border-brand-600 px-3 py-1 text-brand-700 hover:bg-brand-50"
         >
-          Тренировать
+          {t({ ru: 'Тренировать', pl: 'Ćwicz' })}
         </button>
       </div>
       <ProgressBar counts={counts} />

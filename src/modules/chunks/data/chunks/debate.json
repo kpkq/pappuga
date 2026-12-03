@@ -192,7 +192,7 @@
       { "text": "nie o tym chodzi", "kind": "case" },
       { "text": "nie to chodzi", "kind": "prep" }
     ],
-    "rules": ["prep_acc"],
+    "rules": ["prep_o_acc"],
     "l1Trap": "«Не в этом дело» → nie o to chodzi (o + Biernik), а не w tym.",
     "verified": false
   },
@@ -242,7 +242,7 @@
       { "text": "kłócić się drobiazgami", "kind": "case" }
     ],
     "pattern": "kłócić się (z kimś) o coś",
-    "rules": ["prep_acc"],
+    "rules": ["prep_o_acc"],
     "l1Trap": "«Ссориться из-за чего» → kłócić się o + Biernik.",
     "verified": false
   },

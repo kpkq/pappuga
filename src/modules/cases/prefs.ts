@@ -12,6 +12,7 @@ import {
 import type { Attempt } from '../../core/types';
 import { ALL_MODES, POS_FILTERS, type CasesMode, type PosFilter } from './exercises';
 import { attemptKey } from './progress';
+import { t } from '../../core/i18n';
 
 export { COUNT_CHOICES, nearestCount } from '../../core/prefs';
 
@@ -32,9 +33,9 @@ export interface CasesPrefs {
 }
 
 export const INTERVAL_PRESETS = [
-  { id: 'dense', title: 'Плотно', days: [1, 2, 4, 7, 14] },
-  { id: 'normal', title: 'Обычно', days: INTERVAL_DAYS },
-  { id: 'sparse', title: 'Редко', days: [2, 5, 12, 30, 60] },
+  { id: 'dense', get title() { return t({ ru: 'Плотно', pl: 'Gęsto' }); }, days: [1, 2, 4, 7, 14] },
+  { id: 'normal', get title() { return t({ ru: 'Обычно', pl: 'Normalnie' }); }, days: INTERVAL_DAYS },
+  { id: 'sparse', get title() { return t({ ru: 'Редко', pl: 'Rzadko' }); }, days: [2, 5, 12, 30, 60] },
 ];
 
 export const DEFAULT_CASES_PREFS: CasesPrefs = {

@@ -13,6 +13,7 @@ import {
   type GNumber,
 } from '../types';
 import { AdjectiveTable } from './ParadigmTable';
+import { t } from '../../../core/i18n';
 
 const adjBy = new Map(adjectives.map((a) => [a.lemma, a]));
 const nounBy = new Map(lexemes.map((l) => [l.lemma, l]));
@@ -39,9 +40,9 @@ export const REFERENCE_WORDS = {
 
 /** Образцы склонения: твёрдая основа, основа на -k/-g, мягкая основа. */
 const MODELS: { lemma: string; title: string }[] = [
-  { lemma: 'dobry', title: 'Твёрдая основа' },
-  { lemma: 'wysoki', title: 'Основа на -k / -g' },
-  { lemma: 'ostatni', title: 'Мягкая основа' },
+  { lemma: 'dobry', get title() { return t({ ru: 'Твёрдая основа', pl: 'Temat twardy' }); } },
+  { lemma: 'wysoki', get title() { return t({ ru: 'Основа на -k / -g', pl: 'Temat na -k / -g' }); } },
+  { lemma: 'ostatni', get title() { return t({ ru: 'Мягкая основа', pl: 'Temat miękki' }); } },
 ];
 
 const ALTERNATIONS = ['dobry', 'młody', 'drogi', 'wysoki', 'cichy', 'zły', 'duży', 'polski', 'tani'];
@@ -88,12 +89,12 @@ export function AdjectivesReference() {
   return (
     <article className="space-y-6">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="text-2xl font-bold">Прилагательные</h2>
+        <h2 className="text-2xl font-bold">{t({ ru: 'Прилагательные', pl: 'Przymiotniki' })}</h2>
         <button
           onClick={() => navigate('/train/cases', { state: { preset: { modes: ['choose-form', 'decline'], pos: ['adj'] } } })}
           className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
         >
-          Тренировать прилагательные
+          {t({ ru: 'Тренировать прилагательные', pl: 'Ćwicz przymiotniki' })}
         </button>
       </div>
       <p className="text-sm text-slate-600">
@@ -120,7 +121,7 @@ export function AdjectivesReference() {
       </div>
 
       <section className="space-y-2 rounded-xl border border-beak-300 bg-beak-300/20 p-4">
-        <h3 className="font-semibold">Запомни</h3>
+        <h3 className="font-semibold">{t({ ru: 'Запомни', pl: 'Zapamiętaj' })}</h3>
         <ul className="list-disc space-y-2 pl-5 text-sm text-slate-700">
           {notes.map((n) => (
             <li key={n.text}>
@@ -162,16 +163,16 @@ function AdjectiveSearch() {
 
   return (
     <section className="space-y-3">
-      <h3 className="font-semibold">Найти прилагательное</h3>
+      <h3 className="font-semibold">{t({ ru: 'Найти прилагательное', pl: 'Znajdź przymiotnik' })}</h3>
       <input
         value={q}
         onChange={(e) => {
           setQ(e.target.value);
           setPicked(null);
         }}
-        placeholder="duży или большой"
+        placeholder={t({ ru: 'duży или большой', pl: 'duży albo большой' })}
         className="w-full max-w-sm rounded-lg border border-slate-300 px-3 py-2"
-        aria-label="Поиск прилагательного"
+        aria-label={t({ ru: 'Поиск прилагательного', pl: 'Wyszukiwanie przymiotnika' })}
       />
       {matches.length > 1 && (
         <div className="flex flex-wrap gap-1.5">
@@ -189,13 +190,18 @@ function AdjectiveSearch() {
         </div>
       )}
       {query && matches.length === 0 && !shown && (
-        <p className="text-sm text-slate-500">Такого слова нет среди {adjectives.length} прилагательных тренажёра.</p>
+        <p className="text-sm text-slate-500">
+          {t({
+            ru: `Такого слова нет среди ${adjectives.length} прилагательных тренажёра.`,
+            pl: `Nie ma takiego słowa wśród ${adjectives.length} przymiotników trenera.`,
+          })}
+        </p>
       )}
       {shown && (
         <div className="space-y-2">
           <p>
             <b>{shown.lemma}</b> <span className="text-slate-500">— {shown.translation}</span>
-            {shown.rank && <span className="ml-2 text-xs text-slate-400">№ {shown.rank} по частоте</span>}
+            {shown.rank && <span className="ml-2 text-xs text-slate-400">{t({ ru: `№ ${shown.rank} по частоте`, pl: `nr ${shown.rank} pod względem częstości` })}</span>}
           </p>
           <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white p-2">
             <AdjectiveTable adjective={shown} />
@@ -217,18 +223,23 @@ export function AdjectiveCaseLine({ c }: { c: Case }) {
   }
   return (
     <p className="text-sm text-slate-700">
-      <span className="text-slate-500">Прилагательные ({CASE_LABELS[c].pl.toLowerCase()}, образец dobry): </span>
+      <span className="text-slate-500">
+        {t({
+          ru: `Прилагательные (${CASE_LABELS[c].pl.toLowerCase()}, образец dobry): `,
+          pl: `Przymiotniki (${CASE_LABELS[c].pl.toLowerCase()}, wzór dobry): `,
+        })}
+      </span>
       {parts.map((p, i) => (
         <span key={i}>
           {i > 0 && ' · '}
           <b className="text-brand-700">{p.form}</b>{' '}
           <span className="text-slate-500">
-            ({p.cols.map((col) => (col.startsWith('pl') ? 'мн. ' : '') + ADJ_COLUMN_LABELS[col].short).join(', ')})
+            ({p.cols.map((col) => (col.startsWith('pl') ? t({ ru: 'мн. ', pl: '' }) : '') + ADJ_COLUMN_LABELS[col].short).join(', ')})
           </span>
         </span>
       ))}{' '}
       <Link to="/rules?tab=adj" className="text-brand-700 hover:underline">
-        все прилагательные →
+        {t({ ru: 'все прилагательные →', pl: 'wszystkie przymiotniki →' })}
       </Link>
     </p>
   );

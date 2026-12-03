@@ -12,6 +12,7 @@ import {
   type Pronoun,
 } from '../types';
 import type { PronounContext } from '../exercises';
+import { t } from '../../../core/i18n';
 
 const cellCls = (active: boolean) =>
   `px-3 py-1 ${active ? 'bg-amber-200 font-semibold' : ''}`;
@@ -23,8 +24,8 @@ export function LexemeTable({ lexeme, active }: { lexeme: Lexeme; active?: { cas
       <thead className="text-left text-slate-500">
         <tr>
           <th className="px-3 py-1 font-normal" />
-          <th className="px-3 py-1 font-normal">ед. ч.</th>
-          <th className="px-3 py-1 font-normal">{lexeme.forms.pl ? 'мн. ч.' : 'мн. ч. нет'}</th>
+          <th className="px-3 py-1 font-normal">{t({ ru: 'ед. ч.', pl: 'l. poj.' })}</th>
+          <th className="px-3 py-1 font-normal">{lexeme.forms.pl ? t({ ru: 'мн. ч.', pl: 'l. mn.' }) : t({ ru: 'мн. ч. нет', pl: 'brak l. mn.' })}</th>
         </tr>
       </thead>
       <tbody>
@@ -56,14 +57,14 @@ export function PronounTable({
       <thead className="text-left text-slate-500">
         <tr>
           <th className="px-3 py-1 font-normal" />
-          <th className="px-3 py-1 font-normal">без предлога</th>
-          <th className="px-3 py-1 font-normal">после предлога</th>
+          <th className="px-3 py-1 font-normal">{t({ ru: 'без предлога', pl: 'bez przyimka' })}</th>
+          <th className="px-3 py-1 font-normal">{t({ ru: 'после предлога', pl: 'po przyimku' })}</th>
         </tr>
       </thead>
       <tbody>
         {CASES.filter((c) => c !== 'W').map((c) => {
           const cell = pronoun.forms[c];
-          const plain = [...(cell?.plain ?? []), ...(cell?.short ?? []).map((s) => `${s} (кратк.)`)];
+          const plain = [...(cell?.plain ?? []), ...(cell?.short ?? []).map((s) => `${s} (${t({ ru: 'кратк.', pl: 'krót.' })})`)];
           return (
             <tr key={c} className="border-t border-slate-100">
               <th className="px-3 py-1 text-left font-medium text-slate-600">{CASE_LABELS[c].pl}</th>
@@ -98,10 +99,10 @@ export function AdjectiveTable({
         <tr>
           <th className="px-3 py-1 font-normal" />
           <th className="px-3 py-1 text-center font-normal" colSpan={sg.length}>
-            ед. ч.
+            {t({ ru: 'ед. ч.', pl: 'l. poj.' })}
           </th>
           <th className="px-3 py-1 text-center font-normal" colSpan={ADJ_COLUMNS.length - sg.length}>
-            мн. ч.
+            {t({ ru: 'мн. ч.', pl: 'l. mn.' })}
           </th>
         </tr>
         <tr>
