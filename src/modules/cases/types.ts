@@ -122,6 +122,46 @@ export interface Reference {
   pronounNotes: string[];
 }
 
+/** Гайд «Как выбрать падеж» (SPEC §10, этап 9a). */
+export interface GuideExample {
+  pl: string;
+  ru: string;
+}
+
+/** Ситуация-сигнал, по которой узнают падеж. */
+export interface GuideItem {
+  id: string;
+  signal: string;
+  explanation: string;
+  examples: GuideExample[];
+  /** Правило тренажёра, если ситуация с ним совпадает */
+  rule?: string;
+  /** Польский расходится с русским */
+  trap?: boolean;
+}
+
+export interface GuideCase {
+  case: Case;
+  summary: string;
+  items: GuideItem[];
+}
+
+export interface GuidePrepUse {
+  case: Case;
+  meaning: string;
+  example: string;
+  rule?: string;
+}
+
+export interface Guide {
+  steps: { question: string; answer: string; cases: Case[] }[];
+  /** Предлоги с несколькими падежами */
+  prepositions: { prep: string; uses: GuidePrepUse[] }[];
+  /** Предлоги с одним падежом */
+  fixedPrepositions: { case: Case; preps: string[] }[];
+  cases: GuideCase[];
+}
+
 export interface Lexeme {
   lemma: string;
   translation: string;

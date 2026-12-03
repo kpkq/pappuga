@@ -2,12 +2,14 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { pronouns, reference, rules, sentences } from '../modules/cases/data';
 import { CASE_LABELS } from '../modules/cases/labels';
 import { AdjectiveCaseLine, AdjectivesReference } from '../modules/cases/ui/AdjectivesReference';
+import { CaseGuide } from '../modules/cases/ui/CaseGuide';
 import { CASES, GENDERS, type Case, type Gender, type RefEnding } from '../modules/cases/types';
 import { localized, t } from '../core/i18n';
 
-type Tab = 'summary' | Case | 'pron' | 'adj';
+type Tab = 'summary' | 'guide' | Case | 'pron' | 'adj';
 const TABS: { id: Tab; label: string }[] = [
   { id: 'summary', get label() { return t({ ru: 'Сводка', pl: 'Przegląd' }); } },
+  { id: 'guide', get label() { return t({ ru: 'Как выбрать', pl: 'Jak wybrać' }); } },
   ...CASES.map((c) => ({ id: c as Tab, label: CASE_LABELS[c].pl })),
   { id: 'pron', get label() { return t({ ru: 'Местоимения', pl: 'Zaimki' }); } },
   { id: 'adj', get label() { return t({ ru: 'Прилагательные', pl: 'Przymiotniki' }); } },
@@ -26,8 +28,10 @@ export default function ReferencePage() {
   const [params, setParams] = useSearchParams();
   const raw = params.get('tab');
   const tab: Tab = TABS.some((t) => t.id === raw) ? (raw as Tab) : 'summary';
-  const open = (t: Tab) => {
-    setParams(t === 'summary' ? {} : { tab: t });
+  const focusRaw = params.get('case');
+  const focus = CASES.find((c) => c === focusRaw);
+  const open = (t: Tab, guideCase?: Case) => {
+    setParams(t === 'summary' ? {} : guideCase ? { tab: t, case: guideCase } : { tab: t });
     window.scrollTo({ top: 0 });
   };
 
@@ -51,9 +55,12 @@ export default function ReferencePage() {
       </nav>
 
       {tab === 'summary' && <SummaryTab onOpen={open} />}
+      {tab === 'guide' && <CaseGuide focus={focus} onOpenCase={(c) => open(c)} />}
       {tab === 'pron' && <PronounsTab />}
       {tab === 'adj' && <AdjectivesReference />}
-      {tab !== 'summary' && tab !== 'pron' && tab !== 'adj' && <CaseTab c={tab} />}
+      {tab !== 'summary' && tab !== 'guide' && tab !== 'pron' && tab !== 'adj' && (
+        <CaseTab c={tab} onGuide={() => open('guide', tab)} />
+      )}
     </div>
   );
 }
@@ -65,7 +72,10 @@ function SummaryTab({ onOpen }: { onOpen: (t: Tab) => void }) {
         {t({
           ru: 'Главные окончания на одном экране. Нажми на падеж, чтобы открыть подробности: предлоги, все варианты окончаний, исключения и примеры.',
           pl: 'Najważniejsze końcówki na jednym ekranie. Kliknij przypadek, aby zobaczyć szczegóły: przyimki, wszystkie warianty końcówek, wyjątki i przykłady.',
-        })}
+        })}{' '}
+        <button onClick={() => onOpen('guide')} className="text-brand-700 hover:underline">
+          {t({ ru: 'Не знаешь, какой падеж нужен? Как выбрать →', pl: 'Nie wiesz, jakiego przypadku użyć? Jak wybrać →' })}
+        </button>
       </p>
       <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
         <table className="w-full min-w-[36rem] text-sm">
@@ -128,7 +138,7 @@ function EndingList({ items }: { items: RefEnding[] }) {
   );
 }
 
-function CaseTab({ c }: { c: Case }) {
+function CaseTab({ c, onGuide }: { c: Case; onGuide: () => void }) {
   const navigate = useNavigate();
   const rc = reference.cases[c];
   const caseRules = rules.filter((r) => r.cases.includes(c) && !r.id.startsWith('pron_'));
@@ -152,7 +162,12 @@ function CaseTab({ c }: { c: Case }) {
             {t({ ru: 'Тренировать', pl: 'Ćwicz' })} {CASE_LABELS[c].pl}
           </button>
         </div>
-        <p className="text-slate-700">{rc.usage}</p>
+        <p className="text-slate-700">
+          {rc.usage}{' '}
+          <button onClick={onGuide} className="text-brand-700 hover:underline">
+            {t({ ru: `Когда ставить ${CASE_LABELS[c].pl} →`, pl: `Kiedy użyć: ${CASE_LABELS[c].pl} →` })}
+          </button>
+        </p>
       </header>
 
       {(rc.prepositions.length > 0 || rc.verbs.length > 0) && (

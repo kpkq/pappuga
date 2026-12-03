@@ -9,6 +9,8 @@ import {
   POS_LIST,
   TRIGGER_TYPES,
   type Adjective,
+  type Case,
+  type Guide,
   type Lexeme,
   type Pronoun,
   type Reference,
@@ -286,6 +288,67 @@ export function validateReference(ref: Reference): ValidationResult {
     if (!s || ![s.m, s.f, s.n, s.pl].every(isStr)) errors.push(`${at}: нет строки в сводной таблице`);
   }
   if (!Array.isArray(ref.pronounNotes)) errors.push('reference: нет pronounNotes');
+  return { errors, warnings: [] };
+}
+
+/** Гайд «Как выбрать падеж»: все падежи по порядку, ссылки на правила совпадают с падежом. */
+export function validateGuide(guide: Guide, rules: Rule[]): ValidationResult {
+  const errors: string[] = [];
+  const byId = new Map(rules.map((r) => [r.id, r]));
+  const isCase = (c: unknown): c is Case => CASES.includes(c as Case);
+  const checkRule = (at: string, rule: string | undefined, c: Case) => {
+    if (rule === undefined) return;
+    const r = byId.get(rule);
+    if (!r) errors.push(`${at}: нет правила ${rule}`);
+    else if (!r.cases.includes(c)) errors.push(`${at}: правило ${rule} не про падеж ${c}`);
+  };
+
+  if (!Array.isArray(guide.steps) || guide.steps.length === 0) errors.push('guide: нет шагов');
+  else
+    guide.steps.forEach((st, i) => {
+      if (!isStr(st.question) || !isStr(st.answer)) errors.push(`guide step ${i}: нет вопроса / ответа`);
+      if (!Array.isArray(st.cases) || st.cases.length === 0 || !st.cases.every(isCase))
+        errors.push(`guide step ${i}: неверные падежи`);
+    });
+
+  (guide.prepositions ?? []).forEach((p, i) => {
+    const at = `guide prep ${p.prep ?? i}`;
+    if (!isStr(p.prep)) errors.push(`${at}: нет предлога`);
+    if (!Array.isArray(p.uses) || p.uses.length < 2) errors.push(`${at}: нужно хотя бы 2 значения`);
+    else
+      p.uses.forEach((u, j) => {
+        if (!isCase(u.case)) errors.push(`${at}[${j}]: неверный падеж ${u.case}`);
+        else checkRule(`${at}[${j}]`, u.rule, u.case);
+        if (!isStr(u.meaning) || !isStr(u.example)) errors.push(`${at}[${j}]: нет значения / примера`);
+      });
+  });
+  (guide.fixedPrepositions ?? []).forEach((f, i) => {
+    if (!isCase(f.case)) errors.push(`guide fixed ${i}: неверный падеж ${f.case}`);
+    if (!Array.isArray(f.preps) || f.preps.length === 0 || !f.preps.every(isStr))
+      errors.push(`guide fixed ${f.case ?? i}: нет предлогов`);
+  });
+
+  const order = (guide.cases ?? []).map((gc) => gc.case);
+  if (order.join() !== CASES.join()) errors.push(`guide: падежи должны идти по одному разу: ${CASES.join(', ')}`);
+  const ids = new Set<string>();
+  for (const gc of guide.cases ?? []) {
+    const at = `guide ${gc.case}`;
+    if (!isStr(gc.summary)) errors.push(`${at}: нет summary`);
+    if (!Array.isArray(gc.items) || gc.items.length === 0) {
+      errors.push(`${at}: нет ситуаций`);
+      continue;
+    }
+    for (const it of gc.items) {
+      const iat = `${at} ${it.id}`;
+      if (!isStr(it.id)) errors.push(`${at}: ситуация без id`);
+      else if (ids.has(it.id)) errors.push(`${iat}: повтор id`);
+      ids.add(it.id);
+      if (!isStr(it.signal) || !isStr(it.explanation)) errors.push(`${iat}: нет сигнала / объяснения`);
+      if (!Array.isArray(it.examples) || it.examples.length === 0 || !it.examples.every((e) => isStr(e.pl) && isStr(e.ru)))
+        errors.push(`${iat}: нет примеров с переводом`);
+      if (isCase(gc.case)) checkRule(iat, it.rule, gc.case);
+    }
+  }
   return { errors, warnings: [] };
 }
 

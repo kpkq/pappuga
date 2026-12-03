@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import guideJson from './data/guide.json';
 import rulesJson from './data/rules.json';
-import type { Rule, Sentence } from './types';
-import { diversityWarnings, validateRules, validateSentences } from './validate';
+import type { Guide, Rule, Sentence } from './types';
+import { diversityWarnings, validateGuide, validateRules, validateSentences } from './validate';
 import { slotTags } from './tags';
 
 const rules = rulesJson as Rule[];
@@ -124,5 +125,35 @@ describe('slotTags', () => {
     expect(tags).toContain('rule:neg_genitive');
     expect(tags).toContain('trigger:negation');
     expect(tags).toContain('exception');
+  });
+});
+
+describe('validateGuide', () => {
+  const guide = guideJson as Guide;
+  const clone = (): Guide => JSON.parse(JSON.stringify(guide));
+
+  it('гайд «Как выбрать падеж» корректен', () => {
+    expect(validateGuide(guide, rules).errors).toEqual([]);
+  });
+
+  it('ловит правило не про тот падеж', () => {
+    const g = clone();
+    g.cases[0].items[0].rule = 'neg_genitive';
+    expect(validateGuide(g, rules).errors.join()).toMatch(/не про падеж M/);
+  });
+
+  it('ловит несуществующее правило в таблице предлогов', () => {
+    const g = clone();
+    g.prepositions[0].uses[0].rule = 'no_such_rule';
+    expect(validateGuide(g, rules).errors.join()).toMatch(/нет правила no_such_rule/);
+  });
+
+  it('ловит повтор id и пропущенный падеж', () => {
+    const g = clone();
+    g.cases[1].items[1].id = g.cases[1].items[0].id;
+    g.cases.pop();
+    const errors = validateGuide(g, rules).errors.join();
+    expect(errors).toMatch(/повтор id/);
+    expect(errors).toMatch(/по одному разу/);
   });
 });

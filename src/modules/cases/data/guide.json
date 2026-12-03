@@ -1,0 +1,1511 @@
+{
+  "steps": [
+    {
+      "question": "Обращаешься к человеку?",
+      "answer": "Wołacz: Mamo! Panie doktorze! Marku!",
+      "cases": [
+        "W"
+      ]
+    },
+    {
+      "question": "Перед словом есть предлог?",
+      "answer": "Падеж выбирает предлог. Если у предлога несколько падежей (w, na, o, po, za, przed, nad, pod, między, z) — смотри таблицу ниже. Главный вопрос: где? → Miejscownik / Narzędnik, куда? → Biernik.",
+      "cases": [
+        "D",
+        "C",
+        "B",
+        "N",
+        "Ms"
+      ]
+    },
+    {
+      "question": "Перед словом число или слово количества?",
+      "answer": "2, 3, 4 (и 22–24…) → Mianownik мн. ч. (trzy książki). 5 и больше, dużo, mało, ile, kilka → Dopełniacz мн. ч. (pięć książek). Мужчины с любым числом — Dopełniacz (dwóch studentów).",
+      "cases": [
+        "M",
+        "D"
+      ]
+    },
+    {
+      "question": "Глагол с «nie», а без отрицания был бы Biernik?",
+      "answer": "Dopełniacz: mam czas → nie mam czasu. Другие падежи при отрицании не меняются: nie pomagam bratu (C), nie jestem lekarzem (N).",
+      "cases": [
+        "D"
+      ]
+    },
+    {
+      "question": "Глагол требует особого падежа?",
+      "answer": "Проверь глагол: szukać, potrzebować, słuchać + D; pomagać, dziękować + C; interesować się, zajmować się + N; czekać na + B; zależeć na + Ms. Именно здесь польский чаще всего расходится с русским.",
+      "cases": [
+        "D",
+        "C",
+        "B",
+        "N",
+        "Ms"
+      ]
+    },
+    {
+      "question": "Существительное после być / zostać?",
+      "answer": "Narzędnik: jestem lekarzem, został szefem. Но после «to jest / to są» — Mianownik: to jest lekarz. Одно прилагательное — тоже Mianownik: jestem zmęczony.",
+      "cases": [
+        "N",
+        "M"
+      ]
+    },
+    {
+      "question": "Слово отвечает на «чей?» или «чего?» (часть, принадлежность)?",
+      "answer": "Dopełniacz: samochód brata, koniec filmu, szklanka wody.",
+      "cases": [
+        "D"
+      ]
+    },
+    {
+      "question": "Ничего из этого?",
+      "answer": "Кто действует (подлежащее) → Mianownik. На что направлено действие (прямое дополнение) → Biernik: widzę dom, kupuję chleb.",
+      "cases": [
+        "M",
+        "B"
+      ]
+    }
+  ],
+  "prepositions": [
+    {
+      "prep": "w",
+      "uses": [
+        {
+          "case": "Ms",
+          "meaning": "где? (внутри)",
+          "example": "w domu, w Krakowie",
+          "rule": "location_loc"
+        },
+        {
+          "case": "Ms",
+          "meaning": "когда? — месяц, год, неделя",
+          "example": "w maju, w 2020 roku, w przyszłym tygodniu",
+          "rule": "time_w_loc"
+        },
+        {
+          "case": "Ms",
+          "meaning": "при глаголах и оборотах",
+          "example": "zakochać się w kimś, brać udział w konkursie",
+          "rule": "verb_w_loc"
+        },
+        {
+          "case": "B",
+          "meaning": "когда? — день недели",
+          "example": "w poniedziałek, w sobotę",
+          "rule": "time_w_acc"
+        },
+        {
+          "case": "B",
+          "meaning": "куда? (немногие устойчивые сочетания)",
+          "example": "jechać w góry",
+          "rule": "motion_acc"
+        },
+        {
+          "case": "B",
+          "meaning": "игры, вера",
+          "example": "grać w karty, wierzyć w Boga",
+          "rule": "prep_acc"
+        }
+      ]
+    },
+    {
+      "prep": "na",
+      "uses": [
+        {
+          "case": "Ms",
+          "meaning": "где?",
+          "example": "na poczcie, na stole, na koncercie",
+          "rule": "location_loc"
+        },
+        {
+          "case": "Ms",
+          "meaning": "при глаголах",
+          "example": "zależy mi na tym, grać na gitarze, znać się na czymś",
+          "rule": "verb_na_loc"
+        },
+        {
+          "case": "B",
+          "meaning": "куда?",
+          "example": "idę na pocztę, kładę na stół",
+          "rule": "motion_acc"
+        },
+        {
+          "case": "B",
+          "meaning": "на какой срок? для чего?",
+          "example": "na tydzień, na obiad, pokój na dwie osoby",
+          "rule": "prep_acc"
+        },
+        {
+          "case": "B",
+          "meaning": "при глаголах",
+          "example": "czekać na autobus, liczyć na ciebie, chorować na grypę",
+          "rule": "verb_na_acc"
+        }
+      ]
+    },
+    {
+      "prep": "o",
+      "uses": [
+        {
+          "case": "Ms",
+          "meaning": "о ком? о чём?",
+          "example": "mówić o pracy, myśleć o tobie",
+          "rule": "prep_o_loc"
+        },
+        {
+          "case": "Ms",
+          "meaning": "во сколько? (по часам)",
+          "example": "o piątej, o której?",
+          "rule": "time_o_loc"
+        },
+        {
+          "case": "B",
+          "meaning": "просить, спрашивать, заботиться, бороться",
+          "example": "prosić o rachunek, pytać o drogę, dbać o zdrowie, chodzi o pieniądze",
+          "rule": "prep_o_acc"
+        },
+        {
+          "case": "B",
+          "meaning": "на сколько? (разница)",
+          "example": "o dwa lata starszy, o pięć rozmiarów większy, droższy o sto złotych",
+          "rule": "prep_o_acc"
+        },
+        {
+          "case": "B",
+          "meaning": "обо что? (касание, удар)",
+          "example": "oprzeć się o ścianę, uderzyć się o stół",
+          "rule": "prep_o_acc"
+        }
+      ]
+    },
+    {
+      "prep": "po",
+      "uses": [
+        {
+          "case": "Ms",
+          "meaning": "после чего?",
+          "example": "po pracy, po obiedzie",
+          "rule": "prep_po_loc"
+        },
+        {
+          "case": "Ms",
+          "meaning": "по чему? (по поверхности, по местам)",
+          "example": "spacerować po parku, jeździć po mieście",
+          "rule": "prep_po_loc"
+        },
+        {
+          "case": "B",
+          "meaning": "за чем? за кем? (сходить и принести / забрать)",
+          "example": "idę po chleb, przyjadę po ciebie",
+          "rule": "prep_po_acc"
+        }
+      ]
+    },
+    {
+      "prep": "za",
+      "uses": [
+        {
+          "case": "B",
+          "meaning": "через сколько? (время)",
+          "example": "za godzinę, za tydzień",
+          "rule": "time_za_acc"
+        },
+        {
+          "case": "B",
+          "meaning": "за что? (благодарить, платить, извиняться); считать кем",
+          "example": "dziękuję za pomoc, płacić za bilet, uważać kogoś za przyjaciela",
+          "rule": "prep_acc"
+        },
+        {
+          "case": "B",
+          "meaning": "куда? (за что-то)",
+          "example": "schował się za drzewo",
+          "rule": "motion_place_acc"
+        },
+        {
+          "case": "N",
+          "meaning": "где? (позади)",
+          "example": "za domem, za rogiem",
+          "rule": "prep_place_instr"
+        },
+        {
+          "case": "N",
+          "meaning": "при глаголах: скучать, идти следом, подыскивать",
+          "example": "tęsknić za tobą, iść za mną, rozglądać się za pracą",
+          "rule": "verb_za_instr"
+        }
+      ]
+    },
+    {
+      "prep": "przed",
+      "uses": [
+        {
+          "case": "N",
+          "meaning": "где? (перед)",
+          "example": "przed domem, przed kinem",
+          "rule": "prep_place_instr"
+        },
+        {
+          "case": "N",
+          "meaning": "когда? (перед, до)",
+          "example": "przed obiadem, przed egzaminem, przed wojną",
+          "rule": "time_przed_instr"
+        },
+        {
+          "case": "B",
+          "meaning": "куда?",
+          "example": "wyjdź przed dom",
+          "rule": "motion_place_acc"
+        }
+      ]
+    },
+    {
+      "prep": "nad, pod, między",
+      "uses": [
+        {
+          "case": "N",
+          "meaning": "где?",
+          "example": "nad morzem, pod stołem, między oknem a drzwiami",
+          "rule": "prep_place_instr"
+        },
+        {
+          "case": "B",
+          "meaning": "куда?",
+          "example": "jedziemy nad morze, kot wszedł pod łóżko",
+          "rule": "motion_place_acc"
+        }
+      ]
+    },
+    {
+      "prep": "z",
+      "uses": [
+        {
+          "case": "D",
+          "meaning": "откуда? (изнутри, из места)",
+          "example": "z pracy, z Polski, ze sklepu",
+          "rule": "prep_gen"
+        },
+        {
+          "case": "D",
+          "meaning": "при глаголах: пользоваться, смеяться над, гордиться",
+          "example": "korzystać z internetu, śmiać się z kogoś, być dumnym z syna",
+          "rule": "verb_z_gen"
+        },
+        {
+          "case": "N",
+          "meaning": "с кем? с чем?",
+          "example": "z bratem, kawa z mlekiem",
+          "rule": "prep_z_instr"
+        }
+      ]
+    }
+  ],
+  "fixedPrepositions": [
+    {
+      "case": "D",
+      "preps": [
+        "do",
+        "od",
+        "u",
+        "bez",
+        "dla",
+        "obok",
+        "koło",
+        "około",
+        "niedaleko",
+        "naprzeciwko",
+        "podczas",
+        "według",
+        "wśród",
+        "zamiast",
+        "oprócz",
+        "z powodu",
+        "w ciągu",
+        "w czasie",
+        "na temat"
+      ]
+    },
+    {
+      "case": "C",
+      "preps": [
+        "dzięki",
+        "przeciw / przeciwko",
+        "wbrew",
+        "ku"
+      ]
+    },
+    {
+      "case": "B",
+      "preps": [
+        "przez"
+      ]
+    },
+    {
+      "case": "Ms",
+      "preps": [
+        "przy"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "case": "M",
+      "summary": "Словарная форма. Ставится, когда слово само действует или называет что-то, и ничто — ни предлог, ни глагол, ни отрицание — не требует другого падежа.",
+      "items": [
+        {
+          "id": "m-subject",
+          "signal": "Кто или что действует — подлежащее",
+          "explanation": "Слово, которое отвечает на «кто? что?» и согласуется с глаголом, всегда в Mianowniku — как в русском.",
+          "examples": [
+            {
+              "pl": "Mój brat pracuje w banku.",
+              "ru": "Мой брат работает в банке."
+            },
+            {
+              "pl": "Autobus się spóźnia.",
+              "ru": "Автобус опаздывает."
+            }
+          ],
+          "rule": "subject_nom"
+        },
+        {
+          "id": "m-to-jest",
+          "signal": "«To jest / to są» + существительное",
+          "explanation": "После «to jest / to są» — Mianownik. Не путай с być без «to»: там Narzędnik (On jest lekarzem).",
+          "examples": [
+            {
+              "pl": "To jest mój szef.",
+              "ru": "Это мой начальник."
+            },
+            {
+              "pl": "To są moje dzieci.",
+              "ru": "Это мои дети."
+            }
+          ],
+          "rule": "to_jest_nom"
+        },
+        {
+          "id": "m-numeral-2-4",
+          "signal": "2, 3, 4 (и 22–24, 32–34…) + существительное",
+          "explanation": "После dwa / dwie, trzy, cztery — Mianownik мн. ч., глагол тоже во мн. ч. По-русски здесь родительный ед. ч. («три книги»), по-польски — именительный мн. ч. Мужчины: dwaj / trzej / czterej + Mianownik или dwóch / trzech / czterech + Dopełniacz.",
+          "examples": [
+            {
+              "pl": "Na stole leżą trzy książki.",
+              "ru": "На столе лежат три книги."
+            },
+            {
+              "pl": "Dwie kobiety czekają na autobus.",
+              "ru": "Две женщины ждут автобус."
+            },
+            {
+              "pl": "Dwaj bracia mieszkają w Krakowie.",
+              "ru": "Два брата живут в Кракове."
+            }
+          ],
+          "rule": "numeral_2_4_nom",
+          "trap": true
+        },
+        {
+          "id": "m-name",
+          "signal": "Имя: nazywam się…, mam na imię…",
+          "explanation": "Имя и фамилия после nazywać się и mieć na imię — в Mianowniku.",
+          "examples": [
+            {
+              "pl": "Nazywam się Anna Kowalska.",
+              "ru": "Меня зовут Анна Ковальская."
+            },
+            {
+              "pl": "Mam na imię Piotr.",
+              "ru": "Меня зовут Пётр."
+            }
+          ]
+        },
+        {
+          "id": "m-niz",
+          "signal": "Сравнение с niż",
+          "explanation": "После niż слово стоит в том же падеже, что и то, с чем сравниваем. Сравниваем подлежащие — Mianownik. Сравниваем дополнения — их падеж. Вариант с od — всегда Dopełniacz (starsza od siostry).",
+          "examples": [
+            {
+              "pl": "Anna jest starsza niż jej siostra.",
+              "ru": "Анна старше своей сестры."
+            },
+            {
+              "pl": "Wolę kawę niż herbatę.",
+              "ru": "Я предпочитаю кофе чаю."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "D",
+      "summary": "Самый частый «непрямой» падеж: отрицание, отсутствие, количество, принадлежность, много предлогов и глаголов. Если сомневаешься между B и D — проверь, нет ли отрицания или числа.",
+      "items": [
+        {
+          "id": "d-negation",
+          "signal": "Отрицание при глаголе с Biernikiem",
+          "explanation": "Mieć, widzieć, lubić, kupować… требуют Biernika, а с «nie» — Dopełniacza. В русском родительный здесь возможен («не вижу автобуса»), в польском — обязателен. Глаголы с другим падежом его сохраняют: nie pomagam bratu (C), nie interesuję się sportem (N).",
+          "examples": [
+            {
+              "pl": "Nie mam czasu.",
+              "ru": "У меня нет времени."
+            },
+            {
+              "pl": "Nie lubię kawy.",
+              "ru": "Я не люблю кофе."
+            },
+            {
+              "pl": "Nie widzę autobusu.",
+              "ru": "Я не вижу автобус."
+            }
+          ],
+          "rule": "neg_genitive",
+          "trap": true
+        },
+        {
+          "id": "d-nie-ma",
+          "signal": "Кого-то или чего-то нет: nie ma / nie było / nie będzie",
+          "explanation": "Отсутствие — безличное nie ma + Dopełniacz, как русское «нет кого/чего». В прошедшем всегда nie było (ср. р.), не «nie był / nie była».",
+          "examples": [
+            {
+              "pl": "Szefa nie ma w biurze.",
+              "ru": "Начальника нет в офисе."
+            },
+            {
+              "pl": "Wczoraj nie było prądu.",
+              "ru": "Вчера не было электричества."
+            }
+          ],
+          "rule": "nie_ma_gen"
+        },
+        {
+          "id": "d-do",
+          "signal": "do + куда? (в здание, город, страну, к человеку)",
+          "explanation": "Направление «в / к» чаще всего — do + Dopełniacz. По-русски «к врачу» — дательный, «в школу» — винительный, а по-польски оба — Dopełniacz. На мероприятия и в открытые места — na + Biernik (na koncert, na pocztę).",
+          "examples": [
+            {
+              "pl": "Idę do lekarza.",
+              "ru": "Я иду к врачу."
+            },
+            {
+              "pl": "Jutro jedziemy do Krakowa.",
+              "ru": "Завтра мы едем в Краков."
+            },
+            {
+              "pl": "Dzieci idą do szkoły.",
+              "ru": "Дети идут в школу."
+            }
+          ],
+          "rule": "prep_gen",
+          "trap": true
+        },
+        {
+          "id": "d-from",
+          "signal": "z / od + откуда?",
+          "explanation": "z — изнутри, из места (z pracy, z Polski); od — от человека или от точки (od mamy, od rana). Оба — Dopełniacz. Не путай с z = «с кем»: там Narzędnik.",
+          "examples": [
+            {
+              "pl": "Wracam z pracy o szóstej.",
+              "ru": "Я возвращаюсь с работы в шесть."
+            },
+            {
+              "pl": "Dostałem list od mamy.",
+              "ru": "Я получил письмо от мамы."
+            }
+          ],
+          "rule": "prep_gen"
+        },
+        {
+          "id": "d-preps",
+          "signal": "u, bez, dla, obok, koło, zamiast, oprócz, według, wśród…",
+          "explanation": "У этих предлогов только Dopełniacz — запомни списком (полный список — в таблице предлогов выше). u = «у кого / в гостях у»: u mamy, u lekarza.",
+          "examples": [
+            {
+              "pl": "Mieszkam u rodziców.",
+              "ru": "Я живу у родителей."
+            },
+            {
+              "pl": "Kawa bez cukru, proszę.",
+              "ru": "Кофе без сахара, пожалуйста."
+            },
+            {
+              "pl": "To prezent dla żony.",
+              "ru": "Это подарок для жены."
+            }
+          ],
+          "rule": "prep_gen"
+        },
+        {
+          "id": "d-time",
+          "signal": "Время: od … do …, podczas, w ciągu, w czasie",
+          "explanation": "Границы и рамки времени — с Dopełniaczem: с какого и до какого момента, во время чего, в течение какого срока.",
+          "examples": [
+            {
+              "pl": "Pracuję od poniedziałku do piątku.",
+              "ru": "Я работаю с понедельника по пятницу."
+            },
+            {
+              "pl": "Podczas obiadu nie rozmawiamy o pracy.",
+              "ru": "За обедом мы не говорим о работе."
+            },
+            {
+              "pl": "Zrobię to w ciągu tygodnia.",
+              "ru": "Я сделаю это в течение недели."
+            }
+          ],
+          "rule": "prep_gen"
+        },
+        {
+          "id": "d-od-compare",
+          "signal": "Сравнение с od: starszy od…, wyższy od…",
+          "explanation": "od при сравнении — Dopełniacz, как русское «старше брата». Вариант с niż — падеж сравниваемого (обычно Mianownik).",
+          "examples": [
+            {
+              "pl": "Mój brat jest starszy ode mnie.",
+              "ru": "Мой брат старше меня."
+            },
+            {
+              "pl": "Jestem wyższy od ojca.",
+              "ru": "Я выше отца."
+            }
+          ],
+          "rule": "prep_gen"
+        },
+        {
+          "id": "d-verbs",
+          "signal": "Глаголы с Dopełniaczem: szukać, potrzebować, słuchać, używać…",
+          "explanation": "В русском у многих из них винительный («ищу работу», «слушаю музыку», «учу польский») — по-польски Dopełniacz. Список: szukać, potrzebować, słuchać, używać, uczyć się, bać się, unikać, pilnować, nienawidzić, bronić, żałować, życzyć (komuś czegoś), gratulować (komuś czegoś).",
+          "examples": [
+            {
+              "pl": "Szukam pracy.",
+              "ru": "Я ищу работу."
+            },
+            {
+              "pl": "Słucham muzyki.",
+              "ru": "Я слушаю музыку."
+            },
+            {
+              "pl": "Uczę się polskiego.",
+              "ru": "Я учу польский."
+            }
+          ],
+          "rule": "verb_gen",
+          "trap": true
+        },
+        {
+          "id": "d-verbs-z",
+          "signal": "Глаголы с z + Dopełniacz: korzystać z, śmiać się z…",
+          "explanation": "В русском — творительный или другой предлог: пользоваться чем, смеяться над, гордиться кем, радоваться чему, отказываться от. По-польски — z + Dopełniacz: korzystać z, śmiać się z, być dumnym z, cieszyć się z, rezygnować z, żartować z, słynąć z.",
+          "examples": [
+            {
+              "pl": "Często korzystam z internetu.",
+              "ru": "Я часто пользуюсь интернетом."
+            },
+            {
+              "pl": "Jestem dumny z syna.",
+              "ru": "Я горжусь сыном."
+            },
+            {
+              "pl": "Nie śmiej się ze mnie!",
+              "ru": "Не смейся надо мной!"
+            }
+          ],
+          "rule": "verb_z_gen",
+          "trap": true
+        },
+        {
+          "id": "d-quantity",
+          "signal": "Количество: dużo, mało, trochę, ile, kilka, szklanka…",
+          "explanation": "После слов количества и мер (kilo, butelka, szklanka, para) — Dopełniacz, как в русском. С мужчинами: kilku studentów, wielu lekarzy.",
+          "examples": [
+            {
+              "pl": "Mam dużo pracy.",
+              "ru": "У меня много работы."
+            },
+            {
+              "pl": "Ile kosztuje kilo pomidorów?",
+              "ru": "Сколько стоит килограмм помидоров?"
+            },
+            {
+              "pl": "Poproszę szklankę wody.",
+              "ru": "Стакан воды, пожалуйста."
+            }
+          ],
+          "rule": "quantity_gen"
+        },
+        {
+          "id": "d-numeral-5",
+          "signal": "5 и больше + существительное",
+          "explanation": "С пяти — Dopełniacz мн. ч., глагол — в ед. ч. ср. р. (przyszło pięć osób). Составные на 2–4 (22, 23, 34…) — снова Mianownik: dwadzieścia dwa złote. Мужчины — Dopełniacz с любым числом: dwóch synów, pięciu studentów.",
+          "examples": [
+            {
+              "pl": "To kosztuje dwadzieścia pięć złotych.",
+              "ru": "Это стоит двадцать пять злотых."
+            },
+            {
+              "pl": "W sali było pięćdziesiąt osób.",
+              "ru": "В зале было пятьдесят человек."
+            },
+            {
+              "pl": "Mam dwóch synów.",
+              "ru": "У меня два сына."
+            }
+          ],
+          "rule": "numeral_gen"
+        },
+        {
+          "id": "d-collective",
+          "signal": "dwoje, troje, czworo, pięcioro…",
+          "explanation": "Собирательные числительные — с Dopełniaczem мн. ч. Употребляются с детьми, со смешанными группами (мужчины и женщины вместе) и с некоторыми словами без ед. ч. (dwoje drzwi). Похоже на русское «двое детей», но круг слов другой.",
+          "examples": [
+            {
+              "pl": "Mamy troje dzieci.",
+              "ru": "У нас трое детей."
+            },
+            {
+              "pl": "Do pokoju weszło dwoje ludzi.",
+              "ru": "В комнату вошли двое (мужчина и женщина)."
+            }
+          ],
+          "rule": "numeral_collective_gen"
+        },
+        {
+          "id": "d-possession",
+          "signal": "Чей? Чего? — принадлежность и часть целого",
+          "explanation": "Как в русском: samochód brata, koniec filmu, środek miasta. Слово «хозяина» стоит после того, чем он владеет.",
+          "examples": [
+            {
+              "pl": "To jest samochód mojego brata.",
+              "ru": "Это машина моего брата."
+            },
+            {
+              "pl": "Koniec filmu był smutny.",
+              "ru": "Конец фильма был грустным."
+            }
+          ],
+          "rule": "possession_gen"
+        },
+        {
+          "id": "d-date",
+          "signal": "Даты: какого числа?",
+          "explanation": "«Какого числа» — порядковое числительное в Dopełniaczu, месяц — всегда Dopełniacz, даже когда дата — подлежащее: dziś jest trzeci maja.",
+          "examples": [
+            {
+              "pl": "Urodziłem się piątego maja.",
+              "ru": "Я родился пятого мая."
+            },
+            {
+              "pl": "Dziś jest trzeci maja.",
+              "ru": "Сегодня третье мая."
+            }
+          ],
+          "rule": "date_gen"
+        },
+        {
+          "id": "d-partitive",
+          "signal": "Немного чего-то (часть): napić się, dodać, nalać",
+          "explanation": "Когда речь о части вещества, а не о всём — Dopełniacz, как русское «выпьешь чаю?». Целое — Biernik: wypiję herbatę (всю чашку).",
+          "examples": [
+            {
+              "pl": "Napijesz się herbaty?",
+              "ru": "Выпьешь чаю?"
+            },
+            {
+              "pl": "Dodaj soli.",
+              "ru": "Добавь соли."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "C",
+      "summary": "Кому? Чему? Адресат действия, тот, кто что-то чувствует или с кем что-то случилось. Предлогов мало — dzięki, przeciwko, wbrew, ku.",
+      "items": [
+        {
+          "id": "c-verbs",
+          "signal": "Глаголы «кому?»: pomagać, dziękować, ufać, podobać się…",
+          "explanation": "Адресат — в Celowniku: dawać, mówić, pokazywać, kupować komuś coś, pomagać, wierzyć, ufać, przeszkadzać, podobać się. Ловушка — dziękować: по-русски «благодарить кого» (В. п.), по-польски dziękować komu.",
+          "examples": [
+            {
+              "pl": "Dziękuję panu za pomoc.",
+              "ru": "Благодарю вас за помощь."
+            },
+            {
+              "pl": "Pomagam mamie w kuchni.",
+              "ru": "Я помогаю маме на кухне."
+            },
+            {
+              "pl": "Ten film bardzo mi się podoba.",
+              "ru": "Мне очень нравится этот фильм."
+            }
+          ],
+          "rule": "verb_dat",
+          "trap": true
+        },
+        {
+          "id": "c-state",
+          "signal": "Состояние: zimno mi, nie chce mi się, wolno ci",
+          "explanation": "Кому холодно, скучно, хорошо, хочется, можно — Celownik, как русское «мне холодно».",
+          "examples": [
+            {
+              "pl": "Jest mi zimno.",
+              "ru": "Мне холодно."
+            },
+            {
+              "pl": "Nie chce mi się iść do pracy.",
+              "ru": "Мне не хочется идти на работу."
+            },
+            {
+              "pl": "Nie wolno ci tu palić.",
+              "ru": "Тебе здесь нельзя курить."
+            }
+          ],
+          "rule": "state_dat"
+        },
+        {
+          "id": "c-affected",
+          "signal": "«У меня что-то случилось»: zepsuł mi się, ukradli mi",
+          "explanation": "По-русски «у меня сломалась машина», «у меня украли кошелёк» — с «у». По-польски — Celownik без предлога: zepsuł mi się samochód.",
+          "examples": [
+            {
+              "pl": "Zepsuł mi się samochód.",
+              "ru": "У меня сломалась машина."
+            },
+            {
+              "pl": "Ukradli mi portfel.",
+              "ru": "У меня украли кошелёк."
+            },
+            {
+              "pl": "Spadł mi telefon.",
+              "ru": "У меня упал телефон."
+            }
+          ],
+          "rule": "affected_dat",
+          "trap": true
+        },
+        {
+          "id": "c-preps",
+          "signal": "dzięki, przeciwko, wbrew, ku",
+          "explanation": "Только эти предлоги требуют Celownika. Ловушка — przeciwko: по-русски «против чего» (Р. п.), по-польски przeciwko czemu.",
+          "examples": [
+            {
+              "pl": "Dzięki tobie zdałem egzamin.",
+              "ru": "Благодаря тебе я сдал экзамен."
+            },
+            {
+              "pl": "Jestem przeciwko wojnie.",
+              "ru": "Я против войны."
+            },
+            {
+              "pl": "Zrobił to wbrew mojej woli.",
+              "ru": "Он сделал это против моей воли."
+            }
+          ],
+          "rule": "prep_dat",
+          "trap": true
+        },
+        {
+          "id": "c-age",
+          "signal": "Возраст — НЕ Celownik",
+          "explanation": "По-русски «мне тридцать лет», по-польски возраст «имеют»: mam trzydzieści lat. Celownik здесь — частая ошибка.",
+          "examples": [
+            {
+              "pl": "Mam trzydzieści lat.",
+              "ru": "Мне тридцать лет."
+            },
+            {
+              "pl": "Ile masz lat?",
+              "ru": "Сколько тебе лет?"
+            }
+          ],
+          "trap": true
+        }
+      ]
+    },
+    {
+      "case": "B",
+      "summary": "Прямое дополнение и направление «куда?». Плюс много предлогов: przez, za (через / за что), o (просить, разница), po (за чем), na (срок).",
+      "items": [
+        {
+          "id": "b-object",
+          "signal": "Прямое дополнение: что? кого? (без отрицания)",
+          "explanation": "То, на что направлено действие: mam, widzę, kupuję, znam, lubię, czytam. Мужской одушевлённый ед. ч. = Dopełniacz (mam psa, znam brata), неодушевлённый = Mianownik (mam samochód). С отрицанием — Dopełniacz.",
+          "examples": [
+            {
+              "pl": "Kupiłem nowy telefon.",
+              "ru": "Я купил новый телефон."
+            },
+            {
+              "pl": "Znam tę kobietę.",
+              "ru": "Я знаю эту женщину."
+            },
+            {
+              "pl": "Mam psa i kota.",
+              "ru": "У меня есть собака и кот."
+            }
+          ],
+          "rule": "direct_object_acc"
+        },
+        {
+          "id": "b-plural",
+          "signal": "Biernik мн. ч.: мужчины или все остальные?",
+          "explanation": "Мужчины — как Dopełniacz (znam tych studentów). Всё остальное, в том числе животные, — как Mianownik (karmię psy). По-русски «кормлю собак», «вижу котов» — по-польски psy, koty.",
+          "examples": [
+            {
+              "pl": "Znam tych studentów.",
+              "ru": "Я знаю этих студентов."
+            },
+            {
+              "pl": "Karmię psy.",
+              "ru": "Я кормлю собак."
+            },
+            {
+              "pl": "Lubię koty.",
+              "ru": "Я люблю котов."
+            }
+          ],
+          "rule": "acc_pl_virile",
+          "trap": true
+        },
+        {
+          "id": "b-motion",
+          "signal": "w / na + куда?",
+          "explanation": "Направление с na (и с w в немногих сочетаниях: w góry) — Biernik. Сравни: idę na pocztę (куда?) — jestem na poczcie (где? Miejscownik). В здания и города чаще идут с do + Dopełniacz.",
+          "examples": [
+            {
+              "pl": "Idę na pocztę.",
+              "ru": "Я иду на почту."
+            },
+            {
+              "pl": "Latem jedziemy w góry.",
+              "ru": "Летом мы едем в горы."
+            },
+            {
+              "pl": "Wieczorem idziemy na koncert.",
+              "ru": "Вечером мы идём на концерт."
+            }
+          ],
+          "rule": "motion_acc"
+        },
+        {
+          "id": "b-motion-place",
+          "signal": "nad, pod, przed, za, między + куда?",
+          "explanation": "Те же предлоги, что и для «где?», но с движением — Biernik. Где? — Narzędnik: nad morzem; куда? — Biernik: nad morze. По-русски «на море» — по-польски nad morze.",
+          "examples": [
+            {
+              "pl": "Jedziemy nad morze.",
+              "ru": "Мы едем на море."
+            },
+            {
+              "pl": "Kot wszedł pod łóżko.",
+              "ru": "Кот залез под кровать."
+            },
+            {
+              "pl": "Dziecko schowało się za drzewo.",
+              "ru": "Ребёнок спрятался за дерево."
+            }
+          ],
+          "rule": "motion_place_acc"
+        },
+        {
+          "id": "b-o-verbs",
+          "signal": "o + Biernik: prosić o, pytać o, dbać o, chodzi o",
+          "explanation": "По-русски «прошу счёт», «спрашиваю дорогу», «беспокоюсь о тебе / за тебя» — разные конструкции, по-польски — o + Biernik: prosić o, pytać o, martwić się o, dbać o, troszczyć się o, walczyć o, starać się o, kłócić się o, chodzi o. Не путай с mówić o + Miejscownik.",
+          "examples": [
+            {
+              "pl": "Proszę o rachunek.",
+              "ru": "Счёт, пожалуйста."
+            },
+            {
+              "pl": "Zapytaj o drogę.",
+              "ru": "Спроси дорогу."
+            },
+            {
+              "pl": "O co chodzi?",
+              "ru": "В чём дело?"
+            }
+          ],
+          "rule": "prep_o_acc",
+          "trap": true
+        },
+        {
+          "id": "b-o-difference",
+          "signal": "o + разница: на сколько больше, меньше, дороже",
+          "explanation": "Русское «на два года старше», «на размер меньше», «на пять размеров больше» — по-польски o + Biernik. Если в разнице есть число, существительное подчиняется числу: o rozmiar, o dwa rozmiary (2–4 → мн. ч.), o pięć rozmiarów (5+ → Dopełniacz мн. ч.).",
+          "examples": [
+            {
+              "pl": "Ta koszula jest o pięć rozmiarów za duża.",
+              "ru": "Эта рубашка велика на пять размеров."
+            },
+            {
+              "pl": "Mój brat jest o dwa lata starszy ode mnie.",
+              "ru": "Мой брат на два года старше меня."
+            },
+            {
+              "pl": "Ceny wzrosły o dziesięć procent.",
+              "ru": "Цены выросли на десять процентов."
+            }
+          ],
+          "rule": "prep_o_acc",
+          "trap": true
+        },
+        {
+          "id": "b-o-touch",
+          "signal": "o + обо что? (опереться, удариться)",
+          "explanation": "Касание или удар обо что-то — o + Biernik, как русское «удариться о стол».",
+          "examples": [
+            {
+              "pl": "Oparł się o ścianę.",
+              "ru": "Он опёрся о стену."
+            },
+            {
+              "pl": "Uderzyłem się o stół.",
+              "ru": "Я ударился о стол."
+            }
+          ],
+          "rule": "prep_o_acc"
+        },
+        {
+          "id": "b-po",
+          "signal": "po + за чем? (сходить, приехать за кем-то)",
+          "explanation": "По-русски «за хлебом», «заеду за тобой» — творительный. По-польски — po + Biernik. Не путай с po + Miejscownik = «после / по»: po pracy, po mieście.",
+          "examples": [
+            {
+              "pl": "Idę po chleb.",
+              "ru": "Я иду за хлебом."
+            },
+            {
+              "pl": "Przyjadę po ciebie o ósmej.",
+              "ru": "Я заеду за тобой в восемь."
+            }
+          ],
+          "rule": "prep_po_acc",
+          "trap": true
+        },
+        {
+          "id": "b-przez",
+          "signal": "przez: через, из-за, в течение",
+          "explanation": "У przez только Biernik, но значений несколько: через что (przez ulicę, przez telefon), из-за кого/чего (по-русски — Р. п.), в течение (przez tydzień).",
+          "examples": [
+            {
+              "pl": "Przejdź przez ulicę.",
+              "ru": "Перейди через улицу."
+            },
+            {
+              "pl": "Spóźniłem się przez korki.",
+              "ru": "Я опоздал из-за пробок."
+            },
+            {
+              "pl": "Przez tydzień padało.",
+              "ru": "Целую неделю шёл дождь."
+            }
+          ],
+          "rule": "prep_acc",
+          "trap": true
+        },
+        {
+          "id": "b-za-what",
+          "signal": "za + за что? (благодарить, платить, извиняться); считать кем",
+          "explanation": "dziękować za, płacić za, przepraszać za — как в русском. Ловушки: uważać kogoś za kogoś (по-русски «считать кем» — Т. п.) и wyjść za mąż za kogoś.",
+          "examples": [
+            {
+              "pl": "Dziękuję za pomoc.",
+              "ru": "Спасибо за помощь."
+            },
+            {
+              "pl": "Ile zapłaciłeś za bilet?",
+              "ru": "Сколько ты заплатил за билет?"
+            },
+            {
+              "pl": "Uważam go za przyjaciela.",
+              "ru": "Я считаю его другом."
+            }
+          ],
+          "rule": "prep_acc"
+        },
+        {
+          "id": "b-za-time",
+          "signal": "za + время = «через»",
+          "explanation": "По-русски «через час», по-польски za godzinę. Сравни: przez godzinę — «в течение часа».",
+          "examples": [
+            {
+              "pl": "Wrócę za godzinę.",
+              "ru": "Я вернусь через час."
+            },
+            {
+              "pl": "Za tydzień mam urlop.",
+              "ru": "Через неделю у меня отпуск."
+            }
+          ],
+          "rule": "time_za_acc",
+          "trap": true
+        },
+        {
+          "id": "b-na-period",
+          "signal": "na + на какой срок? для чего?",
+          "explanation": "Срок, на который что-то планируется, и назначение — na + Biernik, как в русском: na tydzień, na obiad, pokój na dwie osoby.",
+          "examples": [
+            {
+              "pl": "Jadę do Gdańska na tydzień.",
+              "ru": "Я еду в Гданьск на неделю."
+            },
+            {
+              "pl": "Co jest na obiad?",
+              "ru": "Что на обед?"
+            }
+          ],
+          "rule": "prep_acc"
+        },
+        {
+          "id": "b-na-verbs",
+          "signal": "Глаголы с na + Biernik: czekać na, liczyć na, chorować na…",
+          "explanation": "По-русски «жду автобус», «болеет гриппом», «голосовать за», «жаловаться на» — разные конструкции, по-польски — na + Biernik: czekać na, patrzeć na, liczyć na, uważać na, zgadzać się na, chorować na, głosować na, narzekać na, zasłużyć na, stać kogoś na.",
+          "examples": [
+            {
+              "pl": "Czekam na autobus.",
+              "ru": "Я жду автобус."
+            },
+            {
+              "pl": "Choruje na grypę.",
+              "ru": "Он болеет гриппом."
+            },
+            {
+              "pl": "Nie stać mnie na nowy samochód.",
+              "ru": "Я не могу позволить себе новую машину."
+            }
+          ],
+          "rule": "verb_na_acc",
+          "trap": true
+        },
+        {
+          "id": "b-duration",
+          "signal": "Сколько времени? (без предлога)",
+          "explanation": "Длительность без предлога — Biernik, как русское «весь день», «целую субботу».",
+          "examples": [
+            {
+              "pl": "Czekałem cały dzień.",
+              "ru": "Я ждал весь день."
+            },
+            {
+              "pl": "Całą sobotę sprzątaliśmy.",
+              "ru": "Всю субботу мы убирались."
+            }
+          ],
+          "rule": "time_acc"
+        },
+        {
+          "id": "b-weekday",
+          "signal": "w + день недели",
+          "explanation": "w poniedziałek, w sobotę, w weekend — Biernik, как русское «в понедельник». Не путай с месяцами и годами: w maju, w 2020 roku — Miejscownik.",
+          "examples": [
+            {
+              "pl": "W poniedziałek idę do lekarza.",
+              "ru": "В понедельник я иду к врачу."
+            },
+            {
+              "pl": "W sobotę śpię do południa.",
+              "ru": "В субботу я сплю до полудня."
+            }
+          ],
+          "rule": "time_w_acc"
+        },
+        {
+          "id": "b-boli",
+          "signal": "Boli mnie, interesuje mnie, martwi mnie",
+          "explanation": "Тот, у кого болит или кого что-то интересует, — Biernik: boli mnie głowa. По-русски — «у меня болит».",
+          "examples": [
+            {
+              "pl": "Boli mnie głowa.",
+              "ru": "У меня болит голова."
+            },
+            {
+              "pl": "To mnie nie interesuje.",
+              "ru": "Меня это не интересует."
+            }
+          ],
+          "rule": "boli_acc",
+          "trap": true
+        },
+        {
+          "id": "b-games",
+          "signal": "w + игра, вера: grać w, wierzyć w",
+          "explanation": "Играть во что-то и верить во что-то — w + Biernik, как в русском. На инструменте — na + Miejscownik: grać na gitarze.",
+          "examples": [
+            {
+              "pl": "Gramy w karty.",
+              "ru": "Мы играем в карты."
+            },
+            {
+              "pl": "Grasz w tenisa?",
+              "ru": "Ты играешь в теннис?"
+            }
+          ],
+          "rule": "prep_acc"
+        }
+      ]
+    },
+    {
+      "case": "N",
+      "summary": "С кем? Чем? Кем быть? Орудие и способ, профессия и роль после być / zostać, место «где?» с nad, pod, przed, za, między.",
+      "items": [
+        {
+          "id": "n-byc",
+          "signal": "być / zostać + существительное",
+          "explanation": "Кем человек является или становится — Narzędnik. По-русски в настоящем времени связки нет («я врач»), а по-польски нужно: jestem lekarzem. После «to jest» — Mianownik. Если после być только прилагательное — тоже Mianownik (jestem zmęczony).",
+          "examples": [
+            {
+              "pl": "Jestem lekarzem.",
+              "ru": "Я врач."
+            },
+            {
+              "pl": "Chcę zostać programistą.",
+              "ru": "Я хочу стать программистом."
+            },
+            {
+              "pl": "Moja siostra jest nauczycielką.",
+              "ru": "Моя сестра — учительница."
+            }
+          ],
+          "rule": "byc_instr",
+          "trap": true
+        },
+        {
+          "id": "n-tool",
+          "signal": "Чем? На чём? — орудие, способ, транспорт",
+          "explanation": "Как в русском: piszę długopisem, płacę kartą, jadę autobusem.",
+          "examples": [
+            {
+              "pl": "Piszę długopisem.",
+              "ru": "Я пишу ручкой."
+            },
+            {
+              "pl": "Jadę do pracy autobusem.",
+              "ru": "Я еду на работу на автобусе."
+            },
+            {
+              "pl": "Płacę kartą.",
+              "ru": "Я плачу картой."
+            }
+          ],
+          "rule": "tool_instr"
+        },
+        {
+          "id": "n-z",
+          "signal": "z + с кем? с чем?",
+          "explanation": "Совместность — z + Narzędnik. z со значением «откуда» — Dopełniacz (z pracy).",
+          "examples": [
+            {
+              "pl": "Idę do kina z kolegą.",
+              "ru": "Я иду в кино с другом."
+            },
+            {
+              "pl": "Kawa z mlekiem, proszę.",
+              "ru": "Кофе с молоком, пожалуйста."
+            },
+            {
+              "pl": "Rozmawiałem z szefem.",
+              "ru": "Я поговорил с начальником."
+            }
+          ],
+          "rule": "prep_z_instr"
+        },
+        {
+          "id": "n-place",
+          "signal": "nad, pod, przed, za, między + где?",
+          "explanation": "Место без движения — Narzędnik. С движением «куда?» — Biernik (nad morze, pod łóżko).",
+          "examples": [
+            {
+              "pl": "Mieszkamy nad morzem.",
+              "ru": "Мы живём у моря."
+            },
+            {
+              "pl": "Kot śpi pod łóżkiem.",
+              "ru": "Кот спит под кроватью."
+            },
+            {
+              "pl": "Czekam przed domem.",
+              "ru": "Я жду перед домом."
+            }
+          ],
+          "rule": "prep_place_instr"
+        },
+        {
+          "id": "n-przed-time",
+          "signal": "przed + когда? (перед, до)",
+          "explanation": "przed obiadem — «перед обедом», как в русском. Но przed wojną — «до войны»: по-русски здесь «до» + Р. п.",
+          "examples": [
+            {
+              "pl": "Umyj ręce przed jedzeniem.",
+              "ru": "Помой руки перед едой."
+            },
+            {
+              "pl": "Przed wojną mieszkali w Wilnie.",
+              "ru": "До войны они жили в Вильнюсе."
+            }
+          ],
+          "rule": "time_przed_instr"
+        },
+        {
+          "id": "n-verbs",
+          "signal": "Глаголы с Narzędnikiem: interesować się, zajmować się, opiekować się…",
+          "explanation": "interesować się, zajmować się, kierować, rządzić — как в русском. Ловушки: opiekować się kimś (ухаживать за, заботиться о), przejmować się czymś (переживать из-за), dzielić się, chwalić się.",
+          "examples": [
+            {
+              "pl": "Interesuję się historią.",
+              "ru": "Я интересуюсь историей."
+            },
+            {
+              "pl": "Opiekuję się chorą babcią.",
+              "ru": "Я ухаживаю за больной бабушкой."
+            },
+            {
+              "pl": "Nie przejmuj się tym.",
+              "ru": "Не переживай из-за этого."
+            }
+          ],
+          "rule": "verb_instr",
+          "trap": true
+        },
+        {
+          "id": "n-za-verbs",
+          "signal": "za + Narzędnik при глаголах: tęsknić za, iść za",
+          "explanation": "По-русски «скучаю по тебе», по-польски tęsknię za tobą. Также iść za kimś (следом), rozglądać się za (подыскивать), przepadać za (обожать).",
+          "examples": [
+            {
+              "pl": "Tęsknię za tobą.",
+              "ru": "Я скучаю по тебе."
+            },
+            {
+              "pl": "Idź za mną.",
+              "ru": "Иди за мной."
+            },
+            {
+              "pl": "Rozglądam się za nowym mieszkaniem.",
+              "ru": "Я подыскиваю новую квартиру."
+            }
+          ],
+          "rule": "verb_za_instr",
+          "trap": true
+        },
+        {
+          "id": "n-time-of-day",
+          "signal": "Время суток и года: wieczorem, latem, zimą",
+          "explanation": "Как в русском «вечером», «летом» — застывший Narzędnik: wieczorem, latem, zimą, jesienią, wiosną. Но: rano (наречие), w nocy (с предлогом).",
+          "examples": [
+            {
+              "pl": "Wieczorem oglądam seriale.",
+              "ru": "Вечером я смотрю сериалы."
+            },
+            {
+              "pl": "Latem jeździmy nad morze.",
+              "ru": "Летом мы ездим на море."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "Ms",
+      "summary": "Только с предлогами: w, na (где?), o (о чём?, во сколько?), po (после, по), przy. Без предлога Miejscownik не бывает.",
+      "items": [
+        {
+          "id": "ms-location",
+          "signal": "w / na + где?",
+          "explanation": "Место без движения — Miejscownik. na — мероприятия, открытые места, поверхности, некоторые учреждения (na poczcie, na uniwersytecie, na dworcu); w — внутри. Куда? — Biernik или do + Dopełniacz.",
+          "examples": [
+            {
+              "pl": "Mieszkam w Warszawie.",
+              "ru": "Я живу в Варшаве."
+            },
+            {
+              "pl": "Klucze leżą na stole.",
+              "ru": "Ключи лежат на столе."
+            },
+            {
+              "pl": "Pracuję na poczcie.",
+              "ru": "Я работаю на почте."
+            }
+          ],
+          "rule": "location_loc"
+        },
+        {
+          "id": "ms-o-about",
+          "signal": "o + о ком? о чём?",
+          "explanation": "mówić, myśleć, marzyć, pamiętać, wiedzieć o — Miejscownik, как в русском. Но prosić o, pytać o, dbać o — Biernik.",
+          "examples": [
+            {
+              "pl": "Często myślę o tobie.",
+              "ru": "Я часто думаю о тебе."
+            },
+            {
+              "pl": "Rozmawialiśmy o pracy.",
+              "ru": "Мы говорили о работе."
+            },
+            {
+              "pl": "Marzę o urlopie.",
+              "ru": "Я мечтаю об отпуске."
+            }
+          ],
+          "rule": "prep_o_loc"
+        },
+        {
+          "id": "ms-o-hour",
+          "signal": "o + во сколько? (по часам)",
+          "explanation": "По-русски «в пять», по-польски o piątej — порядковое числительное в Miejscowniku. Вопрос — o której?",
+          "examples": [
+            {
+              "pl": "Spotkajmy się o piątej.",
+              "ru": "Давай встретимся в пять."
+            },
+            {
+              "pl": "O której zaczyna się film?",
+              "ru": "Во сколько начинается фильм?"
+            }
+          ],
+          "rule": "time_o_loc",
+          "trap": true
+        },
+        {
+          "id": "ms-po",
+          "signal": "po + после чего? / по чему?",
+          "explanation": "po pracy — «после работы» (по-русски «после» + Р. п.); po parku, po mieście — «по парку, по городу». За чем (сходить) — po + Biernik.",
+          "examples": [
+            {
+              "pl": "Po pracy idę na siłownię.",
+              "ru": "После работы я иду в спортзал."
+            },
+            {
+              "pl": "Spacerujemy po parku.",
+              "ru": "Мы гуляем по парку."
+            }
+          ],
+          "rule": "prep_po_loc",
+          "trap": true
+        },
+        {
+          "id": "ms-przy",
+          "signal": "przy + у чего? при ком?",
+          "explanation": "przy oknie — «у окна», przy dzieciach — «при детях». Только Miejscownik.",
+          "examples": [
+            {
+              "pl": "Usiądźmy przy oknie.",
+              "ru": "Давай сядем у окна."
+            },
+            {
+              "pl": "Nie mów tak przy dzieciach.",
+              "ru": "Не говори так при детях."
+            }
+          ],
+          "rule": "prep_przy_loc"
+        },
+        {
+          "id": "ms-time",
+          "signal": "w + месяц, год, неделя",
+          "explanation": "w maju, w 2020 roku, w przyszłym tygodniu — Miejscownik. По-русски «на следующей неделе» — по-польски w przyszłym tygodniu. Дни недели — Biernik (w poniedziałek).",
+          "examples": [
+            {
+              "pl": "W maju jadę do Hiszpanii.",
+              "ru": "В мае я еду в Испанию."
+            },
+            {
+              "pl": "Urodziłem się w 1990 roku.",
+              "ru": "Я родился в 1990 году."
+            },
+            {
+              "pl": "W przyszłym tygodniu mam egzamin.",
+              "ru": "На следующей неделе у меня экзамен."
+            }
+          ],
+          "rule": "time_w_loc"
+        },
+        {
+          "id": "ms-na-verbs",
+          "signal": "Глаголы с na + Miejscownik: zależy mi na, znać się na, grać na",
+          "explanation": "zależy mi na czymś — «мне важно что-то», znać się na — «разбираться в», grać na (инструменте), polegać na — «заключаться в», oszczędzać na, zarabiać na.",
+          "examples": [
+            {
+              "pl": "Zależy mi na tej pracy.",
+              "ru": "Мне важна эта работа."
+            },
+            {
+              "pl": "Znasz się na samochodach?",
+              "ru": "Ты разбираешься в машинах?"
+            },
+            {
+              "pl": "Gram na gitarze.",
+              "ru": "Я играю на гитаре."
+            }
+          ],
+          "rule": "verb_na_loc",
+          "trap": true
+        },
+        {
+          "id": "ms-w-verbs",
+          "signal": "Глаголы и обороты с w + Miejscownik: zakochać się w, brać udział w",
+          "explanation": "По-русски «влюбиться в кого» (В. п.), по-польски zakochać się w kimś (Miejscownik). Также brać udział w (участвовать в), specjalizować się w, chodzić w czapce (носить шапку), być w ciąży.",
+          "examples": [
+            {
+              "pl": "Zakochał się w koleżance z pracy.",
+              "ru": "Он влюбился в коллегу по работе."
+            },
+            {
+              "pl": "Biorę udział w konferencji.",
+              "ru": "Я участвую в конференции."
+            },
+            {
+              "pl": "Chodzi w czapce nawet latem.",
+              "ru": "Он носит шапку даже летом."
+            }
+          ],
+          "rule": "verb_w_loc",
+          "trap": true
+        }
+      ]
+    },
+    {
+      "case": "W",
+      "summary": "Обращение к человеку (или животному). В русском почти исчез («мам!»), в польском обязателен в вежливой и письменной речи.",
+      "items": [
+        {
+          "id": "w-address",
+          "signal": "Обращаешься к кому-то",
+          "explanation": "Имя, родство, должность при обращении — Wołacz: Mamo!, Marku!, Panie doktorze!, Pani Anno! Вежливо: pan / pani + имя или должность, и оба слова в Wołaczu. Фамилия после panie обычно остаётся в Mianowniku: Panie Kowalski!",
+          "examples": [
+            {
+              "pl": "Mamo, gdzie są klucze?",
+              "ru": "Мама, где ключи?"
+            },
+            {
+              "pl": "Panie doktorze, boli mnie gardło.",
+              "ru": "Доктор, у меня болит горло."
+            },
+            {
+              "pl": "Marku, chodź tutaj!",
+              "ru": "Марек, иди сюда!"
+            }
+          ],
+          "rule": "vocative",
+          "trap": true
+        },
+        {
+          "id": "w-informal",
+          "signal": "Разговорное обращение по имени",
+          "explanation": "В непринуждённой речи уменьшительные имена часто звучат в Mianowniku (Kasia, chodź!), но Wołacz (Kasiu!) — всегда правильно. В письмах прилагательное стоит в форме Mianownika, а существительное — в Wołaczu: Szanowny Panie, Droga Kasiu.",
+          "examples": [
+            {
+              "pl": "Kasiu, pomożesz mi?",
+              "ru": "Катя, поможешь мне?"
+            },
+            {
+              "pl": "Szanowny Panie Profesorze!",
+              "ru": "Уважаемый господин профессор!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
