@@ -1,3 +1,4 @@
+import { useHref } from 'react-router-dom';
 import type { Attempt } from '../../../core/types';
 import { rulesById } from '../data';
 import type { DeclineExercise, PronounExercise } from '../exercises';
@@ -22,6 +23,9 @@ export function TypedFeedback({
   onNext: () => void;
   typo: TypoProps;
 }) {
+  // Ссылки в справочник открываются в новой вкладке — адрес через useHref, с учётом /pappuga/ на GitHub Pages
+  const adjHref = useHref('/rules?tab=adj');
+  const pronHref = useHref('/rules?tab=pron');
   const ts = typoState(attempt);
   const adj = ex.mode === 'decline' ? ex.adjective : undefined;
   const exception = ex.mode === 'decline' && !adj && ex.lexeme.exception ? ex.lexeme.exceptionNote : undefined;
@@ -164,13 +168,13 @@ export function TypedFeedback({
       </div>
 
       {ex.mode === 'decline' && adj ? (
-        <a href="/rules?tab=adj" target="_blank" rel="noopener" className="inline-block text-sm text-brand-700 hover:underline">
+        <a href={adjHref} target="_blank" rel="noopener" className="inline-block text-sm text-brand-700 hover:underline">
           📖 {t({ ru: 'Прилагательные в справочнике', pl: 'Przymiotniki w kompendium' })} ↗
         </a>
       ) : ex.mode === 'decline' ? (
         <ReferenceLink c={ex.case} />
       ) : (
-        <a href="/rules?tab=pron" target="_blank" rel="noopener" className="inline-block text-sm text-brand-700 hover:underline">
+        <a href={pronHref} target="_blank" rel="noopener" className="inline-block text-sm text-brand-700 hover:underline">
           📖 {t({ ru: 'Все местоимения в справочнике', pl: 'Wszystkie zaimki w kompendium' })} ↗
         </a>
       )}
