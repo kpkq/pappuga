@@ -1,16 +1,15 @@
 import { useState } from 'react';
 import type { Attempt } from '../../../core/types';
-import { userRole } from '../play';
+import { isTypoAccepted, trapOf, userRole } from '../play';
 import type { Dialog } from '../types';
 
-/** Почему выбранная ловушка неверна — по тексту ответа. */
-export const whyOf = (d: Dialog, a: Attempt) =>
-  d.lines[a.slot ?? -1]?.gap?.traps.find((t) => t.text === a.given)?.why;
+/** Почему ответ неверен — `why` ловушки, с которой совпал выбор или ввод. */
+export const whyOf = (d: Dialog, a: Attempt) => (a.slot === undefined ? undefined : trapOf(d, a.slot, a.given)?.why);
 
 /**
  * Лента реплик, как в мессенджере (SPEC §13.3): собеседник слева, пользователь справа.
  * count — сколько реплик показано; answers — ответы на пропуски по индексу реплики;
- * activeGap — реплика-пропуск, на которой сейчас выбирают вариант (вместо текста — «…»).
+ * activeGap — реплика-пропуск, на которой сейчас отвечают (вместо текста — «…», перевода нет).
  */
 export function Feed({
   dialog,
@@ -25,25 +24,28 @@ export function Feed({
   answers: Map<number, Attempt>;
   activeGap?: number;
   showRu: boolean;
-  /** Реплики, у которых перевод открыт сразу (только что отвеченный пропуск) */
+  /** Реплика, у которой перевод открыт сразу (только что отвеченный пропуск) */
   openRu?: number;
 }) {
   const me = userRole(dialog);
   return (
     <div className="space-y-3">
-      {dialog.lines.slice(0, count).map((line, i) => (
-        <Bubble
-          key={i}
-          name={dialog.roles[line.who].name}
-          mine={line.who === me}
-          text={line.text}
-          ru={line.ru}
-          answer={answers.get(i)}
-          why={answers.get(i) ? whyOf(dialog, answers.get(i)!) : undefined}
-          waiting={i === activeGap && !answers.has(i)}
-          showRu={showRu || i === openRu}
-        />
-      ))}
+      {dialog.lines.slice(0, count).map((line, i) => {
+        const a = answers.get(i);
+        return (
+          <Bubble
+            key={i}
+            name={dialog.roles[line.who].name}
+            mine={line.who === me}
+            text={line.text}
+            ru={line.ru}
+            answer={a}
+            why={a ? whyOf(dialog, a) : undefined}
+            waiting={i === activeGap && !a}
+            showRu={showRu || i === openRu}
+          />
+        );
+      })}
     </div>
   );
 }
@@ -69,13 +71,16 @@ function Bubble({
 }) {
   const [ru1, setRu1] = useState(false);
   const ruOpen = showRu || ru1;
-  const wrong = answer && !answer.correct;
+  const typo = !!answer && isTypoAccepted(answer);
+  const wrong = !!answer && !answer.correct;
   const tone = waiting
     ? 'border-dashed border-slate-300 bg-slate-50'
     : answer
       ? answer.correct
         ? 'border-emerald-300 bg-emerald-50'
-        : 'border-rose-200 bg-white'
+        : typo
+          ? 'border-beak-400 bg-white'
+          : 'border-rose-200 bg-white'
       : mine
         ? 'border-brand-100 bg-brand-50'
         : 'border-slate-200 bg-white';
@@ -89,13 +94,20 @@ function Bubble({
           <>
             {wrong && (
               <div className="space-y-0.5">
-                <div className="text-rose-700 line-through decoration-rose-400">{answer.given}</div>
-                {why && <div className="text-sm text-slate-600">{why}</div>}
+                <div className={typo ? 'text-slate-600 line-through decoration-beak-500' : 'text-rose-700 line-through decoration-rose-400'}>
+                  {answer.given}
+                </div>
+                {typo && <div className="text-sm text-slate-600">опечатка засчитана</div>}
+                {!typo && why && <div className="text-sm text-slate-600">{why}</div>}
               </div>
             )}
             <div className="flex items-start gap-2">
               <span className={wrong ? 'font-medium text-emerald-800' : ''}>{text}</span>
-              {answer?.correct && <span className="text-emerald-600" aria-label="верно">✓</span>}
+              {answer?.correct && (
+                <span className="text-emerald-600" aria-label="верно">
+                  ✓
+                </span>
+              )}
               {!ruOpen && (
                 <button
                   onClick={() => setRu1(true)}

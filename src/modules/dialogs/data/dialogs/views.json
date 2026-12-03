@@ -1,0 +1,400 @@
+[
+  {
+    "id": "views-01",
+    "theme": "views",
+    "title": "Работа из дома: за и против",
+    "setting": "Подруга Кася расхваливает удалёнку. Вы на «ты».",
+    "level": "B1",
+    "roles": {
+      "A": {
+        "name": "Kasia"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Moim zdaniem praca w domu to sama wygoda. A ty co o tym sądzisz?",
+        "ru": "По-моему, работа из дома — сплошное удобство. А ты что думаешь?",
+        "chunks": [
+          "opinion-002"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Szczerze mówiąc, trudno powiedzieć.",
+        "ru": "Честно говоря, трудно сказать.",
+        "chunks": [
+          "opinion-009",
+          "opinion-019"
+        ],
+        "gap": {
+          "task": "Честно признайся, что тебе трудно сказать однозначно.",
+          "traps": [
+            {
+              "text": "Szczerze mówiąc, trudno mówić.",
+              "kind": "aspect",
+              "why": "«трудно сказать» — trudno powiedzieć; trudno mówić — «трудно говорить» вообще"
+            },
+            {
+              "text": "Uczciwie mówiąc, trudno powiedzieć.",
+              "kind": "calque",
+              "why": "«честно говоря» — szczerze mówiąc; uczciwy — честный в поступках"
+            },
+            {
+              "text": "Szczerze mówiąc, oczywiście, że tak.",
+              "kind": "pragmatics",
+              "why": "это уверенное согласие, а ты не можешь ответить однозначно"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Jak to? Z jednej strony nie tracisz czasu na dojazdy…",
+        "ru": "Как так? С одной стороны, ты не тратишь время на дорогу…",
+        "chunks": [
+          "opinion-022"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Co prawda nie tracę czasu, ale brakuje mi ludzi.",
+        "ru": "Время я, правда, не трачу, но мне не хватает людей.",
+        "chunks": [
+          "opinion-014"
+        ],
+        "gap": {
+          "task": "Признай, что время на дорогу ты действительно не тратишь, но скажи, что тебе не хватает людей.",
+          "traps": [
+            {
+              "text": "Co prawda nie tracę czasu, ale brakuje mnie ludzi.",
+              "kind": "case",
+              "why": "brakować komuś — Celownik: mi",
+              "rules": [
+                "verb_dat"
+              ]
+            },
+            {
+              "text": "Co prawda nie tracę czas, ale brakuje mi ludzi.",
+              "kind": "case",
+              "why": "после отрицания — Dopełniacz: nie tracę czasu",
+              "rules": [
+                "neg_genitive"
+              ]
+            },
+            {
+              "text": "Co prawda nie tracę czasu, więc brakuje mi ludzi.",
+              "kind": "pragmatics",
+              "why": "co prawda… ale — уступка; «więc» (поэтому) ломает смысл"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Jeśli chodzi o ludzi, mam wrażenie, że w biurze ciągle ktoś przeszkadza.",
+        "ru": "Что касается людей, у меня впечатление, что в офисе вечно кто-то мешает.",
+        "chunks": [
+          "opinion-012",
+          "opinion-021"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Nie da się ukryć, że w biurze bywa głośno.",
+        "ru": "Что уж скрывать, в офисе бывает шумно.",
+        "chunks": [
+          "opinion-006"
+        ],
+        "gap": {
+          "task": "Признай очевидное: в офисе и правда бывает шумно.",
+          "traps": [
+            {
+              "text": "Nie da się schować, że w biurze bywa głośno.",
+              "kind": "calque",
+              "why": "устойчиво: nie da się ukryć; schować — спрятать предмет"
+            },
+            {
+              "text": "Nie da się ukryć, że w biurze bywa głośny.",
+              "kind": "agreement",
+              "why": "безличное «бывает шумно» — наречие głośno"
+            },
+            {
+              "text": "Nie da się ukryć, że w biurze bywa cicho.",
+              "kind": "pragmatics",
+              "why": "ты соглашаешься с Касей — значит, шумно, а не тихо"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "No właśnie. Uważam, że w domu pracuje się efektywniej.",
+        "ru": "Вот именно. Я считаю, что дома работается эффективнее.",
+        "chunks": [
+          "opinion-017"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Z mojego punktu widzenia w gruncie rzeczy chodzi o dyscyplinę.",
+        "ru": "С моей точки зрения, по сути всё дело в дисциплине.",
+        "chunks": [
+          "opinion-020",
+          "opinion-016"
+        ],
+        "gap": {
+          "task": "Скажи, что, с твоей точки зрения, по сути всё дело в дисциплине.",
+          "traps": [
+            {
+              "text": "Z mojej punktu widzenia w gruncie rzeczy chodzi o dyscyplinę.",
+              "kind": "agreement",
+              "why": "punkt — мужской род: z mojego punktu widzenia"
+            },
+            {
+              "text": "Z mojego punktu widzenia w gruncie rzeczy chodzi o dyscyplinie.",
+              "kind": "case",
+              "why": "chodzi o coś — Biernik: o dyscyplinę",
+              "rules": [
+                "prep_acc"
+              ]
+            },
+            {
+              "text": "Z mojego punktu widzenia na gruncie rzeczy chodzi o dyscyplinę.",
+              "kind": "prep",
+              "why": "устойчиво: w gruncie rzeczy"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Jestem przekonana, że tobie dyscypliny nie brakuje.",
+        "ru": "Я убеждена, что дисциплины тебе не занимать.",
+        "chunks": [
+          "opinion-018"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Wydaje mi się, że przesadzasz z komplementami.",
+        "ru": "Мне кажется, ты перебарщиваешь с комплиментами.",
+        "chunks": [
+          "opinion-001"
+        ]
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "views-02",
+    "theme": "views",
+    "title": "Покупать ли машину",
+    "setting": "Михал уговаривает купить машину, ты сомневаешься. Вы на «ты».",
+    "level": "B1",
+    "roles": {
+      "A": {
+        "name": "Michał"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Kupujemy w końcu ten samochód? Mam rację, że bez auta się nie da?",
+        "ru": "Ну что, покупаем наконец машину? Я ведь прав, что без машины никак?",
+        "chunks": [
+          "discourse-005",
+          "opinion-003"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Nie wydaje mi się. Mam wątpliwości co do kosztów.",
+        "ru": "Не думаю. У меня сомнения насчёт расходов.",
+        "chunks": [
+          "opinion-010",
+          "opinion-011"
+        ],
+        "gap": {
+          "task": "Вежливо не согласись и скажи, что у тебя есть сомнения насчёт расходов.",
+          "traps": [
+            {
+              "text": "Nie wydaje mi się. Mam wątpliwości o kosztach.",
+              "kind": "prep",
+              "why": "сомнения насчёт чего-то — co do czegoś (Dopełniacz)",
+              "rules": [
+                "prep_gen"
+              ]
+            },
+            {
+              "text": "Nie wydaje mnie się. Mam wątpliwości co do kosztów.",
+              "kind": "case",
+              "why": "кому кажется — Celownik, краткая форма: mi",
+              "rules": [
+                "state_dat"
+              ]
+            },
+            {
+              "text": "Zgadzam się. Mam wątpliwości co do kosztów.",
+              "kind": "pragmatics",
+              "why": "ты возражаешь — согласие противоречит сомнениям"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Oj, chyba przesadzasz. Benzyna nie jest aż tak droga.",
+        "ru": "Ой, по-моему, ты преувеличиваешь. Бензин не такой уж дорогой.",
+        "chunks": [
+          "debate-002"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Nie o to chodzi. Chodzi o to, że mamy dobry tramwaj pod domem.",
+        "ru": "Не в этом дело. Дело в том, что у нас под домом хороший трамвай.",
+        "chunks": [
+          "debate-003",
+          "work-005"
+        ],
+        "gap": {
+          "task": "Скажи, что дело не в этом: дело в том, что у вас под домом хороший трамвай.",
+          "traps": [
+            {
+              "text": "Nie w tym sprawa. Chodzi o to, że mamy dobry tramwaj pod domem.",
+              "kind": "calque",
+              "why": "«не в этом дело» — nie o to chodzi"
+            },
+            {
+              "text": "Nie o to chodzi. Chodzi o tym, że mamy dobry tramwaj pod domem.",
+              "kind": "case",
+              "why": "chodzi o coś — Biernik: o to",
+              "rules": [
+                "prep_acc"
+              ]
+            },
+            {
+              "text": "Nie o to chodzi. Chodzi o to, że mamy dobry tramwaj pod domu.",
+              "kind": "case",
+              "why": "pod (где?) — Narzędnik: pod domem",
+              "rules": [
+                "prep_place_instr"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Hm, coś w tym jest. Ale zimą tramwaje się spóźniają.",
+        "ru": "Хм, в этом что-то есть. Но зимой трамваи опаздывают.",
+        "chunks": [
+          "opinion-013"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Masz trochę racji, ale nie kłóćmy się o drobiazgi.",
+        "ru": "Ты отчасти прав, но давай не ссориться из-за мелочей.",
+        "chunks": [
+          "debate-006",
+          "debate-005"
+        ],
+        "gap": {
+          "task": "Признай, что он отчасти прав, и предложи не ссориться из-за мелочей.",
+          "traps": [
+            {
+              "text": "Masz trochę rację, ale nie kłóćmy się o drobiazgi.",
+              "kind": "case",
+              "why": "trochę — слово количества → Dopełniacz: trochę racji",
+              "rules": [
+                "quantity_gen"
+              ]
+            },
+            {
+              "text": "Masz trochę racji, ale nie kłóćmy się z drobiazgów.",
+              "kind": "prep",
+              "why": "«ссориться из-за чего-то» — kłócić się o coś (Biernik)",
+              "rules": [
+                "prep_acc"
+              ]
+            },
+            {
+              "text": "Masz trochę racji, ale nie kłóćmy się o drobiazgi, proszę pana.",
+              "kind": "register",
+              "why": "это разговор с близким человеком на «ты» — «proszę pana» не к месту"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Dobra. Zgadzam się z tobą, że to nie jest pilne.",
+        "ru": "Ладно. Я согласен с тобой, что это не срочно.",
+        "chunks": [
+          "opinion-004"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Przyznaję ci rację, że czasem auto by się przydało.",
+        "ru": "Признаю, ты прав: иногда машина пригодилась бы.",
+        "chunks": [
+          "debate-001"
+        ],
+        "gap": {
+          "task": "Признай, что он прав: иногда машина бы пригодилась.",
+          "traps": [
+            {
+              "text": "Przyznaję tobie rację, że czasem auto by się przydało.",
+              "kind": "case",
+              "why": "без логического ударения — краткая форма: ci",
+              "rules": [
+                "pron_short_long"
+              ]
+            },
+            {
+              "text": "Przyznaję cię rację, że czasem auto by się przydało.",
+              "kind": "case",
+              "why": "przyznać komuś rację — Celownik: ci",
+              "rules": [
+                "verb_dat"
+              ]
+            },
+            {
+              "text": "Daję ci rację, że czasem auto by się przydało.",
+              "kind": "calque",
+              "why": "«признать правоту» — przyznać komuś rację"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "To może zmienisz zdanie po jeździe próbnej?",
+        "ru": "Так, может, передумаешь после тест-драйва?",
+        "chunks": [
+          "opinion-015"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "To zależy od ciebie — ty płacisz za benzynę!",
+        "ru": "Это зависит от тебя — бензин оплачиваешь ты!",
+        "chunks": [
+          "debate-004"
+        ]
+      }
+    ],
+    "verified": false
+  }
+]

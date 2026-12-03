@@ -5,55 +5,155 @@
     "title": "Наконец дозвонился",
     "setting": "Друг Марек звонит тебе по телефону. Вы на «ты».",
     "level": "A2",
-    "roles": { "A": { "name": "Marek" }, "B": { "name": "Ty", "user": true } },
+    "roles": {
+      "A": {
+        "name": "Marek"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
     "lines": [
-      { "who": "A", "text": "Halo? Cześć, w końcu! Od rana nie mogę się do ciebie dodzwonić.", "ru": "Алло? Привет, наконец-то! С утра не могу до тебя дозвониться.", "chunks": ["contacts-008"] },
+      {
+        "who": "A",
+        "text": "Halo? Cześć, w końcu! Od rana nie mogę się do ciebie dodzwonić.",
+        "ru": "Алло? Привет, наконец-то! С утра не могу до тебя дозвониться.",
+        "chunks": [
+          "contacts-008"
+        ]
+      },
       {
         "who": "B",
         "text": "Sorry, telefon mi się rozładował.",
         "ru": "Извини, у меня разрядился телефон.",
         "gap": {
+          "task": "Извинись и объясни, что у тебя разрядился телефон.",
           "traps": [
-            { "text": "Sorry, telefon u mnie się rozładował.", "kind": "calque", "why": "«у меня разрядился» — по-польски дательный: telefon mi się rozładował" },
-            { "text": "Sorry, telefon mi się rozładowała.", "kind": "agreement", "why": "telefon — мужского рода: rozładował" }
+            {
+              "text": "Sorry, telefon u mnie się rozładował.",
+              "kind": "calque",
+              "why": "«у меня разрядился» — по-польски дательный: telefon mi się rozładował"
+            },
+            {
+              "text": "Sorry, telefon mi się rozładowała.",
+              "kind": "agreement",
+              "why": "telefon — мужского рода: rozładował"
+            },
+            {
+              "text": "Sorry, telefon mi się rozładowywał.",
+              "kind": "aspect",
+              "why": "разрядился (результат) — совершенный вид: rozładował się"
+            }
           ]
         }
       },
-      { "who": "A", "text": "Nic się nie stało. Słuchaj, idziemy w sobotę do kina?", "ru": "Ничего страшного. Слушай, идём в субботу в кино?" },
+      {
+        "who": "A",
+        "text": "Nic się nie stało. Słuchaj, idziemy w sobotę do kina?",
+        "ru": "Ничего страшного. Слушай, идём в субботу в кино?"
+      },
       {
         "who": "B",
         "text": "Chętnie! Na jaki film?",
         "ru": "С удовольствием! На какой фильм?",
         "gap": {
+          "task": "Согласись пойти и спроси, на какой фильм.",
           "traps": [
-            { "text": "Chętnie! W jaki film?", "kind": "prep", "why": "в кино идут na film (как и na koncert)" },
-            { "text": "Chętnie! Na jakim filmie?", "kind": "case", "why": "iść na что — винительный: na jaki film", "rules": ["motion_acc"] }
+            {
+              "text": "Chętnie! W jaki film?",
+              "kind": "prep",
+              "why": "в кино идут na film (как и na koncert)"
+            },
+            {
+              "text": "Chętnie! Na jakim filmie?",
+              "kind": "case",
+              "why": "iść na что — винительный: na jaki film",
+              "rules": [
+                "motion_acc"
+              ]
+            },
+            {
+              "text": "Chętnie! Do jakiego filmu?",
+              "kind": "prep",
+              "why": "в кино идут do kina, но на фильм — na film"
+            }
           ]
         }
       },
-      { "who": "A", "text": "Na tę nową komedię, o której ci mówiłem.", "ru": "На ту новую комедию, о которой я тебе говорил." },
-      { "who": "B", "text": "Aaa, super. O której?", "ru": "А, супер. Во сколько?" },
+      {
+        "who": "A",
+        "text": "Na tę nową komedię, o której ci mówiłem.",
+        "ru": "На ту новую комедию, о которой я тебе говорил."
+      },
+      {
+        "who": "B",
+        "text": "Aaa, super. O której?",
+        "ru": "А, супер. Во сколько?"
+      },
       {
         "who": "A",
         "text": "O dwudziestej. Spotkajmy się przed kinem.",
         "ru": "В восемь вечера. Встретимся перед кинотеатром.",
         "gap": {
+          "task": "Марек называет время — восемь вечера — и предлагает встретиться у кинотеатра.",
           "traps": [
-            { "text": "W dwudziestej. Spotkajmy się przed kinem.", "kind": "calque", "why": "«в восемь» — по-польски o: o dwudziestej" },
-            { "text": "O dwudziestej. Spotkajmy się przed kino.", "kind": "case", "why": "przed (где?) — творительный: przed kinem", "rules": ["prep_place_instr"] }
+            {
+              "text": "W dwudziestej. Spotkajmy się przed kinem.",
+              "kind": "calque",
+              "why": "«в восемь» — по-польски o: o dwudziestej"
+            },
+            {
+              "text": "O dwudziestej. Spotkajmy się przed kino.",
+              "kind": "case",
+              "why": "przed (где?) — творительный: przed kinem",
+              "rules": [
+                "prep_place_instr"
+              ]
+            },
+            {
+              "text": "O dwudziesta. Spotkajmy się przed kinem.",
+              "kind": "case",
+              "why": "время «во сколько» — o + местный: o dwudziestej"
+            }
           ]
         }
       },
-      { "who": "B", "text": "Pasuje.", "ru": "Подходит." },
-      { "who": "A", "text": "Super. Gdyby coś się zmieniło, daj znać.", "ru": "Супер. Если что-то изменится, дай знать.", "chunks": ["contacts-005"] },
+      {
+        "who": "B",
+        "text": "Pasuje.",
+        "ru": "Подходит."
+      },
+      {
+        "who": "A",
+        "text": "Super. Gdyby coś się zmieniło, daj znać.",
+        "ru": "Супер. Если что-то изменится, дай знать.",
+        "chunks": [
+          "contacts-005"
+        ]
+      },
       {
         "who": "B",
         "text": "Jasne, dam znać. Na razie!",
         "ru": "Конечно, дам знать. Пока!",
         "gap": {
+          "task": "Пообещай дать знать и попрощайся по-дружески.",
           "traps": [
-            { "text": "Oczywiście, dam Panu znać. Do widzenia!", "kind": "register", "why": "с другом на «ты»: «Pan» и «do widzenia» звучат официально" },
-            { "text": "Jasne, dam znać. Smacznego!", "kind": "pragmatics", "why": "«Smacznego» — «приятного аппетита», а не прощание" }
+            {
+              "text": "Oczywiście, dam Panu znać. Do widzenia!",
+              "kind": "register",
+              "why": "с другом на «ты»: «Pan» и «do widzenia» звучат официально"
+            },
+            {
+              "text": "Jasne, dam znać. Smacznego!",
+              "kind": "pragmatics",
+              "why": "«Smacznego» — «приятного аппетита», а не прощание"
+            },
+            {
+              "text": "Jasne, daję znać. Na razie!",
+              "kind": "aspect",
+              "why": "daję znać — «даю знать (сейчас)»; обещание — dam znać"
+            }
           ]
         }
       }
@@ -66,32 +166,99 @@
     "title": "Новости о Томеке",
     "setting": "Ты в кафе с подругой Олей, обсуждаете общего знакомого. Вы на «ты».",
     "level": "B1",
-    "roles": { "A": { "name": "Ola" }, "B": { "name": "Ty", "user": true } },
+    "roles": {
+      "A": {
+        "name": "Ola"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
     "lines": [
-      { "who": "A", "text": "Wiesz, co u Tomka?", "ru": "Знаешь, как дела у Томека?" },
+      {
+        "who": "A",
+        "text": "Wiesz, co u Tomka?",
+        "ru": "Знаешь, как дела у Томека?"
+      },
       {
         "who": "B",
         "text": "Nie mam pojęcia. Nie mamy już kontaktu.",
         "ru": "Понятия не имею. Мы больше не общаемся.",
         "gap": {
+          "task": "Скажи, что понятия не имеешь: вы больше не общаетесь.",
           "traps": [
-            { "text": "Nie mam pojęcia. Nie mamy już kontakt.", "kind": "case", "why": "после отрицания — родительный: nie mamy kontaktu", "rules": ["neg_genitive"] },
-            { "text": "Nie mam pojęcia. Nie mamy już związku.", "kind": "false-friend", "why": "związek — «отношения, союз»; «связь, контакт» — kontakt" }
+            {
+              "text": "Nie mam pojęcia. Nie mamy już kontakt.",
+              "kind": "case",
+              "why": "после отрицания — родительный: nie mamy kontaktu",
+              "rules": [
+                "neg_genitive"
+              ]
+            },
+            {
+              "text": "Nie mam pojęcia. Nie mamy już związku.",
+              "kind": "false-friend",
+              "why": "związek — «отношения, союз»; «связь, контакт» — kontakt"
+            },
+            {
+              "text": "Nie mam pojęcie. Nie mamy już kontaktu.",
+              "kind": "case",
+              "why": "после отрицания — родительный: nie mam pojęcia",
+              "rules": [
+                "neg_genitive"
+              ]
+            }
           ]
         }
       },
-      { "who": "A", "text": "Słyszałam, że rzucił pracę i wyjechał do Hiszpanii.", "ru": "Я слышала, что он бросил работу и уехал в Испанию.", "chunks": ["contacts-014", "career-010"] },
-      { "who": "B", "text": "Serio? Kto ci o tym powiedział?", "ru": "Серьёзно? Кто тебе об этом сказал?" },
-      { "who": "A", "text": "Jego siostra. Podobno jest tam bardzo szczęśliwy.", "ru": "Его сестра. Говорят, он там очень счастлив." },
+      {
+        "who": "A",
+        "text": "Słyszałam, że rzucił pracę i wyjechał do Hiszpanii.",
+        "ru": "Я слышала, что он бросил работу и уехал в Испанию.",
+        "chunks": [
+          "contacts-014",
+          "career-010"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Serio? Kto ci o tym powiedział?",
+        "ru": "Серьёзно? Кто тебе об этом сказал?"
+      },
+      {
+        "who": "A",
+        "text": "Jego siostra. Podobno jest tam bardzo szczęśliwy.",
+        "ru": "Его сестра. Говорят, он там очень счастлив."
+      },
       {
         "who": "B",
         "text": "Jak będziesz z nią rozmawiać, pozdrów go ode mnie.",
         "ru": "Когда будешь с ней говорить, передай ему привет от меня.",
-        "chunks": ["contacts-012"],
+        "chunks": [
+          "contacts-012"
+        ],
         "gap": {
+          "task": "Попроси Олю передать Томеку привет от тебя, когда она будет говорить с его сестрой.",
           "traps": [
-            { "text": "Jak będziesz z nią rozmawiać, pozdrów mu ode mnie.", "kind": "case", "why": "pozdrowić кого — винительный: go (по-русски «передай ему»)", "rules": ["direct_object_acc"] },
-            { "text": "Jak będziesz z nią rozmawiać, pozdrów go od mnie.", "kind": "prep", "why": "перед mnie предлог od получает -e: ode mnie" }
+            {
+              "text": "Jak będziesz z nią rozmawiać, pozdrów mu ode mnie.",
+              "kind": "case",
+              "why": "pozdrowić кого — винительный: go (по-русски «передай ему»)",
+              "rules": [
+                "direct_object_acc"
+              ]
+            },
+            {
+              "text": "Jak będziesz z nią rozmawiać, pozdrów go od mnie.",
+              "kind": "prep",
+              "why": "перед mnie предлог od получает -e: ode mnie"
+            },
+            {
+              "text": "Jak będziesz z nią rozmawiać, pozdrów go od siebie.",
+              "kind": "pragmatics",
+              "why": "od siebie — «от себя (от Оли)»; привет от тебя — ode mnie"
+            }
           ]
         }
       },
@@ -99,11 +266,27 @@
         "who": "A",
         "text": "Jasne, przekażę. A co u ciebie słychać?",
         "ru": "Конечно, передам. А у тебя что нового?",
-        "chunks": ["contacts-013"],
+        "chunks": [
+          "contacts-013"
+        ],
         "gap": {
+          "task": "Оля обещает передать привет и спрашивает, как дела у тебя.",
           "traps": [
-            { "text": "Jasne, przekazuję. A co u ciebie słychać?", "kind": "aspect", "why": "przekazuję — «передаю (сейчас)»; обещание на будущее — przekażę" },
-            { "text": "Jasne, przekażę. A co u niego słychać?", "kind": "pragmatics", "why": "о Томеке уже поговорили — Оля спрашивает про тебя" }
+            {
+              "text": "Jasne, przekazuję. A co u ciebie słychać?",
+              "kind": "aspect",
+              "why": "przekazuję — «передаю (сейчас)»; обещание на будущее — przekażę"
+            },
+            {
+              "text": "Jasne, przekażę. A co u niego słychać?",
+              "kind": "pragmatics",
+              "why": "о Томеке уже поговорили — Оля спрашивает про тебя"
+            },
+            {
+              "text": "Jasne, przekażę. A co z tobą słychać?",
+              "kind": "calque",
+              "why": "«что с тобой» — co z tobą (что случилось?); «как дела» — co u ciebie słychać"
+            }
           ]
         }
       },
@@ -111,26 +294,532 @@
         "who": "B",
         "text": "Wszystko po staremu, mam dużo na głowie w pracy.",
         "ru": "Всё по-старому, на работе много забот.",
-        "chunks": ["work-012"],
+        "chunks": [
+          "work-012"
+        ],
         "gap": {
+          "task": "Ответь, что всё по-старому, только на работе много забот.",
           "traps": [
-            { "text": "Wszystko po staremu, mam dużo na głowę w pracy.", "kind": "case", "why": "na (где?) — местный: na głowie", "rules": ["location_loc"] },
-            { "text": "Wszystko po staremu, mam dużo na głowie na pracy.", "kind": "calque", "why": "«на работе» — по-польски w pracy" }
+            {
+              "text": "Wszystko po staremu, mam dużo na głowę w pracy.",
+              "kind": "case",
+              "why": "na (где?) — местный: na głowie",
+              "rules": [
+                "location_loc"
+              ]
+            },
+            {
+              "text": "Wszystko po staremu, mam dużo na głowie na pracy.",
+              "kind": "calque",
+              "why": "«на работе» — по-польски w pracy"
+            },
+            {
+              "text": "Wszystko po staremu, mam dużo w głowie w pracy.",
+              "kind": "prep",
+              "why": "устойчиво: mieć dużo na głowie"
+            }
           ]
         }
       },
-      { "who": "A", "text": "To może w weekend gdzieś wyskoczymy?", "ru": "Может, на выходных куда-нибудь выберемся?" },
+      {
+        "who": "A",
+        "text": "To może w weekend gdzieś wyskoczymy?",
+        "ru": "Может, на выходных куда-нибудь выберемся?"
+      },
       {
         "who": "B",
         "text": "Bardzo chętnie, odezwę się w piątek.",
         "ru": "С удовольствием, я объявлюсь в пятницу.",
-        "chunks": ["contacts-006"],
+        "chunks": [
+          "contacts-006"
+        ],
         "gap": {
+          "task": "Согласись и пообещай объявиться в пятницу.",
           "traps": [
-            { "text": "Bardzo chętnie, odezwę się w piątku.", "kind": "case", "why": "день недели «когда?» — w + винительный: w piątek", "rules": ["time_w_acc"] },
-            { "text": "Bardzo chętnie, odezwę się w zeszły piątek.", "kind": "pragmatics", "why": "«в прошлую пятницу» не сочетается с будущим «odezwę się»" }
+            {
+              "text": "Bardzo chętnie, odezwę się w piątku.",
+              "kind": "case",
+              "why": "день недели «когда?» — w + винительный: w piątek",
+              "rules": [
+                "time_w_acc"
+              ]
+            },
+            {
+              "text": "Bardzo chętnie, odezwę się w zeszły piątek.",
+              "kind": "pragmatics",
+              "why": "«в прошлую пятницу» не сочетается с будущим «odezwę się»"
+            },
+            {
+              "text": "Bardzo chętnie, odezwę się na piątek.",
+              "kind": "prep",
+              "why": "«в пятницу» — w piątek"
+            }
           ]
         }
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "communication-03",
+    "theme": "communication",
+    "title": "Плохая связь",
+    "setting": "Марек звонит тебе, а ты в пути. Вы на «ты».",
+    "level": "A2",
+    "roles": {
+      "A": {
+        "name": "Marek"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Halo? Słabo cię słyszę!",
+        "ru": "Алло? Тебя плохо слышно!",
+        "chunks": [
+          "contacts-016"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Ja ciebie też! Jestem w tunelu.",
+        "ru": "Я тебя тоже! Я в туннеле.",
+        "gap": {
+          "task": "Скажи, что тоже плохо его слышишь — ты в туннеле.",
+          "traps": [
+            {
+              "text": "Ja tobie też! Jestem w tunelu.",
+              "kind": "case",
+              "why": "słyszeć kogoś — Biernik: ciebie",
+              "rules": [
+                "direct_object_acc"
+              ]
+            },
+            {
+              "text": "Ja cię też! Jestem w tunelu.",
+              "kind": "case",
+              "why": "под логическим ударением («я тебя тоже») — полная форма: ciebie",
+              "rules": [
+                "pron_short_long"
+              ]
+            },
+            {
+              "text": "Ja ciebie też! Jestem w tunel.",
+              "kind": "case",
+              "why": "где? — Miejscownik: w tunelu",
+              "rules": [
+                "location_loc"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Halo? Rozłączyło nas. Już myślałem, że nie odbierzesz telefonu.",
+        "ru": "Алло? Нас разъединило. Я уж думал, ты не возьмёшь трубку.",
+        "chunks": [
+          "contacts-017",
+          "contacts-009"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Nie mogę teraz rozmawiać przez telefon. Oddzwonię później.",
+        "ru": "Я сейчас не могу говорить по телефону. Перезвоню позже.",
+        "chunks": [
+          "contacts-019",
+          "contacts-003"
+        ],
+        "gap": {
+          "task": "Скажи, что сейчас не можешь говорить по телефону, и пообещай перезвонить позже.",
+          "traps": [
+            {
+              "text": "Nie mogę teraz rozmawiać po telefonie. Oddzwonię później.",
+              "kind": "calque",
+              "why": "«по телефону» — przez telefon"
+            },
+            {
+              "text": "Nie mogę teraz rozmawiać przez telefon. Przezwonię później.",
+              "kind": "calque",
+              "why": "перезвонить — oddzwonić"
+            },
+            {
+              "text": "Nie mogę teraz rozmawiać przez telefon. Oddzwaniam później.",
+              "kind": "aspect",
+              "why": "обещание — совершенный вид: oddzwonię"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Dobra, to zdzwonimy się wieczorem. Mam ważną sprawę.",
+        "ru": "Ладно, тогда созвонимся вечером. У меня важное дело.",
+        "chunks": [
+          "contacts-020"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Jasne, wieczorem będę pod telefonem.",
+        "ru": "Конечно, вечером буду на связи.",
+        "chunks": [
+          "contacts-007"
+        ],
+        "gap": {
+          "task": "Согласись и скажи, что вечером будешь на связи.",
+          "traps": [
+            {
+              "text": "Jasne, wieczorem będę na telefonie.",
+              "kind": "prep",
+              "why": "быть на связи — być pod telefonem"
+            },
+            {
+              "text": "Jasne, wieczorem będę na związku.",
+              "kind": "calque",
+              "why": "«на связи» — pod telefonem; związek — союз, отношения"
+            },
+            {
+              "text": "Jasne, wieczorem będę pod telefon.",
+              "kind": "case",
+              "why": "pod (где?) — Narzędnik: pod telefonem",
+              "rules": [
+                "prep_place_instr"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "A gdyby co, zadzwoń pod ten numer — to numer mojej żony.",
+        "ru": "А если что, позвони по этому номеру — это номер моей жены.",
+        "chunks": [
+          "contacts-022"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Dobrze, zapiszę go. Na razie!",
+        "ru": "Хорошо, запишу. Пока!"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "communication-04",
+    "theme": "communication",
+    "title": "Объявился старый друг",
+    "setting": "Подруга Кася получила весточку от однокурсника. Вы на «ты».",
+    "level": "B1",
+    "roles": {
+      "A": {
+        "name": "Kasia"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Wiesz co? Dostałam wczoraj wiadomość od Adama ze studiów!",
+        "ru": "Знаешь что? Мне вчера пришло сообщение от Адама с нашего курса!",
+        "chunks": [
+          "contacts-021"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Naprawdę? Przecież nikt nie miał z nim kontaktu od lat!",
+        "ru": "Правда? Ведь с ним уже много лет ни у кого не было связи!",
+        "chunks": [
+          "contacts-018"
+        ],
+        "gap": {
+          "task": "Удивись: ведь с ним ни у кого не было связи уже много лет.",
+          "traps": [
+            {
+              "text": "Naprawdę? Przecież nikt nie miał z nim kontakt od lat!",
+              "kind": "case",
+              "why": "после отрицания — Dopełniacz: kontaktu",
+              "rules": [
+                "neg_genitive"
+              ]
+            },
+            {
+              "text": "Naprawdę? Przecież nikt nie miał z jego kontaktu od lat!",
+              "kind": "case",
+              "why": "после предлога — n-форма в Narzędniku: z nim",
+              "rules": [
+                "pron_after_prep"
+              ]
+            },
+            {
+              "text": "Naprawdę? Przecież nikt nie miał z nim związku od lat!",
+              "kind": "false-friend",
+              "why": "związek — отношения, союз; связь между людьми — kontakt"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "No właśnie. Chce się spotkać. Muszę z nim porozmawiać o pracy.",
+        "ru": "Вот именно. Хочет встретиться. Мне нужно поговорить с ним о работе.",
+        "chunks": [
+          "contacts-004"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Napisz do niego, że ja też przyjdę.",
+        "ru": "Напиши ему, что я тоже приду.",
+        "chunks": [
+          "contacts-002"
+        ],
+        "gap": {
+          "task": "Попроси её написать ему, что ты тоже придёшь.",
+          "traps": [
+            {
+              "text": "Napisz na niego, że ja też przyjdę.",
+              "kind": "prep",
+              "why": "написать кому — napisać do kogoś (или napisać komuś)"
+            },
+            {
+              "text": "Napisz do jego, że ja też przyjdę.",
+              "kind": "case",
+              "why": "после предлога — n-форма: do niego",
+              "rules": [
+                "pron_after_prep"
+              ]
+            },
+            {
+              "text": "Niech pani napisze do niego, że ja też przyjdę.",
+              "kind": "register",
+              "why": "с подругой — на «ты»"
+            }
+          ],
+          "accept": [
+            "Napisz mu, że ja też przyjdę."
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Dobrze. Wyślę ci maila z adresem kawiarni.",
+        "ru": "Хорошо. Пришлю тебе письмо с адресом кафе.",
+        "chunks": [
+          "contacts-001"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Super. A powiedziałaś o tym Ewie?",
+        "ru": "Супер. А Еве ты об этом сказала?",
+        "chunks": [
+          "contacts-010"
+        ],
+        "gap": {
+          "task": "Спроси, сказала ли она об этом Еве.",
+          "traps": [
+            {
+              "text": "Super. A powiedziałaś o tym Ewę?",
+              "kind": "case",
+              "why": "сказать кому — Celownik: Ewie",
+              "rules": [
+                "verb_dat"
+              ]
+            },
+            {
+              "text": "Super. A powiedziałaś o tym do Ewy?",
+              "kind": "prep",
+              "why": "сказать кому — без предлога: Ewie"
+            },
+            {
+              "text": "Super. A powiedziałaś o to Ewie?",
+              "kind": "case",
+              "why": "o (о чём) — Miejscownik: o tym",
+              "rules": [
+                "prep_o_loc"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Nie musiałam. Podsłuchała moją rozmowę przez telefon i już wszystko wiedziała.",
+        "ru": "Не пришлось. Она подслушала мой разговор по телефону и уже всё знала.",
+        "chunks": [
+          "contacts-015"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Typowa Ewa! To napiszę do ciebie jutro, dobrze?",
+        "ru": "Типичная Ева! Тогда я тебе завтра напишу, хорошо?",
+        "chunks": [
+          "contacts-002"
+        ]
+      },
+      {
+        "who": "A",
+        "text": "Dobrze. I przygotuj się — Adam na pewno powie: „Opowiedz mi o sobie!”",
+        "ru": "Хорошо. И готовься — Адам точно скажет: «Расскажи мне о себе!»",
+        "chunks": [
+          "contacts-011"
+        ]
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "communication-05",
+    "theme": "communication",
+    "title": "Сплетни",
+    "setting": "Подруга Бася начинает обсуждать соседей. Вы на «ты».",
+    "level": "B2",
+    "roles": {
+      "A": {
+        "name": "Basia"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Słuchaj, sąsiadka z dołu znowu kupiła nowe auto. Ciekawe, skąd ma pieniądze…",
+        "ru": "Слушай, соседка снизу опять купила новую машину. Интересно, откуда у неё деньги…"
+      },
+      {
+        "who": "B",
+        "text": "Basiu, nie lubię plotkować o sąsiadach.",
+        "ru": "Бася, я не люблю сплетничать о соседях.",
+        "chunks": [
+          "talking-004"
+        ],
+        "gap": {
+          "task": "Обратись к Басе по имени и скажи, что не любишь сплетничать о соседях.",
+          "traps": [
+            {
+              "text": "Basia, nie lubię plotkować o sąsiadach.",
+              "kind": "case",
+              "why": "обращение — Wołacz: Basiu",
+              "rules": [
+                "vocative"
+              ]
+            },
+            {
+              "text": "Basiu, nie lubię plotkować o sąsiadów.",
+              "kind": "case",
+              "why": "o (о ком) — Miejscownik: o sąsiadach",
+              "rules": [
+                "prep_o_loc"
+              ]
+            },
+            {
+              "text": "Basiu, uwielbiam plotkować o sąsiadach.",
+              "kind": "pragmatics",
+              "why": "ты мягко отказываешься, а не поддерживаешь"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Dobra, dobra. To powiem ci coś innego, tylko nie przerywaj mi, bo nigdy nie mogę dojść do słowa!",
+        "ru": "Ладно-ладно. Тогда скажу тебе другое, только не перебивай меня, а то мне никогда слова не вставить!",
+        "chunks": [
+          "talking-002",
+          "talking-003"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Dobrze, mów prosto z mostu.",
+        "ru": "Хорошо, говори прямо.",
+        "chunks": [
+          "talking-005"
+        ],
+        "gap": {
+          "task": "Согласись и попроси сказать прямо, без обиняков.",
+          "traps": [
+            {
+              "text": "Dobrze, mów prosto z mosta.",
+              "kind": "case",
+              "why": "устойчиво: prosto z mostu (Dopełniacz на -u)",
+              "rules": [
+                "prep_gen"
+              ]
+            },
+            {
+              "text": "Dobrze, mów prosto do mostu.",
+              "kind": "prep",
+              "why": "устойчиво: prosto z mostu"
+            },
+            {
+              "text": "Dobrze, mówić prosto z mostu.",
+              "kind": "agreement",
+              "why": "это просьба к ней — повелительное наклонение: mów"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "No więc… wiesz… tak jakby… sprawa jest taka…",
+        "ru": "Ну, в общем… знаешь… как бы… дело такое…"
+      },
+      {
+        "who": "B",
+        "text": "Nie owijaj w bawełnę!",
+        "ru": "Не ходи вокруг да около!",
+        "chunks": [
+          "talking-006"
+        ],
+        "gap": {
+          "task": "Попроси её не ходить вокруг да около.",
+          "traps": [
+            {
+              "text": "Nie chodź dookoła!",
+              "kind": "calque",
+              "why": "«не ходи вокруг да около» — nie owijaj w bawełnę"
+            },
+            {
+              "text": "Nie owijaj w bawełnie!",
+              "kind": "case",
+              "why": "owijać w coś — Biernik: w bawełnę"
+            },
+            {
+              "text": "Nie owiń w bawełnę!",
+              "kind": "aspect",
+              "why": "в отрицательном повелении — несовершенный вид: nie owijaj"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Dobra: zakochałam się w twoim bracie!",
+        "ru": "Ладно: я влюбилась в твоего брата!"
+      },
+      {
+        "who": "B",
+        "text": "O! To może jednak zmienimy temat… Albo nie, opowiadaj wszystko!",
+        "ru": "О! Может, всё-таки сменим тему… Хотя нет, рассказывай всё!",
+        "chunks": [
+          "talking-001"
+        ]
       }
     ],
     "verified": false

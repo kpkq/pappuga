@@ -5,30 +5,79 @@
     "title": "Собеседование",
     "setting": "Ты — кандидатка на собеседовании в отделе продаж. Рекрутерка — на «Вы» (Pani).",
     "level": "B1",
-    "roles": { "A": { "name": "Rekruterka" }, "B": { "name": "Ty", "user": true } },
+    "roles": {
+      "A": {
+        "name": "Rekruterka"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
     "lines": [
-      { "who": "A", "text": "Dzień dobry, proszę usiąść. Proszę powiedzieć coś o sobie.", "ru": "Здравствуйте, садитесь. Расскажите немного о себе." },
+      {
+        "who": "A",
+        "text": "Dzień dobry, proszę usiąść. Proszę powiedzieć coś o sobie.",
+        "ru": "Здравствуйте, садитесь. Расскажите немного о себе."
+      },
       {
         "who": "B",
         "text": "Od pięciu lat pracuję w sprzedaży.",
         "ru": "Я пять лет работаю в продажах.",
-        "chunks": ["career-011"],
+        "chunks": [
+          "career-011"
+        ],
         "gap": {
+          "task": "Расскажи, что уже пять лет работаешь в продажах.",
           "traps": [
-            { "text": "Od pięć lat pracuję w sprzedaży.", "kind": "case", "why": "od + родительный: od pięciu lat", "rules": ["prep_gen"] },
-            { "text": "Od pięciu lat pracuję w sprzedażach.", "kind": "calque", "why": "«в продажах» — по-польски в единственном числе: w sprzedaży" }
+            {
+              "text": "Od pięć lat pracuję w sprzedaży.",
+              "kind": "case",
+              "why": "od + родительный: od pięciu lat",
+              "rules": [
+                "prep_gen"
+              ]
+            },
+            {
+              "text": "Od pięciu lat pracuję w sprzedażach.",
+              "kind": "calque",
+              "why": "«в продажах» — по-польски в единственном числе: w sprzedaży"
+            },
+            {
+              "text": "Przez pięć lat pracuję w sprzedaży.",
+              "kind": "prep",
+              "why": "przez pięć lat — о законченном периоде; «уже пять лет и сейчас» — od pięciu lat"
+            }
           ]
         }
       },
-      { "who": "A", "text": "Dlaczego właśnie nasza firma?", "ru": "Почему именно наша компания?" },
+      {
+        "who": "A",
+        "text": "Dlaczego właśnie nasza firma?",
+        "ru": "Почему именно наша компания?"
+      },
       {
         "who": "B",
         "text": "Chcę się rozwijać, a u Państwa jest taka możliwość.",
         "ru": "Я хочу развиваться, а у вас есть такая возможность.",
         "gap": {
+          "task": "Объясни, что хочешь развиваться и в этой компании есть такая возможность.",
           "traps": [
-            { "text": "Chcę się rozwijać, a u ciebie jest taka możliwość.", "kind": "register", "why": "на собеседовании — на «Вы»: u Państwa (о компании)" },
-            { "text": "Chcę mniej pracować, a u Państwa jest taka możliwość.", "kind": "pragmatics", "why": "грамматически верно, но так на собеседовании не отвечают" }
+            {
+              "text": "Chcę się rozwijać, a u ciebie jest taka możliwość.",
+              "kind": "register",
+              "why": "на собеседовании — на «Вы»: u Państwa (о компании)"
+            },
+            {
+              "text": "Chcę mniej pracować, a u Państwa jest taka możliwość.",
+              "kind": "pragmatics",
+              "why": "грамматически верно, но так на собеседовании не отвечают"
+            },
+            {
+              "text": "Chcę się rozwijać, a u Państwa jest taką możliwość.",
+              "kind": "case",
+              "why": "jest что — именительный: taka możliwość"
+            }
           ]
         }
       },
@@ -37,9 +86,23 @@
         "text": "Rozumiem. Od kiedy mogłaby Pani zacząć?",
         "ru": "Понимаю. С какого времени вы могли бы начать?",
         "gap": {
+          "task": "Рекрутерка спрашивает, с какого времени ты можешь приступить к работе.",
           "traps": [
-            { "text": "Rozumiem. Od kiedy mógłby Pani zacząć?", "kind": "agreement", "why": "к женщине — Pani mogłaby (женский род)" },
-            { "text": "Rozumiem. Od kiedy mogłabyś zacząć?", "kind": "register", "why": "рекрутер обращается на «Вы» — Pani, а не «ty»" }
+            {
+              "text": "Rozumiem. Od kiedy mógłby Pani zacząć?",
+              "kind": "agreement",
+              "why": "к женщине — Pani mogłaby (женский род)"
+            },
+            {
+              "text": "Rozumiem. Od kiedy mogłabyś zacząć?",
+              "kind": "register",
+              "why": "рекрутер обращается на «Вы» — Pani, а не «ty»"
+            },
+            {
+              "text": "Rozumiem. Kiedy mogłaby Pani skończyć?",
+              "kind": "pragmatics",
+              "why": "спрашивают, когда можешь начать, а не закончить"
+            }
           ]
         }
       },
@@ -48,26 +111,75 @@
         "text": "Od przyszłego miesiąca. Mam miesięczny okres wypowiedzenia.",
         "ru": "Со следующего месяца. У меня месячный срок уведомления об увольнении.",
         "gap": {
+          "task": "Ответь: со следующего месяца — у тебя месячный срок уведомления.",
           "traps": [
-            { "text": "Z przyszłego miesiąca. Mam miesięczny okres wypowiedzenia.", "kind": "calque", "why": "«со следующего месяца» — по-польски od: od przyszłego miesiąca" },
-            { "text": "Od przyszły miesiąc. Mam miesięczny okres wypowiedzenia.", "kind": "case", "why": "od + родительный: od przyszłego miesiąca", "rules": ["prep_gen"] }
+            {
+              "text": "Z przyszłego miesiąca. Mam miesięczny okres wypowiedzenia.",
+              "kind": "calque",
+              "why": "«со следующего месяца» — по-польски od: od przyszłego miesiąca"
+            },
+            {
+              "text": "Od przyszły miesiąc. Mam miesięczny okres wypowiedzenia.",
+              "kind": "case",
+              "why": "od + родительный: od przyszłego miesiąca",
+              "rules": [
+                "prep_gen"
+              ]
+            },
+            {
+              "text": "Od zeszłego miesiąca. Mam miesięczny okres wypowiedzenia.",
+              "kind": "pragmatics",
+              "why": "«с прошлого месяца» — нелогично: ты ещё не начала"
+            }
           ]
         }
       },
-      { "who": "A", "text": "Dobrze. A jakie ma Pani oczekiwania finansowe?", "ru": "Хорошо. А какие у вас финансовые ожидания?" },
+      {
+        "who": "A",
+        "text": "Dobrze. A jakie ma Pani oczekiwania finansowe?",
+        "ru": "Хорошо. А какие у вас финансовые ожидания?"
+      },
       {
         "who": "B",
         "text": "Około ośmiu tysięcy złotych brutto.",
         "ru": "Около восьми тысяч злотых брутто.",
         "gap": {
+          "task": "Назови ожидания: около восьми тысяч злотых брутто.",
           "traps": [
-            { "text": "Około osiem tysięcy złotych brutto.", "kind": "case", "why": "około + родительный: około ośmiu tysięcy", "rules": ["prep_gen"] },
-            { "text": "A ile Pani zarabia?", "kind": "pragmatics", "why": "спрашивают о твоих ожиданиях, а не о зарплате рекрутерки" }
+            {
+              "text": "Około osiem tysięcy złotych brutto.",
+              "kind": "case",
+              "why": "około + родительный: około ośmiu tysięcy",
+              "rules": [
+                "prep_gen"
+              ]
+            },
+            {
+              "text": "A ile Pani zarabia?",
+              "kind": "pragmatics",
+              "why": "спрашивают о твоих ожиданиях, а не о зарплате рекрутерки"
+            },
+            {
+              "text": "Około ośmiu tysięcy złoty brutto.",
+              "kind": "case",
+              "why": "после tysięcy — родительный множественного: złotych",
+              "rules": [
+                "quantity_gen"
+              ]
+            }
           ]
         }
       },
-      { "who": "A", "text": "Dziękuję. Odezwiemy się do Pani w ciągu tygodnia.", "ru": "Спасибо. Мы свяжемся с вами в течение недели." },
-      { "who": "B", "text": "Dziękuję bardzo, do widzenia.", "ru": "Большое спасибо, до свидания." }
+      {
+        "who": "A",
+        "text": "Dziękuję. Odezwiemy się do Pani w ciągu tygodnia.",
+        "ru": "Спасибо. Мы свяжемся с вами в течение недели."
+      },
+      {
+        "who": "B",
+        "text": "Dziękuję bardzo, do widzenia.",
+        "ru": "Большое спасибо, до свидания."
+      }
     ],
     "verified": false
   },
@@ -77,30 +189,79 @@
     "title": "Отпроситься у начальника",
     "setting": "Ты заходишь к начальнику, пану Мареку, попросить выходной. Вы на «Вы».",
     "level": "A2",
-    "roles": { "A": { "name": "Pan Marek" }, "B": { "name": "Ty", "user": true } },
+    "roles": {
+      "A": {
+        "name": "Pan Marek"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
     "lines": [
-      { "who": "A", "text": "Tak, proszę wejść.", "ru": "Да, войдите." },
+      {
+        "who": "A",
+        "text": "Tak, proszę wejść.",
+        "ru": "Да, войдите."
+      },
       {
         "who": "B",
         "text": "Panie Marku, ma Pan chwilę?",
         "ru": "Пан Марек, у вас есть минутка?",
         "gap": {
+          "task": "Обратись к начальнику по имени и спроси, есть ли у него минутка.",
           "traps": [
-            { "text": "Pan Marek, ma Pan chwilę?", "kind": "case", "why": "в обращении — звательный падеж: Panie Marku", "rules": ["vocative"] },
-            { "text": "Panie Marku, masz chwilę?", "kind": "register", "why": "к начальнику на «Вы» — ma Pan, а не masz" }
+            {
+              "text": "Pan Marek, ma Pan chwilę?",
+              "kind": "case",
+              "why": "в обращении — звательный падеж: Panie Marku",
+              "rules": [
+                "vocative"
+              ]
+            },
+            {
+              "text": "Panie Marku, masz chwilę?",
+              "kind": "register",
+              "why": "к начальнику на «Вы» — ma Pan, а не masz"
+            },
+            {
+              "text": "Panie Marku, jest u Pana chwila?",
+              "kind": "calque",
+              "why": "«есть у вас минутка» — по-польски ma Pan chwilę"
+            }
           ]
         }
       },
-      { "who": "A", "text": "Jasne, o co chodzi?", "ru": "Конечно, в чём дело?" },
+      {
+        "who": "A",
+        "text": "Jasne, o co chodzi?",
+        "ru": "Конечно, в чём дело?"
+      },
       {
         "who": "B",
         "text": "Czy mogę wziąć wolne w piątek?",
         "ru": "Можно мне взять выходной в пятницу?",
-        "chunks": ["work-004"],
+        "chunks": [
+          "work-004"
+        ],
         "gap": {
+          "task": "Спроси, можно ли взять выходной в пятницу.",
           "traps": [
-            { "text": "Czy mogę wziąć wolny w piątek?", "kind": "agreement", "why": "«выходной» как существительное — wolne (средний род)" },
-            { "text": "Czy mogę wziąć wolne wczoraj?", "kind": "pragmatics", "why": "отпроситься можно на будущее, а не на «вчера»" }
+            {
+              "text": "Czy mogę wziąć wolny w piątek?",
+              "kind": "agreement",
+              "why": "«выходной» как существительное — wolne (средний род)"
+            },
+            {
+              "text": "Czy mogę wziąć wolne wczoraj?",
+              "kind": "pragmatics",
+              "why": "отпроситься можно на будущее, а не на «вчера»"
+            },
+            {
+              "text": "Czy mogę brać wolne w piątek?",
+              "kind": "aspect",
+              "why": "разовый выходной — совершенный вид: wziąć wolne"
+            }
           ]
         }
       },
@@ -108,11 +269,33 @@
         "who": "A",
         "text": "A co z raportem? Termin mija w poniedziałek.",
         "ru": "А что с отчётом? Срок истекает в понедельник.",
-        "chunks": ["formalities-007"],
+        "chunks": [
+          "formalities-007"
+        ],
         "gap": {
+          "task": "Начальник спрашивает про отчёт: срок сдачи — понедельник.",
           "traps": [
-            { "text": "A co z raportem? Termin mija w poniedziałku.", "kind": "case", "why": "день недели «когда?» — w + винительный: w poniedziałek", "rules": ["time_w_acc"] },
-            { "text": "A co z raport? Termin mija w poniedziałek.", "kind": "case", "why": "z (= с чем) — творительный: z raportem", "rules": ["prep_z_instr"] }
+            {
+              "text": "A co z raportem? Termin mija w poniedziałku.",
+              "kind": "case",
+              "why": "день недели «когда?» — w + винительный: w poniedziałek",
+              "rules": [
+                "time_w_acc"
+              ]
+            },
+            {
+              "text": "A co z raport? Termin mija w poniedziałek.",
+              "kind": "case",
+              "why": "z (= с чем) — творительный: z raportem",
+              "rules": [
+                "prep_z_instr"
+              ]
+            },
+            {
+              "text": "A co z raportem? Termin mija do poniedziałku.",
+              "kind": "prep",
+              "why": "срок истекает «в понедельник» — w poniedziałek"
+            }
           ]
         }
       },
@@ -121,14 +304,414 @@
         "text": "Skończę go do czwartku, obiecuję.",
         "ru": "Я закончу его к четвергу, обещаю.",
         "gap": {
+          "task": "Пообещай закончить отчёт к четвергу.",
           "traps": [
-            { "text": "Kończę go do czwartku, obiecuję.", "kind": "aspect", "why": "обещают результат — совершенный вид: skończę" },
-            { "text": "Skończę go do przyszłego roku, obiecuję.", "kind": "pragmatics", "why": "срок — понедельник; «к следующему году» начальника не устроит" }
+            {
+              "text": "Kończę go do czwartku, obiecuję.",
+              "kind": "aspect",
+              "why": "обещают результат — совершенный вид: skończę"
+            },
+            {
+              "text": "Skończę go do przyszłego roku, obiecuję.",
+              "kind": "pragmatics",
+              "why": "срок — понедельник; «к следующему году» начальника не устроит"
+            },
+            {
+              "text": "Skończę go przed czwartek, obiecuję.",
+              "kind": "case",
+              "why": "przed (когда?) — творительный: przed czwartkiem"
+            }
           ]
         }
       },
-      { "who": "A", "text": "No dobrze, w takim razie nie ma sprawy.", "ru": "Ну хорошо, тогда без проблем." },
-      { "who": "B", "text": "Dziękuję bardzo!", "ru": "Большое спасибо!" }
+      {
+        "who": "A",
+        "text": "No dobrze, w takim razie nie ma sprawy.",
+        "ru": "Ну хорошо, тогда без проблем."
+      },
+      {
+        "who": "B",
+        "text": "Dziękuję bardzo!",
+        "ru": "Большое спасибо!"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "job-03",
+    "theme": "job",
+    "title": "Горящий проект",
+    "setting": "Коллега Кася рассказывает новости с совещания. Вы на «ты».",
+    "level": "B1",
+    "roles": {
+      "A": {
+        "name": "Kasia"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Hej, spotkanie się przeciągnęło o godzinę, a ciebie nie było.",
+        "ru": "Привет, совещание затянулось на час, а тебя не было.",
+        "chunks": [
+          "work-001"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Dziś nie biorę udziału w spotkaniach — muszę odpisać na maile.",
+        "ru": "Сегодня я не участвую во встречах — мне нужно ответить на письма.",
+        "chunks": [
+          "work-008",
+          "work-006"
+        ],
+        "gap": {
+          "task": "Скажи, что сегодня ты не участвуешь во встречах: тебе нужно ответить на письма.",
+          "traps": [
+            {
+              "text": "Dziś nie biorę udziału na spotkaniach — muszę odpisać na maile.",
+              "kind": "prep",
+              "why": "brać udział w czymś — w + Miejscownik: w spotkaniach"
+            },
+            {
+              "text": "Dziś nie biorę udział w spotkaniach — muszę odpisać na maile.",
+              "kind": "case",
+              "why": "после отрицания — Dopełniacz: udziału",
+              "rules": [
+                "neg_genitive"
+              ]
+            },
+            {
+              "text": "Dziś nie biorę udziału w spotkaniach — muszę odpisać maile.",
+              "kind": "prep",
+              "why": "отвечать на что — odpisać na coś",
+              "rules": [
+                "verb_na_acc"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Rozumiem. Szef podjął decyzję: projekt kończymy w piątek.",
+        "ru": "Понятно. Шеф принял решение: проект заканчиваем в пятницу.",
+        "chunks": [
+          "work-009"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "W piątek? Nie wiem, czy dotrzymamy terminu.",
+        "ru": "В пятницу? Не знаю, уложимся ли мы в срок.",
+        "chunks": [
+          "work-010"
+        ],
+        "gap": {
+          "task": "Удивись и скажи, что не знаешь, уложитесь ли вы в срок.",
+          "traps": [
+            {
+              "text": "W piątek? Nie wiem, czy dotrzymamy termin.",
+              "kind": "case",
+              "why": "dotrzymać czegoś — Dopełniacz: terminu",
+              "rules": [
+                "verb_gen"
+              ]
+            },
+            {
+              "text": "W piątek? Nie wiem, czy położymy się w termin.",
+              "kind": "calque",
+              "why": "«уложиться в срок» — dotrzymać terminu"
+            },
+            {
+              "text": "W piątek? Na pewno dotrzymamy terminu.",
+              "kind": "pragmatics",
+              "why": "ты удивляешься и сомневаешься, а не обещаешь уложиться"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Ja też się boję. Pewnie będziemy musieli zostać po godzinach.",
+        "ru": "Я тоже боюсь. Наверное, придётся задерживаться после работы.",
+        "chunks": [
+          "work-013"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Nie mogę zostać długo — od poniedziałku jestem na urlopie.",
+        "ru": "Я не могу задерживаться надолго — с понедельника я в отпуске.",
+        "chunks": [
+          "work-002"
+        ],
+        "gap": {
+          "task": "Скажи, что не можешь задерживаться надолго — с понедельника ты в отпуске.",
+          "traps": [
+            {
+              "text": "Nie mogę zostać długo — od poniedziałku jestem w urlopie.",
+              "kind": "prep",
+              "why": "быть в отпуске — być na urlopie"
+            },
+            {
+              "text": "Nie mogę zostać długo — od poniedziałku jestem na urlop.",
+              "kind": "case",
+              "why": "na (где?) — Miejscownik: na urlopie",
+              "rules": [
+                "location_loc"
+              ]
+            },
+            {
+              "text": "Nie mogę zostać długo — od poniedziałku jestem na wakacji.",
+              "kind": "false-friend",
+              "why": "отпуск работника — urlop; wakacje — каникулы, к тому же только во мн. ч."
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "No tak. A kto jest odpowiedzialny za raport?",
+        "ru": "Ну да. А кто отвечает за отчёт?",
+        "chunks": [
+          "work-015"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Ja za niego odpowiadam. Skończę go jutro.",
+        "ru": "За него отвечаю я. Закончу его завтра.",
+        "chunks": [
+          "work-015"
+        ],
+        "gap": {
+          "task": "Скажи, что за отчёт отвечаешь ты и закончишь его завтра.",
+          "traps": [
+            {
+              "text": "Ja na niego odpowiadam. Skończę go jutro.",
+              "kind": "prep",
+              "why": "отвечать за что — odpowiadać za coś; odpowiadać na — «отвечать на (вопрос)»",
+              "rules": [
+                "prep_acc"
+              ]
+            },
+            {
+              "text": "Ja za niego odpowiadam. Będę go kończyć jutro.",
+              "kind": "aspect",
+              "why": "закончить (результат) — skończę"
+            },
+            {
+              "text": "Ja za jego odpowiadam. Skończę go jutro.",
+              "kind": "case",
+              "why": "после предлога — n-форма: za niego",
+              "rules": [
+                "pron_after_prep"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "job-04",
+    "theme": "job",
+    "title": "Кто где работает",
+    "setting": "Встреча со старым знакомым Павлом. Вы на «ты».",
+    "level": "B1",
+    "roles": {
+      "A": {
+        "name": "Paweł"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Kopę lat! Czym się teraz zajmujesz?",
+        "ru": "Сколько лет, сколько зим! Чем сейчас занимаешься?",
+        "chunks": [
+          "work-007"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Pracuję w banku, ale na razie na pół etatu.",
+        "ru": "Работаю в банке, но пока на полставки.",
+        "chunks": [
+          "career-006",
+          "sequence-003"
+        ],
+        "gap": {
+          "task": "Скажи, что работаешь в банке, но пока на полставки.",
+          "traps": [
+            {
+              "text": "Pracuję w banku, ale na razie na połowę etatu.",
+              "kind": "calque",
+              "why": "«на полставки» — na pół etatu"
+            },
+            {
+              "text": "Pracuję w bank, ale na razie na pół etatu.",
+              "kind": "case",
+              "why": "где? — Miejscownik: w banku",
+              "rules": [
+                "location_loc"
+              ]
+            },
+            {
+              "text": "Pracuję w banku, ale na razie w pół etatu.",
+              "kind": "prep",
+              "why": "устойчиво: na pół etatu"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "A ja w zeszłym miesiącu złożyłem wypowiedzenie. Teraz szukam pracy.",
+        "ru": "А я в прошлом месяце подал заявление об уходе. Теперь ищу работу.",
+        "chunks": [
+          "work-011",
+          "career-001"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Naprawdę? Wysłałeś już gdzieś CV?",
+        "ru": "Правда? Уже отправил куда-нибудь резюме?",
+        "chunks": [
+          "career-002"
+        ],
+        "gap": {
+          "task": "Удивись и спроси, отправил ли он уже куда-нибудь резюме.",
+          "traps": [
+            {
+              "text": "Naprawdę? Wysłałaś już gdzieś CV?",
+              "kind": "agreement",
+              "why": "Павел — мужчина: wysłałeś"
+            },
+            {
+              "text": "Naprawdę? Wysłał pan już gdzieś CV?",
+              "kind": "register",
+              "why": "старые знакомые — на «ты»"
+            },
+            {
+              "text": "Naprawdę? Odesłałeś już gdzieś CV?",
+              "kind": "false-friend",
+              "why": "odesłać — отослать назад, вернуть; отправить — wysłać"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Tak, w piątek idę na rozmowę kwalifikacyjną. Ale boję się okresu próbnego.",
+        "ru": "Да, в пятницу иду на собеседование. Но боюсь испытательного срока.",
+        "chunks": [
+          "career-003"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Ja też jestem na okresie próbnym, to nic strasznego.",
+        "ru": "Я тоже на испытательном сроке, ничего страшного.",
+        "chunks": [
+          "career-005"
+        ],
+        "gap": {
+          "task": "Скажи, что ты тоже на испытательном сроке, и это не страшно.",
+          "traps": [
+            {
+              "text": "Ja też jestem na okres próbny, to nic strasznego.",
+              "kind": "case",
+              "why": "na (где?) — Miejscownik: na okresie próbnym",
+              "rules": [
+                "location_loc"
+              ]
+            },
+            {
+              "text": "Ja też jestem na próbnym terminie, to nic strasznego.",
+              "kind": "calque",
+              "why": "«испытательный срок» — okres próbny; termin — дата, дедлайн"
+            },
+            {
+              "text": "Ja też jestem na okresie próbnym, to nic straszne.",
+              "kind": "case",
+              "why": "после nic — Dopełniacz: nic strasznego",
+              "rules": [
+                "neg_genitive"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "A masz już umowę o pracę?",
+        "ru": "А трудовой договор у тебя уже есть?"
+      },
+      {
+        "who": "B",
+        "text": "Umowę o pracę podpiszę po trzech miesiącach.",
+        "ru": "Трудовой договор подпишу через три месяца.",
+        "chunks": [
+          "career-004"
+        ],
+        "gap": {
+          "task": "Скажи, что трудовой договор подпишешь через три месяца.",
+          "traps": [
+            {
+              "text": "Umowę na pracę podpiszę po trzech miesiącach.",
+              "kind": "prep",
+              "why": "трудовой договор — umowa o pracę"
+            },
+            {
+              "text": "Umowę o pracę podpiszę po trzy miesiące.",
+              "kind": "case",
+              "why": "po (после) — Miejscownik: po trzech miesiącach",
+              "rules": [
+                "prep_po_loc"
+              ]
+            },
+            {
+              "text": "Umowę o pracę będę podpisywać po trzech miesiącach.",
+              "kind": "aspect",
+              "why": "разовое действие в будущем — podpiszę"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "To dobrze. Mnie w zeszłym roku zwolnili z pracy, więc umowa to dla mnie ważna sprawa.",
+        "ru": "Это хорошо. Меня в прошлом году уволили, так что договор для меня важная вещь.",
+        "chunks": [
+          "career-008"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "U nas można pracować zdalnie i co roku dostać podwyżkę.",
+        "ru": "У нас можно работать удалённо и каждый год получать прибавку.",
+        "chunks": [
+          "career-009",
+          "career-007"
+        ]
+      },
+      {
+        "who": "A",
+        "text": "Brzmi świetnie! Prześlę ci moje CV.",
+        "ru": "Звучит отлично! Перешлю тебе своё резюме."
+      }
     ],
     "verified": false
   }

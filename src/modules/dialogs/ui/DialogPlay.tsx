@@ -3,9 +3,19 @@ import { useSession } from '../../../core/session/useSession';
 import type { Attempt } from '../../../core/types';
 import { PinnedButton } from '../../../ui/PastView';
 import { dialogPrefs } from '../activeSession';
-import { gradeGap, isUserLine, type GapExercise, type GapOption } from '../play';
+import {
+  acceptTypo,
+  canAcceptTypo,
+  gradeGap,
+  gradeTyped,
+  isTypoAccepted,
+  undoTypo,
+  type GapExercise,
+  type GapOption,
+} from '../play';
 import type { Dialog } from '../types';
 import { Feed } from './Feed';
+import { TypedGap } from './TypedGap';
 
 /** Сколько реплик показать при старте: начало — первая реплика; продолжение — до текущего пропуска включительно. */
 function initialCount(exercises: GapExercise[], answered: number): number {
@@ -15,8 +25,9 @@ function initialCount(exercises: GapExercise[], answered: number): number {
 }
 
 /**
- * Прохождение диалога (SPEC §13.3): реплики по одной до пропуска, на пропуске — 3 варианта,
- * после ответа — пояснение и дальше. Каждый выбор — Attempt (через useSession).
+ * Прохождение диалога (SPEC §13.3): реплики по одной до пропуска, на пропуске — задание и
+ * 4 варианта («Выбор») или поле ввода («Ввод»); после ответа — пояснение и дальше.
+ * Каждый ответ — Attempt (через useSession).
  */
 export function DialogPlay({
   dialog,
@@ -34,10 +45,11 @@ export function DialogPlay({
   onQuit: () => void;
 }) {
   const s = useSession(exercises, initialAttempts);
-  const { attempts, current, item, answer, next, finished } = s;
+  const { attempts, current, item, answer, next, finished, amend } = s;
   const [count, setCount] = useState(() => initialCount(exercises, initialAttempts.length));
   const [showRu, setShowRu] = useState(() => dialogPrefs.load().showRu);
   const total = dialog.lines.length;
+  const typing = item?.mode === 'type-line';
 
   const answers = useMemo(() => new Map(attempts.map((a, i) => [exercises[i].lineIdx, a])), [attempts, exercises]);
   // пропуск, на котором сейчас стоим: показан, но ещё не отвечен
@@ -45,6 +57,7 @@ export function DialogPlay({
   const choosing = activeGap !== undefined && !current;
   // всё показано и все пропуски отвечены (последний — может быть только что, ещё до «Дальше»)
   const done = count >= total && (finished || (!!current && s.index === exercises.length - 1));
+  const typoOffer = !!current && canAcceptTypo(dialog, current);
 
   const onProgressRef = useRef(onProgress);
   onProgressRef.current = onProgress;
@@ -60,6 +73,19 @@ export function DialogPlay({
     [item, choosing, answer, dialog],
   );
 
+  const submitTyped = useCallback(
+    (given: string, hinted: boolean) => {
+      if (!item || !choosing) return;
+      answer(gradeTyped(dialog, item, given, hinted));
+    },
+    [item, choosing, answer, dialog],
+  );
+
+  const toggleTypo = useCallback(() => {
+    if (!current || !typoOffer) return;
+    amend(isTypoAccepted(current) ? undoTypo : acceptTypo);
+  }, [current, typoOffer, amend]);
+
   const advance = useCallback(() => {
     if (choosing) return;
     if (done) return onFinish(attempts);
@@ -71,17 +97,23 @@ export function DialogPlay({
     if (count < total) setCount((c) => c + 1);
   }, [choosing, done, current, next, count, total, onFinish, attempts]);
 
-  // Enter / пробел — дальше; 1–3 — вариант
+  // Enter / пробел — дальше; 1–4 — вариант («Выбор»); Z — засчитать опечатку («Ввод»)
   useEffect(() => {
     const since = performance.now();
     const onKey = (e: KeyboardEvent) => {
       if (e.timeStamp < since || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (choosing && item) {
+      if (choosing) {
+        if (typing || !item) return;
         const n = Number(e.key);
         if (n >= 1 && n <= item.options.length) {
           e.preventDefault();
           choose(item.options[n - 1]);
         }
+        return;
+      }
+      if ((e.key === 'z' || e.key === 'Z') && typoOffer) {
+        e.preventDefault();
+        toggleTypo();
         return;
       }
       if (e.key === 'Enter' || e.key === ' ') {
@@ -91,9 +123,9 @@ export function DialogPlay({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [choosing, item, choose, advance]);
+  }, [choosing, typing, item, choose, advance, typoOffer, toggleTypo]);
 
-  // новая реплика или варианты — прокрутить вниз
+  // новая реплика, задание или ответ — прокрутить вниз
   const endRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     endRef.current?.scrollIntoView?.({ block: 'end', behavior: 'smooth' });
@@ -106,15 +138,19 @@ export function DialogPlay({
   };
 
   const correctSoFar = attempts.filter((a) => a.correct).length;
-  const who = item ? dialog.lines[item.lineIdx].who : 'A';
-  const prompt = item && isUserLine(dialog, item.lineIdx) ? 'Что ты ответишь?' : `Что скажет ${dialog.roles[who].name}?`;
+  const gap = item ? dialog.lines[item.lineIdx] : undefined;
   const label = done ? 'Итог →' : 'Дальше →';
+  // задание видно, пока отвечаешь, и в «Вводе» — до перехода дальше (рядом с проверкой)
+  const showTask = !!item && !!gap?.gap && activeGap !== undefined && (choosing || typing);
 
   return (
     <div className="space-y-6">
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm text-slate-500">
           <span className="whitespace-nowrap">
+            <span className="mr-2 rounded-full bg-brand-50 px-2 py-0.5 font-medium text-brand-700">
+              {typing ? 'Ввод' : 'Выбор'}
+            </span>
             Пропуски: {attempts.length} из {exercises.length}
           </span>
           <span className="flex items-center gap-3 sm:gap-4">
@@ -147,9 +183,14 @@ export function DialogPlay({
         openRu={current ? item?.lineIdx : undefined}
       />
 
-      {choosing && item && (
+      {showTask && gap && (
+        <div className="rounded-xl border border-brand-200 bg-brand-50 px-4 py-3">
+          <span className="font-semibold">{dialog.roles[gap.who].name}:</span> {gap.gap!.task}
+        </div>
+      )}
+
+      {choosing && item && !typing && (
         <div className="space-y-2">
-          <p className="font-medium">{prompt}</p>
           {item.options.map((o, i) => (
             <button
               key={o.text}
@@ -163,12 +204,21 @@ export function DialogPlay({
         </div>
       )}
 
+      {typing && item && activeGap !== undefined && (
+        <TypedGap
+          key={item.key}
+          dialog={dialog}
+          ex={item}
+          attempt={current}
+          onSubmit={submitTyped}
+          typoOffer={typoOffer}
+          onToggleTypo={toggleTypo}
+        />
+      )}
+
       {!choosing && (
         <div className="hidden justify-end sm:flex">
-          <button
-            onClick={advance}
-            className="rounded-lg bg-brand-600 px-5 py-2.5 font-semibold text-white hover:bg-brand-700"
-          >
+          <button onClick={advance} className="rounded-lg bg-brand-600 px-5 py-2.5 font-semibold text-white hover:bg-brand-700">
             {label}
           </button>
         </div>

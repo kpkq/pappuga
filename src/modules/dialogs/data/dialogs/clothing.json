@@ -5,58 +5,155 @@
     "title": "Обменять ботинки",
     "setting": "Ты в обувном магазине: вчера купил(а) ботинки, а они жмут. Продавщица — на «Вы».",
     "level": "A2",
-    "roles": { "A": { "name": "Ekspedientka" }, "B": { "name": "Ty", "user": true } },
+    "roles": {
+      "A": {
+        "name": "Ekspedientka"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
     "lines": [
-      { "who": "A", "text": "Dzień dobry, w czym mogę pomóc?", "ru": "Здравствуйте, чем могу помочь?" },
+      {
+        "who": "A",
+        "text": "Dzień dobry, w czym mogę pomóc?",
+        "ru": "Здравствуйте, чем могу помочь?"
+      },
       {
         "who": "B",
         "text": "Czy mogę wymienić te buty? Trochę mnie cisną.",
         "ru": "Можно обменять эти ботинки? Они немного жмут.",
-        "chunks": ["clothes-006"],
+        "chunks": [
+          "clothes-006"
+        ],
         "gap": {
+          "task": "Попроси обменять ботинки и объясни, что они немного жмут.",
           "traps": [
-            { "text": "Czy mogę wymienić tych butów? Trochę mnie cisną.", "kind": "case", "why": "wymienić что — винительный: te buty", "rules": ["direct_object_acc"] },
-            { "text": "Czy mogę kupić te buty? Trochę mnie cisną.", "kind": "pragmatics", "why": "ботинки уже куплены и жмут — их хотят обменять, а не купить" }
+            {
+              "text": "Czy mogę wymienić tych butów? Trochę mnie cisną.",
+              "kind": "case",
+              "why": "wymienić что — винительный: te buty",
+              "rules": [
+                "direct_object_acc"
+              ]
+            },
+            {
+              "text": "Czy mogę kupić te buty? Trochę mnie cisną.",
+              "kind": "pragmatics",
+              "why": "ботинки уже куплены и жмут — их хотят обменять, а не купить"
+            },
+            {
+              "text": "Wymień mi te buty, trochę mnie cisną.",
+              "kind": "register",
+              "why": "повелительное «wymień mi» — на «ты» и грубо; к продавщице — вежливый вопрос"
+            }
           ]
         }
       },
-      { "who": "A", "text": "Oczywiście. Jest paragon?", "ru": "Конечно. Чек есть?" },
-      { "who": "B", "text": "Tak, proszę bardzo.", "ru": "Да, пожалуйста." },
+      {
+        "who": "A",
+        "text": "Oczywiście. Jest paragon?",
+        "ru": "Конечно. Чек есть?"
+      },
+      {
+        "who": "B",
+        "text": "Tak, proszę bardzo.",
+        "ru": "Да, пожалуйста."
+      },
       {
         "who": "A",
         "text": "W takim razie przyniosę o rozmiar większy.",
         "ru": "Тогда я принесу на размер больше.",
-        "chunks": ["clothes-003"],
+        "chunks": [
+          "clothes-003"
+        ],
         "gap": {
+          "task": "Предложи принести размер побольше.",
           "traps": [
-            { "text": "W takim razie przyniosę na rozmiar większy.", "kind": "calque", "why": "«на размер больше» — по-польски o rozmiar większy" },
-            { "text": "W takim razie przyniosę o rozmiar mniejszy.", "kind": "pragmatics", "why": "ботинки жмут — нужен размер больше, а не меньше" }
+            {
+              "text": "W takim razie przyniosę na rozmiar większy.",
+              "kind": "calque",
+              "why": "«на размер больше» — по-польски o rozmiar większy"
+            },
+            {
+              "text": "W takim razie przyniosę o rozmiar mniejszy.",
+              "kind": "pragmatics",
+              "why": "ботинки жмут — нужен размер больше, а не меньше"
+            },
+            {
+              "text": "W takim razie przyniosę o rozmiar większą.",
+              "kind": "agreement",
+              "why": "rozmiar — мужского рода: o rozmiar większy"
+            }
           ]
         }
       },
-      { "who": "B", "text": "Super, dziękuję.", "ru": "Супер, спасибо." },
-      { "who": "A", "text": "Proszę, rozmiar czterdzieści trzy. Jak leżą?", "ru": "Пожалуйста, сорок третий размер. Как сидят?" },
+      {
+        "who": "B",
+        "text": "Super, dziękuję.",
+        "ru": "Супер, спасибо."
+      },
+      {
+        "who": "A",
+        "text": "Proszę, rozmiar czterdzieści trzy. Jak leżą?",
+        "ru": "Пожалуйста, сорок третий размер. Как сидят?"
+      },
       {
         "who": "B",
         "text": "Teraz leżą idealnie.",
         "ru": "Теперь сидят идеально.",
-        "chunks": ["clothes-010"],
+        "chunks": [
+          "clothes-010"
+        ],
         "gap": {
+          "task": "Скажи, что новый размер подошёл отлично.",
           "traps": [
-            { "text": "Teraz siedzą idealnie.", "kind": "calque", "why": "об одежде и обуви по-польски говорят leżą, а siedzieć — «сидеть» о человеке" },
-            { "text": "Teraz leży idealnie.", "kind": "agreement", "why": "buty — множественное число, нужно leżą" }
+            {
+              "text": "Teraz siedzą idealnie.",
+              "kind": "calque",
+              "why": "об одежде и обуви по-польски говорят leżą, а siedzieć — «сидеть» о человеке"
+            },
+            {
+              "text": "Teraz leży idealnie.",
+              "kind": "agreement",
+              "why": "buty — множественное число, нужно leżą"
+            },
+            {
+              "text": "Teraz cisną jeszcze bardziej.",
+              "kind": "pragmatics",
+              "why": "по заданию размер подошёл, а тут «жмут ещё сильнее»"
+            }
           ]
         }
       },
-      { "who": "A", "text": "To świetnie. Zapakować?", "ru": "Отлично. Упаковать?" },
+      {
+        "who": "A",
+        "text": "To świetnie. Zapakować?",
+        "ru": "Отлично. Упаковать?"
+      },
       {
         "who": "B",
         "text": "Nie trzeba, dziękuję.",
         "ru": "Не нужно, спасибо.",
         "gap": {
+          "task": "Вежливо откажись от упаковки.",
           "traps": [
-            { "text": "Nie trzeba, dziękuje.", "kind": "agreement", "why": "dziękuje (без ogonka) — «он благодарит»; «я благодарю» — dziękuję" },
-            { "text": "Nie trzeba, dziękuję ci.", "kind": "register", "why": "к продавщице — на «Вы»: «ci» звучит фамильярно" }
+            {
+              "text": "Nie trzeba, dziękuje.",
+              "kind": "agreement",
+              "why": "dziękuje (без ogonka) — «он благодарит»; «я благодарю» — dziękuję"
+            },
+            {
+              "text": "Nie trzeba, dziękuję ci.",
+              "kind": "register",
+              "why": "к продавщице — на «Вы»: «ci» звучит фамильярно"
+            },
+            {
+              "text": "Tak, poproszę torebkę.",
+              "kind": "pragmatics",
+              "why": "по заданию нужно отказаться, а тут — «да, пакет, пожалуйста»"
+            }
           ]
         }
       }
@@ -69,57 +166,681 @@
     "title": "Что надеть?",
     "setting": "Вы с Касей собираетесь в гости, на улице холодно. Вы на «ты».",
     "level": "A2",
-    "roles": { "A": { "name": "Kasia" }, "B": { "name": "Ty", "user": true } },
+    "roles": {
+      "A": {
+        "name": "Kasia"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
     "lines": [
-      { "who": "A", "text": "Za godzinę wychodzimy, a ty jeszcze w piżamie?", "ru": "Через час выходим, а ты ещё в пижаме?" },
+      {
+        "who": "A",
+        "text": "Za godzinę wychodzimy, a ty jeszcze w piżamie?",
+        "ru": "Через час выходим, а ты ещё в пижаме?"
+      },
       {
         "who": "B",
         "text": "Nie wiem, w co się ubrać.",
         "ru": "Не знаю, что надеть.",
         "gap": {
+          "task": "Признайся, что не знаешь, что надеть.",
           "traps": [
-            { "text": "Nie wiem, co się ubrać.", "kind": "prep", "why": "ubrać się во что — с предлогом: w co się ubrać" },
-            { "text": "Nie wiem, w czym się ubrać.", "kind": "case", "why": "ubrać się w + винительный: w co (а w czym — «в чём ходить»)" }
+            {
+              "text": "Nie wiem, co się ubrać.",
+              "kind": "prep",
+              "why": "ubrać się во что — с предлогом: w co się ubrać"
+            },
+            {
+              "text": "Nie wiem, w czym się ubrać.",
+              "kind": "case",
+              "why": "ubrać się w + винительный: w co (а w czym — «в чём ходить»)"
+            },
+            {
+              "text": "Wiem, w co się ubrać.",
+              "kind": "pragmatics",
+              "why": "по заданию ты не знаешь, что надеть"
+            }
           ]
         }
       },
-      { "who": "A", "text": "Jest zimno, ubierz się ciepło.", "ru": "Холодно, оденься тепло.", "chunks": ["dressing-001"] },
+      {
+        "who": "A",
+        "text": "Jest zimno, ubierz się ciepło.",
+        "ru": "Холодно, оденься тепло.",
+        "chunks": [
+          "dressing-001"
+        ]
+      },
       {
         "who": "B",
         "text": "To założę sweter i kurtkę.",
         "ru": "Тогда надену свитер и куртку.",
-        "chunks": ["dressing-003"],
+        "chunks": [
+          "dressing-003"
+        ],
         "gap": {
+          "task": "Скажи, что тогда наденешь свитер и куртку.",
           "traps": [
-            { "text": "To założę swetra i kurtkę.", "kind": "case", "why": "założyć что — винительный; у sweter он совпадает с именительным: sweter", "rules": ["direct_object_acc"] },
-            { "text": "To zdejmę sweter i kurtkę.", "kind": "pragmatics", "why": "на улице холодно — свитер надевают, а не снимают" }
+            {
+              "text": "To założę swetra i kurtkę.",
+              "kind": "case",
+              "why": "założyć что — винительный; у sweter он совпадает с именительным: sweter",
+              "rules": [
+                "direct_object_acc"
+              ]
+            },
+            {
+              "text": "To zdejmę sweter i kurtkę.",
+              "kind": "pragmatics",
+              "why": "на улице холодно — свитер надевают, а не снимают"
+            },
+            {
+              "text": "To założę się sweter i kurtkę.",
+              "kind": "calque",
+              "why": "założyć się — «поспорить»; надеть что-то — założyć без się"
+            }
           ]
         }
       },
-      { "who": "A", "text": "I zapnij kurtkę, nie jak ostatnio.", "ru": "И застегни куртку, не как в прошлый раз.", "chunks": ["dressing-016"] },
-      { "who": "B", "text": "Dobrze, mamo.", "ru": "Хорошо, мама." },
+      {
+        "who": "A",
+        "text": "I zapnij kurtkę, nie jak ostatnio.",
+        "ru": "И застегни куртку, не как в прошлый раз.",
+        "chunks": [
+          "dressing-016"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Dobrze, mamo.",
+        "ru": "Хорошо, мама."
+      },
       {
         "who": "A",
         "text": "A buty? Chyba nie pójdziesz w trampkach?",
         "ru": "А обувь? Ты же не пойдёшь в кедах?",
-        "chunks": ["dressing-012"],
+        "chunks": [
+          "dressing-012"
+        ],
         "gap": {
+          "task": "Kasia сомневается, что ты пойдёшь в кедах.",
           "traps": [
-            { "text": "A buty? Chyba nie pójdziesz w trampki?", "kind": "case", "why": "«в чём» (одет) — w + местный: w trampkach" },
-            { "text": "A buty? Chyba nie pójdziesz z trampkami?", "kind": "prep", "why": "z trampkami — «с кедами в руках»; одет в них — w trampkach" }
+            {
+              "text": "A buty? Chyba nie pójdziesz w trampki?",
+              "kind": "case",
+              "why": "«в чём» (одет) — w + местный: w trampkach"
+            },
+            {
+              "text": "A buty? Chyba nie pójdziesz z trampkami?",
+              "kind": "prep",
+              "why": "z trampkami — «с кедами в руках»; одет в них — w trampkach"
+            },
+            {
+              "text": "A buty? Chyba nie pójdziesz na trampkach?",
+              "kind": "prep",
+              "why": "одет во что — w: w trampkach"
+            }
           ]
         }
       },
-      { "who": "B", "text": "Spokojnie, włożę zimowe buty.", "ru": "Спокойно, надену зимние ботинки." },
-      { "who": "A", "text": "To pospiesz się, bo się spóźnimy.", "ru": "Тогда поторопись, а то опоздаем." },
+      {
+        "who": "B",
+        "text": "Spokojnie, włożę zimowe buty.",
+        "ru": "Спокойно, надену зимние ботинки."
+      },
+      {
+        "who": "A",
+        "text": "To pospiesz się, bo się spóźnimy.",
+        "ru": "Тогда поторопись, а то опоздаем."
+      },
       {
         "who": "B",
         "text": "Daj mi pięć minut!",
         "ru": "Дай мне пять минут!",
         "gap": {
+          "task": "Попроси дать тебе ещё пять минут.",
           "traps": [
-            { "text": "Daj mi pięć minuty!", "kind": "agreement", "why": "после pięć — родительный множественного: pięć minut" },
-            { "text": "Daj mi spokój!", "kind": "pragmatics", "why": "«Daj mi spokój» — «отстань от меня», грубо и не про время" }
+            {
+              "text": "Daj mi pięć minuty!",
+              "kind": "agreement",
+              "why": "после pięć — родительный множественного: pięć minut"
+            },
+            {
+              "text": "Daj mi spokój!",
+              "kind": "pragmatics",
+              "why": "«Daj mi spokój» — «отстань от меня», грубо и не про время"
+            },
+            {
+              "text": "Daj mi pięciu minut!",
+              "kind": "case",
+              "why": "dać что — винительный: pięć minut"
+            }
+          ]
+        }
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "clothing-03",
+    "theme": "clothing",
+    "title": "Ты — продавец",
+    "setting": "Ты работаешь в магазине одежды, заходит покупатель. Вы на «Вы».",
+    "level": "A2",
+    "roles": {
+      "A": {
+        "name": "Klient"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Dzień dobry, szukam koszuli w kratkę.",
+        "ru": "Здравствуйте, я ищу рубашку в клетку.",
+        "chunks": [
+          "clothes-016"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Dzień dobry. Jaki rozmiar pan nosi?",
+        "ru": "Здравствуйте. Какой у вас размер?",
+        "chunks": [
+          "clothes-004"
+        ],
+        "gap": {
+          "task": "Поздоровайся и спроси покупателя, какой у него размер.",
+          "traps": [
+            {
+              "text": "Dzień dobry. Jaki u pana rozmiar?",
+              "kind": "calque",
+              "why": "«какой у вас размер» — jaki rozmiar pan nosi"
+            },
+            {
+              "text": "Dzień dobry. Jaki rozmiar nosisz?",
+              "kind": "register",
+              "why": "с покупателем — на «Вы»: pan nosi"
+            },
+            {
+              "text": "Dzień dobry. Jaki rozmiar pan niesie?",
+              "kind": "false-friend",
+              "why": "nieść — нести в руках; носить одежду — nosić"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "L. Ale ta jest za ciasna. Macie coś luźniejszego?",
+        "ru": "L. Но эта слишком тесная. У вас есть что-нибудь посвободнее?",
+        "chunks": [
+          "clothes-009"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Tak, ta jest luźniejsza. Pasuje też do tych spodni.",
+        "ru": "Да, вот эта посвободнее. И к этим брюкам подходит.",
+        "chunks": [
+          "clothes-011"
+        ],
+        "gap": {
+          "task": "Скажи, что вот эта посвободнее и к тому же подходит к этим брюкам.",
+          "traps": [
+            {
+              "text": "Tak, ta jest luźniejsza. Pasuje też do tych spodniach.",
+              "kind": "case",
+              "why": "do + Dopełniacz: do tych spodni",
+              "rules": [
+                "prep_gen"
+              ]
+            },
+            {
+              "text": "Tak, ta jest luźniejsza. Pasuje też z tymi spodniami.",
+              "kind": "calque",
+              "why": "«подходит к чему» — pasować do czegoś"
+            },
+            {
+              "text": "Tak, ta jest luźniejszy. Pasuje też do tych spodni.",
+              "kind": "agreement",
+              "why": "koszula — женский род: luźniejsza"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Hm… Chyba jest na mnie za duża.",
+        "ru": "Хм… Кажется, она мне велика.",
+        "chunks": [
+          "clothes-008"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Nie, dobrze na panu leży. Jest panu do twarzy w tym kolorze.",
+        "ru": "Нет, хорошо на вас сидит. И этот цвет вам к лицу.",
+        "chunks": [
+          "clothes-010",
+          "clothes-012"
+        ],
+        "gap": {
+          "task": "Возрази: рубашка хорошо сидит, и этот цвет ему к лицу.",
+          "traps": [
+            {
+              "text": "Nie, dobrze na panu leży. Jest pan do twarzy w tym kolorze.",
+              "kind": "case",
+              "why": "komuś jest do twarzy — Celownik: panu",
+              "rules": [
+                "state_dat"
+              ]
+            },
+            {
+              "text": "Nie, dobrze na panu siedzi. Jest panu do twarzy w tym kolorze.",
+              "kind": "calque",
+              "why": "о посадке одежды — leży, а не siedzi"
+            },
+            {
+              "text": "Nie, dobrze na panu leży. Jest panu do twarzy w tym kolor.",
+              "kind": "case",
+              "why": "w + Miejscownik: w tym kolorze",
+              "rules": [
+                "location_loc"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "A ile kosztuje?",
+        "ru": "А сколько стоит?"
+      },
+      {
+        "who": "B",
+        "text": "Trzysta złotych.",
+        "ru": "Триста злотых."
+      },
+      {
+        "who": "A",
+        "text": "Oj, nie stać mnie. Trudno, poszukam czegoś tańszego.",
+        "ru": "Ой, мне не по карману. Ничего не поделаешь, поищу что-нибудь подешевле.",
+        "chunks": [
+          "clothes-018"
+        ]
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "clothing-04",
+    "theme": "clothing",
+    "title": "Поход в горы",
+    "setting": "Собираетесь с Аней и сыном Стасем в горы. Вы на «ты».",
+    "level": "B1",
+    "roles": {
+      "A": {
+        "name": "Ania"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Jutro idziemy w góry. W czym pójdziesz?",
+        "ru": "Завтра идём в горы. В чём ты пойдёшь?",
+        "chunks": [
+          "dressing-011"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Ubiorę się na cebulkę, bo rano jest zimno.",
+        "ru": "Оденусь слоями, потому что утром холодно.",
+        "chunks": [
+          "dressing-002"
+        ],
+        "gap": {
+          "task": "Скажи, что оденешься слоями, потому что утром холодно.",
+          "traps": [
+            {
+              "text": "Ubiorę się jak kapusta, bo rano jest zimno.",
+              "kind": "calque",
+              "why": "по-польски одеваются «луковкой»: na cebulkę"
+            },
+            {
+              "text": "Założę się na cebulkę, bo rano jest zimno.",
+              "kind": "false-friend",
+              "why": "założyć się — поспорить; одеться — ubrać się"
+            },
+            {
+              "text": "Ubiorę się na cebulkę, bo rano jest zimny.",
+              "kind": "agreement",
+              "why": "безлично «холодно» — наречие zimno"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Dobrze. A ja muszę ubrać Stasia, a on nie znosi czapek.",
+        "ru": "Хорошо. А мне надо одеть Стася, а он терпеть не может шапки.",
+        "chunks": [
+          "dressing-010"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Ja go ubiorę, a ty spakuj kanapki.",
+        "ru": "Я его одену, а ты упакуй бутерброды.",
+        "chunks": [
+          "dressing-010"
+        ],
+        "gap": {
+          "task": "Предложи, что сына оденешь ты, а она пусть упакует бутерброды.",
+          "traps": [
+            {
+              "text": "Ja mu ubiorę, a ty spakuj kanapki.",
+              "kind": "case",
+              "why": "ubrać kogoś — Biernik: go",
+              "rules": [
+                "direct_object_acc"
+              ]
+            },
+            {
+              "text": "Ja go nałożę, a ty spakuj kanapki.",
+              "kind": "calque",
+              "why": "одеть кого-то — ubrać kogoś; nałożyć — надеть вещь, наложить"
+            },
+            {
+              "text": "Ja się ubiorę, a ty spakuj kanapki.",
+              "kind": "pragmatics",
+              "why": "одеть нужно ребёнка, а не себя: ubiorę go"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Uff, jesteśmy w schronisku. Zdejmijcie buty przy wejściu!",
+        "ru": "Уф, мы в приюте. Снимайте обувь у входа!",
+        "chunks": [
+          "dressing-004"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Dobrze. Powieszę kurtkę na wieszaku.",
+        "ru": "Хорошо. Повешу куртку на вешалку.",
+        "chunks": [
+          "dressing-007"
+        ],
+        "gap": {
+          "task": "Согласись и скажи, что повесишь куртку на вешалку.",
+          "traps": [
+            {
+              "text": "Dobrze. Powieszę kurtkę na wieszak.",
+              "kind": "case",
+              "why": "powiesić na czymś — Miejscownik: na wieszaku",
+              "rules": [
+                "location_loc"
+              ]
+            },
+            {
+              "text": "Dobrze. Położę kurtkę na wieszaku.",
+              "kind": "false-friend",
+              "why": "położyć — положить (горизонтально); на вешалку — powiesić"
+            },
+            {
+              "text": "Dobrze. Powieszę kurtka na wieszaku.",
+              "kind": "case",
+              "why": "прямое дополнение — Biernik: kurtkę",
+              "rules": [
+                "direct_object_acc"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Ale gorąco! Staś chce się rozebrać do pasa.",
+        "ru": "Ну и жара! Стась хочет раздеться по пояс.",
+        "chunks": [
+          "dressing-005"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Niech się przebierze w dres, ma suchy w plecaku.",
+        "ru": "Пусть переоденется в спортивный костюм, сухой лежит в рюкзаке.",
+        "chunks": [
+          "dressing-006"
+        ],
+        "gap": {
+          "task": "Предложи: пусть переоденется в спортивный костюм — сухой лежит в рюкзаке.",
+          "traps": [
+            {
+              "text": "Niech się przebierze do dresu, ma suchy w plecaku.",
+              "kind": "prep",
+              "why": "переодеться во что — przebrać się w coś (w + Biernik)"
+            },
+            {
+              "text": "Niech się przebierze w dresie, ma suchy w plecaku.",
+              "kind": "case",
+              "why": "przebrać się w coś — Biernik: w dres"
+            },
+            {
+              "text": "Niech się przebierze w dres, ma suche w plecaku.",
+              "kind": "agreement",
+              "why": "dres — мужской род: suchy"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Dobrze. A potem zawiąż mu buty, bo znowu się potknie.",
+        "ru": "Ладно. А потом завяжи ему шнурки, а то опять споткнётся.",
+        "chunks": [
+          "dressing-017"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Jasne, zawiążę mu je na podwójny supeł.",
+        "ru": "Конечно, завяжу ему на двойной узел.",
+        "chunks": [
+          "dressing-017"
+        ]
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "clothing-05",
+    "theme": "clothing",
+    "title": "Стирка",
+    "setting": "Сосед по квартире Куба затеял стирку. Вы на «ты».",
+    "level": "B1",
+    "roles": {
+      "A": {
+        "name": "Kuba"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Wstawiłem pranie. Twój sweter też tam wrzuciłem.",
+        "ru": "Я поставил стирку. Твой свитер тоже туда закинул.",
+        "chunks": [
+          "dressing-013"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "O nie! Wywróciłeś go na lewą stronę?",
+        "ru": "О нет! Ты вывернул его наизнанку?",
+        "chunks": [
+          "dressing-018"
+        ],
+        "gap": {
+          "task": "Встревожься и спроси, вывернул ли он свитер наизнанку.",
+          "traps": [
+            {
+              "text": "O nie! Wywróciłeś go na prawą stronę?",
+              "kind": "pragmatics",
+              "why": "наизнанку — na lewą stronę"
+            },
+            {
+              "text": "O nie! Wywróciłeś go na lewej stronie?",
+              "kind": "case",
+              "why": "куда? — na + Biernik: na lewą stronę",
+              "rules": [
+                "motion_acc"
+              ]
+            },
+            {
+              "text": "O nie! Wywróciłaś go na lewą stronę?",
+              "kind": "agreement",
+              "why": "Куба — мужчина: wywróciłeś"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Nie… I chyba skurczył się w praniu.",
+        "ru": "Нет… И, кажется, он сел при стирке.",
+        "chunks": [
+          "dressing-020"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Trudno. A plamę z wina da się wywabić?",
+        "ru": "Ну что ж. А пятно от вина можно вывести?",
+        "chunks": [
+          "dressing-019"
+        ],
+        "gap": {
+          "task": "Смирись и спроси, можно ли вывести пятно от вина.",
+          "traps": [
+            {
+              "text": "Trudno. A plamę od wina da się wywabić?",
+              "kind": "prep",
+              "why": "пятно от чего — plama z czegoś (или po czymś)"
+            },
+            {
+              "text": "Trudno. A plamę z wina da się wyprowadzić?",
+              "kind": "calque",
+              "why": "вывести пятно — wywabić plamę; wyprowadzić — вывести (кого-то наружу)"
+            },
+            {
+              "text": "Trudno. A plama z wina da się wywabić?",
+              "kind": "case",
+              "why": "прямое дополнение — Biernik: plamę",
+              "rules": [
+                "direct_object_acc"
+              ]
+            }
+          ],
+          "accept": [
+            "Trudno. A plamę po winie da się wywabić?"
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Spróbuję. A ty rozwieś pranie, a potem złóż ubrania.",
+        "ru": "Попробую. А ты развесь бельё, а потом сложи одежду.",
+        "chunks": [
+          "dressing-014",
+          "dressing-008"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Dobrze, złożę je i schowam do szafy.",
+        "ru": "Хорошо, сложу её и уберу в шкаф.",
+        "chunks": [
+          "dressing-008",
+          "dressing-009"
+        ],
+        "gap": {
+          "task": "Согласись: сложишь одежду и уберёшь в шкаф.",
+          "traps": [
+            {
+              "text": "Dobrze, złożę je i schowam w szafę.",
+              "kind": "prep",
+              "why": "убрать куда — schować do + Dopełniacz: do szafy",
+              "rules": [
+                "prep_gen"
+              ]
+            },
+            {
+              "text": "Dobrze, złożę ich i schowam do szafy.",
+              "kind": "agreement",
+              "why": "ubrania — не мужско-личный род: je, а не ich"
+            },
+            {
+              "text": "Dobrze, będę składać je i chować do szafy.",
+              "kind": "aspect",
+              "why": "обещание с результатом — złożę, schowam"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Dzięki. Jutro mam rozmowę, muszę wyprasować koszulę.",
+        "ru": "Спасибо. Завтра у меня собеседование, надо погладить рубашку.",
+        "chunks": [
+          "dressing-015"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Wyprasuję ci ją, jeśli chcesz.",
+        "ru": "Поглажу её тебе, если хочешь.",
+        "chunks": [
+          "dressing-015"
+        ],
+        "gap": {
+          "task": "Предложи погладить ему рубашку.",
+          "traps": [
+            {
+              "text": "Wyprasuję tobie ją, jeśli chcesz.",
+              "kind": "case",
+              "why": "без логического ударения — краткая форма: ci",
+              "rules": [
+                "pron_short_long"
+              ]
+            },
+            {
+              "text": "Wygładzę ci ją, jeśli chcesz.",
+              "kind": "false-friend",
+              "why": "погладить утюгом — wyprasować; wygładzić — разгладить"
+            },
+            {
+              "text": "Wyprasuję ci go, jeśli chcesz.",
+              "kind": "agreement",
+              "why": "koszula — женский род: ją"
+            }
           ]
         }
       }

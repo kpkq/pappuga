@@ -15,7 +15,7 @@ import type { Chunk, Topic, TopicGroup } from '../src/modules/chunks/types';
 import { chunksReport, validateChunks, validateTopics } from '../src/modules/chunks/validate';
 import { mainThemes } from '../src/modules/dialogs/themes';
 import type { Dialog } from '../src/modules/dialogs/types';
-import { dialogsReport, validateDialogs } from '../src/modules/dialogs/validate';
+import { chunksWithoutDialog, dialogsReport, validateDialogs } from '../src/modules/dialogs/validate';
 
 const dataDir = join(import.meta.dirname, '..', 'src', 'modules', 'cases', 'data');
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
@@ -65,6 +65,13 @@ console.log(
 );
 console.log(chunksReport(chunks, topics));
 console.log(dialogsReport(dialogs, themes));
+const orphans = chunksWithoutDialog(dialogs, chunks.map((c) => c.id));
+console.log(`  чанков в диалогах: ${chunks.length - orphans.length} из ${chunks.length}`);
+if (orphans.length) {
+  const byId = new Map(chunks.map((c) => [c.id, c]));
+  console.log(`  ⚠ чанков без диалога: ${orphans.length}`);
+  for (const id of orphans) console.log(`    - ${id}: ${byId.get(id)!.pl}`);
+}
 if (warnings.length) console.log(`\nПредупреждений: ${warnings.length} (непроверенные предложения, чанки и диалоги)`);
 
 if (errors.length) {

@@ -14,7 +14,7 @@ const gap = (text: string, ...traps: string[]): DialogLine => ({
   who: 'B',
   text,
   ru: 'перевод',
-  gap: { traps: traps.map((t) => ({ text: t, kind: 'case', why: 'потому что' })) },
+  gap: { task: 'задание', traps: traps.map((t) => ({ text: t, kind: 'case', why: 'потому что' })) },
 });
 const line = (who: 'A' | 'B', text: string): DialogLine => ({ who, text, ru: 'перевод' });
 
@@ -26,11 +26,11 @@ const good = (): Dialog => ({
   roles: { A: { name: 'Ekspedientka' }, B: { name: 'Ty', user: true } },
   lines: [
     line('A', 'Dzień dobry, w czym mogę pomóc?'),
-    gap('Szukam kurtki.', 'Szukam kurtkę.', 'Szukam kurtka.'),
+    gap('Szukam kurtki.', 'Szukam kurtkę.', 'Szukam kurtka.', 'Szukam kurtce.'),
     line('A', 'Jaki rozmiar?'),
-    gap('Emkę.', 'Emka.', 'Emce.'),
+    gap('Emkę.', 'Emka.', 'Emce.', 'Emką.'),
     line('A', 'Proszę bardzo.'),
-    gap('Dziękuję.', 'Dziękuje.', 'Dzięki ci.'),
+    gap('Dziękuję.', 'Dziękuje.', 'Dzięki ci.', 'Proszę.'),
   ],
   verified: true,
 });
@@ -55,19 +55,28 @@ describe('validateDialogs', () => {
   it('checks gap count and position', () => {
     const d = good();
     expect(errorsOf({ ...d, lines: d.lines.slice(0, 4).concat(line('A', 'a'), line('B', 'b')) }).join()).toMatch(/пропусков 2/);
-    const first = { ...d, lines: [gap('Dzień dobry.', 'a', 'b'), ...d.lines.slice(1)] };
+    const first = { ...d, lines: [gap('Dzień dobry.', 'a', 'b', 'c'), ...d.lines.slice(1)] };
     expect(errorsOf(first).join()).toMatch(/первая реплика/);
   });
   it('checks traps: count, duplicates, kind, rules', () => {
     const d = good();
     const withGap = (g: DialogLine) => ({ ...d, lines: [d.lines[0], g, ...d.lines.slice(2)] });
-    expect(errorsOf(withGap(gap('Szukam kurtki.', 'Szukam kurtkę.'))).join()).toMatch(/ровно 2/);
-    expect(errorsOf(withGap(gap('Szukam kurtki.', 'szukam kurtki!', 'Szukam kurtka.'))).join()).toMatch(/совпадает/);
-    const bad = gap('Szukam kurtki.', 'Szukam kurtkę.', 'Szukam kurtka.');
+    expect(errorsOf(withGap(gap('Szukam kurtki.', 'Szukam kurtkę.', 'Szukam kurtka.'))).join()).toMatch(/ровно 3/);
+    expect(errorsOf(withGap(gap('Szukam kurtki.', 'szukam kurtki!', 'Szukam kurtka.', 'Szukam kurtce.'))).join()).toMatch(/совпадает/);
+    const bad = gap('Szukam kurtki.', 'Szukam kurtkę.', 'Szukam kurtka.', 'Szukam kurtce.');
     bad.gap!.traps[0] = { ...bad.gap!.traps[0], kind: 'nope' as never, rules: ['no_such_rule'] };
     const msg = errorsOf(withGap(bad)).join();
     expect(msg).toMatch(/kind/);
     expect(msg).toMatch(/no_such_rule/);
+  });
+  it('needs a task and checks accept against traps', () => {
+    const d = good();
+    const g = gap('Szukam kurtki.', 'Szukam kurtkę.', 'Szukam kurtka.', 'Szukam kurtce.');
+    g.gap!.task = '';
+    expect(errorsOf({ ...d, lines: [d.lines[0], g, ...d.lines.slice(2)] }).join()).toMatch(/task/);
+    const a = gap('Szukam kurtki.', 'Szukam kurtkę.', 'Szukam kurtka.', 'Szukam kurtce.');
+    a.gap!.accept = ['Szukam kurtkę.'];
+    expect(errorsOf({ ...d, lines: [d.lines[0], a, ...d.lines.slice(2)] }).join()).toMatch(/accept/);
   });
   it('checks chunk links', () => {
     const d = good();

@@ -1,0 +1,602 @@
+[
+  {
+    "id": "government-01",
+    "theme": "government",
+    "title": "Звонок маме",
+    "setting": "Ты недавно переехал(а) в Краков, звонит мама. Вы на «ты».",
+    "level": "A2",
+    "roles": {
+      "A": {
+        "name": "Mama"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Cześć, kochanie! Martwię się o ciebie, dawno cię nie słyszałam.",
+        "ru": "Привет, родной! Я за тебя волнуюсь, давно тебя не слышала.",
+        "chunks": [
+          "verbs-007"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Nie martw się, mamo. Wszystko w porządku, tylko tęsknię za tobą.",
+        "ru": "Не волнуйся, мама. Всё в порядке, просто скучаю по тебе.",
+        "chunks": [
+          "verbs-011"
+        ],
+        "gap": {
+          "task": "Успокой маму и скажи, что всё в порядке, просто скучаешь по ней.",
+          "traps": [
+            {
+              "text": "Nie martw się, mama. Wszystko w porządku, tylko tęsknię za tobą.",
+              "kind": "case",
+              "why": "обращение — Wołacz: mamo",
+              "rules": [
+                "vocative"
+              ]
+            },
+            {
+              "text": "Nie martw się, mamo. Wszystko w porządku, tylko tęsknię po tobie.",
+              "kind": "calque",
+              "why": "«скучать по кому» — tęsknić za kimś"
+            },
+            {
+              "text": "Nie martw się, mamo. Wszystko w porządku, tylko nudzę się za tobą.",
+              "kind": "false-friend",
+              "why": "nudzić się — «скучать от безделья»; по человеку — tęsknić"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Ja też. Przyzwyczajasz się już do klimatu?",
+        "ru": "Я тоже. Привыкаешь уже к климату?",
+        "chunks": [
+          "verbs-015"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Powoli tak. A w Krakowie można się zakochać!",
+        "ru": "Потихоньку да. А в Краков можно просто влюбиться!",
+        "chunks": [
+          "verbs-016"
+        ],
+        "gap": {
+          "task": "Скажи, что потихоньку привыкаешь, а в Краков можно просто влюбиться.",
+          "traps": [
+            {
+              "text": "Powoli tak. A w Kraków można się zakochać!",
+              "kind": "case",
+              "why": "zakochać się w kimś / w czymś — Miejscownik: w Krakowie"
+            },
+            {
+              "text": "Powoli tak. A do Krakowa można się zakochać!",
+              "kind": "prep",
+              "why": "влюбиться в — zakochać się w + Miejscownik"
+            },
+            {
+              "text": "Powoli tak. A w Krakowie można się zakochiwać!",
+              "kind": "aspect",
+              "why": "разовое «влюбиться» — совершенный вид: zakochać się"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Cieszę się. Tylko dbaj o zdrowie i jedz porządnie!",
+        "ru": "Я рада. Только береги здоровье и нормально ешь!",
+        "chunks": [
+          "verbs-019"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Dbam, dbam. Chodzę na basen i codziennie uczę się polskiego.",
+        "ru": "Берегу, берегу. Хожу в бассейн и каждый день учу польский.",
+        "chunks": [
+          "verbs-019",
+          "verbs-003"
+        ],
+        "gap": {
+          "task": "Заверь маму, что заботишься о здоровье: ходишь в бассейн и каждый день учишь польский.",
+          "traps": [
+            {
+              "text": "Dbam, dbam. Chodzę na basen i codziennie uczę się polski.",
+              "kind": "case",
+              "why": "uczyć się czegoś — Dopełniacz: polskiego",
+              "rules": [
+                "verb_gen"
+              ]
+            },
+            {
+              "text": "Dbam, dbam. Chodzę na basenie i codziennie uczę się polskiego.",
+              "kind": "case",
+              "why": "куда? — na + Biernik: na basen",
+              "rules": [
+                "motion_acc"
+              ]
+            },
+            {
+              "text": "Dbam, dbam. Chodzę na basen i codziennie uczę polskiego.",
+              "kind": "calque",
+              "why": "учить самому — uczyć się; uczyć — учить кого-то"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Brawo. Pamiętaj, żeby podziękować sąsiadce za pomoc przy przeprowadzce.",
+        "ru": "Молодец. Не забудь поблагодарить соседку за помощь с переездом."
+      },
+      {
+        "who": "B",
+        "text": "Jasne. Muszę kończyć, zadzwonię do ciebie w niedzielę.",
+        "ru": "Конечно. Мне пора, позвоню тебе в воскресенье.",
+        "chunks": [
+          "verbs-009"
+        ],
+        "gap": {
+          "task": "Скажи, что тебе пора, и пообещай позвонить маме в воскресенье.",
+          "traps": [
+            {
+              "text": "Jasne. Muszę kończyć, zadzwonię ci w niedzielę.",
+              "kind": "prep",
+              "why": "звонить кому — dzwonić do kogoś (а не Celownik)",
+              "rules": [
+                "prep_gen"
+              ]
+            },
+            {
+              "text": "Jasne. Muszę kończyć, zadzwonię do ciebie w niedzieli.",
+              "kind": "case",
+              "why": "w + день недели — Biernik: w niedzielę",
+              "rules": [
+                "time_w_acc"
+              ]
+            },
+            {
+              "text": "Jasne. Muszę kończyć, będę dzwonić do ciebie w niedzielę.",
+              "kind": "aspect",
+              "why": "один звонок — zadzwonię; będę dzwonić — «буду звонить» (процесс, регулярно)"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Dobrze. I dziękuję ci za pomoc z moim komputerem!",
+        "ru": "Хорошо. И спасибо тебе за помощь с моим компьютером!",
+        "chunks": [
+          "verbs-001"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Nie ma za co, mamo. Pa!",
+        "ru": "Не за что, мама. Пока!"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "government-02",
+    "theme": "government",
+    "title": "Перед экзаменом",
+    "setting": "Одногруппник Куба спрашивает про подготовку. Вы на «ты».",
+    "level": "A2",
+    "roles": {
+      "A": {
+        "name": "Kuba"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Hej, przygotowujesz się do egzaminu?",
+        "ru": "Привет, готовишься к экзамену?",
+        "chunks": [
+          "verbs-018"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Tak, ale potrzebuję pomocy z gramatyką.",
+        "ru": "Да, но мне нужна помощь с грамматикой.",
+        "chunks": [
+          "verbs-005"
+        ],
+        "gap": {
+          "task": "Скажи, что да, но тебе нужна помощь с грамматикой.",
+          "traps": [
+            {
+              "text": "Tak, ale potrzebuję pomoc z gramatyką.",
+              "kind": "case",
+              "why": "potrzebować czegoś — Dopełniacz: pomocy",
+              "rules": [
+                "verb_gen"
+              ]
+            },
+            {
+              "text": "Tak, ale mi trzeba pomoc z gramatyką.",
+              "kind": "calque",
+              "why": "«мне нужна помощь» — potrzebuję pomocy"
+            },
+            {
+              "text": "Tak, ale potrzebuję pomocy z gramatyki.",
+              "kind": "case",
+              "why": "z (с чем) — Narzędnik: z gramatyką",
+              "rules": [
+                "prep_z_instr"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Mogę ci pomóc. A słuchasz muzyki, kiedy się uczysz?",
+        "ru": "Могу помочь. А ты слушаешь музыку, когда учишься?",
+        "chunks": [
+          "verbs-002"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Tak, słucham muzyki, ale bez słów.",
+        "ru": "Да, слушаю музыку, но без слов.",
+        "chunks": [
+          "verbs-002"
+        ],
+        "gap": {
+          "task": "Скажи, что да, слушаешь музыку, но без слов.",
+          "traps": [
+            {
+              "text": "Tak, słucham muzykę, ale bez słów.",
+              "kind": "case",
+              "why": "słuchać czegoś — Dopełniacz: muzyki",
+              "rules": [
+                "verb_gen"
+              ]
+            },
+            {
+              "text": "Tak, słyszę muzykę, ale bez słów.",
+              "kind": "false-friend",
+              "why": "słyszeć — слышать (воспринимать звук); слушать — słuchać"
+            },
+            {
+              "text": "Tak, słucham muzyki, ale bez słowach.",
+              "kind": "case",
+              "why": "bez + Dopełniacz: bez słów",
+              "rules": [
+                "prep_gen"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Ja przy nauce w ogóle nie używam telefonu. A kiedy masz egzamin?",
+        "ru": "А я во время учёбы вообще не пользуюсь телефоном. А когда у тебя экзамен?",
+        "chunks": [
+          "verbs-004"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "W piątek. Denerwuję się przed egzaminem, bo bardzo mi na tym zależy.",
+        "ru": "В пятницу. Нервничаю перед экзаменом, потому что для меня это очень важно.",
+        "chunks": [
+          "moods-001",
+          "verbs-012"
+        ],
+        "gap": {
+          "task": "Скажи, что экзамен в пятницу; ты нервничаешь, потому что для тебя это очень важно.",
+          "traps": [
+            {
+              "text": "W piątek. Denerwuję się przed egzaminem, bo bardzo mnie na tym zależy.",
+              "kind": "case",
+              "why": "zależy komuś — Celownik: mi",
+              "rules": [
+                "verb_dat"
+              ]
+            },
+            {
+              "text": "W piątek. Denerwuję się przed egzaminem, bo bardzo mi o to zależy.",
+              "kind": "prep",
+              "why": "zależy mi na czymś — na + Miejscownik: na tym"
+            },
+            {
+              "text": "W piątek. Denerwuję się przed egzamin, bo bardzo mi na tym zależy.",
+              "kind": "case",
+              "why": "przed — Narzędnik: przed egzaminem",
+              "rules": [
+                "prep_place_instr"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Spokojnie. A gdzie jest ten egzamin?",
+        "ru": "Спокойно. А где этот экзамен?"
+      },
+      {
+        "who": "B",
+        "text": "W nowym budynku. Nie wiem, jak tam dojść, muszę zapytać o drogę.",
+        "ru": "В новом корпусе. Не знаю, как туда дойти, придётся спросить дорогу.",
+        "chunks": [
+          "verbs-008"
+        ],
+        "gap": {
+          "task": "Скажи, что экзамен в новом корпусе; ты не знаешь, как туда дойти, придётся спросить дорогу.",
+          "traps": [
+            {
+              "text": "W nowym budynku. Nie wiem, jak tam dojść, muszę zapytać drogę.",
+              "kind": "prep",
+              "why": "«спросить дорогу» — zapytać o drogę (o + Biernik)",
+              "rules": [
+                "prep_acc"
+              ]
+            },
+            {
+              "text": "W nowym budynku. Nie wiem, jak tam dojść, muszę poprosić o drogę.",
+              "kind": "false-friend",
+              "why": "poprosić — попросить; спросить — zapytać"
+            },
+            {
+              "text": "W nowym budynkiem. Nie wiem, jak tam dojść, muszę zapytać o drogę.",
+              "kind": "case",
+              "why": "где? — Miejscownik: w nowym budynku",
+              "rules": [
+                "location_loc"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Pojedziemy razem. Będę o ósmej czekać na przystanku na autobus.",
+        "ru": "Поедем вместе. В восемь буду ждать автобус на остановке.",
+        "chunks": [
+          "verbs-006"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Super, liczę na ciebie!",
+        "ru": "Супер, я на тебя рассчитываю!",
+        "chunks": [
+          "verbs-017"
+        ]
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "government-03",
+    "theme": "government",
+    "title": "Повышение подруги",
+    "setting": "Подруга Магда делится новостью. Вы на «ты».",
+    "level": "B1",
+    "roles": {
+      "A": {
+        "name": "Magda"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Mam nowinę: dostałam awans! Jestem teraz kierowniczką szkoły językowej.",
+        "ru": "У меня новость: меня повысили! Теперь я заведую языковой школой."
+      },
+      {
+        "who": "B",
+        "text": "Gratuluję ci awansu! Trochę ci zazdroszczę.",
+        "ru": "Поздравляю с повышением! Немного тебе завидую.",
+        "chunks": [
+          "verbs-014",
+          "verbcase-004"
+        ],
+        "gap": {
+          "task": "Поздравь её с повышением и признайся, что немного ей завидуешь.",
+          "traps": [
+            {
+              "text": "Gratuluję ci z awansem! Trochę ci zazdroszczę.",
+              "kind": "calque",
+              "why": "«поздравляю с чем» — gratulować komuś czegoś (Dopełniacz), без «z»",
+              "rules": [
+                "verb_gen"
+              ]
+            },
+            {
+              "text": "Gratuluję ci awansu! Trochę cię zazdroszczę.",
+              "kind": "case",
+              "why": "zazdrościć komuś — Celownik: ci",
+              "rules": [
+                "verb_dat"
+              ]
+            },
+            {
+              "text": "Gratuluję pani awansu! Trochę pani zazdroszczę.",
+              "kind": "register",
+              "why": "это подруга, вы на «ты»"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Dzięki! Spróbuj tego ciasta, sama upiekłam z tej okazji.",
+        "ru": "Спасибо! Попробуй этот пирог, сама испекла по такому случаю.",
+        "chunks": [
+          "verbcase-001"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Pyszne! A kto będzie uczył dzieci angielskiego zamiast ciebie?",
+        "ru": "Вкусно! А кто будет учить детей английскому вместо тебя?",
+        "chunks": [
+          "verbcase-003"
+        ],
+        "gap": {
+          "task": "Похвали пирог и спроси, кто теперь будет учить детей английскому вместо неё.",
+          "traps": [
+            {
+              "text": "Pyszne! A kto będzie uczył dzieciom angielskiego zamiast ciebie?",
+              "kind": "case",
+              "why": "uczyć kogoś — кого: Biernik (dzieci), не Celownik",
+              "rules": [
+                "direct_object_acc"
+              ]
+            },
+            {
+              "text": "Pyszne! A kto będzie uczył dzieci angielski zamiast ciebie?",
+              "kind": "case",
+              "why": "uczyć czego — Dopełniacz: angielskiego",
+              "rules": [
+                "verb_gen"
+              ]
+            },
+            {
+              "text": "Pyszne! A kto będzie uczył dzieci angielskiego zamiast tobie?",
+              "kind": "case",
+              "why": "zamiast + Dopełniacz: zamiast ciebie",
+              "rules": [
+                "prep_gen"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Nowa nauczycielka. Przyjrzę się sprawie, bo ona nie przestrzega przepisów — ciągle się spóźnia.",
+        "ru": "Новая учительница. Я присмотрюсь к этому делу: она не соблюдает правила — вечно опаздывает.",
+        "chunks": [
+          "verbs-013",
+          "verbcase-005"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "No i musisz bronić swojego zdania na zebraniach.",
+        "ru": "И тебе придётся отстаивать своё мнение на собраниях.",
+        "chunks": [
+          "verbcase-006"
+        ],
+        "gap": {
+          "task": "Скажи, что ей придётся отстаивать своё мнение на собраниях.",
+          "traps": [
+            {
+              "text": "No i musisz bronić swoje zdanie na zebraniach.",
+              "kind": "case",
+              "why": "bronić czegoś — Dopełniacz: swojego zdania",
+              "rules": [
+                "verb_gen"
+              ]
+            },
+            {
+              "text": "No i musisz bronić twojego zdania na zebraniach.",
+              "kind": "agreement",
+              "why": "своё (того же лица, что подлежащее) — swojego, не twojego"
+            },
+            {
+              "text": "No i musisz bronić swojego zdania w zebraniach.",
+              "kind": "prep",
+              "why": "на собрании — na zebraniu (Miejscownik)",
+              "rules": [
+                "location_loc"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Wiem. Tylko kto będzie pilnował Zosi po szkole?",
+        "ru": "Знаю. Только кто будет присматривать за Зосей после школы?",
+        "chunks": [
+          "verbcase-002"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Mogę pilnować Zosi we wtorki.",
+        "ru": "Я могу присматривать за Зосей по вторникам.",
+        "chunks": [
+          "verbcase-002"
+        ],
+        "gap": {
+          "task": "Предложи присматривать за Зосей по вторникам.",
+          "traps": [
+            {
+              "text": "Mogę pilnować Zosię we wtorki.",
+              "kind": "case",
+              "why": "pilnować kogoś — Dopełniacz: Zosi",
+              "rules": [
+                "verb_gen"
+              ]
+            },
+            {
+              "text": "Mogę pilnować za Zosią we wtorki.",
+              "kind": "calque",
+              "why": "«присматривать за кем» — pilnować kogoś, без «za»"
+            },
+            {
+              "text": "Muszę pilnować Zosi we wtorki.",
+              "kind": "pragmatics",
+              "why": "ты предлагаешь помощь — «могу», а не «должен/должна»"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Naprawdę? Moja mama opiekuje się babcią i nie ma czasu.",
+        "ru": "Правда? Моя мама ухаживает за бабушкой, и у неё нет времени.",
+        "chunks": [
+          "verbcase-008"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Jasne. Zosia słucha się rodziców, to i mnie posłucha.",
+        "ru": "Конечно. Зося слушается родителей — значит, и меня послушает.",
+        "chunks": [
+          "verbcase-007"
+        ]
+      },
+      {
+        "who": "A",
+        "text": "Dzięki! Teraz tylko przeżyć pierwszy tydzień. Nienawidzę poniedziałków!",
+        "ru": "Спасибо! Теперь бы только пережить первую неделю. Ненавижу понедельники!",
+        "chunks": [
+          "verbcase-009"
+        ]
+      }
+    ],
+    "verified": false
+  }
+]

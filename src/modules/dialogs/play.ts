@@ -1,11 +1,22 @@
-// Прохождение диалога (SPEC §13.3–13.4): варианты на пропусках, оценка, теги, статусы.
+// Прохождение диалога (SPEC §13.3–13.4): варианты на пропусках, ввод, оценка, теги, статусы.
 import type { AttemptDraft } from '../../core/session/useSession';
 import type { Attempt } from '../../core/types';
 import { shuffle, type Rng } from '../../core/random';
+import { levenshtein } from '../../ui/diff';
+import { checkTyped, normalize } from '../chunks/check';
 import type { Dialog, Speaker, TrapKind } from './types';
 
 export const MODULE = 'dialogs';
-export const MODE = 'choose-line';
+/** «Выбор» — 4 варианта; «Ввод» — реплику пишешь сам (SPEC §13) */
+export type DialogMode = 'choose-line' | 'type-line';
+export const DIALOG_MODES: { id: DialogMode; title: string; hint: string }[] = [
+  { id: 'choose-line', title: 'Выбор', hint: 'из 4 вариантов' },
+  { id: 'type-line', title: 'Ввод', hint: 'пишешь сам' },
+];
+
+export const HINTED = 'hinted';
+/** Ответ с опечаткой в один символ, засчитанный пользователем: остаётся неверным, но ошибкой не считается */
+export const TYPO_ACCEPTED = 'typo-accepted';
 
 export interface GapOption {
   text: string;
@@ -15,10 +26,11 @@ export interface GapOption {
   rules?: string[];
 }
 
-/** Задание = один пропуск диалога. Варианты перемешаны при сборке. */
+/** Задание = один пропуск диалога. Варианты перемешаны при сборке (нужны только в «Выборе»). */
 export interface GapExercise {
   key: string;
   dialogId: string;
+  mode: DialogMode;
   /** Индекс реплики в dialog.lines */
   lineIdx: number;
   options: GapOption[];
@@ -30,7 +42,13 @@ export const isUserLine = (d: Dialog, lineIdx: number) => d.lines[lineIdx]?.who 
 /** Индексы реплик-пропусков по порядку. */
 export const gapLines = (d: Dialog): number[] => d.lines.flatMap((l, i) => (l.gap ? [i] : []));
 
-export function buildGapExercises(d: Dialog, rng: Rng = Math.random): GapExercise[] {
+/** Верные реплики пропуска: основная и accept. */
+export const acceptedOf = (d: Dialog, lineIdx: number): string[] => {
+  const l = d.lines[lineIdx];
+  return [l.text, ...(l.gap?.accept ?? [])];
+};
+
+export function buildGapExercises(d: Dialog, mode: DialogMode = 'choose-line', rng: Rng = Math.random): GapExercise[] {
   const run = Date.now().toString(36);
   return gapLines(d).map((i) => {
     const line = d.lines[i];
@@ -38,36 +56,86 @@ export function buildGapExercises(d: Dialog, rng: Rng = Math.random): GapExercis
       { text: line.text, correct: true },
       ...line.gap!.traps.map((t) => ({ text: t.text, correct: false, kind: t.kind, why: t.why, rules: t.rules })),
     ];
-    return { key: `${d.id}#${i}#${run}`, dialogId: d.id, lineIdx: i, options: shuffle(options, rng) };
+    return { key: `${d.id}#${i}#${mode}#${run}`, dialogId: d.id, mode, lineIdx: i, options: shuffle(options, rng) };
   });
 }
 
-/** Теги попытки (SPEC §13.4). trap:* и rel-rule:* — только у неверного ответа. */
-export function gapTags(d: Dialog, lineIdx: number, chosen: GapOption): string[] {
-  return [
-    `module:${MODULE}`,
-    `mode:${MODE}`,
-    `dialog:${d.id}`,
-    `theme:${d.theme}`,
-    `level:${d.level}`,
-    `gap-who:${isUserLine(d, lineIdx) ? 'user' : 'partner'}`,
-    ...(chosen.correct ? [] : [`trap:${chosen.kind}`, ...(chosen.rules ?? []).map((r) => `rel-rule:${r}`)]),
-  ];
+const baseTags = (d: Dialog, lineIdx: number, mode: DialogMode) => [
+  `module:${MODULE}`,
+  `mode:${mode}`,
+  `dialog:${d.id}`,
+  `theme:${d.theme}`,
+  `level:${d.level}`,
+  `gap-who:${isUserLine(d, lineIdx) ? 'user' : 'partner'}`,
+];
+
+const trapTags = (o: GapOption) => [`trap:${o.kind}`, ...(o.rules ?? []).map((r) => `rel-rule:${r}`)];
+
+/** Теги попытки «Выбора» (SPEC §13.4). trap:* и rel-rule:* — только у неверного ответа. */
+export function gapTags(d: Dialog, lineIdx: number, chosen: GapOption, mode: DialogMode = 'choose-line'): string[] {
+  return [...baseTags(d, lineIdx, mode), ...(chosen.correct ? [] : trapTags(chosen))];
 }
 
+/** Ответ в «Выборе». */
 export function gradeGap(d: Dialog, ex: GapExercise, chosen: GapOption): AttemptDraft {
   return {
     module: MODULE,
-    mode: MODE,
+    mode: 'choose-line',
     itemId: d.id,
     slot: ex.lineIdx,
     correct: chosen.correct,
     expected: d.lines[ex.lineIdx].text,
     given: chosen.text,
     ...(chosen.correct ? {} : { givenCategory: chosen.kind }),
-    tags: gapTags(d, ex.lineIdx, chosen),
+    tags: gapTags(d, ex.lineIdx, chosen, 'choose-line'),
   };
 }
+
+/** Ловушка пропуска, с которой совпал ввод (после нормализации). */
+export function trapOf(d: Dialog, lineIdx: number, given: string): GapOption | undefined {
+  const g = normalize(given);
+  const t = d.lines[lineIdx]?.gap?.traps.find((x) => normalize(x.text) === g);
+  return t && { text: t.text, correct: false, kind: t.kind, why: t.why, rules: t.rules };
+}
+
+/** Ответ в «Вводе»: проверка как у чанков; совпал с ловушкой — её тип, иначе тип ошибки ввода. */
+export function gradeTyped(d: Dialog, ex: GapExercise, given: string, hinted = false): AttemptDraft {
+  const res = checkTyped(acceptedOf(d, ex.lineIdx), given);
+  const trap = res.correct ? undefined : trapOf(d, ex.lineIdx, given);
+  const errorKind = res.correct || trap ? undefined : res.errorKind;
+  return {
+    module: MODULE,
+    mode: 'type-line',
+    itemId: d.id,
+    slot: ex.lineIdx,
+    correct: res.correct,
+    expected: res.expected,
+    given: given.trim(),
+    ...(trap ? { givenCategory: trap.kind } : errorKind ? { givenCategory: errorKind } : {}),
+    ...(res.diacriticOnly ? { diacriticOnly: true } : {}),
+    tags: [
+      ...baseTags(d, ex.lineIdx, 'type-line'),
+      ...(trap ? trapTags(trap) : []),
+      ...(errorKind ? [`error-kind:${errorKind}`] : []),
+      ...(hinted ? [HINTED] : []),
+    ],
+  };
+}
+
+/** Можно ли «Засчитать опечатку»: неверный ввод отличается от ближайшего верного ровно на один символ. */
+export function canAcceptTypo(d: Dialog, a: Attempt): boolean {
+  if (a.correct || a.mode !== 'type-line' || a.slot === undefined) return false;
+  const g = normalize(a.given);
+  return Math.min(...acceptedOf(d, a.slot).map((s) => levenshtein(g, normalize(s)))) === 1;
+}
+
+export const isTypoAccepted = (a: Attempt) => a.tags.includes(TYPO_ACCEPTED);
+export const acceptTypo = (a: Attempt): Attempt =>
+  isTypoAccepted(a) ? a : { ...a, tags: [...a.tags, TYPO_ACCEPTED] };
+export const undoTypo = (a: Attempt): Attempt => ({ ...a, tags: a.tags.filter((t) => t !== TYPO_ACCEPTED) });
+
+/** Ошибка для статуса и итога: неверно и не засчитано как опечатка. */
+export const isMistake = (a: Attempt) => !a.correct && !isTypoAccepted(a);
 
 /**
  * Статус диалога по истории:
@@ -94,7 +162,7 @@ export function dialogStatus(d: Dialog, attempts: Attempt[]): DialogStatus {
   const total = gapLines(d).length;
   for (let i = runs.length - 1; i >= 0; i--) {
     const run = runs[i];
-    if (run.some((a) => !a.correct)) return 'errors';
+    if (run.some(isMistake)) return 'errors';
     if (run.length >= total) return 'done';
   }
   return 'started';

@@ -43,8 +43,12 @@ export interface DialogTrap {
 }
 
 export interface DialogGap {
-  /** Ровно 2 — вместе с верной репликой 3 варианта */
+  /** Задание по-русски: что сказать по смыслу (не перевод) — SPEC §13.2 */
+  task: string;
+  /** Ровно 3 — вместе с верной репликой 4 варианта в режиме «Выбор» */
   traps: DialogTrap[];
+  /** Другие верные реплики для режима «Ввод» */
+  accept?: string[];
 }
 
 export interface DialogLine {

@@ -1,0 +1,486 @@
+[
+  {
+    "id": "linking-01",
+    "theme": "linking",
+    "title": "Как мы добирались",
+    "setting": "Подруга Аня расспрашивает о поездке. Вы на «ты».",
+    "level": "B1",
+    "roles": {
+      "A": {
+        "name": "Ania"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "No i jak podróż? Na początku wszystko szło dobrze?",
+        "ru": "Ну как поездка? Сначала всё шло хорошо?",
+        "chunks": [
+          "sequence-001"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Tak, ale w ostatniej chwili odwołali pociąg.",
+        "ru": "Да, но в последний момент отменили поезд.",
+        "chunks": [
+          "sequence-008"
+        ],
+        "gap": {
+          "task": "Скажи, что да, но поезд отменили в последний момент.",
+          "traps": [
+            {
+              "text": "Tak, ale w ostatnią chwilę odwołali pociąg.",
+              "kind": "case",
+              "why": "«в последний момент» — w + Miejscownik: w ostatniej chwili"
+            },
+            {
+              "text": "Tak, ale w ostatniej chwili odwołali pociągu.",
+              "kind": "case",
+              "why": "прямое дополнение — Biernik: odwołali pociąg",
+              "rules": [
+                "direct_object_acc"
+              ]
+            },
+            {
+              "text": "Tak, ale w ostatniej chwili odwoływali pociąg.",
+              "kind": "aspect",
+              "why": "разовое событие — совершенный вид: odwołali"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "O nie! I co dalej?",
+        "ru": "О нет! И что дальше?"
+      },
+      {
+        "who": "B",
+        "text": "Od razu kupiliśmy bilety na autobus.",
+        "ru": "Мы сразу купили билеты на автобус.",
+        "chunks": [
+          "sequence-002"
+        ],
+        "gap": {
+          "task": "Скажи, что вы сразу купили билеты на автобус.",
+          "traps": [
+            {
+              "text": "Od razu kupowaliśmy bilety na autobus.",
+              "kind": "aspect",
+              "why": "разовое действие с результатом — kupiliśmy"
+            },
+            {
+              "text": "Od razu kupiliśmy bilety do autobusu.",
+              "kind": "prep",
+              "why": "билет на транспорт — bilet na autobus"
+            },
+            {
+              "text": "Od razu kupiliśmy bilety na pociąg.",
+              "kind": "pragmatics",
+              "why": "поезд как раз отменили — нужен другой транспорт"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "W międzyczasie pewnie zrobiło się ciemno?",
+        "ru": "А тем временем, наверное, стемнело?",
+        "chunks": [
+          "sequence-004"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Tak. Na razie nie oddali pieniędzy, przelew będzie dopiero jutro.",
+        "ru": "Да. Деньги пока не вернули, перевод будет только завтра.",
+        "chunks": [
+          "sequence-003",
+          "sequence-005"
+        ],
+        "gap": {
+          "task": "Скажи, что деньги за билет пока не вернули — перевод будет только завтра.",
+          "traps": [
+            {
+              "text": "Tak. Na razie nie oddali pieniądze, przelew będzie dopiero jutro.",
+              "kind": "case",
+              "why": "после отрицания — Dopełniacz: pieniędzy",
+              "rules": [
+                "neg_genitive"
+              ]
+            },
+            {
+              "text": "Tak. Na razie nie oddali pieniędzy, przelew będzie tylko jutro.",
+              "kind": "calque",
+              "why": "«только завтра (не раньше)» — dopiero jutro; tylko — «лишь»"
+            },
+            {
+              "text": "Tak. Na raz nie oddali pieniędzy, przelew będzie dopiero jutro.",
+              "kind": "false-friend",
+              "why": "«пока» — na razie; na raz — «за один раз»"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Takie rzeczy zdarzają się od czasu do czasu. Prędzej czy później każdemu.",
+        "ru": "Такое случается время от времени. Рано или поздно — с каждым.",
+        "chunks": [
+          "sequence-006",
+          "sequence-007"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "W końcu dojechaliśmy, ale bardzo późno.",
+        "ru": "В конце концов мы доехали, но очень поздно.",
+        "chunks": [
+          "discourse-005"
+        ],
+        "gap": {
+          "task": "Скажи, что в конце концов вы доехали, но очень поздно.",
+          "traps": [
+            {
+              "text": "Na końcu dojechaliśmy, ale bardzo późno.",
+              "kind": "false-friend",
+              "why": "«в конце концов» — w końcu; na końcu — «в самом конце (списка, улицы)»"
+            },
+            {
+              "text": "W końcu dojeżdżaliśmy, ale bardzo późno.",
+              "kind": "aspect",
+              "why": "результат — совершенный вид: dojechaliśmy"
+            },
+            {
+              "text": "W końcu dojechaliśmy, ale bardzo wcześnie.",
+              "kind": "pragmatics",
+              "why": "«но» после «в конце концов» — значит, поздно"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Dobrze, że już jesteś. Zanim wyjdziesz jutro z domu, sprawdź rozkład!",
+        "ru": "Хорошо, что ты уже здесь. Прежде чем завтра выйдешь из дома, проверь расписание!",
+        "chunks": [
+          "sequence-010"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Sprawdzam wszystko na bieżąco w aplikacji.",
+        "ru": "Я слежу за всем в приложении в реальном времени.",
+        "chunks": [
+          "sequence-009"
+        ]
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "linking-02",
+    "theme": "linking",
+    "title": "Планы на отпуск",
+    "setting": "Пётр предлагает поехать на море. Вы на «ты».",
+    "level": "B1",
+    "roles": {
+      "A": {
+        "name": "Piotr"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Jedziemy nad morze w sierpniu? Przede wszystkim trzeba zarezerwować nocleg.",
+        "ru": "Едем на море в августе? Прежде всего надо забронировать жильё.",
+        "chunks": [
+          "discourse-004"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Dobrze, pod warunkiem, że nie będzie za drogo.",
+        "ru": "Хорошо, при условии, что не будет слишком дорого.",
+        "chunks": [
+          "discourse-003"
+        ],
+        "gap": {
+          "task": "Согласись, но с условием: чтобы не было слишком дорого.",
+          "traps": [
+            {
+              "text": "Dobrze, pod warunkiem, że nie będzie za drogi.",
+              "kind": "agreement",
+              "why": "безличное «дорого» — наречие drogo"
+            },
+            {
+              "text": "Dobrze, przy warunku, że nie będzie za drogo.",
+              "kind": "calque",
+              "why": "«при условии» — pod warunkiem"
+            },
+            {
+              "text": "Dobrze, mimo że nie będzie za drogo.",
+              "kind": "pragmatics",
+              "why": "mimo że — «хотя»: это уступка, а нужно условие"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Mimo że to sezon, znalazłem tani pensjonat. Poza tym jest blisko plaży.",
+        "ru": "Хотя сейчас сезон, я нашёл недорогой пансионат. Кроме того, он близко к пляжу.",
+        "chunks": [
+          "discourse-001",
+          "discourse-006"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Na dodatek możemy wziąć rowery.",
+        "ru": "Вдобавок можем взять велосипеды.",
+        "chunks": [
+          "discourse-008"
+        ],
+        "gap": {
+          "task": "Добавь, что вдобавок можно взять с собой велосипеды.",
+          "traps": [
+            {
+              "text": "Na dodatku możemy wziąć rowery.",
+              "kind": "case",
+              "why": "устойчиво: na dodatek (Biernik)"
+            },
+            {
+              "text": "W dodatek możemy wziąć rowery.",
+              "kind": "prep",
+              "why": "правильно na dodatek или w dodatku"
+            },
+            {
+              "text": "Na dodatek możemy brać rowery.",
+              "kind": "aspect",
+              "why": "разовое действие — wziąć"
+            }
+          ],
+          "accept": [
+            "W dodatku możemy wziąć rowery."
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Świetnie. Z kolei Ola chce jechać w góry.",
+        "ru": "Отлично. А вот Оля хочет в горы.",
+        "chunks": [
+          "discourse-007"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "W związku z tym możemy pojechać w góry we wrześniu.",
+        "ru": "В связи с этим в горы можно поехать в сентябре.",
+        "chunks": [
+          "discourse-002"
+        ],
+        "gap": {
+          "task": "Скажи, что в связи с этим в горы можно поехать в сентябре.",
+          "traps": [
+            {
+              "text": "W związku z tego możemy pojechać w góry we wrześniu.",
+              "kind": "case",
+              "why": "z (с чем) — Narzędnik: w związku z tym",
+              "rules": [
+                "prep_z_instr"
+              ]
+            },
+            {
+              "text": "W związku z tym możemy pojechać w górach we wrześniu.",
+              "kind": "case",
+              "why": "куда? — Biernik: w góry",
+              "rules": [
+                "motion_acc"
+              ]
+            },
+            {
+              "text": "W związku z tym możemy pojechać w góry w wrzesień.",
+              "kind": "case",
+              "why": "w + месяц — Miejscownik: we wrześniu",
+              "rules": [
+                "time_w_loc"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Dobry pomysł. To ja dzwonię do pensjonatu.",
+        "ru": "Хорошая идея. Тогда я звоню в пансионат."
+      },
+      {
+        "who": "B",
+        "text": "Super, a ja sprawdzę pociągi.",
+        "ru": "Супер, а я посмотрю поезда."
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "linking-03",
+    "theme": "linking",
+    "title": "Свет отключили",
+    "setting": "Сосед Бартек рассказывает об аварии в доме. Вы на «ты».",
+    "level": "B2",
+    "roles": {
+      "A": {
+        "name": "Bartek"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Wiesz, że wczoraj nie było prądu w całym bloku?",
+        "ru": "Знаешь, что вчера во всём доме не было света?"
+      },
+      {
+        "who": "B",
+        "text": "Tak, o ile wiem, to była awaria w piwnicy.",
+        "ru": "Да, насколько я знаю, это была авария в подвале.",
+        "chunks": [
+          "discourse-014"
+        ],
+        "gap": {
+          "task": "Скажи, что, насколько тебе известно, это была авария в подвале.",
+          "traps": [
+            {
+              "text": "Tak, ile wiem, to była awaria w piwnicy.",
+              "kind": "calque",
+              "why": "«насколько я знаю» — o ile wiem"
+            },
+            {
+              "text": "Tak, o ile wiem, to była awaria w piwnicę.",
+              "kind": "case",
+              "why": "где? — Miejscownik: w piwnicy",
+              "rules": [
+                "location_loc"
+              ]
+            },
+            {
+              "text": "Tak, o ile wiem, to był awaria w piwnicy.",
+              "kind": "agreement",
+              "why": "awaria — женский род: to była awaria"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Jak się okazało, ktoś uszkodził kabel. Co więcej, winda też nie działa.",
+        "ru": "Как оказалось, кто-то повредил кабель. Более того, лифт тоже не работает.",
+        "chunks": [
+          "discourse-010",
+          "discourse-016"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Tym bardziej trzeba zadzwonić do administracji.",
+        "ru": "Тем более надо позвонить в управляющую компанию.",
+        "chunks": [
+          "discourse-012"
+        ],
+        "gap": {
+          "task": "Скажи, что тем более нужно позвонить в управляющую компанию.",
+          "traps": [
+            {
+              "text": "Tym więcej trzeba zadzwonić do administracji.",
+              "kind": "calque",
+              "why": "«тем более» (усиление довода) — tym bardziej; więcej — о количестве"
+            },
+            {
+              "text": "Tym bardziej trzeba zadzwonić w administrację.",
+              "kind": "prep",
+              "why": "звонить куда — dzwonić do + Dopełniacz",
+              "rules": [
+                "prep_gen"
+              ]
+            },
+            {
+              "text": "Tym bardziej trzeba dzwonić do administracji.",
+              "kind": "aspect",
+              "why": "один конкретный звонок — zadzwonić"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Już dzwoniłem. Biorąc pod uwagę, że jest weekend, naprawią to dopiero w poniedziałek.",
+        "ru": "Я уже звонил. Учитывая, что выходные, починят только в понедельник.",
+        "chunks": [
+          "discourse-011"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "To na wszelki wypadek kupię świeczki.",
+        "ru": "Тогда на всякий случай куплю свечи.",
+        "chunks": [
+          "discourse-013"
+        ],
+        "gap": {
+          "task": "Скажи, что тогда на всякий случай купишь свечи.",
+          "traps": [
+            {
+              "text": "To na każdy wypadek kupię świeczki.",
+              "kind": "calque",
+              "why": "«на всякий случай» — na wszelki wypadek"
+            },
+            {
+              "text": "To na wszelki przypadek kupię świeczki.",
+              "kind": "false-friend",
+              "why": "в этом выражении — wypadek, не przypadek"
+            },
+            {
+              "text": "To na wszelki wypadek kupię świeczek.",
+              "kind": "case",
+              "why": "прямое дополнение без отрицания — Biernik: świeczki",
+              "rules": [
+                "direct_object_acc"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Dobry pomysł. W razie czego pukaj do mnie, mam latarkę.",
+        "ru": "Хорошая мысль. Если что — стучи ко мне, у меня есть фонарик.",
+        "chunks": [
+          "discourse-015"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Dzięki, ty też daj znać w razie problemów.",
+        "ru": "Спасибо, ты тоже дай знать, если будут проблемы.",
+        "chunks": [
+          "contacts-005"
+        ]
+      }
+    ],
+    "verified": false
+  }
+]

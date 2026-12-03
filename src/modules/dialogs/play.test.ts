@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest';
 import type { Attempt } from '../../core/types';
 import { dialogs } from './data';
 import {
+  acceptTypo,
   buildGapExercises,
+  canAcceptTypo,
+  gradeTyped,
+  undoTypo,
   dialogStatus,
   dialogStatuses,
   gapLines,
@@ -33,11 +37,11 @@ const att = (slot: number, correct: boolean, itemId = d.id): Attempt => ({
 });
 
 describe('buildGapExercises', () => {
-  it('one exercise per gap, 3 options, exactly one correct', () => {
-    const exs = buildGapExercises(d, seeded());
+  it('one exercise per gap, 4 options, exactly one correct', () => {
+    const exs = buildGapExercises(d, 'choose-line', seeded());
     expect(exs.map((e) => e.lineIdx)).toEqual(gapLines(d));
     for (const e of exs) {
-      expect(e.options).toHaveLength(3);
+      expect(e.options).toHaveLength(4);
       expect(e.options.filter((o) => o.correct)).toHaveLength(1);
       expect(e.options.find((o) => o.correct)!.text).toBe(d.lines[e.lineIdx].text);
     }
@@ -45,7 +49,7 @@ describe('buildGapExercises', () => {
 });
 
 describe('gradeGap', () => {
-  const [ex] = buildGapExercises(d, seeded());
+  const [ex] = buildGapExercises(d, 'choose-line', seeded());
   it('correct answer: no trap tags, no givenCategory', () => {
     const a = gradeGap(d, ex, ex.options.find((o) => o.correct)!);
     expect(a.correct).toBe(true);
@@ -71,6 +75,42 @@ describe('gradeGap', () => {
   });
 });
 
+describe('gradeTyped', () => {
+  const ex = buildGapExercises(d, 'type-line')[0];
+  const right = d.lines[ex.lineIdx].text;
+  const asAttempt = ({ parts: _p, ...draft }: ReturnType<typeof gradeTyped>): Attempt => ({ ...draft, id: 'x', ts: 1, ms: 0 });
+  it('accepts the line ignoring case and punctuation', () => {
+    const a = gradeTyped(d, ex, right.toLowerCase().replace(/[.,?!]/g, ''));
+    expect(a.correct).toBe(true);
+    expect(a.mode).toBe('type-line');
+    expect(a.tags).toContain('mode:type-line');
+  });
+  it('typed trap: trap kind and why, no error-kind', () => {
+    const trap = d.lines[ex.lineIdx].gap!.traps[0];
+    const a = gradeTyped(d, ex, trap.text);
+    expect(a.correct).toBe(false);
+    expect(a.givenCategory).toBe(trap.kind);
+    expect(a.tags).toContain(`trap:${trap.kind}`);
+    expect(a.tags.some((t) => t.startsWith('error-kind:'))).toBe(false);
+  });
+  it('one-char typo can be accepted, stays incorrect, not a mistake', () => {
+    const typo = right.replace('ć', 'c');
+    const a = asAttempt(gradeTyped(d, ex, typo, true));
+    expect(a.correct).toBe(false);
+    expect(a.tags).toContain('hinted');
+    expect(a.tags.some((t) => t.startsWith('error-kind:'))).toBe(true);
+    expect(canAcceptTypo(d, a)).toBe(true);
+    const ok = acceptTypo(a);
+    expect(ok.correct).toBe(false);
+    expect(ok.tags).toContain('typo-accepted');
+    expect(undoTypo(ok).tags).not.toContain('typo-accepted');
+  });
+  it('two-char difference cannot be accepted', () => {
+    const a = asAttempt(gradeTyped(d, ex, right.replace('ć', 'c').replace('ę', 'e')));
+    expect(canAcceptTypo(d, a)).toBe(false);
+  });
+});
+
 describe('dialogStatus', () => {
   const gaps = gapLines(d);
   const run = (...ok: boolean[]) => ok.map((c, i) => att(gaps[i], c));
@@ -79,6 +119,11 @@ describe('dialogStatus', () => {
     expect(dialogStatus(d, run(true, true))).toBe('started');
     expect(dialogStatus(d, run(true, true, true, true))).toBe('done');
     expect(dialogStatus(d, run(true, false))).toBe('errors');
+  });
+  it('typo-accepted is not a mistake', () => {
+    const r = run(true, false, true, true);
+    r[1] = { ...r[1], tags: ['typo-accepted'] };
+    expect(dialogStatus(d, r)).toBe('done');
   });
   it('the latest run decides; an unfinished clean run keeps the previous result', () => {
     expect(dialogStatus(d, [...run(true, false, true, true), ...run(true, true, true, true)])).toBe('done');

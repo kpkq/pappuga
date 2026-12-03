@@ -18,7 +18,7 @@ export const LINES_MIN = 6;
 export const LINES_MAX = 12;
 export const GAPS_MIN = 3;
 export const GAPS_MAX = 5;
-export const TRAPS_PER_GAP = 2;
+export const TRAPS_PER_GAP = 3;
 
 /**
  * themes — главные темы (§13.1), ruleIds — id правил «Падежей», chunkIds — id чанков.
@@ -74,14 +74,18 @@ export function validateDialogs(
         else for (const c of l.chunks) if (!chunkIds.has(c)) err(`${lat}: неизвестный чанк «${c}»`);
       }
       if (l.gap === undefined) return;
+      if (!isStr(l.gap?.task)) err(`${lat}: нет task (задания)`);
+      const accept = l.gap?.accept;
+      if (accept !== undefined && !strList(accept)) err(`${lat}: accept — массив строк`);
       const traps = l.gap?.traps;
       if (!Array.isArray(traps) || traps.length !== TRAPS_PER_GAP) return err(`${lat}: нужно ровно ${TRAPS_PER_GAP} ловушки`);
-      const forms = new Set(isStr(l.text) ? [normalize(l.text)] : []);
+      const correct = [l.text, ...(strList(accept) ? accept : [])].filter(isStr).map(normalize);
+      const forms = new Set(correct);
       traps.forEach((t, k) => {
         const tat = `${lat}, ловушка ${k + 1}`;
         if (!isStr(t?.text)) return err(`${tat}: нет text`);
         const n = normalize(t.text);
-        if (forms.has(n)) err(`${tat}: совпадает с верной репликой или другой ловушкой`);
+        if (forms.has(n)) err(`${tat}: совпадает с верной репликой (accept) или другой ловушкой`);
         forms.add(n);
         if (!oneOf(TRAP_KINDS, t.kind)) err(`${tat}: неизвестный kind «${t.kind}»`);
         if (!isStr(t.why)) err(`${tat}: нет why`);
@@ -93,6 +97,12 @@ export function validateDialogs(
     });
   });
   return { errors, warnings };
+}
+
+/** Чанки, которые не встречаются ни в одном диалоге (SPEC §13.6). */
+export function chunksWithoutDialog(dialogs: Dialog[], chunkIds: string[]): string[] {
+  const used = new Set(dialogs.flatMap((d) => d.lines.flatMap((l) => l.chunks ?? [])));
+  return chunkIds.filter((id) => !used.has(id));
 }
 
 /** Отчёт: диалоги по темам и уровням, ловушки по типам. */

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Attempt } from '../../../core/types';
-import { dialogSession } from '../activeSession';
+import { dialogPrefs, dialogSession } from '../activeSession';
 import { dialogs, dialogsById, dialogsOfTheme, themesById } from '../data';
-import { buildGapExercises, nextDialog, type GapExercise } from '../play';
+import { buildGapExercises, DIALOG_MODES, nextDialog, type DialogMode, type GapExercise } from '../play';
 import type { Dialog } from '../types';
 import { useDialogStatuses } from '../useDialogStatuses';
 import { DialogPlay } from './DialogPlay';
@@ -26,8 +26,14 @@ export default function DialogsTrain() {
     if (screen === 'themes' || screen.startsWith('list:')) window.scrollTo({ top: 0 });
   }, [screen]);
 
+  const [mode, setModeState] = useState<DialogMode>(() => dialogPrefs.load().mode);
+  const setMode = (m: DialogMode) => {
+    setModeState(m);
+    dialogPrefs.save({ ...dialogPrefs.load(), mode: m });
+  };
+
   const play = useCallback((dialog: Dialog) => {
-    const exercises = buildGapExercises(dialog);
+    const exercises = buildGapExercises(dialog, dialogPrefs.load().mode);
     const startedAt = Date.now();
     dialogSession.save({ exercises, attempts: [], startedAt });
     setSaved(null);
@@ -98,13 +104,16 @@ export default function DialogsTrain() {
 
   if (phase.name === 'list')
     return (
-      <DialogList
+      <div className="space-y-4">
+        <ModeSwitch mode={mode} onChange={setMode} />
+        <DialogList
         title={themesById.get(phase.theme)?.title ?? phase.theme}
         dialogs={dialogsOfTheme(phase.theme)}
         statuses={statuses}
         onPlay={play}
-        onBack={() => setPhase({ name: 'themes' })}
-      />
+          onBack={() => setPhase({ name: 'themes' })}
+        />
+      </div>
     );
 
   const savedDialog = saved ? dialogsById.get(saved.exercises[0].dialogId) : undefined;
@@ -132,10 +141,33 @@ export default function DialogsTrain() {
         </div>
       )}
       <p className="text-slate-600">
-        Выбери тему и диалог. На месте пропуска — три реплики: одна уместна, две — ловушки (падеж, калька с русского,
-        не то обращение…). Собери диалог без ошибок.
+        Выбери тему и диалог. На месте пропуска — задание: что нужно сказать. Выбери подходящую реплику из четырёх
+        (три — ловушки: падеж, калька с русского, не то обращение…) или напиши её сам.
       </p>
+      <ModeSwitch mode={mode} onChange={setMode} />
       <ThemeGrid statuses={statuses} onOpen={(theme) => setPhase({ name: 'list', theme })} />
+    </div>
+  );
+}
+
+/** Переключатель режима: «Выбор» из 4 или «Ввод» (SPEC §13). */
+function ModeSwitch({ mode, onChange }: { mode: DialogMode; onChange: (m: DialogMode) => void }) {
+  return (
+    <div className="inline-flex rounded-lg border border-slate-200 bg-white p-1" role="radiogroup" aria-label="Режим">
+      {DIALOG_MODES.map((m) => {
+        const on = m.id === mode;
+        return (
+          <button
+            key={m.id}
+            role="radio"
+            aria-checked={on}
+            onClick={() => onChange(m.id)}
+            className={`rounded-md px-3 py-1.5 text-sm transition ${on ? 'bg-brand-600 font-medium text-white' : 'text-slate-600 hover:text-slate-900'}`}
+          >
+            {m.title} <span className={on ? 'text-brand-100' : 'text-slate-400'}>· {m.hint}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }

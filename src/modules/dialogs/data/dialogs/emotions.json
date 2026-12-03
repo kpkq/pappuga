@@ -1,0 +1,498 @@
+[
+  {
+    "id": "emotions-01",
+    "theme": "emotions",
+    "title": "Не сдал на права",
+    "setting": "Друг Томек провалил экзамен по вождению, ты его утешаешь. Вы на «ты».",
+    "level": "B1",
+    "roles": {
+      "A": {
+        "name": "Tomek"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Cześć… Szkoda gadać. Oblałem egzamin na prawo jazdy.",
+        "ru": "Привет… Лучше не спрашивай. Я завалил экзамен на права.",
+        "chunks": [
+          "feelings-003"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Nie przejmuj się, to się zdarza.",
+        "ru": "Не переживай, такое бывает.",
+        "chunks": [
+          "feelings-013"
+        ],
+        "gap": {
+          "task": "Успокой его: не переживай, такое бывает.",
+          "traps": [
+            {
+              "text": "Nie przeżywaj się, to się zdarza.",
+              "kind": "calque",
+              "why": "«не переживай» — nie przejmuj się"
+            },
+            {
+              "text": "Nie przejmij się, to się zdarza.",
+              "kind": "aspect",
+              "why": "в отрицательном повелении — несовершенный вид: nie przejmuj się"
+            },
+            {
+              "text": "Nie przejmuj się, to się zdarzy.",
+              "kind": "aspect",
+              "why": "«бывает» (вообще) — zdarza się; zdarzy się — «случится»"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Łatwo powiedzieć. Jestem zawiedziony wynikiem, a do tego jest mi wstyd przed rodzicami.",
+        "ru": "Легко сказать. Я разочарован результатом, а ещё мне стыдно перед родителями.",
+        "chunks": [
+          "moods-006",
+          "moods-003"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Daj spokój, nic dziwnego, że się zestresowałeś.",
+        "ru": "Да ладно тебе, неудивительно, что ты перенервничал.",
+        "chunks": [
+          "feelings-008",
+          "feelings-007"
+        ],
+        "gap": {
+          "task": "Скажи ему «да ладно тебе» и что неудивительно, что он перенервничал.",
+          "traps": [
+            {
+              "text": "Daj pokój, nic dziwnego, że się zestresowałeś.",
+              "kind": "false-friend",
+              "why": "pokój — комната или мир; «да ладно» — daj spokój"
+            },
+            {
+              "text": "Daj spokój, nic dziwnego, że się zestresowałaś.",
+              "kind": "agreement",
+              "why": "Томек — мужчина: zestresowałeś"
+            },
+            {
+              "text": "Daj spokój, nic dziwne, że się zestresowałeś.",
+              "kind": "case",
+              "why": "после nic — Dopełniacz: nic dziwnego",
+              "rules": [
+                "neg_genitive"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Mam doła. Znowu muszę zapłacić za egzamin.",
+        "ru": "У меня хандра. Опять придётся платить за экзамен.",
+        "chunks": [
+          "moods-007"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Trudno się mówi. Następnym razem na pewno zdasz.",
+        "ru": "Что поделаешь. В следующий раз точно сдашь.",
+        "chunks": [
+          "feelings-019"
+        ],
+        "gap": {
+          "task": "Скажи «что поделаешь» и подбодри: в следующий раз он точно сдаст.",
+          "traps": [
+            {
+              "text": "Trudno się mówi. Następnym razem na pewno zdajesz.",
+              "kind": "aspect",
+              "why": "результат в будущем — совершенный вид: zdasz (zdawać — сдавать, процесс)"
+            },
+            {
+              "text": "Ciężko się mówi. Następnym razem na pewno zdasz.",
+              "kind": "calque",
+              "why": "устойчиво: trudno się mówi"
+            },
+            {
+              "text": "Trudno się mówi. Następnego razu na pewno zdasz.",
+              "kind": "case",
+              "why": "«в следующий раз» — Narzędnik: następnym razem"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Mam nadzieję. Poprawka jest w czwartek.",
+        "ru": "Надеюсь. Пересдача в четверг."
+      },
+      {
+        "who": "B",
+        "text": "Trzymam za ciebie kciuki!",
+        "ru": "Держу за тебя кулачки!",
+        "chunks": [
+          "feelings-004"
+        ],
+        "gap": {
+          "task": "Пожелай ему удачи, как принято у поляков.",
+          "traps": [
+            {
+              "text": "Trzymam za ciebie kułaki!",
+              "kind": "calque",
+              "why": "по-польски держат большие пальцы: trzymam kciuki"
+            },
+            {
+              "text": "Trzymam za tobą kciuki!",
+              "kind": "case",
+              "why": "trzymać kciuki za kogoś — Biernik: za ciebie",
+              "rules": [
+                "prep_acc"
+              ]
+            },
+            {
+              "text": "Trzymam za pana kciuki!",
+              "kind": "register",
+              "why": "с другом — на «ты»: za ciebie"
+            }
+          ]
+        }
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "emotions-02",
+    "theme": "emotions",
+    "title": "Сосед с дрелью",
+    "setting": "Соседка по квартире Оля жалуется на ремонт у соседа. Вы на «ты».",
+    "level": "B1",
+    "roles": {
+      "A": {
+        "name": "Ola"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Znowu wiercą u sąsiada. Mam tego dość!",
+        "ru": "У соседа опять сверлят. С меня хватит!",
+        "chunks": [
+          "feelings-001"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Ja też. Złości mnie to, bo pracuję z domu.",
+        "ru": "Я тоже. Меня это злит, потому что я работаю из дома.",
+        "chunks": [
+          "moods-005"
+        ],
+        "gap": {
+          "task": "Согласись: тебя это злит, потому что ты работаешь из дома.",
+          "traps": [
+            {
+              "text": "Ja też. Złości mi to, bo pracuję z domu.",
+              "kind": "case",
+              "why": "złościć kogoś — Biernik: mnie",
+              "rules": [
+                "boli_acc"
+              ]
+            },
+            {
+              "text": "Ja nie. Złości mnie to, bo pracuję z domu.",
+              "kind": "pragmatics",
+              "why": "противоречие: «я нет», но тебя это злит"
+            },
+            {
+              "text": "Ja też. Złości mnie to, bo pracuję z domem.",
+              "kind": "case",
+              "why": "z (откуда) — Dopełniacz: z domu",
+              "rules": [
+                "prep_gen"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Może pójdziemy do niego porozmawiać?",
+        "ru": "Может, сходим к нему поговорить?"
+      },
+      {
+        "who": "B",
+        "text": "Nie ma mowy. Nie mam już do niego cierpliwości.",
+        "ru": "Ни за что. У меня к нему уже нет терпения.",
+        "chunks": [
+          "feelings-005",
+          "feelings-010"
+        ],
+        "gap": {
+          "task": "Откажись наотрез: у тебя к нему уже нет терпения.",
+          "traps": [
+            {
+              "text": "Nie ma mowy. Nie mam już do niego cierpliwość.",
+              "kind": "case",
+              "why": "после отрицания — Dopełniacz: cierpliwości",
+              "rules": [
+                "neg_genitive"
+              ]
+            },
+            {
+              "text": "Nie ma rozmowy. Nie mam już do niego cierpliwości.",
+              "kind": "calque",
+              "why": "«и речи быть не может» — nie ma mowy"
+            },
+            {
+              "text": "Nie ma mowy. Nie mam już do jego cierpliwości.",
+              "kind": "case",
+              "why": "после предлога — n-форма: do niego",
+              "rules": [
+                "pron_after_prep"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Ja też jestem na niego zła. Wczoraj wiercił do północy!",
+        "ru": "Я тоже на него злюсь. Вчера сверлил до полуночи!",
+        "chunks": [
+          "moods-002"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "No coś ty! Nie do wiary.",
+        "ru": "Да ты что! Невероятно.",
+        "chunks": [
+          "feelings-018",
+          "feelings-017"
+        ],
+        "gap": {
+          "task": "Изумись: да ты что, невероятно!",
+          "traps": [
+            {
+              "text": "No coś ty! Nie do wierzenia.",
+              "kind": "calque",
+              "why": "устойчиво: nie do wiary"
+            },
+            {
+              "text": "No coś ty! Nie na wiarę.",
+              "kind": "prep",
+              "why": "устойчиво: nie do wiary"
+            },
+            {
+              "text": "No coś pan! Nie do wiary.",
+              "kind": "register",
+              "why": "с соседкой по квартире — на «ты»"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Słuchaj, zamawiamy pizzę czy sushi?",
+        "ru": "Слушай, заказываем пиццу или суши?"
+      },
+      {
+        "who": "B",
+        "text": "Wszystko mi jedno, byle było cicho.",
+        "ru": "Мне всё равно, лишь бы было тихо.",
+        "chunks": [
+          "feelings-006"
+        ],
+        "gap": {
+          "task": "Скажи, что тебе всё равно — лишь бы было тихо.",
+          "traps": [
+            {
+              "text": "Wszystko mnie jedno, byle było cicho.",
+              "kind": "case",
+              "why": "кому всё равно — Celownik: mi",
+              "rules": [
+                "state_dat"
+              ]
+            },
+            {
+              "text": "Wszystko mi równo, byle było cicho.",
+              "kind": "calque",
+              "why": "«всё равно» — wszystko mi jedno; równo — «ровно»"
+            },
+            {
+              "text": "Wszystko mi jedno, byle był cicho.",
+              "kind": "agreement",
+              "why": "безличное «было тихо» — było cicho"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "O, przestali wiercić! Co za ulga.",
+        "ru": "О, перестали сверлить! Какое облегчение.",
+        "chunks": [
+          "feelings-014"
+        ]
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "emotions-03",
+    "theme": "emotions",
+    "title": "Скоро отпуск",
+    "setting": "Коллега Эва замечает, что ты весь день улыбаешься. Вы на «ты».",
+    "level": "B1",
+    "roles": {
+      "A": {
+        "name": "Ewa"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Jesteś dziś w dobrym humorze!",
+        "ru": "Ты сегодня в хорошем настроении!",
+        "chunks": [
+          "moods-004"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Tak, bo cieszę się na urlop. Nie mogę się doczekać!",
+        "ru": "Да, я жду не дождусь отпуска. Скорее бы!",
+        "chunks": [
+          "feelings-012",
+          "feelings-002"
+        ],
+        "gap": {
+          "task": "Объясни: ты радуешься предстоящему отпуску и не можешь его дождаться.",
+          "traps": [
+            {
+              "text": "Tak, bo cieszę się z urlopu. Nie mogę się doczekać!",
+              "kind": "prep",
+              "why": "радоваться будущему — cieszyć się na coś; z czegoś — тому, что уже есть"
+            },
+            {
+              "text": "Tak, bo cieszę się na urlop. Nie mogę doczekać!",
+              "kind": "calque",
+              "why": "nie móc się doczekać — обязательно с się"
+            },
+            {
+              "text": "Tak, bo cieszę się na urlop. Nie mogę się doczekiwać!",
+              "kind": "aspect",
+              "why": "устойчиво с совершенным видом: nie mogę się doczekać"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Zazdroszczę! Dokąd jedziesz?",
+        "ru": "Завидую! Куда едешь?"
+      },
+      {
+        "who": "B",
+        "text": "Do Chorwacji, na dwa tygodnie. A ty kiedy masz urlop?",
+        "ru": "В Хорватию, на две недели. А у тебя когда отпуск?"
+      },
+      {
+        "who": "A",
+        "text": "W tym roku niestety nie mam. Szef się nie zgodził.",
+        "ru": "В этом году, увы, нет. Начальник не согласился."
+      },
+      {
+        "who": "B",
+        "text": "Och, jest mi bardzo przykro.",
+        "ru": "Ох, мне очень жаль.",
+        "chunks": [
+          "feelings-009"
+        ],
+        "gap": {
+          "task": "Посочувствуй ей: скажи, что тебе очень жаль.",
+          "traps": [
+            {
+              "text": "Och, jest mnie bardzo przykro.",
+              "kind": "case",
+              "why": "кому жаль — Celownik: mi",
+              "rules": [
+                "state_dat"
+              ]
+            },
+            {
+              "text": "Och, jestem bardzo przykry.",
+              "kind": "calque",
+              "why": "«мне жаль» — безлично: jest mi przykro; przykry — неприятный (о человеке)"
+            },
+            {
+              "text": "Och, bardzo się cieszę.",
+              "kind": "pragmatics",
+              "why": "ей отказали в отпуске — нужно посочувствовать, а не радоваться"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Nie szkodzi. Cieszę się, że chociaż ty odpoczniesz.",
+        "ru": "Ничего. Я рада, что хотя бы ты отдохнёшь.",
+        "chunks": [
+          "feelings-011"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Dzięki. Zrobiło mi się głupio, że tak się chwalę.",
+        "ru": "Спасибо. Мне стало неловко, что я так хвастаюсь.",
+        "chunks": [
+          "feelings-016"
+        ],
+        "gap": {
+          "task": "Поблагодари и признайся, что тебе стало неловко, что ты так хвастаешься.",
+          "traps": [
+            {
+              "text": "Dzięki. Zrobiło mnie się głupio, że tak się chwalę.",
+              "kind": "case",
+              "why": "кому неловко — Celownik: mi",
+              "rules": [
+                "state_dat"
+              ]
+            },
+            {
+              "text": "Dzięki. Stało mi się głupio, że tak się chwalę.",
+              "kind": "calque",
+              "why": "«мне стало (неловко)» — zrobiło mi się"
+            },
+            {
+              "text": "Dzięki. Zrobiło mi się głupie, że tak się chwalę.",
+              "kind": "agreement",
+              "why": "безличное состояние — наречие głupio"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Daj spokój. Tylko przyślij mi zdjęcia z plaży!",
+        "ru": "Да брось. Только пришли мне фотки с пляжа!"
+      }
+    ],
+    "verified": false
+  }
+]

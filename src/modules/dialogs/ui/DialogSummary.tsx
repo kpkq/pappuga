@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Attempt } from '../../../core/types';
 import { dialogPrefs } from '../activeSession';
+import { isMistake, isTypoAccepted } from '../play';
 import type { Dialog } from '../types';
 import { Feed, whyOf } from './Feed';
 
@@ -25,7 +26,8 @@ export function DialogSummary({
     window.scrollTo({ top: 0 });
   }, []);
   const correct = attempts.filter((a) => a.correct).length;
-  const mistakes = attempts.filter((a) => !a.correct);
+  const typos = attempts.filter(isTypoAccepted).length;
+  const mistakes = attempts.filter(isMistake);
   const answers = new Map(attempts.map((a) => [a.slot ?? -1, a]));
   const perfect = mistakes.length === 0;
 
@@ -38,7 +40,8 @@ export function DialogSummary({
         <p className="text-2xl font-bold">
           Верно {correct} из {attempts.length}
         </p>
-        {perfect && <p className="text-emerald-700">Без единой ошибки!</p>}
+        {typos > 0 && <p className="text-slate-600">С опечаткой (засчитано): {typos}</p>}
+        {perfect && <p className="text-emerald-700">{typos ? 'Без ошибок — только опечатки.' : 'Без единой ошибки!'}</p>}
       </div>
 
       {mistakes.length > 0 && (

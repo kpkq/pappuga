@@ -5,32 +5,87 @@
     "title": "Не хватает документа",
     "setting": "Ты в ужонде (ведомстве) подаёшь документы на карту побыту. Чиновница — на «Вы».",
     "level": "B1",
-    "roles": { "A": { "name": "Urzędniczka" }, "B": { "name": "Ty", "user": true } },
+    "roles": {
+      "A": {
+        "name": "Urzędniczka"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
     "lines": [
-      { "who": "A", "text": "Dzień dobry. Proszę usiąść. W jakiej sprawie?", "ru": "Здравствуйте. Садитесь. По какому вопросу?" },
+      {
+        "who": "A",
+        "text": "Dzień dobry. Proszę usiąść. W jakiej sprawie?",
+        "ru": "Здравствуйте. Садитесь. По какому вопросу?"
+      },
       {
         "who": "B",
         "text": "Mam umówioną wizytę w sprawie karty pobytu.",
         "ru": "У меня запись по поводу карты побыту.",
-        "chunks": ["formalities-002"],
+        "chunks": [
+          "formalities-002"
+        ],
         "gap": {
+          "task": "Скажи, что у тебя запись на приём по поводу карты побыту.",
           "traps": [
-            { "text": "Mam umówioną wizytę po sprawie karty pobytu.", "kind": "calque", "why": "«по делу / по поводу» — по-польски w sprawie" },
-            { "text": "Mam umówioną wizytę w sprawie kartę pobytu.", "kind": "case", "why": "w sprawie чего — родительный: karty pobytu" }
+            {
+              "text": "Mam umówioną wizytę po sprawie karty pobytu.",
+              "kind": "calque",
+              "why": "«по делу / по поводу» — по-польски w sprawie"
+            },
+            {
+              "text": "Mam umówioną wizytę w sprawie kartę pobytu.",
+              "kind": "case",
+              "why": "w sprawie чего — родительный: karty pobytu"
+            },
+            {
+              "text": "Mam umówioną wizytę o karcie pobytu.",
+              "kind": "prep",
+              "why": "«по поводу чего» — w sprawie + родительный"
+            }
           ]
         }
       },
-      { "who": "A", "text": "Dobrze. Poproszę paszport i wypełniony wniosek.", "ru": "Хорошо. Попрошу паспорт и заполненное заявление." },
-      { "who": "B", "text": "Proszę bardzo. Tu jest wszystko.", "ru": "Пожалуйста. Здесь всё." },
+      {
+        "who": "A",
+        "text": "Dobrze. Poproszę paszport i wypełniony wniosek.",
+        "ru": "Хорошо. Попрошу паспорт и заполненное заявление."
+      },
+      {
+        "who": "B",
+        "text": "Proszę bardzo. Tu jest wszystko.",
+        "ru": "Пожалуйста. Здесь всё."
+      },
       {
         "who": "A",
         "text": "Niestety brakuje jednego dokumentu – umowy o pracę.",
         "ru": "К сожалению, не хватает одного документа — трудового договора.",
-        "chunks": ["formalities-005"],
+        "chunks": [
+          "formalities-005"
+        ],
         "gap": {
+          "task": "Чиновница сообщает, что не хватает одного документа — трудового договора.",
           "traps": [
-            { "text": "Niestety brakuje jeden dokument – umowa o pracę.", "kind": "case", "why": "brakować чего — родительный: jednego dokumentu, umowy", "rules": ["verb_gen"] },
-            { "text": "Na szczęście brakuje jednego dokumentu – umowy o pracę.", "kind": "pragmatics", "why": "«к счастью не хватает документа» — нелогично: это плохая новость" }
+            {
+              "text": "Niestety brakuje jeden dokument – umowa o pracę.",
+              "kind": "case",
+              "why": "brakować чего — родительный: jednego dokumentu, umowy",
+              "rules": [
+                "verb_gen"
+              ]
+            },
+            {
+              "text": "Na szczęście brakuje jednego dokumentu – umowy o pracę.",
+              "kind": "pragmatics",
+              "why": "«к счастью не хватает документа» — нелогично: это плохая новость"
+            },
+            {
+              "text": "Niestety brakuje jednego dokumentu – umowy na pracę.",
+              "kind": "prep",
+              "why": "трудовой договор — umowa o pracę"
+            }
           ]
         }
       },
@@ -38,25 +93,73 @@
         "who": "B",
         "text": "Rozumiem. Do kiedy mogę ją dostarczyć?",
         "ru": "Понятно. До какого числа я могу его донести?",
-        "chunks": ["formalities-006"],
+        "chunks": [
+          "formalities-006"
+        ],
         "gap": {
+          "task": "Спроси, до какого срока можно донести этот договор.",
           "traps": [
-            { "text": "Rozumiem. Do kiedy mogę jej dostarczyć?", "kind": "case", "why": "dostarczyć что — винительный: ją (umowę)", "rules": ["direct_object_acc"] },
-            { "text": "Rozumiem. Do kiedy mogę ci ją dostarczyć?", "kind": "register", "why": "к чиновнице — на «Вы»: «ci» здесь фамильярно" }
+            {
+              "text": "Rozumiem. Do kiedy mogę jej dostarczyć?",
+              "kind": "case",
+              "why": "dostarczyć что — винительный: ją (umowę)",
+              "rules": [
+                "direct_object_acc"
+              ]
+            },
+            {
+              "text": "Rozumiem. Do kiedy mogę ci ją dostarczyć?",
+              "kind": "register",
+              "why": "к чиновнице — на «Вы»: «ci» здесь фамильярно"
+            },
+            {
+              "text": "Rozumiem. Do kiedy mogę ją dostarczać?",
+              "kind": "aspect",
+              "why": "dostarczać — «доставлять (регулярно)»; один раз донести — dostarczyć"
+            }
           ]
         }
       },
-      { "who": "A", "text": "Na uzupełnienie braków jest czternaście dni.", "ru": "На донесение недостающего даётся четырнадцать дней." },
-      { "who": "B", "text": "A czy mogę wysłać ją pocztą?", "ru": "А можно отправить его почтой?" },
-      { "who": "A", "text": "Tak, liczy się data stempla pocztowego.", "ru": "Да, считается дата почтового штемпеля." },
+      {
+        "who": "A",
+        "text": "Na uzupełnienie braków jest czternaście dni.",
+        "ru": "На донесение недостающего даётся четырнадцать дней."
+      },
+      {
+        "who": "B",
+        "text": "A czy mogę wysłać ją pocztą?",
+        "ru": "А можно отправить его почтой?"
+      },
+      {
+        "who": "A",
+        "text": "Tak, liczy się data stempla pocztowego.",
+        "ru": "Да, считается дата почтового штемпеля."
+      },
       {
         "who": "B",
         "text": "Świetnie, dziękuję za pomoc. Do widzenia.",
         "ru": "Отлично, спасибо за помощь. До свидания.",
         "gap": {
+          "task": "Поблагодари за помощь и попрощайся.",
           "traps": [
-            { "text": "Super, dzięki za pomoc. Na razie!", "kind": "register", "why": "«dzięki», «na razie» — для друзей; в ведомстве — dziękuję, do widzenia" },
-            { "text": "Świetnie, proszę bardzo. Do widzenia.", "kind": "pragmatics", "why": "«proszę bardzo» — ответ на благодарность, а благодарить нужно тебе" }
+            {
+              "text": "Super, dzięki za pomoc. Na razie!",
+              "kind": "register",
+              "why": "«dzięki», «na razie» — для друзей; в ведомстве — dziękuję, do widzenia"
+            },
+            {
+              "text": "Świetnie, proszę bardzo. Do widzenia.",
+              "kind": "pragmatics",
+              "why": "«proszę bardzo» — ответ на благодарность, а благодарить нужно тебе"
+            },
+            {
+              "text": "Świetnie, dziękuję za pomocy. Do widzenia.",
+              "kind": "case",
+              "why": "dziękować za + винительный: za pomoc",
+              "rules": [
+                "prep_acc"
+              ]
+            }
           ]
         }
       }
@@ -69,31 +172,87 @@
     "title": "Заблокировать карту",
     "setting": "Ты в отделении банка: кажется, у тебя украли карту. Консультантка — на «Вы».",
     "level": "B1",
-    "roles": { "A": { "name": "Konsultantka" }, "B": { "name": "Ty", "user": true } },
+    "roles": {
+      "A": {
+        "name": "Konsultantka"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
     "lines": [
-      { "who": "A", "text": "Dzień dobry, w czym mogę pomóc?", "ru": "Здравствуйте, чем могу помочь?" },
+      {
+        "who": "A",
+        "text": "Dzień dobry, w czym mogę pomóc?",
+        "ru": "Здравствуйте, чем могу помочь?"
+      },
       {
         "who": "B",
         "text": "Chyba ukradli mi kartę i chcę ją zablokować.",
         "ru": "Кажется, у меня украли карту, и я хочу её заблокировать.",
-        "chunks": ["banking-004"],
+        "chunks": [
+          "banking-004"
+        ],
         "gap": {
+          "task": "Объясни, что у тебя, кажется, украли карту, и попроси её заблокировать.",
           "traps": [
-            { "text": "Chyba ukradli u mnie kartę i chcę ją zablokować.", "kind": "calque", "why": "«украли у меня» — по-польски дательный: ukradli mi" },
-            { "text": "Chyba ukradli mi kartę i chcę jej zablokować.", "kind": "case", "why": "zablokować что — винительный: ją", "rules": ["direct_object_acc"] }
+            {
+              "text": "Chyba ukradli u mnie kartę i chcę ją zablokować.",
+              "kind": "calque",
+              "why": "«украли у меня» — по-польски дательный: ukradli mi"
+            },
+            {
+              "text": "Chyba ukradli mi kartę i chcę jej zablokować.",
+              "kind": "case",
+              "why": "zablokować что — винительный: ją",
+              "rules": [
+                "direct_object_acc"
+              ]
+            },
+            {
+              "text": "Chyba ukradli mi kartę i chcę ją zablokowywać.",
+              "kind": "aspect",
+              "why": "нужен разовый результат — совершенный вид: zablokować"
+            }
           ]
         }
       },
-      { "who": "A", "text": "Oczywiście. Poproszę dowód osobisty albo paszport.", "ru": "Конечно. Попрошу удостоверение личности или паспорт." },
-      { "who": "B", "text": "Proszę, oto paszport.", "ru": "Пожалуйста, вот паспорт." },
+      {
+        "who": "A",
+        "text": "Oczywiście. Poproszę dowód osobisty albo paszport.",
+        "ru": "Конечно. Попрошу удостоверение личности или паспорт."
+      },
+      {
+        "who": "B",
+        "text": "Proszę, oto paszport.",
+        "ru": "Пожалуйста, вот паспорт."
+      },
       {
         "who": "A",
         "text": "Karta jest już zablokowana. Zamówić nową?",
         "ru": "Карта уже заблокирована. Заказать новую?",
         "gap": {
+          "task": "Консультантка говорит, что карта уже заблокирована, и предлагает заказать новую.",
           "traps": [
-            { "text": "Karta jest już zablokowany. Zamówić nową?", "kind": "agreement", "why": "karta — женского рода: zablokowana" },
-            { "text": "Karta jest już blokowana. Zamówić nową?", "kind": "aspect", "why": "jest blokowana — «блокируется» (процесс); результат — zablokowana" }
+            {
+              "text": "Karta jest już zablokowany. Zamówić nową?",
+              "kind": "agreement",
+              "why": "karta — женского рода: zablokowana"
+            },
+            {
+              "text": "Karta jest już blokowana. Zamówić nową?",
+              "kind": "aspect",
+              "why": "jest blokowana — «блокируется» (процесс); результат — zablokowana"
+            },
+            {
+              "text": "Karta jest już zablokowana. Zamówić nowej?",
+              "kind": "case",
+              "why": "zamówić что — винительный: nową",
+              "rules": [
+                "direct_object_acc"
+              ]
+            }
           ]
         }
       },
@@ -102,27 +261,577 @@
         "text": "Tak, poproszę. Ile to kosztuje?",
         "ru": "Да, пожалуйста. Сколько это стоит?",
         "gap": {
+          "task": "Согласись на новую карту и спроси, сколько это стоит.",
           "traps": [
-            { "text": "Tak, poproszę. Ile to stoi?", "kind": "calque", "why": "stać — «стоять»; о цене — kosztować: ile to kosztuje" },
-            { "text": "Nie, poproszę. Ile to kosztuje?", "kind": "pragmatics", "why": "«нет, пожалуйста» — противоречие: новую карту ведь хочешь" }
+            {
+              "text": "Tak, poproszę. Ile to stoi?",
+              "kind": "calque",
+              "why": "stać — «стоять»; о цене — kosztować: ile to kosztuje"
+            },
+            {
+              "text": "Nie, poproszę. Ile to kosztuje?",
+              "kind": "pragmatics",
+              "why": "«нет, пожалуйста» — противоречие: новую карту ведь хочешь"
+            },
+            {
+              "text": "Tak, daj. Ile to kosztuje?",
+              "kind": "register",
+              "why": "«daj» — на «ты» и резко; в банке — poproszę"
+            }
           ]
         }
       },
-      { "who": "A", "text": "Nowa karta jest bezpłatna. Przyjdzie pocztą w ciągu tygodnia.", "ru": "Новая карта бесплатная. Придёт почтой в течение недели." },
+      {
+        "who": "A",
+        "text": "Nowa karta jest bezpłatna. Przyjdzie pocztą w ciągu tygodnia.",
+        "ru": "Новая карта бесплатная. Придёт почтой в течение недели."
+      },
       {
         "who": "B",
         "text": "A jak do tego czasu wypłacę pieniądze?",
         "ru": "А как я до тех пор сниму деньги?",
-        "chunks": ["banking-003"],
+        "chunks": [
+          "banking-003"
+        ],
         "gap": {
+          "task": "Спроси, как до тех пор снимать деньги.",
           "traps": [
-            { "text": "A jak do tego czasu zdejmę pieniądze?", "kind": "calque", "why": "zdjąć — «снять» одежду; деньги снимают — wypłacić" },
-            { "text": "A jak do tego czasu wypłacę pieniędzy?", "kind": "case", "why": "wypłacić что — винительный: pieniądze", "rules": ["direct_object_acc"] }
+            {
+              "text": "A jak do tego czasu zdejmę pieniądze?",
+              "kind": "calque",
+              "why": "zdjąć — «снять» одежду; деньги снимают — wypłacić"
+            },
+            {
+              "text": "A jak do tego czasu wypłacę pieniędzy?",
+              "kind": "case",
+              "why": "wypłacić что — винительный: pieniądze",
+              "rules": [
+                "direct_object_acc"
+              ]
+            },
+            {
+              "text": "A jak do tego czasu wpłacę pieniądze?",
+              "kind": "pragmatics",
+              "why": "wpłacić — «внести (на счёт)», а снять — wypłacić"
+            }
           ]
         }
       },
-      { "who": "A", "text": "W aplikacji można wygenerować kod BLIK i wypłacić gotówkę z bankomatu bez karty.", "ru": "В приложении можно создать код BLIK и снять наличные в банкомате без карты." },
-      { "who": "B", "text": "Świetnie, bardzo dziękuję za pomoc.", "ru": "Отлично, большое спасибо за помощь." }
+      {
+        "who": "A",
+        "text": "W aplikacji można wygenerować kod BLIK i wypłacić gotówkę z bankomatu bez karty.",
+        "ru": "В приложении можно создать код BLIK и снять наличные в банкомате без карты."
+      },
+      {
+        "who": "B",
+        "text": "Świetnie, bardzo dziękuję za pomoc.",
+        "ru": "Отлично, большое спасибо за помощь."
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "paperwork-03",
+    "theme": "paperwork",
+    "title": "Заявление на визу",
+    "setting": "Ты в ужонде (urząd), подаёшь документы. Вы на «Вы».",
+    "level": "B1",
+    "roles": {
+      "A": {
+        "name": "Urzędniczka"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Dzień dobry. W czym mogę pomóc?",
+        "ru": "Здравствуйте. Чем могу помочь?"
+      },
+      {
+        "who": "B",
+        "text": "Dzień dobry, chcę złożyć wniosek o wizę.",
+        "ru": "Здравствуйте, я хочу подать заявление на визу.",
+        "chunks": [
+          "formalities-001"
+        ],
+        "gap": {
+          "task": "Поздоровайся и скажи, что хочешь подать заявление на визу.",
+          "traps": [
+            {
+              "text": "Dzień dobry, chcę złożyć wniosek na wizę.",
+              "kind": "prep",
+              "why": "заявление на что — wniosek o coś (o + Biernik)",
+              "rules": [
+                "prep_acc"
+              ]
+            },
+            {
+              "text": "Dzień dobry, chcę podać wniosek o wizę.",
+              "kind": "calque",
+              "why": "«подать заявление» — złożyć wniosek"
+            },
+            {
+              "text": "Cześć, chcę złożyć wniosek o wizę.",
+              "kind": "register",
+              "why": "в учреждении — Dzień dobry, а не «cześć»"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Najpierw proszę pobrać numerek z automatu.",
+        "ru": "Сначала, пожалуйста, возьмите талончик в автомате.",
+        "chunks": [
+          "formalities-003"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Już mam. Czy mogę wypełnić wniosek długopisem?",
+        "ru": "Уже взял(а). Можно заполнить заявление ручкой?"
+      },
+      {
+        "who": "A",
+        "text": "Tak, ale proszę wypełnić wniosek drukowanymi literami.",
+        "ru": "Да, но заполните заявление печатными буквами.",
+        "chunks": [
+          "formalities-004"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Dobrze. A kiedy będzie decyzja?",
+        "ru": "Хорошо. А когда будет решение?",
+        "gap": {
+          "task": "Согласись и спроси, когда будет решение.",
+          "traps": [
+            {
+              "text": "Dobrze. A kiedy będzie decyzją?",
+              "kind": "case",
+              "why": "подлежащее — Mianownik: decyzja",
+              "rules": [
+                "subject_nom"
+              ]
+            },
+            {
+              "text": "Dobrze. A kiedy będzie rozwiązanie?",
+              "kind": "false-friend",
+              "why": "rozwiązanie — решение задачи; решение ведомства — decyzja"
+            },
+            {
+              "text": "Dobrze. A kiedy będzie decyzja, kochana?",
+              "kind": "register",
+              "why": "к чиновнице — без фамильярности"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Zwykle po miesiącu. Sprawa jest w toku, a w razie pytań proszę dzwonić.",
+        "ru": "Обычно через месяц. Дело будет на рассмотрении, а если возникнут вопросы — звоните.",
+        "chunks": [
+          "formalities-008",
+          "formalities-015"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "A jeśli decyzja będzie negatywna?",
+        "ru": "А если решение будет отрицательным?"
+      },
+      {
+        "who": "A",
+        "text": "Wtedy można odwołać się od decyzji w ciągu czternastu dni.",
+        "ru": "Тогда решение можно обжаловать в течение четырнадцати дней.",
+        "chunks": [
+          "formalities-009"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Dziękuję. Mam nadzieję, że uda się załatwić sprawę bez problemów.",
+        "ru": "Спасибо. Надеюсь, удастся уладить дело без проблем.",
+        "chunks": [
+          "formalities-010"
+        ],
+        "gap": {
+          "task": "Поблагодари и скажи, что надеешься уладить дело без проблем.",
+          "traps": [
+            {
+              "text": "Dziękuję. Mam nadzieję, że uda się załatwić sprawę bez problemy.",
+              "kind": "case",
+              "why": "bez + Dopełniacz: bez problemów",
+              "rules": [
+                "prep_gen"
+              ]
+            },
+            {
+              "text": "Dziękuję. Mam nadzieję, że uda się ułożyć sprawę bez problemów.",
+              "kind": "calque",
+              "why": "«уладить дело» — załatwić sprawę"
+            },
+            {
+              "text": "Dziękuję. Mam nadzieję, że uda się załatwiać sprawę bez problemów.",
+              "kind": "aspect",
+              "why": "один результат — załatwić"
+            }
+          ]
+        }
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "paperwork-04",
+    "theme": "paperwork",
+    "title": "Дела после переезда",
+    "setting": "Коллега Ася даёт советы после твоего переезда. Вы на «ты».",
+    "level": "B1",
+    "roles": {
+      "A": {
+        "name": "Asia"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Masz nowe mieszkanie? To musisz się teraz zameldować, wiesz?",
+        "ru": "У тебя новая квартира? Тогда тебе надо оформить регистрацию, знаешь?",
+        "chunks": [
+          "formalities-011"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Wiem, zamelduję się jutro na pobyt czasowy.",
+        "ru": "Знаю, завтра оформлю временную регистрацию.",
+        "chunks": [
+          "formalities-011"
+        ],
+        "gap": {
+          "task": "Скажи, что знаешь и завтра оформишь временную регистрацию.",
+          "traps": [
+            {
+              "text": "Wiem, zarejestruję się jutro na pobyt czasowy.",
+              "kind": "calque",
+              "why": "регистрация по месту жительства — zameldować się"
+            },
+            {
+              "text": "Wiem, zamelduję się jutro na pobycie czasowym.",
+              "kind": "case",
+              "why": "na + Biernik (цель): na pobyt czasowy"
+            },
+            {
+              "text": "Wiem, zameldowałem się jutro na pobyt czasowy.",
+              "kind": "pragmatics",
+              "why": "«завтра» — будущее: zamelduję się"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "A co z pracą? Przedłużą ci umowę o pracę?",
+        "ru": "А что с работой? Тебе продлят трудовой договор?",
+        "chunks": [
+          "formalities-012"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Tak, szef obiecał, że przedłuży mi umowę.",
+        "ru": "Да, начальник обещал, что продлит мне договор.",
+        "chunks": [
+          "formalities-012"
+        ],
+        "gap": {
+          "task": "Скажи, что начальник обещал продлить тебе договор.",
+          "traps": [
+            {
+              "text": "Tak, szef obiecał, że przedłuży mnie umowę.",
+              "kind": "case",
+              "why": "кому — Celownik: mi",
+              "rules": [
+                "verb_dat"
+              ]
+            },
+            {
+              "text": "Tak, szef obiecał, że przedłuża mi umowę.",
+              "kind": "aspect",
+              "why": "обещание на будущее — przedłuży"
+            },
+            {
+              "text": "Tak, szef obiecał, że pociągnie mi umowę.",
+              "kind": "calque",
+              "why": "продлить — przedłużyć; pociągnąć — потянуть"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Super. Pamiętaj, że przysługuje ci prawo do urlopu, nawet na okresie próbnym.",
+        "ru": "Супер. Помни, что ты имеешь право на отпуск даже на испытательном сроке.",
+        "chunks": [
+          "formalities-013"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Naprawdę? Zgodnie z przepisami?",
+        "ru": "Правда? По закону?",
+        "chunks": [
+          "formalities-014"
+        ],
+        "gap": {
+          "task": "Удивись и уточни, правда ли это по закону.",
+          "traps": [
+            {
+              "text": "Naprawdę? Zgodnie przepisom?",
+              "kind": "case",
+              "why": "по-польски: zgodnie z + Narzędnik",
+              "rules": [
+                "prep_z_instr"
+              ]
+            },
+            {
+              "text": "Naprawdę? Po przepisach?",
+              "kind": "calque",
+              "why": "«по закону, по правилам» — zgodnie z przepisami"
+            },
+            {
+              "text": "Naprawdę? Zgodnie z przepisami, proszę pani?",
+              "kind": "register",
+              "why": "с коллегой — на «ты»"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Tak. A masz już konto? Musisz otworzyć konto w banku, żeby dostawać pensję.",
+        "ru": "Да. А счёт у тебя уже есть? Нужно открыть счёт в банке, чтобы получать зарплату.",
+        "chunks": [
+          "banking-001"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Mam. Podaj mi numer konta, zrobię ci przelew za bilety na koncert.",
+        "ru": "Есть. Скажи мне номер счёта, я переведу тебе деньги за билеты на концерт.",
+        "chunks": [
+          "banking-012",
+          "banking-002"
+        ],
+        "gap": {
+          "task": "Скажи, что счёт есть, и попроси её номер счёта — переведёшь ей деньги за билеты на концерт.",
+          "traps": [
+            {
+              "text": "Mam. Podaj mi numer konta, zrobię ci przekaz za bilety na koncert.",
+              "kind": "false-friend",
+              "why": "банковский перевод — przelew; przekaz — почтовый перевод"
+            },
+            {
+              "text": "Mam. Podaj mi numer konta, zrobię tobie przelew za bilety na koncert.",
+              "kind": "case",
+              "why": "без логического ударения — краткая форма: ci",
+              "rules": [
+                "pron_short_long"
+              ]
+            },
+            {
+              "text": "Mam. Podaj mi numer konta, zrobię ci przelew za bilety do koncertu.",
+              "kind": "prep",
+              "why": "билеты на что — bilety na koncert"
+            }
+          ]
+        }
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "paperwork-05",
+    "theme": "paperwork",
+    "title": "На почте",
+    "setting": "Ты на почте, у окошка. Вы на «Вы».",
+    "level": "A2",
+    "roles": {
+      "A": {
+        "name": "Pani z okienka"
+      },
+      "B": {
+        "name": "Ty",
+        "user": true
+      }
+    },
+    "lines": [
+      {
+        "who": "A",
+        "text": "Dzień dobry, następna osoba proszę.",
+        "ru": "Здравствуйте, следующий, пожалуйста."
+      },
+      {
+        "who": "B",
+        "text": "Dzień dobry, chcę odebrać paczkę. Oto awizo.",
+        "ru": "Здравствуйте, я хочу получить посылку. Вот извещение.",
+        "chunks": [
+          "banking-007",
+          "banking-008"
+        ],
+        "gap": {
+          "task": "Поздоровайся, скажи, что хочешь получить посылку, и протяни извещение.",
+          "traps": [
+            {
+              "text": "Dzień dobry, chcę odebrać posyłkę. Oto awizo.",
+              "kind": "calque",
+              "why": "посылка — paczka"
+            },
+            {
+              "text": "Dzień dobry, chcę odebrać paczka. Oto awizo.",
+              "kind": "case",
+              "why": "прямое дополнение — Biernik: paczkę",
+              "rules": [
+                "direct_object_acc"
+              ]
+            },
+            {
+              "text": "Dzień dobry, chcę odbierać paczkę. Oto awizo.",
+              "kind": "aspect",
+              "why": "разовое действие — odebrać"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Proszę. Coś jeszcze?",
+        "ru": "Пожалуйста. Что-нибудь ещё?"
+      },
+      {
+        "who": "B",
+        "text": "Tak, chcę też nadać tę paczkę do Niemiec.",
+        "ru": "Да, ещё хочу отправить эту посылку в Германию.",
+        "chunks": [
+          "banking-006"
+        ],
+        "gap": {
+          "task": "Скажи, что ещё хочешь отправить эту посылку в Германию.",
+          "traps": [
+            {
+              "text": "Tak, chcę też nadać tę paczkę w Niemcy.",
+              "kind": "prep",
+              "why": "в страну (куда?) — do + Dopełniacz: do Niemiec",
+              "rules": [
+                "prep_gen"
+              ]
+            },
+            {
+              "text": "Tak, chcę też podać tę paczkę do Niemiec.",
+              "kind": "false-friend",
+              "why": "podać — подать, передать; отправить посылку — nadać"
+            },
+            {
+              "text": "Tak, chcę też nadać ten paczkę do Niemiec.",
+              "kind": "agreement",
+              "why": "paczka — женский род: tę"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Dwadzieścia osiem złotych. Karta czy gotówka?",
+        "ru": "Двадцать восемь злотых. Карта или наличные?"
+      },
+      {
+        "who": "B",
+        "text": "Kartą, bo nie mam drobnych.",
+        "ru": "Картой, у меня нет мелочи.",
+        "chunks": [
+          "banking-005",
+          "banking-011"
+        ],
+        "gap": {
+          "task": "Скажи, что заплатишь картой, потому что у тебя нет мелочи.",
+          "traps": [
+            {
+              "text": "Kartę, bo nie mam drobnych.",
+              "kind": "case",
+              "why": "платить чем — Narzędnik: kartą",
+              "rules": [
+                "tool_instr"
+              ]
+            },
+            {
+              "text": "Kartą, bo nie mam drobne.",
+              "kind": "case",
+              "why": "после отрицания — Dopełniacz: drobnych",
+              "rules": [
+                "neg_genitive"
+              ]
+            },
+            {
+              "text": "Kartą, bo nie mam małych.",
+              "kind": "calque",
+              "why": "мелочь — drobne"
+            }
+          ]
+        }
+      },
+      {
+        "who": "A",
+        "text": "Proszę. U nas można też zapłacić rachunki albo wpłacić pieniądze na konto.",
+        "ru": "Пожалуйста. У нас можно также оплатить счета или внести деньги на счёт.",
+        "chunks": [
+          "banking-009",
+          "banking-010"
+        ]
+      },
+      {
+        "who": "B",
+        "text": "Świetnie, to zapłacę rachunek za prąd.",
+        "ru": "Отлично, тогда оплачу счёт за электричество.",
+        "chunks": [
+          "banking-009"
+        ],
+        "gap": {
+          "task": "Обрадуйся и скажи, что тогда оплатишь счёт за электричество.",
+          "traps": [
+            {
+              "text": "Świetnie, to zapłacę rachunek od prądu.",
+              "kind": "prep",
+              "why": "счёт за что — rachunek za coś",
+              "rules": [
+                "prep_acc"
+              ]
+            },
+            {
+              "text": "Świetnie, to zapłacę konto za prąd.",
+              "kind": "false-friend",
+              "why": "konto — банковский счёт; счёт к оплате — rachunek"
+            },
+            {
+              "text": "Świetnie, to zapłacę rachunku za prąd.",
+              "kind": "case",
+              "why": "прямое дополнение — Biernik: rachunek",
+              "rules": [
+                "direct_object_acc"
+              ]
+            }
+          ]
+        }
+      }
     ],
     "verified": false
   }
