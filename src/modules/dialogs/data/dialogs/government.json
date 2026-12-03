@@ -50,6 +50,18 @@
               "text": "Nie martw się, mamo. Wszystko w porządku, tylko nudzę się za tobą.",
               "kind": "false-friend",
               "why": "nudzić się — «скучать от безделья»; по человеку — tęsknić"
+            },
+            {
+              "text": "Nie wzruszaj się, mamo. Wszystko w porządku, tylko tęsknię za tobą.",
+              "kind": "false-friend",
+              "why": "wzruszać się — растрогаться; «не волнуйся» — nie martw się",
+              "sense": true
+            },
+            {
+              "text": "Nie martw się, mamo. Wszystko w porządku, prosto tęsknię za tobą.",
+              "kind": "false-friend",
+              "why": "prosto — «прямо»; «просто скучаю» — po prostu / tylko",
+              "sense": true
             }
           ]
         }
@@ -86,6 +98,18 @@
               "text": "Powoli tak. A w Krakowie można się zakochiwać!",
               "kind": "aspect",
               "why": "разовое «влюбиться» — совершенный вид: zakochać się"
+            },
+            {
+              "text": "Cichutko tak. A w Krakowie można się zakochać!",
+              "kind": "false-friend",
+              "why": "cichutko — тихонько (негромко); «потихоньку» (постепенно) — powoli / pomału",
+              "sense": true
+            },
+            {
+              "text": "Powoli tak. A w Krakowie można się kochać!",
+              "kind": "false-friend",
+              "why": "kochać się — заниматься любовью; влюбиться — zakochać się",
+              "sense": true
             }
           ]
         }
@@ -129,6 +153,18 @@
               "text": "Dbam, dbam. Chodzę na basen i codziennie uczę polskiego.",
               "kind": "calque",
               "why": "учить самому — uczyć się; uczyć — учить кого-то"
+            },
+            {
+              "text": "Dbam, dbam. Chodzę do basenu i codziennie uczę się polskiego.",
+              "kind": "prep",
+              "why": "«хожу в бассейн» — chodzę na basen",
+              "sense": true
+            },
+            {
+              "text": "Dbam, dbam. Chodzę na basen i codziennie uczę się po polsku.",
+              "kind": "calque",
+              "why": "po polsku — «по-польски, на польском»; учить польский — uczyć się polskiego",
+              "sense": true
             }
           ]
         }
@@ -168,6 +204,18 @@
               "text": "Jasne. Muszę kończyć, będę dzwonić do ciebie w niedzielę.",
               "kind": "aspect",
               "why": "один звонок — zadzwonię; będę dzwonić — «буду звонить» (процесс, регулярно)"
+            },
+            {
+              "text": "Jasne. Mi pora, zadzwonię do ciebie w niedzielę.",
+              "kind": "calque",
+              "why": "«мне пора» — muszę kończyć / na mnie już czas",
+              "sense": true
+            },
+            {
+              "text": "Jasne. Muszę kończyć, pozwolę ci w niedzielę.",
+              "kind": "false-friend",
+              "why": "pozwolić — позволить; позвонить — zadzwonić",
+              "sense": true
             }
           ]
         }
@@ -208,12 +256,23 @@
               "text": "Nie ma za co, mamo. Do widzenia!",
               "kind": "register",
               "why": "с мамой не прощаются официальным do widzenia"
+            },
+            {
+              "text": "Na zdrowie, mamo. Pa!",
+              "kind": "pragmatics",
+              "why": "na zdrowie — тост или «будь здоров» при чихании; ответ на «спасибо» — nie ma za co",
+              "sense": true
+            },
+            {
+              "text": "Nie stoi podziękowania, mamo. Pa!",
+              "kind": "calque",
+              "why": "«не стоит благодарности» — nie ma za co; stoi — «стоит (на ногах)»",
+              "sense": true
             }
           ]
         }
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "government-02",
@@ -269,6 +328,18 @@
               "rules": [
                 "prep_z_instr"
               ]
+            },
+            {
+              "text": "Tak, ale potrzebuję pomocy po gramatyce.",
+              "kind": "calque",
+              "why": "«помощь по грамматике» — pomoc z gramatyką",
+              "sense": true
+            },
+            {
+              "text": "Tak, gotuję się, ale potrzebuję pomocy z gramatyką.",
+              "kind": "false-friend",
+              "why": "gotować się — вариться, кипеть; готовиться — przygotowywać się",
+              "sense": true
             }
           ]
         }
@@ -311,6 +382,18 @@
               "rules": [
                 "prep_gen"
               ]
+            },
+            {
+              "text": "Tak, słucham się muzyki, ale bez słów.",
+              "kind": "false-friend",
+              "why": "słuchać się — слушаться (родителей); слушать музыку — słuchać muzyki",
+              "sense": true
+            },
+            {
+              "text": "Tak, słucham muzyki, ale bez wyrazów.",
+              "kind": "false-friend",
+              "why": "wyraz — слово как единица языка, выражение (лица); песня без слов — bez słów",
+              "sense": true
             }
           ]
         }
@@ -354,6 +437,18 @@
               "rules": [
                 "prep_place_instr"
               ]
+            },
+            {
+              "text": "W piątek. Denerwuję się przed egzaminem, bo to dla mnie bardzo ważnie.",
+              "kind": "false-friend",
+              "why": "ważnie — «с важным видом»; «это важно» — to ważne / zależy mi",
+              "sense": true
+            },
+            {
+              "text": "W piątek. Denerwuję się przed egzaminem, bo to dla mnie pryncypialne.",
+              "kind": "false-friend",
+              "why": "pryncypialny — принципиальный (о человеке); «для меня это важно» — zależy mi na tym",
+              "sense": true
             }
           ]
         }
@@ -393,6 +488,18 @@
               "rules": [
                 "location_loc"
               ]
+            },
+            {
+              "text": "W nowym korpusie. Nie wiem, jak tam dojść, muszę zapytać o drogę.",
+              "kind": "false-friend",
+              "why": "korpus — туловище, армейский корпус; корпус университета — budynek",
+              "sense": true
+            },
+            {
+              "text": "W nowym zdaniu. Nie wiem, jak tam dojść, muszę zapytać o drogę.",
+              "kind": "false-friend",
+              "why": "zdanie — предложение, мнение; здание — budynek",
+              "sense": true
             }
           ]
         }
@@ -432,6 +539,18 @@
               "text": "Super, liczę na pana!",
               "kind": "register",
               "why": "с одногруппником на «ты» — na ciebie"
+            },
+            {
+              "text": "Super, mam nadzieję na ciebie!",
+              "kind": "calque",
+              "why": "«надеюсь на тебя» — liczę na ciebie; mieć nadzieję na — надеяться на событие",
+              "sense": true
+            },
+            {
+              "text": "Super, rozliczam na ciebie!",
+              "kind": "false-friend",
+              "why": "rozliczać — рассчитываться (деньгами); «рассчитываю на тебя» — liczę na ciebie",
+              "sense": true
             }
           ]
         },
@@ -439,8 +558,7 @@
           "verbs-017"
         ]
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "government-03",
@@ -494,6 +612,18 @@
               "text": "Gratuluję pani awansu! Trochę pani zazdroszczę.",
               "kind": "register",
               "why": "это подруга, вы на «ты»"
+            },
+            {
+              "text": "Gratuluję ci podwyżki! Trochę ci zazdroszczę.",
+              "kind": "false-friend",
+              "why": "podwyżka — прибавка к зарплате; повышение в должности — awans",
+              "sense": true
+            },
+            {
+              "text": "Pozdrawiam cię z awansem! Trochę ci zazdroszczę.",
+              "kind": "false-friend",
+              "why": "pozdrawiać — передавать привет; поздравлять — gratulować",
+              "sense": true
             }
           ]
         }
@@ -539,6 +669,18 @@
               "rules": [
                 "prep_gen"
               ]
+            },
+            {
+              "text": "Pyszne! A kto będzie uczył dzieci po angielsku zamiast ciebie?",
+              "kind": "calque",
+              "why": "po angielsku — «на английском»; учить английскому — uczyć angielskiego",
+              "sense": true
+            },
+            {
+              "text": "Pyszne! A kto będzie wykładał dzieciom angielski zamiast ciebie?",
+              "kind": "false-friend",
+              "why": "wykładać — читать лекции в вузе; учить детей — uczyć",
+              "sense": true
             }
           ]
         }
@@ -582,6 +724,18 @@
               "rules": [
                 "location_loc"
               ]
+            },
+            {
+              "text": "No i musisz odstawiać swoje zdanie na zebraniach.",
+              "kind": "false-friend",
+              "why": "odstawiać — отставлять (в сторону); отстаивать мнение — bronić zdania",
+              "sense": true
+            },
+            {
+              "text": "No i musisz bronić swojego zdania na zbiorach.",
+              "kind": "false-friend",
+              "why": "zbiory — коллекции, урожай; собрания — zebrania",
+              "sense": true
             }
           ]
         }
@@ -621,6 +775,18 @@
               "text": "Muszę pilnować Zosi we wtorki.",
               "kind": "pragmatics",
               "why": "ты предлагаешь помощь — «могу», а не «должен/должна»"
+            },
+            {
+              "text": "Mogę przypatrywać się Zosi we wtorki.",
+              "kind": "false-friend",
+              "why": "przypatrywać się — пристально разглядывать; присматривать за ребёнком — pilnować",
+              "sense": true
+            },
+            {
+              "text": "Mogę pilnować Zosi po wtorkach.",
+              "kind": "calque",
+              "why": "po wtorkach — «после вторников»; по вторникам — we wtorki",
+              "sense": true
             }
           ]
         }
@@ -663,6 +829,18 @@
               "text": "Jasne. Zosia słyszy rodziców, to i mnie usłyszy.",
               "kind": "calque",
               "why": "«слушаться» — słuchać (się); słyszeć — просто «слышать»"
+            },
+            {
+              "text": "Jasne. Zosia słucha się rodziców, znaczy i mnie posłucha.",
+              "kind": "calque",
+              "why": "znaczy — «то есть, я имею в виду»; «значит» (следовательно) — to / więc",
+              "sense": true
+            },
+            {
+              "text": "Jasne. Zosia słucha się rodziców, to i mnie wysłucha.",
+              "kind": "false-friend",
+              "why": "wysłuchać — выслушать до конца; послушаться — posłuchać",
+              "sense": true
             }
           ]
         },
@@ -678,7 +856,6 @@
           "verbcase-009"
         ]
       }
-    ],
-    "verified": false
+    ]
   }
 ]

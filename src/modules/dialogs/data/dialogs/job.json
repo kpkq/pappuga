@@ -47,6 +47,18 @@
               "text": "Przez pięć lat pracuję w sprzedaży.",
               "kind": "prep",
               "why": "przez pięć lat — о законченном периоде; «уже пять лет и сейчас» — od pięciu lat"
+            },
+            {
+              "text": "Od pięciu lat pracuję w oddziale sprzedaży.",
+              "kind": "false-friend",
+              "why": "oddział — филиал, отделение (банка, больницы); отдел — dział",
+              "sense": true
+            },
+            {
+              "text": "Od pięciu lat pracuję w realizacji.",
+              "kind": "false-friend",
+              "why": "realizacja — осуществление (проекта); продажи — sprzedaż",
+              "sense": true
             }
           ]
         }
@@ -77,6 +89,18 @@
               "text": "Chcę się rozwijać, a u Państwa jest taką możliwość.",
               "kind": "case",
               "why": "jest что — именительный: taka możliwość"
+            },
+            {
+              "text": "Chcę się rozwijać, a u Was jest taka możliwość.",
+              "kind": "register",
+              "why": "Wy — фамильярное «вы»; к компании на собеседовании — u Państwa",
+              "sense": true
+            },
+            {
+              "text": "Chcę rosnąć, a u Państwa jest taka możliwość.",
+              "kind": "calque",
+              "why": "rosnąć — расти (о теле, растениях); профессионально — rozwijać się",
+              "sense": true
             }
           ]
         }
@@ -102,6 +126,18 @@
               "text": "Rozumiem. Kiedy mogłaby Pani skończyć?",
               "kind": "pragmatics",
               "why": "спрашивают, когда можешь начать, а не закончить"
+            },
+            {
+              "text": "Rozumiem. Z jakiego czasu mogłaby Pani zacząć?",
+              "kind": "calque",
+              "why": "«с какого времени» — od kiedy",
+              "sense": true
+            },
+            {
+              "text": "Rozumiem. Od kiedy mogłaby Pani począć?",
+              "kind": "false-friend",
+              "why": "począć — зачать (ребёнка), книжное «начать»; начать работу — zacząć",
+              "sense": true
             }
           ]
         }
@@ -130,6 +166,18 @@
               "text": "Od zeszłego miesiąca. Mam miesięczny okres wypowiedzenia.",
               "kind": "pragmatics",
               "why": "«с прошлого месяца» — нелогично: ты ещё не начала"
+            },
+            {
+              "text": "Od przyszłego miesiąca. Mam miesięczny termin zwolnienia.",
+              "kind": "calque",
+              "why": "termin zwolnienia — дата увольнения; срок уведомления — okres wypowiedzenia",
+              "sense": true
+            },
+            {
+              "text": "Od przyszłego miesiąca. Mam miesięczny okres uwiadomienia.",
+              "kind": "calque",
+              "why": "«срок уведомления» по-польски — okres wypowiedzenia",
+              "sense": true
             }
           ]
         }
@@ -166,6 +214,18 @@
               "rules": [
                 "quantity_gen"
               ]
+            },
+            {
+              "text": "Około ośmiu tysięcy złotych na brudno.",
+              "kind": "calque",
+              "why": "na brudno — начерно (черновик); «грязными» — brutto",
+              "sense": true
+            },
+            {
+              "text": "Porządku ośmiu tysięcy złotych brutto.",
+              "kind": "calque",
+              "why": "porządek — порядок (чистота); «порядка (восьми тысяч)» — około / rzędu",
+              "sense": true
             }
           ]
         }
@@ -203,12 +263,23 @@
               "text": "Proszę bardzo, do widzenia.",
               "kind": "pragmatics",
               "why": "proszę bardzo — «пожалуйста», а нужно поблагодарить"
+            },
+            {
+              "text": "Dziękuję Wam bardzo, do widzenia.",
+              "kind": "register",
+              "why": "Wam — «вам» многим людям; одной рекрутерке — dziękuję (Pani)",
+              "sense": true
+            },
+            {
+              "text": "Dziękuję bardzo, czekam na dzwonek.",
+              "kind": "false-friend",
+              "why": "dzwonek — звонок (дверной, школьный); звонок по телефону — telefon",
+              "sense": true
             }
           ]
         }
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "job-02",
@@ -255,6 +326,18 @@
               "text": "Panie Marku, jest u Pana chwila?",
               "kind": "calque",
               "why": "«есть у вас минутка» — по-польски ma Pan chwilę"
+            },
+            {
+              "text": "Panie Marku, macie chwilę?",
+              "kind": "register",
+              "why": "macie — «вы» многим или фамильярно; начальнику — ma Pan",
+              "sense": true
+            },
+            {
+              "text": "Gospodarzu Marku, ma Pan chwilę?",
+              "kind": "false-friend",
+              "why": "gospodarz — хозяин; обращение «господин» — pan (Panie Marku)",
+              "sense": true
             }
           ]
         }
@@ -288,6 +371,18 @@
               "text": "Czy mogę brać wolne w piątek?",
               "kind": "aspect",
               "why": "разовый выходной — совершенный вид: wziąć wolne"
+            },
+            {
+              "text": "Czy mogę wziąć wyjściowy w piątek?",
+              "kind": "false-friend",
+              "why": "wyjściowy — выходной (наряд, «на выход»); выходной день — wolne",
+              "sense": true
+            },
+            {
+              "text": "Czy mogę w piątek nie wyjść na pracę?",
+              "kind": "calque",
+              "why": "«не выйти на работу» — nie przyjść do pracy",
+              "sense": true
             }
           ]
         }
@@ -322,6 +417,18 @@
               "text": "A co z raportem? Termin mija do poniedziałku.",
               "kind": "prep",
               "why": "срок истекает «в понедельник» — w poniedziałek"
+            },
+            {
+              "text": "A co z odczytem? Termin mija w poniedziałek.",
+              "kind": "false-friend",
+              "why": "odczyt — публичная лекция, показания счётчика; отчёт — raport",
+              "sense": true
+            },
+            {
+              "text": "A co z raportem? Termin wycieka w poniedziałek.",
+              "kind": "calque",
+              "why": "wyciekać — вытекать (о жидкости); срок истекает — termin mija",
+              "sense": true
             }
           ]
         }
@@ -347,6 +454,18 @@
               "text": "Skończę go przed czwartek, obiecuję.",
               "kind": "case",
               "why": "przed (когда?) — творительный: przed czwartkiem"
+            },
+            {
+              "text": "Skończę go ku czwartkowi, obiecuję.",
+              "kind": "calque",
+              "why": "«к четвергу» — do czwartku; ku — устаревшее «по направлению к»",
+              "sense": true
+            },
+            {
+              "text": "Skończę go do czwartku, bądźcie spokojni.",
+              "kind": "register",
+              "why": "bądźcie — «вы» многим; начальнику — niech Pan będzie spokojny",
+              "sense": true
             }
           ]
         }
@@ -385,12 +504,23 @@
               "text": "Przepraszam bardzo!",
               "kind": "pragmatics",
               "why": "начальник отпустил — нужно поблагодарить, а не извиниться"
+            },
+            {
+              "text": "Dziękuję bardzo, bardzo Pana uważam!",
+              "kind": "false-friend",
+              "why": "uważać — считать, обращать внимание; уважать — szanować",
+              "sense": true
+            },
+            {
+              "text": "Dziękuję Wam bardzo!",
+              "kind": "register",
+              "why": "Wam — «вам» многим людям; начальнику — dziękuję Panu",
+              "sense": true
             }
           ]
         }
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "job-03",
@@ -447,6 +577,18 @@
               "rules": [
                 "verb_na_acc"
               ]
+            },
+            {
+              "text": "Dziś nie przyjmuję udziału w spotkaniach — muszę odpisać na maile.",
+              "kind": "calque",
+              "why": "przyjmować — принимать (гостей, лекарство); «принимать участие» — brać udział",
+              "sense": true
+            },
+            {
+              "text": "Dziś nie biorę udziału w spotkaniach — muszę odpowiedzieć na pisma.",
+              "kind": "false-friend",
+              "why": "pismo — официальный документ, бумага; письма по почте — maile",
+              "sense": true
             }
           ]
         }
@@ -486,6 +628,18 @@
               "text": "W piątek? Na pewno dotrzymamy terminu.",
               "kind": "pragmatics",
               "why": "ты удивляешься и сомневаешься, а не обещаешь уложиться"
+            },
+            {
+              "text": "W piątek? Nie wiem, czy wytrzymamy termin.",
+              "kind": "calque",
+              "why": "wytrzymać — выдержать, вытерпеть; уложиться в срок — dotrzymać terminu",
+              "sense": true
+            },
+            {
+              "text": "W piątek? Nie wiem, czy uśpimy.",
+              "kind": "false-friend",
+              "why": "uśpić — усыпить; успеть — zdążyć",
+              "sense": true
             }
           ]
         }
@@ -525,6 +679,18 @@
               "text": "Nie mogę zostać długo — od poniedziałku jestem na wakacji.",
               "kind": "false-friend",
               "why": "отпуск работника — urlop; wakacje — каникулы, к тому же только во мн. ч."
+            },
+            {
+              "text": "Nie mogę się długo zatrzymywać — od poniedziałku jestem na urlopie.",
+              "kind": "false-friend",
+              "why": "zatrzymywać się — останавливаться; задерживаться на работе — zostawać dłużej",
+              "sense": true
+            },
+            {
+              "text": "Nie mogę zostać długo — od poniedziałku jestem na odpuście.",
+              "kind": "false-friend",
+              "why": "odpust — церковный праздник, индульгенция; отпуск — urlop",
+              "sense": true
             }
           ]
         }
@@ -567,12 +733,23 @@
               "rules": [
                 "pron_after_prep"
               ]
+            },
+            {
+              "text": "Ja jestem za niego odpowiedni. Skończę go jutro.",
+              "kind": "false-friend",
+              "why": "odpowiedni — подходящий; ответственный — odpowiedzialny (а «отвечаю за» — odpowiadam za)",
+              "sense": true
+            },
+            {
+              "text": "Ja za niego ręczę. Skończę go jutro.",
+              "kind": "false-friend",
+              "why": "ręczyć — ручаться (за человека); отвечать за работу — odpowiadać za",
+              "sense": true
             }
           ]
         }
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "job-04",
@@ -626,6 +803,18 @@
               "text": "Pracuję w banku, ale na razie w pół etatu.",
               "kind": "prep",
               "why": "устойчиво: na pół etatu"
+            },
+            {
+              "text": "Pracuję w banku, ale na razie na pół stawki.",
+              "kind": "calque",
+              "why": "stawka — тариф, ставка в игре; «на полставки» — na pół etatu",
+              "sense": true
+            },
+            {
+              "text": "Pracuję w banku, ale póki na pół etatu.",
+              "kind": "false-friend",
+              "why": "póki — союз «пока (не)»; «пока» (временно) — na razie",
+              "sense": true
             }
           ]
         }
@@ -663,6 +852,18 @@
               "text": "Naprawdę? Odesłałeś już gdzieś CV?",
               "kind": "false-friend",
               "why": "odesłać — отослать назад, вернуть; отправить — wysłać"
+            },
+            {
+              "text": "Naprawdę? Wysłałeś już gdzieś podsumowanie?",
+              "kind": "false-friend",
+              "why": "podsumowanie — резюме в смысле «итог»; резюме для работы — CV",
+              "sense": true
+            },
+            {
+              "text": "Naprawdę? Wysłałeś już gdzieś ankietę?",
+              "kind": "false-friend",
+              "why": "ankieta — опрос; анкета соискателя — CV / formularz",
+              "sense": true
             }
           ]
         }
@@ -705,6 +906,18 @@
               "rules": [
                 "neg_genitive"
               ]
+            },
+            {
+              "text": "Ja też jestem na okresie doświadczalnym, to nic strasznego.",
+              "kind": "false-friend",
+              "why": "doświadczalny — экспериментальный; испытательный срок — okres próbny",
+              "sense": true
+            },
+            {
+              "text": "Ja też jestem na okresie testowym, to nic strasznego.",
+              "kind": "calque",
+              "why": "okres testowy — пробный период программы или подписки; на работе — okres próbny",
+              "sense": true
             }
           ]
         }
@@ -741,6 +954,18 @@
               "text": "Umowę o pracę będę podpisywać po trzech miesiącach.",
               "kind": "aspect",
               "why": "разовое действие в будущем — podpiszę"
+            },
+            {
+              "text": "Umowę o pracę podpiszę przez trzy miesiące.",
+              "kind": "calque",
+              "why": "przez — «в течение»; «через три месяца» — po trzech miesiącach / za trzy miesiące",
+              "sense": true
+            },
+            {
+              "text": "Umowę o robotę podpiszę po trzech miesiącach.",
+              "kind": "calque",
+              "why": "трудовой договор — umowa o pracę; robota — разговорное «работа, дело»",
+              "sense": true
             }
           ]
         }
@@ -780,6 +1005,18 @@
               "rules": [
                 "direct_object_acc"
               ]
+            },
+            {
+              "text": "U nas można pracować zdalnie i co roku dostawać awans.",
+              "kind": "false-friend",
+              "why": "awans — повышение в должности; прибавка к зарплате — podwyżka",
+              "sense": true
+            },
+            {
+              "text": "U nas można pracować na dystansie i co roku dostawać podwyżkę.",
+              "kind": "calque",
+              "why": "«на дистанционке» — zdalnie; na dystansie — «на дистанции»",
+              "sense": true
             }
           ]
         },
@@ -793,7 +1030,6 @@
         "text": "Brzmi świetnie! Prześlę ci moje CV.",
         "ru": "Звучит отлично! Перешлю тебе своё резюме."
       }
-    ],
-    "verified": false
+    ]
   }
 ]

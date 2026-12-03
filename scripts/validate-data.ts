@@ -78,7 +78,7 @@ if (orphans.length) {
   console.log(`  ⚠ чанков без диалога: ${orphans.length}`);
   for (const id of orphans) console.log(`    - ${id}: ${byId.get(id)!.pl}`);
 }
-if (warnings.length) console.log(`\nПредупреждений: ${warnings.length} (непроверенные предложения, чанки и диалоги)`);
+if (warnings.length) console.log(`\nПредупреждений: ${warnings.length} (непроверенные предложения и чанки)`);
 
 if (errors.length) {
   console.error(`\n❌ Ошибок: ${errors.length}`);

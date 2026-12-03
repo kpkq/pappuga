@@ -47,6 +47,18 @@
               "text": "Wymień mi te buty, trochę mnie cisną.",
               "kind": "register",
               "why": "повелительное «wymień mi» — на «ты» и грубо; к продавщице — вежливый вопрос"
+            },
+            {
+              "text": "Czy mogę zmienić te buty? Trochę mnie cisną.",
+              "kind": "calque",
+              "why": "zmienić buty — переобуться; обменять в магазине — wymienić",
+              "sense": true
+            },
+            {
+              "text": "Czy mogę przemienić te buty? Trochę mnie cisną.",
+              "kind": "false-friend",
+              "why": "przemienić — превратить (во что-то); обменять — wymienić",
+              "sense": true
             }
           ]
         }
@@ -84,6 +96,18 @@
               "text": "Nie, proszę bardzo.",
               "kind": "pragmatics",
               "why": "чек есть — значит, tak, а не nie"
+            },
+            {
+              "text": "Tak, proszę, oto czek.",
+              "kind": "false-friend",
+              "why": "czek — банковский чек (cheque); кассовый чек — paragon",
+              "sense": true
+            },
+            {
+              "text": "Tak, nie ma za co.",
+              "kind": "pragmatics",
+              "why": "nie ma za co — ответ на «спасибо»; когда протягиваешь что-то — proszę",
+              "sense": true
             }
           ]
         }
@@ -112,6 +136,18 @@
               "text": "W takim razie przyniosę o rozmiar większą.",
               "kind": "agreement",
               "why": "rozmiar — мужского рода: o rozmiar większy"
+            },
+            {
+              "text": "W takim razie przyniosę o rozmiar więcej.",
+              "kind": "calque",
+              "why": "więcej — больше по количеству; «на размер больше» — o rozmiar większy",
+              "sense": true
+            },
+            {
+              "text": "W takim razie przyniosę o miarę większy.",
+              "kind": "false-friend",
+              "why": "miara — мерка, мера; размер одежды — rozmiar",
+              "sense": true
             }
           ]
         }
@@ -141,6 +177,18 @@
               "text": "Super, przepraszam.",
               "kind": "pragmatics",
               "why": "извиняться не за что — нужно поблагодарить"
+            },
+            {
+              "text": "Super, dziękuję Wam.",
+              "kind": "register",
+              "why": "Wam — это «вам» многим людям; одной продавщице — просто dziękuję (или dziękuję Pani)",
+              "sense": true
+            },
+            {
+              "text": "Super, wielkie dziękuję.",
+              "kind": "calque",
+              "why": "«большое спасибо» — dziękuję bardzo или wielkie dzięki; «wielkie dziękuję» — смесь двух",
+              "sense": true
             }
           ]
         }
@@ -174,6 +222,18 @@
               "text": "Teraz cisną jeszcze bardziej.",
               "kind": "pragmatics",
               "why": "по заданию размер подошёл, а тут «жмут ещё сильнее»"
+            },
+            {
+              "text": "Teraz są akurat.",
+              "kind": "false-friend",
+              "why": "akurat — «как раз в этот момент»; «как раз» по размеру — w sam raz",
+              "sense": true
+            },
+            {
+              "text": "Teraz leżą jak wlane.",
+              "kind": "calque",
+              "why": "«сидят как влитые» — по-польски leżą jak ulał",
+              "sense": true
             }
           ]
         }
@@ -204,12 +264,23 @@
               "text": "Tak, poproszę torebkę.",
               "kind": "pragmatics",
               "why": "по заданию нужно отказаться, а тут — «да, пакет, пожалуйста»"
+            },
+            {
+              "text": "Nie należy, dziękuję.",
+              "kind": "calque",
+              "why": "nie należy — «не следует, нельзя»; «не надо» — nie trzeba",
+              "sense": true
+            },
+            {
+              "text": "Nie trzeba, dziękuję, mam swój pakiet.",
+              "kind": "false-friend",
+              "why": "pakiet — пакет услуг или акций; пакет-сумка — torba / reklamówka",
+              "sense": true
             }
           ]
         }
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "clothing-02",
@@ -253,6 +324,18 @@
               "text": "Wiem, w co się ubrać.",
               "kind": "pragmatics",
               "why": "по заданию ты не знаешь, что надеть"
+            },
+            {
+              "text": "Nie wiem, co nadziać.",
+              "kind": "false-friend",
+              "why": "nadziać — насадить, нафаршировать; надеть — włożyć / założyć",
+              "sense": true
+            },
+            {
+              "text": "Nie wiem, co mi pójdzie.",
+              "kind": "calque",
+              "why": "pójdzie — «пойдёт, получится»; «что мне идёт» — w czym mi dobrze, co mi pasuje",
+              "sense": true
             }
           ]
         }
@@ -292,6 +375,18 @@
               "text": "To założę się sweter i kurtkę.",
               "kind": "calque",
               "why": "założyć się — «поспорить»; надеть что-то — założyć без się"
+            },
+            {
+              "text": "To nadzieję sweter i kurtkę.",
+              "kind": "false-friend",
+              "why": "nadziać — насадить, нафаршировать; надеть — założyć / włożyć",
+              "sense": true
+            },
+            {
+              "text": "To przebiorę sweter i kurtkę.",
+              "kind": "calque",
+              "why": "przebrać (coś) — перебрать; переодеться — przebrać się w",
+              "sense": true
             }
           ]
         }
@@ -332,6 +427,18 @@
               "text": "Nie, mamo.",
               "kind": "pragmatics",
               "why": "нужно согласиться, а не отказаться"
+            },
+            {
+              "text": "Ładnie, mamo.",
+              "kind": "false-friend",
+              "why": "ładnie — «красиво»; «ладно» — dobrze / dobra",
+              "sense": true
+            },
+            {
+              "text": "Dobrze, mamko.",
+              "kind": "false-friend",
+              "why": "mamka — кормилица; мама — mama, mamo",
+              "sense": true
             }
           ]
         }
@@ -360,6 +467,18 @@
               "text": "A buty? Chyba nie pójdziesz na trampkach?",
               "kind": "prep",
               "why": "одет во что — w: w trampkach"
+            },
+            {
+              "text": "A buty? Ty już nie pójdziesz w trampkach?",
+              "kind": "false-friend",
+              "why": "już — «уже, больше»; частица «же» — chyba / przecież",
+              "sense": true
+            },
+            {
+              "text": "A buty? Nie pójdziesz że w trampkach?",
+              "kind": "calque",
+              "why": "частицы «же» в польском нет — chyba / przecież",
+              "sense": true
             }
           ]
         }
@@ -391,6 +510,18 @@
               "text": "Spokojnie, pójdę w trampkach.",
               "kind": "pragmatics",
               "why": "как раз кед Кася и боится — это не успокоит"
+            },
+            {
+              "text": "Spokojnie, włożę zimne buty.",
+              "kind": "false-friend",
+              "why": "zimne — холодные; зимние — zimowe",
+              "sense": true
+            },
+            {
+              "text": "Spokojnie, położę zimowe buty.",
+              "kind": "false-friend",
+              "why": "położyć — положить (куда-то); надеть — włożyć",
+              "sense": true
             }
           ]
         }
@@ -421,12 +552,23 @@
               "text": "Daj mi pięciu minut!",
               "kind": "case",
               "why": "dać что — винительный: pięć minut"
+            },
+            {
+              "text": "Dawaj, pięć minut!",
+              "kind": "calque",
+              "why": "dawaj — грубое «давай сюда»; «дай мне» — daj mi",
+              "sense": true
+            },
+            {
+              "text": "Dam ci pięć minut!",
+              "kind": "pragmatics",
+              "why": "это ты даёшь ей пять минут — наоборот; просишь время ты",
+              "sense": true
             }
           ]
         }
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "clothing-03",
@@ -476,6 +618,18 @@
               "text": "Dzień dobry. Jaki rozmiar pan niesie?",
               "kind": "false-friend",
               "why": "nieść — нести в руках; носить одежду — nosić"
+            },
+            {
+              "text": "Dzień dobry. Jaki u Was rozmiar?",
+              "kind": "register",
+              "why": "Wy — это «вы» многим; одному покупателю — pan: Jaki rozmiar pan nosi?",
+              "sense": true
+            },
+            {
+              "text": "Dzień dobry. Jaki wymiar pan nosi?",
+              "kind": "false-friend",
+              "why": "wymiar — измерение, габарит; размер одежды — rozmiar",
+              "sense": true
             }
           ]
         }
@@ -515,6 +669,18 @@
               "text": "Tak, ta jest luźniejszy. Pasuje też do tych spodni.",
               "kind": "agreement",
               "why": "koszula — женский род: luźniejsza"
+            },
+            {
+              "text": "Tak, ta jest swobodniejsza. Pasuje też do tych spodni.",
+              "kind": "false-friend",
+              "why": "swobodny — непринуждённый (о манерах); свободная рубашка — luźna",
+              "sense": true
+            },
+            {
+              "text": "Tak, ta jest luźniejsza. Podchodzi też do tych spodni.",
+              "kind": "false-friend",
+              "why": "podchodzić — подходить (приближаться); подходить к брюкам — pasować",
+              "sense": true
             }
           ]
         }
@@ -558,6 +724,18 @@
               "rules": [
                 "location_loc"
               ]
+            },
+            {
+              "text": "Nie, dobrze na panu leży. Ten kolor jest panu do lica.",
+              "kind": "calque",
+              "why": "«к лицу» — do twarzy; do lica так не говорят",
+              "sense": true
+            },
+            {
+              "text": "Nie, dobrze na panu leży. Ten kolor panu idzie.",
+              "kind": "calque",
+              "why": "«вам идёт» — pasuje panu / jest panu w nim do twarzy; idzie — «идёт (пешком)»",
+              "sense": true
             }
           ]
         }
@@ -594,6 +772,18 @@
               "text": "Rozmiar L.",
               "kind": "pragmatics",
               "why": "спросили цену, а не размер"
+            },
+            {
+              "text": "Stoi trzysta złotych.",
+              "kind": "calque",
+              "why": "stoi — «стоит (на ногах)»; цена — kosztuje",
+              "sense": true
+            },
+            {
+              "text": "Trzydzieści złotych.",
+              "kind": "false-friend",
+              "why": "trzydzieści — тридцать; триста — trzysta",
+              "sense": true
             }
           ]
         }
@@ -606,8 +796,7 @@
           "clothes-018"
         ]
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "clothing-04",
@@ -657,6 +846,18 @@
               "text": "Ubiorę się na cebulkę, bo rano jest zimny.",
               "kind": "agreement",
               "why": "безлично «холодно» — наречие zimno"
+            },
+            {
+              "text": "Ubiorę się na cebulkę, bo jutro jest zimno.",
+              "kind": "false-friend",
+              "why": "jutro — завтра; утром — rano",
+              "sense": true
+            },
+            {
+              "text": "Ubiorę się na łuk, bo rano jest zimno.",
+              "kind": "false-friend",
+              "why": "łuk — дуга, лук (оружие); лук-овощ — cebula, слоями — na cebulkę",
+              "sense": true
             }
           ]
         }
@@ -696,6 +897,18 @@
               "text": "Ja się ubiorę, a ty spakuj kanapki.",
               "kind": "pragmatics",
               "why": "одеть нужно ребёнка, а не себя: ubiorę go"
+            },
+            {
+              "text": "Ja go ubiorę, a ty zbierz kanapki.",
+              "kind": "calque",
+              "why": "zbierać — собирать (грибы, ягоды); «собери бутерброды» — spakuj / przygotuj",
+              "sense": true
+            },
+            {
+              "text": "Ja go ubiorę, a ty spakuj kanapki, ładnie?",
+              "kind": "false-friend",
+              "why": "ładnie — «красиво»; «ладно?» — dobrze?",
+              "sense": true
             }
           ]
         }
@@ -738,6 +951,18 @@
               "rules": [
                 "direct_object_acc"
               ]
+            },
+            {
+              "text": "Dobrze. Zdejmę kurtkę z wieszaka.",
+              "kind": "pragmatics",
+              "why": "снять куртку с вешалки — наоборот; повесить — powiesić",
+              "sense": true
+            },
+            {
+              "text": "Dobrze. Wywieszę kurtkę na wieszaku.",
+              "kind": "false-friend",
+              "why": "wywiesić — вывесить (флаг, объявление); повесить куртку — powiesić",
+              "sense": true
             }
           ]
         }
@@ -774,6 +999,18 @@
               "text": "Niech się przebierze w dres, ma suche w plecaku.",
               "kind": "agreement",
               "why": "dres — мужской род: suchy"
+            },
+            {
+              "text": "Niech się przebierze w kostium sportowy, ma suchy w plecaku.",
+              "kind": "false-friend",
+              "why": "kostium — маскарадный или женский костюм; спортивный костюм — dres",
+              "sense": true
+            },
+            {
+              "text": "Niech się zmieni w dres, ma suchy w plecaku.",
+              "kind": "calque",
+              "why": "zmienić się w — превратиться в; переодеться — przebrać się w",
+              "sense": true
             }
           ]
         }
@@ -807,6 +1044,18 @@
               "text": "Jasne, rozwiążę mu je na podwójny supeł.",
               "kind": "pragmatics",
               "why": "rozwiązać — развязать, а просили завязать"
+            },
+            {
+              "text": "Koniecznie, zawiążę mu je na podwójny supeł.",
+              "kind": "false-friend",
+              "why": "koniecznie — «обязательно»; «конечно» — jasne / oczywiście",
+              "sense": true
+            },
+            {
+              "text": "Jasne, zawiążę mu sznurki na podwójny supeł.",
+              "kind": "false-friend",
+              "why": "sznurek — верёвка, бечёвка; шнурки — sznurowadła",
+              "sense": true
             }
           ]
         },
@@ -814,8 +1063,7 @@
           "dressing-017"
         ]
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "clothing-05",
@@ -868,6 +1116,18 @@
               "text": "O nie! Wywróciłaś go na lewą stronę?",
               "kind": "agreement",
               "why": "Куба — мужчина: wywróciłeś"
+            },
+            {
+              "text": "O nie! Wywróciłeś go na lewo?",
+              "kind": "calque",
+              "why": "na lewo — налево; наизнанку — na lewą stronę",
+              "sense": true
+            },
+            {
+              "text": "O nie! Wykręciłeś go na lewą stronę?",
+              "kind": "false-friend",
+              "why": "wykręcić — выжать, выкрутить; вывернуть наизнанку — wywrócić",
+              "sense": true
             }
           ]
         }
@@ -907,6 +1167,18 @@
               "rules": [
                 "direct_object_acc"
               ]
+            },
+            {
+              "text": "Ciężko. A plamę z wina da się wywabić?",
+              "kind": "calque",
+              "why": "ciężko — «тяжело»; «ну что ж» — trudno",
+              "sense": true
+            },
+            {
+              "text": "Trudno. A plamę z winy da się wywabić?",
+              "kind": "false-friend",
+              "why": "wina — вина (виноватость); вино — wino, z wina",
+              "sense": true
             }
           ],
           "accept": [
@@ -951,6 +1223,18 @@
               "text": "Dobrze, będę składać je i chować do szafy.",
               "kind": "aspect",
               "why": "обещание с результатом — złożę, schowam"
+            },
+            {
+              "text": "Dobrze, dodam je i schowam do szafy.",
+              "kind": "calque",
+              "why": "dodać — сложить (числа), прибавить; сложить одежду — złożyć",
+              "sense": true
+            },
+            {
+              "text": "Dobrze, złożę je i uprzątnę do szafy.",
+              "kind": "calque",
+              "why": "uprzątnąć — убрать (навести порядок); убрать в шкаф — schować do szafy",
+              "sense": true
             }
           ]
         }
@@ -990,11 +1274,22 @@
               "text": "Wyprasuję ci go, jeśli chcesz.",
               "kind": "agreement",
               "why": "koszula — женский род: ją"
+            },
+            {
+              "text": "Pogłaskam ci ją, jeśli chcesz.",
+              "kind": "false-friend",
+              "why": "pogłaskać — погладить (кота); погладить утюгом — wyprasować",
+              "sense": true
+            },
+            {
+              "text": "Wyprasuję ci ją, jeśli chcesz — dla ciebie nie żal.",
+              "kind": "calque",
+              "why": "«для тебя не жалко» — по-польски так не говорят: dla ciebie wszystko",
+              "sense": true
             }
           ]
         }
       }
-    ],
-    "verified": false
+    ]
   }
 ]

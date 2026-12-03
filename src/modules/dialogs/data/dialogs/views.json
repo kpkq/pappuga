@@ -48,6 +48,18 @@
               "text": "Szczerze mówiąc, oczywiście, że tak.",
               "kind": "pragmatics",
               "why": "это уверенное согласие, а ты не можешь ответить однозначно"
+            },
+            {
+              "text": "Szczerze mówiąc, trudno skazać.",
+              "kind": "false-friend",
+              "why": "skazać — осудить (в суде); сказать — powiedzieć",
+              "sense": true
+            },
+            {
+              "text": "Szczerze mówiąc, trudno wypowiedzieć.",
+              "kind": "false-friend",
+              "why": "wypowiedzieć — произнести, расторгнуть (договор); «трудно сказать» — trudno powiedzieć",
+              "sense": true
             }
           ]
         }
@@ -90,6 +102,18 @@
               "text": "Co prawda nie tracę czasu, więc brakuje mi ludzi.",
               "kind": "pragmatics",
               "why": "co prawda… ale — уступка; «więc» (поэтому) ломает смысл"
+            },
+            {
+              "text": "Co prawda nie tracę czasu, ale nie starcza mi ludzi.",
+              "kind": "false-friend",
+              "why": "nie starcza ludzi — не хватает людей по количеству (на смену); скучаю по людям — brakuje mi ludzi",
+              "sense": true
+            },
+            {
+              "text": "Czasu, prawda, nie tracę, ale brakuje mi ludzi.",
+              "kind": "calque",
+              "why": "prawda в середине фразы — «не так ли?»; уступка «правда» — co prawda",
+              "sense": true
             }
           ]
         }
@@ -127,6 +151,18 @@
               "text": "Nie da się ukryć, że w biurze bywa cicho.",
               "kind": "pragmatics",
               "why": "ты соглашаешься с Касей — значит, шумно, а не тихо"
+            },
+            {
+              "text": "Nie da się ukryć, że w biurze bywa szumnie.",
+              "kind": "false-friend",
+              "why": "szumnie — помпезно, громко (szumne hasła); шумно — głośno",
+              "sense": true
+            },
+            {
+              "text": "Nie da się ukryć, że w kantorze bywa głośno.",
+              "kind": "false-friend",
+              "why": "kantor — обменный пункт; контора, офис — biuro",
+              "sense": true
             }
           ]
         }
@@ -167,6 +203,18 @@
               "text": "Z mojego punktu widzenia na gruncie rzeczy chodzi o dyscyplinę.",
               "kind": "prep",
               "why": "устойчиво: w gruncie rzeczy"
+            },
+            {
+              "text": "Z mojej kropki widzenia w gruncie rzeczy chodzi o dyscyplinę.",
+              "kind": "false-friend",
+              "why": "kropka — точка (знак); точка зрения — punkt widzenia",
+              "sense": true
+            },
+            {
+              "text": "Z mojego punktu widzenia po istocie chodzi o dyscyplinę.",
+              "kind": "calque",
+              "why": "«по сути» — w gruncie rzeczy / w istocie; po istocie — нет такого",
+              "sense": true
             }
           ]
         }
@@ -209,6 +257,18 @@
               "text": "Wydaje mi się, że pani przesadza z komplementami.",
               "kind": "register",
               "why": "с подругой на «ты» — przesadzasz"
+            },
+            {
+              "text": "Wydaje mi się, że przebierasz z komplementami.",
+              "kind": "false-friend",
+              "why": "przebierać — перебирать (выбирать), переодеваться; перебарщивать — przesadzać",
+              "sense": true
+            },
+            {
+              "text": "Widzi mi się, że przesadzasz z komplementami.",
+              "kind": "false-friend",
+              "why": "widzi mi się — «мне нравится, по душе»; «мне кажется» — wydaje mi się",
+              "sense": true
             }
           ]
         },
@@ -216,8 +276,7 @@
           "opinion-001"
         ]
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "views-02",
@@ -275,6 +334,18 @@
               "text": "Zgadzam się. Mam wątpliwości co do kosztów.",
               "kind": "pragmatics",
               "why": "ты возражаешь — согласие противоречит сомнениям"
+            },
+            {
+              "text": "Nie dumam. Mam wątpliwości co do kosztów.",
+              "kind": "false-friend",
+              "why": "dumać — книжное «размышлять, мечтать»; «не думаю» — nie wydaje mi się / nie sądzę",
+              "sense": true
+            },
+            {
+              "text": "Nie wydaje mi się. Mam wątpliwości na rachunek kosztów.",
+              "kind": "calque",
+              "why": "na rachunek — «на счёт» (оплатить); «насчёт» — co do",
+              "sense": true
             }
           ]
         }
@@ -318,6 +389,18 @@
               "rules": [
                 "prep_place_instr"
               ]
+            },
+            {
+              "text": "Nie o to chodzi. Dzieło w tym, że mamy dobry tramwaj pod domem.",
+              "kind": "false-friend",
+              "why": "dzieło — произведение; «дело в том» — chodzi o to / rzecz w tym",
+              "sense": true
+            },
+            {
+              "text": "Nie o to chodzi. Chodzi o to, że mamy dobry tramwaj u domu.",
+              "kind": "calque",
+              "why": "u — «у (кого-то в гостях)»; у дома — pod domem / przy domu",
+              "sense": true
             }
           ]
         }
@@ -361,6 +444,18 @@
               "text": "Masz trochę racji, ale nie kłóćmy się o drobiazgi, proszę pana.",
               "kind": "register",
               "why": "это разговор с близким человеком на «ты» — «proszę pana» не к месту"
+            },
+            {
+              "text": "Masz trochę racji, ale nie kłóćmy się o drobne.",
+              "kind": "false-friend",
+              "why": "drobne — мелочь (монеты); мелочи (пустяки) — drobiazgi",
+              "sense": true
+            },
+            {
+              "text": "Masz częściowo prawo, ale nie kłóćmy się o drobiazgi.",
+              "kind": "false-friend",
+              "why": "mieć prawo — иметь право; быть правым — mieć rację",
+              "sense": true
             }
           ]
         }
@@ -403,6 +498,18 @@
               "text": "Daję ci rację, że czasem auto by się przydało.",
               "kind": "calque",
               "why": "«признать правоту» — przyznać komuś rację"
+            },
+            {
+              "text": "Przyznaję ci rację, że czasem auto by się nadało.",
+              "kind": "false-friend",
+              "why": "nadać się — годиться для чего-то; пригодиться — przydać się",
+              "sense": true
+            },
+            {
+              "text": "Uznaję, że jesteś prawy: czasem auto by się przydało.",
+              "kind": "false-friend",
+              "why": "prawy — честный, праведный, правый (сторона); «ты прав» — masz rację",
+              "sense": true
             }
           ]
         }
@@ -445,6 +552,18 @@
               "text": "To zależy na ciebie — ty płacisz za benzynę!",
               "kind": "prep",
               "why": "зависеть от — zależeć od"
+            },
+            {
+              "text": "To zawisa od ciebie — ty płacisz za benzynę!",
+              "kind": "false-friend",
+              "why": "zawisać — повисать; зависеть — zależeć",
+              "sense": true
+            },
+            {
+              "text": "To zależy od ciebie — ty płacisz za zaprawę!",
+              "kind": "false-friend",
+              "why": "zaprawa — строительный раствор, закатки, тренировка; заправка (бензин) — benzyna / tankowanie",
+              "sense": true
             }
           ]
         },
@@ -452,7 +571,6 @@
           "debate-004"
         ]
       }
-    ],
-    "verified": false
+    ]
   }
 ]

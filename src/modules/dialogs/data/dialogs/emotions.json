@@ -47,6 +47,18 @@
               "text": "Nie przejmuj się, to się zdarzy.",
               "kind": "aspect",
               "why": "«бывает» (вообще) — zdarza się; zdarzy się — «случится»"
+            },
+            {
+              "text": "Nie bierz do głowy, to się zdarza.",
+              "kind": "calque",
+              "why": "«не бери в голову» — nie przejmuj się (или nie bierz sobie tego do serca)",
+              "sense": true
+            },
+            {
+              "text": "Nie przejmuj się, z kim nie bywa.",
+              "kind": "calque",
+              "why": "«с кем не бывает» — każdemu się zdarza",
+              "sense": true
             }
           ]
         }
@@ -88,6 +100,18 @@
               "rules": [
                 "neg_genitive"
               ]
+            },
+            {
+              "text": "Daj spokój, nic dziwnego, że się podnieciłeś.",
+              "kind": "false-friend",
+              "why": "podniecić się — возбудиться; перенервничать — zestresować się / zdenerwować się",
+              "sense": true
+            },
+            {
+              "text": "Daj spokój, nic dziwnego, że się wzruszyłeś.",
+              "kind": "false-friend",
+              "why": "wzruszyć się — растрогаться; переволноваться — zestresować się",
+              "sense": true
             }
           ]
         }
@@ -124,6 +148,18 @@
               "text": "Trudno się mówi. Następnego razu na pewno zdasz.",
               "kind": "case",
               "why": "«в следующий раз» — Narzędnik: następnym razem"
+            },
+            {
+              "text": "Trudno się mówi. Następnym razem na pewno oddasz.",
+              "kind": "false-friend",
+              "why": "oddać — вернуть, отдать; сдать экзамен — zdać",
+              "sense": true
+            },
+            {
+              "text": "Trudno się mówi. Następnym razem dokładnie zdasz.",
+              "kind": "false-friend",
+              "why": "dokładnie — «точно, аккуратно»; «точно сдашь» — na pewno",
+              "sense": true
             }
           ]
         }
@@ -160,12 +196,23 @@
               "text": "Trzymam za pana kciuki!",
               "kind": "register",
               "why": "с другом — на «ты»: za ciebie"
+            },
+            {
+              "text": "Trzymam za ciebie piąstki!",
+              "kind": "calque",
+              "why": "«держу кулачки» — trzymam kciuki (большие пальцы)",
+              "sense": true
+            },
+            {
+              "text": "Boleję za ciebie!",
+              "kind": "false-friend",
+              "why": "boleć nad czymś — скорбеть; «болеть за кого-то» — trzymać kciuki / kibicować",
+              "sense": true
             }
           ]
         }
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "emotions-02",
@@ -221,6 +268,18 @@
               "rules": [
                 "prep_gen"
               ]
+            },
+            {
+              "text": "Ja też. Złości mnie to, bo pracuję na domu.",
+              "kind": "calque",
+              "why": "«на дому» — w domu (или z domu); na domu — «на доме, на крыше»",
+              "sense": true
+            },
+            {
+              "text": "Ja też. Zło mnie bierze, bo pracuję z domu.",
+              "kind": "calque",
+              "why": "«зло берёт» — złość mnie bierze; zło — зло (добро и зло)",
+              "sense": true
             }
           ]
         }
@@ -261,6 +320,18 @@
               "rules": [
                 "pron_after_prep"
               ]
+            },
+            {
+              "text": "Nie ma mowy. Nie mam już do niego cierpienia.",
+              "kind": "false-friend",
+              "why": "cierpienie — страдание; терпение — cierpliwość",
+              "sense": true
+            },
+            {
+              "text": "Ni za co. Nie mam już do niego cierpliwości.",
+              "kind": "calque",
+              "why": "«ни за что» — nie ma mowy / za nic w świecie; ni — не польское слово",
+              "sense": true
             }
           ]
         }
@@ -298,6 +369,18 @@
               "text": "No coś pan! Nie do wiary.",
               "kind": "register",
               "why": "с соседкой по квартире — на «ты»"
+            },
+            {
+              "text": "No coś ty! Co za nagłość!",
+              "kind": "false-friend",
+              "why": "nagłość — внезапность; наглость — bezczelność",
+              "sense": true
+            },
+            {
+              "text": "Oto to tak! Nie do wiary.",
+              "kind": "calque",
+              "why": "«вот это да!» — no coś ty! / ale numer!",
+              "sense": true
             }
           ]
         }
@@ -334,6 +417,18 @@
               "text": "Wszystko mi jedno, byle był cicho.",
               "kind": "agreement",
               "why": "безличное «было тихо» — było cicho"
+            },
+            {
+              "text": "Mi fioletowo, byle było cicho.",
+              "kind": "calque",
+              "why": "«мне фиолетово» по-польски не говорят — wszystko mi jedno",
+              "sense": true
+            },
+            {
+              "text": "Jedno i drugie, byle było cicho.",
+              "kind": "pragmatics",
+              "why": "jedno i drugie — «и то, и другое» (заказать оба); «всё равно» — wszystko mi jedno",
+              "sense": true
             }
           ]
         }
@@ -346,8 +441,7 @@
           "feelings-014"
         ]
       }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "emotions-03",
@@ -398,6 +492,18 @@
               "text": "Tak, bo cieszę się na urlop. Nie mogę się doczekiwać!",
               "kind": "aspect",
               "why": "устойчиво с совершенным видом: nie mogę się doczekać"
+            },
+            {
+              "text": "Tak, bo cieszę się na odpust. Nie mogę się doczekać!",
+              "kind": "false-friend",
+              "why": "odpust — церковный праздник, ярмарка, индульгенция; отпуск — urlop",
+              "sense": true
+            },
+            {
+              "text": "Tak, bo cieszę się na urlop. Czekam nie doczekam się!",
+              "kind": "calque",
+              "why": "«жду не дождусь» — nie mogę się doczekać",
+              "sense": true
             }
           ]
         }
@@ -437,6 +543,18 @@
               "text": "Do Chorwacji, na dwa tygodnie. A pani kiedy ma urlop?",
               "kind": "register",
               "why": "с коллегой на «ты» — a ty, а не a pani"
+            },
+            {
+              "text": "Do Chorwacji, na dwie niedziele. A ty kiedy masz urlop?",
+              "kind": "false-friend",
+              "why": "niedziela — воскресенье; неделя — tydzień",
+              "sense": true
+            },
+            {
+              "text": "Do Chorwacji, na dwa tygodnie. A ty kiedy idziesz w urlop?",
+              "kind": "calque",
+              "why": "«уходить в отпуск» — iść na urlop",
+              "sense": true
             }
           ]
         }
@@ -473,6 +591,18 @@
               "text": "Och, bardzo się cieszę.",
               "kind": "pragmatics",
               "why": "ей отказали в отпуске — нужно посочувствовать, а не радоваться"
+            },
+            {
+              "text": "Och, jest mi bardzo żałośnie.",
+              "kind": "false-friend",
+              "why": "żałośnie — жалко, убого (о виде); «мне жаль» — przykro mi",
+              "sense": true
+            },
+            {
+              "text": "Och, bardzo żałuję.",
+              "kind": "false-friend",
+              "why": "żałować — сожалеть о своём поступке; сочувствие — przykro mi",
+              "sense": true
             }
           ]
         }
@@ -512,6 +642,18 @@
               "text": "Dzięki. Zrobiło mi się głupie, że tak się chwalę.",
               "kind": "agreement",
               "why": "безличное состояние — наречие głupio"
+            },
+            {
+              "text": "Dzięki. Zrobiło mi się niewygodnie, że tak się chwalę.",
+              "kind": "calque",
+              "why": "niewygodnie — физически неудобно; «неловко» — głupio / niezręcznie",
+              "sense": true
+            },
+            {
+              "text": "Dzięki. Zrobiło mi się niezgrabnie, że tak się chwalę.",
+              "kind": "false-friend",
+              "why": "niezgrabnie — неуклюже; «неловко» (стыдно) — głupio",
+              "sense": true
             }
           ]
         }
@@ -521,7 +663,6 @@
         "text": "Daj spokój. Tylko przyślij mi zdjęcia z plaży!",
         "ru": "Да брось. Только пришли мне фотки с пляжа!"
       }
-    ],
-    "verified": false
+    ]
   }
 ]

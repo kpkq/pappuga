@@ -19,7 +19,9 @@ export const LINES_MAX = 12;
 /** Каждая реплика пользователя — пропуск, их не меньше USER_GAPS_MIN; у собеседника — не больше PARTNER_GAPS_MAX. */
 export const USER_GAPS_MIN = 3;
 export const PARTNER_GAPS_MAX = 2;
-export const TRAPS_PER_GAP = 3;
+/** Ловушек на пропуск: из них SENSE_TRAPS_PER_GAP смысловых (sense), остальные — на форму. */
+export const TRAPS_PER_GAP = 5;
+export const SENSE_TRAPS_PER_GAP = 2;
 
 /**
  * themes — главные темы (§13.1), ruleIds — id правил «Падежей», chunkIds — id чанков.
@@ -46,8 +48,6 @@ export function validateDialogs(
     if (!isStr(d.title)) err('нет title');
     if (d.setting !== undefined && !isStr(d.setting)) err('setting — непустая строка');
     if (!oneOf(LEVELS, d.level)) err(`неизвестный level «${d.level}»`);
-    if (typeof d.verified !== 'boolean') err('нет verified');
-    else if (!d.verified) warnings.push(`${at}: не проверен`);
 
     const roles = d.roles;
     if (!roles || typeof roles !== 'object') err('нет roles');
@@ -84,7 +84,11 @@ export function validateDialogs(
       const accept = l.gap?.accept;
       if (accept !== undefined && !strList(accept)) err(`${lat}: accept — массив строк`);
       const traps = l.gap?.traps;
-      if (!Array.isArray(traps) || traps.length !== TRAPS_PER_GAP) return err(`${lat}: нужно ровно ${TRAPS_PER_GAP} ловушки`);
+      if (!Array.isArray(traps) || traps.length !== TRAPS_PER_GAP) return err(`${lat}: нужно ровно ${TRAPS_PER_GAP} ловушек`);
+      const sense = traps.filter((t) => t?.sense === true).length;
+      if (sense !== SENSE_TRAPS_PER_GAP)
+        err(`${lat}: смысловых ловушек (sense) ${sense}, нужно ${SENSE_TRAPS_PER_GAP}, остальные — на форму`);
+      if (traps.some((t) => t?.sense !== undefined && t.sense !== true)) err(`${lat}: sense — только true`);
       const correct = [l.text, ...(strList(accept) ? accept : [])].filter(isStr).map(normalize);
       const forms = new Set(correct);
       traps.forEach((t, k) => {
