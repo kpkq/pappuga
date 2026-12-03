@@ -6,6 +6,8 @@ import { ADJ_COLUMN_LABELS, caseName, NUMBER_LABELS } from '../labels';
 import { lexemeForms, type Case } from '../types';
 import { AdjectiveTable, LexemeTable, PronounTable } from './ParadigmTable';
 import { ReferenceLink } from './ReferenceLink';
+import type { TypoProps } from './Session';
+import { TYPO_TITLE, TYPO_TONE, TypoButton, TypoDiff, typoState } from '../../../ui/TypoAccept';
 import { t } from '../../../core/i18n';
 
 /** Обратная связь для режимов с вводом: «Просклоняй» и «Местоимения». */
@@ -13,11 +15,14 @@ export function TypedFeedback({
   ex,
   attempt,
   onNext,
+  typo,
 }: {
   ex: DeclineExercise | PronounExercise;
   attempt: Attempt;
   onNext: () => void;
+  typo: TypoProps;
 }) {
+  const ts = typoState(attempt);
   const adj = ex.mode === 'decline' ? ex.adjective : undefined;
   const exception = ex.mode === 'decline' && !adj && ex.lexeme.exception ? ex.lexeme.exceptionNote : undefined;
   const given = attempt.givenCategory as Case | undefined;
@@ -30,10 +35,15 @@ export function TypedFeedback({
     const gc = nounPart.givenCategory as Case | undefined;
     nounNote = !nounPart.given
       ? t({ ru: `Существительное «${lemma}» не вписано.`, pl: `Nie wpisano rzeczownika „${lemma}”.` })
-      : nounPart.diacriticOnly
+      : nounPart.typo
         ? t({
-            ru: `«${nounPart.given}» — почти верно, проверь польские буквы.`,
-            pl: `„${nounPart.given}” — prawie dobrze, sprawdź polskie litery.`,
+            ru: `«${nounPart.given}» — одна буква не та, похоже на опечатку.`,
+            pl: `„${nounPart.given}” — jedna litera nie ta, wygląda na literówkę.`,
+          })
+        : nounPart.diacriticOnly
+        ? t({
+            ru: `«${nounPart.given}» — отличается польской буквой там, где слово меняется: это ошибка формы.`,
+            pl: `„${nounPart.given}” — różni się polską literą tam, gdzie słowo się odmienia: to błąd formy.`,
           })
         : gc
           ? t({ ru: `«${nounPart.given}» — это ${caseName(gc)}.`, pl: `„${nounPart.given}” to ${caseName(gc)}.` })
@@ -45,10 +55,12 @@ export function TypedFeedback({
 
   let wrongNote: string | null = null;
   if (!attempt.correct) {
-    if (attempt.diacriticOnly)
+    if (attempt.typo)
+      wrongNote = t({ ru: 'Одна буква не та — похоже на опечатку.', pl: 'Jedna litera nie ta — wygląda na literówkę.' });
+    else if (attempt.diacriticOnly)
       wrongNote = t({
-        ru: 'Почти верно — проверь польские буквы (ą, ę, ó, ł…).',
-        pl: 'Prawie dobrze — sprawdź polskie litery (ą, ę, ó, ł…).',
+        ru: 'Отличается только польскими буквами, но там, где слово меняется (окончание), — это ошибка формы (ę/e, ą/a…).',
+        pl: 'Różni się tylko polskimi literami, ale tam, gdzie słowo się odmienia (końcówka), — to błąd formy (ę/e, ą/a…).',
       });
     else if (ex.mode === 'decline' && adj && ex.column && isAdjAgreementError(adj, attempt.given ?? '', ex.column, ex.case))
       wrongNote = t({
@@ -81,28 +93,34 @@ export function TypedFeedback({
   return (
     <div
       className={`space-y-4 rounded-xl border p-5 ${
-        allOk ? 'border-emerald-300 bg-emerald-50' : 'border-rose-300 bg-rose-50'
+        ts && (ts === 'pending' || allOk) ? TYPO_TONE[ts] : allOk ? 'border-emerald-300 bg-emerald-50' : 'border-rose-300 bg-rose-50'
       }`}
     >
-      <div className="flex items-baseline justify-between gap-4">
-        <div className={`text-lg font-semibold ${allOk ? 'text-emerald-700' : 'text-rose-700'}`}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className={`text-lg font-semibold ${allOk ? 'text-emerald-700' : ts === 'pending' ? 'text-slate-900' : 'text-rose-700'}`}>
           {allOk
-            ? t({ ru: '✓ Верно', pl: '✓ Dobrze' })
-            : nounPart && (attempt.correct || nounPart.correct)
-              ? t({ ru: '½ Одно слово верно', pl: '½ Jedno słowo dobrze' })
-              : attempt.diacriticOnly
-                ? t({ ru: '≈ Почти', pl: '≈ Prawie' })
+            ? ts === 'accepted'
+              ? TYPO_TITLE.accepted()
+              : t({ ru: '✓ Верно', pl: '✓ Dobrze' })
+            : ts === 'pending'
+              ? TYPO_TITLE.pending()
+              : nounPart && (attempt.correct || nounPart.correct)
+                ? t({ ru: '½ Одно слово верно', pl: '½ Jedno słowo dobrze' })
                 : t({ ru: '✗ Неверно', pl: '✗ Źle' })}
         </div>
-        {exception && (
-          <span className="rounded-full bg-violet-600 px-2.5 py-0.5 text-xs font-medium text-white">
-            {t({ ru: 'Исключение', pl: 'Wyjątek' })}
-          </span>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {exception && (
+            <span className="rounded-full bg-violet-600 px-2.5 py-0.5 text-xs font-medium text-white">
+              {t({ ru: 'Исключение', pl: 'Wyjątek' })}
+            </span>
+          )}
+          <TypoButton attempt={attempt} onAccept={typo.onAcceptTypo} onUndo={typo.onUndoTypo} readOnly={typo.readOnly} />
+        </div>
       </div>
 
-      {wrongNote && <p className="text-rose-800">{wrongNote}</p>}
-      {nounNote && <p className="text-rose-800">{nounNote}</p>}
+      <TypoDiff attempt={attempt} />
+      {wrongNote && !attempt.typo && <p className="text-rose-800">{wrongNote}</p>}
+      {nounNote && !nounPart?.typo && <p className="text-rose-800">{nounNote}</p>}
 
       <p className="text-sm">
         <span className="text-slate-500">{t({ ru: 'Правильно', pl: 'Poprawnie' })}: </span>

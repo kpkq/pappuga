@@ -5,6 +5,7 @@ import type { Attempt } from '../../../core/types';
 import { useAutoAdvance } from '../../../ui/prefs';
 import { BackButton, PastViewBar, PastViewPinned, PinnedButton } from '../../../ui/PastView';
 import { MODE_INFO, selfAccept, undoSelfAccept, type ChunkExercise } from '../exercises';
+import { acceptTypo, undoTypo } from '../../../core/typo';
 import { Typed } from '../modes/Typed';
 import { ChunkFeedback } from './ChunkFeedback';
 import { Intro } from './Intro';
@@ -76,7 +77,9 @@ export function ChunkSession({
   }, [s.index, viewIdx]);
 
   const accept = useCallback(() => amend(selfAccept), [amend]);
-  const undo = useCallback(() => amend(undoSelfAccept), [amend]);
+  const acceptT = useCallback(() => amend(acceptTypo), [amend]);
+  // отмена снимает любое засчитывание: «Я прав» или опечатку
+  const undo = useCallback(() => amend((a) => undoTypo(undoSelfAccept(a))), [amend]);
   const index = s.index;
   const doneIntro = useCallback(() => setIntroSeen(index), [index]);
   const skipKnown = useCallback(() => {
@@ -105,6 +108,7 @@ export function ChunkSession({
             attempt={pastAttempt}
             onNext={past.forward}
             onSelfAccept={noop}
+            onAcceptTypo={noop}
             onUndo={noop}
             readOnly
             known={pastKnown}
@@ -155,6 +159,7 @@ export function ChunkSession({
               attempt={current}
               onNext={next}
               onSelfAccept={accept}
+              onAcceptTypo={acceptT}
               onUndo={undo}
               known={known.has(ex.chunk.id)}
               onToggleKnown={() =>

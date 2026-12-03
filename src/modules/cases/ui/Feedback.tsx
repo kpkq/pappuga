@@ -4,12 +4,20 @@ import { pairOrder, type SentenceExercise } from '../exercises';
 import { caseName, GENDER_LABELS, NUMBER_LABELS, TRIGGER_LABELS, VARIANT_LABELS } from '../labels';
 import type { Case, Slot } from '../types';
 import { ReferenceLink } from './ReferenceLink';
+import type { TypoProps } from './Session';
+import { TYPO_TITLE, TYPO_TONE, TypoButton, TypoDiff, typoState } from '../../../ui/TypoAccept';
 import { t } from '../../../core/i18n';
 
-const DIACRITIC_NOTE = {
-  ru: 'Почти верно — проверь польские буквы (ą, ę, ó, ł…).',
-  pl: 'Prawie dobrze — sprawdź polskie litery (ą, ę, ó, ł…).',
-};
+/** Почему неверно, если ответ отличается одной буквой или только диакритикой. */
+const nearNote = (a: Attempt): string | null =>
+  a.typo
+    ? t({ ru: 'Одна буква не та — похоже на опечатку.', pl: 'Jedna litera nie ta — wygląda na literówkę.' })
+    : a.diacriticOnly
+      ? t({
+          ru: 'Отличается только польскими буквами, но там, где слово меняется (окончание), — это ошибка формы (ę/e, ą/a…).',
+          pl: 'Różni się tylko polskimi literami, ale tam, gdzie słowo się odmienia (końcówka), — to błąd formy (ę/e, ą/a…).',
+        })
+      : null;
 
 /** Ошибка согласования: падеж верный, но род или число — нет. */
 const agreementNote = (given: string, noun: Slot) =>
@@ -23,7 +31,8 @@ function wordNote(slot: Slot, a: Attempt, noun?: Slot): string | null {
   if (a.correct) return null;
   if (a.tags.includes('error-kind:agreement') && noun)
     return agreementNote(a.given, noun);
-  if (a.diacriticOnly) return t(DIACRITIC_NOTE);
+  const near = nearNote(a);
+  if (near) return near;
   const gc = a.givenCategory as Case | undefined;
   if (!a.given) return t({ ru: 'Слово не вписано.', pl: 'Nie wpisano słowa.' });
   if (gc) return t({ ru: `«${a.given}» — это ${caseName(gc)}.`, pl: `„${a.given}” to ${caseName(gc)}.` });
@@ -34,30 +43,43 @@ function wordNote(slot: Slot, a: Attempt, noun?: Slot): string | null {
 }
 
 /** Обратная связь парного задания: по строке на каждое слово, правило — одно на двоих. */
-function PairFeedback({ ex, attempt, onNext }: { ex: SentenceExercise; attempt: Attempt; onNext: () => void }) {
+function PairFeedback({ ex, attempt, onNext, typo }: { ex: SentenceExercise; attempt: Attempt; onNext: () => void; typo: TypoProps }) {
   const pair = ex.pair!;
   const adjA = attempt.parts?.[0];
   const ok = attempt.correct && !!adjA?.correct;
+  const ts = typoState(attempt);
   const rule = rulesById.get(ex.slot.rule);
   const rows: { slot: Slot; a: Attempt | undefined; noun?: Slot }[] = pairOrder(ex).map((w) =>
     w === 'adj' ? { slot: pair.slot, a: adjA, noun: ex.slot } : { slot: ex.slot, a: attempt },
   );
   return (
-    <div className={`space-y-4 rounded-xl border p-5 ${ok ? 'border-emerald-300 bg-emerald-50' : 'border-rose-300 bg-rose-50'}`}>
-      <div className="flex items-baseline justify-between gap-4">
-        <div className={`text-lg font-semibold ${ok ? 'text-emerald-700' : 'text-rose-700'}`}>
+    <div
+      className={`space-y-4 rounded-xl border p-5 ${
+        ts && (ts === 'pending' || ok) ? TYPO_TONE[ts] : ok ? 'border-emerald-300 bg-emerald-50' : 'border-rose-300 bg-rose-50'
+      }`}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className={`text-lg font-semibold ${ok ? 'text-emerald-700' : ts === 'pending' ? 'text-slate-900' : 'text-rose-700'}`}>
           {ok
-            ? t({ ru: '✓ Верно', pl: '✓ Dobrze' })
-            : attempt.correct || adjA?.correct
-              ? t({ ru: '½ Одно слово верно', pl: '½ Jedno słowo dobrze' })
-              : t({ ru: '✗ Неверно', pl: '✗ Źle' })}
+            ? ts === 'accepted'
+              ? TYPO_TITLE.accepted()
+              : t({ ru: '✓ Верно', pl: '✓ Dobrze' })
+            : ts === 'pending'
+              ? TYPO_TITLE.pending()
+              : attempt.correct || adjA?.correct
+                ? t({ ru: '½ Одно слово верно', pl: '½ Jedno słowo dobrze' })
+                : t({ ru: '✗ Неверно', pl: '✗ Źle' })}
         </div>
-        {ex.slot.exception && (
-          <span className="rounded-full bg-violet-600 px-2.5 py-0.5 text-xs font-medium text-white">
-            {t({ ru: 'Исключение', pl: 'Wyjątek' })}
-          </span>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {ex.slot.exception && (
+            <span className="rounded-full bg-violet-600 px-2.5 py-0.5 text-xs font-medium text-white">
+              {t({ ru: 'Исключение', pl: 'Wyjątek' })}
+            </span>
+          )}
+          <TypoButton attempt={attempt} onAccept={typo.onAcceptTypo} onUndo={typo.onUndoTypo} readOnly={typo.readOnly} />
+        </div>
       </div>
+      <TypoDiff attempt={attempt} />
 
       <ul className="space-y-1.5 text-sm">
         {rows.map(({ slot, a, noun }) => {
@@ -124,12 +146,15 @@ export function Feedback({
   ex,
   attempt,
   onNext,
+  typo,
 }: {
   ex: SentenceExercise;
   attempt: Attempt;
   onNext: () => void;
+  typo: TypoProps;
 }) {
-  if (ex.pair) return <PairFeedback ex={ex} attempt={attempt} onNext={onNext} />;
+  if (ex.pair) return <PairFeedback ex={ex} attempt={attempt} onNext={onNext} typo={typo} />;
+  const ts = typoState(attempt);
   const { slot } = ex;
   const rule = rulesById.get(slot.rule);
 
@@ -154,8 +179,8 @@ export function Feedback({
       });
     } else if (ex.mode === 'type-form' || ex.mode === 'find-error') {
       const gc = attempt.givenCategory as Case | undefined;
-      wrongNote = attempt.diacriticOnly
-        ? t(DIACRITIC_NOTE)
+      wrongNote = nearNote(attempt)
+        ? nearNote(attempt)
         : gc
           ? t({ ru: `«${attempt.given}» — это ${caseName(gc)}`, pl: `„${attempt.given}” to ${caseName(gc)}` })
           : t({
@@ -173,21 +198,31 @@ export function Feedback({
   return (
     <div
       className={`space-y-4 rounded-xl border p-5 ${
-        attempt.correct ? 'border-emerald-300 bg-emerald-50' : 'border-rose-300 bg-rose-50'
+        ts ? TYPO_TONE[ts] : attempt.correct ? 'border-emerald-300 bg-emerald-50' : 'border-rose-300 bg-rose-50'
       }`}
     >
-      <div className="flex items-baseline justify-between gap-4">
-        <div className={`text-lg font-semibold ${attempt.correct ? 'text-emerald-700' : 'text-rose-700'}`}>
-          {attempt.correct ? t({ ru: '✓ Верно', pl: '✓ Dobrze' }) : t({ ru: '✗ Неверно', pl: '✗ Źle' })}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div
+          className={`text-lg font-semibold ${attempt.correct ? 'text-emerald-700' : ts === 'pending' ? 'text-slate-900' : 'text-rose-700'}`}
+        >
+          {ts
+            ? TYPO_TITLE[ts]()
+            : attempt.correct
+              ? t({ ru: '✓ Верно', pl: '✓ Dobrze' })
+              : t({ ru: '✗ Неверно', pl: '✗ Źle' })}
         </div>
-        {slot.exception && (
-          <span className="rounded-full bg-violet-600 px-2.5 py-0.5 text-xs font-medium text-white">
-            {t({ ru: 'Исключение', pl: 'Wyjątek' })}
-          </span>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {slot.exception && (
+            <span className="rounded-full bg-violet-600 px-2.5 py-0.5 text-xs font-medium text-white">
+              {t({ ru: 'Исключение', pl: 'Wyjątek' })}
+            </span>
+          )}
+          <TypoButton attempt={attempt} onAccept={typo.onAcceptTypo} onUndo={typo.onUndoTypo} readOnly={typo.readOnly} />
+        </div>
       </div>
 
-      {wrongNote && <p className="text-rose-800">{wrongNote}</p>}
+      <TypoDiff attempt={attempt} />
+      {wrongNote && !ts && <p className="text-rose-800">{wrongNote}</p>}
 
       <dl className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
         <dt className="text-slate-500">{t({ ru: 'Правильно', pl: 'Poprawnie' })}</dt>

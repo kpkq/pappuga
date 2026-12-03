@@ -16,8 +16,7 @@
       { "text": "pomimo tym że", "kind": "case" },
       { "text": "mimo co", "kind": "other" }
     ],
-    "l1Trap": "«Несмотря на то что» дословно (nie patrząc na to, że) — калька; по-польски mimo że.",
-    "verified": false
+    "l1Trap": "«Несмотря на то что» дословно (nie patrząc na to, że) — калька; по-польски mimo że."
   },
   {
     "id": "discourse-002",
@@ -36,8 +35,7 @@
       { "text": "w związku tym", "kind": "other" }
     ],
     "pattern": "w związku z czymś",
-    "rules": ["prep_z_instr"],
-    "verified": false
+    "rules": ["prep_z_instr"]
   },
   {
     "id": "discourse-003",
@@ -55,8 +53,7 @@
       { "text": "na warunku, że", "kind": "prep" },
       { "text": "pod warunkiem, co", "kind": "word" }
     ],
-    "l1Trap": "«При условии» → pod warunkiem (дословно «под условием»), а не przy warunku.",
-    "verified": false
+    "l1Trap": "«При условии» → pod warunkiem (дословно «под условием»), а не przy warunku."
   },
   {
     "id": "discourse-004",
@@ -74,8 +71,7 @@
       { "text": "przed wszystkim", "kind": "other" },
       { "text": "prędzej wszystkiego", "kind": "word" }
     ],
-    "l1Trap": "«Прежде всего» — Р. п., а по-польски przede + Narzędnik: przede wszystkim.",
-    "verified": false
+    "l1Trap": "«Прежде всего» — Р. п., а по-польски przede + Narzędnik: przede wszystkim."
   },
   {
     "id": "discourse-006",
@@ -93,8 +89,7 @@
       { "text": "poza to", "kind": "case" },
       { "text": "za tym", "kind": "word" }
     ],
-    "note": "Синоним — oprócz tego (с Dopełniaczem!).",
-    "verified": false
+    "note": "Синоним — oprócz tego (с Dopełniaczem!)."
   },
   {
     "id": "discourse-007",
@@ -112,8 +107,7 @@
       { "text": "ze kolei", "kind": "other" },
       { "text": "z kolejki", "kind": "word" }
     ],
-    "l1Trap": "«В свою очередь» → z kolei (с предлогом z, а не w).",
-    "verified": false
+    "l1Trap": "«В свою очередь» → z kolei (с предлогом z, а не w)."
   },
   {
     "id": "discourse-008",
@@ -132,8 +126,7 @@
       { "text": "w dodatek", "kind": "case" },
       { "text": "do dodatku", "kind": "prep" }
     ],
-    "note": "Два верных варианта: na dodatek (Biernik) и w dodatku (Miejscownik).",
-    "verified": false
+    "note": "Два верных варианта: na dodatek (Biernik) и w dodatku (Miejscownik)."
   },
   {
     "id": "discourse-010",
@@ -151,8 +144,7 @@
       { "text": "jak się okazywało", "kind": "aspect" },
       { "text": "jak okazało", "kind": "other" }
     ],
-    "note": "Okazać się — «оказаться»; pokazać się — «показаться, появиться».",
-    "verified": false
+    "note": "Okazać się — «оказаться»; pokazać się — «показаться, появиться»."
   },
   {
     "id": "discourse-011",
@@ -172,8 +164,7 @@
     ],
     "pattern": "brać coś pod uwagę",
     "rules": ["direct_object_acc"],
-    "l1Trap": "«Принимая во внимание» → biorąc pod uwagę (дословно «беря под внимание») + Biernik.",
-    "verified": false
+    "l1Trap": "«Принимая во внимание» → biorąc pod uwagę (дословно «беря под внимание») + Biernik."
   },
   {
     "id": "discourse-012",
@@ -190,8 +181,7 @@
       { "text": "temu bardziej", "kind": "case" },
       { "text": "tem bardziej", "kind": "other" },
       { "text": "tym więcej", "kind": "word" }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "discourse-013",
@@ -209,8 +199,7 @@
       { "text": "na każdy wypadek", "kind": "word" },
       { "text": "w wszelki wypadek", "kind": "prep" }
     ],
-    "l1Trap": "«Случай» здесь — wypadek, а не przypadek; «всякий» — wszelki, а не każdy.",
-    "verified": false
+    "l1Trap": "«Случай» здесь — wypadek, а не przypadek; «всякий» — wszelki, а не każdy."
   },
   {
     "id": "discourse-014",
@@ -229,8 +218,7 @@
       { "text": "o ile znam", "kind": "word" },
       { "text": "o ile mi wiem", "kind": "case" }
     ],
-    "note": "Знать факт — wiedzieć (wiem); znać — знать человека, город, язык.",
-    "verified": false
+    "note": "Знать факт — wiedzieć (wiem); znać — знать человека, город, язык."
   },
   {
     "id": "discourse-015",
@@ -250,8 +238,7 @@
       { "text": "w raz czego", "kind": "other" }
     ],
     "pattern": "w razie czegoś (w razie problemów, w razie deszczu)",
-    "l1Trap": "«Если что» дословно (jeśli co) не говорят; по-польски w razie czego (разг. jakby co).",
-    "verified": false
+    "l1Trap": "«Если что» дословно (jeśli co) не говорят; по-польски w razie czego (разг. jakby co)."
   },
   {
     "id": "discourse-016",
@@ -268,8 +255,7 @@
       { "text": "czego więcej", "kind": "case" },
       { "text": "więcej tego", "kind": "word" },
       { "text": "co więcej tego", "kind": "other" }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "work-005",
@@ -288,7 +274,6 @@
       { "text": "chodzi na to, że", "kind": "prep" }
     ],
     "pattern": "chodzi o coś",
-    "rules": ["prep_o_acc"],
-    "verified": false
+    "rules": ["prep_o_acc"]
   }
 ]

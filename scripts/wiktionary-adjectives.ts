@@ -16,6 +16,7 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { CASES, type Case } from '../src/modules/cases/types';
 import {
   CASE_NAMES, arg, block, cleanValue, covers, expandTemplate, fetchPages, frequencyList, polishSection, russian,
@@ -114,7 +115,7 @@ const stripHtml = (s: string) =>
  * Первая таблица «odmiana adj» из развёрнутого шаблона (вложенная таблица — stopień wyższy — отбрасывается).
  * Строки: падеж + ячейки с colspan, которые раскладываем на 6 столбцов.
  */
-function parseAdjTable(html: string): { forms: Forms; suspicious: string[] } | string {
+export function parseAdjTable(html: string): { forms: Forms; suspicious: string[] } | string {
   const start = html.indexOf('<table class="wikitable odmiana adj"');
   if (start < 0) return 'в развёрнутом шаблоне нет таблицы';
   const nested = html.indexOf('<table', start + 6);
@@ -151,7 +152,7 @@ function parseAdjTable(html: string): { forms: Forms; suspicious: string[] } | s
  * strict — слово из частотного списка: прилагательным должна быть первая часть речи.
  * Иначе (EXTRA) — берём первое значение-прилагательное, в том числе imiesłów przymiotnikowy (zmęczony).
  */
-async function analyse(
+export async function analyse(
   title: string,
   wikitext: string,
   strict = true,
@@ -249,4 +250,5 @@ async function main() {
   console.log(`готово: ${join(OUT, 'adj-report.md')}`);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+// импортируется и как модуль (разовые выборки форм) — main только при прямом запуске
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main().catch((e) => { console.error(e); process.exit(1); });

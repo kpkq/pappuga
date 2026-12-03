@@ -1,9 +1,9 @@
 [
-  {"id": "prep_po_loc-001", "text": "Idę na siłownię po {0}.", "translation": "После работы я иду в спортзал.", "verified": false, "source": "llm",
+  {"id": "prep_po_loc-001", "text": "Idę na siłownię po {0}.", "translation": "После работы я иду в спортзал.", "source": "llm",
    "slots": [{"answer": "pracy", "lemma": "praca", "case": "Ms", "number": "sg", "gender": "f", "pos": "noun",
      "trigger": {"type": "prep", "word": "po (после)"}, "rule": "prep_po_loc", "exception": false,
      "distractors": [{"form": "pracę", "case": "B", "number": "sg"}, {"form": "praca", "case": "M", "number": "sg"}, {"form": "pracą", "case": "N", "number": "sg"}]}]},
-  {"id": "prep_po_loc-002", "text": "Lubię spacerować po {1} {0}.", "translation": "Я люблю гулять по старому парку.", "verified": false, "source": "llm",
+  {"id": "prep_po_loc-002", "text": "Lubię spacerować po {1} {0}.", "translation": "Я люблю гулять по старому парку.", "source": "llm",
    "slots": [{"answer": "parku", "lemma": "park", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun",
      "trigger": {"type": "prep", "word": "po (по)"}, "rule": "prep_po_loc", "exception": false,
      "distractors": [{"form": "park", "case": "B", "number": "sg"}, {"form": "parkiem", "case": "N", "number": "sg"}, {"form": "parki", "case": "M", "number": "pl"}]}, {
@@ -15,11 +15,11 @@
         { "form": "staremu", "case": "C", "number": "sg" }
       ]
     }]},
-  {"id": "prep_po_loc-003", "text": "Spotkajmy się po {0}.", "translation": "Давай встретимся после урока.", "verified": false, "source": "llm",
+  {"id": "prep_po_loc-003", "text": "Spotkajmy się po {0}.", "translation": "Давай встретимся после урока.", "source": "llm",
    "slots": [{"answer": "lekcji", "lemma": "lekcja", "case": "Ms", "number": "sg", "gender": "f", "pos": "noun",
      "trigger": {"type": "prep", "word": "po (после)"}, "rule": "prep_po_loc", "exception": false,
      "distractors": [{"form": "lekcję", "case": "B", "number": "sg"}, {"form": "lekcja", "case": "M", "number": "sg"}, {"form": "lekcją", "case": "N", "number": "sg"}]}]},
-  {"id": "prep_po_loc-004", "text": "Turyści chodzą po {1} {0}.", "translation": "Туристы ходят по всему городу.", "verified": false, "source": "llm",
+  {"id": "prep_po_loc-004", "text": "Turyści chodzą po {1} {0}.", "translation": "Туристы ходят по всему городу.", "source": "llm",
    "slots": [{"answer": "mieście", "lemma": "miasto", "case": "Ms", "number": "sg", "gender": "n", "pos": "noun",
      "trigger": {"type": "prep", "word": "po (по)"}, "rule": "prep_po_loc", "exception": false, "tags": ["alternation"],
      "distractors": [{"form": "miasto", "case": "B", "number": "sg"}, {"form": "miasta", "case": "D", "number": "sg"}, {"form": "miastem", "case": "N", "number": "sg"}]}, {
@@ -31,16 +31,16 @@
         { "form": "całemu", "case": "C", "number": "sg" }
       ]
     }]},
-  {"id":"prep_po_loc-005","text":"Po {0} zawsze piję kawę.","translation":"После обеда я всегда пью кофе.","verified":false,"source":"llm","slots":[{"answer":"obiedzie","lemma":"obiad","case":"Ms","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"po (после)"},"rule":"prep_po_loc","exception":false,"tags":["alternation"],"distractors":[{"form":"obiad","case":"B","number":"sg"},{"form":"obiadu","case":"D","number":"sg"},{"form":"obiadem","case":"N","number":"sg"}]}]},
-  {"id":"prep_po_loc-006","text":"Pies biega po {0}.","translation":"Собака бегает по саду.","verified":false,"source":"llm","slots":[{"answer":"ogrodzie","lemma":"ogród","case":"Ms","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"po (по)"},"rule":"prep_po_loc","exception":false,"tags":["alternation"],"distractors":[{"form":"ogród","case":"B","number":"sg"},{"form":"ogrodu","case":"D","number":"sg"},{"form":"ogrodem","case":"N","number":"sg"}]}]},
-  {"id":"prep_po_loc-007","text":"Po {0} pojechaliśmy na wakacje.","translation":"После экзаменов мы поехали отдыхать.","verified":false,"source":"llm","slots":[{"answer":"egzaminach","lemma":"egzamin","case":"Ms","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"po (после)"},"rule":"prep_po_loc","exception":false,"distractors":[{"form":"egzaminy","case":"B","number":"pl"},{"form":"egzaminów","case":"D","number":"pl"},{"form":"egzaminami","case":"N","number":"pl"}]}]},
-  {"id":"prep_po_loc-008","text":"Chodziliśmy po {1} {0}.","translation":"Мы ходили по высоким горам.","verified":false,"source":"llm","slots":[{"answer":"górach","lemma":"góra","case":"Ms","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"po (по)"},"rule":"prep_po_loc","exception":false,"distractors":[{"form":"góry","case":"B","number":"pl"},{"form":"gór","case":"D","number":"pl"},{"form":"górami","case":"N","number":"pl"}]},{"answer":"wysokich","lemma":"wysoki","case":"Ms","number":"pl","gender":"f","pos":"adj","trigger":{"type":"prep","word":"po (по)"},"rule":"prep_po_loc","exception":false,"distractors":[{"form":"wysokiej","case":"Ms","number":"sg","gender":"f"},{"form":"wysokimi","case":"N","number":"pl"},{"form":"wysokim","case":"C","number":"pl"}],"agreesWith":0}]},
-  {"id":"prep_po_loc-009","text":"Po {0} dzieci poszły spać.","translation":"После ужина дети пошли спать.","verified":false,"source":"llm","slots":[{"answer":"kolacji","lemma":"kolacja","case":"Ms","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"po (после)"},"rule":"prep_po_loc","exception":false,"distractors":[{"form":"kolację","case":"B","number":"sg"},{"form":"kolacja","case":"M","number":"sg"},{"form":"kolacją","case":"N","number":"sg"}]}]},
-  {"id":"prep_po_loc-010","text":"Kot chodzi po {0}.","translation":"Кот ходит по крыше.","verified":false,"source":"llm","slots":[{"answer":"dachu","lemma":"dach","case":"Ms","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"po (по)"},"rule":"prep_po_loc","exception":false,"distractors":[{"form":"dach","case":"B","number":"sg"},{"form":"dachem","case":"N","number":"sg"},{"form":"dachy","case":"B","number":"pl"}]}]},
-  {"id":"prep_po_loc-011","text":"Pływaliśmy łódką po {0}.","translation":"Мы плавали на лодке по озеру.","verified":false,"source":"llm","slots":[{"answer":"jeziorze","lemma":"jezioro","case":"Ms","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"po (по)"},"rule":"prep_po_loc","exception":false,"tags":["alternation"],"distractors":[{"form":"jezioro","case":"B","number":"sg"},{"form":"jeziora","case":"D","number":"sg"},{"form":"jeziorem","case":"N","number":"sg"}]}]},
+  {"id":"prep_po_loc-005","text":"Po {0} zawsze piję kawę.","translation":"После обеда я всегда пью кофе.","source":"llm","slots":[{"answer":"obiedzie","lemma":"obiad","case":"Ms","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"po (после)"},"rule":"prep_po_loc","exception":false,"tags":["alternation"],"distractors":[{"form":"obiad","case":"B","number":"sg"},{"form":"obiadu","case":"D","number":"sg"},{"form":"obiadem","case":"N","number":"sg"}]}]},
+  {"id":"prep_po_loc-006","text":"Pies biega po {0}.","translation":"Собака бегает по саду.","source":"llm","slots":[{"answer":"ogrodzie","lemma":"ogród","case":"Ms","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"po (по)"},"rule":"prep_po_loc","exception":false,"tags":["alternation"],"distractors":[{"form":"ogród","case":"B","number":"sg"},{"form":"ogrodu","case":"D","number":"sg"},{"form":"ogrodem","case":"N","number":"sg"}]}]},
+  {"id":"prep_po_loc-007","text":"Po {0} pojechaliśmy na wakacje.","translation":"После экзаменов мы поехали отдыхать.","source":"llm","slots":[{"answer":"egzaminach","lemma":"egzamin","case":"Ms","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"po (после)"},"rule":"prep_po_loc","exception":false,"distractors":[{"form":"egzaminy","case":"B","number":"pl"},{"form":"egzaminów","case":"D","number":"pl"},{"form":"egzaminami","case":"N","number":"pl"}]}]},
+  {"id":"prep_po_loc-008","text":"Chodziliśmy po {1} {0}.","translation":"Мы ходили по высоким горам.","source":"llm","slots":[{"answer":"górach","lemma":"góra","case":"Ms","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"po (по)"},"rule":"prep_po_loc","exception":false,"distractors":[{"form":"góry","case":"B","number":"pl"},{"form":"gór","case":"D","number":"pl"},{"form":"górami","case":"N","number":"pl"}]},{"answer":"wysokich","lemma":"wysoki","case":"Ms","number":"pl","gender":"f","pos":"adj","trigger":{"type":"prep","word":"po (по)"},"rule":"prep_po_loc","exception":false,"distractors":[{"form":"wysokiej","case":"Ms","number":"sg","gender":"f"},{"form":"wysokimi","case":"N","number":"pl"},{"form":"wysokim","case":"C","number":"pl"}],"agreesWith":0}]},
+  {"id":"prep_po_loc-009","text":"Po {0} dzieci poszły spać.","translation":"После ужина дети пошли спать.","source":"llm","slots":[{"answer":"kolacji","lemma":"kolacja","case":"Ms","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"po (после)"},"rule":"prep_po_loc","exception":false,"distractors":[{"form":"kolację","case":"B","number":"sg"},{"form":"kolacja","case":"M","number":"sg"},{"form":"kolacją","case":"N","number":"sg"}]}]},
+  {"id":"prep_po_loc-010","text":"Kot chodzi po {0}.","translation":"Кот ходит по крыше.","source":"llm","slots":[{"answer":"dachu","lemma":"dach","case":"Ms","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"po (по)"},"rule":"prep_po_loc","exception":false,"distractors":[{"form":"dach","case":"B","number":"sg"},{"form":"dachem","case":"N","number":"sg"},{"form":"dachy","case":"B","number":"pl"}]}]},
+  {"id":"prep_po_loc-011","text":"Pływaliśmy łódką po {0}.","translation":"Мы плавали на лодке по озеру.","source":"llm","slots":[{"answer":"jeziorze","lemma":"jezioro","case":"Ms","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"po (по)"},"rule":"prep_po_loc","exception":false,"tags":["alternation"],"distractors":[{"form":"jezioro","case":"B","number":"sg"},{"form":"jeziora","case":"D","number":"sg"},{"form":"jeziorem","case":"N","number":"sg"}]}]},
   {
     "id": "prep_po_loc-012", "text": "Po {1} {0} zawsze jestem zmęczony.", "translation": "После долгого дня я всегда уставший.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "dniu", "lemma": "dzień", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun",
       "trigger": { "type": "prep", "word": "po (после)" }, "rule": "prep_po_loc", "exception": true,
@@ -60,7 +60,7 @@
       ]
     }]
   },
-  {"id": "prep_po_loc-013", "text": "W niedzielę spacerujemy po {0}.", "translation": "В воскресенье мы гуляем по парку.", "verified": false, "source": "llm",
+  {"id": "prep_po_loc-013", "text": "W niedzielę spacerujemy po {0}.", "translation": "В воскресенье мы гуляем по парку.", "source": "llm",
    "slots": [
      {"answer": "parku", "lemma": "park", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "po (где?)"}, "rule": "prep_po_loc", "exception": false, "distractors": [{"form": "parkiem", "case": "N", "number": "sg"}, {"form": "parkowi", "case": "C", "number": "sg"}, {"form": "park", "case": "B", "number": "sg"}]}]}
 ]

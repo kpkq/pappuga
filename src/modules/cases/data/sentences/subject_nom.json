@@ -1,15 +1,15 @@
 [
-  {"id": "subject_nom-001", "text": "Na przystanku czekają {0}.", "translation": "На остановке ждут люди.", "verified": false, "source": "llm",
+  {"id": "subject_nom-001", "text": "Na przystanku czekają {0}.", "translation": "На остановке ждут люди.", "source": "llm",
    "slots": [{"answer": "ludzie", "lemma": "człowiek", "case": "M", "number": "pl", "gender": "m-pers", "pos": "noun",
      "trigger": {"type": "none", "word": ""}, "rule": "subject_nom", "exception": true,
      "exceptionNote": "człowiek → мн. ч. ludzie (другой корень): ludzie, ludzi, ludziom, ludźmi, o ludziach",
      "distractors": [{"form": "ludzi", "case": "D", "number": "pl"}, {"form": "ludźmi", "case": "N", "number": "pl"}, {"form": "człowiek", "case": "M", "number": "sg"}]}]},
-  {"id": "subject_nom-002", "text": "W tym domu mieszkają moi {0}.", "translation": "В этом доме живут мои братья.", "verified": false, "source": "llm",
+  {"id": "subject_nom-002", "text": "W tym domu mieszkają moi {0}.", "translation": "В этом доме живут мои братья.", "source": "llm",
    "slots": [{"answer": "bracia", "lemma": "brat", "case": "M", "number": "pl", "gender": "m-pers", "pos": "noun",
      "trigger": {"type": "none", "word": ""}, "rule": "subject_nom", "exception": true,
      "exceptionNote": "brat, мн. ч.: bracia, braci, braciom, braćmi, o braciach",
      "distractors": [{"form": "braci", "case": "D", "number": "pl"}, {"form": "braćmi", "case": "N", "number": "pl"}, {"form": "brata", "case": "D", "number": "sg"}]}]},
-  {"id": "subject_nom-003", "text": "Wczoraj przyszła do nas {1} {0}.", "translation": "Вчера к нам пришла новая соседка.", "verified": false, "source": "llm",
+  {"id": "subject_nom-003", "text": "Wczoraj przyszła do nas {1} {0}.", "translation": "Вчера к нам пришла новая соседка.", "source": "llm",
    "slots": [{"answer": "sąsiadka", "lemma": "sąsiadka", "case": "M", "number": "sg", "gender": "f", "pos": "noun",
      "trigger": {"type": "none", "word": ""}, "rule": "subject_nom", "exception": false,
      "distractors": [{"form": "sąsiadkę", "case": "B", "number": "sg"}, {"form": "sąsiadki", "case": "D", "number": "sg"}, {"form": "sąsiadką", "case": "N", "number": "sg"}]}, {
@@ -21,22 +21,22 @@
         { "form": "nowej", "case": "D", "number": "sg" }
       ]
     }]},
-  {"id": "subject_nom-004", "text": "Na stole leżą {0}.", "translation": "На столе лежат ключи.", "verified": false, "source": "llm",
+  {"id": "subject_nom-004", "text": "Na stole leżą {0}.", "translation": "На столе лежат ключи.", "source": "llm",
    "slots": [{"answer": "klucze", "lemma": "klucz", "case": "M", "number": "pl", "gender": "m-inan", "pos": "noun",
      "trigger": {"type": "none", "word": ""}, "rule": "subject_nom", "exception": false,
      "distractors": [{"form": "kluczy", "case": "D", "number": "pl"}, {"form": "kluczami", "case": "N", "number": "pl"}, {"form": "klucz", "case": "M", "number": "sg"}]}]},
-  {"id": "subject_nom-005", "text": "Rano w ogrodzie śpiewają {1} {0}.", "translation": "Утром в саду поют маленькие птицы.", "verified": false, "source": "llm",
+  {"id": "subject_nom-005", "text": "Rano w ogrodzie śpiewają {1} {0}.", "translation": "Утром в саду поют маленькие птицы.", "source": "llm",
    "slots": [
      {"answer": "ptaki", "lemma": "ptak", "case": "M", "number": "pl", "gender": "m-anim", "pos": "noun", "trigger": {"type": "none", "word": ""}, "rule": "subject_nom", "exception": false, "distractors": [{"form": "ptaków", "case": "D", "number": "pl"}, {"form": "ptakami", "case": "N", "number": "pl"}, {"form": "ptakom", "case": "C", "number": "pl"}]},
      {"answer": "małe", "lemma": "mały", "case": "M", "number": "pl", "gender": "m-anim", "pos": "adj", "agreesWith": 0, "trigger": {"type": "none", "word": ""}, "rule": "subject_nom", "exception": false, "distractors": [{"form": "mali", "case": "M", "number": "pl", "gender": "m-pers"}, {"form": "małych", "case": "D", "number": "pl"}, {"form": "małymi", "case": "N", "number": "pl"}]}]},
-  {"id":"subject_nom-006","text":"Na łące pasą się {0}.","translation":"На лугу пасутся лошади.","verified":false,"source":"llm","slots":[{"answer":"konie","lemma":"koń","case":"M","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"none","word":""},"rule":"subject_nom","exception":false,"distractors":[{"form":"koni","case":"D","number":"pl"},{"form":"końmi","case":"N","number":"pl"},{"form":"koń","case":"M","number":"sg"}]}]},
-  {"id":"subject_nom-007","text":"Rano obudził mnie {0} sąsiadów.","translation":"Утром меня разбудила собака соседей.","verified":false,"source":"llm","slots":[{"answer":"pies","lemma":"pies","case":"M","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"none","word":""},"rule":"subject_nom","exception":false,"distractors":[{"form":"psa","case":"D","number":"sg"},{"form":"psem","case":"N","number":"sg"},{"form":"psu","case":"C","number":"sg"}]}]},
-  {"id":"subject_nom-008","text":"Za oknem śpiewają {0}.","translation":"За окном поют птицы.","verified":false,"source":"llm","slots":[{"answer":"ptaki","lemma":"ptak","case":"M","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"none","word":""},"rule":"subject_nom","exception":false,"distractors":[{"form":"ptaków","case":"D","number":"pl"},{"form":"ptakami","case":"N","number":"pl"},{"form":"ptak","case":"M","number":"sg"}]}]},
-  {"id":"subject_nom-009","text":"Obok szkoły jest {1} {0}.","translation":"Рядом со школой есть новая спортплощадка.","verified":false,"source":"llm","slots":[{"answer":"boisko","lemma":"boisko","case":"M","number":"sg","gender":"n","pos":"noun","trigger":{"type":"none","word":""},"rule":"subject_nom","exception":false,"distractors":[{"form":"boiska","case":"D","number":"sg"},{"form":"boiskiem","case":"N","number":"sg"},{"form":"boisku","case":"Ms","number":"sg"}]},{"answer":"nowe","lemma":"nowy","case":"M","number":"sg","gender":"n","pos":"adj","trigger":{"type":"none","word":""},"rule":"subject_nom","exception":false,"distractors":[{"form":"nowa","case":"M","number":"sg","gender":"f"},{"form":"nowego","case":"D","number":"sg"},{"form":"nowym","case":"N","number":"sg"}],"agreesWith":0}]},
-  {"id":"subject_nom-010","text":"Moi {0} pracują w szpitalu.","translation":"Мои родители работают в больнице.","verified":false,"source":"llm","slots":[{"answer":"rodzice","lemma":"rodzic","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"subject_nom","exception":false,"distractors":[{"form":"rodziców","case":"D","number":"pl"},{"form":"rodzicami","case":"N","number":"pl"},{"form":"rodzicom","case":"C","number":"pl"}]}]},
+  {"id":"subject_nom-006","text":"Na łące pasą się {0}.","translation":"На лугу пасутся лошади.","source":"llm","slots":[{"answer":"konie","lemma":"koń","case":"M","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"none","word":""},"rule":"subject_nom","exception":false,"distractors":[{"form":"koni","case":"D","number":"pl"},{"form":"końmi","case":"N","number":"pl"},{"form":"koń","case":"M","number":"sg"}]}]},
+  {"id":"subject_nom-007","text":"Rano obudził mnie {0} sąsiadów.","translation":"Утром меня разбудила собака соседей.","source":"llm","slots":[{"answer":"pies","lemma":"pies","case":"M","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"none","word":""},"rule":"subject_nom","exception":false,"distractors":[{"form":"psa","case":"D","number":"sg"},{"form":"psem","case":"N","number":"sg"},{"form":"psu","case":"C","number":"sg"}]}]},
+  {"id":"subject_nom-008","text":"Za oknem śpiewają {0}.","translation":"За окном поют птицы.","source":"llm","slots":[{"answer":"ptaki","lemma":"ptak","case":"M","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"none","word":""},"rule":"subject_nom","exception":false,"distractors":[{"form":"ptaków","case":"D","number":"pl"},{"form":"ptakami","case":"N","number":"pl"},{"form":"ptak","case":"M","number":"sg"}]}]},
+  {"id":"subject_nom-009","text":"Obok szkoły jest {1} {0}.","translation":"Рядом со школой есть новая спортплощадка.","source":"llm","slots":[{"answer":"boisko","lemma":"boisko","case":"M","number":"sg","gender":"n","pos":"noun","trigger":{"type":"none","word":""},"rule":"subject_nom","exception":false,"distractors":[{"form":"boiska","case":"D","number":"sg"},{"form":"boiskiem","case":"N","number":"sg"},{"form":"boisku","case":"Ms","number":"sg"}]},{"answer":"nowe","lemma":"nowy","case":"M","number":"sg","gender":"n","pos":"adj","trigger":{"type":"none","word":""},"rule":"subject_nom","exception":false,"distractors":[{"form":"nowa","case":"M","number":"sg","gender":"f"},{"form":"nowego","case":"D","number":"sg"},{"form":"nowym","case":"N","number":"sg"}],"agreesWith":0}]},
+  {"id":"subject_nom-010","text":"Moi {0} pracują w szpitalu.","translation":"Мои родители работают в больнице.","source":"llm","slots":[{"answer":"rodzice","lemma":"rodzic","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"subject_nom","exception":false,"distractors":[{"form":"rodziców","case":"D","number":"pl"},{"form":"rodzicami","case":"N","number":"pl"},{"form":"rodzicom","case":"C","number":"pl"}]}]},
   {
     "id": "subject_nom-011", "text": "Na przystanku czeka {1} {0}.", "translation": "На остановке ждёт молодая женщина.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "kobieta", "lemma": "kobieta", "case": "M", "number": "sg", "gender": "f", "pos": "noun",
       "trigger": { "type": "none", "word": "" }, "rule": "subject_nom", "exception": false,
@@ -55,7 +55,7 @@
       ]
     }]
   },
-  {"id": "subject_nom-012", "text": "W tym sklepie pracuje {1} {0}.", "translation": "В этом магазине работает молодой продавец.", "verified": false, "source": "llm",
+  {"id": "subject_nom-012", "text": "W tym sklepie pracuje {1} {0}.", "translation": "В этом магазине работает молодой продавец.", "source": "llm",
    "slots": [
      {"answer": "sprzedawca", "lemma": "sprzedawca", "case": "M", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "none", "word": ""}, "rule": "subject_nom", "exception": false, "distractors": [{"form": "sprzedawcę", "case": "B", "number": "sg"}, {"form": "sprzedawcy", "case": "D", "number": "sg"}, {"form": "sprzedawcą", "case": "N", "number": "sg"}]},
      {"answer": "młody", "lemma": "młody", "case": "M", "number": "sg", "gender": "m-pers", "pos": "adj", "agreesWith": 0, "trigger": {"type": "none", "word": ""}, "rule": "subject_nom", "exception": false, "distractors": [{"form": "młoda", "case": "M", "number": "sg", "gender": "f"}, {"form": "młodego", "case": "B", "number": "sg"}, {"form": "młodym", "case": "N", "number": "sg"}]}]}

@@ -15,8 +15,7 @@
       { "text": "w koniec", "kind": "case" },
       { "text": "w końcu końców", "kind": "other" }
     ],
-    "note": "Na końcu — «в конце (очереди, списка, улицы)», а w końcu — «наконец; в конце концов». Ещё есть koniec końców — «в конечном счёте».",
-    "verified": false
+    "note": "Na końcu — «в конце (очереди, списка, улицы)», а w końcu — «наконец; в конце концов». Ещё есть koniec końców — «в конечном счёте»."
   },
   {
     "id": "sequence-001",
@@ -38,8 +37,7 @@
       { "text": "na początki", "kind": "case" }
     ],
     "rules": ["location_loc"],
-    "l1Trap": "«В начале» → na początku (na + Miejscownik), не w początku.",
-    "verified": false
+    "l1Trap": "«В начале» → na początku (na + Miejscownik), не w początku."
   },
   {
     "id": "sequence-002",
@@ -57,8 +55,7 @@
       { "text": "z razu", "kind": "prep" },
       { "text": "srazu", "kind": "word" }
     ],
-    "l1Trap": "«Сразу» → od razu (два слова).",
-    "verified": false
+    "l1Trap": "«Сразу» → od razu (два слова)."
   },
   {
     "id": "sequence-003",
@@ -77,8 +74,7 @@
       { "text": "na raz", "kind": "other" },
       { "text": "do razu", "kind": "prep" }
     ],
-    "l1Trap": "«Пока что» → na razie; «Na razie!» — ещё и «Пока!» при прощании.",
-    "verified": false
+    "l1Trap": "«Пока что» → na razie; «Na razie!» — ещё и «Пока!» при прощании."
   },
   {
     "id": "sequence-004",
@@ -96,8 +92,7 @@
       { "text": "między czasem", "kind": "word" },
       { "text": "w międzyczasu", "kind": "case" }
     ],
-    "note": "Пишется слитно: w międzyczasie.",
-    "verified": false
+    "note": "Пишется слитно: w międzyczasie."
   },
   {
     "id": "sequence-005",
@@ -119,8 +114,7 @@
       { "text": "jedynie jutro", "kind": "word" },
       { "text": "dopiero jutra", "kind": "case" }
     ],
-    "l1Trap": "«Только завтра» в смысле «не раньше» → dopiero jutro; tylko jutro — «лишь завтра (один день)».",
-    "verified": false
+    "l1Trap": "«Только завтра» в смысле «не раньше» → dopiero jutro; tylko jutro — «лишь завтра (один день)»."
   },
   {
     "id": "sequence-006",
@@ -140,8 +134,7 @@
       { "text": "czas od czasu", "kind": "order" }
     ],
     "rules": ["prep_gen"],
-    "l1Trap": "Как в русском: od + Dopełniacz … do + Dopełniacz.",
-    "verified": false
+    "l1Trap": "Как в русском: od + Dopełniacz … do + Dopełniacz."
   },
   {
     "id": "sequence-007",
@@ -159,8 +152,7 @@
       { "text": "prędzej albo później", "kind": "word" },
       { "text": "szybciej czy później", "kind": "word" }
     ],
-    "l1Trap": "«Рано или поздно» → prędzej czy później (дословно «скорее или позже»); rano — «утром».",
-    "verified": false
+    "l1Trap": "«Рано или поздно» → prędzej czy później (дословно «скорее или позже»); rano — «утром»."
   },
   {
     "id": "sequence-008",
@@ -180,8 +172,7 @@
       { "text": "w ostatniej chwile", "kind": "case" }
     ],
     "rules": ["time_w_loc"],
-    "l1Trap": "«Момент» здесь чаще → chwila: w ostatniej chwili (w + Miejscownik); w ostatnim momencie тоже встречается.",
-    "verified": false
+    "l1Trap": "«Момент» здесь чаще → chwila: w ostatniej chwili (w + Miejscownik); w ostatnim momencie тоже встречается."
   },
   {
     "id": "sequence-009",
@@ -199,8 +190,7 @@
       { "text": "po bieżąco", "kind": "prep" },
       { "text": "na bieżące", "kind": "case" }
     ],
-    "l1Trap": "«Быть в курсе» → być na bieżąco (z czymś); w kursie — дословная калька, так не говорят.",
-    "verified": false
+    "l1Trap": "«Быть в курсе» → być na bieżąco (z czymś); w kursie — дословная калька, так не говорят."
   },
   {
     "id": "sequence-010",
@@ -222,7 +212,6 @@
       { "text": "zanim wychodzisz", "kind": "aspect" }
     ],
     "l1Trap": "После zanim — обычно совершенный вид в будущем: zanim wyjdziesz; без nie (не калька «пока не уйдёшь»).",
-    "note": "Za nim (раздельно) — «за ним».",
-    "verified": false
+    "note": "Za nim (раздельно) — «за ним»."
   }
 ]

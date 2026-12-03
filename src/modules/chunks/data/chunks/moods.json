@@ -17,8 +17,7 @@
     ],
     "pattern": "nie móc się doczekać czegoś",
     "rules": ["verb_gen"],
-    "note": "Обязательно с się; дополнение — в Dopełniaczu: wakacji, weekendu.",
-    "verified": false
+    "note": "Обязательно с się; дополнение — в Dopełniaczu: wakacji, weekendu."
   },
   {
     "id": "feelings-009",
@@ -38,8 +37,7 @@
       { "text": "jest mi przykry", "kind": "other" }
     ],
     "rules": ["state_dat"],
-    "l1Trap": "Как и «мне жаль» — безлично, с Celownikiem: jest mi przykro, а не jestem.",
-    "verified": false
+    "l1Trap": "Как и «мне жаль» — безлично, с Celownikiem: jest mi przykro, а не jestem."
   },
   {
     "id": "feelings-010",
@@ -61,8 +59,7 @@
     "pattern": "mieć cierpliwość do kogoś / do czegoś; nie mieć cierpliwości do…",
     "rules": ["neg_genitive", "prep_gen"],
     "l1Trap": "После nie mam — Dopełniacz: cierpliwości (не cierpliwość); «терпения к чему-то» → do + Dopełniacz: do formularzy.",
-    "note": "Cierpliwość — терпение, а cierpienie — «страдание».",
-    "verified": false
+    "note": "Cierpliwość — терпение, а cierpienie — «страдание»."
   },
   {
     "id": "feelings-011",
@@ -82,8 +79,7 @@
       { "text": "cieszę, że", "kind": "other" }
     ],
     "pattern": "cieszyć się z czegoś; cieszyć się na coś",
-    "l1Trap": "«Я рад» — прилагательное, а по-польски глагол: cieszę się.",
-    "verified": false
+    "l1Trap": "«Я рад» — прилагательное, а по-польски глагол: cieszę się."
   },
   {
     "id": "feelings-012",
@@ -107,8 +103,7 @@
     ],
     "pattern": "cieszyć się na coś (будущее) / z czegoś (уже есть)",
     "rules": ["verb_na_acc"],
-    "note": "Cieszyć się na coś — о том, что будет; z czegoś — о том, что уже есть; czymś — «наслаждаться, пользоваться» (cieszyć się zdrowiem).",
-    "verified": false
+    "note": "Cieszyć się na coś — о том, что будет; z czegoś — о том, что уже есть; czymś — «наслаждаться, пользоваться» (cieszyć się zdrowiem)."
   },
   {
     "id": "feelings-016",
@@ -133,8 +128,7 @@
     ],
     "pattern": "zrobiło się komuś zimno / słabo / głupio",
     "rules": ["state_dat"],
-    "l1Trap": "«Мне стало…» → zrobiło mi się… (дословно «сделалось»), а не stało się.",
-    "verified": false
+    "l1Trap": "«Мне стало…» → zrobiło mi się… (дословно «сделалось»), а не stało się."
   },
   {
     "id": "moods-001",
@@ -158,8 +152,7 @@
     ],
     "pattern": "denerwować się przed czymś",
     "l1Trap": "«Перед чем» → przed + Narzędnik: przed egzaminem.",
-    "note": "Denerwować się — и «нервничать», и «злиться»; denerwować kogoś — «злить, раздражать».",
-    "verified": false
+    "note": "Denerwować się — и «нервничать», и «злиться»; denerwować kogoś — «злить, раздражать»."
   },
   {
     "id": "moods-002",
@@ -184,8 +177,7 @@
     ],
     "pattern": "być złym na kogoś",
     "rules": ["verb_na_acc", "pron_after_prep"],
-    "l1Trap": "«Злиться на кого» → być złym na kogoś (na + Biernik); после предлога — niego, не jego.",
-    "verified": false
+    "l1Trap": "«Злиться на кого» → być złym na kogoś (na + Biernik); после предлога — niego, не jego."
   },
   {
     "id": "moods-003",
@@ -208,8 +200,7 @@
       { "text": "jest mnie wstyd", "kind": "case" }
     ],
     "rules": ["state_dat"],
-    "l1Trap": "«Мне стыдно» → jest mi wstyd / wstyd mi (Celownik), а не jestem.",
-    "verified": false
+    "l1Trap": "«Мне стыдно» → jest mi wstyd / wstyd mi (Celownik), а не jestem."
   },
   {
     "id": "moods-004",
@@ -232,8 +223,7 @@
       { "text": "jestem w dobrym nastrojeniu", "kind": "word" }
     ],
     "l1Trap": "«Настроение» → humor или nastrój; «в настроении» — w + Miejscownik: w dobrym humorze.",
-    "note": "Humor — не только «юмор»: mieć poczucie humoru — иметь чувство юмора.",
-    "verified": false
+    "note": "Humor — не только «юмор»: mieć poczucie humoru — иметь чувство юмора."
   },
   {
     "id": "moods-005",
@@ -256,8 +246,7 @@
       { "text": "zli mnie to", "kind": "word" }
     ],
     "rules": ["direct_object_acc"],
-    "l1Trap": "«Меня это злит» → złości mnie to (mnie — Biernik, как в русском).",
-    "verified": false
+    "l1Trap": "«Меня это злит» → złości mnie to (mnie — Biernik, как в русском)."
   },
   {
     "id": "moods-006",
@@ -280,8 +269,7 @@
       { "text": "jestem rozczarowany na wynik", "kind": "prep" }
     ],
     "pattern": "być zawiedzionym / rozczarowanym czymś",
-    "l1Trap": "«Разочарован в чём / чем» → zawiedziony (rozczarowany) czymś — Narzędnik, без предлога.",
-    "verified": false
+    "l1Trap": "«Разочарован в чём / чем» → zawiedziony (rozczarowany) czymś — Narzędnik, без предлога."
   },
   {
     "id": "moods-007",
@@ -300,7 +288,6 @@
       { "text": "mam dołu", "kind": "case" },
       { "text": "mam jamę", "kind": "word" }
     ],
-    "l1Trap": "Разговорное mieć doła: dół («яма») здесь в Biernik на -a, как у одушевлённых (ср. mieć kaca); mam dół — «у меня есть яма».",
-    "verified": false
+    "l1Trap": "Разговорное mieć doła: dół («яма») здесь в Biernik на -a, как у одушевлённых (ср. mieć kaca); mam dół — «у меня есть яма»."
   }
 ]

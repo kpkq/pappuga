@@ -22,8 +22,7 @@
     ],
     "pattern": "porozmawiać z kimś o czymś",
     "rules": ["prep_z_instr", "pron_after_prep"],
-    "note": "После предлога местоимение в n-форме: z nim, z nią, z nimi.",
-    "verified": false
+    "note": "После предлога местоимение в n-форме: z nim, z nią, z nimi."
   },
   {
     "id": "contacts-010",
@@ -48,8 +47,7 @@
     ],
     "pattern": "powiedzieć komuś o czymś",
     "rules": ["verb_dat", "prep_o_loc", "pron_short_long"],
-    "note": "Без ударения — краткое mu; jemu — только с логическим ударением («именно ему»).",
-    "verified": false
+    "note": "Без ударения — краткое mu; jemu — только с логическим ударением («именно ему»)."
   },
   {
     "id": "contacts-011",
@@ -73,8 +71,7 @@
     ],
     "pattern": "opowiedzieć komuś o czymś",
     "rules": ["prep_o_loc"],
-    "l1Trap": "«Расскажи» → opowiedz (rozkazać — «приказать»); «о себе» → o sobie (Miejscownik).",
-    "verified": false
+    "l1Trap": "«Расскажи» → opowiedz (rozkazać — «приказать»); «о себе» → o sobie (Miejscownik)."
   },
   {
     "id": "contacts-012",
@@ -99,8 +96,7 @@
     ],
     "pattern": "pozdrowić kogoś (od kogoś); przekazać komuś pozdrowienia",
     "rules": ["direct_object_acc"],
-    "l1Trap": "«Передай маме привет» — Д. п., а pozdrowić требует Biernik: pozdrów mamę; «от меня» — ode mnie.",
-    "verified": false
+    "l1Trap": "«Передай маме привет» — Д. п., а pozdrowić требует Biernik: pozdrów mamę; «от меня» — ode mnie."
   },
   {
     "id": "contacts-013",
@@ -124,8 +120,7 @@
     ],
     "pattern": "przekazać komuś coś (wiadomość, informację)",
     "rules": ["verb_dat", "pron_short_long"],
-    "note": "Краткое mu стоит после глагола; jemu — только с ударением («передам именно ему»).",
-    "verified": false
+    "note": "Краткое mu стоит после глагола; jemu — только с ударением («передам именно ему»)."
   },
   {
     "id": "contacts-014",
@@ -145,8 +140,7 @@
       { "text": "słyszałem tak, że", "kind": "other" }
     ],
     "l1Trap": "«Я слышал, что…» → słyszałem, że (союз że, а не co); słuchać — это «слушать».",
-    "note": "Слышать — słyszeć, слушать — słuchać (+ Dopełniacz).",
-    "verified": false
+    "note": "Слышать — słyszeć, слушать — słuchać (+ Dopełniacz)."
   },
   {
     "id": "contacts-015",
@@ -166,8 +160,7 @@
     ],
     "pattern": "podsłuchać coś / kogoś",
     "rules": ["direct_object_acc"],
-    "note": "Подслушивать (процесс) — podsłuchiwać. Posłuchać — «послушать» (+ Dopełniacz).",
-    "verified": false
+    "note": "Подслушивать (процесс) — podsłuchiwać. Posłuchać — «послушать» (+ Dopełniacz)."
   },
   {
     "id": "contacts-018",
@@ -192,8 +185,7 @@
     ],
     "pattern": "mieć / stracić z kimś kontakt",
     "rules": ["prep_z_instr", "pron_after_prep"],
-    "l1Trap": "«Связь» с человеком → kontakt (związek — «отношения, союз»); «потерять» — stracić, не zgubić.",
-    "verified": false
+    "l1Trap": "«Связь» с человеком → kontakt (związek — «отношения, союз»); «потерять» — stracić, не zgubić."
   },
   {
     "id": "talking-001",
@@ -212,8 +204,7 @@
       { "text": "smienić temat", "kind": "word" }
     ],
     "rules": ["direct_object_acc"],
-    "l1Trap": "Как в русском: zmienić + Biernik — temat.",
-    "verified": false
+    "l1Trap": "Как в русском: zmienić + Biernik — temat."
   },
   {
     "id": "talking-002",
@@ -236,8 +227,7 @@
     ],
     "pattern": "przerywać komuś",
     "rules": ["verb_dat"],
-    "l1Trap": "«Перебивать кого» (В. п.) → przerywać komuś (Celownik): nie przerywaj mi.",
-    "verified": false
+    "l1Trap": "«Перебивать кого» (В. п.) → przerywać komuś (Celownik): nie przerywaj mi."
   },
   {
     "id": "talking-003",
@@ -258,8 +248,7 @@
     ],
     "rules": ["prep_gen"],
     "l1Trap": "«Вставить слово» → dojść do słowa (дословно «дойти до слова»).",
-    "note": "Wstawić się za kimś — «заступиться за кого-то».",
-    "verified": false
+    "note": "Wstawić się za kimś — «заступиться за кого-то»."
   },
   {
     "id": "talking-004",
@@ -279,8 +268,7 @@
     ],
     "pattern": "plotkować o kimś",
     "rules": ["prep_o_loc"],
-    "l1Trap": "«Сплетничать» → plotkować (plotka — сплетня); о ком — o + Miejscownik.",
-    "verified": false
+    "l1Trap": "«Сплетничать» → plotkować (plotka — сплетня); о ком — o + Miejscownik."
   },
   {
     "id": "talking-005",
@@ -299,8 +287,7 @@
       { "text": "wprost z mosta", "kind": "case" }
     ],
     "rules": ["prep_gen"],
-    "l1Trap": "Дословно «прямо с моста»: z + Dopełniacz — z mostu.",
-    "verified": false
+    "l1Trap": "Дословно «прямо с моста»: z + Dopełniacz — z mostu."
   },
   {
     "id": "talking-006",
@@ -319,7 +306,6 @@
       { "text": "nie zawijaj w bawełnę", "kind": "word" }
     ],
     "rules": ["prep_acc"],
-    "l1Trap": "Дословно «не заворачивай в хлопок»: w + Biernik — w bawełnę.",
-    "verified": false
+    "l1Trap": "Дословно «не заворачивай в хлопок»: w + Biernik — w bawełnę."
   }
 ]

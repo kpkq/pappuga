@@ -24,8 +24,7 @@
     "pattern": "wysłać komuś coś; wysłać coś do kogoś",
     "rules": ["verb_dat"],
     "l1Trap": "«Отправить» → wysłać (odprawić — «отпустить, выпроводить»).",
-    "note": "Можно и wysłać maila do kogoś. Синоним — przesłać.",
-    "verified": false
+    "note": "Можно и wysłać maila do kogoś. Синоним — przesłać."
   },
   {
     "id": "contacts-002",
@@ -50,8 +49,7 @@
     ],
     "pattern": "napisać do kogoś; napisać komuś coś",
     "rules": ["prep_gen"],
-    "l1Trap": "«Написать тебе» — Д. п., а по-польски чаще do + Dopełniacz: napiszę do ciebie (можно и napiszę ci). Napisać na kogoś — «написать жалобу на».",
-    "verified": false
+    "l1Trap": "«Написать тебе» — Д. п., а по-польски чаще do + Dopełniacz: napiszę do ciebie (можно и napiszę ci). Napisać na kogoś — «написать жалобу на»."
   },
   {
     "id": "contacts-003",
@@ -76,8 +74,7 @@
     ],
     "pattern": "oddzwonić do kogoś",
     "l1Trap": "«Перезвонить» (ответить на звонок) → oddzwonić: od- значит «в ответ»; przezwonić не существует.",
-    "note": "Через какое время — za + Biernik: za pięć minut, za godzinę.",
-    "verified": false
+    "note": "Через какое время — za + Biernik: za pięć minut, za godzinę."
   },
   {
     "id": "contacts-005",
@@ -98,8 +95,7 @@
       { "text": "daj znanie", "kind": "word" },
       { "text": "daj znaj", "kind": "other" }
     ],
-    "l1Trap": "«Дай знать» → daj znać: глагол здесь znać, а не wiedzieć.",
-    "verified": false
+    "l1Trap": "«Дай знать» → daj znać: глагол здесь znać, а не wiedzieć."
   },
   {
     "id": "contacts-006",
@@ -122,8 +118,7 @@
     ],
     "pattern": "odezwać się do kogoś",
     "l1Trap": "«Объявись, напиши мне» → odezwij się do mnie (do + Dopełniacz).",
-    "note": "Długo się nie odzywałeś — «ты долго не объявлялся».",
-    "verified": false
+    "note": "Długo się nie odzywałeś — «ты долго не объявлялся»."
   },
   {
     "id": "contacts-007",
@@ -143,8 +138,7 @@
     ],
     "rules": ["prep_place_instr"],
     "l1Trap": "«На связи» → być pod telefonem (дословно «под телефоном», Narzędnik); na związku — калька.",
-    "note": "Шире — być w kontakcie («поддерживать связь»).",
-    "verified": false
+    "note": "Шире — być w kontakcie («поддерживать связь»)."
   },
   {
     "id": "contacts-008",
@@ -168,8 +162,7 @@
     ],
     "pattern": "dodzwonić się do kogoś",
     "rules": ["prep_gen", "pron_after_prep"],
-    "l1Trap": "«Дозвониться» → dodzwonić się (с się) do + Dopełniacz; после предлога — n-форма: do niego.",
-    "verified": false
+    "l1Trap": "«Дозвониться» → dodzwonić się (с się) do + Dopełniacz; после предлога — n-форма: do niego."
   },
   {
     "id": "contacts-009",
@@ -188,8 +181,7 @@
       { "text": "odbierać telefon", "kind": "aspect" }
     ],
     "rules": ["direct_object_acc", "neg_genitive"],
-    "l1Trap": "«Взять трубку» → odebrać telefon; с отрицанием — Dopełniacz: nie odebrał telefonu.",
-    "verified": false
+    "l1Trap": "«Взять трубку» → odebrać telefon; с отрицанием — Dopełniacz: nie odebrał telefonu."
   },
   {
     "id": "contacts-016",
@@ -213,8 +205,7 @@
       { "text": "słabo cię słucham", "kind": "word" }
     ],
     "rules": ["direct_object_acc", "pron_short_long"],
-    "l1Trap": "«Тебя плохо слышно» → słabo cię słyszę или słabo cię słychać (cię — Biernik).",
-    "verified": false
+    "l1Trap": "«Тебя плохо слышно» → słabo cię słyszę или słabo cię słychać (cię — Biernik)."
   },
   {
     "id": "contacts-017",
@@ -234,8 +225,7 @@
       { "text": "rozłączyło się nas", "kind": "other" }
     ],
     "rules": ["direct_object_acc"],
-    "l1Trap": "«Нас разъединило» → rozłączyło nas: безлично, nas — Biernik (rozdzielić — «разлучить, разделить»).",
-    "verified": false
+    "l1Trap": "«Нас разъединило» → rozłączyło nas: безлично, nas — Biernik (rozdzielić — «разлучить, разделить»)."
   },
   {
     "id": "contacts-019",
@@ -254,8 +244,7 @@
       { "text": "rozmawiać telefonem", "kind": "case" }
     ],
     "rules": ["prep_acc"],
-    "l1Trap": "«По телефону» → przez telefon (przez + Biernik), а не po telefonie.",
-    "verified": false
+    "l1Trap": "«По телефону» → przez telefon (przez + Biernik), а не po telefonie."
   },
   {
     "id": "contacts-020",
@@ -274,8 +263,7 @@
       { "text": "zdzwonimy", "kind": "other" }
     ],
     "l1Trap": "«Созвонимся» → zdzwonimy się (приставка z-, обязательно się), а не zadzwonimy się.",
-    "note": "Разговорное. Похожее: zgadamy się — «спишемся / договоримся».",
-    "verified": false
+    "note": "Разговорное. Похожее: zgadamy się — «спишемся / договоримся»."
   },
   {
     "id": "contacts-021",
@@ -300,8 +288,7 @@
     ],
     "pattern": "dostać coś od kogoś",
     "rules": ["prep_gen", "pron_after_prep"],
-    "l1Trap": "«От него» → od niego: после предлога — n-форма.",
-    "verified": false
+    "l1Trap": "«От него» → od niego: после предлога — n-форма."
   },
   {
     "id": "contacts-022",
@@ -325,7 +312,6 @@
       { "text": "zadzwoń do tego numeru", "kind": "prep" }
     ],
     "pattern": "dzwonić pod numer (разг. na numer)",
-    "l1Trap": "«Позвони по номеру» → zadzwoń pod ten numer (pod + Biernik), а не po. Pod tym numerem (Narzędnik) — «по этому номеру» в смысле «где»: pod tym numerem nikt nie odbiera.",
-    "verified": false
+    "l1Trap": "«Позвони по номеру» → zadzwoń pod ten numer (pod + Biernik), а не po. Pod tym numerem (Narzędnik) — «по этому номеру» в смысле «где»: pod tym numerem nikt nie odbiera."
   }
 ]

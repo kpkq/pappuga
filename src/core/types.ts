@@ -16,6 +16,8 @@ export interface Attempt {
   givenCategory?: string;
   /** Ответ отличается только диакритикой */
   diacriticOnly?: boolean;
+  /** Неверный ввод похож на опечатку (src/core/typo.ts) — можно «Засчитать опечатку» */
+  typo?: boolean;
   tags: Tag[]; // снимок тегов на момент ответа
   ms: number; // время ответа
   /**

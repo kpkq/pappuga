@@ -22,8 +22,7 @@
     ],
     "pattern": "dziękować komuś za coś",
     "rules": ["verb_dat", "prep_acc"],
-    "l1Trap": "По-русски «благодарю тебя» — В. п., а dziękować требует Celownik: dziękuję ci.",
-    "verified": false
+    "l1Trap": "По-русски «благодарю тебя» — В. п., а dziękować требует Celownik: dziękuję ci."
   },
   {
     "id": "verbs-006",
@@ -47,8 +46,7 @@
     ],
     "pattern": "czekać na kogoś / na coś",
     "rules": ["verb_na_acc"],
-    "l1Trap": "«Ждать автобус(а)» — без предлога, а по-польски обязательно czekać na + Biernik.",
-    "verified": false
+    "l1Trap": "«Ждать автобус(а)» — без предлога, а по-польски обязательно czekać na + Biernik."
   },
   {
     "id": "verbs-007",
@@ -72,8 +70,7 @@
     ],
     "pattern": "martwić się o kogoś / o coś",
     "rules": ["prep_o_acc"],
-    "l1Trap": "«Волнуюсь за тебя / о тебе» → martwię się o + Biernik: o ciebie.",
-    "verified": false
+    "l1Trap": "«Волнуюсь за тебя / о тебе» → martwię się o + Biernik: o ciebie."
   },
   {
     "id": "verbs-008",
@@ -98,8 +95,7 @@
     ],
     "pattern": "(za)pytać kogoś o coś",
     "rules": ["prep_o_acc"],
-    "l1Trap": "«Спросить дорогу» — без предлога, а по-польски zapytać o + Biernik.",
-    "verified": false
+    "l1Trap": "«Спросить дорогу» — без предлога, а по-польски zapytać o + Biernik."
   },
   {
     "id": "verbs-009",
@@ -124,8 +120,7 @@
     "pattern": "dzwonić do kogoś",
     "rules": ["prep_gen"],
     "l1Trap": "«Позвонить тебе» — Д. п., а по-польски do + Dopełniacz: do ciebie, do mamy.",
-    "note": "Будущее от совершенного вида — просто zadzwonię, без będę.",
-    "verified": false
+    "note": "Будущее от совершенного вида — просто zadzwonię, без będę."
   },
   {
     "id": "verbs-011",
@@ -148,8 +143,7 @@
       { "text": "tęsknię za ciebie", "kind": "case" }
     ],
     "pattern": "tęsknić za kimś / za czymś",
-    "l1Trap": "«Скучать по тебе» → tęsknić za + Narzędnik: za tobą, za domem.",
-    "verified": false
+    "l1Trap": "«Скучать по тебе» → tęsknić za + Narzędnik: za tobą, za domem."
   },
   {
     "id": "verbs-012",
@@ -172,8 +166,7 @@
       { "text": "zależy mi w tym", "kind": "prep" }
     ],
     "pattern": "zależy komuś na kimś / na czymś",
-    "l1Trap": "«Мне важно» → zależy mi na czymś (Celownik + na + Miejscownik). Не путать с zależeć od — «зависеть от».",
-    "verified": false
+    "l1Trap": "«Мне важно» → zależy mi na czymś (Celownik + na + Miejscownik). Не путать с zależeć od — «зависеть от»."
   },
   {
     "id": "verbs-015",
@@ -197,8 +190,7 @@
     ],
     "pattern": "przyzwyczaić się do kogoś / do czegoś",
     "rules": ["prep_gen"],
-    "l1Trap": "«Привыкнуть к климату» (к + Д.) → do + Dopełniacz: do klimatu.",
-    "verified": false
+    "l1Trap": "«Привыкнуть к климату» (к + Д.) → do + Dopełniacz: do klimatu."
   },
   {
     "id": "verbs-016",
@@ -221,8 +213,7 @@
       { "text": "zakochać się do Krakowa", "kind": "prep" }
     ],
     "pattern": "zakochać się w kimś / w czymś",
-    "l1Trap": "«Влюбиться в Краков» (в + В.) → zakochać się w + Miejscownik: w Krakowie, w niej.",
-    "verified": false
+    "l1Trap": "«Влюбиться в Краков» (в + В.) → zakochać się w + Miejscownik: w Krakowie, w niej."
   },
   {
     "id": "verbs-017",
@@ -245,8 +236,7 @@
     ],
     "pattern": "liczyć na kogoś / na coś",
     "rules": ["verb_na_acc", "pron_after_prep"],
-    "l1Trap": "Как в русском: na + Biernik; после предлога обычно полная форма: na ciebie (na cię — устар., книжн.).",
-    "verified": false
+    "l1Trap": "Как в русском: na + Biernik; после предлога обычно полная форма: na ciebie (na cię — устар., книжн.)."
   },
   {
     "id": "verbs-018",
@@ -270,8 +260,7 @@
     ],
     "pattern": "przygotować się do czegoś",
     "rules": ["prep_gen"],
-    "l1Trap": "«Готовиться к чему» (к + Д.) → do + Dopełniacz: do egzaminu.",
-    "verified": false
+    "l1Trap": "«Готовиться к чему» (к + Д.) → do + Dopełniacz: do egzaminu."
   },
   {
     "id": "verbs-019",
@@ -296,7 +285,6 @@
     ],
     "pattern": "dbać o kogoś / o coś",
     "rules": ["prep_o_acc"],
-    "l1Trap": "«Заботиться о чём» (о + П.) → dbać o + Biernik: o zdrowie (не o zdrowiu).",
-    "verified": false
+    "l1Trap": "«Заботиться о чём» (о + П.) → dbać o + Biernik: o zdrowie (не o zdrowiu)."
   }
 ]

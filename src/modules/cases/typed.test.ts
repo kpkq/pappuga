@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { checkTyped, stripDiacritics } from './answer';
-import { candidateCells, gradeDecline, makeDeclineExercise } from './decline';
+import { candidateCells, gradeDecline, lexemeFormContext, makeDeclineExercise } from './decline';
 import {
   buildExercises,
   countAvailable,
@@ -21,8 +21,8 @@ const pron = (lemma: string) => bank.pronouns.find((p) => p.lemma === lemma)!;
 describe('checkTyped', () => {
   it('регистр и пробелы не важны, диакритика важна', () => {
     expect(checkTyped(['kotem'], '  Kotem ').correct).toBe(true);
-    expect(checkTyped(['księdza'], 'ksiedza')).toEqual({ correct: false, diacriticOnly: true });
-    expect(checkTyped(['księdza'], 'księdzu')).toEqual({ correct: false, diacriticOnly: false });
+    expect(checkTyped(['księdza'], 'ksiedza')).toEqual({ correct: false, diacriticOnly: true, typo: false });
+    expect(checkTyped(['księdza'], 'księdzu')).toEqual({ correct: false, diacriticOnly: false, typo: false });
     expect(checkTyped(['rękami', 'rękoma'], 'rękoma').correct).toBe(true);
     expect(checkTyped(['x'], '').diacriticOnly).toBe(false);
   });
@@ -169,5 +169,32 @@ describe('buildExercises для новых режимов', () => {
     expect(normalizePos(['pron', 'noun', 'adj'])).toEqual([]);
     expect(normalizePos(['pron', 'noun'])).toEqual(['noun', 'pron']);
     expect(normalizePos(undefined)).toEqual([]);
+  });
+});
+
+describe('опечатки', () => {
+  const ctx = (lemma: string, n: 'sg' | 'pl') => lexemeFormContext(lex(lemma), n);
+  it('буква в основе — опечатка, в изменяемой части — нет', () => {
+    expect(checkTyped(['książkę'], 'ksiązkę', ctx('książka', 'sg')).typo).toBe(true);
+    expect(checkTyped(['książkę'], 'książke', ctx('książka', 'sg')).typo).toBe(false);
+    expect(checkTyped(['książkę'], 'ksiązke', ctx('książka', 'sg')).typo).toBe(false);
+    // чередование ą/ę в основе — грамматика: pieniądze → pieniędzy
+    expect(checkTyped(['pieniędzy'], 'pieniądzy', ctx('pieniądz', 'pl')).typo).toBe(false);
+    expect(checkTyped(['samochodem'], 'samohodem', ctx('samochód', 'sg')).typo).toBe(true);
+  });
+  it('другая форма того же слова — не опечатка', () => {
+    expect(checkTyped(['kotem'], 'kotom', ctx('kot', 'sg')).typo).toBe(false);
+    expect(checkTyped(['kotem'], 'kota', ctx('kot', 'sg')).typo).toBe(false);
+  });
+  it('без форм слова (местоимения) опечаток не ищем', () => {
+    expect(checkTyped(['niego'], 'nigo').typo).toBe(false);
+  });
+  it('«Просклоняй» пишет typo в попытку', () => {
+    const cell = candidateCells(bank.lexemes, { cases: ['N'], onlyExceptions: false }).find(
+      (c) => c.lexeme.lemma === 'samochód' && c.number === 'sg',
+    )!;
+    const ex = makeDeclineExercise(cell, 'k');
+    expect(gradeDecline(ex, 'samohodem').typo).toBe(true);
+    expect(gradeDecline(ex, 'samochodom').typo).toBeUndefined();
   });
 });

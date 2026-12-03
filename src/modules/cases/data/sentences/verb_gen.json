@@ -1,7 +1,7 @@
 [
   {
     "id": "verb_gen-001", "text": "Szukam {0} od rana.", "translation": "Я с утра ищу ключ.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "klucza", "lemma": "klucz", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun",
       "trigger": { "type": "verb", "word": "szukać" }, "rule": "verb_gen", "exception": false,
@@ -14,7 +14,7 @@
   },
   {
     "id": "verb_gen-002", "text": "Codziennie słucham {1} {0}.", "translation": "Я каждый день слушаю спокойную музыку.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "muzyki", "lemma": "muzyka", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
       "trigger": { "type": "verb", "word": "słuchać" }, "rule": "verb_gen", "exception": false,
@@ -35,7 +35,7 @@
   },
   {
     "id": "verb_gen-003", "text": "Uczę się {0} od dwóch lat.", "translation": "Я учу историю уже два года.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "historii", "lemma": "historia", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
       "trigger": { "type": "verb", "word": "uczyć się" }, "rule": "verb_gen", "exception": false,
@@ -48,7 +48,7 @@
   },
   {
     "id": "verb_gen-004", "text": "Mój syn boi się {1} {0}.", "translation": "Мой сын боится больших собак.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "psów", "lemma": "pies", "case": "D", "number": "pl", "gender": "m-anim", "pos": "noun",
       "trigger": { "type": "verb", "word": "bać się" }, "rule": "verb_gen", "exception": false,
@@ -68,16 +68,16 @@
       ]
     }]
   },
-  {"id":"verb_gen-005","text":"Szukam mojego {0}.","translation":"Я ищу своего кота.","verified":false,"source":"llm","slots":[{"answer":"kota","lemma":"kot","case":"D","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"szukać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"kot","case":"M","number":"sg"},{"form":"kotem","case":"N","number":"sg"},{"form":"koty","case":"M","number":"pl"}]}]},
-  {"id":"verb_gen-006","text":"Potrzebuję {1} {0}.","translation":"Мне нужен новый телефон.","verified":false,"source":"llm","slots":[{"answer":"telefonu","lemma":"telefon","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"potrzebować"},"rule":"verb_gen","exception":false,"distractors":[{"form":"telefon","case":"B","number":"sg"},{"form":"telefonem","case":"N","number":"sg"},{"form":"telefonie","case":"Ms","number":"sg"}]},{"answer":"nowego","lemma":"nowy","case":"D","number":"sg","gender":"m-inan","pos":"adj","trigger":{"type":"verb","word":"potrzebować"},"rule":"verb_gen","exception":false,"distractors":[{"form":"nowej","case":"D","number":"sg","gender":"f"},{"form":"nowy","case":"B","number":"sg"},{"form":"nowym","case":"Ms","number":"sg"}],"agreesWith":0}]},
-  {"id":"verb_gen-007","text":"Moja córka boi się {0}.","translation":"Моя дочь боится лошадей.","verified":false,"source":"llm","slots":[{"answer":"koni","lemma":"koń","case":"D","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"bać się"},"rule":"verb_gen","exception":true,"exceptionNote":"koń, мн. ч.: konie, koni (не koniów), koniom, końmi, o koniach","distractors":[{"form":"konie","case":"B","number":"pl"},{"form":"końmi","case":"N","number":"pl"},{"form":"konia","case":"D","number":"sg"}]}]},
-  {"id":"verb_gen-008","text":"Pilnuj {0}, kiedy mnie nie ma.","translation":"Присматривай за детьми, когда меня нет.","verified":false,"source":"llm","slots":[{"answer":"dzieci","lemma":"dziecko","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"verb","word":"pilnować"},"rule":"verb_gen","exception":true,"exceptionNote":"dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach","distractors":[{"form":"dzieciom","case":"C","number":"pl"},{"form":"dziećmi","case":"N","number":"pl"},{"form":"dziecko","case":"B","number":"sg"}]}]},
-  {"id":"verb_gen-009","text":"Życzę wam {0}!","translation":"Желаю вам счастья!","verified":false,"source":"llm","slots":[{"answer":"szczęścia","lemma":"szczęście","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"verb","word":"życzyć"},"rule":"verb_gen","exception":false,"distractors":[{"form":"szczęście","case":"B","number":"sg"},{"form":"szczęściem","case":"N","number":"sg"},{"form":"szczęściu","case":"C","number":"sg"}]}]},
-  {"id":"verb_gen-010","text":"Używam {0} do pracy.","translation":"Я использую компьютер для работы.","verified":false,"source":"llm","slots":[{"answer":"komputera","lemma":"komputer","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"używać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"komputer","case":"B","number":"sg"},{"form":"komputerem","case":"N","number":"sg"},{"form":"komputerze","case":"Ms","number":"sg"}]}]},
-  {"id":"verb_gen-011","text":"Zawsze słuchaj swoich {0}.","translation":"Всегда слушайся своих родителей.","verified":false,"source":"llm","slots":[{"answer":"rodziców","lemma":"rodzic","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"słuchać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"rodzice","case":"M","number":"pl"},{"form":"rodzicom","case":"C","number":"pl"},{"form":"rodzicami","case":"N","number":"pl"}]}]},
+  {"id":"verb_gen-005","text":"Szukam mojego {0}.","translation":"Я ищу своего кота.","source":"llm","slots":[{"answer":"kota","lemma":"kot","case":"D","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"szukać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"kot","case":"M","number":"sg"},{"form":"kotem","case":"N","number":"sg"},{"form":"koty","case":"M","number":"pl"}]}]},
+  {"id":"verb_gen-006","text":"Potrzebuję {1} {0}.","translation":"Мне нужен новый телефон.","source":"llm","slots":[{"answer":"telefonu","lemma":"telefon","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"potrzebować"},"rule":"verb_gen","exception":false,"distractors":[{"form":"telefon","case":"B","number":"sg"},{"form":"telefonem","case":"N","number":"sg"},{"form":"telefonie","case":"Ms","number":"sg"}]},{"answer":"nowego","lemma":"nowy","case":"D","number":"sg","gender":"m-inan","pos":"adj","trigger":{"type":"verb","word":"potrzebować"},"rule":"verb_gen","exception":false,"distractors":[{"form":"nowej","case":"D","number":"sg","gender":"f"},{"form":"nowy","case":"B","number":"sg"},{"form":"nowym","case":"Ms","number":"sg"}],"agreesWith":0}]},
+  {"id":"verb_gen-007","text":"Moja córka boi się {0}.","translation":"Моя дочь боится лошадей.","source":"llm","slots":[{"answer":"koni","lemma":"koń","case":"D","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"bać się"},"rule":"verb_gen","exception":true,"exceptionNote":"koń, мн. ч.: konie, koni (не koniów), koniom, końmi, o koniach","distractors":[{"form":"konie","case":"B","number":"pl"},{"form":"końmi","case":"N","number":"pl"},{"form":"konia","case":"D","number":"sg"}]}]},
+  {"id":"verb_gen-008","text":"Pilnuj {0}, kiedy mnie nie ma.","translation":"Присматривай за детьми, когда меня нет.","source":"llm","slots":[{"answer":"dzieci","lemma":"dziecko","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"verb","word":"pilnować"},"rule":"verb_gen","exception":true,"exceptionNote":"dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach","distractors":[{"form":"dzieciom","case":"C","number":"pl"},{"form":"dziećmi","case":"N","number":"pl"},{"form":"dziecko","case":"B","number":"sg"}]}]},
+  {"id":"verb_gen-009","text":"Życzę wam {0}!","translation":"Желаю вам счастья!","source":"llm","slots":[{"answer":"szczęścia","lemma":"szczęście","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"verb","word":"życzyć"},"rule":"verb_gen","exception":false,"distractors":[{"form":"szczęście","case":"B","number":"sg"},{"form":"szczęściem","case":"N","number":"sg"},{"form":"szczęściu","case":"C","number":"sg"}]}]},
+  {"id":"verb_gen-010","text":"Używam {0} do pracy.","translation":"Я использую компьютер для работы.","source":"llm","slots":[{"answer":"komputera","lemma":"komputer","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"używać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"komputer","case":"B","number":"sg"},{"form":"komputerem","case":"N","number":"sg"},{"form":"komputerze","case":"Ms","number":"sg"}]}]},
+  {"id":"verb_gen-011","text":"Zawsze słuchaj swoich {0}.","translation":"Всегда слушайся своих родителей.","source":"llm","slots":[{"answer":"rodziców","lemma":"rodzic","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"słuchać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"rodzice","case":"M","number":"pl"},{"form":"rodzicom","case":"C","number":"pl"},{"form":"rodzicami","case":"N","number":"pl"}]}]},
   {
     "id": "verb_gen-012", "text": "Szukam {1} {0}.", "translation": "Я ищу недорогую квартиру.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "mieszkania", "lemma": "mieszkanie", "case": "D", "number": "sg", "gender": "n", "pos": "noun",
       "trigger": { "type": "verb", "word": "szukać" }, "rule": "verb_gen", "exception": false,
@@ -96,34 +96,34 @@
       ]
     }]
   },
-  {"id": "verb_gen-013", "text": "Szukamy {1} {0}.", "translation": "Мы ищем хорошего механика.", "verified": false, "source": "llm",
+  {"id": "verb_gen-013", "text": "Szukamy {1} {0}.", "translation": "Мы ищем хорошего механика.", "source": "llm",
    "slots": [
      {"answer": "mechanika", "lemma": "mechanik", "case": "D", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "verb", "word": "szukać"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "mechanik", "case": "M", "number": "sg"}, {"form": "mechanikiem", "case": "N", "number": "sg"}, {"form": "mechanikowi", "case": "C", "number": "sg"}]},
      {"answer": "dobrego", "lemma": "dobry", "case": "D", "number": "sg", "gender": "m-pers", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "szukać"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "dobrej", "case": "D", "number": "sg", "gender": "f"}, {"form": "dobry", "case": "M", "number": "sg"}, {"form": "dobrym", "case": "N", "number": "sg"}]}]},
-  {"id": "verb_gen-014", "text": "Potrzebuję {0} na kaszel.", "translation": "Мне нужно лекарство от кашля.", "verified": false, "source": "llm",
+  {"id": "verb_gen-014", "text": "Potrzebuję {0} na kaszel.", "translation": "Мне нужно лекарство от кашля.", "source": "llm",
    "slots": [
      {"answer": "lekarstwa", "lemma": "lekarstwo", "case": "D", "number": "sg", "gender": "n", "pos": "noun", "trigger": {"type": "verb", "word": "potrzebować"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "lekarstwo", "case": "B", "number": "sg"}, {"form": "lekarstwem", "case": "N", "number": "sg"}, {"form": "lekarstwu", "case": "C", "number": "sg"}]}]},
-  {"id": "verb_gen-015", "text": "Moja siostra boi się {0}.", "translation": "Моя сестра боится мышей.", "verified": false, "source": "llm",
+  {"id": "verb_gen-015", "text": "Moja siostra boi się {0}.", "translation": "Моя сестра боится мышей.", "source": "llm",
    "slots": [
      {"answer": "myszy", "lemma": "mysz", "case": "D", "number": "pl", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "bać się"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "myszami", "case": "N", "number": "pl"}, {"form": "myszom", "case": "C", "number": "pl"}, {"form": "myszach", "case": "Ms", "number": "pl"}]}]},
-  {"id": "verb_gen-016", "text": "W samochodzie słucham {1} {0}.", "translation": "В машине я слушаю польские песни.", "verified": false, "source": "llm",
+  {"id": "verb_gen-016", "text": "W samochodzie słucham {1} {0}.", "translation": "В машине я слушаю польские песни.", "source": "llm",
    "slots": [
      {"answer": "piosenek", "lemma": "piosenka", "case": "D", "number": "pl", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "słuchać"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "piosenki", "case": "B", "number": "pl"}, {"form": "piosenkami", "case": "N", "number": "pl"}, {"form": "piosenkom", "case": "C", "number": "pl"}]},
      {"answer": "polskich", "lemma": "polski", "case": "D", "number": "pl", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "słuchać"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "polskiej", "case": "D", "number": "sg", "gender": "f"}, {"form": "polskie", "case": "B", "number": "pl"}, {"form": "polskimi", "case": "N", "number": "pl"}]}]},
-  {"id": "verb_gen-017", "text": "Staram się unikać {0}.", "translation": "Я стараюсь избегать мяса.", "verified": false, "source": "llm",
+  {"id": "verb_gen-017", "text": "Staram się unikać {0}.", "translation": "Я стараюсь избегать мяса.", "source": "llm",
    "slots": [
      {"answer": "mięsa", "lemma": "mięso", "case": "D", "number": "sg", "gender": "n", "pos": "noun", "trigger": {"type": "verb", "word": "unikać"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "mięso", "case": "B", "number": "sg"}, {"form": "mięsem", "case": "N", "number": "sg"}, {"form": "mięsu", "case": "C", "number": "sg"}]}]},
-  {"id": "verb_gen-018", "text": "Życzę ci {1} {0}!", "translation": "Желаю тебе хорошей поездки!", "verified": false, "source": "llm",
+  {"id": "verb_gen-018", "text": "Życzę ci {1} {0}!", "translation": "Желаю тебе хорошей поездки!", "source": "llm",
    "slots": [
      {"answer": "podróży", "lemma": "podróż", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "życzyć"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "podróż", "case": "B", "number": "sg"}, {"form": "podróżą", "case": "N", "number": "sg"}, {"form": "podróże", "case": "B", "number": "pl"}]},
      {"answer": "dobrej", "lemma": "dobry", "case": "D", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "życzyć"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "dobrego", "case": "D", "number": "sg", "gender": "m-inan"}, {"form": "dobrą", "case": "B", "number": "sg"}, {"form": "dobra", "case": "M", "number": "sg"}]}]},
-  {"id": "verb_gen-019", "text": "Pilnuj mojej {0}, proszę.", "translation": "Присмотри, пожалуйста, за моей сумкой.", "verified": false, "source": "llm",
+  {"id": "verb_gen-019", "text": "Pilnuj mojej {0}, proszę.", "translation": "Присмотри, пожалуйста, за моей сумкой.", "source": "llm",
    "slots": [
      {"answer": "torby", "lemma": "torba", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "pilnować"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "torbę", "case": "B", "number": "sg"}, {"form": "torba", "case": "M", "number": "sg"}, {"form": "torbą", "case": "N", "number": "sg"}]}]},
-  {"id": "verb_gen-020", "text": "Codziennie używam {0}.", "translation": "Я каждый день пользуюсь велосипедом.", "verified": false, "source": "llm",
+  {"id": "verb_gen-020", "text": "Codziennie używam {0}.", "translation": "Я каждый день пользуюсь велосипедом.", "source": "llm",
    "slots": [
      {"answer": "roweru", "lemma": "rower", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "verb", "word": "używać"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "rower", "case": "B", "number": "sg"}, {"form": "rowerem", "case": "N", "number": "sg"}, {"form": "rowerowi", "case": "C", "number": "sg"}]}]},
-  {"id": "verb_gen-021", "text": "Nauczyciel wymaga od nas {1} {0}.", "translation": "Учитель требует от нас коротких ответов.", "verified": false, "source": "llm",
+  {"id": "verb_gen-021", "text": "Nauczyciel wymaga od nas {1} {0}.", "translation": "Учитель требует от нас коротких ответов.", "source": "llm",
    "slots": [
      {"answer": "odpowiedzi", "lemma": "odpowiedź", "case": "D", "number": "pl", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "wymagać"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "odpowiedziami", "case": "N", "number": "pl"}, {"form": "odpowiedziom", "case": "C", "number": "pl"}, {"form": "odpowiedziach", "case": "Ms", "number": "pl"}]},
      {"answer": "krótkich", "lemma": "krótki", "case": "D", "number": "pl", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "wymagać"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "krótkiej", "case": "D", "number": "sg", "gender": "f"}, {"form": "krótkie", "case": "B", "number": "pl"}, {"form": "krótkimi", "case": "N", "number": "pl"}]}]}

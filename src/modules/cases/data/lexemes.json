@@ -1184,5 +1184,14 @@
              "pl": {"M": "kury", "D": "kur", "C": "kurom", "B": "kury", "N": "kurami", "Ms": "kurach", "W": "kury"}}},
   {"lemma": "mysz", "translation": "мышь", "pos": "noun", "gender": "f", "exception": true, "exceptionNote": "mysz — ж. р. на согласную: myszy, mysz (B = M), myszą; мн. ч. myszy",
    "forms": {"sg": {"M": "mysz", "D": "myszy", "C": "myszy", "B": "mysz", "N": "myszą", "Ms": "myszy", "W": "myszy"},
-             "pl": {"M": "myszy", "D": "myszy", "C": "myszom", "B": "myszy", "N": "myszami", "Ms": "myszach", "W": "myszy"}}}
+             "pl": {"M": "myszy", "D": "myszy", "C": "myszom", "B": "myszy", "N": "myszami", "Ms": "myszach", "W": "myszy"}}},
+  {"lemma": "gitara", "translation": "гитара", "pos": "noun", "gender": "f", "exception": false,
+   "forms": {"sg": {"M": "gitara", "D": "gitary", "C": "gitarze", "B": "gitarę", "N": "gitarą", "Ms": "gitarze", "W": "gitaro"},
+             "pl": {"M": "gitary", "D": "gitar", "C": "gitarom", "B": "gitary", "N": "gitarami", "Ms": "gitarach", "W": "gitary"}}},
+  {"lemma": "pianino", "translation": "пианино", "pos": "noun", "gender": "n", "exception": false,
+   "forms": {"sg": {"M": "pianino", "D": "pianina", "C": "pianinu", "B": "pianino", "N": "pianinem", "Ms": "pianinie", "W": "pianino"},
+             "pl": {"M": "pianina", "D": "pianin", "C": "pianinom", "B": "pianina", "N": "pianinami", "Ms": "pianinach", "W": "pianina"}}},
+  {"lemma": "humor", "translation": "юмор; настроение (w dobrym humorze)", "pos": "noun", "gender": "m-inan", "exception": false,
+   "forms": {"sg": {"M": "humor", "D": "humoru", "C": "humorowi", "B": "humor", "N": "humorem", "Ms": "humorze", "W": "humorze"},
+             "pl": {"M": "humory", "D": "humorów", "C": "humorom", "B": "humory", "N": "humorami", "Ms": "humorach", "W": "humory"}}}
 ]

@@ -17,8 +17,7 @@
       { "text": "otworzyć kontem w banku", "kind": "case" }
     ],
     "rules": ["location_loc"],
-    "l1Trap": "«Счёт» в банке → konto (или rachunek); «в банке» — w banku (Miejscownik).",
-    "verified": false
+    "l1Trap": "«Счёт» в банке → konto (или rachunek); «в банке» — w banku (Miejscownik)."
   },
   {
     "id": "banking-002",
@@ -41,8 +40,7 @@
       { "text": "zrobić na przelew", "kind": "prep" }
     ],
     "rules": ["direct_object_acc"],
-    "l1Trap": "Денежный «перевод» → przelew; tłumaczenie — перевод текста.",
-    "verified": false
+    "l1Trap": "Денежный «перевод» → przelew; tłumaczenie — перевод текста."
   },
   {
     "id": "banking-003",
@@ -65,8 +63,7 @@
       { "text": "wypłacić pieniędzy z bankomatu", "kind": "case" }
     ],
     "rules": ["prep_gen"],
-    "l1Trap": "«Снять деньги» → wypłacić pieniądze (не zdjąć); из банкомата — z + Dopełniacz.",
-    "verified": false
+    "l1Trap": "«Снять деньги» → wypłacić pieniądze (не zdjąć); из банкомата — z + Dopełniacz."
   },
   {
     "id": "banking-004",
@@ -87,8 +84,7 @@
     ],
     "rules": ["direct_object_acc"],
     "l1Trap": "Как в русском: zablokować + Biernik — kartę.",
-    "note": "При потере карты в банке говорят и zastrzec kartę.",
-    "verified": false
+    "note": "При потере карты в банке говорят и zastrzec kartę."
   },
   {
     "id": "banking-005",
@@ -111,8 +107,7 @@
       { "text": "płacić z kartą", "kind": "prep" }
     ],
     "rules": ["tool_instr"],
-    "l1Trap": "Как в русском: чем — Narzędnik: kartą; «наличными» → gotówką.",
-    "verified": false
+    "l1Trap": "Как в русском: чем — Narzędnik: kartą; «наличными» → gotówką."
   },
   {
     "id": "banking-006",
@@ -135,8 +130,7 @@
       { "text": "nadać na paczkę", "kind": "prep" }
     ],
     "rules": ["direct_object_acc"],
-    "l1Trap": "«Отправить посылку» на почте → nadać paczkę (или wysłać); odprawić — «отпустить, выпроводить».",
-    "verified": false
+    "l1Trap": "«Отправить посылку» на почте → nadać paczkę (или wysłać); odprawić — «отпустить, выпроводить»."
   },
   {
     "id": "banking-007",
@@ -159,8 +153,7 @@
     ],
     "rules": ["direct_object_acc"],
     "l1Trap": "«Забрать посылку» → odebrać paczkę; wybrać — «выбрать».",
-    "note": "Paczkomat — постамат (шкаф для посылок).",
-    "verified": false
+    "note": "Paczkomat — постамат (шкаф для посылок)."
   },
   {
     "id": "banking-008",
@@ -180,8 +173,7 @@
       { "text": "dostałem na awizo", "kind": "prep" }
     ],
     "l1Trap": "«Извещение» с почты → awizo (среднего рода): dostałem awizo.",
-    "note": "Awizo оставляет почтальон, если не застал дома: посылку или письмо надо забрать на почте. Склоняется: awiza, o awizie, мн. awiza.",
-    "verified": false
+    "note": "Awizo оставляет почтальон, если не застал дома: посылку или письмо надо забрать на почте. Склоняется: awiza, o awizie, мн. awiza."
   },
   {
     "id": "banking-009",
@@ -204,8 +196,7 @@
       { "text": "zapłacić czeki", "kind": "word" }
     ],
     "rules": ["direct_object_acc"],
-    "l1Trap": "«Оплатить счета» → zapłacić rachunki (без za) или opłacić rachunki; «заплатить за свет» → zapłacić za prąd.",
-    "verified": false
+    "l1Trap": "«Оплатить счета» → zapłacić rachunki (без za) или opłacić rachunki; «заплатить за свет» → zapłacić za prąd."
   },
   {
     "id": "banking-010",
@@ -224,8 +215,7 @@
       { "text": "wpłacić pieniądze na koncie", "kind": "case" }
     ],
     "rules": ["prep_acc"],
-    "l1Trap": "Wpłacić — «внести», wypłacić — «снять»; куда? — na + Biernik: na konto.",
-    "verified": false
+    "l1Trap": "Wpłacić — «внести», wypłacić — «снять»; куда? — na + Biernik: na konto."
   },
   {
     "id": "banking-011",
@@ -244,8 +234,7 @@
       { "text": "nie mam mełoczy", "kind": "word" }
     ],
     "rules": ["neg_genitive"],
-    "l1Trap": "«Мелочь» → drobne (мн. ч.); после nie mam — Dopełniacz: drobnych.",
-    "verified": false
+    "l1Trap": "«Мелочь» → drobne (мн. ч.); после nie mam — Dopełniacz: drobnych."
   },
   {
     "id": "banking-012",
@@ -265,7 +254,6 @@
       { "text": "daj mi numer schetu", "kind": "word" }
     ],
     "rules": ["possession_gen"],
-    "l1Trap": "«Номер счёта» → numer konta (Dopełniacz); «сообщить, указать» данные — podać.",
-    "verified": false
+    "l1Trap": "«Номер счёта» → numer konta (Dopełniacz); «сообщить, указать» данные — podać."
   }
 ]
