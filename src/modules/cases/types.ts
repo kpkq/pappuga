@@ -61,7 +61,6 @@ export interface Sentence {
   text: string;
   translation: string;
   slots: Slot[];
-  verified: boolean;
   source: 'llm' | 'manual';
 }
 

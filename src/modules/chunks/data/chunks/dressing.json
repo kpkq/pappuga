@@ -20,8 +20,7 @@
       { "text": "ubrać się ciepły", "kind": "word" },
       { "text": "założyć się ciepło", "kind": "word" }
     ],
-    "l1Trap": "«Одеться» → ubrać się (обязательно с się); «тепло» — наречие ciepło.",
-    "verified": false
+    "l1Trap": "«Одеться» → ubrać się (обязательно с się); «тепло» — наречие ciepło."
   },
   {
     "id": "dressing-002",
@@ -40,8 +39,7 @@
       { "text": "ubrać się na cebulce", "kind": "case" }
     ],
     "l1Trap": "По-русски одеваются «капустой», а по-польски — «луковкой»: na cebulkę (na + Biernik).",
-    "note": "Несколько тонких слоёв, которые легко снять, когда станет тепло.",
-    "verified": false
+    "note": "Несколько тонких слоёв, которые легко снять, когда станет тепло."
   },
   {
     "id": "dressing-003",
@@ -67,8 +65,7 @@
     "pattern": "założyć / włożyć coś",
     "rules": ["direct_object_acc"],
     "l1Trap": "«Надеть» что-то → założyć или włożyć + Biernik; ubrać się — это «одеться» (самому), без дополнения.",
-    "note": "«Ubrać kurtkę» часто слышно в разговоре, но многие нормативисты считают это ошибкой — надёжнее założyć / włożyć kurtkę. Ubrać — кого-то: ubrać dziecko.",
-    "verified": false
+    "note": "«Ubrać kurtkę» часто слышно в разговоре, но многие нормативисты считают это ошибкой — надёжнее założyć / włożyć kurtkę. Ubrać — кого-то: ubrać dziecko."
   },
   {
     "id": "dressing-004",
@@ -92,8 +89,7 @@
     ],
     "pattern": "zdjąć coś",
     "rules": ["direct_object_acc"],
-    "l1Trap": "«Обувь» в быту — просто buty; «снять» — zdjąć, повелительное — zdejmij.",
-    "verified": false
+    "l1Trap": "«Обувь» в быту — просто buty; «снять» — zdjąć, повелительное — zdejmij."
   },
   {
     "id": "dressing-005",
@@ -116,8 +112,7 @@
     ],
     "rules": ["prep_gen"],
     "l1Trap": "«По пояс» → do pasa (do + Dopełniacz), а не po pas.",
-    "note": "Rozebrać kogoś — раздеть кого-то: rozebrać dziecko.",
-    "verified": false
+    "note": "Rozebrać kogoś — раздеть кого-то: rozebrać dziecko."
   },
   {
     "id": "dressing-006",
@@ -141,8 +136,7 @@
     "pattern": "przebrać się w coś",
     "rules": ["prep_acc"],
     "l1Trap": "«Переодеться» → przebrać się (приставка prze-); во что — w + Biernik: w dres, w piżamę.",
-    "note": "Przebrać się za kogoś — нарядиться кем-то: przebrać się za pirata.",
-    "verified": false
+    "note": "Przebrać się za kogoś — нарядиться кем-то: przebrać się za pirata."
   },
   {
     "id": "dressing-007",
@@ -167,8 +161,7 @@
     "pattern": "powiesić coś na czymś / w czymś",
     "rules": ["location_loc"],
     "l1Trap": "По-русски «повесить куда? — на вешалку» (В. п.), а по-польски обычно «gdzie?» — Miejscownik: na wieszaku, w szafie.",
-    "note": "В разговоре слышно и «powiesić na wieszak», но нормативно — na wieszaku.",
-    "verified": false
+    "note": "В разговоре слышно и «powiesić na wieszak», но нормативно — na wieszaku."
   },
   {
     "id": "dressing-008",
@@ -193,8 +186,7 @@
     ],
     "pattern": "złożyć coś",
     "rules": ["direct_object_acc"],
-    "l1Trap": "«Сложить» вещи → złożyć / poskładać; położyć — это «положить».",
-    "verified": false
+    "l1Trap": "«Сложить» вещи → złożyć / poskładać; położyć — это «положить»."
   },
   {
     "id": "dressing-009",
@@ -218,8 +210,7 @@
     ],
     "pattern": "schować coś do czegoś",
     "rules": ["prep_gen"],
-    "l1Trap": "«Убрать» ≠ ubrać (по-польски это «одеть»)! Убрать в шкаф — schować do szafy (do + Dopełniacz).",
-    "verified": false
+    "l1Trap": "«Убрать» ≠ ubrać (по-польски это «одеть»)! Убрать в шкаф — schować do szafy (do + Dopełniacz)."
   },
   {
     "id": "dressing-010",
@@ -243,8 +234,7 @@
     "pattern": "ubrać kogoś",
     "rules": ["direct_object_acc"],
     "l1Trap": "Как в русском: одеть кого — ubrać kogoś (Biernik), без się.",
-    "note": "Одеть кого-то — ubrać kogoś; надеть что-то — założyć coś; одеться самому — ubrać się.",
-    "verified": false
+    "note": "Одеть кого-то — ubrać kogoś; надеть что-то — założyć coś; одеться самому — ubrać się."
   },
   {
     "id": "dressing-011",
@@ -265,8 +255,7 @@
       { "text": "czym pójdziesz", "kind": "prep" },
       { "text": "w kim pójdziesz", "kind": "word" }
     ],
-    "l1Trap": "«В чём» об одежде → w czym (w + Miejscownik), как в русском; czym pojedziesz — это «на чём поедешь».",
-    "verified": false
+    "l1Trap": "«В чём» об одежде → w czym (w + Miejscownik), как в русском; czym pojedziesz — это «на чём поедешь»."
   },
   {
     "id": "dressing-012",
@@ -290,8 +279,7 @@
       { "text": "chodzić z dżinsami", "kind": "prep" }
     ],
     "pattern": "chodzić w czymś; nosić coś",
-    "l1Trap": "«Ходить в джинсах» → chodzić w dżinsach (w + Miejscownik), не w dżinsy.",
-    "verified": false
+    "l1Trap": "«Ходить в джинсах» → chodzić w dżinsach (w + Miejscownik), не w dżinsy."
   },
   {
     "id": "dressing-013",
@@ -311,8 +299,7 @@
       { "text": "wstawić praniem", "kind": "case" }
     ],
     "l1Trap": "«Поставить стирку» → wstawić / nastawić pranie, а не postawić.",
-    "note": "Pranie — и стирка, и бельё после неё.",
-    "verified": false
+    "note": "Pranie — и стирка, и бельё после неё."
   },
   {
     "id": "dressing-014",
@@ -333,8 +320,7 @@
       { "text": "rozwieszyć pranie", "kind": "other" },
       { "text": "rozwiesić praniu", "kind": "case" }
     ],
-    "l1Trap": "«Бельё» после стирки обычно называют pranie; bielizna — прежде всего нижнее бельё (хотя rozwiesić bieliznę тоже говорят).",
-    "verified": false
+    "l1Trap": "«Бельё» после стирки обычно называют pranie; bielizna — прежде всего нижнее бельё (хотя rozwiesić bieliznę тоже говорят)."
   },
   {
     "id": "dressing-015",
@@ -356,8 +342,7 @@
       { "text": "wyprasować koszulą", "kind": "case" }
     ],
     "rules": ["direct_object_acc"],
-    "l1Trap": "«Погладить» утюгом → wyprasować; pogłaskać — погладить кошку или по голове.",
-    "verified": false
+    "l1Trap": "«Погладить» утюгом → wyprasować; pogłaskać — погладить кошку или по голове."
   },
   {
     "id": "dressing-016",
@@ -380,8 +365,7 @@
       { "text": "zapiąć się kurtkę", "kind": "other" }
     ],
     "rules": ["direct_object_acc", "neg_genitive"],
-    "l1Trap": "После отрицания дополнение — в Dopełniaczu: nie mogę zapiąć kurtki (не kurtkę).",
-    "verified": false
+    "l1Trap": "После отрицания дополнение — в Dopełniaczu: nie mogę zapiąć kurtki (не kurtkę)."
   },
   {
     "id": "dressing-017",
@@ -401,8 +385,7 @@
       { "text": "zawiązać na buty", "kind": "prep" }
     ],
     "l1Trap": "По-русски завязывают шнурки, а по-польски часто «ботинки»: zawiązać buty; так же нормально zawiązać sznurówki.",
-    "note": "Развязались шнурки — rozwiązały mi się buty / sznurówki.",
-    "verified": false
+    "note": "Развязались шнурки — rozwiązały mi się buty / sznurówki."
   },
   {
     "id": "dressing-018",
@@ -421,8 +404,7 @@
       { "text": "na lewa strona", "kind": "case" }
     ],
     "rules": ["prep_acc"],
-    "l1Trap": "«Наизнанку» → na lewą stronę (na + Biernik), дословно «на левую сторону»; лицевая сторона — prawa strona.",
-    "verified": false
+    "l1Trap": "«Наизнанку» → na lewą stronę (na + Biernik), дословно «на левую сторону»; лицевая сторона — prawa strona."
   },
   {
     "id": "dressing-019",
@@ -442,8 +424,7 @@
       { "text": "wynieść plamę", "kind": "word" }
     ],
     "rules": ["direct_object_acc", "neg_genitive"],
-    "l1Trap": "«Вывести пятно» → wywabić plamę, а не wyprowadzić; после nie udało się — Dopełniacz: plamy.",
-    "verified": false
+    "l1Trap": "«Вывести пятно» → wywabić plamę, а не wyprowadzić; после nie udało się — Dopełniacz: plamy."
   },
   {
     "id": "dressing-020",
@@ -463,7 +444,6 @@
       { "text": "skurczył się na praniu", "kind": "prep" }
     ],
     "l1Trap": "«Свитер сел» → skurczył się (дословно «сжался»), не usiadł; при стирке — w praniu (w + Miejscownik).",
-    "note": "Род глагола — по вещи: sweter skurczył się, koszulka skurczyła się, spodnie skurczyły się.",
-    "verified": false
+    "note": "Род глагола — по вещи: sweter skurczył się, koszulka skurczyła się, spodnie skurczyły się."
   }
 ]

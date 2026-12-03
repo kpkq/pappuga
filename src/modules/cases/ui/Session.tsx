@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePastView } from '../../../core/session/usePastView';
 import { useSession, type AttemptDraft } from '../../../core/session/useSession';
 import { useAutoAdvance } from '../../../ui/prefs';
 import { attemptOk, flatAttempts, type Attempt } from '../../../core/types';
+import { acceptTypo, undoTypo } from '../../../core/typo';
 import { BackButton, PastViewBar, PastViewPinned, PinnedButton } from '../../../ui/PastView';
 import { isSentenceExercise, type CasesExercise } from '../exercises';
 import { ChooseCase } from '../modes/ChooseCase';
@@ -43,11 +44,19 @@ function ExerciseView({
   }
 }
 
-function ExerciseFeedback({ ex, attempt, onNext }: { ex: CasesExercise; attempt: Attempt; onNext: () => void }) {
+/** «Засчитать опечатку» (как в чанках): кнопка в заголовке карточки, правит ту же попытку. */
+export interface TypoProps {
+  onAcceptTypo: () => void;
+  onUndoTypo: () => void;
+  /** Просмотр прошлого задания: без кнопок */
+  readOnly?: boolean;
+}
+
+function ExerciseFeedback({ ex, attempt, onNext, typo }: { ex: CasesExercise; attempt: Attempt; onNext: () => void; typo: TypoProps }) {
   return isSentenceExercise(ex) ? (
-    <Feedback ex={ex} attempt={attempt} onNext={onNext} />
+    <Feedback ex={ex} attempt={attempt} onNext={onNext} typo={typo} />
   ) : (
-    <TypedFeedback ex={ex} attempt={attempt} onNext={onNext} />
+    <TypedFeedback ex={ex} attempt={attempt} onNext={onNext} typo={typo} />
   );
 }
 
@@ -69,7 +78,9 @@ export function Session({
   onQuit: () => void;
 }) {
   const s = useSession(exercises, initialAttempts);
-  const { next, current, finished, attempts } = s;
+  const { next, current, finished, attempts, amend } = s;
+  const onAcceptTypo = useCallback(() => amend(acceptTypo), [amend]);
+  const onUndoTypo = useCallback(() => amend(undoTypo), [amend]);
   // экран между фазами: показываем, когда дошли до первого задания фазы 2
   const [phase2Started, setPhase2Started] = useState(false);
   const atPhaseBreak = !!phaseSize && s.index === phaseSize && !current && !phase2Started;
@@ -149,7 +160,12 @@ export function Session({
           />
 
           <ExerciseView key={`past-${viewIdx}`} ex={pastEx} attempt={pastAttempt} onAnswer={noop} />
-          <ExerciseFeedback ex={pastEx} attempt={pastAttempt} onNext={past.forward} />
+          <ExerciseFeedback
+            ex={pastEx}
+            attempt={pastAttempt}
+            onNext={past.forward}
+            typo={{ onAcceptTypo: noop, onUndoTypo: noop, readOnly: true }}
+          />
 
           <PastViewPinned nav={past} />
         </div>
@@ -218,7 +234,7 @@ export function Session({
 
       <ExerciseView key={ex.key} ex={ex} attempt={current} onAnswer={s.answer} />
 
-      {current && <ExerciseFeedback ex={ex} attempt={current} onNext={next} />}
+      {current && <ExerciseFeedback ex={ex} attempt={current} onNext={next} typo={{ onAcceptTypo, onUndoTypo }} />}
 
       {current && (
         <PinnedButton

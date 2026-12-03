@@ -1,3 +1,4 @@
+import { isTypo } from '../../core/typo';
 import { levenshtein } from '../../ui/diff';
 import type { TypedErrorKind } from './types';
 
@@ -68,14 +69,19 @@ export interface TypedCheck {
   expected: string;
   errorKind?: TypedErrorKind;
   diacriticOnly: boolean;
+  /** Неверный ввод похож на опечатку (не в окончании слова) — можно «Засчитать опечатку» */
+  typo: boolean;
 }
 
-/** Проверка ввода. accepted[0] — основной вариант, остальные — допустимые. */
-export function checkTyped(accepted: string[], given: string): TypedCheck {
+/**
+ * Проверка ввода. accepted[0] — основной вариант, остальные — допустимые.
+ * wrong — заведомо неверные фразы (дистракторы): совпадение с ними — не опечатка.
+ */
+export function checkTyped(accepted: string[], given: string, wrong: string[] = []): TypedCheck {
   const g = normalize(given);
   const norm = accepted.map(normalize);
   const hit = norm.indexOf(g);
-  if (hit >= 0) return { correct: true, expected: accepted[hit], diacriticOnly: false };
+  if (hit >= 0) return { correct: true, expected: accepted[hit], diacriticOnly: false, typo: false };
 
   // ближайший вариант — по расстоянию без учёта диакритики, при равенстве — первый
   let best = 0;
@@ -88,8 +94,13 @@ export function checkTyped(accepted: string[], given: string): TypedCheck {
     }
   });
   const errorKind = classifyError(g, norm[best]);
-  return { correct: false, expected: accepted[best], errorKind, diacriticOnly: errorKind === 'diacritic' };
+  const otherForms = wrong.map(normalize);
+  const typoAt = norm.findIndex((a) => isTypo(g, a, { otherForms }));
+  return {
+    correct: false,
+    expected: accepted[typoAt >= 0 ? typoAt : best],
+    errorKind,
+    diacriticOnly: errorKind === 'diacritic',
+    typo: typoAt >= 0,
+  };
 }
-
-/** «Почти верно»: только диакритика или опечатка. */
-export const isNearMiss = (k: TypedErrorKind | undefined) => k === 'diacritic' || k === 'typo';

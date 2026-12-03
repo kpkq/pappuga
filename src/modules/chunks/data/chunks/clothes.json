@@ -23,8 +23,7 @@
     "pattern": "o ile większy / mniejszy (o rozmiar, o numer, o dwa lata)",
     "rules": ["prep_o_acc"],
     "l1Trap": "«На размер меньше» → o rozmiar mniejszy: разница выражается через o + Biernik.",
-    "note": "Прилагательное согласуется с вещью: o rozmiar mniejsze buty, mniejsza sukienka.",
-    "verified": false
+    "note": "Прилагательное согласуется с вещью: o rozmiar mniejsze buty, mniejsza sukienka."
   },
   {
     "id": "clothes-004",
@@ -43,8 +42,7 @@
       { "text": "jaki rozmiar pan nosisz", "kind": "other" },
       { "text": "w jakim rozmiarze pan chodzi", "kind": "word" }
     ],
-    "note": "Pan / pani + глагол в 3-м лице: pan nosi, pani nosi. Размер «носят» — nosić.",
-    "verified": false
+    "note": "Pan / pani + глагол в 3-м лице: pan nosi, pani nosi. Размер «носят» — nosić."
   },
   {
     "id": "clothes-006",
@@ -70,8 +68,7 @@
     "pattern": "coś kogoś ciśnie / uwiera",
     "rules": ["boli_acc"],
     "l1Trap": "«Ботинки мне жмут» — Д. п., а по-польски Biernik, как в boli mnie: buty mnie cisną.",
-    "note": "Разговорно: buty mnie piją.",
-    "verified": false
+    "note": "Разговорно: buty mnie piją."
   },
   {
     "id": "clothes-008",
@@ -96,8 +93,7 @@
       { "text": "w mnie za duży", "kind": "prep" }
     ],
     "l1Trap": "«Мне велик» — Д. п., а по-польски через предлог: естественнее всего na mnie za duży, можно и dla mnie za duży.",
-    "note": "Мал — za mały na mnie.",
-    "verified": false
+    "note": "Мал — za mały na mnie."
   },
   {
     "id": "clothes-009",
@@ -121,8 +117,7 @@
       { "text": "coś bardziej luźny", "kind": "other" }
     ],
     "l1Trap": "«Свободный» про одежду — luźny; wolny — «свободный, незанятый» или «медленный».",
-    "note": "После coś прилагательное стоит в Dopełniaczu: coś luźniejszego, coś taniego. После szukać и само coś → czegoś.",
-    "verified": false
+    "note": "После coś прилагательное стоит в Dopełniaczu: coś luźniejszego, coś taniego. После szukać и само coś → czegoś."
   },
   {
     "id": "clothes-010",
@@ -146,8 +141,7 @@
       { "text": "dobrze tobie leży", "kind": "prep" }
     ],
     "pattern": "coś leży na kimś (dobrze / źle)",
-    "l1Trap": "«Хорошо сидит» → dobrze leży (дословно «лежит»); на ком — na + Miejscownik: na tobie.",
-    "verified": false
+    "l1Trap": "«Хорошо сидит» → dobrze leży (дословно «лежит»); на ком — na + Miejscownik: na tobie."
   },
   {
     "id": "clothes-011",
@@ -172,8 +166,7 @@
     "pattern": "pasować do czegoś",
     "rules": ["prep_gen"],
     "l1Trap": "«Подходит к брюкам» (к + Д.) → pasuje do + Dopełniacz: do tych spodni.",
-    "note": "Pasuje ci — «тебе идёт / подходит»: pasuje ci ten kolor.",
-    "verified": false
+    "note": "Pasuje ci — «тебе идёт / подходит»: pasuje ci ten kolor."
   },
   {
     "id": "clothes-012",
@@ -197,8 +190,7 @@
     ],
     "pattern": "komuś jest do twarzy w czymś",
     "rules": ["state_dat"],
-    "l1Trap": "«Тебе идёт» → jest ci do twarzy (ci — Celownik), дословно «тебе к лицу»; в чём — w + Miejscownik: w tym kolorze, w okularach.",
-    "verified": false
+    "l1Trap": "«Тебе идёт» → jest ci do twarzy (ci — Celownik), дословно «тебе к лицу»; в чём — w + Miejscownik: w tym kolorze, w okularach."
   },
   {
     "id": "clothes-016",
@@ -222,8 +214,7 @@
       { "text": "na kratkę", "kind": "prep" }
     ],
     "l1Trap": "«Клетка» (узор) — kratka, а klatka — клетка для птиц. После w — Biernik: w kratkę.",
-    "note": "W kratkę — мелкая клетка, w kratę — крупная. Так же: w paski — в полоску, w kropki / w groszki — в горошек.",
-    "verified": false
+    "note": "W kratkę — мелкая клетка, w kratę — крупная. Так же: w paski — в полоску, w kropki / w groszki — в горошек."
   },
   {
     "id": "clothes-018",
@@ -247,7 +238,6 @@
     ],
     "pattern": "stać kogoś na coś; pozwolić sobie na coś",
     "rules": ["verb_na_acc"],
-    "l1Trap": "«Мне не по карману» → nie stać mnie (Biernik: mnie, не mi); на что — na + Biernik: nie stać mnie na to.",
-    "verified": false
+    "l1Trap": "«Мне не по карману» → nie stać mnie (Biernik: mnie, не mi); на что — na + Biernik: nie stać mnie na to."
   }
 ]

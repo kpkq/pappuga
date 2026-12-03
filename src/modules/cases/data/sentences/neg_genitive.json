@@ -1,10 +1,10 @@
 [
-  {"id": "neg_genitive-001", "text": "Nie mam {0}, więc chodzę pieszo.", "translation": "У меня нет велосипеда, поэтому я хожу пешком.", "verified": false, "source": "llm",
+  {"id": "neg_genitive-001", "text": "Nie mam {0}, więc chodzę pieszo.", "translation": "У меня нет велосипеда, поэтому я хожу пешком.", "source": "llm",
    "slots": [
      {"answer": "roweru", "lemma": "rower", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "negation", "word": "nie mam"}, "rule": "neg_genitive", "exception": false, "distractors": [{"form": "rower", "case": "B", "number": "sg"}, {"form": "rowerem", "case": "N", "number": "sg"}, {"form": "rowerowi", "case": "C", "number": "sg"}]}]},
   {
     "id": "neg_genitive-002", "text": "Nie lubię {0} bez cukru.", "translation": "Я не люблю кофе без сахара.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "kawy", "lemma": "kawa", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
       "trigger": { "type": "negation", "word": "nie lubię" }, "rule": "neg_genitive", "exception": false,
@@ -17,7 +17,7 @@
   },
   {
     "id": "neg_genitive-003", "text": "Nie znam twoich {1} {0}.", "translation": "Я не знаю твоих новых друзей.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "przyjaciół", "lemma": "przyjaciel", "case": "D", "number": "pl", "gender": "m-pers", "pos": "noun",
       "trigger": { "type": "negation", "word": "nie znam" }, "rule": "neg_genitive", "exception": true,
@@ -39,7 +39,7 @@
   },
   {
     "id": "neg_genitive-004", "text": "Dziś nie mamy {1} {0}.", "translation": "Сегодня у нас нет свободного времени.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "czasu", "lemma": "czas", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun",
       "trigger": { "type": "negation", "word": "nie mamy" }, "rule": "neg_genitive", "exception": false,
@@ -60,7 +60,7 @@
   },
   {
     "id": "neg_genitive-005", "text": "Ona nie ma jeszcze {0}.", "translation": "У неё ещё нет детей.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "dzieci", "lemma": "dziecko", "case": "D", "number": "pl", "gender": "n", "pos": "noun",
       "trigger": { "type": "negation", "word": "nie ma" }, "rule": "neg_genitive", "exception": true,
@@ -72,14 +72,14 @@
       ]
     }]
   },
-  {"id":"neg_genitive-006","text":"Nie widziałem dziś twojego {0}.","translation":"Я сегодня не видел твоего пса.","verified":false,"source":"llm","slots":[{"answer":"psa","lemma":"pies","case":"D","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"negation","word":"nie widziałem"},"rule":"neg_genitive","exception":false,"tags":["alternation"],"distractors":[{"form":"pies","case":"M","number":"sg"},{"form":"psem","case":"N","number":"sg"},{"form":"psy","case":"M","number":"pl"}]}]},
-  {"id":"neg_genitive-007","text":"Moja siostra nie lubi {1} {0}.","translation":"Моя сестра не любит больших пауков.","verified":false,"source":"llm","slots":[{"answer":"pająków","lemma":"pająk","case":"D","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"negation","word":"nie lubi"},"rule":"neg_genitive","exception":false,"distractors":[{"form":"pająki","case":"B","number":"pl"},{"form":"pająkami","case":"N","number":"pl"},{"form":"pająka","case":"D","number":"sg"}]},{"answer":"dużych","lemma":"duży","case":"D","number":"pl","gender":"m-anim","pos":"adj","trigger":{"type":"negation","word":"nie lubi"},"rule":"neg_genitive","exception":false,"distractors":[{"form":"dużej","case":"D","number":"sg","gender":"f"},{"form":"duże","case":"B","number":"pl"},{"form":"dużym","case":"C","number":"pl"}],"agreesWith":0}]},
-  {"id":"neg_genitive-008","text":"Nie znam tych {0}.","translation":"Я не знаю этих людей.","verified":false,"source":"llm","slots":[{"answer":"ludzi","lemma":"człowiek","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"negation","word":"nie znam"},"rule":"neg_genitive","exception":true,"exceptionNote":"człowiek → мн. ч. ludzie (другой корень): ludzi, ludziom, ludźmi, o ludziach","distractors":[{"form":"ludzie","case":"M","number":"pl"},{"form":"ludźmi","case":"N","number":"pl"},{"form":"ludziom","case":"C","number":"pl"}]}]},
-  {"id":"neg_genitive-009","text":"Nie piję {1} {0}.","translation":"Я не пью холодное молоко.","verified":false,"source":"llm","slots":[{"answer":"mleka","lemma":"mleko","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"negation","word":"nie piję"},"rule":"neg_genitive","exception":false,"distractors":[{"form":"mleko","case":"B","number":"sg"},{"form":"mlekiem","case":"N","number":"sg"},{"form":"mleku","case":"Ms","number":"sg"}]},{"answer":"zimnego","lemma":"zimny","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"negation","word":"nie piję"},"rule":"neg_genitive","exception":false,"distractors":[{"form":"zimnej","case":"D","number":"sg","gender":"f"},{"form":"zimne","case":"B","number":"sg"},{"form":"zimnym","case":"Ms","number":"sg"}],"agreesWith":0}]},
-  {"id":"neg_genitive-010","text":"Jeszcze nie kupiliśmy {0}.","translation":"Мы ещё не купили билеты.","verified":false,"source":"llm","slots":[{"answer":"biletów","lemma":"bilet","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"negation","word":"nie kupiliśmy"},"rule":"neg_genitive","exception":false,"distractors":[{"form":"bilety","case":"B","number":"pl"},{"form":"biletami","case":"N","number":"pl"},{"form":"biletu","case":"D","number":"sg"}]}]},
+  {"id":"neg_genitive-006","text":"Nie widziałem dziś twojego {0}.","translation":"Я сегодня не видел твоего пса.","source":"llm","slots":[{"answer":"psa","lemma":"pies","case":"D","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"negation","word":"nie widziałem"},"rule":"neg_genitive","exception":false,"tags":["alternation"],"distractors":[{"form":"pies","case":"M","number":"sg"},{"form":"psem","case":"N","number":"sg"},{"form":"psy","case":"M","number":"pl"}]}]},
+  {"id":"neg_genitive-007","text":"Moja siostra nie lubi {1} {0}.","translation":"Моя сестра не любит больших пауков.","source":"llm","slots":[{"answer":"pająków","lemma":"pająk","case":"D","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"negation","word":"nie lubi"},"rule":"neg_genitive","exception":false,"distractors":[{"form":"pająki","case":"B","number":"pl"},{"form":"pająkami","case":"N","number":"pl"},{"form":"pająka","case":"D","number":"sg"}]},{"answer":"dużych","lemma":"duży","case":"D","number":"pl","gender":"m-anim","pos":"adj","trigger":{"type":"negation","word":"nie lubi"},"rule":"neg_genitive","exception":false,"distractors":[{"form":"dużej","case":"D","number":"sg","gender":"f"},{"form":"duże","case":"B","number":"pl"},{"form":"dużym","case":"C","number":"pl"}],"agreesWith":0}]},
+  {"id":"neg_genitive-008","text":"Nie znam tych {0}.","translation":"Я не знаю этих людей.","source":"llm","slots":[{"answer":"ludzi","lemma":"człowiek","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"negation","word":"nie znam"},"rule":"neg_genitive","exception":true,"exceptionNote":"człowiek → мн. ч. ludzie (другой корень): ludzi, ludziom, ludźmi, o ludziach","distractors":[{"form":"ludzie","case":"M","number":"pl"},{"form":"ludźmi","case":"N","number":"pl"},{"form":"ludziom","case":"C","number":"pl"}]}]},
+  {"id":"neg_genitive-009","text":"Nie piję {1} {0}.","translation":"Я не пью холодное молоко.","source":"llm","slots":[{"answer":"mleka","lemma":"mleko","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"negation","word":"nie piję"},"rule":"neg_genitive","exception":false,"distractors":[{"form":"mleko","case":"B","number":"sg"},{"form":"mlekiem","case":"N","number":"sg"},{"form":"mleku","case":"Ms","number":"sg"}]},{"answer":"zimnego","lemma":"zimny","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"negation","word":"nie piję"},"rule":"neg_genitive","exception":false,"distractors":[{"form":"zimnej","case":"D","number":"sg","gender":"f"},{"form":"zimne","case":"B","number":"sg"},{"form":"zimnym","case":"Ms","number":"sg"}],"agreesWith":0}]},
+  {"id":"neg_genitive-010","text":"Jeszcze nie kupiliśmy {0}.","translation":"Мы ещё не купили билеты.","source":"llm","slots":[{"answer":"biletów","lemma":"bilet","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"negation","word":"nie kupiliśmy"},"rule":"neg_genitive","exception":false,"distractors":[{"form":"bilety","case":"B","number":"pl"},{"form":"biletami","case":"N","number":"pl"},{"form":"biletu","case":"D","number":"sg"}]}]},
   {
     "id": "neg_genitive-011", "text": "Nie mam {1} {0}.", "translation": "У меня нет хорошей идеи.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "pomysłu", "lemma": "pomysł", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun",
       "trigger": { "type": "negation", "word": "nie mam" }, "rule": "neg_genitive", "exception": false,
@@ -98,33 +98,33 @@
       ]
     }]
   },
-  {"id": "neg_genitive-012", "text": "Wieczorem nie piję {1} {0}.", "translation": "Вечером я не пью чёрный кофе.", "verified": false, "source": "llm",
+  {"id": "neg_genitive-012", "text": "Wieczorem nie piję {1} {0}.", "translation": "Вечером я не пью чёрный кофе.", "source": "llm",
    "slots": [
      {"answer": "kawy", "lemma": "kawa", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "negation", "word": "nie piję"}, "rule": "neg_genitive", "exception": false, "distractors": [{"form": "kawę", "case": "B", "number": "sg"}, {"form": "kawa", "case": "M", "number": "sg"}, {"form": "kawą", "case": "N", "number": "sg"}]},
      {"answer": "czarnej", "lemma": "czarny", "case": "D", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "negation", "word": "nie piję"}, "rule": "neg_genitive", "exception": false, "distractors": [{"form": "czarnego", "case": "D", "number": "sg", "gender": "m-inan"}, {"form": "czarną", "case": "B", "number": "sg"}, {"form": "czarna", "case": "M", "number": "sg"}]}]},
-  {"id": "neg_genitive-013", "text": "Nie mam {0} na autobus.", "translation": "У меня нет билета на автобус.", "verified": false, "source": "llm",
+  {"id": "neg_genitive-013", "text": "Nie mam {0} na autobus.", "translation": "У меня нет билета на автобус.", "source": "llm",
    "slots": [
      {"answer": "biletu", "lemma": "bilet", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "negation", "word": "nie mam"}, "rule": "neg_genitive", "exception": false, "distractors": [{"form": "bilet", "case": "B", "number": "sg"}, {"form": "biletem", "case": "N", "number": "sg"}, {"form": "biletowi", "case": "C", "number": "sg"}]}]},
-  {"id": "neg_genitive-014", "text": "Nie znam tej {0}.", "translation": "Я не знаю эту учительницу.", "verified": false, "source": "llm",
+  {"id": "neg_genitive-014", "text": "Nie znam tej {0}.", "translation": "Я не знаю эту учительницу.", "source": "llm",
    "slots": [
      {"answer": "nauczycielki", "lemma": "nauczycielka", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "negation", "word": "nie znam"}, "rule": "neg_genitive", "exception": false, "distractors": [{"form": "nauczycielkę", "case": "B", "number": "sg"}, {"form": "nauczycielka", "case": "M", "number": "sg"}, {"form": "nauczycielką", "case": "N", "number": "sg"}]}]},
-  {"id": "neg_genitive-015", "text": "Nasze dzieci nie jedzą {0}.", "translation": "Наши дети не едят овощи.", "verified": false, "source": "llm",
+  {"id": "neg_genitive-015", "text": "Nasze dzieci nie jedzą {0}.", "translation": "Наши дети не едят овощи.", "source": "llm",
    "slots": [
      {"answer": "warzyw", "lemma": "warzywo", "case": "D", "number": "pl", "gender": "n", "pos": "noun", "trigger": {"type": "negation", "word": "nie jedzą"}, "rule": "neg_genitive", "exception": false, "distractors": [{"form": "warzywa", "case": "B", "number": "pl"}, {"form": "warzywami", "case": "N", "number": "pl"}, {"form": "warzywom", "case": "C", "number": "pl"}]}]},
-  {"id": "neg_genitive-016", "text": "Nie oglądam {1} {0}.", "translation": "Я не смотрю польские фильмы.", "verified": false, "source": "llm",
+  {"id": "neg_genitive-016", "text": "Nie oglądam {1} {0}.", "translation": "Я не смотрю польские фильмы.", "source": "llm",
    "slots": [
      {"answer": "filmów", "lemma": "film", "case": "D", "number": "pl", "gender": "m-inan", "pos": "noun", "trigger": {"type": "negation", "word": "nie oglądam"}, "rule": "neg_genitive", "exception": false, "distractors": [{"form": "filmy", "case": "B", "number": "pl"}, {"form": "filmami", "case": "N", "number": "pl"}, {"form": "filmom", "case": "C", "number": "pl"}]},
      {"answer": "polskich", "lemma": "polski", "case": "D", "number": "pl", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "negation", "word": "nie oglądam"}, "rule": "neg_genitive", "exception": false, "distractors": [{"form": "polskiej", "case": "D", "number": "sg", "gender": "f"}, {"form": "polskie", "case": "B", "number": "pl"}, {"form": "polskimi", "case": "N", "number": "pl"}]}]},
-  {"id": "neg_genitive-017", "text": "Nigdzie nie widzę mojej {0}.", "translation": "Я нигде не вижу свою сумку.", "verified": false, "source": "llm",
+  {"id": "neg_genitive-017", "text": "Nigdzie nie widzę mojej {0}.", "translation": "Я нигде не вижу свою сумку.", "source": "llm",
    "slots": [
      {"answer": "torby", "lemma": "torba", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "negation", "word": "nie widzę"}, "rule": "neg_genitive", "exception": false, "distractors": [{"form": "torbę", "case": "B", "number": "sg"}, {"form": "torba", "case": "M", "number": "sg"}, {"form": "torbą", "case": "N", "number": "sg"}]}]},
-  {"id": "neg_genitive-018", "text": "Nie zamawialiśmy {0}.", "translation": "Мы не заказывали салат.", "verified": false, "source": "llm",
+  {"id": "neg_genitive-018", "text": "Nie zamawialiśmy {0}.", "translation": "Мы не заказывали салат.", "source": "llm",
    "slots": [
      {"answer": "sałatki", "lemma": "sałatka", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "negation", "word": "nie zamawialiśmy"}, "rule": "neg_genitive", "exception": false, "distractors": [{"form": "sałatkę", "case": "B", "number": "sg"}, {"form": "sałatka", "case": "M", "number": "sg"}, {"form": "sałatką", "case": "N", "number": "sg"}]}]},
-  {"id": "neg_genitive-019", "text": "Mój pies nie lubi {0}.", "translation": "Моя собака не любит кошек.", "verified": false, "source": "llm",
+  {"id": "neg_genitive-019", "text": "Mój pies nie lubi {0}.", "translation": "Моя собака не любит кошек.", "source": "llm",
    "slots": [
      {"answer": "kotów", "lemma": "kot", "case": "D", "number": "pl", "gender": "m-anim", "pos": "noun", "trigger": {"type": "negation", "word": "nie lubi"}, "rule": "neg_genitive", "exception": false, "distractors": [{"form": "koty", "case": "B", "number": "pl"}, {"form": "kotami", "case": "N", "number": "pl"}, {"form": "kotom", "case": "C", "number": "pl"}]}]},
-  {"id": "neg_genitive-020", "text": "Jeszcze nie przeczytałam tej {1} {0}.", "translation": "Я ещё не прочитала эту новую газету.", "verified": false, "source": "llm",
+  {"id": "neg_genitive-020", "text": "Jeszcze nie przeczytałam tej {1} {0}.", "translation": "Я ещё не прочитала эту новую газету.", "source": "llm",
    "slots": [
      {"answer": "gazety", "lemma": "gazeta", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "negation", "word": "nie przeczytałam"}, "rule": "neg_genitive", "exception": false, "distractors": [{"form": "gazetę", "case": "B", "number": "sg"}, {"form": "gazeta", "case": "M", "number": "sg"}, {"form": "gazetą", "case": "N", "number": "sg"}]},
      {"answer": "nowej", "lemma": "nowy", "case": "D", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "negation", "word": "nie przeczytałam"}, "rule": "neg_genitive", "exception": false, "distractors": [{"form": "nowego", "case": "D", "number": "sg", "gender": "m-inan"}, {"form": "nową", "case": "B", "number": "sg"}, {"form": "nowa", "case": "M", "number": "sg"}]}]}

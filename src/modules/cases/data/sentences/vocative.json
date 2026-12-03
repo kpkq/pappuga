@@ -1,13 +1,13 @@
 [
-  {"id": "vocative-001", "text": "{0}, gdzie jesteś?", "translation": "Мама, где ты?", "verified": false, "source": "llm",
+  {"id": "vocative-001", "text": "{0}, gdzie jesteś?", "translation": "Мама, где ты?", "source": "llm",
    "slots": [{"answer": "Mamo", "lemma": "mama", "case": "W", "number": "sg", "gender": "f", "pos": "noun",
      "trigger": {"type": "construction", "word": "обращение"}, "rule": "vocative", "exception": false,
      "distractors": [{"form": "Mama", "case": "M", "number": "sg"}, {"form": "Mamę", "case": "B", "number": "sg"}, {"form": "Mamą", "case": "N", "number": "sg"}]}]},
-  {"id": "vocative-002", "text": "Dzień dobry, panie {0}!", "translation": "Добрый день, господин профессор!", "verified": false, "source": "llm",
+  {"id": "vocative-002", "text": "Dzień dobry, panie {0}!", "translation": "Добрый день, господин профессор!", "source": "llm",
    "slots": [{"answer": "profesorze", "lemma": "profesor", "case": "W", "number": "sg", "gender": "m-pers", "pos": "noun",
      "trigger": {"type": "construction", "word": "panie"}, "rule": "vocative", "exception": false,
      "distractors": [{"form": "profesor", "case": "M", "number": "sg"}, {"form": "profesora", "case": "D", "number": "sg"}, {"form": "profesorem", "case": "N", "number": "sg"}]}]},
-  {"id": "vocative-003", "text": "Dziękuję ci, {1} {0}!", "translation": "Спасибо тебе, дорогой друг!", "verified": false, "source": "llm",
+  {"id": "vocative-003", "text": "Dziękuję ci, {1} {0}!", "translation": "Спасибо тебе, дорогой друг!", "source": "llm",
    "slots": [{"answer": "przyjacielu", "lemma": "przyjaciel", "case": "W", "number": "sg", "gender": "m-pers", "pos": "noun",
      "trigger": {"type": "construction", "word": "обращение"}, "rule": "vocative", "exception": false,
      "distractors": [{"form": "przyjaciel", "case": "M", "number": "sg"}, {"form": "przyjacielem", "case": "N", "number": "sg"}, {"form": "przyjacielowi", "case": "C", "number": "sg"}]}, {
@@ -19,23 +19,23 @@
         { "form": "drogim", "case": "N", "number": "sg" }
       ]
     }]},
-  {"id": "vocative-004", "text": "{0}, chodź tutaj!", "translation": "Кася, иди сюда!", "verified": false, "source": "llm",
+  {"id": "vocative-004", "text": "{0}, chodź tutaj!", "translation": "Кася, иди сюда!", "source": "llm",
    "slots": [{"answer": "Kasiu", "lemma": "Kasia", "case": "W", "number": "sg", "gender": "f", "pos": "noun",
      "trigger": {"type": "construction", "word": "обращение"}, "rule": "vocative", "exception": false,
      "distractors": [{"form": "Kasia", "case": "M", "number": "sg"}, {"form": "Kasię", "case": "B", "number": "sg"}, {"form": "Kasią", "case": "N", "number": "sg"}]}]},
-  {"id": "vocative-005", "text": "Jak się masz, {0}?", "translation": "Как дела, сынок?", "verified": false, "source": "llm",
+  {"id": "vocative-005", "text": "Jak się masz, {0}?", "translation": "Как дела, сынок?", "source": "llm",
    "slots": [{"answer": "synku", "lemma": "synek", "case": "W", "number": "sg", "gender": "m-pers", "pos": "noun",
      "trigger": {"type": "construction", "word": "обращение"}, "rule": "vocative", "exception": false,
      "distractors": [{"form": "synek", "case": "M", "number": "sg"}, {"form": "synka", "case": "D", "number": "sg"}, {"form": "synkiem", "case": "N", "number": "sg"}]}]},
-  {"id":"vocative-006","text":"{0}, chodź na kolana!","translation":"Котик, иди ко мне на колени!","verified":false,"source":"llm","slots":[{"answer":"Kotku","lemma":"kotek","case":"W","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"construction","word":"обращение"},"rule":"vocative","exception":false,"distractors":[{"form":"Kotek","case":"M","number":"sg"},{"form":"Kotka","case":"D","number":"sg"},{"form":"Kotkiem","case":"N","number":"sg"}]}]},
-  {"id":"vocative-007","text":"{0}, gdzie byłeś?","translation":"Папа, где ты был?","verified":false,"source":"llm","slots":[{"answer":"Tato","lemma":"tata","case":"W","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"обращение"},"rule":"vocative","exception":false,"distractors":[{"form":"Tata","case":"M","number":"sg"},{"form":"Tatę","case":"B","number":"sg"},{"form":"Tatą","case":"N","number":"sg"}]}]},
-  {"id":"vocative-008","text":"{0}, siadajcie do stołu!","translation":"Дети, садитесь за стол!","verified":false,"source":"llm","slots":[{"answer":"Dzieci","lemma":"dziecko","case":"W","number":"pl","gender":"n","pos":"noun","trigger":{"type":"construction","word":"обращение"},"rule":"vocative","exception":true,"exceptionNote":"dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach","distractors":[{"form":"Dzieciom","case":"C","number":"pl"},{"form":"Dziećmi","case":"N","number":"pl"},{"form":"Dziecko","case":"M","number":"sg"}]}]},
-  {"id":"vocative-009","text":"Drodzy {0}!","translation":"Дорогие друзья!","verified":false,"source":"llm","slots":[{"answer":"przyjaciele","lemma":"przyjaciel","case":"W","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"обращение"},"rule":"vocative","exception":true,"exceptionNote":"przyjaciel, мн. ч.: przyjaciele, przyjaciół, przyjaciołom, przyjaciółmi, o przyjaciołach","distractors":[{"form":"przyjaciół","case":"D","number":"pl"},{"form":"przyjaciołom","case":"C","number":"pl"},{"form":"przyjacielu","case":"W","number":"sg"}]}]},
-  {"id":"vocative-010","text":"{0}, obudź się!","translation":"Доченька, проснись!","verified":false,"source":"llm","slots":[{"answer":"Córeczko","lemma":"córeczka","case":"W","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"обращение"},"rule":"vocative","exception":false,"distractors":[{"form":"Córeczka","case":"M","number":"sg"},{"form":"Córeczkę","case":"B","number":"sg"},{"form":"Córeczką","case":"N","number":"sg"}]}]},
-  {"id":"vocative-011","text":"{0}, nie płacz!","translation":"Детка, не плачь!","verified":false,"source":"llm","slots":[{"answer":"Dziecko","lemma":"dziecko","case":"W","number":"sg","gender":"n","pos":"noun","trigger":{"type":"construction","word":"обращение"},"rule":"vocative","exception":false,"distractors":[{"form":"Dziecka","case":"D","number":"sg"},{"form":"Dziecku","case":"C","number":"sg"},{"form":"Dzieckiem","case":"N","number":"sg"}]}]},
+  {"id":"vocative-006","text":"{0}, chodź na kolana!","translation":"Котик, иди ко мне на колени!","source":"llm","slots":[{"answer":"Kotku","lemma":"kotek","case":"W","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"construction","word":"обращение"},"rule":"vocative","exception":false,"distractors":[{"form":"Kotek","case":"M","number":"sg"},{"form":"Kotka","case":"D","number":"sg"},{"form":"Kotkiem","case":"N","number":"sg"}]}]},
+  {"id":"vocative-007","text":"{0}, gdzie byłeś?","translation":"Папа, где ты был?","source":"llm","slots":[{"answer":"Tato","lemma":"tata","case":"W","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"обращение"},"rule":"vocative","exception":false,"distractors":[{"form":"Tata","case":"M","number":"sg"},{"form":"Tatę","case":"B","number":"sg"},{"form":"Tatą","case":"N","number":"sg"}]}]},
+  {"id":"vocative-008","text":"{0}, siadajcie do stołu!","translation":"Дети, садитесь за стол!","source":"llm","slots":[{"answer":"Dzieci","lemma":"dziecko","case":"W","number":"pl","gender":"n","pos":"noun","trigger":{"type":"construction","word":"обращение"},"rule":"vocative","exception":true,"exceptionNote":"dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach","distractors":[{"form":"Dzieciom","case":"C","number":"pl"},{"form":"Dziećmi","case":"N","number":"pl"},{"form":"Dziecko","case":"M","number":"sg"}]}]},
+  {"id":"vocative-009","text":"Drodzy {0}!","translation":"Дорогие друзья!","source":"llm","slots":[{"answer":"przyjaciele","lemma":"przyjaciel","case":"W","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"обращение"},"rule":"vocative","exception":true,"exceptionNote":"przyjaciel, мн. ч.: przyjaciele, przyjaciół, przyjaciołom, przyjaciółmi, o przyjaciołach","distractors":[{"form":"przyjaciół","case":"D","number":"pl"},{"form":"przyjaciołom","case":"C","number":"pl"},{"form":"przyjacielu","case":"W","number":"sg"}]}]},
+  {"id":"vocative-010","text":"{0}, obudź się!","translation":"Доченька, проснись!","source":"llm","slots":[{"answer":"Córeczko","lemma":"córeczka","case":"W","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"обращение"},"rule":"vocative","exception":false,"distractors":[{"form":"Córeczka","case":"M","number":"sg"},{"form":"Córeczkę","case":"B","number":"sg"},{"form":"Córeczką","case":"N","number":"sg"}]}]},
+  {"id":"vocative-011","text":"{0}, nie płacz!","translation":"Детка, не плачь!","source":"llm","slots":[{"answer":"Dziecko","lemma":"dziecko","case":"W","number":"sg","gender":"n","pos":"noun","trigger":{"type":"construction","word":"обращение"},"rule":"vocative","exception":false,"distractors":[{"form":"Dziecka","case":"D","number":"sg"},{"form":"Dziecku","case":"C","number":"sg"},{"form":"Dzieckiem","case":"N","number":"sg"}]}]},
   {
     "id": "vocative-012", "text": "Moja {1} {0}, jak się masz?", "translation": "Моя дорогая сестра, как дела?",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "siostro", "lemma": "siostra", "case": "W", "number": "sg", "gender": "f", "pos": "noun",
       "trigger": { "type": "construction", "word": "обращение" }, "rule": "vocative", "exception": true,
@@ -55,13 +55,13 @@
       ]
     }]
   },
-  {"id": "vocative-013", "text": "Panie {0}, mam pytanie.", "translation": "Господин профессор, у меня вопрос.", "verified": false, "source": "llm",
+  {"id": "vocative-013", "text": "Panie {0}, mam pytanie.", "translation": "Господин профессор, у меня вопрос.", "source": "llm",
    "slots": [
      {"answer": "profesorze", "lemma": "profesor", "case": "W", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "construction", "word": "panie"}, "rule": "vocative", "exception": false, "distractors": [{"form": "profesor", "case": "M", "number": "sg"}, {"form": "profesorem", "case": "N", "number": "sg"}, {"form": "profesora", "case": "B", "number": "sg"}]}]},
-  {"id": "vocative-014", "text": "Dziękuję za obiad, {0}!", "translation": "Спасибо за обед, тётя!", "verified": false, "source": "llm",
+  {"id": "vocative-014", "text": "Dziękuję za obiad, {0}!", "translation": "Спасибо за обед, тётя!", "source": "llm",
    "slots": [
      {"answer": "ciociu", "lemma": "ciocia", "case": "W", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "construction", "word": "обращение"}, "rule": "vocative", "exception": false, "distractors": [{"form": "ciocia", "case": "M", "number": "sg"}, {"form": "ciocią", "case": "N", "number": "sg"}, {"form": "ciocię", "case": "B", "number": "sg"}]}]},
-  {"id": "vocative-015", "text": "Dobranoc, {0}!", "translation": "Спокойной ночи, дядя!", "verified": false, "source": "llm",
+  {"id": "vocative-015", "text": "Dobranoc, {0}!", "translation": "Спокойной ночи, дядя!", "source": "llm",
    "slots": [
      {"answer": "wujku", "lemma": "wujek", "case": "W", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "construction", "word": "обращение"}, "rule": "vocative", "exception": false, "distractors": [{"form": "wujek", "case": "M", "number": "sg"}, {"form": "wujkiem", "case": "N", "number": "sg"}, {"form": "wujka", "case": "B", "number": "sg"}]}]}
 ]

@@ -34,8 +34,7 @@
     ],
     "pattern": "przeciągnąć się (o godzinę, do wieczora)",
     "l1Trap": "«Затянуться» о встрече — przeciągnąć się, а не zaciągnąć się (это «затянуться сигаретой» или «завербоваться»); się обязательно.",
-    "note": "Так же: zebranie się przeciągnęło, rozmowa się przeciągnęła. «Затянулась на час» — przeciągnęło się o godzinę.",
-    "verified": false
+    "note": "Так же: zebranie się przeciągnęło, rozmowa się przeciągnęła. «Затянулась на час» — przeciągnęło się o godzinę."
   },
   {
     "id": "work-002",
@@ -63,8 +62,7 @@
       { "text": "być na urlopem", "kind": "case" }
     ],
     "rules": ["location_loc"],
-    "l1Trap": "По-русски «в отпуске», а по-польски na + Miejscownik: na urlopie.",
-    "verified": false
+    "l1Trap": "По-русски «в отпуске», а по-польски na + Miejscownik: na urlopie."
   },
   {
     "id": "work-004",
@@ -82,8 +80,7 @@
       { "text": "wziąć wolnego", "kind": "case" },
       { "text": "wziąć na wolne", "kind": "prep" }
     ],
-    "note": "wolne — «свободное (время)», прилагательное в роли существительного среднего рода.",
-    "verified": false
+    "note": "wolne — «свободное (время)», прилагательное в роли существительного среднего рода."
   },
   {
     "id": "work-006",
@@ -125,8 +122,7 @@
     "pattern": "odpisać / odpowiedzieć na coś (na maila, na wiadomość)",
     "rules": ["verb_na_acc"],
     "l1Trap": "По-русски просто «ответить», а о письме поляки чаще говорят odpisać (ответить письменно); после него обязательно na + Biernik.",
-    "note": "Mail в разговорной речи склоняется как одушевлённое: odpisać na maila (na mail тоже верно).",
-    "verified": false
+    "note": "Mail в разговорной речи склоняется как одушевлённое: odpisać na maila (na mail тоже верно)."
   },
   {
     "id": "work-008", "topic": "work", "pl": "brać udział w spotkaniu", "ru": "участвовать во встрече",
@@ -146,8 +142,7 @@
     ],
     "pattern": "brać / wziąć udział w czymś",
     "rules": ["neg_genitive"],
-    "l1Trap": "«Принимать участие» → brać udział w + Miejscownik; с отрицанием — Dopełniacz: nie wziąłem udziału.",
-    "verified": false
+    "l1Trap": "«Принимать участие» → brać udział w + Miejscownik; с отрицанием — Dopełniacz: nie wziąłem udziału."
   },
   {
     "id": "work-009", "topic": "work", "pl": "podjąć decyzję", "ru": "принять решение",
@@ -162,8 +157,7 @@
       { "text": "podejmować decyzję", "kind": "aspect" }
     ],
     "rules": ["direct_object_acc"],
-    "l1Trap": "«Принять решение» — не przyjąć, а podjąć decyzję.",
-    "verified": false
+    "l1Trap": "«Принять решение» — не przyjąć, а podjąć decyzję."
   },
   {
     "id": "work-010", "topic": "work", "pl": "dotrzymać terminu", "ru": "уложиться в срок",
@@ -183,8 +177,7 @@
     ],
     "pattern": "dotrzymać czegoś (terminu, słowa, obietnicy)",
     "rules": ["verb_gen"],
-    "l1Trap": "«Соблюсти срок» — В. п., а dotrzymać требует Dopełniacz: dotrzymać terminu.",
-    "verified": false
+    "l1Trap": "«Соблюсти срок» — В. п., а dotrzymać требует Dopełniacz: dotrzymać terminu."
   },
   {
     "id": "work-012", "topic": "work", "pl": "mieć dużo na głowie", "ru": "быть загруженным, иметь много забот",
@@ -198,8 +191,7 @@
       { "text": "mieć dużo w głowie", "kind": "prep" },
       { "text": "mieć dużo na głowę", "kind": "case" },
       { "text": "mieć wiele na głowach", "kind": "other" }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "work-013", "topic": "work", "pl": "zostać po godzinach", "ru": "задержаться после работы",
@@ -214,8 +206,7 @@
       { "text": "zostać za godzinami", "kind": "prep" }
     ],
     "rules": ["prep_po_loc"],
-    "note": "Pracować po godzinach — работать сверхурочно.",
-    "verified": false
+    "note": "Pracować po godzinach — работать сверхурочно."
   },
   {
     "id": "work-015",
@@ -240,7 +231,6 @@
     ],
     "pattern": "być odpowiedzialnym za coś; odpowiadać za coś",
     "rules": ["prep_acc"],
-    "note": "В инфинитиве — być odpowiedzialnym (Narzędnik), а с личной формой — jestem odpowiedzialny (Mianownik).",
-    "verified": false
+    "note": "В инфинитиве — być odpowiedzialnym (Narzędnik), а с личной формой — jestem odpowiedzialny (Mianownik)."
   }
 ]

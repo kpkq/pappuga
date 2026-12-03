@@ -59,7 +59,7 @@ export function TypedGap({
         placeholder={t({ ru: 'Напиши реплику…', pl: 'Napisz kwestię…' })}
       />
 
-      {attempt && !attempt.correct && (
+      {attempt && (!attempt.correct || typo) && (
         <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-4">
           {/* как у чанков: регистр и пунктуация ошибкой не подсвечиваются */}
           <DiffText given={normalize(attempt.given)} expected={normalize(attempt.expected)} />
@@ -70,8 +70,8 @@ export function TypedGap({
                 <>
                   <span className="text-sm text-slate-700">
                     {t({
-                      ru: 'Опечатка засчитана — ошибкой не считается, но и верным не записано.',
-                      pl: 'Literówka zaliczona — nie liczy się jako błąd, ale nie jest też zapisana jako poprawna.',
+                      ru: 'Опечатка засчитана — ответ записан как верный.',
+                      pl: 'Literówka zaliczona — odpowiedź zapisana jako poprawna.',
                     })}
                   </span>
                   <button onClick={onToggleTypo} className="text-sm text-slate-500 underline hover:text-slate-800">
@@ -80,7 +80,7 @@ export function TypedGap({
                 </>
               ) : (
                 <>
-                  <span className="text-sm text-slate-600">{t({ ru: 'Отличие в один символ.', pl: 'Różnica w jednym znaku.' })}</span>
+                  <span className="text-sm text-slate-600">{t({ ru: 'Похоже на опечатку (не в окончании).', pl: 'Wygląda na literówkę (nie w końcówce).' })}</span>
                   <button
                     onClick={onToggleTypo}
                     className="rounded-lg border border-beak-400 bg-beak-300/40 px-3 py-1.5 text-sm font-medium hover:bg-beak-300/70"

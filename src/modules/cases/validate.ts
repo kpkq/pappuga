@@ -150,7 +150,6 @@ export function validateSentences(sentences: Sentence[], rules: Rule[], adjectiv
     else ids.add(s.id);
     if (!isStr(s.text)) errors.push(`${at}: нет text`);
     if (!isStr(s.translation)) errors.push(`${at}: нет translation`);
-    if (typeof s.verified !== 'boolean') errors.push(`${at}: verified должен быть boolean`);
     if (s.source !== 'llm' && s.source !== 'manual') errors.push(`${at}: некорректный source`);
     if (!Array.isArray(s.slots) || s.slots.length === 0) {
       errors.push(`${at}: нет слотов`);
@@ -165,7 +164,6 @@ export function validateSentences(sentences: Sentence[], rules: Rule[], adjectiv
 
     s.slots.forEach((slot, k) => validateSlot(slot, `${at}.slots[${k}]`, ruleMap, errors, adjMap));
     validateAgreement(s, at, errors);
-    if (!s.verified) warnings.push(`${at}: не проверено человеком`);
   });
 
   return { errors, warnings };

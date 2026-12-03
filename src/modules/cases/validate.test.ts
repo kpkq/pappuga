@@ -11,7 +11,6 @@ const good = (): Sentence => ({
   id: 't-1',
   text: 'Nie mam {0} w domu.',
   translation: 'У меня дома нет кота.',
-  verified: true,
   source: 'manual',
   slots: [
     {

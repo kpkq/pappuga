@@ -73,14 +73,15 @@ function Bubble({
   const [ru1, setRu1] = useState(false);
   const ruOpen = showRu || ru1;
   const typo = !!answer && isTypoAccepted(answer);
-  const wrong = !!answer && !answer.correct;
+  // засчитанная опечатка (верная, а в старых попытках — неверная) показывается зачёркнутым вводом
+  const wrong = !!answer && (!answer.correct || typo);
   const tone = waiting
     ? 'border-dashed border-slate-300 bg-slate-50'
     : answer
-      ? answer.correct
-        ? 'border-emerald-300 bg-emerald-50'
-        : typo
-          ? 'border-beak-400 bg-white'
+      ? typo
+        ? 'border-beak-400 bg-white'
+        : answer.correct
+          ? 'border-emerald-300 bg-emerald-50'
           : 'border-rose-200 bg-white'
       : mine
         ? 'border-brand-100 bg-brand-50'
@@ -104,7 +105,7 @@ function Bubble({
             )}
             <div className="flex items-start gap-2">
               <span className={wrong ? 'font-medium text-emerald-800' : ''}>{text}</span>
-              {answer?.correct && (
+              {answer?.correct && !typo && (
                 <span className="text-emerald-600" aria-label={t({ ru: 'верно', pl: 'dobrze' })}>
                   ✓
                 </span>

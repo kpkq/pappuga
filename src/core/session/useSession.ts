@@ -62,7 +62,10 @@ export function useSession<E>(items: E[], initialAttempts: Attempt[] = []) {
     currentRef.current = updated;
     setCurrent(updated);
     setAttempts((prev) => prev.map((a) => (a.id === updated.id ? updated : a)));
-    attemptStore.put(updated).catch((err) => console.error('Не удалось обновить попытку', err));
+    // в хранилище части составного ответа — отдельные записи, как при answer
+    const { parts, ...main } = updated;
+    for (const a of [main, ...(parts ?? [])])
+      attemptStore.put(a).catch((err) => console.error('Не удалось обновить попытку', err));
   }, []);
 
   return {

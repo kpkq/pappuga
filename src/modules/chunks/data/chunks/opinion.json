@@ -18,8 +18,7 @@
       { "text": "wydaje mi, że", "kind": "other" }
     ],
     "rules": ["pron_short_long"],
-    "note": "Краткое mi стоит сразу после глагола, się — после mi. С ударением на «мне» — mnie się wydaje, że…",
-    "verified": false
+    "note": "Краткое mi стоит сразу после глагола, się — после mi. С ударением на «мне» — mnie się wydaje, że…"
   },
   {
     "id": "opinion-002",
@@ -38,8 +37,7 @@
       { "text": "po moim zdaniu", "kind": "prep" },
       { "text": "moje zdanie", "kind": "case" }
     ],
-    "l1Trap": "По-русски «по моему мнению» — с предлогом, а по-польски без предлога, в Narzędniku: moim zdaniem.",
-    "verified": false
+    "l1Trap": "По-русски «по моему мнению» — с предлогом, а по-польски без предлога, в Narzędniku: moim zdaniem."
   },
   {
     "id": "opinion-006",
@@ -57,8 +55,7 @@
       { "text": "nie da się ukrywać", "kind": "aspect" },
       { "text": "nie da ukryć się", "kind": "order" }
     ],
-    "note": "Nie da się + инфинитив — «невозможно»: nie da się tego zrobić.",
-    "verified": false
+    "note": "Nie da się + инфинитив — «невозможно»: nie da się tego zrobić."
   },
   {
     "id": "opinion-009",
@@ -76,8 +73,7 @@
       { "text": "szczerze rozmawiając", "kind": "word" },
       { "text": "szczerze mówić", "kind": "other" },
       { "text": "szczery mówiąc", "kind": "other" }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "opinion-012",
@@ -101,8 +97,7 @@
       { "text": "jeśli chodzą o", "kind": "other" }
     ],
     "rules": ["prep_o_acc"],
-    "l1Trap": "«Что касается денег» — Р. п., а после o нужен Biernik: jeśli chodzi o pieniądze.",
-    "verified": false
+    "l1Trap": "«Что касается денег» — Р. п., а после o нужен Biernik: jeśli chodzi o pieniądze."
   },
   {
     "id": "opinion-014",
@@ -121,8 +116,7 @@
       { "text": "jak prawda", "kind": "word" },
       { "text": "czy prawda", "kind": "word" }
     ],
-    "note": "«Co prawda X, ale Y» — да, X, но Y. Синоним — wprawdzie.",
-    "verified": false
+    "note": "«Co prawda X, ale Y» — да, X, но Y. Синоним — wprawdzie."
   },
   {
     "id": "opinion-016",
@@ -139,8 +133,7 @@
       { "text": "na gruncie rzeczy", "kind": "prep" },
       { "text": "w grunt rzeczy", "kind": "case" },
       { "text": "w gruncie rzeczach", "kind": "case" }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "opinion-017",
@@ -159,8 +152,7 @@
       { "text": "uważam, co", "kind": "other" },
       { "text": "uważam to, że", "kind": "other" }
     ],
-    "l1Trap": "«Считаю, что» → uważam, że (или sądzę, że); liczę, że — «надеюсь (рассчитываю), что».",
-    "verified": false
+    "l1Trap": "«Считаю, что» → uważam, że (или sądzę, że); liczę, że — «надеюсь (рассчитываю), что»."
   },
   {
     "id": "opinion-018",
@@ -179,8 +171,7 @@
       { "text": "jestem przekonanym, że", "kind": "case" },
       { "text": "jestem przekonany, co", "kind": "other" }
     ],
-    "l1Trap": "После jestem прилагательное в Mianowniku: jestem przekonany (не przekonanym).",
-    "verified": false
+    "l1Trap": "После jestem прилагательное в Mianowniku: jestem przekonany (не przekonanym)."
   },
   {
     "id": "opinion-019",
@@ -199,8 +190,7 @@
       { "text": "trudny powiedzieć", "kind": "word" },
       { "text": "trudno powiedzieć się", "kind": "other" }
     ],
-    "l1Trap": "«Сказать» (один раз) → powiedzieć (совершенный вид); trudno mówić — «трудно говорить».",
-    "verified": false
+    "l1Trap": "«Сказать» (один раз) → powiedzieć (совершенный вид); trudno mówić — «трудно говорить»."
   },
   {
     "id": "opinion-020",
@@ -219,8 +209,7 @@
       { "text": "z mojego punktu zrenia", "kind": "word" }
     ],
     "rules": ["prep_gen"],
-    "l1Trap": "«Точка зрения» → punkt widzenia (punkt — мужского рода: z mojego punktu).",
-    "verified": false
+    "l1Trap": "«Точка зрения» → punkt widzenia (punkt — мужского рода: z mojego punktu)."
   },
   {
     "id": "opinion-021",
@@ -239,8 +228,7 @@
       { "text": "mam wrażenia, że", "kind": "case" },
       { "text": "jest mi wrażenie, że", "kind": "other" }
     ],
-    "l1Trap": "«Впечатление» → wrażenie; wyobrażenie — «представление (о чём-то)».",
-    "verified": false
+    "l1Trap": "«Впечатление» → wrażenie; wyobrażenie — «представление (о чём-то)»."
   },
   {
     "id": "opinion-022",
@@ -262,7 +250,6 @@
       { "text": "na jednej stronie", "kind": "prep" }
     ],
     "rules": ["prep_gen"],
-    "l1Trap": "Как в русском: z + Dopełniacz — z jednej strony, z drugiej strony.",
-    "verified": false
+    "l1Trap": "Как в русском: z + Dopełniacz — z jednej strony, z drugiej strony."
   }
 ]

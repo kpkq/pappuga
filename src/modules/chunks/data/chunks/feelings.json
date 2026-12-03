@@ -22,8 +22,7 @@
     ],
     "pattern": "mieć dość kogoś / czegoś",
     "rules": ["quantity_gen"],
-    "l1Trap": "«С меня хватит» по-польски — «имею этого достаточно»: mam tego dość (+ Dopełniacz).",
-    "verified": false
+    "l1Trap": "«С меня хватит» по-польски — «имею этого достаточно»: mam tego dość (+ Dopełniacz)."
   },
   {
     "id": "feelings-003",
@@ -42,8 +41,7 @@
       { "text": "szkoda pogadać", "kind": "other" },
       { "text": "szkoda gadam", "kind": "other" }
     ],
-    "note": "Разговорное: всё так плохо, что и обсуждать не хочется.",
-    "verified": false
+    "note": "Разговорное: всё так плохо, что и обсуждать не хочется."
   },
   {
     "id": "feelings-004",
@@ -62,8 +60,7 @@
       { "text": "trzymam kciuków", "kind": "case" }
     ],
     "pattern": "trzymać kciuki za kogoś / za coś",
-    "l1Trap": "«Держу кулачки» → trzymam kciuki (дословно «держу большие пальцы»).",
-    "verified": false
+    "l1Trap": "«Держу кулачки» → trzymam kciuki (дословно «держу большие пальцы»)."
   },
   {
     "id": "feelings-005",
@@ -81,8 +78,7 @@
       { "text": "nie ma mowie", "kind": "case" },
       { "text": "nie jest mowy", "kind": "word" }
     ],
-    "rules": ["nie_ma_gen"],
-    "verified": false
+    "rules": ["nie_ma_gen"]
   },
   {
     "id": "feelings-006",
@@ -102,8 +98,7 @@
       { "text": "wszystko mi jednakowo", "kind": "word" }
     ],
     "rules": ["state_dat"],
-    "l1Trap": "«Мне всё равно» → wszystko mi jedno (дословно «всё мне одно»), а не równo.",
-    "verified": false
+    "l1Trap": "«Мне всё равно» → wszystko mi jedno (дословно «всё мне одно»), а не równo."
   },
   {
     "id": "feelings-007",
@@ -122,8 +117,7 @@
       { "text": "nie dziwnie", "kind": "word" }
     ],
     "rules": ["neg_genitive"],
-    "note": "После nic прилагательное — в Dopełniaczu: nic dziwnego, nic nowego, nic ciekawego.",
-    "verified": false
+    "note": "После nic прилагательное — в Dopełniaczu: nic dziwnego, nic nowego, nic ciekawego."
   },
   {
     "id": "feelings-008",
@@ -141,8 +135,7 @@
       { "text": "daj spokojem", "kind": "case" },
       { "text": "dawaj spokój", "kind": "aspect" }
     ],
-    "note": "Daj mi spokój — «оставь меня в покое».",
-    "verified": false
+    "note": "Daj mi spokój — «оставь меня в покое»."
   },
   {
     "id": "feelings-013",
@@ -164,8 +157,7 @@
     "pattern": "przejmować się kimś / czymś",
     "rules": ["verb_instr"],
     "l1Trap": "«Не бери в голову» дословно не работает; по-польски nie przejmuj się (czymś — Narzędnik).",
-    "note": "Запрет — несовершенный вид: nie przejmuj się, nie martw się.",
-    "verified": false
+    "note": "Запрет — несовершенный вид: nie przejmuj się, nie martw się."
   },
   {
     "id": "feelings-014",
@@ -184,8 +176,7 @@
       { "text": "co za ulgi", "kind": "case" },
       { "text": "co za lekkość", "kind": "word" }
     ],
-    "note": "Co za… + Mianownik: co za dzień!, co za pech!",
-    "verified": false
+    "note": "Co za… + Mianownik: co za dzień!, co za pech!"
   },
   {
     "id": "feelings-017",
@@ -205,8 +196,7 @@
       { "text": "nie do wierzenia", "kind": "word" }
     ],
     "rules": ["prep_gen"],
-    "l1Trap": "Дословно «не до веры»: do + Dopełniacz — do wiary.",
-    "verified": false
+    "l1Trap": "Дословно «не до веры»: do + Dopełniacz — do wiary."
   },
   {
     "id": "feelings-018",
@@ -225,8 +215,7 @@
       { "text": "no czym ty", "kind": "case" },
       { "text": "no czego ty", "kind": "case" }
     ],
-    "note": "Удивление или вежливое возражение: «да брось, что ты».",
-    "verified": false
+    "note": "Удивление или вежливое возражение: «да брось, что ты»."
   },
   {
     "id": "feelings-019",
@@ -244,7 +233,6 @@
       { "text": "trudno się powie", "kind": "aspect" },
       { "text": "trudno się gada", "kind": "word" }
     ],
-    "note": "Часто просто: Trudno.",
-    "verified": false
+    "note": "Часто просто: Trudno."
   }
 ]

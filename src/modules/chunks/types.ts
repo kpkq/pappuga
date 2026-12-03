@@ -74,7 +74,6 @@ export interface Chunk {
   /** Ловушка из русского */
   l1Trap?: string;
   note?: string;
-  verified: boolean;
 }
 
 /**

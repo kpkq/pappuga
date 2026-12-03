@@ -1,22 +1,22 @@
 [
-  {"id": "tool_instr-001", "text": "Jeżdżę do pracy {0}.", "translation": "Я езжу на работу на трамвае.", "verified": false, "source": "llm",
+  {"id": "tool_instr-001", "text": "Jeżdżę do pracy {0}.", "translation": "Я езжу на работу на трамвае.", "source": "llm",
    "slots": [{"answer": "tramwajem", "lemma": "tramwaj", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun",
      "trigger": {"type": "construction", "word": "jeździć (чем?)"}, "rule": "tool_instr", "exception": false,
      "distractors": [{"form": "tramwaj", "case": "B", "number": "sg"}, {"form": "tramwaju", "case": "D", "number": "sg"}, {"form": "tramwajach", "case": "Ms", "number": "pl"}]}]},
-  {"id": "tool_instr-002", "text": "Piszę list {0}.", "translation": "Я пишу письмо ручкой.", "verified": false, "source": "llm",
+  {"id": "tool_instr-002", "text": "Piszę list {0}.", "translation": "Я пишу письмо ручкой.", "source": "llm",
    "slots": [{"answer": "długopisem", "lemma": "długopis", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun",
      "trigger": {"type": "construction", "word": "pisać (чем?)"}, "rule": "tool_instr", "exception": false,
      "distractors": [{"form": "długopis", "case": "B", "number": "sg"}, {"form": "długopisu", "case": "D", "number": "sg"}, {"form": "długopisie", "case": "Ms", "number": "sg"}]}]},
-  {"id": "tool_instr-003", "text": "Jem zupę {0}.", "translation": "Я ем суп ложкой.", "verified": false, "source": "llm",
+  {"id": "tool_instr-003", "text": "Jem zupę {0}.", "translation": "Я ем суп ложкой.", "source": "llm",
    "slots": [{"answer": "łyżką", "lemma": "łyżka", "case": "N", "number": "sg", "gender": "f", "pos": "noun",
      "trigger": {"type": "construction", "word": "jeść (чем?)"}, "rule": "tool_instr", "exception": false,
      "distractors": [{"form": "łyżkę", "case": "B", "number": "sg"}, {"form": "łyżki", "case": "D", "number": "sg"}, {"form": "łyżce", "case": "Ms", "number": "sg"}]}]},
-  {"id": "tool_instr-004", "text": "Napisz to lewą {0}.", "translation": "Напиши это левой рукой.", "verified": false, "source": "llm",
+  {"id": "tool_instr-004", "text": "Napisz to lewą {0}.", "translation": "Напиши это левой рукой.", "source": "llm",
    "slots": [{"answer": "ręką", "lemma": "ręka", "case": "N", "number": "sg", "gender": "f", "pos": "noun",
      "trigger": {"type": "construction", "word": "pisać (чем?)"}, "rule": "tool_instr", "exception": true,
      "exceptionNote": "ręka: rękę, ręką, w ręce/ręku; мн. ч. ręce, rąk, rękom, rękami/rękoma, w rękach",
      "distractors": [{"form": "rękę", "case": "B", "number": "sg"}, {"form": "ręce", "case": "M", "number": "pl"}, {"form": "rękami", "case": "N", "number": "pl"}]}]},
-  {"id": "tool_instr-005", "text": "Do Gdańska pojedziemy {1} {0}.", "translation": "В Гданьск мы поедем скорым поездом.", "verified": false, "source": "llm",
+  {"id": "tool_instr-005", "text": "Do Gdańska pojedziemy {1} {0}.", "translation": "В Гданьск мы поедем скорым поездом.", "source": "llm",
    "slots": [{"answer": "pociągiem", "lemma": "pociąg", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun",
      "trigger": {"type": "construction", "word": "jechać (чем?)"}, "rule": "tool_instr", "exception": false,
      "distractors": [{"form": "pociąg", "case": "B", "number": "sg"}, {"form": "pociągu", "case": "D", "number": "sg"}, {"form": "pociągi", "case": "M", "number": "pl"}]}, {
@@ -28,22 +28,22 @@
         { "form": "szybkiego", "case": "D", "number": "sg" }
       ]
     }]},
-  {"id": "tool_instr-006", "text": "Po mieście najlepiej jeździć {0}.", "translation": "По городу лучше всего ездить на велосипеде.", "verified": false, "source": "llm",
+  {"id": "tool_instr-006", "text": "Po mieście najlepiej jeździć {0}.", "translation": "По городу лучше всего ездить на велосипеде.", "source": "llm",
    "slots": [
      {"answer": "rowerem", "lemma": "rower", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "construction", "word": "jeździć (чем?)"}, "rule": "tool_instr", "exception": false, "distractors": [{"form": "rower", "case": "B", "number": "sg"}, {"form": "roweru", "case": "D", "number": "sg"}, {"form": "rowerze", "case": "Ms", "number": "sg"}]}]},
-  {"id":"tool_instr-007","text":"Kroję chleb {0}.","translation":"Я режу хлеб ножом.","verified":false,"source":"llm","slots":[{"answer":"nożem","lemma":"nóż","case":"N","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"kroić (чем?)"},"rule":"tool_instr","exception":false,"tags":["alternation"],"distractors":[{"form":"nóż","case":"B","number":"sg"},{"form":"noża","case":"D","number":"sg"},{"form":"nożu","case":"Ms","number":"sg"}]}]},
-  {"id":"tool_instr-008","text":"Lecimy do Londynu {0}.","translation":"Мы летим в Лондон на самолёте.","verified":false,"source":"llm","slots":[{"answer":"samolotem","lemma":"samolot","case":"N","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"lecieć (чем?)"},"rule":"tool_instr","exception":false,"distractors":[{"form":"samolot","case":"B","number":"sg"},{"form":"samolotu","case":"D","number":"sg"},{"form":"samolocie","case":"Ms","number":"sg"}]}]},
-  {"id":"tool_instr-009","text":"Jedz {0}, a nie palcami!","translation":"Ешь вилкой, а не пальцами!","verified":false,"source":"llm","slots":[{"answer":"widelcem","lemma":"widelec","case":"N","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"jeść (чем?)"},"rule":"tool_instr","exception":false,"tags":["alternation"],"distractors":[{"form":"widelec","case":"B","number":"sg"},{"form":"widelca","case":"D","number":"sg"},{"form":"widelcu","case":"Ms","number":"sg"}]}]},
-  {"id":"tool_instr-010","text":"Zapłaciłem {0}.","translation":"Я заплатил картой.","verified":false,"source":"llm","slots":[{"answer":"kartą","lemma":"karta","case":"N","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"płacić (чем?)"},"rule":"tool_instr","exception":false,"distractors":[{"form":"kartę","case":"B","number":"sg"},{"form":"karty","case":"D","number":"sg"},{"form":"karcie","case":"Ms","number":"sg"}]}]},
-  {"id":"tool_instr-011","text":"Dzieci rysują {0}.","translation":"Дети рисуют карандашами.","verified":false,"source":"llm","slots":[{"answer":"kredkami","lemma":"kredka","case":"N","number":"pl","gender":"f","pos":"noun","trigger":{"type":"construction","word":"rysować (чем?)"},"rule":"tool_instr","exception":false,"distractors":[{"form":"kredki","case":"B","number":"pl"},{"form":"kredek","case":"D","number":"pl"},{"form":"kredką","case":"N","number":"sg"}]}]},
-  {"id":"tool_instr-012","text":"Przyjechałem do pracy {0}.","translation":"Я приехал на работу на машине.","verified":false,"source":"llm","slots":[{"answer":"autem","lemma":"auto","case":"N","number":"sg","gender":"n","pos":"noun","trigger":{"type":"construction","word":"jechać (чем?)"},"rule":"tool_instr","exception":false,"distractors":[{"form":"auto","case":"B","number":"sg"},{"form":"auta","case":"D","number":"sg"},{"form":"aucie","case":"Ms","number":"sg"}]}]},
-  {"id": "tool_instr-013", "text": "Kroję chleb {1} {0}.", "translation": "Я режу хлеб острым ножом.", "verified": false, "source": "llm",
+  {"id":"tool_instr-007","text":"Kroję chleb {0}.","translation":"Я режу хлеб ножом.","source":"llm","slots":[{"answer":"nożem","lemma":"nóż","case":"N","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"kroić (чем?)"},"rule":"tool_instr","exception":false,"tags":["alternation"],"distractors":[{"form":"nóż","case":"B","number":"sg"},{"form":"noża","case":"D","number":"sg"},{"form":"nożu","case":"Ms","number":"sg"}]}]},
+  {"id":"tool_instr-008","text":"Lecimy do Londynu {0}.","translation":"Мы летим в Лондон на самолёте.","source":"llm","slots":[{"answer":"samolotem","lemma":"samolot","case":"N","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"lecieć (чем?)"},"rule":"tool_instr","exception":false,"distractors":[{"form":"samolot","case":"B","number":"sg"},{"form":"samolotu","case":"D","number":"sg"},{"form":"samolocie","case":"Ms","number":"sg"}]}]},
+  {"id":"tool_instr-009","text":"Jedz {0}, a nie palcami!","translation":"Ешь вилкой, а не пальцами!","source":"llm","slots":[{"answer":"widelcem","lemma":"widelec","case":"N","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"jeść (чем?)"},"rule":"tool_instr","exception":false,"tags":["alternation"],"distractors":[{"form":"widelec","case":"B","number":"sg"},{"form":"widelca","case":"D","number":"sg"},{"form":"widelcu","case":"Ms","number":"sg"}]}]},
+  {"id":"tool_instr-010","text":"Zapłaciłem {0}.","translation":"Я заплатил картой.","source":"llm","slots":[{"answer":"kartą","lemma":"karta","case":"N","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"płacić (чем?)"},"rule":"tool_instr","exception":false,"distractors":[{"form":"kartę","case":"B","number":"sg"},{"form":"karty","case":"D","number":"sg"},{"form":"karcie","case":"Ms","number":"sg"}]}]},
+  {"id":"tool_instr-011","text":"Dzieci rysują {0}.","translation":"Дети рисуют карандашами.","source":"llm","slots":[{"answer":"kredkami","lemma":"kredka","case":"N","number":"pl","gender":"f","pos":"noun","trigger":{"type":"construction","word":"rysować (чем?)"},"rule":"tool_instr","exception":false,"distractors":[{"form":"kredki","case":"B","number":"pl"},{"form":"kredek","case":"D","number":"pl"},{"form":"kredką","case":"N","number":"sg"}]}]},
+  {"id":"tool_instr-012","text":"Przyjechałem do pracy {0}.","translation":"Я приехал на работу на машине.","source":"llm","slots":[{"answer":"autem","lemma":"auto","case":"N","number":"sg","gender":"n","pos":"noun","trigger":{"type":"construction","word":"jechać (чем?)"},"rule":"tool_instr","exception":false,"distractors":[{"form":"auto","case":"B","number":"sg"},{"form":"auta","case":"D","number":"sg"},{"form":"aucie","case":"Ms","number":"sg"}]}]},
+  {"id": "tool_instr-013", "text": "Kroję chleb {1} {0}.", "translation": "Я режу хлеб острым ножом.", "source": "llm",
    "slots": [
      {"answer": "nożem", "lemma": "nóż", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "construction", "word": "kroić (чем?)"}, "rule": "tool_instr", "exception": false, "distractors": [{"form": "nóż", "case": "M", "number": "sg"}, {"form": "nożu", "case": "Ms", "number": "sg"}, {"form": "noża", "case": "D", "number": "sg"}]},
      {"answer": "ostrym", "lemma": "ostry", "case": "N", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "construction", "word": "kroić (чем?)"}, "rule": "tool_instr", "exception": false, "distractors": [{"form": "ostrą", "case": "N", "number": "sg", "gender": "f"}, {"form": "ostry", "case": "M", "number": "sg"}, {"form": "ostrego", "case": "D", "number": "sg"}]}]},
   {
     "id": "tool_instr-014", "text": "Kroję mięso {1} {0}.", "translation": "Я режу мясо острым ножом.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "nożem", "lemma": "nóż", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun",
       "trigger": { "type": "construction", "word": "kroić (чем?)" }, "rule": "tool_instr", "exception": false,
@@ -62,7 +62,7 @@
       ]
     }]
   },
-  {"id": "tool_instr-015", "text": "Na wakacje jedziemy {0}.", "translation": "На каникулы мы едем поездом.", "verified": false, "source": "llm",
+  {"id": "tool_instr-015", "text": "Na wakacje jedziemy {0}.", "translation": "На каникулы мы едем поездом.", "source": "llm",
    "slots": [
      {"answer": "pociągiem", "lemma": "pociąg", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "construction", "word": "jechać (чем?)"}, "rule": "tool_instr", "exception": false, "distractors": [{"form": "pociąg", "case": "M", "number": "sg"}, {"form": "pociągu", "case": "Ms", "number": "sg"}, {"form": "pociągami", "case": "N", "number": "pl"}]}]}
 ]

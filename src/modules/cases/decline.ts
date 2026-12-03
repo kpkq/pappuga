@@ -1,5 +1,5 @@
 import type { AttemptDraft } from '../../core/session/useSession';
-import { checkTyped, normalize } from './answer';
+import { checkTyped, normalize, type FormContext } from './answer';
 import type { DeclineExercise, SessionSettings } from './exercises';
 import { pickOne, type Rng } from '../../core/random';
 import {
@@ -87,6 +87,22 @@ export function findCaseOfForm(lexeme: Lexeme, form: string, prefer: GNumber, ex
   return undefined;
 }
 
+/** Формы существительного для разбора опечатки: начало — по формам того же числа. */
+export function lexemeFormContext(lx: Lexeme, n: GNumber, extra: string[] = []): FormContext {
+  return {
+    stem: CASES.flatMap((c) => lexemeForms(lx, n, c)),
+    other: [...NUMBERS.flatMap((x) => CASES.flatMap((c) => lexemeForms(lx, x, c))), ...extra],
+  };
+}
+
+/** Формы прилагательного для разбора опечатки: начало — по столбцу таблицы. */
+export function adjFormContext(adj: Adjective, col: AdjColumn, extra: string[] = []): FormContext {
+  return {
+    stem: CASES.flatMap((c) => adjColumnForms(adj, col, c)),
+    other: [...ADJ_COLUMNS.flatMap((x) => CASES.flatMap((c) => adjColumnForms(adj, x, c))), ...extra],
+  };
+}
+
 export function gradeDecline(ex: DeclineExercise, given: string): AttemptDraft {
   if (ex.phrase) {
     // «nowym domu»: первое слово — прилагательное, остальное — существительное
@@ -94,7 +110,7 @@ export function gradeDecline(ex: DeclineExercise, given: string): AttemptDraft {
     const adjGiven = w[0] ?? '';
     const nounGiven = w.slice(1).join(' ');
     const { phrase, ...adjEx } = ex;
-    const noun = checkTyped(phrase.accepted, nounGiven);
+    const noun = checkTyped(phrase.accepted, nounGiven, lexemeFormContext(ex.lexeme, ex.number));
     return {
       ...gradeDecline(adjEx, adjGiven),
       parts: [
@@ -108,11 +124,14 @@ export function gradeDecline(ex: DeclineExercise, given: string): AttemptDraft {
           given: nounGiven,
           givenCategory: noun.correct ? ex.case : findCaseOfForm(ex.lexeme, nounGiven, ex.number, ex.case),
           diacriticOnly: noun.diacriticOnly || undefined,
+          typo: noun.typo || undefined,
         },
       ],
     };
   }
-  const { correct, diacriticOnly } = checkTyped(ex.accepted, given);
+  const ctx =
+    ex.adjective && ex.column ? adjFormContext(ex.adjective, ex.column) : lexemeFormContext(ex.lexeme, ex.number);
+  const { correct, diacriticOnly, typo } = checkTyped(ex.accepted, given, ctx);
   const givenCase = correct
     ? ex.case
     : ex.adjective && ex.column
@@ -128,6 +147,7 @@ export function gradeDecline(ex: DeclineExercise, given: string): AttemptDraft {
     given: given.trim(),
     givenCategory: givenCase,
     diacriticOnly: diacriticOnly || undefined,
+    typo: typo || undefined,
   };
 }
 
