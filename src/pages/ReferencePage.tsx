@@ -1,14 +1,19 @@
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useEffect } from 'react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { pronouns, reference, rules, sentences } from '../modules/cases/data';
 import { CASE_LABELS } from '../modules/cases/labels';
 import { AdjectiveCaseLine, AdjectivesReference } from '../modules/cases/ui/AdjectivesReference';
+import { CaseGuide, CasePicker, CaseSituations, caseGuideSummary, GUIDE_VIEWS } from '../modules/cases/ui/CaseGuide';
 import { CASES, GENDERS, type Case, type Gender, type RefEnding } from '../modules/cases/types';
 import { localized, t } from '../core/i18n';
 
-type Tab = 'summary' | Case | 'pron' | 'adj';
-const TABS: { id: Tab; label: string }[] = [
-  { id: 'summary', get label() { return t({ ru: 'Сводка', pl: 'Przegląd' }); } },
-  ...CASES.map((c) => ({ id: c as Tab, label: CASE_LABELS[c].pl })),
+// Справочник (SPEC §10, этапы 9 и 9a): «Падежи» (сводка и страницы падежей), «Как выбрать», «Местоимения», «Прилагательные».
+// Адреса: /rules — сводка, ?tab=B — страница падежа, ?tab=guide[&view=preps], ?tab=pron, ?tab=adj.
+
+type Section = 'cases' | 'guide' | 'pron' | 'adj';
+const SECTIONS: { id: Section; label: string }[] = [
+  { id: 'cases', get label() { return t({ ru: 'Падежи', pl: 'Przypadki' }); } },
+  { id: 'guide', get label() { return t({ ru: 'Как выбрать падеж', pl: 'Jak wybrać przypadek' }); } },
   { id: 'pron', get label() { return t({ ru: 'Местоимения', pl: 'Zaimki' }); } },
   { id: 'adj', get label() { return t({ ru: 'Прилагательные', pl: 'Przymiotniki' }); } },
 ];
@@ -25,47 +30,71 @@ const GENDER_SHORT: Record<Gender, { title: string; hint: string }> = {
 export default function ReferencePage() {
   const [params, setParams] = useSearchParams();
   const raw = params.get('tab');
-  const tab: Tab = TABS.some((t) => t.id === raw) ? (raw as Tab) : 'summary';
-  const open = (t: Tab) => {
-    setParams(t === 'summary' ? {} : { tab: t });
+  const activeCase = CASES.find((c) => c === raw);
+  const section: Section = raw === 'guide' || raw === 'pron' || raw === 'adj' ? raw : 'cases';
+  const guideView = GUIDE_VIEWS.find((v) => v === params.get('view')) ?? 'steps';
+
+  const go = (next: Record<string, string>) => {
+    setParams(next);
     window.scrollTo({ top: 0 });
   };
+  const openSection = (s: Section) => go(s === 'cases' ? {} : { tab: s });
+  const openCase = (c: Case) => go({ tab: c });
 
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">{t({ ru: 'Справочник', pl: 'Kompendium' })}</h1>
-      <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" aria-label={t({ ru: 'Разделы справочника', pl: 'Działy kompendium' })}>
-        {TABS.map((t) => (
+      <nav className="flex flex-wrap gap-2" aria-label={t({ ru: 'Разделы справочника', pl: 'Działy kompendium' })}>
+        {SECTIONS.map((sec) => (
           <button
-            key={t.id}
-            onClick={() => open(t.id)}
-            className={`shrink-0 rounded-full border px-3 py-1.5 text-sm transition ${
-              tab === t.id
+            key={sec.id}
+            onClick={() => openSection(sec.id)}
+            aria-current={section === sec.id ? 'page' : undefined}
+            className={`rounded-full border px-3 py-1.5 text-sm transition ${
+              section === sec.id
                 ? 'border-brand-600 bg-brand-600 text-white'
                 : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400'
             }`}
           >
-            {t.label}
+            {sec.label}
           </button>
         ))}
       </nav>
 
-      {tab === 'summary' && <SummaryTab onOpen={open} />}
-      {tab === 'pron' && <PronounsTab />}
-      {tab === 'adj' && <AdjectivesReference />}
-      {tab !== 'summary' && tab !== 'pron' && tab !== 'adj' && <CaseTab c={tab} />}
+      {section === 'cases' && (
+        <div className="space-y-6">
+          <CasePicker active={activeCase} onPick={openCase} onSummary={() => openSection('cases')} />
+          {activeCase ? (
+            <CaseTab c={activeCase} />
+          ) : (
+            <SummaryTab onOpenCase={openCase} onOpenGuide={() => openSection('guide')} />
+          )}
+        </div>
+      )}
+      {section === 'guide' && (
+        <CaseGuide
+          view={guideView}
+          onView={(v) => setParams(v === 'steps' ? { tab: 'guide' } : { tab: 'guide', view: v })}
+          onOpenCase={openCase}
+        />
+      )}
+      {section === 'pron' && <PronounsTab />}
+      {section === 'adj' && <AdjectivesReference />}
     </div>
   );
 }
 
-function SummaryTab({ onOpen }: { onOpen: (t: Tab) => void }) {
+function SummaryTab({ onOpenCase, onOpenGuide }: { onOpenCase: (c: Case) => void; onOpenGuide: () => void }) {
   return (
     <section className="space-y-3">
       <p className="text-sm text-slate-600">
         {t({
-          ru: 'Главные окончания на одном экране. Нажми на падеж, чтобы открыть подробности: предлоги, все варианты окончаний, исключения и примеры.',
-          pl: 'Najważniejsze końcówki na jednym ekranie. Kliknij przypadek, aby zobaczyć szczegóły: przyimki, wszystkie warianty końcówek, wyjątki i przykłady.',
-        })}
+          ru: 'Главные окончания на одном экране. Выбери падеж — на его странице: когда его ставить, все варианты окончаний, исключения и примеры.',
+          pl: 'Najważniejsze końcówki na jednym ekranie. Wybierz przypadek — na jego stronie: kiedy go używać, wszystkie warianty końcówek, wyjątki i przykłady.',
+        })}{' '}
+        <button onClick={onOpenGuide} className="text-brand-700 hover:underline">
+          {t({ ru: 'Не знаешь, какой падеж нужен? Как выбрать →', pl: 'Nie wiesz, jakiego przypadku użyć? Jak wybrać →' })}
+        </button>
       </p>
       <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
         <table className="w-full min-w-[36rem] text-sm">
@@ -84,7 +113,7 @@ function SummaryTab({ onOpen }: { onOpen: (t: Tab) => void }) {
               return (
                 <tr key={c} className="align-top">
                   <th className="px-3 py-2 text-left">
-                    <button onClick={() => onOpen(c)} className="font-semibold text-brand-700 hover:underline">
+                    <button onClick={() => onOpenCase(c)} className="font-semibold text-brand-700 hover:underline">
                       {CASE_LABELS[c].pl}
                     </button>
                     <div className="text-xs font-normal text-slate-500">{CASE_LABELS[c].question}</div>
@@ -128,16 +157,32 @@ function EndingList({ items }: { items: RefEnding[] }) {
   );
 }
 
+const CASE_PARTS = [
+  { id: 'when', label: { ru: 'Когда ставить', pl: 'Kiedy używać' } },
+  { id: 'endings', label: { ru: 'Окончания', pl: 'Końcówki' } },
+  { id: 'rules', label: { ru: 'Правила в тренажёре', pl: 'Reguły w trenerze' } },
+] as const;
+const partId = (id: string) => `case-${id}`;
+const scrollToPart = (id: string) => document.getElementById(partId(id))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
 function CaseTab({ c }: { c: Case }) {
   const navigate = useNavigate();
+  const { hash } = useLocation();
   const rc = reference.cases[c];
   const caseRules = rules.filter((r) => r.cases.includes(c) && !r.id.startsWith('pron_'));
   const countByRule = new Map<string, number>();
   for (const s of sentences) for (const sl of s.slots) countByRule.set(sl.rule, (countByRule.get(sl.rule) ?? 0) + 1);
+  const parts = CASE_PARTS.filter((p) => p.id !== 'rules' || caseRules.length > 0);
+
+  // Ссылка вида ?tab=B#endings (из обратной связи) — сразу к разделу
+  useEffect(() => {
+    const id = hash.slice(1);
+    if (CASE_PARTS.some((p) => p.id === id)) document.getElementById(partId(id))?.scrollIntoView({ block: 'start' });
+  }, [c, hash]);
 
   return (
-    <article className="space-y-6">
-      <header className="space-y-2">
+    <article className="space-y-8">
+      <header className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 className="text-2xl font-bold">
             {CASE_LABELS[c].pl}{' '}
@@ -152,28 +197,39 @@ function CaseTab({ c }: { c: Case }) {
             {t({ ru: 'Тренировать', pl: 'Ćwicz' })} {CASE_LABELS[c].pl}
           </button>
         </div>
-        <p className="text-slate-700">{rc.usage}</p>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          {parts.map((p) => (
+            <button key={p.id} onClick={() => scrollToPart(p.id)} className="text-brand-700 hover:underline">
+              {t(p.label)} ↓
+            </button>
+          ))}
+        </div>
       </header>
 
-      {(rc.prepositions.length > 0 || rc.verbs.length > 0) && (
-        <div className="grid gap-4 sm:grid-cols-2">
-          {rc.prepositions.length > 0 && (
-            <section className="space-y-2">
-              <h3 className="text-sm font-medium text-slate-500">{t({ ru: 'Предлоги', pl: 'Przyimki' })}</h3>
-              <Chips items={rc.prepositions} />
-            </section>
-          )}
-          {rc.verbs.length > 0 && (
-            <section className="space-y-2">
-              <h3 className="text-sm font-medium text-slate-500">{t({ ru: 'Глаголы и конструкции', pl: 'Czasowniki i konstrukcje' })}</h3>
-              <Chips items={rc.verbs} />
-            </section>
-          )}
-        </div>
-      )}
+      <section id={partId('when')} className="scroll-mt-4 space-y-4">
+        <h3 className="text-lg font-semibold">{t(CASE_PARTS[0].label)}</h3>
+        <p className="text-slate-700">{caseGuideSummary(c) || rc.usage}</p>
+        {(rc.prepositions.length > 0 || rc.verbs.length > 0) && (
+          <div className="grid gap-4 sm:grid-cols-2">
+            {rc.prepositions.length > 0 && (
+              <div className="space-y-2">
+                <h4 className="text-sm font-medium text-slate-500">{t({ ru: 'Предлоги', pl: 'Przyimki' })}</h4>
+                <Chips items={rc.prepositions} />
+              </div>
+            )}
+            {rc.verbs.length > 0 && (
+              <div className="space-y-2">
+                <h4 className="text-sm font-medium text-slate-500">{t({ ru: 'Глаголы и конструкции', pl: 'Czasowniki i konstrukcje' })}</h4>
+                <Chips items={rc.verbs} />
+              </div>
+            )}
+          </div>
+        )}
+        <CaseSituations c={c} />
+      </section>
 
-      <section className="space-y-2">
-        <h3 className="font-semibold">{t({ ru: 'Окончания', pl: 'Końcówki' })}</h3>
+      <section id={partId('endings')} className="scroll-mt-4 space-y-4">
+        <h3 className="text-lg font-semibold">{t(CASE_PARTS[1].label)}</h3>
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
           <table className="w-full text-sm">
             <thead className="bg-slate-50 text-left text-slate-500">
@@ -204,31 +260,31 @@ function CaseTab({ c }: { c: Case }) {
           </table>
         </div>
         <AdjectiveCaseLine c={c} />
-      </section>
 
-      <section className="space-y-2 rounded-xl border border-beak-300 bg-beak-300/20 p-4">
-        <h3 className="font-semibold">{t({ ru: 'Запомни', pl: 'Zapamiętaj' })}</h3>
-        <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-700">
-          {rc.notes.map((n) => (
-            <li key={n}>{n}</li>
-          ))}
-        </ul>
-      </section>
+        <div className="space-y-2 rounded-xl border border-beak-300 bg-beak-300/20 p-4">
+          <h4 className="font-semibold">{t({ ru: 'Запомни', pl: 'Zapamiętaj' })}</h4>
+          <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-700">
+            {rc.notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </div>
 
-      <section className="space-y-2">
-        <h3 className="font-semibold">{t({ ru: 'Примеры', pl: 'Przykłady' })}</h3>
-        <ul className="space-y-1.5">
-          {rc.examples.map((e) => (
-            <li key={e.pl} className="text-sm">
-              <span className="font-medium">{e.pl}</span> <span className="text-slate-500">— {e.ru}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <div className="space-y-2">
+          <h4 className="font-semibold">{t({ ru: 'Примеры', pl: 'Przykłady' })}</h4>
+          <ul className="space-y-1.5">
+            {rc.examples.map((e) => (
+              <li key={e.pl} className="text-sm">
+                <span className="font-medium">{e.pl}</span> <span className="text-slate-500">— {e.ru}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        </section>
 
       {caseRules.length > 0 && (
-        <section className="space-y-2">
-          <h3 className="font-semibold">{t({ ru: 'Правила в тренажёре', pl: 'Reguły w trenerze' })}</h3>
+        <section id={partId('rules')} className="scroll-mt-4 space-y-3">
+          <h3 className="text-lg font-semibold">{t(CASE_PARTS[2].label)}</h3>
           <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
             {caseRules.map((r) => (
               <details key={r.id} className="group">

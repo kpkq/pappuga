@@ -1,11 +1,12 @@
 // Проверка контента модулей «Падежи», «Чанки» и «Диалоги»: npm run validate
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Adjective, Lexeme, Pronoun, Reference, Rule, Sentence } from '../src/modules/cases/types';
+import type { Adjective, Guide, Lexeme, Pronoun, Reference, Rule, Sentence } from '../src/modules/cases/types';
 import {
   coverageReport,
   diversityWarnings,
   validateAdjectives,
+  validateGuide,
   validateLexemes,
   validatePronouns,
   validateReference,
@@ -26,6 +27,7 @@ const lexemes = readJson<Lexeme[]>(join(dataDir, 'lexemes.json'));
 const adjectives = readJson<Adjective[]>(join(dataDir, 'adjectives.json'));
 const pronouns = readJson<Pronoun[]>(join(dataDir, 'pronouns.json'));
 const reference = readJson<Reference>(join(dataDir, 'reference.json'));
+const guide = readJson<Guide>(join(dataDir, 'guide.json'));
 const sentDir = join(dataDir, 'sentences');
 const sentences = readdirSync(sentDir)
   .filter((f) => f.endsWith('.json'))
@@ -52,6 +54,7 @@ const results = [
   validateAdjectives(adjectives),
   validatePronouns(pronouns),
   validateReference(reference),
+  validateGuide(guide, rules),
   validateTopics(topics, topicGroups),
   validateChunks(chunks, topics, new Set(rules.map((r) => r.id))),
   validateDialogs(dialogs, themes, new Set(rules.map((r) => r.id)), new Set(chunks.map((c) => c.id))),
