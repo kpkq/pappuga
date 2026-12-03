@@ -5,16 +5,19 @@ import { shuffle, type Rng } from '../../core/random';
 import { levenshtein } from '../../ui/diff';
 import { checkTyped, normalize } from '../chunks/check';
 import type { Dialog, Speaker, TrapKind } from './types';
+import { t } from '../../core/i18n';
 
 export const MODULE = 'dialogs';
 /** «Выбор» — 4 варианта; «Ввод» — реплику пишешь сам (SPEC §13) */
 export type DialogMode = 'choose-line' | 'type-line';
 export const DIALOG_MODES: { id: DialogMode; title: string; hint: string }[] = [
-  { id: 'choose-line', title: 'Выбор', hint: 'из 4 вариантов' },
-  { id: 'type-line', title: 'Ввод', hint: 'пишешь сам' },
+  { id: 'choose-line', get title() { return t({ ru: 'Выбор', pl: 'Wybór' }); }, get hint() { return t({ ru: 'из 4 вариантов', pl: 'z 4 wariantów' }); } },
+  { id: 'type-line', get title() { return t({ ru: 'Ввод', pl: 'Wpisywanie' }); }, get hint() { return t({ ru: 'пишешь сам', pl: 'piszesz sam' }); } },
 ];
 
 export const HINTED = 'hinted';
+/** Ступень лампочки, видная сразу и бесплатно: первые буквы слов (SPEC §13.3). */
+export const FREE_HINT_LEVEL = 1;
 /** Ответ с опечаткой в один символ, засчитанный пользователем: остаётся неверным, но ошибкой не считается */
 export const TYPO_ACCEPTED = 'typo-accepted';
 

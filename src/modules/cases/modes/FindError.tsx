@@ -5,6 +5,7 @@ import { TypeAnswer } from '../../../ui/TypeAnswer';
 import { adjectives, lexemes } from '../data';
 import { NUMBER_LABELS } from '../labels';
 import { gradeFindError, type FindErrorExercise } from '../exercises';
+import { t } from '../../../core/i18n';
 
 type Token = { text: string; word: boolean; isError: boolean };
 
@@ -83,13 +84,20 @@ export function FindError({
       </p>
 
       {!found && !answered && (
-        <p className="text-sm text-slate-500">В предложении одно слово стоит в неверной форме. Нажми на него.</p>
+        <p className="text-sm text-slate-500">
+          {t({
+            ru: 'В предложении одно слово стоит в неверной форме. Нажми на него.',
+            pl: 'W zdaniu jedno słowo ma złą formę. Kliknij je.',
+          })}
+        </p>
       )}
 
       {found && (
         <div className="space-y-2">
           <p className="text-sm text-slate-600">
-            Верно, ошибка в слове <b className="text-rose-600">{ex.wrong.form}</b>. Как правильно ({NUMBER_LABELS[ex.slot.number]})?
+            {t({ ru: 'Верно, ошибка в слове', pl: 'Dobrze, błąd jest w słowie' })}{' '}
+            <b className="text-rose-600">{ex.wrong.form}</b>.{' '}
+            {t({ ru: 'Как правильно', pl: 'Jak poprawnie' })} ({NUMBER_LABELS[ex.slot.number]})?
           </p>
           <TypeAnswer
             disabled={answered}

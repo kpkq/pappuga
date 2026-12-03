@@ -2,6 +2,7 @@ import { rulesById } from './data';
 import type { SessionSettings } from './exercises';
 import { CASE_LABELS, GENDER_LABELS, NUMBER_LABELS, POS_LABELS, TRIGGER_LABELS } from './labels';
 import type { Case, Gender, GNumber, Pos, TriggerType } from './types';
+import { t } from '../../core/i18n';
 
 /** Человекочитаемое название тега модуля «Падежи». */
 export function tagLabel(tag: string): string {
@@ -13,7 +14,7 @@ export function tagLabel(tag: string): string {
     case 'rule':
       return rulesById.get(v)?.title ?? v;
     case 'trigger':
-      return `Триггер: ${TRIGGER_LABELS[v as TriggerType] ?? v}`;
+      return `${t({ ru: 'Триггер', pl: 'Wyzwalacz' })}: ${TRIGGER_LABELS[v as TriggerType] ?? v}`;
     case 'gender':
       return GENDER_LABELS[v as Gender] ?? v;
     case 'number':
@@ -21,9 +22,9 @@ export function tagLabel(tag: string): string {
     case 'pos':
       return POS_LABELS[v as Pos] ?? v;
     case 'exception':
-      return 'Исключения';
+      return t({ ru: 'Исключения', pl: 'Wyjątki' });
     case 'alternation':
-      return 'Чередования в основе';
+      return t({ ru: 'Чередования в основе', pl: 'Oboczności w temacie' });
     default:
       return tag;
   }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isPair, makeRounds } from '../match';
 import type { Chunk } from '../types';
+import { t } from '../../../core/i18n';
 
 type Side = 'pl' | 'ru';
 interface Pick {
@@ -159,19 +160,23 @@ export function MatchGame({
             ))}
           </div>
           <h1 className="mt-3 text-2xl font-bold">
-            {stars === 3 ? 'Идеально!' : stars === 2 ? 'Хорошо!' : 'Все пары собраны'}
+            {stars === 3
+              ? t({ ru: 'Идеально!', pl: 'Idealnie!' })
+              : stars === 2
+                ? t({ ru: 'Хорошо!', pl: 'Dobrze!' })
+                : t({ ru: 'Все пары собраны', pl: 'Wszystkie pary połączone' })}
           </h1>
           <div className="mt-4 grid grid-cols-3 gap-2 text-sm">
-            <Stat label="фраз" value={String(chunks.length)} />
-            <Stat label="ошибок" value={String(errors)} />
-            <Stat label="время" value={fmtTime(elapsed)} />
+            <Stat label={t({ ru: 'фраз', pl: 'zwrotów' })} value={String(chunks.length)} />
+            <Stat label={t({ ru: 'ошибок', pl: 'błędów' })} value={String(errors)} />
+            <Stat label={t({ ru: 'время', pl: 'czas' })} value={fmtTime(elapsed)} />
           </div>
-          {bestCombo >= 3 && <p className="mt-3 text-sm text-slate-600">🔥 Лучшая серия: {bestCombo} пар подряд</p>}
+          {bestCombo >= 3 && <p className="mt-3 text-sm text-slate-600">🔥 {t({ ru: `Лучшая серия: ${bestCombo} пар подряд`, pl: `Najlepsza seria: ${bestCombo} par z rzędu` })}</p>}
         </div>
 
         {missed.length > 0 && (
           <section className="space-y-2">
-            <h2 className="font-semibold">Путал — стоит глянуть ещё раз</h2>
+            <h2 className="font-semibold">{t({ ru: 'Путал — стоит глянуть ещё раз', pl: 'Mylone — warto spojrzeć jeszcze raz' })}</h2>
             <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
               {missed.map((c) => (
                 <li key={c.id} className="flex flex-wrap items-baseline justify-between gap-x-4 px-4 py-3">
@@ -186,8 +191,14 @@ export function MatchGame({
         )}
         <p className="text-xs text-slate-500">
           {onContinue
-            ? 'Теперь эти фразы будут в заданиях — узнать, вставить в пример, написать самому.'
-            : 'В статистику это не идёт — проверить себя можно на других ступенях.'}
+            ? t({
+                ru: 'Теперь эти фразы будут в заданиях — узнать, вставить в пример, написать самому.',
+                pl: 'Teraz te zwroty pojawią się w zadaniach — rozpoznać, wstawić do przykładu, napisać samemu.',
+              })
+            : t({
+                ru: 'В статистику это не идёт — проверить себя можно на других ступенях.',
+                pl: 'To nie trafia do statystyk — sprawdzić się możesz na innych poziomach.',
+              })}
         </p>
         {onContinue ? (
           <div className="flex flex-wrap gap-2">
@@ -196,13 +207,13 @@ export function MatchGame({
               autoFocus
               className="rounded-lg bg-brand-600 px-5 py-2 font-medium text-white hover:bg-brand-700"
             >
-              К заданиям →
+              {t({ ru: 'К заданиям →', pl: 'Do zadań →' })}
             </button>
             <button
               onClick={restart}
               className="rounded-lg border border-slate-300 bg-white px-4 py-2 hover:border-slate-500"
             >
-              ↻ Ещё раз
+              ↻ {t({ ru: 'Ещё раз', pl: 'Jeszcze raz' })}
             </button>
           </div>
         ) : (
@@ -211,19 +222,19 @@ export function MatchGame({
               onClick={restart}
               className="rounded-lg border border-slate-300 bg-white px-4 py-2 hover:border-slate-500"
             >
-              ↻ Ещё раз
+              ↻ {t({ ru: 'Ещё раз', pl: 'Jeszcze raz' })}
             </button>
             <button
               onClick={onAgain}
               className="rounded-lg bg-brand-600 px-4 py-2 font-medium text-white hover:bg-brand-700"
             >
-              Другие фразы
+              {t({ ru: 'Другие фразы', pl: 'Inne zwroty' })}
             </button>
             <button
               onClick={onSetup}
               className="rounded-lg border border-slate-300 bg-white px-4 py-2 hover:border-slate-500"
             >
-              К настройке
+              {t({ ru: 'К настройке', pl: 'Do ustawień' })}
             </button>
           </div>
         )}
@@ -269,9 +280,10 @@ export function MatchGame({
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-500">
         <div className="flex items-center gap-3">
           <span className="rounded-full bg-brand-50 px-2.5 py-0.5 font-medium text-brand-700">
-            🧩 Знакомство{onContinue ? ' · новые фразы' : ''}
+            🧩 {t({ ru: 'Знакомство', pl: 'Zapoznanie' })}
+            {onContinue ? ` · ${t({ ru: 'новые фразы', pl: 'nowe zwroty' })}` : ''}
           </span>
-          <span className="flex items-center gap-1.5" aria-label={`Раунд ${round + 1} из ${rounds.length}`}>
+          <span className="flex items-center gap-1.5" aria-label={t({ ru: `Раунд ${round + 1} из ${rounds.length}`, pl: `Runda ${round + 1} z ${rounds.length}` })}>
             {rounds.map((_, i) => (
               <span
                 key={i}
@@ -288,16 +300,18 @@ export function MatchGame({
               🔥 ×{combo}
             </span>
           )}
-          <span>Ошибок: {errors}</span>
+          <span>
+            {t({ ru: 'Ошибок', pl: 'Błędów' })}: {errors}
+          </span>
           <button onClick={onSetup} className="hover:text-slate-900">
-            Завершить
+            {t({ ru: 'Завершить', pl: 'Zakończ' })}
           </button>
         </div>
       </div>
 
       <div className="flex items-center justify-between gap-2 text-xs font-medium uppercase tracking-wide text-slate-400">
-        <span>Польский</span>
-        <span>Перевод</span>
+        <span>{t({ ru: 'Польский', pl: 'Polski' })}</span>
+        <span>{t({ ru: 'Перевод', pl: 'Tłumaczenie' })}</span>
       </div>
       <div className="grid grid-cols-2 gap-2 sm:gap-3">
         <div className="space-y-2 sm:space-y-3">{r.left.map((c, i) => tile('pl', c, i))}</div>
@@ -307,20 +321,24 @@ export function MatchGame({
       {roundDone ? (
         <div className="animate-pop flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-beak-400 bg-beak-300/40 px-4 py-3">
           <span className="font-semibold">
-            {round + 1 < rounds.length ? 'Раунд собран! 🎉 Глянь на пары — и дальше' : 'Последний раунд собран! 🎉'}
+            {round + 1 < rounds.length
+              ? t({ ru: 'Раунд собран! 🎉 Глянь на пары — и дальше', pl: 'Runda gotowa! 🎉 Zerknij na pary — i dalej' })
+              : t({ ru: 'Последний раунд собран! 🎉', pl: 'Ostatnia runda gotowa! 🎉' })}
           </span>
           <button
             onClick={nextRound}
             className="rounded-lg bg-slate-900 px-4 py-2 font-medium text-white hover:bg-slate-700"
           >
-            {round + 1 < rounds.length ? 'Дальше →' : 'Итог →'}{' '}
+            {round + 1 < rounds.length ? t({ ru: 'Дальше →', pl: 'Dalej →' }) : t({ ru: 'Итог →', pl: 'Podsumowanie →' })}{' '}
             <span className="ml-1 hidden text-sm opacity-70 sm:inline">Enter</span>
           </button>
         </div>
       ) : (
         <p className="text-center text-sm text-slate-400">
-          {picked ? 'Теперь выбери пару в другом столбце' : 'Нажми фразу, потом её перевод'}
-          <span className="hidden sm:inline"> · клавиши 1–5 и Q–T</span>
+          {picked
+            ? t({ ru: 'Теперь выбери пару в другом столбце', pl: 'Teraz wybierz parę w drugiej kolumnie' })
+            : t({ ru: 'Нажми фразу, потом её перевод', pl: 'Kliknij zwrot, potem jego tłumaczenie' })}
+          <span className="hidden sm:inline"> · {t({ ru: 'клавиши 1–5 и Q–T', pl: 'klawisze 1–5 i Q–T' })}</span>
         </p>
       )}
     </div>

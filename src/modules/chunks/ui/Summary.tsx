@@ -2,6 +2,7 @@ import type { Attempt } from '../../../core/types';
 import { isSelfAccepted, MODE_INFO, type ChunkExercise } from '../exercises';
 import { ERROR_KIND_LABELS } from '../labels';
 import type { ChunkErrorKind } from '../types';
+import { t } from '../../../core/i18n';
 
 export function ChunkSummary({
   exercises,
@@ -23,16 +24,16 @@ export function ChunkSummary({
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Итог подхода</h1>
+      <h1 className="text-2xl font-bold">{t({ ru: 'Итог подхода', pl: 'Podsumowanie serii' })}</h1>
       <div className="grid grid-cols-3 gap-3">
-        <Stat label="Точность" value={`${pct}%`} />
-        <Stat label="Верно" value={`${correct} / ${attempts.length}`} />
-        <Stat label="Засчитано вручную" value={String(manual)} />
+        <Stat label={t({ ru: 'Точность', pl: 'Trafność' })} value={`${pct}%`} />
+        <Stat label={t({ ru: 'Верно', pl: 'Dobrze' })} value={`${correct} / ${attempts.length}`} />
+        <Stat label={t({ ru: 'Засчитано вручную', pl: 'Zaliczone ręcznie' })} value={String(manual)} />
       </div>
 
       {mistakes.length > 0 ? (
         <section className="space-y-2">
-          <h2 className="font-semibold">Ошибки</h2>
+          <h2 className="font-semibold">{t({ ru: 'Ошибки', pl: 'Błędy' })}</h2>
           <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
             {mistakes.map(({ ex, a }) => (
               <li key={a.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3">
@@ -53,7 +54,7 @@ export function ChunkSummary({
           </ul>
         </section>
       ) : (
-        <p className="text-emerald-700">Без ошибок 🎉</p>
+        <p className="text-emerald-700">{t({ ru: 'Без ошибок', pl: 'Bez błędów' })} 🎉</p>
       )}
 
       <div className="flex flex-wrap gap-2">
@@ -62,14 +63,14 @@ export function ChunkSummary({
             onClick={() => onRepeatMistakes(mistakes.map((m) => m.ex))}
             className="rounded-lg bg-brand-600 px-4 py-2 font-medium text-white hover:bg-brand-700"
           >
-            Повторить ошибки ({mistakes.length})
+            {t({ ru: 'Повторить ошибки', pl: 'Powtórz błędy' })} ({mistakes.length})
           </button>
         )}
         <button onClick={onAgain} className="rounded-lg border border-slate-300 bg-white px-4 py-2 hover:border-slate-400">
-          Ещё подход
+          {t({ ru: 'Ещё подход', pl: 'Jeszcze jedna seria' })}
         </button>
         <button onClick={onSetup} className="rounded-lg border border-slate-300 bg-white px-4 py-2 hover:border-slate-400">
-          К настройке
+          {t({ ru: 'К настройке', pl: 'Do ustawień' })}
         </button>
       </div>
     </div>

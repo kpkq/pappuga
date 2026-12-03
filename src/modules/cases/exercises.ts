@@ -16,18 +16,19 @@ import { candidatePronounPrompts, makePronounExercise } from './pronounExercises
 import { slotTags } from './tags';
 import { adjColumn } from './types';
 import type { AdjColumn, Adjective, Case, Distractor, FormVariant, Gender, GNumber, Lexeme, Pos, Pronoun, Sentence, Slot } from './types';
+import { t } from '../../core/i18n';
 
 /** Режимы на основе предложений */
 export type SentenceMode = 'choose-form' | 'choose-case' | 'type-form' | 'find-error';
 export type CasesMode = SentenceMode | 'decline' | 'pronouns';
 
 export const CASES_MODES: { id: CasesMode; title: string; hint: string }[] = [
-  { id: 'choose-form', title: 'Выбери форму', hint: 'Вставь правильную форму слова из 4 вариантов' },
-  { id: 'choose-case', title: 'Определи падеж', hint: 'Какой падеж у выделенного слова?' },
-  { id: 'type-form', title: 'Впиши форму', hint: 'Напечатай форму слова в предложении сам' },
-  { id: 'find-error', title: 'Найди ошибку', hint: 'Одно слово стоит в неверной форме — найди и исправь' },
-  { id: 'decline', title: 'Просклоняй', hint: 'Слово без контекста → нужный падеж и число' },
-  { id: 'pronouns', title: 'Местоимения', hint: 'Впиши форму местоимения: mu, jemu, niego…' },
+  { id: 'choose-form', get title() { return t({ ru: 'Выбери форму', pl: 'Wybierz formę' }); }, get hint() { return t({ ru: 'Вставь правильную форму слова из 4 вариантов', pl: 'Wstaw właściwą formę słowa z 4 wariantów' }); } },
+  { id: 'choose-case', get title() { return t({ ru: 'Определи падеж', pl: 'Rozpoznaj przypadek' }); }, get hint() { return t({ ru: 'Какой падеж у выделенного слова?', pl: 'W jakim przypadku jest wyróżnione słowo?' }); } },
+  { id: 'type-form', get title() { return t({ ru: 'Впиши форму', pl: 'Wpisz formę' }); }, get hint() { return t({ ru: 'Напечатай форму слова в предложении сам', pl: 'Sam wpisz formę słowa w zdaniu' }); } },
+  { id: 'find-error', get title() { return t({ ru: 'Найди ошибку', pl: 'Znajdź błąd' }); }, get hint() { return t({ ru: 'Одно слово стоит в неверной форме — найди и исправь', pl: 'Jedno słowo ma złą formę — znajdź je i popraw' }); } },
+  { id: 'decline', get title() { return t({ ru: 'Просклоняй', pl: 'Odmień' }); }, get hint() { return t({ ru: 'Слово без контекста → нужный падеж и число', pl: 'Słowo bez kontekstu → właściwy przypadek i liczba' }); } },
+  { id: 'pronouns', get title() { return t({ ru: 'Местоимения', pl: 'Zaimki' }); }, get hint() { return t({ ru: 'Впиши форму местоимения: mu, jemu, niego…', pl: 'Wpisz formę zaimka: mu, jemu, niego…' }); } },
 ];
 export const ALL_MODES: CasesMode[] = CASES_MODES.map((m) => m.id);
 
@@ -37,11 +38,11 @@ export const isSentenceMode = (m: CasesMode): m is SentenceMode =>
 /** Какие задания брать: умный подбор по статусам или конкретная группа. */
 export type PoolChoice = 'smart' | 'new' | 'errors' | 'due' | 'all';
 export const POOL_CHOICES: { id: PoolChoice; title: string; hint: string }[] = [
-  { id: 'smart', title: 'Умная', hint: 'Ошибки и повторения, но часть мест — новым (сколько — в настройках)' },
-  { id: 'new', title: 'Новые', hint: 'Только то, что ещё не решал' },
-  { id: 'errors', title: 'Ошибки', hint: 'Где последний ответ был неверным' },
-  { id: 'due', title: 'Повторение', hint: 'Всё, что уже решал верно (сначала то, что давно не повторял)' },
-  { id: 'all', title: 'Все', hint: 'Случайно из всех, без учёта прогресса' },
+  { id: 'smart', get title() { return t({ ru: 'Умная', pl: 'Inteligentna' }); }, get hint() { return t({ ru: 'Ошибки и повторения, но часть мест — новым (сколько — в настройках)', pl: 'Błędy i powtórki, ale część miejsc dla nowych (ile — w ustawieniach)' }); } },
+  { id: 'new', get title() { return t({ ru: 'Новые', pl: 'Nowe' }); }, get hint() { return t({ ru: 'Только то, что ещё не решал', pl: 'Tylko to, czego jeszcze nie rozwiązywałeś' }); } },
+  { id: 'errors', get title() { return t({ ru: 'Ошибки', pl: 'Błędy' }); }, get hint() { return t({ ru: 'Где последний ответ был неверным', pl: 'Gdzie ostatnia odpowiedź była błędna' }); } },
+  { id: 'due', get title() { return t({ ru: 'Повторение', pl: 'Powtórka' }); }, get hint() { return t({ ru: 'Всё, что уже решал верно (сначала то, что давно не повторял)', pl: 'Wszystko, co już rozwiązałeś poprawnie (najpierw to, czego dawno nie powtarzałeś)' }); } },
+  { id: 'all', get title() { return t({ ru: 'Все', pl: 'Wszystkie' }); }, get hint() { return t({ ru: 'Случайно из всех, без учёта прогресса', pl: 'Losowo ze wszystkich, bez względu na postępy' }); } },
 ];
 
 /**
@@ -72,18 +73,18 @@ export interface SessionSettings {
 }
 
 export const TOP_WORDS_FILTERS: { id: number; title: string }[] = [
-  { id: 50, title: 'Топ-50' },
-  { id: 100, title: 'Топ-100' },
-  { id: 200, title: 'Топ-200' },
-  { id: 0, title: 'Все' },
+  { id: 50, get title() { return t({ ru: 'Топ-50', pl: 'Top 50' }); } },
+  { id: 100, get title() { return t({ ru: 'Топ-100', pl: 'Top 100' }); } },
+  { id: 200, get title() { return t({ ru: 'Топ-200', pl: 'Top 200' }); } },
+  { id: 0, get title() { return t({ ru: 'Все', pl: 'Wszystkie' }); } },
 ];
 
 /** Части речи в фильтре подхода (числительные — только когда не выбрано ничего). */
 export type PosFilter = Extract<Pos, 'noun' | 'adj' | 'pron'>;
 export const POS_FILTERS: { id: PosFilter; title: string }[] = [
-  { id: 'noun', title: 'Существительные' },
-  { id: 'adj', title: 'Прилагательные' },
-  { id: 'pron', title: 'Местоимения' },
+  { id: 'noun', get title() { return t({ ru: 'Существительные', pl: 'Rzeczowniki' }); } },
+  { id: 'adj', get title() { return t({ ru: 'Прилагательные', pl: 'Przymiotniki' }); } },
+  { id: 'pron', get title() { return t({ ru: 'Местоимения', pl: 'Zaimki' }); } },
 ];
 /** Выбраны все части речи — то же, что «ничего не выбрано». */
 export const normalizePos = (pos: readonly PosFilter[] | undefined): PosFilter[] =>
@@ -95,7 +96,7 @@ export const posAllowed = (pos: readonly PosFilter[] | undefined, p: Pos) => {
 };
 
 /** Четвёртый чип частей речи — «Словосочетания»: взаимоисключающий с остальными. */
-export const PAIRS_FILTER = { id: 'pairs', title: 'Словосочетания (прил. + сущ.)' } as const;
+export const PAIRS_FILTER = { id: 'pairs', get title() { return t({ ru: 'Словосочетания (прил. + сущ.)', pl: 'Związki (przym. + rzecz.)' }); } } as const;
 /**
  * Выбраны ли «Словосочетания»: только пары «прилагательное + существительное»
  * (предложения без прилагательного, местоимения и «Просклоняй» отдельного существительного не идут).
@@ -104,9 +105,9 @@ export const pairsOnlyOn = (s: Pick<SessionSettings, 'pairsOnly'>) => !!s.pairsO
 
 export type NumberFilter = 'all' | GNumber;
 export const NUMBER_FILTERS: { id: NumberFilter; title: string }[] = [
-  { id: 'all', title: 'Все' },
-  { id: 'sg', title: 'Ед. ч.' },
-  { id: 'pl', title: 'Мн. ч.' },
+  { id: 'all', get title() { return t({ ru: 'Все', pl: 'Wszystkie' }); } },
+  { id: 'sg', get title() { return t({ ru: 'Ед. ч.', pl: 'L. poj.' }); } },
+  { id: 'pl', get title() { return t({ ru: 'Мн. ч.', pl: 'L. mn.' }); } },
 ];
 
 export const DEFAULT_SETTINGS: SessionSettings = {

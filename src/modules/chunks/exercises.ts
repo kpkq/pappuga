@@ -6,21 +6,28 @@ import { checkTyped } from './check';
 import { chunkState, LADDER, nextStage, type StateMap } from './progress';
 import { chunkTags, HINTED, SELF_ACCEPTED } from './tags';
 import type { Chunk, ChunkExample, ChunkMode, ChunkType, Level } from './types';
+import { localized, t } from '../../core/i18n';
 
 export const MODE_INFO: Record<ChunkMode, { title: string; hint: string }> = {
-  cloze: { title: 'Пропуск', hint: 'Впиши фразу в предложение (подсказка — первые буквы)' },
-  produce: { title: 'Продукция', hint: 'Перевод → напиши фразу по-польски сам' },
+  cloze: localized({
+    title: { ru: 'Пропуск', pl: 'Luka' },
+    hint: { ru: 'Впиши фразу в предложение (подсказка — первые буквы)', pl: 'Wpisz zwrot do zdania (podpowiedź — pierwsze litery)' },
+  }),
+  produce: localized({
+    title: { ru: 'Продукция', pl: 'Tworzenie' },
+    hint: { ru: 'Перевод → напиши фразу по-польски сам', pl: 'Tłumaczenie → sam napisz zwrot po polsku' },
+  }),
 };
 
 const NO_MARKS: ReadonlySet<string> = new Set();
 
 export type PoolChoice = 'smart' | 'new' | 'errors' | 'due' | 'all';
 export const POOL_CHOICES: { id: PoolChoice; title: string; hint: string }[] = [
-  { id: 'smart', title: 'Умная', hint: 'Ошибки и повторения, но часть мест — новым (сколько — в настройках)' },
-  { id: 'new', title: 'Новые', hint: 'Только фразы, которых ещё не было' },
-  { id: 'errors', title: 'Ошибки', hint: 'Где последний ответ был неверным' },
-  { id: 'due', title: 'Повторение', hint: 'Всё, что уже отвечал верно (сначала с подошедшим сроком)' },
-  { id: 'all', title: 'Все', hint: 'Случайно, без учёта прогресса' },
+  { id: 'smart', get title() { return t({ ru: 'Умная', pl: 'Inteligentna' }); }, get hint() { return t({ ru: 'Ошибки и повторения, но часть мест — новым (сколько — в настройках)', pl: 'Błędy i powtórki, ale część miejsc dla nowych (ile — w ustawieniach)' }); } },
+  { id: 'new', get title() { return t({ ru: 'Новые', pl: 'Nowe' }); }, get hint() { return t({ ru: 'Только фразы, которых ещё не было', pl: 'Tylko zwroty, których jeszcze nie było' }); } },
+  { id: 'errors', get title() { return t({ ru: 'Ошибки', pl: 'Błędy' }); }, get hint() { return t({ ru: 'Где последний ответ был неверным', pl: 'Gdzie ostatnia odpowiedź była błędna' }); } },
+  { id: 'due', get title() { return t({ ru: 'Повторение', pl: 'Powtórka' }); }, get hint() { return t({ ru: 'Всё, что уже отвечал верно (сначала с подошедшим сроком)', pl: 'Wszystko, na co już odpowiedziałeś poprawnie (najpierw to, na co przyszła pora)' }); } },
+  { id: 'all', get title() { return t({ ru: 'Все', pl: 'Wszystkie' }); }, get hint() { return t({ ru: 'Случайно, без учёта прогресса', pl: 'Losowo, bez względu na postępy' }); } },
 ];
 
 export interface ChunkSettings {

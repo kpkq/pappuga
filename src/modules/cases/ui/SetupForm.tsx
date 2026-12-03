@@ -17,11 +17,12 @@ import {
   type SessionSettings,
   type StateMap,
 } from '../exercises';
-import { CASE_LABELS } from '../labels';
+import { CASE_LABELS, caseHint } from '../labels';
 import { SKILL_LABELS, skillOfMode } from '../progress';
 import { CASES, type Case } from '../types';
 import { ProgressBar } from '../../../ui/ProgressBar';
 import { casesPrefs, casesSmart } from '../prefs';
+import { t } from '../../../core/i18n';
 
 const chip = (active: boolean) =>
   `rounded-full border px-3 py-1 text-sm transition ${
@@ -71,8 +72,11 @@ export function SetupForm({
     })),
     {
       id: 'two-phase',
-      title: 'Две фазы',
-      hint: 'Сначала выбери форму, потом впиши сам — те же предложения',
+      title: t({ ru: 'Две фазы', pl: 'Dwie fazy' }),
+      hint: t({
+        ru: 'Сначала выбери форму, потом впиши сам — те же предложения',
+        pl: 'Najpierw wybierz formę, potem wpisz ją sam — te same zdania',
+      }),
       on: settings.twoPhase,
       onClick: () => set({ twoPhase: !settings.twoPhase }),
     },
@@ -94,18 +98,24 @@ export function SetupForm({
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Новый подход</h1>
+      <h1 className="text-2xl font-bold">{t({ ru: 'Новый подход', pl: 'Nowa seria' })}</h1>
 
       <section className="space-y-2">
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="text-sm font-medium text-slate-500">
-            Режимы <span className="font-normal">(можно несколько — будут вперемешку; «Две фазы» — отдельно)</span>
+            {t({ ru: 'Режимы', pl: 'Tryby' })}{' '}
+            <span className="font-normal">
+              {t({
+                ru: '(можно несколько — будут вперемешку; «Две фазы» — отдельно)',
+                pl: '(można kilka — będą na przemian; „Dwie fazy” — osobno)',
+              })}
+            </span>
           </h2>
           <button
             onClick={() => set({ twoPhase: false, modes: allSelected ? [visible[0]] : visible })}
             className="text-sm text-brand-700 hover:underline"
           >
-            {allSelected ? 'Сбросить' : 'Все режимы'}
+            {allSelected ? t({ ru: 'Сбросить', pl: 'Wyczyść' }) : t({ ru: 'Все режимы', pl: 'Wszystkie tryby' })}
           </button>
         </div>
         <div className="grid gap-2 sm:grid-cols-3">
@@ -140,7 +150,9 @@ export function SetupForm({
 
       <section className="space-y-2">
         <h2 className="text-sm font-medium text-slate-500">
-          {settings.twoPhase ? 'Количество предложений (каждое будет дважды)' : 'Количество вопросов'}
+          {settings.twoPhase
+            ? t({ ru: 'Количество предложений (каждое будет дважды)', pl: 'Liczba zdań (każde będzie dwa razy)' })
+            : t({ ru: 'Количество вопросов', pl: 'Liczba pytań' })}
         </h2>
         <div className="flex gap-2">
           {prefs.counts.map((n) => (
@@ -153,9 +165,9 @@ export function SetupForm({
 
       <section className="space-y-3 rounded-lg border border-slate-200 bg-white p-4">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-sm font-medium text-slate-500">Какие задания</h2>
+          <h2 className="text-sm font-medium text-slate-500">{t({ ru: 'Какие задания', pl: 'Jakie zadania' })}</h2>
           <span className="text-xs text-slate-400">
-            прогресс: {skills.map((s) => SKILL_LABELS[s]).join(' + ')}
+            {t({ ru: 'прогресс', pl: 'postępy' })}: {skills.map((s) => SKILL_LABELS[s]).join(' + ')}
           </span>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -177,7 +189,8 @@ export function SetupForm({
 
       <section className="space-y-2">
         <h2 className="text-sm font-medium text-slate-500">
-          Падежи <span className="font-normal">(ничего не выбрано — все)</span>
+          {t({ ru: 'Падежи', pl: 'Przypadki' })}{' '}
+          <span className="font-normal">{t({ ru: '(ничего не выбрано — все)', pl: '(nic nie wybrano — wszystkie)' })}</span>
         </h2>
         <div className="flex flex-wrap gap-2">
           {CASES.map((c: Case) => (
@@ -185,7 +198,7 @@ export function SetupForm({
               key={c}
               className={chip(settings.cases.includes(c))}
               onClick={() => set({ cases: toggle(settings.cases, c), rules: [] })}
-              title={CASE_LABELS[c].ru}
+              title={caseHint(c)}
             >
               {CASE_LABELS[c].pl}
             </button>
@@ -196,7 +209,8 @@ export function SetupForm({
       {eff.modes.some((m) => m !== 'pronouns') && (
         <section className="space-y-2">
           <h2 className="text-sm font-medium text-slate-500">
-            Части речи <span className="font-normal">(ничего не выбрано — все)</span>
+            {t({ ru: 'Части речи', pl: 'Części mowy' })}{' '}
+            <span className="font-normal">{t({ ru: '(ничего не выбрано — все)', pl: '(nic nie wybrano — wszystkie)' })}</span>
           </h2>
           <div className="flex flex-wrap gap-2">
             {POS_FILTERS.map((p) => (
@@ -224,7 +238,10 @@ export function SetupForm({
           </div>
           {settings.pairsOnly && (
             <p className="text-xs text-slate-500">
-              Только пары: склоняешь прилагательное и существительное вместе (nowy dom → nowym domu).
+              {t({
+                ru: 'Только пары: склоняешь прилагательное и существительное вместе (nowy dom → nowym domu).',
+                pl: 'Tylko pary: odmieniasz przymiotnik i rzeczownik razem (nowy dom → nowym domu).',
+              })}
             </p>
           )}
         </section>
@@ -234,15 +251,15 @@ export function SetupForm({
         <details className="group rounded-lg border border-slate-200 bg-white" open={settings.rules.length > 0}>
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">
             <span className="text-sm">
-              <span className="font-medium text-slate-700">Правила</span>
+              <span className="font-medium text-slate-700">{t({ ru: 'Правила', pl: 'Reguły' })}</span>
               <span className="text-slate-500">
                 {' '}
                 ·{' '}
                 {selectedTitles.length === 0
-                  ? 'все'
+                  ? t({ ru: 'все', pl: 'wszystkie' })
                   : selectedTitles.length <= 2
                     ? selectedTitles.join(', ')
-                    : `выбрано ${selectedTitles.length}`}
+                    : t({ ru: `выбрано ${selectedTitles.length}`, pl: `wybrano ${selectedTitles.length}` })}
               </span>
             </span>
             <span className="text-slate-400 transition group-open:rotate-180">▾</span>
@@ -268,7 +285,7 @@ export function SetupForm({
             ))}
             {settings.rules.length > 0 && (
               <button onClick={() => set({ rules: [] })} className="text-sm text-slate-500 hover:text-slate-900">
-                Сбросить выбор правил
+                {t({ ru: 'Сбросить выбор правил', pl: 'Wyczyść wybór reguł' })}
               </button>
             )}
           </div>
@@ -284,11 +301,11 @@ export function SetupForm({
               onChange={(e) => set({ onlyExceptions: e.target.checked })}
               className="size-4 accent-brand-600"
             />
-            Только исключения
+            {t({ ru: 'Только исключения', pl: 'Tylko wyjątki' })}
           </label>
         )}
-        <div className="flex items-center gap-2" role="radiogroup" aria-label="Число">
-          <span className="text-slate-500">Число:</span>
+        <div className="flex items-center gap-2" role="radiogroup" aria-label={t({ ru: 'Число', pl: 'Liczba' })}>
+          <span className="text-slate-500">{t({ ru: 'Число', pl: 'Liczba' })}:</span>
           <div className="inline-flex overflow-hidden rounded-lg border border-slate-300">
             {NUMBER_FILTERS.map((f) => (
               <button
@@ -306,8 +323,8 @@ export function SetupForm({
           </div>
         </div>
         {eff.modes.includes('decline') && (
-          <div className="flex items-center gap-2" role="radiogroup" aria-label="Слова для склонения">
-            <span className="text-slate-500">Слова:</span>
+          <div className="flex items-center gap-2" role="radiogroup" aria-label={t({ ru: 'Слова для склонения', pl: 'Słowa do odmiany' })}>
+            <span className="text-slate-500">{t({ ru: 'Слова', pl: 'Słowa' })}:</span>
             <div className="inline-flex overflow-hidden rounded-lg border border-slate-300">
               {TOP_WORDS_FILTERS.map((f) => (
                 <button
@@ -315,7 +332,11 @@ export function SetupForm({
                   role="radio"
                   aria-checked={settings.topWords === f.id}
                   onClick={() => set({ topWords: f.id })}
-                  title={f.id ? `${f.id} самых частых существительных` : 'Все слова, включая редкие исключения'}
+                  title={
+                    f.id
+                      ? t({ ru: `${f.id} самых частых существительных`, pl: `${f.id} najczęstszych rzeczowników` })
+                      : t({ ru: 'Все слова, включая редкие исключения', pl: 'Wszystkie słowa, łącznie z rzadkimi wyjątkami' })
+                  }
                   className={`px-3 py-1 transition ${
                     settings.topWords === f.id ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-50'
                   }`}
@@ -334,12 +355,15 @@ export function SetupForm({
           disabled={available === 0}
           className="rounded-lg bg-brand-600 px-5 py-3 font-medium text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-slate-300"
         >
-          Начать
+          {t({ ru: 'Начать', pl: 'Zacznij' })}
         </button>
         <span className="text-sm text-slate-500">
           {available === 0
-            ? 'Нет заданий под эти фильтры'
-            : `Доступно заданий: ${available}${available < settings.count ? ` — подход будет из ${available}` : ''}`}
+            ? t({ ru: 'Нет заданий под эти фильтры', pl: 'Brak zadań dla tych filtrów' })
+            : t({
+                ru: `Доступно заданий: ${available}${available < settings.count ? ` — подход будет из ${available}` : ''}`,
+                pl: `Dostępnych zadań: ${available}${available < settings.count ? ` — seria będzie z ${available}` : ''}`,
+              })}
         </span>
       </div>
     </div>
@@ -352,8 +376,11 @@ function NewLimitNote({ left }: { left: number }) {
   return (
     <p className="text-xs font-medium text-slate-700">
       {left > 0
-        ? `Лимит новых на сегодня: осталось ${left}.`
-        : 'Лимит новых на сегодня исчерпан — «Умная» даёт только ошибки и повторение.'}
+        ? t({ ru: `Лимит новых на сегодня: осталось ${left}.`, pl: `Limit nowych na dziś: zostało ${left}.` })
+        : t({
+            ru: 'Лимит новых на сегодня исчерпан — «Умная» даёт только ошибки и повторение.',
+            pl: 'Limit nowych na dziś wyczerpany — „Inteligentna” daje tylko błędy i powtórki.',
+          })}
     </p>
   );
 }

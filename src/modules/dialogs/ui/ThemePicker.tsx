@@ -1,12 +1,13 @@
 import { dialogsOfTheme, themesWithDialogs } from '../data';
 import type { DialogStatus } from '../play';
 import type { Dialog } from '../types';
+import { t, tp } from '../../../core/i18n';
 
 const STATUS: Record<DialogStatus, { label: string; cls: string }> = {
-  new: { label: 'новый', cls: 'bg-slate-100 text-slate-500' },
-  started: { label: 'начат', cls: 'bg-beak-300/50 text-slate-700' },
-  errors: { label: 'с ошибками', cls: 'bg-rose-50 text-rose-700' },
-  done: { label: 'пройден', cls: 'bg-emerald-50 text-emerald-700' },
+  new: { get label() { return t({ ru: 'новый', pl: 'nowy' }); }, cls: 'bg-slate-100 text-slate-500' },
+  started: { get label() { return t({ ru: 'начат', pl: 'rozpoczęty' }); }, cls: 'bg-beak-300/50 text-slate-700' },
+  errors: { get label() { return t({ ru: 'с ошибками', pl: 'z błędami' }); }, cls: 'bg-rose-50 text-rose-700' },
+  done: { get label() { return t({ ru: 'пройден', pl: 'ukończony' }); }, cls: 'bg-emerald-50 text-emerald-700' },
 };
 
 export function StatusBadge({ status }: { status: DialogStatus }) {
@@ -14,13 +15,7 @@ export function StatusBadge({ status }: { status: DialogStatus }) {
   return <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${s.cls}`}>{s.label}</span>;
 }
 
-const dialogsWord = (n: number) => {
-  const m10 = n % 10;
-  const m100 = n % 100;
-  if (m10 === 1 && m100 !== 11) return 'диалог';
-  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'диалога';
-  return 'диалогов';
-};
+const dialogsWord = (n: number) => tp(n, { ru: ['диалог', 'диалога', 'диалогов'], pl: ['dialog', 'dialogi', 'dialogów'] });
 
 /** Сетка главных тем, в которых есть диалоги (SPEC §13.1). */
 export function ThemeGrid({
@@ -30,21 +25,21 @@ export function ThemeGrid({
   statuses: Map<string, DialogStatus>;
   onOpen: (themeId: string) => void;
 }) {
-  if (!themesWithDialogs.length) return <p className="text-slate-500">Диалогов пока нет.</p>;
+  if (!themesWithDialogs.length) return <p className="text-slate-500">{t({ ru: 'Диалогов пока нет.', pl: 'Na razie nie ma dialogów.' })}</p>;
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      {themesWithDialogs.map((t) => {
-        const list = dialogsOfTheme(t.id);
+      {themesWithDialogs.map((theme) => {
+        const list = dialogsOfTheme(theme.id);
         const done = list.filter((d) => statuses.get(d.id) === 'done').length;
         const errors = list.filter((d) => statuses.get(d.id) === 'errors').length;
         return (
           <button
-            key={t.id}
-            onClick={() => onOpen(t.id)}
+            key={theme.id}
+            onClick={() => onOpen(theme.id)}
             className="space-y-2 rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-brand-500 hover:shadow-sm"
           >
             <div className="flex items-baseline justify-between gap-2">
-              <span className="font-medium">{t.title}</span>
+              <span className="font-medium">{theme.title}</span>
               <span className="text-sm text-slate-500">
                 {list.length} {dialogsWord(list.length)}
               </span>
@@ -54,8 +49,8 @@ export function ThemeGrid({
               {errors > 0 && <div className="bg-beak-500" style={{ width: `${(errors / list.length) * 100}%` }} />}
             </div>
             <div className="text-xs text-slate-500">
-              пройдено без ошибок: {done} из {list.length}
-              {errors > 0 && <> · с ошибками: {errors}</>}
+              {t({ ru: `пройдено без ошибок: ${done} из ${list.length}`, pl: `ukończone bez błędów: ${done} z ${list.length}` })}
+              {errors > 0 && <> · {t({ ru: 'с ошибками', pl: 'z błędami' })}: {errors}</>}
             </div>
           </button>
         );
@@ -82,7 +77,7 @@ export function DialogList({
     <div className="space-y-4">
       <div className="flex items-center gap-3">
         <button onClick={onBack} className="text-sm text-slate-500 hover:text-slate-900">
-          ← Темы
+          ← {t({ ru: 'Темы', pl: 'Tematy' })}
         </button>
         <h2 className="text-xl font-semibold">{title}</h2>
       </div>

@@ -13,6 +13,7 @@ import { Pronouns } from '../modes/Pronouns';
 import { TypeForm } from '../modes/TypeForm';
 import { Feedback } from './Feedback';
 import { TypedFeedback } from './TypedFeedback';
+import { t } from '../../../core/i18n';
 
 const noop = () => {};
 
@@ -142,7 +143,9 @@ export function Session({
         <div className="space-y-8">
           <PastViewBar
             nav={past}
-            label={`Просмотр${phaseSize ? ` · фаза ${viewIdx >= phaseSize ? 2 : 1}` : ''} · вопрос ${numIn(viewIdx)}`}
+            label={`${t({ ru: 'Просмотр', pl: 'Podgląd' })}${
+              phaseSize ? ` · ${t({ ru: 'фаза', pl: 'faza' })} ${viewIdx >= phaseSize ? 2 : 1}` : ''
+            } · ${t({ ru: 'вопрос', pl: 'pytanie' })} ${numIn(viewIdx)}`}
           />
 
           <ExerciseView key={`past-${viewIdx}`} ex={pastEx} attempt={pastAttempt} onAnswer={noop} />
@@ -159,19 +162,23 @@ export function Session({
     const ok = p1.filter((a) => a.correct).length;
     return (
       <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-center">
-        <div className="text-sm font-medium text-brand-700">Фаза 1 из 2 пройдена</div>
+        <div className="text-sm font-medium text-brand-700">{t({ ru: 'Фаза 1 из 2 пройдена', pl: 'Faza 1 z 2 ukończona' })}</div>
         <div className="text-4xl font-bold tabular-nums">
           {ok} / {p1.length}
         </div>
         <p className="mx-auto max-w-md text-slate-600">
-          Теперь те же предложения в другом порядке — но вариантов уже не будет: <b>впиши форму сам</b>.
+          {t({
+            ru: 'Теперь те же предложения в другом порядке — но вариантов уже не будет:',
+            pl: 'Teraz te same zdania w innej kolejności — ale bez wariantów do wyboru:',
+          })}{' '}
+          <b>{t({ ru: 'впиши форму сам', pl: 'wpisz formę sam' })}</b>.
         </p>
         <div className="flex flex-col items-center gap-3">
           <button
             onClick={() => setPhase2Started(true)}
             className="rounded-xl bg-brand-600 px-6 py-3 text-lg font-semibold text-white hover:bg-brand-700"
           >
-            Начать фазу 2 <span className="ml-1 text-sm opacity-70">Enter</span>
+            {t({ ru: 'Начать фазу 2', pl: 'Zacznij fazę 2' })} <span className="ml-1 text-sm opacity-70">Enter</span>
           </button>
           <span className="text-sm text-slate-500">{backButton}</span>
         </div>
@@ -186,16 +193,18 @@ export function Session({
           <span>
             {phaseSize && (
               <span className="mr-2 rounded-full bg-brand-50 px-2 py-0.5 font-medium text-brand-700">
-                Фаза {inPhase2 ? '2 · ввод' : '1 · выбор'}
+                {inPhase2 ? t({ ru: 'Фаза 2 · ввод', pl: 'Faza 2 · wpisywanie' }) : t({ ru: 'Фаза 1 · выбор', pl: 'Faza 1 · wybór' })}
               </span>
             )}
-            Вопрос {qNum} из {qTotal}
+            {t({ ru: `Вопрос ${qNum} из ${qTotal}`, pl: `Pytanie ${qNum} z ${qTotal}` })}
           </span>
           <span className="flex items-center gap-3 sm:gap-4">
             {backButton}
-            <span>Верно: {correctSoFar}</span>
+            <span>
+              {t({ ru: 'Верно', pl: 'Dobrze' })}: {correctSoFar}
+            </span>
             <button onClick={onQuit} className="hover:text-slate-900">
-              Завершить
+              {t({ ru: 'Завершить', pl: 'Zakończ' })}
             </button>
           </span>
         </div>
@@ -216,7 +225,7 @@ export function Session({
           onClick={next}
           className={`text-white ${attemptOk(current) ? 'bg-brand-600 active:bg-brand-700' : 'bg-slate-900 active:bg-slate-700'}`}
         >
-          Дальше →
+          {t({ ru: 'Дальше →', pl: 'Dalej →' })}
         </PinnedButton>
       )}
     </div>

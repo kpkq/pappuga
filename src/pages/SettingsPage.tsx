@@ -5,15 +5,19 @@ import { CasesPrefsForm } from '../modules/cases/ui/PrefsForm';
 import { ChunkPrefsForm } from '../modules/chunks/ui/PrefsForm';
 import { AUTO_ADVANCE_CHOICES, applyFontSize, FONT_SIZES, uiPrefs } from '../ui/prefs';
 import { Choice, PrefRow, PrefsSection, Toggle, usePrefs } from '../ui/prefsControls';
+import { getLang, t, tp } from '../core/i18n';
 
 /** Настройки (SPEC §10, этап 13): разделы модулей, интерфейс, резервная копия. */
 export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Настройки</h1>
+        <h1 className="text-2xl font-bold">{t({ ru: 'Настройки', pl: 'Ustawienia' })}</h1>
         <p className="text-sm text-slate-500">
-          Сохраняются сразу и только в этом браузере. Действуют со следующего подхода.
+          {t({
+            ru: 'Сохраняются сразу и только в этом браузере. Действуют со следующего подхода.',
+            pl: 'Zapisują się od razu i tylko w tej przeglądarce. Działają od następnej serii.',
+          })}
         </p>
       </div>
       <CasesPrefsForm />
@@ -28,23 +32,42 @@ function UiPrefsForm() {
   const { value, set, reset } = usePrefs(uiPrefs);
   return (
     <PrefsSection
-      title="🖥️ Интерфейс"
+      title={t({ ru: '🖥️ Интерфейс', pl: '🖥️ Interfejs' })}
       onReset={() => {
         reset();
         applyFontSize('normal');
       }}
     >
-      <PrefRow label="Автопереход" hint="После верного ответа — сразу к следующему заданию">
+      <PrefRow
+        label={t({ ru: 'Автопереход', pl: 'Automatyczne przejście' })}
+        hint={t({
+          ru: 'После верного ответа — сразу к следующему заданию',
+          pl: 'Po poprawnej odpowiedzi — od razu do następnego zadania',
+        })}
+      >
         <Choice
           value={value.autoAdvance}
-          options={AUTO_ADVANCE_CHOICES.map((n) => ({ id: n, title: n ? `через ${n} с` : 'Выкл' }))}
+          options={AUTO_ADVANCE_CHOICES.map((n) => ({
+            id: n,
+            title: n ? t({ ru: `через ${n} с`, pl: `po ${n} s` }) : t({ ru: 'Выкл', pl: 'Wył.' }),
+          }))}
           onChange={(autoAdvance) => set({ autoAdvance })}
         />
       </PrefRow>
-      <PrefRow label="Кнопки ą ć ę ł…" hint="Польские буквы под полем ввода — если их нет на клавиатуре">
-        <Toggle label="Кнопки польских букв" value={value.polishKeys} onChange={(polishKeys) => set({ polishKeys })} />
+      <PrefRow
+        label={t({ ru: 'Кнопки ą ć ę ł…', pl: 'Przyciski ą ć ę ł…' })}
+        hint={t({
+          ru: 'Польские буквы под полем ввода — если их нет на клавиатуре',
+          pl: 'Polskie litery pod polem wpisywania — jeśli nie masz ich na klawiaturze',
+        })}
+      >
+        <Toggle
+          label={t({ ru: 'Кнопки польских букв', pl: 'Przyciski polskich liter' })}
+          value={value.polishKeys}
+          onChange={(polishKeys) => set({ polishKeys })}
+        />
       </PrefRow>
-      <PrefRow label="Размер текста">
+      <PrefRow label={t({ ru: 'Размер текста', pl: 'Rozmiar tekstu' })}>
         <Choice
           value={value.fontSize}
           options={FONT_SIZES}
@@ -89,9 +112,19 @@ function BackupSection() {
       a.download = backupFileName();
       a.click();
       URL.revokeObjectURL(url);
-      setStatus({ kind: 'ok', text: `Копия сохранена: ${backup.attempts.length} ответов.` });
+      const n = backup.attempts.length;
+      setStatus({
+        kind: 'ok',
+        text: `${t({ ru: 'Копия сохранена', pl: 'Kopia zapisana' })}: ${n} ${tp(n, {
+          ru: ['ответ', 'ответа', 'ответов'],
+          pl: ['odpowiedź', 'odpowiedzi', 'odpowiedzi'],
+        })}.`,
+      });
     } catch {
-      setStatus({ kind: 'error', text: 'Не удалось прочитать статистику для копии.' });
+      setStatus({
+        kind: 'error',
+        text: t({ ru: 'Не удалось прочитать статистику для копии.', pl: 'Nie udało się odczytać statystyk do kopii.' }),
+      });
     }
   };
 
@@ -127,26 +160,43 @@ function BackupSection() {
       window.location.reload();
     } catch {
       setBusy(false);
-      setStatus({ kind: 'error', text: 'Не удалось записать копию. Данные могли загрузиться частично — попробуй ещё раз.' });
+      setStatus({
+        kind: 'error',
+        text: t({
+          ru: 'Не удалось записать копию. Данные могли загрузиться частично — попробуй ещё раз.',
+          pl: 'Nie udało się zapisać kopii. Dane mogły wczytać się częściowo — spróbuj jeszcze raz.',
+        }),
+      });
     }
   };
 
-  const date = pending?.exportedAt ? new Date(pending.exportedAt).toLocaleString('ru-RU') : 'неизвестно';
+  const date = pending?.exportedAt
+    ? new Date(pending.exportedAt).toLocaleString(getLang() === 'pl' ? 'pl-PL' : 'ru-RU')
+    : t({ ru: 'неизвестно', pl: 'nieznana' });
 
   return (
-    <PrefsSection title="💾 Резервная копия">
+    <PrefsSection title={t({ ru: '💾 Резервная копия', pl: '💾 Kopia zapasowa' })}>
       <PrefRow
-        label="Скачать копию"
-        hint="Все ответы, настройки и «Уже знаю» — одним файлом. Чтобы не потерять статистику или перенести на другое устройство"
+        label={t({ ru: 'Скачать копию', pl: 'Pobierz kopię' })}
+        hint={t({
+          ru: 'Все ответы, настройки и «Уже знаю» — одним файлом. Чтобы не потерять статистику или перенести на другое устройство',
+          pl: 'Wszystkie odpowiedzi, ustawienia i „Już znam” w jednym pliku. Żeby nie stracić statystyk albo przenieść je na inne urządzenie',
+        })}
       >
         <button
           onClick={download}
           className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
         >
-          Скачать копию
+          {t({ ru: 'Скачать копию', pl: 'Pobierz kopię' })}
         </button>
       </PrefRow>
-      <PrefRow label="Загрузить копию" hint="Файл pappuga-….json, скачанный здесь или на другом устройстве">
+      <PrefRow
+        label={t({ ru: 'Загрузить копию', pl: 'Wczytaj kopię' })}
+        hint={t({
+          ru: 'Файл pappuga-….json, скачанный здесь или на другом устройстве',
+          pl: 'Plik pappuga-….json pobrany tutaj albo na innym urządzeniu',
+        })}
+      >
         <div className="w-full space-y-3">
           <input
             ref={fileRef}
@@ -158,16 +208,20 @@ function BackupSection() {
           {pending && (
             <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm">
               <p>
-                В копии: <b>{pending.attempts.length}</b> ответов, сделана {date}.
+                {t({ ru: 'В копии', pl: 'W kopii' })}: <b>{pending.attempts.length}</b>{' '}
+                {t({ ru: 'ответов, сделана', pl: 'odpowiedzi, utworzona' })} {date}.
               </p>
               <div className="flex flex-wrap gap-2">
                 <button
                   disabled={busy}
                   onClick={() => apply('merge')}
                   className="rounded-lg bg-brand-600 px-4 py-2 font-medium text-white hover:bg-brand-700 disabled:bg-slate-300"
-                  title="Ответы из копии добавятся к здешним; здешние настройки останутся"
+                  title={t({
+                    ru: 'Ответы из копии добавятся к здешним; здешние настройки останутся',
+                    pl: 'Odpowiedzi z kopii dołączą do tutejszych; tutejsze ustawienia zostaną',
+                  })}
                 >
-                  Объединить
+                  {t({ ru: 'Объединить', pl: 'Połącz' })}
                 </button>
                 {!confirmReplace ? (
                   <button
@@ -175,7 +229,7 @@ function BackupSection() {
                     onClick={() => setConfirmReplace(true)}
                     className="rounded-lg border border-slate-300 bg-white px-4 py-2 hover:border-slate-500"
                   >
-                    Заменить всё…
+                    {t({ ru: 'Заменить всё…', pl: 'Zastąp wszystko…' })}
                   </button>
                 ) : (
                   <button
@@ -183,7 +237,7 @@ function BackupSection() {
                     onClick={() => apply('replace')}
                     className="rounded-lg bg-rose-600 px-4 py-2 font-medium text-white hover:bg-rose-700 disabled:bg-slate-300"
                   >
-                    Да, стереть здешнее и заменить
+                    {t({ ru: 'Да, стереть здешнее и заменить', pl: 'Tak, usuń tutejsze i zastąp' })}
                   </button>
                 )}
                 <button
@@ -194,12 +248,14 @@ function BackupSection() {
                   }}
                   className="px-2 text-slate-500 hover:text-slate-900"
                 >
-                  Отмена
+                  {t({ ru: 'Отмена', pl: 'Anuluj' })}
                 </button>
               </div>
               <p className="text-xs text-slate-500">
-                «Объединить» — ответы из копии добавятся к здешним, здешние настройки останутся. «Заменить» —
-                здешняя статистика и настройки будут стёрты и заменены копией.
+                {t({
+                  ru: '«Объединить» — ответы из копии добавятся к здешним, здешние настройки останутся. «Заменить» — здешняя статистика и настройки будут стёрты и заменены копией.',
+                  pl: '„Połącz” — odpowiedzi z kopii dołączą do tutejszych, tutejsze ustawienia zostaną. „Zastąp” — tutejsze statystyki i ustawienia zostaną usunięte i zastąpione kopią.',
+                })}
               </p>
             </div>
           )}

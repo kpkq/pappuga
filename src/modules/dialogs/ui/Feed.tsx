@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Attempt } from '../../../core/types';
 import { isTypoAccepted, trapOf, userRole } from '../play';
 import type { Dialog } from '../types';
+import { t } from '../../../core/i18n';
 
 /** Почему ответ неверен — `why` ловушки, с которой совпал выбор или ввод. */
 export const whyOf = (d: Dialog, a: Attempt) => (a.slot === undefined ? undefined : trapOf(d, a.slot, a.given)?.why);
@@ -97,14 +98,14 @@ function Bubble({
                 <div className={typo ? 'text-slate-600 line-through decoration-beak-500' : 'text-rose-700 line-through decoration-rose-400'}>
                   {answer.given}
                 </div>
-                {typo && <div className="text-sm text-slate-600">опечатка засчитана</div>}
+                {typo && <div className="text-sm text-slate-600">{t({ ru: 'опечатка засчитана', pl: 'literówka zaliczona' })}</div>}
                 {!typo && why && <div className="text-sm text-slate-600">{why}</div>}
               </div>
             )}
             <div className="flex items-start gap-2">
               <span className={wrong ? 'font-medium text-emerald-800' : ''}>{text}</span>
               {answer?.correct && (
-                <span className="text-emerald-600" aria-label="верно">
+                <span className="text-emerald-600" aria-label={t({ ru: 'верно', pl: 'dobrze' })}>
                   ✓
                 </span>
               )}
@@ -112,7 +113,7 @@ function Bubble({
                 <button
                   onClick={() => setRu1(true)}
                   className="ml-auto shrink-0 rounded px-1 text-xs font-medium text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-                  title="Показать перевод"
+                  title={t({ ru: 'Показать перевод', pl: 'Pokaż tłumaczenie' })}
                 >
                   RU
                 </button>

@@ -13,6 +13,7 @@ import { useKnownMarks } from '../modules/chunks/knownMarks';
 import { TopicGrid } from '../modules/chunks/ui/TopicGrid';
 import type { ChunkPreset } from '../modules/chunks/ui/ChunksTrain';
 import { ParrotIcon, Wordmark } from '../ui/Brand';
+import { t } from '../core/i18n';
 
 const MODE_EMOJI: Record<string, string> = {
   'choose-form': '🔘',
@@ -47,8 +48,8 @@ export default function HomePage() {
   return (
     <div className="space-y-8">
       {[
-        { s: active, to: '/train/cases', title: 'Падежи' },
-        { s: activeChunks, to: '/train/chunks', title: 'Чанки' },
+        { s: active, to: '/train/cases', title: t({ ru: 'Падежи', pl: 'Przypadki' }) },
+        { s: activeChunks, to: '/train/chunks', title: t({ ru: 'Чанки', pl: 'Zwroty' }) },
       ].map(
         ({ s, to, title }) =>
           s && (
@@ -58,12 +59,19 @@ export default function HomePage() {
               className="flex items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 hover:border-brand-500"
             >
               <span>
-                <span className="block font-medium">Незаконченный подход · {title}</span>
+                <span className="block font-medium">
+                  {t({ ru: 'Незаконченный подход', pl: 'Niedokończona seria' })} · {title}
+                </span>
                 <span className="text-sm text-slate-600">
-                  Отвечено {s.attempts.length} из {s.exercises.length}
+                  {t({
+                    ru: `Отвечено ${s.attempts.length} из ${s.exercises.length}`,
+                    pl: `Odpowiedzi: ${s.attempts.length} z ${s.exercises.length}`,
+                  })}
                 </span>
               </span>
-              <span className="rounded-lg bg-brand-600 px-4 py-2 font-medium text-white">Продолжить →</span>
+              <span className="rounded-lg bg-brand-600 px-4 py-2 font-medium text-white">
+                {t({ ru: 'Продолжить →', pl: 'Kontynuuj →' })}
+              </span>
             </Link>
           ),
       )}
@@ -87,20 +95,23 @@ export default function HomePage() {
             </h1>
             <p className="text-xl font-semibold">Powtarzaj jak papuga — rozumiej jak Polak.</p>
             <p className="max-w-xl text-brand-100">
-              Тренажёр польского: падежи с разбором ошибок по правилам и чанки — готовые фразы по темам.
+              {t({
+                ru: 'Тренажёр польского: падежи с разбором ошибок по правилам и чанки — готовые фразы по темам.',
+                pl: 'Trener polskiego: przypadki z omówieniem błędów według reguł i gotowe zwroty według tematów.',
+              })}
             </p>
             <Link
               to="/train/cases"
               className="inline-block rounded-lg bg-white px-5 py-3 font-semibold text-brand-700 shadow hover:bg-brand-50"
             >
-              Начать тренировку →
+              {t({ ru: 'Начать тренировку →', pl: 'Zacznij trening →' })}
             </Link>
           </div>
         </div>
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-semibold">Модули</h2>
+        <h2 className="font-semibold">{t({ ru: 'Модули', pl: 'Moduły' })}</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {MODULES.map((m) => (
             <Link
@@ -115,7 +126,9 @@ export default function HomePage() {
                 <span className="flex items-center gap-2 font-medium group-hover:text-brand-700">
                   {m.title}
                   {!m.ready && (
-                    <span className="rounded bg-slate-100 px-1.5 text-xs font-normal text-slate-500">в разработке</span>
+                    <span className="rounded bg-slate-100 px-1.5 text-xs font-normal text-slate-500">
+                      {t({ ru: 'в разработке', pl: 'w przygotowaniu' })}
+                    </span>
                   )}
                 </span>
                 <span className="block text-sm text-slate-500">{m.hint}</span>
@@ -126,18 +139,21 @@ export default function HomePage() {
       </section>
 
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Fact value={sentences.length} label="предложений" />
-        <Fact value={rules.length} label="правил" />
-        <Fact value={lexemes.length} label="слов с таблицами" />
-        <Fact value={exceptions} label="заданий с исключениями" />
+        <Fact value={sentences.length} label={t({ ru: 'предложений', pl: 'zdań' })} />
+        <Fact value={rules.length} label={t({ ru: 'правил', pl: 'reguł' })} />
+        <Fact value={lexemes.length} label={t({ ru: 'слов с таблицами', pl: 'słów z tabelami odmiany' })} />
+        <Fact value={exceptions} label={t({ ru: 'заданий с исключениями', pl: 'zadań z wyjątkami' })} />
       </section>
 
       <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-semibold">Падежи — твой прогресс</h2>
+            <h2 className="font-semibold">{t({ ru: 'Падежи — твой прогресс', pl: 'Przypadki — twoje postępy' })}</h2>
             <p className="text-sm text-slate-500">
-              Выучено = верно в 3 разных дня подряд. Решённое возвращается на повторение через 1, 3, 7 дней.
+              {t({
+                ru: 'Выучено = верно в 3 разных дня подряд. Решённое возвращается на повторение через 1, 3, 7 дней.',
+                pl: 'Opanowane = poprawnie w 3 różne dni z rzędu. Rozwiązane wraca do powtórki po 1, 3 i 7 dniach.',
+              })}
             </p>
           </div>
           <Link
@@ -145,31 +161,36 @@ export default function HomePage() {
             state={{ preset: { pool: 'smart' } }}
             className="rounded-lg bg-brand-600 px-4 py-2 font-medium text-white hover:bg-brand-700"
           >
-            Умная тренировка
+            {t({ ru: 'Умная тренировка', pl: 'Inteligentny trening' })}
             {dueTotal > 0 && <span className="ml-2 rounded-full bg-beak-400 px-2 text-sm text-slate-900">{dueTotal}</span>}
           </Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <div className="text-sm font-medium">Выбор из вариантов</div>
+            <div className="text-sm font-medium">{t({ ru: 'Выбор из вариантов', pl: 'Wybór z odpowiedzi' })}</div>
             <ProgressBar counts={recognition} />
           </div>
           <div className="space-y-1.5">
-            <div className="text-sm font-medium">Ввод с клавиатуры (предложения)</div>
+            <div className="text-sm font-medium">
+              {t({ ru: 'Ввод с клавиатуры (предложения)', pl: 'Wpisywanie z klawiatury (zdania)' })}
+            </div>
             <ProgressBar counts={production} />
           </div>
         </div>
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-semibold">Режимы падежей</h2>
+        <h2 className="font-semibold">{t({ ru: 'Режимы падежей', pl: 'Tryby: przypadki' })}</h2>
         <div className="grid gap-3 sm:grid-cols-3">
           {[
             ...CASES_MODES.map((m) => ({ ...m, preset: { modes: [m.id], twoPhase: false } })),
             {
               id: 'two-phase',
-              title: 'Две фазы',
-              hint: 'Сначала выбери форму, потом впиши сам — те же предложения',
+              title: t({ ru: 'Две фазы', pl: 'Dwie fazy' }),
+              hint: t({
+                ru: 'Сначала выбери форму, потом впиши сам — те же предложения',
+                pl: 'Najpierw wybierz formę, potem wpisz ją sam — te same zdania',
+              }),
               preset: { twoPhase: true },
             },
           ].map((m) => (
@@ -189,9 +210,9 @@ export default function HomePage() {
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 className="font-semibold">Чанки — темы</h2>
+          <h2 className="font-semibold">{t({ ru: 'Чанки — темы', pl: 'Zwroty — tematy' })}</h2>
           <Link to="/train/chunks" className="text-sm text-brand-700 hover:underline">
-            Настроить подход →
+            {t({ ru: 'Настроить подход →', pl: 'Ustaw serię →' })}
           </Link>
         </div>
         <TopicGrid
@@ -205,9 +226,9 @@ export default function HomePage() {
 
       {attemptCount !== null && attemptCount > 0 && (
         <p className="text-sm text-slate-500">
-          Всего ответов: {attemptCount} ·{' '}
+          {t({ ru: 'Всего ответов', pl: 'Wszystkich odpowiedzi' })}: {attemptCount} ·{' '}
           <Link to="/stats" className="text-brand-700 hover:underline">
-            посмотреть статистику
+            {t({ ru: 'посмотреть статистику', pl: 'zobacz statystyki' })}
           </Link>
         </p>
       )}

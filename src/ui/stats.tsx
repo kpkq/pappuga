@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Bucket } from '../core/stats/aggregate';
+import { t } from '../core/i18n';
 
 export const pct = (x: number) => `${Math.round(x * 100)}%`;
 
@@ -37,7 +38,8 @@ export function AccuracyBars({ rows }: { rows: BarRow[] }) {
     <div className="space-y-1.5">
       {rows.map((r) => {
         const b = r.bucket;
-        const tip = b ? `${r.label}: ${pct(b.accuracy)} (${b.correct} из ${b.total})` : `${r.label}: нет ответов`;
+        const tip = b ? `${r.label}: ${pct(b.accuracy)} (${b.correct} ${t({ ru: 'из', pl: 'z' })} ${b.total})`
+          : `${r.label}: ${t({ ru: 'нет ответов', pl: 'brak odpowiedzi' })}`;
         return (
           <div key={r.key} title={tip} className="group grid grid-cols-[9rem_1fr_6rem] items-center gap-3 text-sm">
             <span className="truncate text-slate-700">{r.label}</span>

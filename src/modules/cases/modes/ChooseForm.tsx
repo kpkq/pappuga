@@ -3,6 +3,7 @@ import type { Attempt } from '../../../core/types';
 import type { AttemptDraft } from '../../../core/session/useSession';
 import { gradeChooseForm, gradeChooseFormPair, pairOrder, type ChooseFormExercise, type PairOption } from '../exercises';
 import { Blank, NumberHint, SentenceView } from '../ui/SentenceView';
+import { t } from '../../../core/i18n';
 
 export function ChooseForm({
   ex,
@@ -44,7 +45,7 @@ export function ChooseForm({
     <div className="space-y-6">
       <SentenceView sentence={ex.sentence} slotIdx={ex.slotIdx} active={active} highlightTrigger={answered} />
       <p className="text-sm text-slate-500">
-        Вставь нужную форму слова <b>{ex.slot.lemma}</b>
+        {t({ ru: 'Вставь нужную форму слова', pl: 'Wstaw właściwą formę słowa' })} <b>{ex.slot.lemma}</b>
         <NumberHint number={ex.slot.number} />
       </p>
       <div className="grid grid-cols-2 gap-3">
@@ -114,7 +115,7 @@ function ChoosePair({
         highlightTrigger={answered}
       />
       <p className="text-sm text-slate-500">
-        Выбери словосочетание: <b>{pairOrder(ex).map((w) => (w === 'adj' ? pair.slot.lemma : ex.slot.lemma)).join(' + ')}</b>
+        {t({ ru: 'Выбери словосочетание', pl: 'Wybierz związek wyrazowy' })}: <b>{pairOrder(ex).map((w) => (w === 'adj' ? pair.slot.lemma : ex.slot.lemma)).join(' + ')}</b>
         <NumberHint number={ex.slot.number} />
       </p>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

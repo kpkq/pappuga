@@ -5,6 +5,7 @@ import { adjectives, lexemes } from '../data';
 import { gradeTypeForm, pairOrder, type TypeFormExercise } from '../exercises';
 import type { Slot } from '../types';
 import { NumberHint, SentenceView } from '../ui/SentenceView';
+import { t } from '../../../core/i18n';
 
 /** Пропуск с леммой до ответа, после — ответ (и зачёркнутый неверный ввод). */
 function Gap({ slot, attempt }: { slot: Slot; attempt: Attempt | undefined | null }) {
@@ -47,19 +48,19 @@ export function TypeForm({
       />
       {pair ? (
         <p className="text-sm text-slate-500">
-          Впиши оба слова через пробел, по порядку: <b>{lemmas.join(' + ')}</b>
+          {t({ ru: 'Впиши оба слова через пробел, по порядку', pl: 'Wpisz oba słowa ze spacją, po kolei' })}: <b>{lemmas.join(' + ')}</b>
           <NumberHint number={ex.slot.number} />
         </p>
       ) : (
         <p className="text-sm text-slate-500">
-          Напиши нужную форму слова <b>{ex.slot.lemma}</b>
+          {t({ ru: 'Напиши нужную форму слова', pl: 'Napisz właściwą formę słowa' })} <b>{ex.slot.lemma}</b>
           <NumberHint number={ex.slot.number} />
         </p>
       )}
       <TypeAnswer
         disabled={attempt !== null}
         state={attempt ? (ok ? 'correct' : 'wrong') : undefined}
-        placeholder={pair ? 'Введи оба слова…' : undefined}
+        placeholder={pair ? t({ ru: 'Введи оба слова…', pl: 'Wpisz oba słowa…' }) : undefined}
         onSubmit={(v) => onAnswer(gradeTypeForm(ex, v, { lexemes, adjectives }))}
       />
     </div>

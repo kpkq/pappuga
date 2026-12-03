@@ -4,6 +4,7 @@ import { TypeAnswer } from '../../../ui/TypeAnswer';
 import { gradeDecline } from '../decline';
 import type { DeclineExercise } from '../exercises';
 import { ADJ_COLUMN_LABELS, CASE_LABELS, GENDER_LABELS, NUMBER_LABELS } from '../labels';
+import { t } from '../../../core/i18n';
 
 export function Decline({
   ex,
@@ -32,8 +33,14 @@ export function Decline({
           </p>
           <p className="text-sm text-slate-500">
             {ex.phrase
-              ? 'Впиши оба слова через пробел: прилагательное и существительное.'
-              : 'Впиши только прилагательное — существительное показывает род.'}
+              ? t({
+                  ru: 'Впиши оба слова через пробел: прилагательное и существительное.',
+                  pl: 'Wpisz oba słowa ze spacją: przymiotnik i rzeczownik.',
+                })
+              : t({
+                  ru: 'Впиши только прилагательное — существительное показывает род.',
+                  pl: 'Wpisz tylko przymiotnik — rzeczownik pokazuje rodzaj.',
+                })}
           </p>
         </div>
       ) : (
@@ -53,7 +60,7 @@ export function Decline({
       <TypeAnswer
         disabled={attempt !== null}
         state={attempt ? (attempt.correct && (attempt.parts ?? []).every((p) => p.correct) ? 'correct' : 'wrong') : undefined}
-        placeholder={ex.phrase ? 'Введи оба слова…' : undefined}
+        placeholder={ex.phrase ? t({ ru: 'Введи оба слова…', pl: 'Wpisz oba słowa…' }) : undefined}
         onSubmit={(v) => onAnswer(gradeDecline(ex, v))}
       />
     </div>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { topicsById } from '../data';
 import type { Chunk } from '../types';
 import { ChunkDetails } from './ChunkCard';
+import { t } from '../../../core/i18n';
 
 /**
  * Знакомство с чанком: карточка-переворот. Попытку не пишет.
@@ -11,8 +12,8 @@ export function Intro({
   chunk,
   onDone,
   onKnown,
-  badge = 'Новая фраза',
-  doneLabel = 'Понятно',
+  badge = t({ ru: 'Новая фраза', pl: 'Nowy zwrot' }),
+  doneLabel = t({ ru: 'Понятно', pl: 'Jasne' }),
 }: {
   chunk: Chunk;
   onDone: () => void;
@@ -48,7 +49,7 @@ export function Intro({
           <span className="text-3xl font-semibold" lang="pl">
             {chunk.pl}
           </span>
-          <span className="text-sm text-slate-400">Нажми, чтобы перевернуть · Enter</span>
+          <span className="text-sm text-slate-400">{t({ ru: 'Нажми, чтобы перевернуть', pl: 'Kliknij, aby odwrócić' })} · Enter</span>
         </button>
       ) : (
         <div className="space-y-4 rounded-2xl border-2 border-brand-200 bg-white p-6">
@@ -71,9 +72,12 @@ function KnownButton({ onClick }: { onClick: () => void }) {
     <button
       onClick={onClick}
       className="text-sm text-slate-500 underline-offset-2 hover:text-slate-900 hover:underline"
-      title="Фраза больше не будет попадаться в тренировках. Вернуть можно в настройке подхода."
+      title={t({
+              ru: 'Фраза больше не будет попадаться в тренировках. Вернуть можно в настройке подхода.',
+              pl: 'Zwrot nie będzie się już pojawiał w treningach. Przywrócić go można w ustawieniach serii.',
+            })}
     >
-      Уже знаю — не показывать
+      {t({ ru: 'Уже знаю — не показывать', pl: 'Już znam — nie pokazuj' })}
     </button>
   );
 }
