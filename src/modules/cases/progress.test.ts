@@ -13,6 +13,7 @@ import {
   type FindErrorExercise,
   type SentenceExercise,
 } from './exercises';
+import { normalize, stripDiacritics } from './answer';
 import { attemptKey, itemKey, skillOfMode } from './progress';
 import { bankForTest } from './testData';
 
@@ -191,7 +192,11 @@ describe('«Найди ошибку»', () => {
       correct: true,
       givenCategory: ex.slot.case,
     });
-    const other = ex.slot.distractors.find((d) => d.form !== ex.wrong.form && !d.gender)!; // не ошибка согласования
+    // Не ошибка согласования и не «только диакритика» (sąsiadka вместо sąsiadką — это diacriticOnly, без падежа)
+    const bare = (w: string) => stripDiacritics(normalize(w));
+    const other = ex.slot.distractors.find(
+      (d) => d.form !== ex.wrong.form && !d.gender && bare(d.form) !== bare(ex.slot.answer),
+    )!;
     const d = gradeFindError(ex, { found: true, clicked: ex.wrong.form, typed: other.form });
     expect(d).toMatchObject({ correct: false, givenCategory: other.case });
     expect(d.tags).toContain('error-found');
