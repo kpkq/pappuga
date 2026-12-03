@@ -16,8 +16,7 @@
       { "text": "czym zajmujesz", "kind": "other" }
     ],
     "pattern": "zajmować się czymś",
-    "rules": ["verb_instr"],
-    "verified": false
+    "rules": ["verb_instr"]
   },
   {
     "id": "work-011",
@@ -37,8 +36,7 @@
       { "text": "składać wypowiedzenie", "kind": "aspect" }
     ],
     "l1Trap": "«Подать» заявление → złożyć, а не podać.",
-    "note": "Так же: złożyć wniosek, złożyć podanie, złożyć reklamację.",
-    "verified": false
+    "note": "Так же: złożyć wniosek, złożyć podanie, złożyć reklamację."
   },
   {
     "id": "career-001",
@@ -61,8 +59,7 @@
     ],
     "pattern": "szukać czegoś",
     "rules": ["verb_gen"],
-    "l1Trap": "По-русски «ищу работу» — В. п., а szukać требует Dopełniacz: szukam pracy.",
-    "verified": false
+    "l1Trap": "По-русски «ищу работу» — В. п., а szukać требует Dopełniacz: szukam pracy."
   },
   {
     "id": "career-002",
@@ -85,8 +82,7 @@
       { "text": "wysłać CV w firmę", "kind": "prep" }
     ],
     "l1Trap": "«Резюме» по-польски — CV (не склоняется); «в фирму» — do firmy.",
-    "note": "Читается «си-ви» или «це-фау».",
-    "verified": false
+    "note": "Читается «си-ви» или «це-фау»."
   },
   {
     "id": "career-003",
@@ -106,8 +102,7 @@
       { "text": "iść na rozmowie kwalifikacyjnej", "kind": "case" }
     ],
     "rules": ["motion_acc"],
-    "l1Trap": "«Собеседование» → rozmowa kwalifikacyjna (wywiad — интервью журналисту); куда? na + Biernik, где? na + Miejscownik: byłem na rozmowie.",
-    "verified": false
+    "l1Trap": "«Собеседование» → rozmowa kwalifikacyjna (wywiad — интервью журналисту); куда? na + Biernik, где? na + Miejscownik: byłem na rozmowie."
   },
   {
     "id": "career-004",
@@ -129,8 +124,7 @@
       { "text": "podpisać kontrakt pracy", "kind": "word" }
     ],
     "rules": ["prep_o_acc"],
-    "l1Trap": "«Трудовой договор» → umowa o pracę (o + Biernik).",
-    "verified": false
+    "l1Trap": "«Трудовой договор» → umowa o pracę (o + Biernik)."
   },
   {
     "id": "career-005",
@@ -150,8 +144,7 @@
       { "text": "być na okresie próbowym", "kind": "word" }
     ],
     "rules": ["location_loc"],
-    "l1Trap": "«Испытательный срок» → okres próbny (не termin); где? — na okresie próbnym (Miejscownik).",
-    "verified": false
+    "l1Trap": "«Испытательный срок» → okres próbny (не termin); где? — na okresie próbnym (Miejscownik)."
   },
   {
     "id": "career-006",
@@ -172,8 +165,7 @@
       { "text": "pracować w pół etatu", "kind": "prep" },
       { "text": "pracować na pół etatem", "kind": "case" }
     ],
-    "l1Trap": "«Ставка» → etat: na pół etatu, na cały etat.",
-    "verified": false
+    "l1Trap": "«Ставка» → etat: na pół etatu, na cały etat."
   },
   {
     "id": "career-007",
@@ -197,8 +189,7 @@
       { "text": "dostać przybawkę", "kind": "word" }
     ],
     "rules": ["direct_object_acc", "neg_genitive"],
-    "l1Trap": "«Прибавка» → podwyżka; после отрицания — Dopełniacz: nie dostanę podwyżki.",
-    "verified": false
+    "l1Trap": "«Прибавка» → podwyżka; после отрицания — Dopełniacz: nie dostanę podwyżki."
   },
   {
     "id": "career-008",
@@ -222,8 +213,7 @@
     ],
     "pattern": "zwolnić kogoś z pracy",
     "l1Trap": "«Уволить» → zwolnić (uwolnić — «освободить»); безличное «меня уволили» → zwolnili mnie.",
-    "note": "Zwolnić — ещё и «притормозить»; zwolnienie lekarskie — больничный.",
-    "verified": false
+    "note": "Zwolnić — ещё и «притормозить»; zwolnienie lekarskie — больничный."
   },
   {
     "id": "career-009",
@@ -244,8 +234,7 @@
       { "text": "pracować zdalny", "kind": "word" },
       { "text": "pracować odlegle", "kind": "word" }
     ],
-    "l1Trap": "«Удалённо» → zdalnie (от zdalny — дистанционный).",
-    "verified": false
+    "l1Trap": "«Удалённо» → zdalnie (от zdalny — дистанционный)."
   },
   {
     "id": "career-010",
@@ -265,8 +254,7 @@
     ],
     "pattern": "rzucić coś",
     "rules": ["direct_object_acc"],
-    "l1Trap": "«Бросить» что-то → rzucić + Biernik: rzucić pracę, rzucić palenie.",
-    "verified": false
+    "l1Trap": "«Бросить» что-то → rzucić + Biernik: rzucić pracę, rzucić palenie."
   },
   {
     "id": "career-011",
@@ -289,7 +277,6 @@
       { "text": "mam doświadczenie na sprzedaży", "kind": "prep" }
     ],
     "pattern": "mieć doświadczenie w czymś",
-    "l1Trap": "«Опыт» → doświadczenie; в чём — w + Miejscownik: w sprzedaży; «нет опыта» — nie mam doświadczenia (Dopełniacz).",
-    "verified": false
+    "l1Trap": "«Опыт» → doświadczenie; в чём — w + Miejscownik: w sprzedaży; «нет опыта» — nie mam doświadczenia (Dopełniacz)."
   }
 ]

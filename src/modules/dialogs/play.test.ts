@@ -105,21 +105,32 @@ describe('gradeTyped', () => {
     expect(a.tags).toContain(`trap:${trap.kind}`);
     expect(a.tags.some((t) => t.startsWith('error-kind:'))).toBe(false);
   });
-  it('one-char typo can be accepted, stays incorrect, not a mistake', () => {
-    const typo = right.replace('ć', 'c');
-    const a = asAttempt(gradeTyped(d, ex, typo, true));
+  // опечатка: две соседние буквы в начале длинного слова переставлены; ошибка формы — последняя буква
+  const words = right.split(' ');
+  const wi = words.findIndex((w) => /^\p{L}{5,}$/u.test(w) && w[1] !== w[2]);
+  const withWord = (w: string) => words.map((x, i) => (i === wi ? w : x)).join(' ');
+  const long = words[wi];
+  it('typo outside the ending can be accepted and becomes correct', () => {
+    const a = asAttempt(gradeTyped(d, ex, withWord(long[0] + long[2] + long[1] + long.slice(3)), true));
     expect(a.correct).toBe(false);
+    expect(a.typo).toBe(true);
     expect(a.tags).toContain('hinted');
-    expect(a.tags.some((t) => t.startsWith('error-kind:'))).toBe(true);
-    expect(canAcceptTypo(d, a)).toBe(true);
+    expect(canAcceptTypo(a)).toBe(true);
     const ok = acceptTypo(a);
-    expect(ok.correct).toBe(false);
+    expect(ok.correct).toBe(true);
     expect(ok.tags).toContain('typo-accepted');
-    expect(undoTypo(ok).tags).not.toContain('typo-accepted');
+    const back = undoTypo(ok);
+    expect(back.correct).toBe(false);
+    expect(back.tags).not.toContain('typo-accepted');
   });
-  it('two-char difference cannot be accepted', () => {
-    const a = asAttempt(gradeTyped(d, ex, right.replace('ć', 'c').replace('ę', 'e')));
-    expect(canAcceptTypo(d, a)).toBe(false);
+  it('a different letter in the ending is not a typo', () => {
+    const a = asAttempt(gradeTyped(d, ex, withWord(long.slice(0, -1) + (long.endsWith('a') ? 'e' : 'a'))));
+    expect(a.typo).toBeUndefined();
+    expect(canAcceptTypo(a)).toBe(false);
+  });
+  it('matching a trap is not a typo', () => {
+    const a = asAttempt(gradeTyped(d, ex, d.lines[ex.lineIdx].gap!.traps[0].text));
+    expect(canAcceptTypo(a)).toBe(false);
   });
 });
 
@@ -134,7 +145,7 @@ describe('dialogStatus', () => {
     expect(dialogStatus(d, full())).toBe('done');
     expect(dialogStatus(d, run(true, false))).toBe('errors');
   });
-  it('typo-accepted is not a mistake', () => {
+  it('typo-accepted is not a mistake (old attempts kept correct: false)', () => {
     const r = full(true, false);
     r[1] = { ...r[1], tags: ['typo-accepted'] };
     expect(dialogStatus(d, r)).toBe('done');

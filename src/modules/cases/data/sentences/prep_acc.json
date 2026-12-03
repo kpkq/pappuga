@@ -1,5 +1,5 @@
 [
-  {"id": "prep_acc-001", "text": "Dziękuję za {1} {0}.", "translation": "Спасибо за красивый подарок.", "verified": false, "source": "llm",
+  {"id": "prep_acc-001", "text": "Dziękuję za {1} {0}.", "translation": "Спасибо за красивый подарок.", "source": "llm",
    "slots": [{"answer": "prezent", "lemma": "prezent", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun",
      "trigger": {"type": "prep", "word": "za (за что?)"}, "rule": "prep_acc", "exception": false,
      "distractors": [{"form": "prezentu", "case": "D", "number": "sg"}, {"form": "prezentem", "case": "N", "number": "sg"}, {"form": "prezencie", "case": "Ms", "number": "sg"}]}, {
@@ -11,12 +11,12 @@
         { "form": "pięknym", "case": "N", "number": "sg" }
       ]
     }]},
-  {"id": "prep_acc-003", "text": "Jedziemy nad morze na {0}.", "translation": "Мы едем на море на неделю.", "verified": false, "source": "llm",
+  {"id": "prep_acc-003", "text": "Jedziemy nad morze na {0}.", "translation": "Мы едем на море на неделю.", "source": "llm",
    "slots": [{"answer": "tydzień", "lemma": "tydzień", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun",
      "trigger": {"type": "prep", "word": "na (на срок)"}, "rule": "prep_acc", "exception": true,
      "exceptionNote": "tydzień → основа tygodni-: tygodnia, tygodniowi, tygodniem, o tygodniu; мн. ч. tygodnie, tygodni",
      "distractors": [{"form": "tygodnia", "case": "D", "number": "sg"}, {"form": "tygodniu", "case": "Ms", "number": "sg"}, {"form": "tygodnie", "case": "M", "number": "pl"}]}]},
-  {"id": "prep_acc-005", "text": "Przechodzimy przez {1} {0}.", "translation": "Мы переходим через широкую улицу.", "verified": false, "source": "llm",
+  {"id": "prep_acc-005", "text": "Przechodzimy przez {1} {0}.", "translation": "Мы переходим через широкую улицу.", "source": "llm",
    "slots": [{"answer": "ulicę", "lemma": "ulica", "case": "B", "number": "sg", "gender": "f", "pos": "noun",
      "trigger": {"type": "prep", "word": "przez"}, "rule": "prep_acc", "exception": false,
      "distractors": [{"form": "ulicy", "case": "D", "number": "sg"}, {"form": "ulicą", "case": "N", "number": "sg"}, {"form": "ulica", "case": "M", "number": "sg"}]}, {
@@ -28,13 +28,13 @@
         { "form": "szerokiej", "case": "D", "number": "sg" }
       ]
     }]},
-  {"id":"prep_acc-006","text":"Dziękujemy za {0}!","translation":"Спасибо за поздравления!","verified":false,"source":"llm","slots":[{"answer":"życzenia","lemma":"życzenie","case":"B","number":"pl","gender":"n","pos":"noun","trigger":{"type":"prep","word":"za (за что?)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"życzeń","case":"D","number":"pl"},{"form":"życzeniami","case":"N","number":"pl"},{"form":"życzeniach","case":"Ms","number":"pl"}]}]},
-  {"id":"prep_acc-008","text":"Gramy w {0}.","translation":"Мы играем в теннис.","verified":false,"source":"llm","slots":[{"answer":"tenisa","lemma":"tenis","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"prep","word":"w (grać w)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"tenis","case":"M","number":"sg"},{"form":"tenisie","case":"Ms","number":"sg"},{"form":"tenisem","case":"N","number":"sg"}]}]},
-  {"id":"prep_acc-009","text":"Dzieci grają w {0}.","translation":"Дети играют в мяч.","verified":false,"source":"llm","slots":[{"answer":"piłkę","lemma":"piłka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"w (grać w)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"piłce","case":"Ms","number":"sg"},{"form":"piłki","case":"D","number":"sg"},{"form":"piłka","case":"M","number":"sg"}]}]},
-  {"id":"prep_acc-011","text":"Przyjechał do nas na dwa {0}.","translation":"Он приехал к нам на две недели.","verified":false,"source":"llm","slots":[{"answer":"tygodnie","lemma":"tydzień","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"na (на срок)"},"rule":"prep_acc","exception":true,"exceptionNote":"tydzień → основа tygodni-: tygodnia, tygodniowi, tygodniem, o tygodniu; мн. ч. tygodnie, tygodni","distractors":[{"form":"tygodni","case":"D","number":"pl"},{"form":"tygodniach","case":"Ms","number":"pl"},{"form":"tygodniami","case":"N","number":"pl"}]}]},
+  {"id":"prep_acc-006","text":"Dziękujemy za {0}!","translation":"Спасибо за поздравления!","source":"llm","slots":[{"answer":"życzenia","lemma":"życzenie","case":"B","number":"pl","gender":"n","pos":"noun","trigger":{"type":"prep","word":"za (за что?)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"życzeń","case":"D","number":"pl"},{"form":"życzeniami","case":"N","number":"pl"},{"form":"życzeniach","case":"Ms","number":"pl"}]}]},
+  {"id":"prep_acc-008","text":"Gramy w {0}.","translation":"Мы играем в теннис.","source":"llm","slots":[{"answer":"tenisa","lemma":"tenis","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"prep","word":"w (grać w)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"tenis","case":"M","number":"sg"},{"form":"tenisie","case":"Ms","number":"sg"},{"form":"tenisem","case":"N","number":"sg"}]}]},
+  {"id":"prep_acc-009","text":"Dzieci grają w {0}.","translation":"Дети играют в мяч.","source":"llm","slots":[{"answer":"piłkę","lemma":"piłka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"w (grać w)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"piłce","case":"Ms","number":"sg"},{"form":"piłki","case":"D","number":"sg"},{"form":"piłka","case":"M","number":"sg"}]}]},
+  {"id":"prep_acc-011","text":"Przyjechał do nas na dwa {0}.","translation":"Он приехал к нам на две недели.","source":"llm","slots":[{"answer":"tygodnie","lemma":"tydzień","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"na (на срок)"},"rule":"prep_acc","exception":true,"exceptionNote":"tydzień → основа tygodni-: tygodnia, tygodniowi, tygodniem, o tygodniu; мн. ч. tygodnie, tygodni","distractors":[{"form":"tygodni","case":"D","number":"pl"},{"form":"tygodniach","case":"Ms","number":"pl"},{"form":"tygodniami","case":"N","number":"pl"}]}]},
   {
     "id": "prep_acc-012", "text": "Dziękuję za {1} {0}.", "translation": "Спасибо за приятный вечер.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "wieczór", "lemma": "wieczór", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun",
       "trigger": { "type": "prep", "word": "za (за что?)" }, "rule": "prep_acc", "exception": false,
@@ -53,15 +53,15 @@
       ]
     }]
   },
-  {"id": "prep_acc-014", "text": "Wynajęliśmy mieszkanie na {1} {0}.", "translation": "Мы сняли квартиру на целый месяц.", "verified": false, "source": "llm",
+  {"id": "prep_acc-014", "text": "Wynajęliśmy mieszkanie na {1} {0}.", "translation": "Мы сняли квартиру на целый месяц.", "source": "llm",
    "slots": [
      {"answer": "miesiąc", "lemma": "miesiąc", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "na (на срок)"}, "rule": "prep_acc", "exception": true, "exceptionNote": "miesiąc: Dopełniacz мн. ч. miesięcy (ą → ę, окончание -y)", "distractors": [{"form": "miesiąca", "case": "D", "number": "sg"}, {"form": "miesiącem", "case": "N", "number": "sg"}, {"form": "miesiącowi", "case": "C", "number": "sg"}]},
      {"answer": "cały", "lemma": "cały", "case": "B", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "na (на срок)"}, "rule": "prep_acc", "exception": false, "distractors": [{"form": "całą", "case": "B", "number": "sg", "gender": "f"}, {"form": "całego", "case": "D", "number": "sg"}, {"form": "całym", "case": "N", "number": "sg"}]}]},
-  {"id": "prep_acc-015", "text": "Dziękuję za {1} {0}!", "translation": "Спасибо за красивые цветы!", "verified": false, "source": "llm",
+  {"id": "prep_acc-015", "text": "Dziękuję za {1} {0}!", "translation": "Спасибо за красивые цветы!", "source": "llm",
    "slots": [
      {"answer": "kwiaty", "lemma": "kwiat", "case": "B", "number": "pl", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "za (за что?)"}, "rule": "prep_acc", "exception": false, "distractors": [{"form": "kwiatów", "case": "D", "number": "pl"}, {"form": "kwiatami", "case": "N", "number": "pl"}, {"form": "kwiatom", "case": "C", "number": "pl"}]},
      {"answer": "piękne", "lemma": "piękny", "case": "B", "number": "pl", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "za (за что?)"}, "rule": "prep_acc", "exception": false, "distractors": [{"form": "pięknych", "case": "B", "number": "pl", "gender": "m-pers"}, {"form": "pięknymi", "case": "N", "number": "pl"}, {"form": "pięknym", "case": "C", "number": "pl"}]}]},
-  {"id": "prep_acc-018", "text": "Do domu idziemy przez {0}.", "translation": "Домой мы идём через парк.", "verified": false, "source": "llm",
+  {"id": "prep_acc-018", "text": "Do domu idziemy przez {0}.", "translation": "Домой мы идём через парк.", "source": "llm",
    "slots": [
      {"answer": "park", "lemma": "park", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "przez"}, "rule": "prep_acc", "exception": false, "distractors": [{"form": "parku", "case": "D", "number": "sg"}, {"form": "parkiem", "case": "N", "number": "sg"}, {"form": "parkowi", "case": "C", "number": "sg"}]}]}
 ]

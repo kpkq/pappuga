@@ -1,22 +1,25 @@
-import { useEffect } from 'react';
 import type { Attempt } from '../../../core/types';
 import { DiffText } from '../../../ui/DiffText';
-import { isNearMiss, normalize } from '../check';
+import { normalize } from '../check';
+import { isTypoAccepted } from '../../../core/typo';
+import { useZKey } from '../../../ui/TypoAccept';
 import { isSelfAccepted, type ChunkExercise } from '../exercises';
 import { ERROR_KIND_LABELS } from '../labels';
-import type { ChunkErrorKind, TypedErrorKind } from '../types';
+import type { ChunkErrorKind } from '../types';
 import { ChunkDetails } from './ChunkCard';
 import { t } from '../../../core/i18n';
 
 /**
- * Обратная связь. Для ввода при ошибке — подсветка различий и «Я прав — засчитать» (клавиша Z),
- * которое правит ту же попытку; отменить можно до «Дальше».
+ * Обратная связь. Для ввода при ошибке — подсветка различий и кнопка (клавиша Z), которая правит
+ * ту же попытку: «Засчитать опечатку», если ввод похож на опечатку, иначе «Я прав — засчитать».
+ * Отменить можно до «Дальше».
  */
 export function ChunkFeedback({
   ex,
   attempt,
   onNext,
   onSelfAccept,
+  onAcceptTypo,
   onUndo,
   known,
   onToggleKnown,
@@ -26,6 +29,9 @@ export function ChunkFeedback({
   attempt: Attempt;
   onNext: () => void;
   onSelfAccept: () => void;
+  /** «Засчитать опечатку» — только когда attempt.typo */
+  onAcceptTypo: () => void;
+  /** Отмена любого из двух засчитываний */
   onUndo: () => void;
   /** Чанк отмечен «Уже знаю» */
   known: boolean;
@@ -33,25 +39,16 @@ export function ChunkFeedback({
   /** Просмотр прошлого задания: «Засчитать» и «Отменить» недоступны */
   readOnly?: boolean;
 }) {
-  const accepted = isSelfAccepted(attempt);
+  const selfAccepted = isSelfAccepted(attempt);
+  const typoAccepted = isTypoAccepted(attempt);
+  const accepted = selfAccepted || typoAccepted;
   const kind = attempt.givenCategory as ChunkErrorKind | undefined;
+  const typo = !attempt.correct && !!attempt.typo;
   const canAccept = !attempt.correct && !readOnly;
   const canUndo = accepted && !readOnly;
+  useZKey(canAccept || canUndo, canUndo ? onUndo : typo ? onAcceptTypo : onSelfAccept);
 
-  useEffect(() => {
-    if (!canAccept && !canUndo) return;
-    const since = performance.now();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.timeStamp < since || e.code !== 'KeyZ' || e.ctrlKey || e.metaKey || e.altKey) return;
-      e.preventDefault();
-      if (canUndo) onUndo();
-      else onSelfAccept();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [canAccept, canUndo, onSelfAccept, onUndo]);
-
-  const near = !attempt.correct && isNearMiss(kind as TypedErrorKind);
+  const near = typo;
   const tone = accepted
     ? 'border-emerald-300 bg-emerald-50'
     : attempt.correct
@@ -64,7 +61,9 @@ export function ChunkFeedback({
     <div className={`space-y-4 rounded-xl border p-5 ${tone}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="text-lg font-semibold">
-          {accepted ? (
+          {typoAccepted ? (
+            <span className="text-emerald-800">{t({ ru: '✓ Опечатка засчитана', pl: '✓ Literówka zaliczona' })}</span>
+          ) : selfAccepted ? (
             <span className="text-emerald-800">{t({ ru: '✓ Засчитано вручную', pl: '✓ Zaliczone ręcznie' })}</span>
           ) : attempt.correct ? (
             <span className="text-emerald-800">
@@ -76,16 +75,28 @@ export function ChunkFeedback({
               )}
             </span>
           ) : near ? (
-            <span className="text-slate-900">{t({ ru: 'Почти верно', pl: 'Prawie dobrze' })}</span>
+            <span className="text-slate-900">{t({ ru: 'Похоже на опечатку', pl: 'Wygląda na literówkę' })}</span>
           ) : (
             <span className="text-rose-800">{t({ ru: '✗ Неверно', pl: '✗ Źle' })}</span>
           )}
-          {kind && !attempt.correct && (
+          {kind && !attempt.correct && !near && (
             <span className="ml-2 text-sm font-normal text-slate-600">— {ERROR_KIND_LABELS[kind]}</span>
           )}
         </div>
         <div className="flex flex-wrap gap-2">
-          {canAccept && (
+          {canAccept && typo && (
+            <button
+              onClick={onAcceptTypo}
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:border-emerald-500 hover:text-emerald-800"
+              title={t({
+                ru: 'Одна буква не там, где окончание, — засчитать как верный ответ',
+                pl: 'Jedna litera poza końcówką — zalicz jako poprawną odpowiedź',
+              })}
+            >
+              {t({ ru: 'Засчитать опечатку', pl: 'Zalicz literówkę' })} <kbd className="ml-1 text-xs text-slate-400">Z</kbd>
+            </button>
+          )}
+          {canAccept && !typo && (
             <button
               onClick={onSelfAccept}
               className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm hover:border-emerald-500 hover:text-emerald-800"
@@ -118,7 +129,7 @@ export function ChunkFeedback({
       {(!attempt.correct || accepted || attempt.diacriticOnly) && (
         <DiffText given={normalize(attempt.given)} expected={normalize(attempt.expected)} />
       )}
-      {accepted && (
+      {selfAccepted && (
         <p className="text-xs text-slate-500">
           {t({
             ru: 'Ответ засчитан как верный, а то, что ты ввёл, сохранено — потом такие варианты можно добавить в допустимые.',

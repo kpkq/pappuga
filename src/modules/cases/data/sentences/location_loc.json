@@ -1,7 +1,7 @@
 [
   {
     "id": "location_loc-001", "text": "Cały dzień siedzę w {0}.", "translation": "Я весь день сижу дома.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "domu", "lemma": "dom", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun",
       "trigger": { "type": "prep", "word": "w (где?)" }, "rule": "location_loc", "exception": true,
@@ -15,7 +15,7 @@
   },
   {
     "id": "location_loc-002", "text": "Książka leży na {0}.", "translation": "Книга лежит на столе.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "stole", "lemma": "stół", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun",
       "trigger": { "type": "prep", "word": "na (где?)" }, "rule": "location_loc", "exception": false,
@@ -29,7 +29,7 @@
   },
   {
     "id": "location_loc-003", "text": "Mieszkam w {1} {0}.", "translation": "Я живу в большом городе.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "mieście", "lemma": "miasto", "case": "Ms", "number": "sg", "gender": "n", "pos": "noun",
       "trigger": { "type": "prep", "word": "w (где?)" }, "rule": "location_loc", "exception": false,
@@ -51,7 +51,7 @@
   },
   {
     "id": "location_loc-004", "text": "Mam coś w {0}.", "translation": "У меня что-то в глазу.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "oku", "lemma": "oko", "case": "Ms", "number": "sg", "gender": "n", "pos": "noun",
       "trigger": { "type": "prep", "word": "w (где?)" }, "rule": "location_loc", "exception": true,
@@ -65,7 +65,7 @@
   },
   {
     "id": "location_loc-005", "text": "Spotkamy się na {0}.", "translation": "Встретимся в университете.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "uniwersytecie", "lemma": "uniwersytet", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun",
       "trigger": { "type": "prep", "word": "na (где?)" }, "rule": "location_loc", "exception": false,
@@ -77,22 +77,22 @@
       ]
     }]
   },
-  {"id":"location_loc-006","text":"Babcia mieszka na {0}.","translation":"Бабушка живёт в деревне.","verified":false,"source":"llm","slots":[{"answer":"wsi","lemma":"wieś","case":"Ms","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"na (где?)"},"rule":"location_loc","exception":true,"exceptionNote":"wieś → основа ws-: wsi, wsią, na wsi; мн. ч. wsie, wsi","distractors":[{"form":"wieś","case":"B","number":"sg"},{"form":"wsią","case":"N","number":"sg"},{"form":"wsiach","case":"Ms","number":"pl"}]}]},
-  {"id":"location_loc-007","text":"Dzieci bawią się na {0}.","translation":"Дети играют во дворе.","verified":false,"source":"llm","slots":[{"answer":"podwórku","lemma":"podwórko","case":"Ms","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"na (где?)"},"rule":"location_loc","exception":false,"distractors":[{"form":"podwórko","case":"B","number":"sg"},{"form":"podwórka","case":"D","number":"sg"},{"form":"podwórkiem","case":"N","number":"sg"}]}]},
-  {"id":"location_loc-008","text":"Wczoraj byliśmy w {1} {0}.","translation":"Вчера мы были в новом музее.","verified":false,"source":"llm","slots":[{"answer":"muzeum","lemma":"muzeum","case":"Ms","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"w (где?)"},"rule":"location_loc","exception":true,"exceptionNote":"muzeum в ед. ч. не склоняется (w muzeum); мн. ч. muzea, muzeów, muzeom, muzeami, w muzeach","distractors":[{"form":"muzea","case":"B","number":"pl"},{"form":"muzeów","case":"D","number":"pl"},{"form":"muzeami","case":"N","number":"pl"}]},{"answer":"nowym","lemma":"nowy","case":"Ms","number":"sg","gender":"n","pos":"adj","trigger":{"type":"prep","word":"w (где?)"},"rule":"location_loc","exception":false,"distractors":[{"form":"nowej","case":"Ms","number":"sg","gender":"f"},{"form":"nowego","case":"D","number":"sg"},{"form":"nowemu","case":"C","number":"sg"}],"agreesWith":0}]},
-  {"id":"location_loc-009","text":"Ryby pływają w {1} {0}.","translation":"Рыбы плавают в чистой реке.","verified":false,"source":"llm","slots":[{"answer":"rzece","lemma":"rzeka","case":"Ms","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"w (где?)"},"rule":"location_loc","exception":false,"tags":["alternation"],"distractors":[{"form":"rzekę","case":"B","number":"sg"},{"form":"rzeki","case":"D","number":"sg"},{"form":"rzeką","case":"N","number":"sg"}]},{"answer":"czystej","lemma":"czysty","case":"Ms","number":"sg","gender":"f","pos":"adj","trigger":{"type":"prep","word":"w (где?)"},"rule":"location_loc","exception":false,"distractors":[{"form":"czystym","case":"Ms","number":"sg","gender":"m-inan"},{"form":"czystą","case":"N","number":"sg"},{"form":"czysta","case":"M","number":"sg"}],"agreesWith":0}]},
-  {"id":"location_loc-010","text":"Konie stoją w {0}.","translation":"Лошади стоят в конюшне.","verified":false,"source":"llm","slots":[{"answer":"stajni","lemma":"stajnia","case":"Ms","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"w (где?)"},"rule":"location_loc","exception":false,"distractors":[{"form":"stajnię","case":"B","number":"sg"},{"form":"stajnią","case":"N","number":"sg"},{"form":"stajnia","case":"M","number":"sg"}]}]},
-  {"id":"location_loc-011","text":"Na {1} {0} było pełno ludzi.","translation":"На узких улицах было полно людей.","verified":false,"source":"llm","slots":[{"answer":"ulicach","lemma":"ulica","case":"Ms","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"na (где?)"},"rule":"location_loc","exception":false,"distractors":[{"form":"ulice","case":"B","number":"pl"},{"form":"ulic","case":"D","number":"pl"},{"form":"ulicami","case":"N","number":"pl"}]},{"answer":"wąskich","lemma":"wąski","case":"Ms","number":"pl","gender":"f","pos":"adj","trigger":{"type":"prep","word":"na (где?)"},"rule":"location_loc","exception":false,"distractors":[{"form":"wąskiej","case":"Ms","number":"sg","gender":"f"},{"form":"wąskimi","case":"N","number":"pl"},{"form":"wąskim","case":"C","number":"pl"}],"agreesWith":0}]},
-  {"id":"location_loc-012","text":"W tych {1} {0} mieszkają studenci.","translation":"В этих старых домах живут студенты.","verified":false,"source":"llm","slots":[{"answer":"domach","lemma":"dom","case":"Ms","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"w (где?)"},"rule":"location_loc","exception":false,"distractors":[{"form":"domy","case":"B","number":"pl"},{"form":"domów","case":"D","number":"pl"},{"form":"domami","case":"N","number":"pl"}]},{"answer":"starych","lemma":"stary","case":"Ms","number":"pl","gender":"m-inan","pos":"adj","trigger":{"type":"prep","word":"w (где?)"},"rule":"location_loc","exception":false,"distractors":[{"form":"starej","case":"Ms","number":"sg","gender":"f"},{"form":"starymi","case":"N","number":"pl"},{"form":"starym","case":"C","number":"pl"}],"agreesWith":0}]},
-  {"id":"location_loc-013","text":"Znalazłam kleszcza na {0}.","translation":"Я нашла клеща на собаке.","verified":false,"source":"llm","slots":[{"answer":"psie","lemma":"pies","case":"Ms","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"prep","word":"na (где?)"},"rule":"location_loc","exception":false,"tags":["alternation"],"distractors":[{"form":"psa","case":"B","number":"sg"},{"form":"psem","case":"N","number":"sg"},{"form":"psy","case":"B","number":"pl"}]}]},
-  {"id": "location_loc-014", "text": "Moja żona pracuje w {1} {0}.", "translation": "Моя жена работает в большой больнице.", "verified": false, "source": "llm",
+  {"id":"location_loc-006","text":"Babcia mieszka na {0}.","translation":"Бабушка живёт в деревне.","source":"llm","slots":[{"answer":"wsi","lemma":"wieś","case":"Ms","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"na (где?)"},"rule":"location_loc","exception":true,"exceptionNote":"wieś → основа ws-: wsi, wsią, na wsi; мн. ч. wsie, wsi","distractors":[{"form":"wieś","case":"B","number":"sg"},{"form":"wsią","case":"N","number":"sg"},{"form":"wsiach","case":"Ms","number":"pl"}]}]},
+  {"id":"location_loc-007","text":"Dzieci bawią się na {0}.","translation":"Дети играют во дворе.","source":"llm","slots":[{"answer":"podwórku","lemma":"podwórko","case":"Ms","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"na (где?)"},"rule":"location_loc","exception":false,"distractors":[{"form":"podwórko","case":"B","number":"sg"},{"form":"podwórka","case":"D","number":"sg"},{"form":"podwórkiem","case":"N","number":"sg"}]}]},
+  {"id":"location_loc-008","text":"Wczoraj byliśmy w {1} {0}.","translation":"Вчера мы были в новом музее.","source":"llm","slots":[{"answer":"muzeum","lemma":"muzeum","case":"Ms","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"w (где?)"},"rule":"location_loc","exception":true,"exceptionNote":"muzeum в ед. ч. не склоняется (w muzeum); мн. ч. muzea, muzeów, muzeom, muzeami, w muzeach","distractors":[{"form":"muzea","case":"B","number":"pl"},{"form":"muzeów","case":"D","number":"pl"},{"form":"muzeami","case":"N","number":"pl"}]},{"answer":"nowym","lemma":"nowy","case":"Ms","number":"sg","gender":"n","pos":"adj","trigger":{"type":"prep","word":"w (где?)"},"rule":"location_loc","exception":false,"distractors":[{"form":"nowej","case":"Ms","number":"sg","gender":"f"},{"form":"nowego","case":"D","number":"sg"},{"form":"nowemu","case":"C","number":"sg"}],"agreesWith":0}]},
+  {"id":"location_loc-009","text":"Ryby pływają w {1} {0}.","translation":"Рыбы плавают в чистой реке.","source":"llm","slots":[{"answer":"rzece","lemma":"rzeka","case":"Ms","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"w (где?)"},"rule":"location_loc","exception":false,"tags":["alternation"],"distractors":[{"form":"rzekę","case":"B","number":"sg"},{"form":"rzeki","case":"D","number":"sg"},{"form":"rzeką","case":"N","number":"sg"}]},{"answer":"czystej","lemma":"czysty","case":"Ms","number":"sg","gender":"f","pos":"adj","trigger":{"type":"prep","word":"w (где?)"},"rule":"location_loc","exception":false,"distractors":[{"form":"czystym","case":"Ms","number":"sg","gender":"m-inan"},{"form":"czystą","case":"N","number":"sg"},{"form":"czysta","case":"M","number":"sg"}],"agreesWith":0}]},
+  {"id":"location_loc-010","text":"Konie stoją w {0}.","translation":"Лошади стоят в конюшне.","source":"llm","slots":[{"answer":"stajni","lemma":"stajnia","case":"Ms","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"w (где?)"},"rule":"location_loc","exception":false,"distractors":[{"form":"stajnię","case":"B","number":"sg"},{"form":"stajnią","case":"N","number":"sg"},{"form":"stajnia","case":"M","number":"sg"}]}]},
+  {"id":"location_loc-011","text":"Na {1} {0} było pełno ludzi.","translation":"На узких улицах было полно людей.","source":"llm","slots":[{"answer":"ulicach","lemma":"ulica","case":"Ms","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"na (где?)"},"rule":"location_loc","exception":false,"distractors":[{"form":"ulice","case":"B","number":"pl"},{"form":"ulic","case":"D","number":"pl"},{"form":"ulicami","case":"N","number":"pl"}]},{"answer":"wąskich","lemma":"wąski","case":"Ms","number":"pl","gender":"f","pos":"adj","trigger":{"type":"prep","word":"na (где?)"},"rule":"location_loc","exception":false,"distractors":[{"form":"wąskiej","case":"Ms","number":"sg","gender":"f"},{"form":"wąskimi","case":"N","number":"pl"},{"form":"wąskim","case":"C","number":"pl"}],"agreesWith":0}]},
+  {"id":"location_loc-012","text":"W tych {1} {0} mieszkają studenci.","translation":"В этих старых домах живут студенты.","source":"llm","slots":[{"answer":"domach","lemma":"dom","case":"Ms","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"w (где?)"},"rule":"location_loc","exception":false,"distractors":[{"form":"domy","case":"B","number":"pl"},{"form":"domów","case":"D","number":"pl"},{"form":"domami","case":"N","number":"pl"}]},{"answer":"starych","lemma":"stary","case":"Ms","number":"pl","gender":"m-inan","pos":"adj","trigger":{"type":"prep","word":"w (где?)"},"rule":"location_loc","exception":false,"distractors":[{"form":"starej","case":"Ms","number":"sg","gender":"f"},{"form":"starymi","case":"N","number":"pl"},{"form":"starym","case":"C","number":"pl"}],"agreesWith":0}]},
+  {"id":"location_loc-013","text":"Znalazłam kleszcza na {0}.","translation":"Я нашла клеща на собаке.","source":"llm","slots":[{"answer":"psie","lemma":"pies","case":"Ms","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"prep","word":"na (где?)"},"rule":"location_loc","exception":false,"tags":["alternation"],"distractors":[{"form":"psa","case":"B","number":"sg"},{"form":"psem","case":"N","number":"sg"},{"form":"psy","case":"B","number":"pl"}]}]},
+  {"id": "location_loc-014", "text": "Moja żona pracuje w {1} {0}.", "translation": "Моя жена работает в большой больнице.", "source": "llm",
    "slots": [
      {"answer": "szpitalu", "lemma": "szpital", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "w (где?)"}, "rule": "location_loc", "exception": false, "distractors": [{"form": "szpitalem", "case": "N", "number": "sg"}, {"form": "szpitalowi", "case": "C", "number": "sg"}, {"form": "szpital", "case": "B", "number": "sg"}]},
      {"answer": "dużym", "lemma": "duży", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "w (где?)"}, "rule": "location_loc", "exception": false, "distractors": [{"form": "dużej", "case": "Ms", "number": "sg", "gender": "f"}, {"form": "dużemu", "case": "C", "number": "sg"}, {"form": "duży", "case": "B", "number": "sg"}]}]},
-  {"id": "location_loc-015", "text": "Spotkajmy się na {0}.", "translation": "Давай встретимся на вокзале.", "verified": false, "source": "llm",
+  {"id": "location_loc-015", "text": "Spotkajmy się na {0}.", "translation": "Давай встретимся на вокзале.", "source": "llm",
    "slots": [
      {"answer": "dworcu", "lemma": "dworzec", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "na (где?)"}, "rule": "location_loc", "exception": true, "exceptionNote": "dworzec — беглое -e-: dworca, dworcem, na dworcu", "distractors": [{"form": "dworcem", "case": "N", "number": "sg"}, {"form": "dworcowi", "case": "C", "number": "sg"}, {"form": "dworzec", "case": "B", "number": "sg"}]}]},
-  {"id": "location_loc-016", "text": "Wczoraj byliśmy w {0}.", "translation": "Вчера мы были в театре.", "verified": false, "source": "llm",
+  {"id": "location_loc-016", "text": "Wczoraj byliśmy w {0}.", "translation": "Вчера мы были в театре.", "source": "llm",
    "slots": [
      {"answer": "teatrze", "lemma": "teatr", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "w (где?)"}, "rule": "location_loc", "exception": false, "distractors": [{"form": "teatrem", "case": "N", "number": "sg"}, {"form": "teatrowi", "case": "C", "number": "sg"}, {"form": "teatr", "case": "B", "number": "sg"}]}]}
 ]

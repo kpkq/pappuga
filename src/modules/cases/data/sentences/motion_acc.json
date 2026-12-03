@@ -1,7 +1,7 @@
 [
   {
     "id": "motion_acc-001", "text": "Jutro idę na {0}.", "translation": "Завтра я иду на почту.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "pocztę", "lemma": "poczta", "case": "B", "number": "sg", "gender": "f", "pos": "noun",
       "trigger": { "type": "prep", "word": "na (куда?)" }, "rule": "motion_acc", "exception": false,
@@ -14,7 +14,7 @@
   },
   {
     "id": "motion_acc-002", "text": "W lipcu jedziemy w {0}.", "translation": "В июле мы едем в горы.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "góry", "lemma": "góra", "case": "B", "number": "pl", "gender": "f", "pos": "noun",
       "trigger": { "type": "prep", "word": "w (куда?)" }, "rule": "motion_acc", "exception": false,
@@ -27,7 +27,7 @@
   },
   {
     "id": "motion_acc-003", "text": "Muszę jechać na {0}.", "translation": "Мне нужно ехать на вокзал.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "dworzec", "lemma": "dworzec", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun",
       "trigger": { "type": "prep", "word": "na (куда?)" }, "rule": "motion_acc", "exception": false,
@@ -41,7 +41,7 @@
   },
   {
     "id": "motion_acc-004", "text": "Wieczorem idziemy na {0}.", "translation": "Вечером мы идём на концерт.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "koncert", "lemma": "koncert", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun",
       "trigger": { "type": "prep", "word": "na (куда?)" }, "rule": "motion_acc", "exception": false,
@@ -52,21 +52,21 @@
       ]
     }]
   },
-  {"id": "motion_acc-005", "text": "Na wakacje dzieci jadą na {0} do babci.", "translation": "На каникулы дети едут в деревню к бабушке.", "verified": false, "source": "llm",
+  {"id": "motion_acc-005", "text": "Na wakacje dzieci jadą na {0} do babci.", "translation": "На каникулы дети едут в деревню к бабушке.", "source": "llm",
    "slots": [
      {"answer": "wieś", "lemma": "wieś", "case": "B", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "na (куда?)"}, "rule": "motion_acc", "exception": false, "distractors": [{"form": "wsi", "case": "Ms", "number": "sg"}, {"form": "wsią", "case": "N", "number": "sg"}, {"form": "wsie", "case": "B", "number": "pl"}]}]},
-  {"id":"motion_acc-006","text":"Dzieci wybiegły na {0}.","translation":"Дети выбежали во двор.","verified":false,"source":"llm","slots":[{"answer":"podwórko","lemma":"podwórko","case":"B","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"podwórku","case":"Ms","number":"sg"},{"form":"podwórka","case":"D","number":"sg"},{"form":"podwórkiem","case":"N","number":"sg"}]}]},
-  {"id":"motion_acc-007","text":"W sobotę idziemy z dziećmi na {0}.","translation":"В субботу мы с детьми идём за покупками.","verified":false,"source":"llm","slots":[{"answer":"zakupy","lemma":"zakupy","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"zakupach","case":"Ms","number":"pl"},{"form":"zakupów","case":"D","number":"pl"},{"form":"zakupami","case":"N","number":"pl"}]}]},
-  {"id":"motion_acc-008","text":"Kot wskoczył na {1} {0}.","translation":"Кот запрыгнул на высокий шкаф.","verified":false,"source":"llm","slots":[{"answer":"szafę","lemma":"szafa","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"szafie","case":"Ms","number":"sg"},{"form":"szafy","case":"D","number":"sg"},{"form":"szafą","case":"N","number":"sg"}]},{"answer":"wysoką","lemma":"wysoki","case":"B","number":"sg","gender":"f","pos":"adj","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"wysoki","case":"B","number":"sg","gender":"m-inan"},{"form":"wysoka","case":"M","number":"sg"},{"form":"wysokiej","case":"D","number":"sg"}],"agreesWith":0}]},
-  {"id":"motion_acc-009","text":"Idę na {1} {0} z psem.","translation":"Я иду на долгую прогулку с собакой.","verified":false,"source":"llm","slots":[{"answer":"spacer","lemma":"spacer","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"spacerze","case":"Ms","number":"sg"},{"form":"spaceru","case":"D","number":"sg"},{"form":"spacerem","case":"N","number":"sg"}]},{"answer":"długi","lemma":"długi","case":"B","number":"sg","gender":"m-inan","pos":"adj","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"długą","case":"B","number":"sg","gender":"f"},{"form":"długiego","case":"D","number":"sg"},{"form":"długim","case":"N","number":"sg"}],"agreesWith":0}]},
-  {"id":"motion_acc-010","text":"Zapisałem syna na {0} angielskiego.","translation":"Я записал сына на уроки английского.","verified":false,"source":"llm","slots":[{"answer":"lekcje","lemma":"lekcja","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"lekcjach","case":"Ms","number":"pl"},{"form":"lekcji","case":"D","number":"pl"},{"form":"lekcjami","case":"N","number":"pl"}]}]},
-  {"id": "motion_acc-011", "text": "Samochód wyjechał na {1} {0}.", "translation": "Машина выехала на широкую улицу.", "verified": false, "source": "llm",
+  {"id":"motion_acc-006","text":"Dzieci wybiegły na {0}.","translation":"Дети выбежали во двор.","source":"llm","slots":[{"answer":"podwórko","lemma":"podwórko","case":"B","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"podwórku","case":"Ms","number":"sg"},{"form":"podwórka","case":"D","number":"sg"},{"form":"podwórkiem","case":"N","number":"sg"}]}]},
+  {"id":"motion_acc-007","text":"W sobotę idziemy z dziećmi na {0}.","translation":"В субботу мы с детьми идём за покупками.","source":"llm","slots":[{"answer":"zakupy","lemma":"zakupy","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"zakupach","case":"Ms","number":"pl"},{"form":"zakupów","case":"D","number":"pl"},{"form":"zakupami","case":"N","number":"pl"}]}]},
+  {"id":"motion_acc-008","text":"Kot wskoczył na {1} {0}.","translation":"Кот запрыгнул на высокий шкаф.","source":"llm","slots":[{"answer":"szafę","lemma":"szafa","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"szafie","case":"Ms","number":"sg"},{"form":"szafy","case":"D","number":"sg"},{"form":"szafą","case":"N","number":"sg"}]},{"answer":"wysoką","lemma":"wysoki","case":"B","number":"sg","gender":"f","pos":"adj","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"wysoki","case":"B","number":"sg","gender":"m-inan"},{"form":"wysoka","case":"M","number":"sg"},{"form":"wysokiej","case":"D","number":"sg"}],"agreesWith":0}]},
+  {"id":"motion_acc-009","text":"Idę na {1} {0} z psem.","translation":"Я иду на долгую прогулку с собакой.","source":"llm","slots":[{"answer":"spacer","lemma":"spacer","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"spacerze","case":"Ms","number":"sg"},{"form":"spaceru","case":"D","number":"sg"},{"form":"spacerem","case":"N","number":"sg"}]},{"answer":"długi","lemma":"długi","case":"B","number":"sg","gender":"m-inan","pos":"adj","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"długą","case":"B","number":"sg","gender":"f"},{"form":"długiego","case":"D","number":"sg"},{"form":"długim","case":"N","number":"sg"}],"agreesWith":0}]},
+  {"id":"motion_acc-010","text":"Zapisałem syna na {0} angielskiego.","translation":"Я записал сына на уроки английского.","source":"llm","slots":[{"answer":"lekcje","lemma":"lekcja","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"lekcjach","case":"Ms","number":"pl"},{"form":"lekcji","case":"D","number":"pl"},{"form":"lekcjami","case":"N","number":"pl"}]}]},
+  {"id": "motion_acc-011", "text": "Samochód wyjechał na {1} {0}.", "translation": "Машина выехала на широкую улицу.", "source": "llm",
    "slots": [
      {"answer": "ulicę", "lemma": "ulica", "case": "B", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "na (куда?)"}, "rule": "motion_acc", "exception": false, "distractors": [{"form": "ulica", "case": "M", "number": "sg"}, {"form": "ulicy", "case": "D", "number": "sg"}, {"form": "ulicą", "case": "N", "number": "sg"}]},
      {"answer": "szeroką", "lemma": "szeroki", "case": "B", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "na (куда?)"}, "rule": "motion_acc", "exception": false, "distractors": [{"form": "szeroki", "case": "B", "number": "sg", "gender": "m-inan"}, {"form": "szeroka", "case": "M", "number": "sg"}, {"form": "szerokiej", "case": "D", "number": "sg"}]}]},
   {
     "id": "motion_acc-012", "text": "Wieczorem wychodzę z psem na {1} {0}.", "translation": "Вечером я выхожу с собакой на тихую улицу.",
-    "verified": false, "source": "llm",
+    "source": "llm",
     "slots": [{
       "answer": "ulicę", "lemma": "ulica", "case": "B", "number": "sg", "gender": "f", "pos": "noun",
       "trigger": { "type": "prep", "word": "na (куда?)" }, "rule": "motion_acc", "exception": false,
@@ -85,18 +85,18 @@
       ]
     }]
   },
-  {"id": "motion_acc-013", "text": "Latem jedziemy w {1} {0}.", "translation": "Летом мы едем в высокие горы.", "verified": false, "source": "llm",
+  {"id": "motion_acc-013", "text": "Latem jedziemy w {1} {0}.", "translation": "Летом мы едем в высокие горы.", "source": "llm",
    "slots": [
      {"answer": "góry", "lemma": "góra", "case": "B", "number": "pl", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "w (куда?)"}, "rule": "motion_acc", "exception": false, "distractors": [{"form": "gór", "case": "D", "number": "pl"}, {"form": "górami", "case": "N", "number": "pl"}, {"form": "górom", "case": "C", "number": "pl"}]},
      {"answer": "wysokie", "lemma": "wysoki", "case": "B", "number": "pl", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "w (куда?)"}, "rule": "motion_acc", "exception": false, "distractors": [{"form": "wysokich", "case": "B", "number": "pl", "gender": "m-pers"}, {"form": "wysokimi", "case": "N", "number": "pl"}, {"form": "wysokim", "case": "C", "number": "pl"}]}]},
-  {"id": "motion_acc-014", "text": "Wieczorem idziemy na {1} {0}.", "translation": "Вечером мы идём на новый фильм.", "verified": false, "source": "llm",
+  {"id": "motion_acc-014", "text": "Wieczorem idziemy na {1} {0}.", "translation": "Вечером мы идём на новый фильм.", "source": "llm",
    "slots": [
      {"answer": "film", "lemma": "film", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "na (куда?)"}, "rule": "motion_acc", "exception": false, "distractors": [{"form": "filmu", "case": "D", "number": "sg"}, {"form": "filmem", "case": "N", "number": "sg"}, {"form": "filmowi", "case": "C", "number": "sg"}]},
      {"answer": "nowy", "lemma": "nowy", "case": "B", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "na (куда?)"}, "rule": "motion_acc", "exception": false, "distractors": [{"form": "nową", "case": "B", "number": "sg", "gender": "f"}, {"form": "nowego", "case": "D", "number": "sg"}, {"form": "nowym", "case": "N", "number": "sg"}]}]},
-  {"id": "motion_acc-015", "text": "Jutro rano jadę na {0}.", "translation": "Завтра утром я еду в аэропорт.", "verified": false, "source": "llm",
+  {"id": "motion_acc-015", "text": "Jutro rano jadę na {0}.", "translation": "Завтра утром я еду в аэропорт.", "source": "llm",
    "slots": [
      {"answer": "lotnisko", "lemma": "lotnisko", "case": "B", "number": "sg", "gender": "n", "pos": "noun", "trigger": {"type": "prep", "word": "na (куда?)"}, "rule": "motion_acc", "exception": false, "distractors": [{"form": "lotniska", "case": "D", "number": "sg"}, {"form": "lotniskiem", "case": "N", "number": "sg"}, {"form": "lotnisku", "case": "C", "number": "sg"}]}]},
-  {"id": "motion_acc-016", "text": "Po śniadaniu idziemy na {0}.", "translation": "После завтрака мы идём на пляж.", "verified": false, "source": "llm",
+  {"id": "motion_acc-016", "text": "Po śniadaniu idziemy na {0}.", "translation": "После завтрака мы идём на пляж.", "source": "llm",
    "slots": [
      {"answer": "plażę", "lemma": "plaża", "case": "B", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "na (куда?)"}, "rule": "motion_acc", "exception": false, "distractors": [{"form": "plaży", "case": "D", "number": "sg"}, {"form": "plaża", "case": "M", "number": "sg"}, {"form": "plażą", "case": "N", "number": "sg"}]}]}
 ]

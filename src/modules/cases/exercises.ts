@@ -1,13 +1,15 @@
 import type { AttemptDraft } from '../../core/session/useSession';
 import { DEFAULT_SMART, poolOf, smartNewQuota, type ItemState, type Pool, type SmartOptions } from '../../core/srs';
 import type { Tag } from '../../core/types';
-import { checkTyped, normalize } from './answer';
+import { checkTyped, normalize, type FormContext } from './answer';
 import {
+  adjFormContext,
   candidateAdjGroups,
   candidateCells,
   findAdjCaseOfForm,
   findCaseOfForm,
   isAdjAgreementError,
+  lexemeFormContext,
   makeAdjDeclineExercise,
   makeDeclineExercise,
 } from './decline';
@@ -661,9 +663,24 @@ function typedError(slot: Slot, given: string, dict: Dictionary): { givenCategor
 
 const asDict = (d: Dictionary | Lexeme[]): Dictionary => (Array.isArray(d) ? { lexemes: d } : d);
 
+/**
+ * Формы слова в слоте для разбора опечатки. Местоимения и числительные — без опечаток
+ * (в коротких формах каждая буква — грамматика); слово не из словаря — только дистракторы.
+ */
+function slotFormContext(slot: Slot, dict: Dictionary): FormContext | undefined {
+  const distractors = slot.distractors.map((d) => d.form);
+  if (slot.pos === 'pron' || slot.pos === 'num') return undefined;
+  if (slot.pos === 'adj') {
+    const adj = dict.adjectives?.find((a) => a.lemma === slot.lemma);
+    return adj ? adjFormContext(adj, adjColumn(slot.gender, slot.number), distractors) : { stem: [], other: distractors };
+  }
+  const lx = dict.lexemes.find((l) => l.lemma === slot.lemma);
+  return lx ? lexemeFormContext(lx, slot.number, distractors) : { stem: [], other: distractors };
+}
+
 /** Проверка введённого слова для одного слота. */
 function typedDraft(ex: SentenceExercise, slotIdx: number, slot: Slot, tags: Tag[], given: string, dict: Dictionary): AttemptDraft {
-  const { correct, diacriticOnly } = checkTyped([slot.answer], given);
+  const { correct, diacriticOnly, typo } = checkTyped([slot.answer], given, slotFormContext(slot, dict));
   const err = correct || diacriticOnly ? {} : typedError(slot, given, dict);
   return {
     module: 'cases',
@@ -676,6 +693,7 @@ function typedDraft(ex: SentenceExercise, slotIdx: number, slot: Slot, tags: Tag
     given: given.trim(),
     givenCategory: correct ? slot.case : err.givenCategory,
     diacriticOnly: diacriticOnly || undefined,
+    typo: typo || undefined,
   };
 }
 
@@ -715,8 +733,9 @@ export function gradeFindError(
       given: r.clicked,
     };
   const typed = r.typed ?? '';
-  const { correct, diacriticOnly } = checkTyped([ex.slot.answer], typed);
-  const err = correct || diacriticOnly ? {} : typedError(ex.slot, typed, asDict(dict));
+  const d = asDict(dict);
+  const { correct, diacriticOnly, typo } = checkTyped([ex.slot.answer], typed, slotFormContext(ex.slot, d));
+  const err = correct || diacriticOnly ? {} : typedError(ex.slot, typed, d);
   return {
     ...draftBase(ex),
     tags: [...ex.tags, 'error-found', ...(err.agreement ? [AGREEMENT_TAG] : [])],
@@ -725,6 +744,7 @@ export function gradeFindError(
     given: typed.trim(),
     givenCategory: correct ? ex.slot.case : err.givenCategory,
     diacriticOnly: diacriticOnly || undefined,
+    typo: typo || undefined,
   };
 }
 

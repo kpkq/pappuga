@@ -38,3 +38,19 @@ describe('checkTyped', () => {
     expect(checkTyped(['płacę kartą'], 'płacę kartę').errorKind).toBe('ending');
   });
 });
+
+describe('опечатки', () => {
+  it('буква в основе слова — опечатка, в окончании — нет', () => {
+    expect(checkTyped(['płacę kartą'], 'płace kartą').typo).toBe(false);
+    expect(checkTyped(['płacę kartą'], 'pałcę kartą').typo).toBe(true);
+    expect(checkTyped(['dziękuję bardzo'], 'dziękuje bardzo').typo).toBe(false);
+  });
+  it('совпадение с дистрактором — не опечатка', () => {
+    expect(checkTyped(['płacę kartą'], 'pałcę kartą', ['pałcę kartą']).typo).toBe(false);
+  });
+  it('эталон — тот вариант, к которому опечатка', () => {
+    const r = checkTyped(['wyślę maila', 'wyślę mejla'], 'wyślę mjela');
+    expect(r.typo).toBe(true);
+    expect(r.expected).toBe('wyślę mejla');
+  });
+});

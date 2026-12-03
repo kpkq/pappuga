@@ -23,7 +23,7 @@
     "pattern": "złożyć wniosek o coś",
     "rules": ["prep_o_acc"],
     "l1Trap": "По-русски «подать заявление на…», а по-польски złożyć (не podać) wniosek o + Biernik.",
-    "verified": false,
+    
     "note": "Так же: złożyć wniosek o kartę pobytu — подать на карту побыту."
   },
   {
@@ -48,8 +48,7 @@
     ],
     "pattern": "umówić się na coś",
     "rules": ["prep_acc"],
-    "note": "Без się — записать кого-то другого: umówić kogoś na wizytę.",
-    "verified": false
+    "note": "Без się — записать кого-то другого: umówić kogoś na wizytę."
   },
   {
     "id": "formalities-003",
@@ -68,8 +67,7 @@
       { "text": "wziąć talon z automatu", "kind": "word" }
     ],
     "rules": ["prep_gen"],
-    "l1Trap": "По-русски «в автомате», а по-польски берут откуда — z automatu (Dopełniacz).",
-    "verified": false
+    "l1Trap": "По-русски «в автомате», а по-польски берут откуда — z automatu (Dopełniacz)."
   },
   {
     "id": "formalities-004",
@@ -91,8 +89,7 @@
       { "text": "zapełnić wniosek drukowanymi literami", "kind": "word" }
     ],
     "rules": ["tool_instr"],
-    "l1Trap": "Бланк заполняют — wypełnić; zapełnić — «заполнить пространство» (zapełnić półki).",
-    "verified": false
+    "l1Trap": "Бланк заполняют — wypełnić; zapełnić — «заполнить пространство» (zapełnić półki)."
   },
   {
     "id": "formalities-005",
@@ -116,8 +113,7 @@
     ],
     "pattern": "brakować komuś czegoś",
     "rules": ["verb_dat", "verb_gen"],
-    "l1Trap": "Как и в русском: komu? + czego? — brakuje mi dokumentu (Dopełniacz), а не dokument.",
-    "verified": false
+    "l1Trap": "Как и в русском: komu? + czego? — brakuje mi dokumentu (Dopełniacz), а не dokument."
   },
   {
     "id": "formalities-006",
@@ -136,8 +132,7 @@
       { "text": "dostarczyć brakujące dokumentów", "kind": "case" }
     ],
     "rules": ["direct_object_acc"],
-    "l1Trap": "«Донести документы» — dostarczyć; donieść по-польски обычно «донести на кого-то, сообщить».",
-    "verified": false
+    "l1Trap": "«Донести документы» — dostarczyć; donieść по-польски обычно «донести на кого-то, сообщить»."
   },
   {
     "id": "formalities-007",
@@ -157,8 +152,7 @@
       { "text": "przechodzi termin", "kind": "word" },
       { "text": "mija terminem", "kind": "case" }
     ],
-    "note": "Официальнее — upływa termin. «Срок» в смысле дедлайна — termin, не srok.",
-    "verified": false
+    "note": "Официальнее — upływa termin. «Срок» в смысле дедлайна — termin, не srok."
   },
   {
     "id": "formalities-008",
@@ -177,8 +171,7 @@
       { "text": "sprawa jest na toku", "kind": "prep" },
       { "text": "sprawa jest w toki", "kind": "case" }
     ],
-    "note": "w toku — «в процессе, ещё не завершено»: rozmowy są w toku, remont jest w toku.",
-    "verified": false
+    "note": "w toku — «в процессе, ещё не завершено»: rozmowy są w toku, remont jest w toku."
   },
   {
     "id": "formalities-009",
@@ -201,8 +194,7 @@
     ],
     "pattern": "odwołać się od czegoś",
     "rules": ["prep_gen"],
-    "l1Trap": "«Обжаловать решение» — прямое дополнение, а по-польски odwołać się od + Dopełniacz. Без się: odwołać decyzję — «отменить решение».",
-    "verified": false
+    "l1Trap": "«Обжаловать решение» — прямое дополнение, а по-польски odwołać się od + Dopełniacz. Без się: odwołać decyzję — «отменить решение»."
   },
   {
     "id": "formalities-010",
@@ -225,8 +217,7 @@
       { "text": "załatwić sprawę w urzędu", "kind": "case" }
     ],
     "rules": ["location_loc"],
-    "note": "załatwić — «уладить, решить вопрос»: один из главных глаголов польского быта (mam do załatwienia kilka spraw).",
-    "verified": false
+    "note": "załatwić — «уладить, решить вопрос»: один из главных глаголов польского быта (mam do załatwienia kilka spraw)."
   },
   {
     "id": "formalities-011",
@@ -246,7 +237,7 @@
     ],
     "rules": ["prep_acc"],
     "l1Trap": "По-русски «регистрация по месту пребывания», а по-польски na pobyt czasowy — na + Biernik.",
-    "verified": false,
+    
     "pattern": "zameldować się na pobyt czasowy / stały"
   },
   {
@@ -269,8 +260,7 @@
       { "text": "prodłużyć umowę o pracę", "kind": "word" }
     ],
     "rules": ["prep_o_acc"],
-    "l1Trap": "«Трудовой договор» — umowa o pracę: o + Biernik. И продлевают «на год» — o rok.",
-    "verified": false
+    "l1Trap": "«Трудовой договор» — umowa o pracę: o + Biernik. И продлевают «на год» — o rok."
   },
   {
     "id": "formalities-013",
@@ -290,8 +280,7 @@
     ],
     "pattern": "przysługuje komuś coś",
     "rules": ["prep_gen"],
-    "l1Trap": "«Право на…» — по-польски prawo do + Dopełniacz.",
-    "verified": false
+    "l1Trap": "«Право на…» — по-польски prawo do + Dopełniacz."
   },
   {
     "id": "formalities-014",
@@ -310,8 +299,7 @@
       { "text": "według z przepisami", "kind": "other" }
     ],
     "rules": ["prep_z_instr"],
-    "l1Trap": "«Согласно правилам» — дательный, а по-польски zgodnie z + Narzędnik. Можно и według przepisów (Dopełniacz).",
-    "verified": false
+    "l1Trap": "«Согласно правилам» — дательный, а по-польски zgodnie z + Narzędnik. Можно и według przepisów (Dopełniacz)."
   },
   {
     "id": "formalities-015",
@@ -329,7 +317,6 @@
       { "text": "w razie pytaniach", "kind": "case" },
       { "text": "w razu pytań", "kind": "case" }
     ],
-    "note": "Так же: w razie potrzeby, w razie problemów. Na razie — совсем другое: «пока».",
-    "verified": false
+    "note": "Так же: w razie potrzeby, w razie problemów. Na razie — совсем другое: «пока»."
   }
 ]

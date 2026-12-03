@@ -198,6 +198,9 @@ export function acceptedFor(ex: ClozeExercise | ProduceExercise): string[] {
   return [t.pl, ...t.accept];
 }
 
+/** Заведомо неверные фразы — дистракторы: совпадение с ними не считается опечаткой. */
+export const wrongFor = (ex: ClozeExercise | ProduceExercise): string[] => ex.chunk.distractors.map((d) => d.text);
+
 /**
  * Подсказка-лампочка (SPEC §12.4a): в каждом слове открыты первые `level` букв, остальные — «_».
  * Знаки препинания показываются как есть. level 0 — пусто.
@@ -236,10 +239,10 @@ export function gradeTyped(
   hinted = false,
   lenient = false,
 ): AttemptDraft {
-  const checked = checkTyped(acceptedFor(ex), given);
+  const checked = checkTyped(acceptedFor(ex), given, wrongFor(ex));
   const r =
     lenient && checked.errorKind === 'diacritic'
-      ? { ...checked, correct: true, errorKind: undefined, diacriticOnly: true }
+      ? { ...checked, correct: true, errorKind: undefined, diacriticOnly: true, typo: false }
       : checked;
   const tags = [
     ...chunkTags(ex.chunk, ex.mode),
@@ -255,6 +258,7 @@ export function gradeTyped(
     given: given.trim(),
     givenCategory: r.errorKind,
     diacriticOnly: r.diacriticOnly || undefined,
+    typo: r.typo || undefined,
     tags: r.errorKind ? [...tags, `error-kind:${r.errorKind}`] : tags,
   };
 }

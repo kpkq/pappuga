@@ -18,8 +18,7 @@
     ],
     "pattern": "mieć rację / nie mieć racji",
     "rules": ["direct_object_acc", "neg_genitive"],
-    "l1Trap": "По-русски «ты прав» — прилагательное, а по-польски «иметь правоту»: masz rację; с отрицанием — Dopełniacz: nie masz racji.",
-    "verified": false
+    "l1Trap": "По-русски «ты прав» — прилагательное, а по-польски «иметь правоту»: masz rację; с отрицанием — Dopełniacz: nie masz racji."
   },
   {
     "id": "opinion-004",
@@ -42,7 +41,7 @@
     "rules": ["prep_z_instr"],
     "l1Trap": "«Я согласен» — не jestem zgodny, а глагол zgadzam się z + Narzędnik; «на все сто» — w stu procentach (w + Miejscownik).",
     "note": "Согласиться с мнением — z kimś; согласиться на предложение — na coś. «На все сто» — w stu procentach.",
-    "verified": false,
+    
     "variants": [
       { "pl": "zgadzam się z panem", "ru": "я с вами согласен", "accept": ["zgadzam się z panią"] }
     ]
@@ -65,8 +64,7 @@
       { "text": "nie wydaje mnie się", "kind": "case" }
     ],
     "l1Trap": "«Не думаю» дословно (nie myślę) в ответ звучит неестественно; по-польски — nie wydaje mi się, nie sądzę или myślę, że nie.",
-    "note": "После отрицания мнения — żeby: nie wydaje mi się, żeby to było możliwe.",
-    "verified": false
+    "note": "После отрицания мнения — żeby: nie wydaje mi się, żeby to było możliwe."
   },
   {
     "id": "opinion-011",
@@ -87,8 +85,7 @@
     ],
     "pattern": "mieć wątpliwości co do czegoś",
     "rules": ["prep_gen"],
-    "l1Trap": "«Сомнения насчёт / в чём-то» → wątpliwości co do czegoś (+ Dopełniacz), а не «w czymś».",
-    "verified": false
+    "l1Trap": "«Сомнения насчёт / в чём-то» → wątpliwości co do czegoś (+ Dopełniacz), а не «w czymś»."
   },
   {
     "id": "opinion-013",
@@ -106,8 +103,7 @@
       { "text": "coś na tym jest", "kind": "prep" },
       { "text": "coś w tej jest", "kind": "case" },
       { "text": "coś w tym ma", "kind": "word" }
-    ],
-    "verified": false
+    ]
   },
   {
     "id": "opinion-015",
@@ -125,8 +121,7 @@
       { "text": "zmienić zdaniem", "kind": "case" },
       { "text": "zmieniać zdanie", "kind": "aspect" }
     ],
-    "l1Trap": "«Передумать» — одно слово, а по-польски «сменить мнение»: zmienić zdanie.",
-    "verified": false
+    "l1Trap": "«Передумать» — одно слово, а по-польски «сменить мнение»: zmienić zdanie."
   },
   {
     "id": "debate-001",
@@ -147,8 +142,7 @@
     ],
     "pattern": "przyznać komuś rację",
     "rules": ["verb_dat"],
-    "l1Trap": "«Признать чью-то правоту» → przyznać komuś rację (Celownik: ci).",
-    "verified": false
+    "l1Trap": "«Признать чью-то правоту» → przyznać komuś rację (Celownik: ci)."
   },
   {
     "id": "debate-002",
@@ -170,8 +164,7 @@
       { "text": "chyba preuwiększasz", "kind": "word" }
     ],
     "l1Trap": "«Преувеличивать, перегибать» → przesadzać; przekraczać — «превышать».",
-    "note": "Przesadzić kwiatki — «пересадить цветы»: то же слово.",
-    "verified": false
+    "note": "Przesadzić kwiatki — «пересадить цветы»: то же слово."
   },
   {
     "id": "debate-003",
@@ -193,8 +186,7 @@
       { "text": "nie to chodzi", "kind": "prep" }
     ],
     "rules": ["prep_o_acc"],
-    "l1Trap": "«Не в этом дело» → nie o to chodzi (o + Biernik), а не w tym.",
-    "verified": false
+    "l1Trap": "«Не в этом дело» → nie o to chodzi (o + Biernik), а не w tym."
   },
   {
     "id": "debate-004",
@@ -218,8 +210,7 @@
     "pattern": "zależeć od kogoś / od czegoś",
     "rules": ["prep_gen", "pron_after_prep"],
     "l1Trap": "Как в русском: od + Dopełniacz; после предлога — полная форма: od ciebie.",
-    "note": "Не путать с zależy mi na czymś — «мне важно».",
-    "verified": false
+    "note": "Не путать с zależy mi na czymś — «мне важно»."
   },
   {
     "id": "debate-005",
@@ -243,8 +234,7 @@
     ],
     "pattern": "kłócić się (z kimś) o coś",
     "rules": ["prep_o_acc"],
-    "l1Trap": "«Ссориться из-за чего» → kłócić się o + Biernik.",
-    "verified": false
+    "l1Trap": "«Ссориться из-за чего» → kłócić się o + Biernik."
   },
   {
     "id": "debate-006",
@@ -264,7 +254,6 @@
       { "text": "masz trochę prawdy", "kind": "word" }
     ],
     "rules": ["quantity_gen"],
-    "l1Trap": "После trochę — Dopełniacz: trochę racji (а mieć rację — Biernik); «прав» — не prawy.",
-    "verified": false
+    "l1Trap": "После trochę — Dopełniacz: trochę racji (а mieć rację — Biernik); «прав» — не prawy."
   }
 ]

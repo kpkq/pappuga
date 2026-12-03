@@ -2,7 +2,7 @@
 import type { AttemptDraft } from '../../core/session/useSession';
 import type { Attempt } from '../../core/types';
 import { shuffle, type Rng } from '../../core/random';
-import { levenshtein } from '../../ui/diff';
+import { isTypoAccepted } from '../../core/typo';
 import { checkTyped, normalize } from '../chunks/check';
 import type { Dialog, Speaker, TrapKind } from './types';
 import { t } from '../../core/i18n';
@@ -18,8 +18,8 @@ export const DIALOG_MODES: { id: DialogMode; title: string; hint: string }[] = [
 export const HINTED = 'hinted';
 /** Ступень лампочки, видная сразу и бесплатно: первые буквы слов (SPEC §13.3). */
 export const FREE_HINT_LEVEL = 1;
-/** Ответ с опечаткой в один символ, засчитанный пользователем: остаётся неверным, но ошибкой не считается */
-export const TYPO_ACCEPTED = 'typo-accepted';
+// «Засчитать опечатку» — общая с падежами и чанками (src/core/typo.ts, SPEC §6)
+export { acceptTypo, canAcceptTypo, isTypoAccepted, TYPO_ACCEPTED, undoTypo } from '../../core/typo';
 
 export interface GapOption {
   text: string;
@@ -115,9 +115,13 @@ export function trapOf(d: Dialog, lineIdx: number, given: string): GapOption | u
   return t && { text: t.text, correct: false, kind: t.kind, why: t.why, rules: t.rules };
 }
 
-/** Ответ в «Вводе»: проверка как у чанков; совпал с ловушкой — её тип, иначе тип ошибки ввода. */
+/**
+ * Ответ в «Вводе»: проверка как у чанков; совпал с ловушкой — её тип, иначе тип ошибки ввода.
+ * typo — похоже на опечатку (не в окончании, не ловушка): можно «Засчитать опечатку».
+ */
 export function gradeTyped(d: Dialog, ex: GapExercise, given: string, hinted = false): AttemptDraft {
-  const res = checkTyped(acceptedOf(d, ex.lineIdx), given);
+  const traps = d.lines[ex.lineIdx]?.gap?.traps.map((x) => x.text) ?? [];
+  const res = checkTyped(acceptedOf(d, ex.lineIdx), given, traps);
   const trap = res.correct ? undefined : trapOf(d, ex.lineIdx, given);
   const errorKind = res.correct || trap ? undefined : res.errorKind;
   return {
@@ -130,6 +134,7 @@ export function gradeTyped(d: Dialog, ex: GapExercise, given: string, hinted = f
     given: given.trim(),
     ...(trap ? { givenCategory: trap.kind } : errorKind ? { givenCategory: errorKind } : {}),
     ...(res.diacriticOnly ? { diacriticOnly: true } : {}),
+    ...(res.typo && !trap ? { typo: true } : {}),
     tags: [
       ...baseTags(d, ex.lineIdx, 'type-line'),
       ...(trap ? trapTags(trap) : []),
@@ -139,19 +144,10 @@ export function gradeTyped(d: Dialog, ex: GapExercise, given: string, hinted = f
   };
 }
 
-/** Можно ли «Засчитать опечатку»: неверный ввод отличается от ближайшего верного ровно на один символ. */
-export function canAcceptTypo(d: Dialog, a: Attempt): boolean {
-  if (a.correct || a.mode !== 'type-line' || a.slot === undefined) return false;
-  const g = normalize(a.given);
-  return Math.min(...acceptedOf(d, a.slot).map((s) => levenshtein(g, normalize(s)))) === 1;
-}
-
-export const isTypoAccepted = (a: Attempt) => a.tags.includes(TYPO_ACCEPTED);
-export const acceptTypo = (a: Attempt): Attempt =>
-  isTypoAccepted(a) ? a : { ...a, tags: [...a.tags, TYPO_ACCEPTED] };
-export const undoTypo = (a: Attempt): Attempt => ({ ...a, tags: a.tags.filter((t) => t !== TYPO_ACCEPTED) });
-
-/** Ошибка для статуса и итога: неверно и не засчитано как опечатка. */
+/**
+ * Ошибка для статуса и итога: неверно и не засчитано как опечатка. Засчитанная опечатка теперь
+ * верная (correct: true), но в старых попытках она лежит с correct: false — их тоже не считаем.
+ */
 export const isMistake = (a: Attempt) => !a.correct && !isTypoAccepted(a);
 
 /**

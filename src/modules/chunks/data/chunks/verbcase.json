@@ -21,8 +21,7 @@
     ],
     "pattern": "słuchać kogoś / czegoś",
     "rules": ["verb_gen"],
-    "l1Trap": "По-русски «слушать музыку» — В. п., а słuchać требует Dopełniacz: słucham muzyki, słuchaj mamy.",
-    "verified": false
+    "l1Trap": "По-русски «слушать музыку» — В. п., а słuchać требует Dopełniacz: słucham muzyki, słuchaj mamy."
   },
   {
     "id": "verbs-003",
@@ -46,8 +45,7 @@
     ],
     "pattern": "uczyć się czegoś; uczyć kogoś czegoś",
     "rules": ["verb_gen"],
-    "l1Trap": "«Учу польский» — В. п., а uczyć się требует Dopełniacz: uczę się polskiego. Без się — «преподавать».",
-    "verified": false
+    "l1Trap": "«Учу польский» — В. п., а uczyć się требует Dopełniacz: uczę się polskiego. Без się — «преподавать»."
   },
   {
     "id": "verbs-004",
@@ -72,8 +70,7 @@
     "pattern": "używać czegoś; korzystać z czegoś",
     "rules": ["verb_gen"],
     "l1Trap": "«Пользоваться телефоном» — Т. п., «использовать телефон» — В. п., а używać требует Dopełniacz: używać telefonu.",
-    "note": "Синоним — korzystać z telefonu.",
-    "verified": false
+    "note": "Синоним — korzystać z telefonu."
   },
   {
     "id": "verbs-005",
@@ -98,8 +95,7 @@
     ],
     "pattern": "potrzebować czegoś",
     "rules": ["verb_gen"],
-    "l1Trap": "«Мне нужна помощь» → чаще potrzebuję + Dopełniacz (potrzebuję pomocy); возможно и potrzebna mi pomoc.",
-    "verified": false
+    "l1Trap": "«Мне нужна помощь» → чаще potrzebuję + Dopełniacz (potrzebuję pomocy); возможно и potrzebna mi pomoc."
   },
   {
     "id": "verbs-013",
@@ -123,8 +119,7 @@
     ],
     "pattern": "przyjrzeć się komuś / czemuś",
     "rules": ["verb_dat"],
-    "l1Trap": "«Присмотреться к делу» (к + Д.) → przyjrzeć się + Celownik без предлога: przyjrzeć się sprawie.",
-    "verified": false
+    "l1Trap": "«Присмотреться к делу» (к + Д.) → przyjrzeć się + Celownik без предлога: przyjrzeć się sprawie."
   },
   {
     "id": "verbs-014",
@@ -148,8 +143,7 @@
     ],
     "pattern": "gratulować komuś czegoś",
     "rules": ["verb_dat", "verb_gen"],
-    "l1Trap": "«Поздравляю тебя с…» → gratuluję + Celownik (komu) + Dopełniacz (czego), без z.",
-    "verified": false
+    "l1Trap": "«Поздравляю тебя с…» → gratuluję + Celownik (komu) + Dopełniacz (czego), без z."
   },
   {
     "id": "verbcase-001",
@@ -174,8 +168,7 @@
     "pattern": "spróbować czegoś",
     "rules": ["verb_gen"],
     "l1Trap": "«Попробовать что» (на вкус, В. п.) → spróbować czegoś (Dopełniacz): tego ciasta.",
-    "note": "В разговоре слышно и «spróbuj to ciasto», но по норме — spróbuj tego ciasta.",
-    "verified": false
+    "note": "В разговоре слышно и «spróbuj to ciasto», но по норме — spróbuj tego ciasta."
   },
   {
     "id": "verbcase-002",
@@ -198,8 +191,7 @@
     ],
     "pattern": "pilnować kogoś / czegoś",
     "rules": ["verb_gen"],
-    "l1Trap": "«Присматривать за кем» → pilnować kogoś — без предлога, Dopełniacz.",
-    "verified": false
+    "l1Trap": "«Присматривать за кем» → pilnować kogoś — без предлога, Dopełniacz."
   },
   {
     "id": "verbcase-003",
@@ -222,8 +214,7 @@
     ],
     "pattern": "uczyć kogoś czegoś",
     "rules": ["verb_gen"],
-    "l1Trap": "«Учить кого чему» (Д. п.) → uczyć kogoś czegoś (Dopełniacz): angielskiego.",
-    "verified": false
+    "l1Trap": "«Учить кого чему» (Д. п.) → uczyć kogoś czegoś (Dopełniacz): angielskiego."
   },
   {
     "id": "verbcase-004",
@@ -247,8 +238,7 @@
     ],
     "pattern": "zazdrościć komuś czegoś",
     "rules": ["verb_dat", "verb_gen"],
-    "l1Trap": "«Завидовать кому чему» → zazdrościć komuś (Celownik) czegoś (Dopełniacz!): zazdroszczę ci urlopu (не urlopowi).",
-    "verified": false
+    "l1Trap": "«Завидовать кому чему» → zazdrościć komuś (Celownik) czegoś (Dopełniacz!): zazdroszczę ci urlopu (не urlopowi)."
   },
   {
     "id": "verbcase-005",
@@ -273,8 +263,7 @@
     "pattern": "przestrzegać czegoś",
     "rules": ["verb_gen"],
     "l1Trap": "«Соблюдать что» (В. п.) → przestrzegać czegoś (Dopełniacz): przepisów.",
-    "note": "Przestrzegać kogoś przed czymś — «предостерегать».",
-    "verified": false
+    "note": "Przestrzegać kogoś przed czymś — «предостерегать»."
   },
   {
     "id": "verbcase-006",
@@ -297,8 +286,7 @@
     ],
     "pattern": "bronić kogoś / czegoś",
     "rules": ["verb_gen"],
-    "l1Trap": "«Защищать кого/что» (В. п.) → bronić kogoś / czegoś (Dopełniacz).",
-    "verified": false
+    "l1Trap": "«Защищать кого/что» (В. п.) → bronić kogoś / czegoś (Dopełniacz)."
   },
   {
     "id": "verbcase-007",
@@ -322,8 +310,7 @@
     ],
     "pattern": "słuchać się kogoś",
     "rules": ["verb_gen"],
-    "l1Trap": "«Слушаться кого» → słuchać (się) kogoś + Dopełniacz; вариант с się — разговорный.",
-    "verified": false
+    "l1Trap": "«Слушаться кого» → słuchać (się) kogoś + Dopełniacz; вариант с się — разговорный."
   },
   {
     "id": "verbcase-008",
@@ -347,8 +334,7 @@
     ],
     "pattern": "opiekować się kimś",
     "rules": ["verb_instr"],
-    "l1Trap": "«Ухаживать за кем» → opiekować się kimś — без предлога, Narzędnik.",
-    "verified": false
+    "l1Trap": "«Ухаживать за кем» → opiekować się kimś — без предлога, Narzędnik."
   },
   {
     "id": "verbcase-009",
@@ -373,7 +359,6 @@
     ],
     "pattern": "nienawidzić kogoś / czegoś",
     "rules": ["verb_gen"],
-    "l1Trap": "«Ненавидеть что» (В. п.) → nienawidzić czegoś (Dopełniacz): poniedziałków.",
-    "verified": false
+    "l1Trap": "«Ненавидеть что» (В. п.) → nienawidzić czegoś (Dopełniacz): poniedziałków."
   }
 ]

@@ -58,7 +58,8 @@ export function DialogPlay({
   const choosing = activeGap !== undefined && !current;
   // всё показано и все пропуски отвечены (последний — может быть только что, ещё до «Дальше»)
   const done = count >= total && (finished || (!!current && s.index === exercises.length - 1));
-  const typoOffer = !!current && canAcceptTypo(dialog, current);
+  // кнопка есть, пока опечатку можно засчитать или отменить
+  const typoOffer = !!current && (canAcceptTypo(current) || isTypoAccepted(current));
 
   const onProgressRef = useRef(onProgress);
   onProgressRef.current = onProgress;

@@ -24,7 +24,6 @@ const good = (): Chunk => ({
     { text: 'płacę z kartą', kind: 'prep' },
   ],
   rules: ['tool_instr'],
-  verified: true,
 });
 
 const errorsOf = (c: Chunk) => validateChunks([c], topics, ruleIds).errors;
@@ -61,8 +60,5 @@ describe('validateChunks', () => {
     const c = good();
     c.distractors[1] = { ...c.distractors[0] };
     expect(errorsOf(c).join()).toMatch(/повтор/);
-  });
-  it('warns about unverified chunks', () => {
-    expect(validateChunks([{ ...good(), verified: false }], topics, ruleIds).warnings).toHaveLength(1);
   });
 });

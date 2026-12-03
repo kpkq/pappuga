@@ -75,8 +75,6 @@ export function validateChunks(chunks: Chunk[], topics: Topic[], ruleIds: Set<st
         });
       }
     }
-    if (typeof c.verified !== 'boolean') err('нет verified');
-    else if (!c.verified) warnings.push(`${at}: не проверен`);
     for (const k of ['pattern', 'l1Trap', 'note'] as const)
       if (c[k] !== undefined && !isStr(c[k])) err(`${k} — непустая строка`);
 
