@@ -10,26 +10,8 @@
   {"id":"time_w_loc-009","text":"Ten zamek zbudowano w XIV {0}.","translation":"Этот замок построили в XIV веке.","verified":false,"source":"llm","slots":[{"answer":"wieku","lemma":"wiek","case":"Ms","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"w (когда? век)"},"rule":"time_w_loc","exception":false,"distractors":[{"form":"wiek","case":"B","number":"sg"},{"form":"wiekiem","case":"N","number":"sg"},{"form":"wieki","case":"B","number":"pl"}]}]},
   {"id":"time_w_loc-010","text":"W {0} nie mogę spać.","translation":"Ночью я не могу спать.","verified":false,"source":"llm","slots":[{"answer":"nocy","lemma":"noc","case":"Ms","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"w (когда?)"},"rule":"time_w_loc","exception":false,"distractors":[{"form":"noc","case":"B","number":"sg"},{"form":"nocą","case":"N","number":"sg"},{"form":"nocach","case":"Ms","number":"pl"}]}]},
   {"id":"time_w_loc-011","text":"W {0} mieszkałem na wsi.","translation":"В детстве я жил в деревне.","verified":false,"source":"llm","slots":[{"answer":"dzieciństwie","lemma":"dzieciństwo","case":"Ms","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"w (когда?)"},"rule":"time_w_loc","exception":false,"distractors":[{"form":"dzieciństwo","case":"B","number":"sg"},{"form":"dzieciństwa","case":"D","number":"sg"},{"form":"dzieciństwem","case":"N","number":"sg"}]}]},
-  {
-    "id": "time_w_loc-012", "text": "W {1} {0} jedziemy do Włoch.", "translation": "В следующем году мы едем в Италию.",
-    "verified": false, "source": "llm",
-    "slots": [{
-      "answer": "roku", "lemma": "rok", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun",
-      "trigger": { "type": "prep", "word": "w (когда? год)" }, "rule": "time_w_loc", "exception": true,
-      "exceptionNote": "rok, мн. ч. — другой корень: lata, lat, latom, latami, o latach",
-      "distractors": [
-        { "form": "rokiem", "case": "N", "number": "sg" },
-        { "form": "rokowi", "case": "C", "number": "sg" },
-        { "form": "rok", "case": "B", "number": "sg" }
-      ]
-    }, {
-      "answer": "przyszłym", "lemma": "przyszły", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "prep", "word": "w (когда? год)" }, "rule": "time_w_loc", "exception": false,
-      "distractors": [
-        { "form": "przyszłej", "case": "Ms", "number": "sg", "gender": "f" },
-        { "form": "przyszłego", "case": "D", "number": "sg" },
-        { "form": "przyszłemu", "case": "C", "number": "sg" }
-      ]
-    }]
-  }
+  {"id": "time_w_loc-012", "text": "W {1} {0} kończę studia.", "translation": "В следующем году я заканчиваю университет.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "roku", "lemma": "rok", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "w (когда? год)"}, "rule": "time_w_loc", "exception": true, "exceptionNote": "rok, мн. ч. — другой корень: lata, lat, latom, latami, o latach", "distractors": [{"form": "rokiem", "case": "N", "number": "sg"}, {"form": "rokowi", "case": "C", "number": "sg"}, {"form": "rok", "case": "B", "number": "sg"}]},
+     {"answer": "przyszłym", "lemma": "przyszły", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "w (когда? год)"}, "rule": "time_w_loc", "exception": false, "distractors": [{"form": "przyszłej", "case": "Ms", "number": "sg", "gender": "f"}, {"form": "przyszłego", "case": "D", "number": "sg"}, {"form": "przyszłemu", "case": "C", "number": "sg"}]}]}
 ]

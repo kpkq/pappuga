@@ -63,50 +63,13 @@
       ]
     }]
   },
-  {
-    "id": "prep_acc-013", "text": "Martwię się o {1} {0}.", "translation": "Я волнуюсь за больного брата.",
-    "verified": false, "source": "llm",
-    "slots": [{
-      "answer": "brata", "lemma": "brat", "case": "B", "number": "sg", "gender": "m-pers", "pos": "noun",
-      "trigger": { "type": "prep", "word": "o (martwić się o)" }, "rule": "prep_acc", "exception": true,
-      "exceptionNote": "brat, мн. ч.: bracia, braci, braciom, braćmi, o braciach",
-      "distractors": [
-        { "form": "brat", "case": "M", "number": "sg" },
-        { "form": "bratem", "case": "N", "number": "sg" },
-        { "form": "bracie", "case": "Ms", "number": "sg" }
-      ]
-    }, {
-      "answer": "chorego", "lemma": "chory", "case": "B", "number": "sg", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "prep", "word": "o (martwić się o)" }, "rule": "prep_acc", "exception": false,
-      "distractors": [
-        { "form": "chorą", "case": "B", "number": "sg", "gender": "f" },
-        { "form": "chory", "case": "M", "number": "sg" },
-        { "form": "chorym", "case": "N", "number": "sg" }
-      ]
-    }]
-  },
-  {
-    "id": "prep_acc-014", "text": "Jedziemy nad morze na {1} {0}.", "translation": "Мы едем на море на целую неделю.",
-    "verified": false, "source": "llm",
-    "slots": [{
-      "answer": "tydzień", "lemma": "tydzień", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun",
-      "trigger": { "type": "prep", "word": "na (на срок)" }, "rule": "prep_acc", "exception": true,
-      "exceptionNote": "tydzień → основа tygodni-: tygodnia, tygodniowi, tygodniem; мн. ч. tygodnie, tygodni",
-      "distractors": [
-        { "form": "tygodnia", "case": "D", "number": "sg" },
-        { "form": "tygodniem", "case": "N", "number": "sg" },
-        { "form": "tygodniu", "case": "Ms", "number": "sg" }
-      ]
-    }, {
-      "answer": "cały", "lemma": "cały", "case": "B", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "prep", "word": "na (на срок)" }, "rule": "prep_acc", "exception": false,
-      "distractors": [
-        { "form": "całą", "case": "B", "number": "sg", "gender": "f" },
-        { "form": "całego", "case": "D", "number": "sg" },
-        { "form": "całym", "case": "N", "number": "sg" }
-      ]
-    }]
-  },
+  {"id": "prep_acc-013", "text": "Dzieci ciągle kłócą się o {0}.", "translation": "Дети постоянно ссорятся из-за компьютера.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "komputer", "lemma": "komputer", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "o (kłócić się o)"}, "rule": "prep_acc", "exception": false, "distractors": [{"form": "komputera", "case": "D", "number": "sg"}, {"form": "komputerem", "case": "N", "number": "sg"}, {"form": "komputerowi", "case": "C", "number": "sg"}]}]},
+  {"id": "prep_acc-014", "text": "Wynajęliśmy mieszkanie na {1} {0}.", "translation": "Мы сняли квартиру на целый месяц.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "miesiąc", "lemma": "miesiąc", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "na (на срок)"}, "rule": "prep_acc", "exception": true, "exceptionNote": "miesiąc: Dopełniacz мн. ч. miesięcy (ą → ę, окончание -y)", "distractors": [{"form": "miesiąca", "case": "D", "number": "sg"}, {"form": "miesiącem", "case": "N", "number": "sg"}, {"form": "miesiącowi", "case": "C", "number": "sg"}]},
+     {"answer": "cały", "lemma": "cały", "case": "B", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "na (на срок)"}, "rule": "prep_acc", "exception": false, "distractors": [{"form": "całą", "case": "B", "number": "sg", "gender": "f"}, {"form": "całego", "case": "D", "number": "sg"}, {"form": "całym", "case": "N", "number": "sg"}]}]},
   {"id": "prep_acc-015", "text": "Dziękuję za {1} {0}!", "translation": "Спасибо за красивые цветы!", "verified": false, "source": "llm",
    "slots": [
      {"answer": "kwiaty", "lemma": "kwiat", "case": "B", "number": "pl", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "za (за что?)"}, "rule": "prep_acc", "exception": false, "distractors": [{"form": "kwiatów", "case": "D", "number": "pl"}, {"form": "kwiatami", "case": "N", "number": "pl"}, {"form": "kwiatom", "case": "C", "number": "pl"}]},

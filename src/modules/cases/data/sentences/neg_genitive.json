@@ -1,17 +1,7 @@
 [
-  {
-    "id": "neg_genitive-001", "text": "Nie mam {0} w domu.", "translation": "У меня дома нет кота.",
-    "verified": false, "source": "llm",
-    "slots": [{
-      "answer": "kota", "lemma": "kot", "case": "D", "number": "sg", "gender": "m-anim", "pos": "noun",
-      "trigger": { "type": "negation", "word": "nie mam" }, "rule": "neg_genitive", "exception": false,
-      "distractors": [
-        { "form": "kot", "case": "M", "number": "sg" },
-        { "form": "kotem", "case": "N", "number": "sg" },
-        { "form": "kocie", "case": "Ms", "number": "sg" }
-      ]
-    }]
-  },
+  {"id": "neg_genitive-001", "text": "Nie mam {0}, więc chodzę pieszo.", "translation": "У меня нет велосипеда, поэтому я хожу пешком.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "roweru", "lemma": "rower", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "negation", "word": "nie mam"}, "rule": "neg_genitive", "exception": false, "distractors": [{"form": "rower", "case": "B", "number": "sg"}, {"form": "rowerem", "case": "N", "number": "sg"}, {"form": "rowerowi", "case": "C", "number": "sg"}]}]},
   {
     "id": "neg_genitive-002", "text": "Nie lubię {0} bez cukru.", "translation": "Я не люблю кофе без сахара.",
     "verified": false, "source": "llm",

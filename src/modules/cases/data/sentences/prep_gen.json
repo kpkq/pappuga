@@ -114,27 +114,10 @@
       ]
     }]
   },
-  {
-    "id": "prep_gen-013", "text": "Wracam z {1} {0} o szóstej.", "translation": "Я возвращаюсь с новой работы в шесть.",
-    "verified": false, "source": "llm",
-    "slots": [{
-      "answer": "pracy", "lemma": "praca", "case": "D", "number": "sg", "gender": "f", "pos": "noun",
-      "trigger": { "type": "prep", "word": "z (откуда)" }, "rule": "prep_gen", "exception": false,
-      "distractors": [
-        { "form": "pracę", "case": "B", "number": "sg" },
-        { "form": "praca", "case": "M", "number": "sg" },
-        { "form": "pracą", "case": "N", "number": "sg" }
-      ]
-    }, {
-      "answer": "nowej", "lemma": "nowy", "case": "D", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "prep", "word": "z (откуда)" }, "rule": "prep_gen", "exception": false,
-      "distractors": [
-        { "form": "nowego", "case": "D", "number": "sg", "gender": "m-inan" },
-        { "form": "nową", "case": "B", "number": "sg" },
-        { "form": "nowa", "case": "M", "number": "sg" }
-      ]
-    }]
-  },
+  {"id": "prep_gen-013", "text": "Przyjechałem z {1} {0}.", "translation": "Я приехал из маленькой деревни.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "wsi", "lemma": "wieś", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "prep", "word": "z (откуда)"}, "rule": "prep_gen", "exception": true, "exceptionNote": "wieś → основа ws-: wsi, wsią, na wsi; мн. ч. wsie, wsi", "distractors": [{"form": "wieś", "case": "B", "number": "sg"}, {"form": "wsią", "case": "N", "number": "sg"}, {"form": "wsie", "case": "B", "number": "pl"}]},
+     {"answer": "małej", "lemma": "mały", "case": "D", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "z (откуда)"}, "rule": "prep_gen", "exception": false, "distractors": [{"form": "małego", "case": "D", "number": "sg", "gender": "m-inan"}, {"form": "małą", "case": "B", "number": "sg"}, {"form": "mała", "case": "M", "number": "sg"}]}]},
   {
     "id": "prep_gen-014", "text": "Mieszkam niedaleko {1} {0}.", "translation": "Я живу недалеко от большого леса.",
     "verified": false, "source": "llm",

@@ -62,27 +62,10 @@
       ]
     }]
   },
-  {
-    "id": "numeral_gen-012", "text": "Mam w ogrodzie siedem {1} {0}.", "translation": "У меня в саду семь старых деревьев.",
-    "verified": false, "source": "llm",
-    "slots": [{
-      "answer": "drzew", "lemma": "drzewo", "case": "D", "number": "pl", "gender": "n", "pos": "noun",
-      "trigger": { "type": "numeral", "word": "siedem" }, "rule": "numeral_gen", "exception": false,
-      "distractors": [
-        { "form": "drzewa", "case": "B", "number": "pl" },
-        { "form": "drzewach", "case": "Ms", "number": "pl" },
-        { "form": "drzewom", "case": "C", "number": "pl" }
-      ]
-    }, {
-      "answer": "starych", "lemma": "stary", "case": "D", "number": "pl", "gender": "n", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "numeral", "word": "siedem" }, "rule": "numeral_gen", "exception": false,
-      "distractors": [
-        { "form": "starej", "case": "D", "number": "sg", "gender": "f" },
-        { "form": "stare", "case": "B", "number": "pl" },
-        { "form": "starym", "case": "C", "number": "pl" }
-      ]
-    }]
-  },
+  {"id": "numeral_gen-012", "text": "W ogrodzie rośnie siedem {1} {0}.", "translation": "В саду растёт семь старых деревьев.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "drzew", "lemma": "drzewo", "case": "D", "number": "pl", "gender": "n", "pos": "noun", "trigger": {"type": "numeral", "word": "siedem"}, "rule": "numeral_gen", "exception": false, "distractors": [{"form": "drzewa", "case": "B", "number": "pl"}, {"form": "drzewach", "case": "Ms", "number": "pl"}, {"form": "drzewom", "case": "C", "number": "pl"}]},
+     {"answer": "starych", "lemma": "stary", "case": "D", "number": "pl", "gender": "n", "pos": "adj", "agreesWith": 0, "trigger": {"type": "numeral", "word": "siedem"}, "rule": "numeral_gen", "exception": false, "distractors": [{"form": "starej", "case": "D", "number": "sg", "gender": "f"}, {"form": "stare", "case": "B", "number": "pl"}, {"form": "starym", "case": "C", "number": "pl"}]}]},
   {"id": "numeral_gen-013", "text": "Kupiłam sześć {0}.", "translation": "Я купила шесть яблок.", "verified": false, "source": "llm",
    "slots": [
      {"answer": "jabłek", "lemma": "jabłko", "case": "D", "number": "pl", "gender": "n", "pos": "noun", "trigger": {"type": "numeral", "word": "sześć"}, "rule": "numeral_gen", "exception": false, "distractors": [{"form": "jabłka", "case": "B", "number": "pl"}, {"form": "jabłkami", "case": "N", "number": "pl"}, {"form": "jabłkom", "case": "C", "number": "pl"}]}]},

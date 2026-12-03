@@ -55,28 +55,9 @@
       ]
     }]
   },
-  {
-    "id": "vocative-013", "text": "Witajcie, {1} {0}!", "translation": "Здравствуйте, дорогие друзья!",
-    "verified": false, "source": "llm",
-    "slots": [{
-      "answer": "przyjaciele", "lemma": "przyjaciel", "case": "W", "number": "pl", "gender": "m-pers", "pos": "noun",
-      "trigger": { "type": "construction", "word": "обращение" }, "rule": "vocative", "exception": true,
-      "exceptionNote": "przyjaciel, мн. ч.: przyjaciele, przyjaciół, przyjaciołom, przyjaciółmi, o przyjaciołach",
-      "distractors": [
-        { "form": "przyjaciół", "case": "D", "number": "pl" },
-        { "form": "przyjaciółmi", "case": "N", "number": "pl" },
-        { "form": "przyjaciołom", "case": "C", "number": "pl" }
-      ]
-    }, {
-      "answer": "drodzy", "lemma": "drogi", "case": "W", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "construction", "word": "обращение" }, "rule": "vocative", "exception": false,
-      "distractors": [
-        { "form": "drogie", "case": "W", "number": "pl", "gender": "f" },
-        { "form": "drogich", "case": "D", "number": "pl" },
-        { "form": "drogimi", "case": "N", "number": "pl" }
-      ]
-    }]
-  },
+  {"id": "vocative-013", "text": "Panie {0}, mam pytanie.", "translation": "Господин профессор, у меня вопрос.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "profesorze", "lemma": "profesor", "case": "W", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "construction", "word": "panie"}, "rule": "vocative", "exception": false, "distractors": [{"form": "profesor", "case": "M", "number": "sg"}, {"form": "profesorem", "case": "N", "number": "sg"}, {"form": "profesora", "case": "B", "number": "sg"}]}]},
   {"id": "vocative-014", "text": "Dziękuję za obiad, {0}!", "translation": "Спасибо за обед, тётя!", "verified": false, "source": "llm",
    "slots": [
      {"answer": "ciociu", "lemma": "ciocia", "case": "W", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "construction", "word": "обращение"}, "rule": "vocative", "exception": false, "distractors": [{"form": "ciocia", "case": "M", "number": "sg"}, {"form": "ciocią", "case": "N", "number": "sg"}, {"form": "ciocię", "case": "B", "number": "sg"}]}]},

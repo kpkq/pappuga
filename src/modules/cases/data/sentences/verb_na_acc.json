@@ -31,48 +31,14 @@
       ]
     }]
   },
-  {
-    "id": "verb_na_acc-013", "text": "Patrz na tego {1} {0}!", "translation": "Посмотри на эту большую собаку!",
-    "verified": false, "source": "llm",
-    "slots": [{
-      "answer": "psa", "lemma": "pies", "case": "B", "number": "sg", "gender": "m-anim", "pos": "noun",
-      "trigger": { "type": "verb", "word": "patrzeć na" }, "rule": "verb_na_acc", "exception": false,
-      "distractors": [
-        { "form": "pies", "case": "M", "number": "sg" },
-        { "form": "psem", "case": "N", "number": "sg" },
-        { "form": "psie", "case": "Ms", "number": "sg" }
-      ]
-    }, {
-      "answer": "dużego", "lemma": "duży", "case": "B", "number": "sg", "gender": "m-anim", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "verb", "word": "patrzeć na" }, "rule": "verb_na_acc", "exception": false,
-      "distractors": [
-        { "form": "dużą", "case": "B", "number": "sg", "gender": "f" },
-        { "form": "duży", "case": "M", "number": "sg" },
-        { "form": "dużym", "case": "N", "number": "sg" }
-      ]
-    }]
-  },
-  {
-    "id": "verb_na_acc-014", "text": "Czekamy na {1} {0}.", "translation": "Мы ждём нового врача.",
-    "verified": false, "source": "llm",
-    "slots": [{
-      "answer": "lekarza", "lemma": "lekarz", "case": "B", "number": "sg", "gender": "m-pers", "pos": "noun",
-      "trigger": { "type": "verb", "word": "czekać na" }, "rule": "verb_na_acc", "exception": false,
-      "distractors": [
-        { "form": "lekarz", "case": "M", "number": "sg" },
-        { "form": "lekarzem", "case": "N", "number": "sg" },
-        { "form": "lekarzu", "case": "Ms", "number": "sg" }
-      ]
-    }, {
-      "answer": "nowego", "lemma": "nowy", "case": "B", "number": "sg", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "verb", "word": "czekać na" }, "rule": "verb_na_acc", "exception": false,
-      "distractors": [
-        { "form": "nową", "case": "B", "number": "sg", "gender": "f" },
-        { "form": "nowy", "case": "M", "number": "sg" },
-        { "form": "nowym", "case": "N", "number": "sg" }
-      ]
-    }]
-  },
+  {"id": "verb_na_acc-013", "text": "Patrz na tę {1} {0}!", "translation": "Посмотри на эту маленькую утку!", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "kaczkę", "lemma": "kaczka", "case": "B", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "patrzeć na"}, "rule": "verb_na_acc", "exception": false, "distractors": [{"form": "kaczki", "case": "D", "number": "sg"}, {"form": "kaczka", "case": "M", "number": "sg"}, {"form": "kaczką", "case": "N", "number": "sg"}]},
+     {"answer": "małą", "lemma": "mały", "case": "B", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "patrzeć na"}, "rule": "verb_na_acc", "exception": false, "distractors": [{"form": "mały", "case": "B", "number": "sg", "gender": "m-inan"}, {"form": "małej", "case": "D", "number": "sg"}, {"form": "mała", "case": "M", "number": "sg"}]}]},
+  {"id": "verb_na_acc-014", "text": "Babcia czeka na {1} {0} od wnuka.", "translation": "Бабушка ждёт длинного письма от внука.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "list", "lemma": "list", "case": "B", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "verb", "word": "czekać na"}, "rule": "verb_na_acc", "exception": false, "distractors": [{"form": "listu", "case": "D", "number": "sg"}, {"form": "listem", "case": "N", "number": "sg"}, {"form": "listowi", "case": "C", "number": "sg"}]},
+     {"answer": "długi", "lemma": "długi", "case": "B", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "czekać na"}, "rule": "verb_na_acc", "exception": false, "distractors": [{"form": "długą", "case": "B", "number": "sg", "gender": "f"}, {"form": "długiego", "case": "D", "number": "sg"}, {"form": "długim", "case": "N", "number": "sg"}]}]},
   {"id": "verb_na_acc-015", "text": "Czekamy na {0} od rana.", "translation": "Мы ждём механика с утра.", "verified": false, "source": "llm",
    "slots": [
      {"answer": "mechanika", "lemma": "mechanik", "case": "B", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "verb", "word": "czekać na"}, "rule": "verb_na_acc", "exception": false, "distractors": [{"form": "mechanik", "case": "M", "number": "sg"}, {"form": "mechanikiem", "case": "N", "number": "sg"}, {"form": "mechanikowi", "case": "C", "number": "sg"}]}]},

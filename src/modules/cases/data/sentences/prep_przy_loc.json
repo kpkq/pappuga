@@ -51,26 +51,8 @@
       ]
     }]
   },
-  {
-    "id": "prep_przy_loc-012", "text": "Nie mów o tym przy {1} {0}.", "translation": "Не говори об этом при маленьких детях.",
-    "verified": false, "source": "llm",
-    "slots": [{
-      "answer": "dzieciach", "lemma": "dziecko", "case": "Ms", "number": "pl", "gender": "n", "pos": "noun",
-      "trigger": { "type": "prep", "word": "przy" }, "rule": "prep_przy_loc", "exception": true,
-      "exceptionNote": "dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach",
-      "distractors": [
-        { "form": "dziećmi", "case": "N", "number": "pl" },
-        { "form": "dzieci", "case": "D", "number": "pl" },
-        { "form": "dzieciom", "case": "C", "number": "pl" }
-      ]
-    }, {
-      "answer": "małych", "lemma": "mały", "case": "Ms", "number": "pl", "gender": "n", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "prep", "word": "przy" }, "rule": "prep_przy_loc", "exception": false,
-      "distractors": [
-        { "form": "małej", "case": "Ms", "number": "sg", "gender": "f" },
-        { "form": "małymi", "case": "N", "number": "pl" },
-        { "form": "małym", "case": "C", "number": "pl" }
-      ]
-    }]
-  }
+  {"id": "prep_przy_loc-012", "text": "Nie rozmawiaj przez telefon przy {1} {0}.", "translation": "Не разговаривай по телефону при новых клиентах.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "klientach", "lemma": "klient", "case": "Ms", "number": "pl", "gender": "m-pers", "pos": "noun", "trigger": {"type": "prep", "word": "przy"}, "rule": "prep_przy_loc", "exception": false, "distractors": [{"form": "klientami", "case": "N", "number": "pl"}, {"form": "klientom", "case": "C", "number": "pl"}, {"form": "klientów", "case": "B", "number": "pl"}]},
+     {"answer": "nowych", "lemma": "nowy", "case": "Ms", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "przy"}, "rule": "prep_przy_loc", "exception": false, "distractors": [{"form": "nowej", "case": "Ms", "number": "sg", "gender": "f"}, {"form": "nowymi", "case": "N", "number": "pl"}, {"form": "nowym", "case": "C", "number": "pl"}]}]}
 ]

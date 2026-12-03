@@ -110,28 +110,10 @@
       ]
     }]
   },
-  {
-    "id": "verb_dat-013", "text": "Dziękuję moim {1} {0} za wszystko.", "translation": "Благодарю моих дорогих друзей за всё.",
-    "verified": false, "source": "llm",
-    "slots": [{
-      "answer": "przyjaciołom", "lemma": "przyjaciel", "case": "C", "number": "pl", "gender": "m-pers", "pos": "noun",
-      "trigger": { "type": "verb", "word": "dziękować" }, "rule": "verb_dat", "exception": true,
-      "exceptionNote": "przyjaciel, мн. ч.: przyjaciele, przyjaciół, przyjaciołom, przyjaciółmi, o przyjaciołach",
-      "distractors": [
-        { "form": "przyjaciołach", "case": "Ms", "number": "pl" },
-        { "form": "przyjaciół", "case": "D", "number": "pl" },
-        { "form": "przyjaciółmi", "case": "N", "number": "pl" }
-      ]
-    }, {
-      "answer": "drogim", "lemma": "drogi", "case": "C", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "verb", "word": "dziękować" }, "rule": "verb_dat", "exception": false,
-      "distractors": [
-        { "form": "drogiemu", "case": "C", "number": "sg", "gender": "m-anim" },
-        { "form": "drogich", "case": "Ms", "number": "pl" },
-        { "form": "drogimi", "case": "N", "number": "pl" }
-      ]
-    }]
-  },
+  {"id": "verb_dat-013", "text": "Dziękuję {1} {0} za pomoc przy przeprowadzce.", "translation": "Спасибо приветливым соседям за помощь с переездом.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "sąsiadom", "lemma": "sąsiad", "case": "C", "number": "pl", "gender": "m-pers", "pos": "noun", "trigger": {"type": "verb", "word": "dziękować"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "sąsiadów", "case": "B", "number": "pl"}, {"form": "sąsiedzi", "case": "M", "number": "pl"}, {"form": "sąsiadami", "case": "N", "number": "pl"}]},
+     {"answer": "miłym", "lemma": "miły", "case": "C", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "dziękować"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "miłej", "case": "C", "number": "sg", "gender": "f"}, {"form": "miłych", "case": "B", "number": "pl"}, {"form": "mili", "case": "M", "number": "pl"}]}]},
   {"id": "verb_dat-014", "text": "W soboty pomagam {1} {0} robić zakupy.", "translation": "По субботам я помогаю старой соседке делать покупки.", "verified": false, "source": "llm",
    "slots": [
      {"answer": "sąsiadce", "lemma": "sąsiadka", "case": "C", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "pomagać"}, "rule": "verb_dat", "exception": false, "distractors": [{"form": "sąsiadkę", "case": "B", "number": "sg"}, {"form": "sąsiadki", "case": "D", "number": "sg"}, {"form": "sąsiadka", "case": "M", "number": "sg"}]},

@@ -44,28 +44,12 @@
       ]
     }]
   },
-  {
-    "id": "prep_place_instr-013", "text": "Lampa wisi nad {1} {0}.", "translation": "Лампа висит над большим столом.",
-    "verified": false, "source": "llm",
-    "slots": [{
-      "answer": "stołem", "lemma": "stół", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun",
-      "trigger": { "type": "prep", "word": "nad" }, "rule": "prep_place_instr", "exception": false,
-      "distractors": [
-        { "form": "stole", "case": "Ms", "number": "sg" },
-        { "form": "stół", "case": "B", "number": "sg" },
-        { "form": "stołu", "case": "D", "number": "sg" }
-      ]
-    }, {
-      "answer": "dużym", "lemma": "duży", "case": "N", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "prep", "word": "nad" }, "rule": "prep_place_instr", "exception": false,
-      "distractors": [
-        { "form": "dużą", "case": "N", "number": "sg", "gender": "f" },
-        { "form": "duży", "case": "B", "number": "sg" },
-        { "form": "dużego", "case": "D", "number": "sg" }
-      ]
-    }]
-  },
-  {"id": "prep_place_instr-014", "text": "Zostawiłem rower przed {0}.", "translation": "Я оставил велосипед перед магазином.", "verified": false, "source": "llm",
+  {"id": "prep_place_instr-013", "text": "Mieszkamy nad {1} {0}.", "translation": "Мы живём на берегу красивого озера.", "verified": false, "source": "llm",
    "slots": [
-     {"answer": "sklepem", "lemma": "sklep", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "przed"}, "rule": "prep_place_instr", "exception": false, "distractors": [{"form": "sklep", "case": "M", "number": "sg"}, {"form": "sklepie", "case": "Ms", "number": "sg"}, {"form": "sklepu", "case": "D", "number": "sg"}]}]}
+     {"answer": "jeziorem", "lemma": "jezioro", "case": "N", "number": "sg", "gender": "n", "pos": "noun", "trigger": {"type": "prep", "word": "nad"}, "rule": "prep_place_instr", "exception": false, "distractors": [{"form": "jezioro", "case": "M", "number": "sg"}, {"form": "jeziorze", "case": "Ms", "number": "sg"}, {"form": "jeziora", "case": "D", "number": "sg"}]},
+     {"answer": "pięknym", "lemma": "piękny", "case": "N", "number": "sg", "gender": "n", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "nad"}, "rule": "prep_place_instr", "exception": false, "distractors": [{"form": "piękną", "case": "N", "number": "sg", "gender": "f"}, {"form": "piękne", "case": "M", "number": "sg"}, {"form": "pięknego", "case": "D", "number": "sg"}]}]},
+  {"id": "prep_place_instr-014", "text": "Autobus zatrzymuje się przed {1} {0}.", "translation": "Автобус останавливается перед новой больницей.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "szpitalem", "lemma": "szpital", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "przed"}, "rule": "prep_place_instr", "exception": false, "distractors": [{"form": "szpital", "case": "M", "number": "sg"}, {"form": "szpitalu", "case": "Ms", "number": "sg"}, {"form": "szpitala", "case": "D", "number": "sg"}]},
+     {"answer": "nowym", "lemma": "nowy", "case": "N", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "przed"}, "rule": "prep_place_instr", "exception": false, "distractors": [{"form": "nową", "case": "N", "number": "sg", "gender": "f"}, {"form": "nowy", "case": "M", "number": "sg"}, {"form": "nowego", "case": "D", "number": "sg"}]}]}
 ]

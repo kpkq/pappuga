@@ -62,28 +62,10 @@
       ]
     }]
   },
-  {
-    "id": "quantity_gen-012", "text": "W parku jest dużo {1} {0}.", "translation": "В парке много маленьких детей.",
-    "verified": false, "source": "llm",
-    "slots": [{
-      "answer": "dzieci", "lemma": "dziecko", "case": "D", "number": "pl", "gender": "n", "pos": "noun",
-      "trigger": { "type": "quantity", "word": "dużo" }, "rule": "quantity_gen", "exception": true,
-      "exceptionNote": "dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach",
-      "distractors": [
-        { "form": "dzieciach", "case": "Ms", "number": "pl" },
-        { "form": "dzieciom", "case": "C", "number": "pl" },
-        { "form": "dziećmi", "case": "N", "number": "pl" }
-      ]
-    }, {
-      "answer": "małych", "lemma": "mały", "case": "D", "number": "pl", "gender": "n", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "quantity", "word": "dużo" }, "rule": "quantity_gen", "exception": false,
-      "distractors": [
-        { "form": "małej", "case": "D", "number": "sg", "gender": "f" },
-        { "form": "małe", "case": "B", "number": "pl" },
-        { "form": "małym", "case": "C", "number": "pl" }
-      ]
-    }]
-  },
+  {"id": "quantity_gen-012", "text": "W autobusie jest dużo {1} {0}.", "translation": "В автобусе много молодых студентов.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "studentów", "lemma": "student", "case": "D", "number": "pl", "gender": "m-pers", "pos": "noun", "trigger": {"type": "quantity", "word": "dużo"}, "rule": "quantity_gen", "exception": false, "distractors": [{"form": "studenci", "case": "M", "number": "pl"}, {"form": "studentami", "case": "N", "number": "pl"}, {"form": "studentom", "case": "C", "number": "pl"}]},
+     {"answer": "młodych", "lemma": "młody", "case": "D", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0, "trigger": {"type": "quantity", "word": "dużo"}, "rule": "quantity_gen", "exception": false, "distractors": [{"form": "młodej", "case": "D", "number": "sg", "gender": "f"}, {"form": "młodzi", "case": "M", "number": "pl"}, {"form": "młodymi", "case": "N", "number": "pl"}]}]},
   {"id": "quantity_gen-013", "text": "Kup jeszcze kawałek {0}.", "translation": "Купи ещё кусок сыра.", "verified": false, "source": "llm",
    "slots": [
      {"answer": "sera", "lemma": "ser", "case": "D", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "quantity", "word": "kawałek"}, "rule": "quantity_gen", "exception": false, "distractors": [{"form": "ser", "case": "B", "number": "sg"}, {"form": "serem", "case": "N", "number": "sg"}, {"form": "serowi", "case": "C", "number": "sg"}]}]},

@@ -31,28 +31,10 @@
   {"id":"possession_gen-009","text":"Znasz imię tego {0}?","translation":"Ты знаешь кличку этой лошади?","verified":false,"source":"llm","slots":[{"answer":"konia","lemma":"koń","case":"D","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"construction","word":"imię"},"rule":"possession_gen","exception":false,"distractors":[{"form":"koń","case":"M","number":"sg"},{"form":"koniem","case":"N","number":"sg"},{"form":"koniowi","case":"C","number":"sg"}]}]},
   {"id":"possession_gen-010","text":"Ceny {0} ciągle rosną.","translation":"Цены на квартиры постоянно растут.","verified":false,"source":"llm","slots":[{"answer":"mieszkań","lemma":"mieszkanie","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"construction","word":"ceny"},"rule":"possession_gen","exception":false,"distractors":[{"form":"mieszkania","case":"M","number":"pl"},{"form":"mieszkaniami","case":"N","number":"pl"},{"form":"mieszkaniu","case":"Ms","number":"sg"}]}]},
   {"id":"possession_gen-011","text":"Kolor {1} {0} mi się nie podoba.","translation":"Мне не нравится цвет новой машины.","verified":false,"source":"llm","slots":[{"answer":"samochodu","lemma":"samochód","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"kolor"},"rule":"possession_gen","exception":false,"tags":["alternation"],"distractors":[{"form":"samochód","case":"M","number":"sg"},{"form":"samochodem","case":"N","number":"sg"},{"form":"samochodzie","case":"Ms","number":"sg"}]},{"answer":"nowego","lemma":"nowy","case":"D","number":"sg","gender":"m-inan","pos":"adj","trigger":{"type":"construction","word":"kolor"},"rule":"possession_gen","exception":false,"distractors":[{"form":"nowej","case":"D","number":"sg","gender":"f"},{"form":"nowy","case":"B","number":"sg"},{"form":"nowym","case":"Ms","number":"sg"}],"agreesWith":0}]},
-  {
-    "id": "possession_gen-012", "text": "To jest pokój naszych {1} {0}.", "translation": "Это комната наших маленьких детей.",
-    "verified": false, "source": "llm",
-    "slots": [{
-      "answer": "dzieci", "lemma": "dziecko", "case": "D", "number": "pl", "gender": "n", "pos": "noun",
-      "trigger": { "type": "construction", "word": "pokój" }, "rule": "possession_gen", "exception": true,
-      "exceptionNote": "dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach",
-      "distractors": [
-        { "form": "dzieciach", "case": "Ms", "number": "pl" },
-        { "form": "dzieciom", "case": "C", "number": "pl" },
-        { "form": "dziećmi", "case": "N", "number": "pl" }
-      ]
-    }, {
-      "answer": "małych", "lemma": "mały", "case": "D", "number": "pl", "gender": "n", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "construction", "word": "pokój" }, "rule": "possession_gen", "exception": false,
-      "distractors": [
-        { "form": "małej", "case": "D", "number": "sg", "gender": "f" },
-        { "form": "małe", "case": "B", "number": "pl" },
-        { "form": "małym", "case": "C", "number": "pl" }
-      ]
-    }]
-  },
+  {"id": "possession_gen-012", "text": "Biuro {1} {0} jest na trzecim piętrze.", "translation": "Офис нового начальника на третьем этаже.", "verified": false, "source": "llm",
+   "slots": [
+     {"answer": "szefa", "lemma": "szef", "case": "D", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "construction", "word": "biuro"}, "rule": "possession_gen", "exception": false, "distractors": [{"form": "szef", "case": "M", "number": "sg"}, {"form": "szefem", "case": "N", "number": "sg"}, {"form": "szefowi", "case": "C", "number": "sg"}]},
+     {"answer": "nowego", "lemma": "nowy", "case": "D", "number": "sg", "gender": "m-pers", "pos": "adj", "agreesWith": 0, "trigger": {"type": "construction", "word": "biuro"}, "rule": "possession_gen", "exception": false, "distractors": [{"form": "nowej", "case": "D", "number": "sg", "gender": "f"}, {"form": "nowy", "case": "M", "number": "sg"}, {"form": "nowym", "case": "N", "number": "sg"}]}]},
   {"id": "possession_gen-013", "text": "To jest samochód naszego {0}.", "translation": "Это машина нашего учителя.", "verified": false, "source": "llm",
    "slots": [
      {"answer": "nauczyciela", "lemma": "nauczyciel", "case": "D", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "construction", "word": "samochód"}, "rule": "possession_gen", "exception": false, "distractors": [{"form": "nauczyciel", "case": "M", "number": "sg"}, {"form": "nauczycielem", "case": "N", "number": "sg"}, {"form": "nauczycielowi", "case": "C", "number": "sg"}]}]},
