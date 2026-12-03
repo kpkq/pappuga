@@ -1,0 +1,32 @@
+# Проверка каждого pull request до мержа: данные, тесты, сборка — то же, что делает деплой.
+# Чтобы без зелёной проверки нельзя было влить PR: Settings → Branches (или Rules) → правило для main →
+# «Require status checks to pass» → выбрать проверку «checks».
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Новый пуш в ту же ветку отменяет недоделанную проверку предыдущего
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run validate
+      - run: npm test
+      - run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
