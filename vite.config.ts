@@ -4,6 +4,9 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  // GitHub Pages отдаёт сайт из подпапки /<репозиторий>/ — workflow передаёт её в BASE_PATH.
+  // Локально остаётся '/'.
+  base: process.env.BASE_PATH ?? '/',
   plugins: [react(), tailwindcss()],
   server: {
     // Доступ с телефона: домашний Wi-Fi и Tailscale (http://100.x.y.z:5173 или http://andreipc:5173)
