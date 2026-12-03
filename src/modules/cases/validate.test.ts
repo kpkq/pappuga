@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import rulesJson from './data/rules.json';
 import type { Rule, Sentence } from './types';
-import { validateRules, validateSentences } from './validate';
+import { diversityWarnings, validateRules, validateSentences } from './validate';
 import { slotTags } from './tags';
 
 const rules = rulesJson as Rule[];
@@ -77,6 +77,42 @@ describe('validateSentences', () => {
 
   it('ловит дубликаты id', () => {
     expect(validateSentences([good(), good()], rules).errors.join()).toMatch(/дубликат/);
+  });
+});
+
+describe('diversityWarnings', () => {
+  const make = (id: string, lemma: string, word: string): Sentence => {
+    const s = good();
+    s.id = id;
+    s.slots[0].lemma = lemma;
+    s.slots[0].trigger.word = word;
+    return s;
+  };
+
+  it('предупреждает о лемме, повторённой больше 2 раз в правиле', () => {
+    const list = ['a', 'b', 'c'].map((id) => make(id, 'kot', 'nie mam'));
+    expect(diversityWarnings(list).join()).toMatch(/лемма «kot» — в 3/);
+  });
+
+  it('предупреждает о триггере больше чем в трети предложений (много вариантов)', () => {
+    const words = ['nie mam', 'nie mam', 'nie mam', 'nie znam', 'nie lubię', 'nie widzę', 'nie piję', 'nie jem', 'nie kupię'];
+    const list = words.map((w, i) => make(`s${i}`, `l${i}`, w));
+    const w = diversityWarnings(list);
+    expect(w).toHaveLength(0);
+    list.push(make('s9', 'l9', 'nie mam'));
+    expect(diversityWarnings(list).join()).toMatch(/триггер «nie mam» — 4 из 10/);
+  });
+
+  it('при двух вариантах триггера терпит перекос до 75%', () => {
+    const words = ['w', 'w', 'w', 'w', 'na', 'na'];
+    expect(diversityWarnings(words.map((w, i) => make(`s${i}`, `l${i}`, w)))).toEqual([]);
+    const skewed = ['na', 'na', 'na', 'na', 'na', 'na', 'w'];
+    expect(diversityWarnings(skewed.map((w, i) => make(`s${i}`, `l${i}`, w))).join()).toMatch(/«na» — 6 из 7/);
+  });
+
+  it('не ругается на правило с единственным триггером', () => {
+    const list = [0, 1, 2, 3, 4, 5].map((i) => make(`s${i}`, `l${i}`, 'przy'));
+    expect(diversityWarnings(list)).toEqual([]);
   });
 });
 

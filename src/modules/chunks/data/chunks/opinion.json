@@ -100,7 +100,7 @@
       { "text": "jeśli dotyczy", "kind": "word" },
       { "text": "jeśli chodzą o", "kind": "other" }
     ],
-    "rules": ["prep_acc"],
+    "rules": ["prep_o_acc"],
     "l1Trap": "«Что касается денег» — Р. п., а после o нужен Biernik: jeśli chodzi o pieniądze.",
     "verified": false
   },

@@ -160,7 +160,7 @@
               "kind": "case",
               "why": "chodzi o coś — Biernik: o dyscyplinę",
               "rules": [
-                "prep_acc"
+                "prep_o_acc"
               ]
             },
             {
@@ -279,7 +279,7 @@
               "kind": "case",
               "why": "chodzi o coś — Biernik: o to",
               "rules": [
-                "prep_acc"
+                "prep_o_acc"
               ]
             },
             {
@@ -325,7 +325,7 @@
               "kind": "prep",
               "why": "«ссориться из-за чего-то» — kłócić się o coś (Biernik)",
               "rules": [
-                "prep_acc"
+                "prep_o_acc"
               ]
             },
             {

@@ -289,6 +289,47 @@ export function validateReference(ref: Reference): ValidationResult {
   return { errors, warnings: [] };
 }
 
+/** Пороги разнообразия внутри правила (SPEC §9). */
+export const DIVERSITY = { maxLemmaPerRule: 2, maxTriggerShare: 1 / 3, fairShareFactor: 1.5, minSentences: 6 };
+
+/**
+ * Предупреждения о разнообразии (не ошибки): лемма-ответ чаще 2 раз в правиле;
+ * один триггер больше чем в трети предложений правила. Если вариантов триггера мало (k = 2–4),
+ * порог — 1,5 «равной доли» (1,5/k): w / na или «to jest / to są» поровну — это норма.
+ * Прилагательные не считаются (их лемма повторяется естественно), местоименные правила — тоже.
+ */
+export function diversityWarnings(sentences: Sentence[]): string[] {
+  const byRule = new Map<string, Sentence[]>();
+  for (const s of sentences) {
+    const rule = s.slots[0]?.rule;
+    if (rule) byRule.set(rule, [...(byRule.get(rule) ?? []), s]);
+  }
+  const warnings: string[] = [];
+  for (const [rule, list] of [...byRule.entries()].sort()) {
+    if (!rule.startsWith('pron_')) {
+      const lemmas = new Map<string, number>();
+      for (const s of list) {
+        const seen = new Set(s.slots.filter((sl) => sl.pos !== 'adj').map((sl) => sl.lemma));
+        for (const l of seen) lemmas.set(l, (lemmas.get(l) ?? 0) + 1);
+      }
+      for (const [l, n] of lemmas)
+        if (n > DIVERSITY.maxLemmaPerRule) warnings.push(`${rule}: лемма «${l}» — в ${n} предложениях (больше ${DIVERSITY.maxLemmaPerRule})`);
+    }
+    if (list.length < DIVERSITY.minSentences) continue;
+    const triggers = new Map<string, number>();
+    for (const s of list) {
+      const seen = new Set(s.slots.filter((sl) => sl.trigger.type !== 'none').map((sl) => sl.trigger.word));
+      for (const t of seen) triggers.set(t, (triggers.get(t) ?? 0) + 1);
+    }
+    if (triggers.size < 2) continue;
+    const share = Math.max(DIVERSITY.maxTriggerShare, DIVERSITY.fairShareFactor / triggers.size);
+    for (const [t, n] of triggers)
+      if (n > list.length * share)
+        warnings.push(`${rule}: триггер «${t}» — ${n} из ${list.length} предложений (порог ${Math.floor(list.length * share)})`);
+  }
+  return warnings;
+}
+
 /** Текстовый отчёт о покрытии: по правилам, падежам, родам, числам, исключениям. */
 export function coverageReport(sentences: Sentence[]): string {
   const count = (key: (sl: Slot) => string) => {

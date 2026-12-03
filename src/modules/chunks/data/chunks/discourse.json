@@ -288,7 +288,7 @@
       { "text": "chodzi na to, że", "kind": "prep" }
     ],
     "pattern": "chodzi o coś",
-    "rules": ["prep_acc"],
+    "rules": ["prep_o_acc"],
     "verified": false
   }
 ]

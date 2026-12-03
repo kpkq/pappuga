@@ -21,7 +21,7 @@
       { "text": "podać wniosek o wizę", "kind": "word" }
     ],
     "pattern": "złożyć wniosek o coś",
-    "rules": ["prep_acc"],
+    "rules": ["prep_o_acc"],
     "l1Trap": "По-русски «подать заявление на…», а по-польски złożyć (не podać) wniosek o + Biernik.",
     "verified": false,
     "note": "Так же: złożyć wniosek o kartę pobytu — подать на карту побыту."
@@ -268,7 +268,7 @@
       { "text": "przedłużyć umowę pracy", "kind": "case" },
       { "text": "prodłużyć umowę o pracę", "kind": "word" }
     ],
-    "rules": ["prep_acc"],
+    "rules": ["prep_o_acc"],
     "l1Trap": "«Трудовой договор» — umowa o pracę: o + Biernik. И продлевают «на год» — o rok.",
     "verified": false
   },

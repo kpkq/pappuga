@@ -46,8 +46,8 @@
       "ru": "Родительный",
       "questions": "kogo? czego?",
       "usage": "После отрицания, многих предлогов и глаголов, после слов количества и числительных 5+, принадлежность (чей?).",
-      "prepositions": ["do", "od", "z (откуда)", "bez", "dla", "u", "obok", "koło", "około", "podczas", "według", "wśród", "zamiast", "oprócz", "naprzeciwko", "z powodu"],
-      "verbs": ["szukać", "potrzebować", "słuchać", "uczyć się", "bać się", "unikać", "używać", "pilnować", "życzyć (komuś czegoś)", "nie mieć / nie widzieć… (отрицание)"],
+      "prepositions": ["do", "od", "z (откуда)", "bez", "dla", "u", "obok", "koło", "około", "podczas", "według", "wśród", "zamiast", "oprócz", "naprzeciwko", "z powodu", "w ciągu", "od (сравнение: starszy od)"],
+      "verbs": ["szukać", "potrzebować", "słuchać", "uczyć się", "bać się", "unikać", "używać", "pilnować", "życzyć (komuś czegoś)", "nienawidzić", "bronić", "żałować", "gratulować (komuś czegoś)", "korzystać z", "śmiać się z", "być dumnym z", "nie mieć / nie widzieć… (отрицание)"],
       "endings": {
         "m-pers": {
           "sg": [{"e": "-a", "ex": ["studenta", "brata", "lekarza"]}],
@@ -125,9 +125,9 @@
     "B": {
       "ru": "Винительный",
       "questions": "kogo? co?",
-      "usage": "Прямое дополнение (кого? что?), направление с w / na (куда?), предлоги przez, za, o (prosić o), длительность (cały dzień).",
-      "prepositions": ["przez", "na (куда? на срок)", "w (куда? в устойч. сочетаниях)", "za (за что)", "o (prosić o, pytać o)", "po (за чем: iść po chleb)", "pod / nad / przed / za / między (куда?)"],
-      "verbs": ["mieć", "widzieć", "kochać", "lubić", "znać", "kupować", "czytać", "pisać", "pytać o", "prosić o"],
+      "usage": "Прямое дополнение (кого? что?), направление с w / na / nad / pod (куда?), предлоги przez, za, o (prosić o, dbać o), po (за чем), длительность (cały dzień).",
+      "prepositions": ["przez", "na (куда? на срок)", "w (куда? в устойч. сочетаниях)", "za (за что)", "o (prosić o, dbać o, chodzi o; o dwa lata starszy)", "po (за чем: iść po chleb)", "pod / nad / przed / za / między (куда?)"],
+      "verbs": ["mieć", "widzieć", "kochać", "lubić", "znać", "kupować", "czytać", "pisać", "pytać o", "prosić o", "dbać o", "czekać na", "chorować na", "głosować na", "uważać kogoś za"],
       "endings": {
         "m-pers": {
           "sg": [{"e": "-a (= D)", "ex": ["studenta", "brata"]}, {"e": "-ę", "ex": ["tatę", "kolegę"], "note": "мужчины на -a"}],
@@ -165,9 +165,9 @@
     "N": {
       "ru": "Творительный",
       "questions": "kim? czym? (z kim? z czym?)",
-      "usage": "być / zostać + кем, орудие и транспорт (чем?), z = «с кем», nad / pod / przed / za / między (где?), глаголы interesować się, zajmować się.",
-      "prepositions": ["z (с кем? с чем?)", "nad", "pod", "przed", "za", "między (где?)"],
-      "verbs": ["być", "zostać", "interesować się", "zajmować się", "opiekować się", "kierować", "rządzić", "jechać (автобусом)"],
+      "usage": "być / zostać + кем, орудие и транспорт (чем?), z = «с кем», nad / pod / przed / za / między (где?), przed = «перед, до» (przed obiadem), глаголы interesować się, zajmować się, tęsknić za.",
+      "prepositions": ["z (с кем? с чем?)", "nad", "pod", "przed (где?; когда: przed obiadem)", "za (где?; tęsknić za)", "między (где?)"],
+      "verbs": ["być", "zostać", "interesować się", "zajmować się", "opiekować się", "kierować", "rządzić", "przejmować się", "tęsknić za", "jechać (автобусом)"],
       "endings": {
         "m-pers": {
           "sg": [{"e": "-em", "ex": ["studentem", "lekarzem"]}, {"e": "-iem", "ex": ["Polakiem", "człowiekiem"], "note": "после k, g"}, {"e": "-ą", "ex": ["tatą", "kolegą"], "note": "мужчины на -a"}],
@@ -205,9 +205,9 @@
     "Ms": {
       "ru": "Предложный",
       "questions": "o kim? o czym?",
-      "usage": "Только с предлогами: w / na (где?), o (о ком?), po (после, по), przy.",
-      "prepositions": ["w (где?)", "na (где?)", "o (о ком? о чём?)", "po (после, по)", "przy"],
-      "verbs": ["mówić o", "myśleć o", "marzyć o", "pamiętać o", "być / mieszkać w, na"],
+      "usage": "Только с предлогами: w / na (где?), o (о ком?; во сколько: o piątej), po (после, по), przy; глаголы zależeć na, znać się na, zakochać się w.",
+      "prepositions": ["w (где?)", "na (где?)", "o (о ком? о чём?; o piątej)", "po (после, по)", "przy"],
+      "verbs": ["mówić o", "myśleć o", "marzyć o", "pamiętać o", "być / mieszkać w, na", "zależeć na", "znać się na", "grać na", "zakochać się w", "brać udział w"],
       "endings": {
         "m-pers": {
           "sg": [{"e": "-e", "ex": ["studencie", "profesorze", "bracie"], "note": "с чередованием"}, {"e": "-u", "ex": ["lekarzu", "Polaku", "synu", "panu"]}],
