@@ -6,7 +6,7 @@ import { t } from '../../../core/i18n';
 export function ReferenceLink({ c }: { c: Case }) {
   return (
     <a
-      href={`/rules?tab=${c}`}
+      href={`/rules?tab=${c}#endings`}
       target="_blank"
       rel="noopener"
       className="inline-block text-sm text-brand-700 hover:underline"

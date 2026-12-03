@@ -9,7 +9,7 @@
     },
     {
       "question": "Перед словом есть предлог?",
-      "answer": "Падеж выбирает предлог. Если у предлога несколько падежей (w, na, o, po, za, przed, nad, pod, między, z) — смотри таблицу ниже. Главный вопрос: где? → Miejscownik / Narzędnik, куда? → Biernik.",
+      "answer": "Падеж выбирает предлог. Если у предлога несколько падежей (w, na, o, po, za, przed, nad, pod, między, z) — смотри «Предлоги». Главный вопрос: где? → Miejscownik / Narzędnik, куда? → Biernik.",
       "cases": [
         "D",
         "C",
