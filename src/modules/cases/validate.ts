@@ -329,6 +329,7 @@ export function validateGuide(guide: Guide, rules: Rule[]): ValidationResult {
   const order = (guide.cases ?? []).map((gc) => gc.case);
   if (order.join() !== CASES.join()) errors.push(`guide: падежи должны идти по одному разу: ${CASES.join(', ')}`);
   const ids = new Set<string>();
+  const triggerOwner = new Map<string, string>();
   for (const gc of guide.cases ?? []) {
     const at = `guide ${gc.case}`;
     if (!isStr(gc.summary)) errors.push(`${at}: нет summary`);
@@ -345,6 +346,17 @@ export function validateGuide(guide: Guide, rules: Rule[]): ValidationResult {
       if (!Array.isArray(it.examples) || it.examples.length === 0 || !it.examples.every((e) => isStr(e.pl) && isStr(e.ru)))
         errors.push(`${iat}: нет примеров с переводом`);
       if (isCase(gc.case)) checkRule(iat, it.rule, gc.case);
+      if (it.triggers !== undefined) {
+        if (!it.rule) errors.push(`${iat}: triggers без rule`);
+        if (!Array.isArray(it.triggers) || it.triggers.length === 0 || !it.triggers.every(isStr))
+          errors.push(`${iat}: triggers — непустой список слов`);
+        else
+          for (const w of it.triggers) {
+            const key = `${gc.case}|${it.rule}|${w.toLowerCase()}`;
+            if (triggerOwner.has(key)) errors.push(`${iat}: триггер «${w}» уже у ${triggerOwner.get(key)}`);
+            else triggerOwner.set(key, it.id);
+          }
+      }
     }
   }
   return { errors, warnings: [] };
