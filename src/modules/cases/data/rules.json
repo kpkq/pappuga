@@ -227,7 +227,7 @@
     "id": "prep_place_instr",
     "cases": ["N"],
     "title": "nad / pod / przed / za / między (где?) → Narzędnik",
-    "explanation": "Местоположение с nad, pod, przed, za, między — Narzędnik. При движении (куда?) с теми же предлогами — Biernik: kot wszedł pod stół, jedziemy nad morze, usiadł między nas.",
+    "explanation": "Местоположение с nad, pod, przed, za, między — Narzędnik. При движении (куда?) с теми же предлогами — Biernik: kot wszedł pod stół, jedziemy nad morze, piłka wpadła między drzewa.",
     "examples": ["Kot śpi pod stołem.", "Czekam przed szkołą."]
   },
   {

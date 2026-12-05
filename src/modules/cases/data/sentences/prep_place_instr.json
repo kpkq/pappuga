@@ -5,15 +5,15 @@
      "distractors": [{"form": "łóżko", "case": "B", "number": "sg"}, {"form": "łóżka", "case": "D", "number": "sg"}, {"form": "łóżku", "case": "Ms", "number": "sg"}]}]},
   {"id": "prep_place_instr-002", "text": "Czekam na ciebie przed {0}.", "translation": "Я жду тебя перед кинотеатром.", "source": "llm",
    "slots": [{"answer": "kinem", "lemma": "kino", "case": "N", "number": "sg", "gender": "n", "pos": "noun",
-     "trigger": {"type": "prep", "word": "przed"}, "rule": "prep_place_instr", "exception": false,
+     "trigger": {"type": "prep", "word": "przed (где?)"}, "rule": "prep_place_instr", "exception": false,
      "distractors": [{"form": "kino", "case": "B", "number": "sg"}, {"form": "kina", "case": "D", "number": "sg"}, {"form": "kinie", "case": "Ms", "number": "sg"}]}]},
   {"id": "prep_place_instr-003", "text": "Lampa wisi nad {0}.", "translation": "Лампа висит над столом.", "source": "llm",
    "slots": [{"answer": "stołem", "lemma": "stół", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun",
-     "trigger": {"type": "prep", "word": "nad"}, "rule": "prep_place_instr", "exception": false, "tags": ["alternation"],
+     "trigger": {"type": "prep", "word": "nad (где?)"}, "rule": "prep_place_instr", "exception": false, "tags": ["alternation"],
      "distractors": [{"form": "stół", "case": "B", "number": "sg"}, {"form": "stołu", "case": "D", "number": "sg"}, {"form": "stole", "case": "Ms", "number": "sg"}]}]},
   {"id": "prep_place_instr-004", "text": "Siedziałem między mamą a {0}.", "translation": "Я сидел между мамой и папой.", "source": "llm",
    "slots": [{"answer": "tatą", "lemma": "tata", "case": "N", "number": "sg", "gender": "m-pers", "pos": "noun",
-     "trigger": {"type": "prep", "word": "między"}, "rule": "prep_place_instr", "exception": false,
+     "trigger": {"type": "prep", "word": "między (где?)"}, "rule": "prep_place_instr", "exception": false,
      "distractors": [{"form": "tatę", "case": "B", "number": "sg"}, {"form": "taty", "case": "D", "number": "sg"}, {"form": "tacie", "case": "C", "number": "sg"}]}]},
   {"id":"prep_place_instr-005","text":"Pies śpi pod {1} {0}.","translation":"Собака спит под старым деревом.","source":"llm","slots":[{"answer":"drzewem","lemma":"drzewo","case":"N","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"pod (где?)"},"rule":"prep_place_instr","exception":false,"distractors":[{"form":"drzewo","case":"B","number":"sg"},{"form":"drzewa","case":"D","number":"sg"},{"form":"drzewie","case":"Ms","number":"sg"}]},{"answer":"starym","lemma":"stary","case":"N","number":"sg","gender":"n","pos":"adj","trigger":{"type":"prep","word":"pod (где?)"},"rule":"prep_place_instr","exception":false,"distractors":[{"form":"starą","case":"N","number":"sg","gender":"f"},{"form":"stare","case":"B","number":"sg"},{"form":"starego","case":"D","number":"sg"}],"agreesWith":0}]},
   {"id":"prep_place_instr-006","text":"Za {0} jest mały ogród.","translation":"За домом есть маленький сад.","source":"llm","slots":[{"answer":"domem","lemma":"dom","case":"N","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"za (где?)"},"rule":"prep_place_instr","exception":false,"distractors":[{"form":"dom","case":"B","number":"sg"},{"form":"domu","case":"D","number":"sg"},{"form":"domy","case":"B","number":"pl"}]}]},
@@ -27,7 +27,7 @@
     "source": "llm",
     "slots": [{
       "answer": "domem", "lemma": "dom", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun",
-      "trigger": { "type": "prep", "word": "przed" }, "rule": "prep_place_instr", "exception": true,
+      "trigger": { "type": "prep", "word": "przed (где?)" }, "rule": "prep_place_instr", "exception": true,
       "exceptionNote": "dom: Miejscownik и Wołacz на -u (w domu), а не на -e",
       "distractors": [
         { "form": "domu", "case": "Ms", "number": "sg" },
@@ -36,7 +36,7 @@
       ]
     }, {
       "answer": "dużym", "lemma": "duży", "case": "N", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "prep", "word": "przed" }, "rule": "prep_place_instr", "exception": false,
+      "trigger": { "type": "prep", "word": "przed (где?)" }, "rule": "prep_place_instr", "exception": false,
       "distractors": [
         { "form": "dużą", "case": "N", "number": "sg", "gender": "f" },
         { "form": "duży", "case": "B", "number": "sg" },
@@ -46,10 +46,10 @@
   },
   {"id": "prep_place_instr-013", "text": "Mieszkamy nad {1} {0}.", "translation": "Мы живём на берегу красивого озера.", "source": "llm",
    "slots": [
-     {"answer": "jeziorem", "lemma": "jezioro", "case": "N", "number": "sg", "gender": "n", "pos": "noun", "trigger": {"type": "prep", "word": "nad"}, "rule": "prep_place_instr", "exception": false, "distractors": [{"form": "jezioro", "case": "M", "number": "sg"}, {"form": "jeziorze", "case": "Ms", "number": "sg"}, {"form": "jeziora", "case": "D", "number": "sg"}]},
-     {"answer": "pięknym", "lemma": "piękny", "case": "N", "number": "sg", "gender": "n", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "nad"}, "rule": "prep_place_instr", "exception": false, "distractors": [{"form": "piękną", "case": "N", "number": "sg", "gender": "f"}, {"form": "piękne", "case": "M", "number": "sg"}, {"form": "pięknego", "case": "D", "number": "sg"}]}]},
+     {"answer": "jeziorem", "lemma": "jezioro", "case": "N", "number": "sg", "gender": "n", "pos": "noun", "trigger": {"type": "prep", "word": "nad (где?)"}, "rule": "prep_place_instr", "exception": false, "distractors": [{"form": "jezioro", "case": "M", "number": "sg"}, {"form": "jeziorze", "case": "Ms", "number": "sg"}, {"form": "jeziora", "case": "D", "number": "sg"}]},
+     {"answer": "pięknym", "lemma": "piękny", "case": "N", "number": "sg", "gender": "n", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "nad (где?)"}, "rule": "prep_place_instr", "exception": false, "distractors": [{"form": "piękną", "case": "N", "number": "sg", "gender": "f"}, {"form": "piękne", "case": "M", "number": "sg"}, {"form": "pięknego", "case": "D", "number": "sg"}]}]},
   {"id": "prep_place_instr-014", "text": "Autobus zatrzymuje się przed {1} {0}.", "translation": "Автобус останавливается перед новой больницей.", "source": "llm",
    "slots": [
-     {"answer": "szpitalem", "lemma": "szpital", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "przed"}, "rule": "prep_place_instr", "exception": false, "distractors": [{"form": "szpital", "case": "M", "number": "sg"}, {"form": "szpitalu", "case": "Ms", "number": "sg"}, {"form": "szpitala", "case": "D", "number": "sg"}]},
-     {"answer": "nowym", "lemma": "nowy", "case": "N", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "przed"}, "rule": "prep_place_instr", "exception": false, "distractors": [{"form": "nową", "case": "N", "number": "sg", "gender": "f"}, {"form": "nowy", "case": "M", "number": "sg"}, {"form": "nowego", "case": "D", "number": "sg"}]}]}
+     {"answer": "szpitalem", "lemma": "szpital", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "przed (где?)"}, "rule": "prep_place_instr", "exception": false, "distractors": [{"form": "szpital", "case": "M", "number": "sg"}, {"form": "szpitalu", "case": "Ms", "number": "sg"}, {"form": "szpitala", "case": "D", "number": "sg"}]},
+     {"answer": "nowym", "lemma": "nowy", "case": "N", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "przed (где?)"}, "rule": "prep_place_instr", "exception": false, "distractors": [{"form": "nową", "case": "N", "number": "sg", "gender": "f"}, {"form": "nowy", "case": "M", "number": "sg"}, {"form": "nowego", "case": "D", "number": "sg"}]}]}
 ]
