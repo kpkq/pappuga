@@ -1,0 +1,338 @@
+[
+  {
+    "id": "contrast-001",
+    "topic": "contrast",
+    "pl": "starszy ode mnie",
+    "ru": "старше меня",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["starsza ode mnie", "starszy niż ja", "starsza niż ja"],
+    "variants": [
+      { "pl": "starszy od ciebie", "ru": "старше тебя", "accept": ["starsza od ciebie", "starszy niż ty", "starsza niż ty"] },
+      { "pl": "starszy od brata", "ru": "старше брата", "accept": ["starsza od brata", "starszy niż brat", "starsza niż brat"] }
+    ],
+    "examples": [
+      { "text": "Mój mąż jest {0} o pięć lat.", "answer": "starszy ode mnie", "accept": ["starszy niż ja"], "ru": "Мой муж старше меня на пять лет." },
+      { "text": "Ona jest {0}, ale wygląda młodziej.", "answer": "starsza od ciebie", "accept": ["starsza niż ty"], "ru": "Она старше тебя, но выглядит моложе." },
+      { "text": "Kasia jest {0} o rok.", "answer": "starsza od brata", "accept": ["starsza niż brat"], "ru": "Кася старше брата на год." }
+    ],
+    "distractors": [
+      { "text": "starszy mnie", "kind": "case" },
+      { "text": "starszy od mnie", "kind": "other" },
+      { "text": "starszy za mnie", "kind": "prep" }
+    ],
+    "pattern": "starszy od kogoś / niż ktoś",
+    "rules": ["prep_gen"],
+    "l1Trap": "«Старше меня» без предлога не скажешь: od + Dopełniacz (ode mnie, od ciebie, od brata) или niż + Mianownik (niż ja).",
+    "note": "Перед mnie предлог od получает -e: ode mnie."
+  },
+  {
+    "id": "contrast-002",
+    "topic": "contrast",
+    "pl": "wolę kawę od herbaty",
+    "ru": "я предпочитаю кофе чаю",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["wolę kawę niż herbatę"],
+    "variants": [
+      { "pl": "wolę morze od gór", "ru": "я предпочитаю море горам", "accept": ["wolę morze niż góry"] }
+    ],
+    "examples": [
+      { "text": "Rano {0}.", "answer": "wolę kawę od herbaty", "accept": ["wolę kawę niż herbatę"], "ru": "По утрам я предпочитаю кофе чаю." },
+      { "text": "Na urlop jeżdżę nad morze, bo {0}.", "answer": "wolę morze od gór", "accept": ["wolę morze niż góry"], "ru": "В отпуск я езжу на море, потому что предпочитаю море горам." },
+      { "text": "Zawsze {0}.", "answer": "wolałem kawę od herbaty", "accept": ["wolałam kawę od herbaty", "wolałem kawę niż herbatę", "wolałam kawę niż herbatę"], "ru": "Я всегда предпочитал кофе чаю." }
+    ],
+    "distractors": [
+      { "text": "wolę kawę herbacie", "kind": "case" },
+      { "text": "wolę kawa od herbaty", "kind": "case" },
+      { "text": "wolę kawę od herbatę", "kind": "case" }
+    ],
+    "pattern": "woleć coś od czegoś / niż coś",
+    "rules": ["direct_object_acc", "prep_gen"],
+    "l1Trap": "По-русски «предпочитаю чаю» — дательный, а по-польски od + Dopełniacz (od herbaty) или niż + Biernik (niż herbatę)."
+  },
+  {
+    "id": "contrast-003",
+    "topic": "contrast",
+    "pl": "jest podobny do mamy",
+    "ru": "он похож на маму",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "jest podobna do taty", "ru": "она похожа на папу" }
+    ],
+    "examples": [
+      { "text": "Mały Jaś {0}.", "answer": "jest podobny do mamy", "ru": "Маленький Ясь похож на маму." },
+      { "text": "Córka {0}, ma jego oczy.", "answer": "jest podobna do taty", "ru": "Дочь похожа на папу, у неё его глаза." },
+      { "text": "Wszyscy mówią, że {0}.", "answer": "jestem podobny do mamy", "accept": ["jestem podobna do mamy"], "ru": "Все говорят, что я похож на маму." }
+    ],
+    "distractors": [
+      { "text": "jest podobny na mamę", "kind": "prep" },
+      { "text": "jest podobny do mamę", "kind": "case" },
+      { "text": "jest podobny mamie", "kind": "case" }
+    ],
+    "pattern": "podobny do kogoś",
+    "rules": ["prep_gen"],
+    "l1Trap": "По-русски «похож на маму» — на + винительный, а по-польски do + Dopełniacz: podobny do mamy."
+  },
+  {
+    "id": "contrast-004",
+    "topic": "contrast",
+    "pl": "dwa razy większy",
+    "ru": "в два раза больше (какой?)",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["dwa razy większa", "dwa razy większe"],
+    "variants": [
+      { "pl": "dwa razy więcej", "ru": "в два раза больше (сколько?)" }
+    ],
+    "examples": [
+      { "text": "Nowe mieszkanie jest {0}.", "answer": "dwa razy większe", "ru": "Новая квартира в два раза больше." },
+      { "text": "Ten pokój jest {0} niż tamten.", "answer": "dwa razy większy", "ru": "Эта комната в два раза больше, чем та." },
+      { "text": "Teraz zarabiam {0} niż rok temu.", "answer": "dwa razy więcej", "ru": "Теперь я зарабатываю в два раза больше, чем год назад." }
+    ],
+    "distractors": [
+      { "text": "w dwa razy większy", "kind": "prep" },
+      { "text": "dwa raza większy", "kind": "case" },
+      { "text": "dwóch razy większy", "kind": "case" }
+    ],
+    "l1Trap": "«В два раза» — без предлога: dwa razy, trzy razy.",
+    "note": "większy — какой? (о размере предмета), więcej — сколько? (о количестве). По-русски и то и другое «больше»."
+  },
+  {
+    "id": "contrast-005",
+    "topic": "contrast",
+    "pl": "o wiele lepszy",
+    "ru": "гораздо лучше (какой?)",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["o wiele lepsza", "o wiele lepsze", "dużo lepszy", "dużo lepsza", "dużo lepsze"],
+    "variants": [
+      { "pl": "o wiele lepiej", "ru": "гораздо лучше (как?)", "accept": ["dużo lepiej"] }
+    ],
+    "examples": [
+      { "text": "Ten telefon jest {0} od starego.", "answer": "o wiele lepszy", "accept": ["dużo lepszy"], "ru": "Этот телефон гораздо лучше старого." },
+      { "text": "Nowa praca jest {0}.", "answer": "o wiele lepsza", "accept": ["dużo lepsza"], "ru": "Новая работа гораздо лучше." },
+      { "text": "Dziś mówisz po polsku {0}.", "answer": "o wiele lepiej", "accept": ["dużo lepiej"], "ru": "Сегодня ты говоришь по-польски гораздо лучше." }
+    ],
+    "distractors": [
+      { "text": "na wiele lepszy", "kind": "prep" },
+      { "text": "o wielu lepszy", "kind": "case" },
+      { "text": "o wiele bardziej dobry", "kind": "other" }
+    ],
+    "l1Trap": "«Гораздо» — o wiele (с предлогом o) или разговорное dużo.",
+    "note": "lepszy — какой? (о предмете), lepiej — как? (о действии). По-русски и то и другое «лучше»."
+  },
+  {
+    "id": "contrast-006",
+    "topic": "contrast",
+    "pl": "bardziej niż ty",
+    "ru": "больше, чем ты (люблю, хочу)",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "bardziej niż kiedykolwiek", "ru": "больше, чем когда-либо" }
+    ],
+    "examples": [
+      { "text": "Kocham cię {0} mnie.", "answer": "bardziej niż ty", "ru": "Я люблю тебя больше, чем ты меня." },
+      { "text": "On chce tego {0}.", "answer": "bardziej niż ty", "ru": "Он хочет этого больше, чем ты." },
+      { "text": "Teraz potrzebuję cię {0}.", "answer": "bardziej niż kiedykolwiek", "ru": "Сейчас ты нужен мне больше, чем когда-либо." }
+    ],
+    "distractors": [
+      { "text": "więcej niż ty", "kind": "word" },
+      { "text": "bardziej czym ty", "kind": "word" },
+      { "text": "bardzo niż ty", "kind": "other" }
+    ],
+    "l1Trap": "«Больше» с глаголами чувств и желаний (kochać, chcieć, lubić, potrzebować) — bardziej; więcej — только о количестве: zarabiać więcej."
+  },
+  {
+    "id": "contrast-007",
+    "topic": "contrast",
+    "pl": "coraz lepiej",
+    "ru": "всё лучше и лучше (как?)",
+    "type": "polyword",
+    "level": "B1",
+    "variants": [
+      { "pl": "coraz więcej", "ru": "всё больше и больше (сколько?)" }
+    ],
+    "examples": [
+      { "text": "Idzie mi {0}.", "answer": "coraz lepiej", "ru": "У меня получается всё лучше и лучше." },
+      { "text": "Mówisz po polsku {0}.", "answer": "coraz lepiej", "ru": "Ты говоришь по-польски всё лучше." },
+      { "text": "W mieście jest {0} turystów.", "answer": "coraz więcej", "ru": "В городе всё больше туристов." }
+    ],
+    "distractors": [
+      { "text": "wszystko lepiej", "kind": "word" },
+      { "text": "ciągle lepiej", "kind": "word" },
+      { "text": "coraz lepszej", "kind": "other" }
+    ],
+    "l1Trap": "«Всё лучше», «всё больше» — не wszystko, а coraz: coraz lepiej, coraz więcej.",
+    "note": "После coraz więcej — Dopełniacz: coraz więcej turystów."
+  },
+  {
+    "id": "contrast-008",
+    "topic": "contrast",
+    "pl": "im wcześniej, tym lepiej",
+    "ru": "чем раньше, тем лучше",
+    "type": "frame",
+    "level": "B1",
+    "variants": [
+      { "pl": "im więcej, tym lepiej", "ru": "чем больше, тем лучше" }
+    ],
+    "examples": [
+      { "text": "— Kiedy mam przyjść? — {0}.", "answer": "Im wcześniej, tym lepiej", "ru": "— Когда мне прийти? — Чем раньше, тем лучше." },
+      { "text": "Zapisz się na kurs — {0}.", "answer": "im wcześniej, tym lepiej", "ru": "Запишись на курс — чем раньше, тем лучше." },
+      { "text": "Pij wodę — {0}.", "answer": "im więcej, tym lepiej", "ru": "Пей воду — чем больше, тем лучше." }
+    ],
+    "distractors": [
+      { "text": "czym wcześniej, tym lepiej", "kind": "word" },
+      { "text": "im wcześniej, to lepiej", "kind": "word" },
+      { "text": "im wcześniej, tem lepiej", "kind": "other" }
+    ],
+    "l1Trap": "«Чем…, тем…» — im…, tym…, а не czym (czym — «чем» в вопросе: Czym jedziesz?)."
+  },
+  {
+    "id": "contrast-009",
+    "topic": "contrast",
+    "pl": "w porównaniu z Polską",
+    "ru": "по сравнению с Польшей",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["w porównaniu do Polski"],
+    "variants": [
+      { "pl": "w porównaniu z tobą", "ru": "по сравнению с тобой", "accept": ["w porównaniu do ciebie"] }
+    ],
+    "examples": [
+      { "text": "W Niemczech jest drożej {0}.", "answer": "w porównaniu z Polską", "accept": ["w porównaniu do Polski"], "ru": "В Германии дороже по сравнению с Польшей." },
+      { "text": "{0} zarabiam mało.", "answer": "W porównaniu z tobą", "accept": ["W porównaniu do ciebie"], "ru": "По сравнению с тобой я мало зарабатываю." },
+      { "text": "{0} zeszłym rokiem ceny wzrosły.", "answer": "W porównaniu z", "ru": "По сравнению с прошлым годом цены выросли." }
+    ],
+    "distractors": [
+      { "text": "po porównaniu z Polską", "kind": "prep" },
+      { "text": "w porównaniu z Polska", "kind": "case" },
+      { "text": "w porównaniu od Polski", "kind": "prep" }
+    ],
+    "pattern": "w porównaniu z czymś / do czegoś",
+    "rules": ["prep_z_instr"],
+    "l1Trap": "«По сравнению» — w porównaniu, а не po porównaniu; после z — Narzędnik (z Polską), после do — Dopełniacz (do Polski)."
+  },
+  {
+    "id": "contrast-010",
+    "topic": "contrast",
+    "pl": "pod względem ceny",
+    "ru": "по цене, в плане цены",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "pod względem jakości", "ru": "по качеству, в плане качества" }
+    ],
+    "examples": [
+      { "text": "{0} ten samochód jest lepszy.", "answer": "Pod względem ceny", "ru": "По цене эта машина лучше." },
+      { "text": "{0} nie mam zastrzeżeń.", "answer": "Pod względem jakości", "ru": "По качеству у меня нет претензий." },
+      { "text": "Oba mieszkania są podobne {0}.", "answer": "pod względem ceny", "ru": "Обе квартиры похожи по цене." }
+    ],
+    "distractors": [
+      { "text": "po cenie", "kind": "prep" },
+      { "text": "pod względem cena", "kind": "case" },
+      { "text": "pod względem ceną", "kind": "case" }
+    ],
+    "pattern": "pod względem czegoś",
+    "rules": ["prep_gen"],
+    "l1Trap": "«По цене», «в плане цены» дословно не переводится: pod względem + Dopełniacz (ceny, jakości)."
+  },
+  {
+    "id": "contrast-011",
+    "topic": "contrast",
+    "pl": "różnią się od siebie",
+    "ru": "отличаются друг от друга",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Te dwa słowa {0}.", "answer": "różnią się od siebie", "ru": "Эти два слова отличаются друг от друга." },
+      { "text": "Bliźniacy bardzo {0}.", "answer": "różnią się od siebie", "ru": "Близнецы очень отличаются друг от друга." },
+      { "text": "Bardzo {0}.", "answer": "różnimy się od siebie", "ru": "Мы очень отличаемся друг от друга." }
+    ],
+    "distractors": [
+      { "text": "różnią od siebie", "kind": "other" },
+      { "text": "różnią się od sobie", "kind": "case" },
+      { "text": "różnią się z siebie", "kind": "prep" }
+    ],
+    "pattern": "różnić się od czegoś",
+    "rules": ["prep_gen"],
+    "l1Trap": "«Друг от друга» — od siebie (а «друг другу» — sobie): różnią się od siebie."
+  },
+  {
+    "id": "contrast-012",
+    "topic": "contrast",
+    "pl": "jak najszybciej",
+    "ru": "как можно быстрее",
+    "type": "polyword",
+    "level": "B1",
+    "examples": [
+      { "text": "Odpisz mi {0}.", "answer": "jak najszybciej", "ru": "Ответь мне как можно быстрее." },
+      { "text": "Musimy to skończyć {0}.", "answer": "jak najszybciej", "ru": "Нам нужно закончить это как можно быстрее." }
+    ],
+    "distractors": [
+      { "text": "jak można szybciej", "kind": "word" },
+      { "text": "jak najszybszy", "kind": "other" },
+      { "text": "jak najbardziej szybko", "kind": "other" }
+    ],
+    "l1Trap": "«Как можно быстрее» — не jak można szybciej, а jak + превосходная степень: jak najszybciej."
+  },
+  {
+    "id": "contrast-013",
+    "topic": "contrast",
+    "pl": "lepiej późno niż wcale",
+    "ru": "лучше поздно, чем никогда",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "— Przepraszam za spóźnienie! — Nic nie szkodzi, {0}.", "answer": "lepiej późno niż wcale", "ru": "— Извини за опоздание! — Ничего страшного, лучше поздно, чем никогда." },
+      { "text": "Skończyłem studia w wieku 40 lat — {0}.", "answer": "lepiej późno niż wcale", "ru": "Я окончил университет в 40 лет — лучше поздно, чем никогда." }
+    ],
+    "distractors": [
+      { "text": "lepiej późno niż nigdy", "kind": "word" },
+      { "text": "lepiej późno czym wcale", "kind": "word" },
+      { "text": "lepsze późno niż wcale", "kind": "other" }
+    ],
+    "l1Trap": "В конце — wcale («вовсе»), а не nigdy, как в русском «никогда»."
+  },
+  {
+    "id": "contrast-014",
+    "topic": "contrast",
+    "pl": "to zupełnie co innego",
+    "ru": "это совсем другое дело",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["to coś zupełnie innego"],
+    "examples": [
+      { "text": "Mieszkać tu i być turystą — {0}.", "answer": "to zupełnie co innego", "accept": ["to coś zupełnie innego"], "ru": "Жить здесь и быть туристом — это совсем другое дело." },
+      { "text": "Ach, dla przyjaciela? {0}!", "answer": "To zupełnie co innego", "accept": ["To coś zupełnie innego"], "ru": "А, для друга? Это совсем другое дело!" }
+    ],
+    "distractors": [
+      { "text": "to zupełnie drugie", "kind": "word" },
+      { "text": "to zupełnie co inne", "kind": "case" },
+      { "text": "to zupełnie inne co", "kind": "order" }
+    ],
+    "l1Trap": "«Другое» здесь не drugie (drugi — «второй»), а co innego — после co прилагательное в Dopełniaczu."
+  },
+  {
+    "id": "contrast-015",
+    "topic": "contrast",
+    "pl": "zmienić się na lepsze",
+    "ru": "измениться к лучшему",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["zmienić się na korzyść"],
+    "examples": [
+      { "text": "Od tego czasu wszystko {0}.", "answer": "zmieniło się na lepsze", "accept": ["zmieniło się na korzyść"], "ru": "С тех пор всё изменилось к лучшему." },
+      { "text": "Mam nadzieję, że sytuacja {0}.", "answer": "zmieni się na lepsze", "accept": ["zmieni się na korzyść"], "ru": "Надеюсь, ситуация изменится к лучшему." }
+    ],
+    "distractors": [
+      { "text": "zmienić się do lepszego", "kind": "prep" },
+      { "text": "zmienić się na lepszym", "kind": "case" },
+      { "text": "zmienić się w lepsze", "kind": "prep" }
+    ],
+    "rules": ["prep_acc"],
+    "l1Trap": "«К лучшему» — na lepsze (na + Biernik), а не do lepszego."
+  }
+]

@@ -1,0 +1,210 @@
+[
+  {
+    "id": "compare-001",
+    "topic": "compare",
+    "pl": "lepiej niż ja",
+    "ru": "лучше, чем я",
+    "type": "collocation",
+    "level": "A2",
+    "accept": ["lepiej ode mnie", "lepszy niż ja", "lepsza niż ja", "lepszy ode mnie", "lepsza ode mnie"],
+    "variants": [
+      { "pl": "lepiej niż ty", "ru": "лучше, чем ты", "accept": ["lepiej od ciebie", "lepszy niż ty", "lepsza niż ty", "lepszy od ciebie", "lepsza od ciebie"] },
+      { "pl": "lepiej niż wczoraj", "ru": "лучше, чем вчера" }
+    ],
+    "examples": [
+      { "text": "Mówisz po polsku {0}.", "answer": "lepiej niż ja", "accept": ["lepiej ode mnie"], "ru": "Ты говоришь по-польски лучше, чем я." },
+      { "text": "Ona gotuje {0}.", "answer": "lepiej niż ja", "accept": ["lepiej ode mnie"], "ru": "Она готовит лучше, чем я." },
+      { "text": "Dziś czuję się {0}.", "answer": "lepiej niż wczoraj", "ru": "Сегодня я чувствую себя лучше, чем вчера." }
+    ],
+    "distractors": [
+      { "text": "lepiej mnie", "kind": "case" },
+      { "text": "lepiej niż mnie", "kind": "case" },
+      { "text": "lepiej czym ja", "kind": "word" }
+    ],
+    "pattern": "lepiej niż ktoś / od kogoś",
+    "note": "Как в русском «лучше, чем я»: после niż — Mianownik (ja, ty, on). Можно и od + Dopełniacz: lepiej ode mnie. Без предлога, как «лучше меня», нельзя."
+  },
+  {
+    "id": "compare-002",
+    "topic": "compare",
+    "pl": "taki sam jak",
+    "ru": "такой же, как",
+    "type": "frame",
+    "level": "A2",
+    "accept": ["taka sama jak", "takie samo jak"],
+    "variants": [
+      { "pl": "tak samo jak", "ru": "так же, как" }
+    ],
+    "examples": [
+      { "text": "Twój telefon jest {0} mój.", "answer": "taki sam jak", "ru": "Твой телефон такой же, как мой." },
+      { "text": "Ta sukienka jest {0} tamta.", "answer": "taka sama jak", "ru": "Это платье такое же, как то." },
+      { "text": "Zrób to {0} wczoraj.", "answer": "tak samo jak", "ru": "Сделай это так же, как вчера." }
+    ],
+    "distractors": [
+      { "text": "taki sam niż", "kind": "word" },
+      { "text": "taki samy jak", "kind": "other" },
+      { "text": "tak sam jak", "kind": "other" }
+    ],
+    "note": "taki sam — какой? (о предмете), согласуется в роде: taka sama, takie samo. tak samo — как? (о действии)."
+  },
+  {
+    "id": "compare-003",
+    "topic": "compare",
+    "pl": "najlepszy z nas",
+    "ru": "лучший из нас",
+    "type": "collocation",
+    "level": "A2",
+    "accept": ["najlepsza z nas"],
+    "variants": [
+      { "pl": "najlepszy w klasie", "ru": "лучший в классе", "accept": ["najlepsza w klasie"] }
+    ],
+    "examples": [
+      { "text": "Marek jest {0}.", "answer": "najlepszy z nas", "ru": "Марек — лучший из нас." },
+      { "text": "Kasia zawsze była {0}.", "answer": "najlepsza z nas", "ru": "Кася всегда была лучшей из нас." },
+      { "text": "Mój syn jest {0}.", "answer": "najlepszy w klasie", "ru": "Мой сын — лучший в классе." }
+    ],
+    "distractors": [
+      { "text": "najlepszy od nas", "kind": "prep" },
+      { "text": "najlepszy z nami", "kind": "case" },
+      { "text": "najlepszy nas", "kind": "case" }
+    ],
+    "pattern": "najlepszy z kogoś",
+    "rules": ["prep_gen"],
+    "note": "Как в русском: «лучший из» — z + Dopełniacz (z nas, z nich), «лучший в» — w + Miejscownik (w klasie)."
+  },
+  {
+    "id": "compare-004",
+    "topic": "compare",
+    "pl": "porównać ceny",
+    "ru": "сравнить цены",
+    "type": "collocation",
+    "level": "A2",
+    "variants": [
+      { "pl": "porównać oferty", "ru": "сравнить предложения" }
+    ],
+    "examples": [
+      { "text": "Przed zakupem warto {0}.", "answer": "porównać ceny", "ru": "Перед покупкой стоит сравнить цены." },
+      { "text": "{0} w trzech sklepach.", "answer": "Porównałem ceny", "accept": ["Porównałam ceny"], "ru": "Я сравнил цены в трёх магазинах." },
+      { "text": "Muszę {0} kilku banków.", "answer": "porównać oferty", "ru": "Мне нужно сравнить предложения нескольких банков." }
+    ],
+    "distractors": [
+      { "text": "porównać cen", "kind": "case" },
+      { "text": "porównać cenami", "kind": "case" },
+      { "text": "porównać o ceny", "kind": "prep" }
+    ],
+    "pattern": "porównać coś z czymś",
+    "rules": ["direct_object_acc"]
+  },
+  {
+    "id": "compare-005",
+    "topic": "compare",
+    "pl": "to samo",
+    "ru": "то же самое",
+    "type": "polyword",
+    "level": "A1",
+    "examples": [
+      { "text": "Poproszę {0}.", "answer": "to samo", "ru": "Мне то же самое, пожалуйста." },
+      { "text": "Dla mnie {0}.", "answer": "to samo", "ru": "Мне то же самое." },
+      { "text": "Ciągle mówisz {0}.", "answer": "to samo", "ru": "Ты всё время говоришь одно и то же." }
+    ],
+    "distractors": [
+      { "text": "to same", "kind": "other" },
+      { "text": "tak samo", "kind": "word" },
+      { "text": "to samego", "kind": "case" }
+    ]
+  },
+  {
+    "id": "compare-006",
+    "topic": "compare",
+    "pl": "jeszcze lepiej",
+    "ru": "ещё лучше (как?)",
+    "type": "polyword",
+    "level": "A1",
+    "examples": [
+      { "text": "Dobrze, ale może być {0}.", "answer": "jeszcze lepiej", "ru": "Хорошо, но может быть ещё лучше." },
+      { "text": "Jutro będzie {0}.", "answer": "jeszcze lepiej", "ru": "Завтра будет ещё лучше." },
+      { "text": "W okularach widzę {0}.", "answer": "jeszcze lepiej", "ru": "В очках я вижу ещё лучше." }
+    ],
+    "distractors": [
+      { "text": "jeszcze dobrzej", "kind": "other" },
+      { "text": "więcej lepiej", "kind": "word" },
+      { "text": "ciągle lepiej", "kind": "word" }
+    ],
+    "note": "lepiej — как? (о действии), lepszy — какой? (о предмете): jeszcze lepszy pomysł."
+  },
+  {
+    "id": "compare-007",
+    "topic": "compare",
+    "pl": "czuję się lepiej",
+    "ru": "мне лучше (о самочувствии)",
+    "type": "phrase",
+    "level": "A2",
+    "examples": [
+      { "text": "Dziękuję, już {0}.", "answer": "czuję się lepiej", "ru": "Спасибо, мне уже лучше." },
+      { "text": "Po tabletce {0}.", "answer": "poczułem się lepiej", "accept": ["poczułam się lepiej"], "ru": "После таблетки мне стало лучше." },
+      { "text": "— Jak się czujesz? — {0}, dzięki.", "answer": "Czuję się lepiej", "ru": "— Как ты себя чувствуешь? — Лучше, спасибо." }
+    ],
+    "distractors": [
+      { "text": "mnie lepiej", "kind": "other" },
+      { "text": "czuję lepiej", "kind": "other" },
+      { "text": "czuję się lepszy", "kind": "other" }
+    ],
+    "note": "Дословно «чувствую себя лучше»: się обязательно, и именно lepiej (как?), а не lepszy."
+  },
+  {
+    "id": "compare-008",
+    "topic": "compare",
+    "pl": "lepiej nie",
+    "ru": "лучше не надо",
+    "type": "phrase",
+    "level": "A2",
+    "examples": [
+      { "text": "— Mam mu powiedzieć? — {0}.", "answer": "Lepiej nie", "ru": "— Сказать ему? — Лучше не надо." },
+      { "text": "{0} chodź tam w nocy.", "answer": "Lepiej nie", "ru": "Лучше не ходи туда ночью." },
+      { "text": "{0} pytaj.", "answer": "Lepiej nie", "ru": "Лучше не спрашивай." }
+    ],
+    "distractors": [
+      { "text": "lepiej nic", "kind": "word" },
+      { "text": "lepsze nie", "kind": "other" },
+      { "text": "dobrze nie", "kind": "word" }
+    ],
+    "note": "Как в русском: lepiej + nie + повелительное наклонение — Lepiej nie pytaj."
+  },
+  {
+    "id": "compare-009",
+    "topic": "compare",
+    "pl": "jak dwie krople wody",
+    "ru": "как две капли воды",
+    "type": "polyword",
+    "level": "A2",
+    "examples": [
+      { "text": "Bliźniaczki są podobne {0}.", "answer": "jak dwie krople wody", "ru": "Близняшки похожи как две капли воды." },
+      { "text": "Syn jest podobny do ojca {0}.", "answer": "jak dwie krople wody", "ru": "Сын похож на отца как две капли воды." }
+    ],
+    "distractors": [
+      { "text": "jak dwa krople wody", "kind": "other" },
+      { "text": "jak dwie kropli wody", "kind": "case" },
+      { "text": "jak dwie krople wodą", "kind": "case" }
+    ],
+    "rules": ["numeral_2_4_nom"],
+    "note": "kropla — женского рода, поэтому dwie krople (Mianownik мн. ч.), а не dwa и не «капли» в родительном."
+  },
+  {
+    "id": "compare-010",
+    "topic": "compare",
+    "pl": "nie ma porównania",
+    "ru": "никакого сравнения, не сравнить",
+    "type": "phrase",
+    "level": "A2",
+    "examples": [
+      { "text": "Domowy chleb a kupiony — {0}!", "answer": "nie ma porównania", "ru": "Домашний хлеб и покупной — никакого сравнения!" },
+      { "text": "{0} z tym, co było wcześniej.", "answer": "Nie ma porównania", "ru": "Не сравнить с тем, что было раньше." }
+    ],
+    "distractors": [
+      { "text": "nie ma porównanie", "kind": "case" },
+      { "text": "nie ma porównaniu", "kind": "case" },
+      { "text": "nie jest porównania", "kind": "word" }
+    ],
+    "rules": ["nie_ma_gen"]
+  }
+]

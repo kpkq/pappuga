@@ -6,5 +6,6 @@
   { "id": "emotions", "title": "Эмоции" },
   { "id": "clothing", "title": "Одежда" },
   { "id": "paperwork", "title": "Формальности" },
-  { "id": "communication", "title": "Связь и общение" }
+  { "id": "communication", "title": "Связь и общение" },
+  { "id": "comparison", "title": "Сравнение" }
 ]
