@@ -15,6 +15,6 @@
   { "id": "banking", "title": "Формальности: банк и почта", "order": 16, "group": "paperwork" },
   { "id": "contacts", "title": "Связь и общение: телефон и сообщения", "order": 17, "group": "communication" },
   { "id": "talking", "title": "Связь и общение: разговор и новости", "order": 18, "group": "communication" },
-  { "id": "compare", "title": "Сравнение: как в русском", "order": 19, "group": "comparison" },
-  { "id": "contrast", "title": "Сравнение: не как в русском", "order": 20, "group": "comparison" }
+  { "id": "compare", "title": "Сравнение: основы", "order": 19, "group": "comparison" },
+  { "id": "contrast", "title": "Сравнение: обороты", "order": 20, "group": "comparison" }
 ]
