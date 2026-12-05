@@ -86,6 +86,8 @@ interface Slot {
   gender: Gender;
   pos: Pos;
   trigger: { type: TriggerType; word: string };   // { type: 'negation', word: 'nie mam' }
+  // У 'construction' (и у глаголов, где связь неочевидна) в word — слово + вопрос падежа:
+  // 'zapach (чего?)', 'jest zimno (кому?)', 'być (кем? чем?)' — в «Почему» видно, что требует падежа.
   rule: string;            // id правила из rules.json
   exception: boolean;      // форма нерегулярная / исключение
   exceptionNote?: string;  // "ksiądz → księdza, мн. księża"

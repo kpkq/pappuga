@@ -80,8 +80,8 @@
     "id": "possession_gen",
     "cases": ["D"],
     "title": "Принадлежность → Dopełniacz",
-    "explanation": "Чей? — второе существительное стоит в Dopełniaczu и идёт после главного.",
-    "examples": ["Dom mojego brata.", "Samochód sąsiadki."]
+    "explanation": "Чей? Чего? — второе существительное (владелец или то, к чему относится главное) стоит в Dopełniaczu и идёт после главного.",
+    "examples": ["Dom mojego brata.", "Samochód sąsiadki.", "Zapach kawy."]
   },
   {
     "id": "date_gen",

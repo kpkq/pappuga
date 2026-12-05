@@ -1,10 +1,10 @@
 [
   {"id": "state_dat-001", "text": "Czy {1} {0} nie jest zimno?", "translation": "Маленькому ребёнку не холодно?", "source": "llm",
    "slots": [{"answer": "dziecku", "lemma": "dziecko", "case": "C", "number": "sg", "gender": "n", "pos": "noun",
-     "trigger": {"type": "construction", "word": "jest zimno"}, "rule": "state_dat", "exception": false,
+     "trigger": {"type": "construction", "word": "jest zimno (кому?)"}, "rule": "state_dat", "exception": false,
      "distractors": [{"form": "dziecka", "case": "D", "number": "sg"}, {"form": "dziecko", "case": "M", "number": "sg"}, {"form": "dzieckiem", "case": "N", "number": "sg"}]}, {
       "answer": "małemu", "lemma": "mały", "case": "C", "number": "sg", "gender": "n", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "construction", "word": "jest zimno" }, "rule": "state_dat", "exception": false,
+      "trigger": { "type": "construction", "word": "jest zimno (кому?)" }, "rule": "state_dat", "exception": false,
       "distractors": [
         { "form": "małej", "case": "C", "number": "sg", "gender": "f" },
         { "form": "małym", "case": "Ms", "number": "sg" },
@@ -13,28 +13,28 @@
     }]},
   {"id": "state_dat-002", "text": "Latem {0} jest za gorąco.", "translation": "Летом бабушке слишком жарко.", "source": "llm",
    "slots": [{"answer": "babci", "lemma": "babcia", "case": "C", "number": "sg", "gender": "f", "pos": "noun",
-     "trigger": {"type": "construction", "word": "jest za gorąco"}, "rule": "state_dat", "exception": false,
+     "trigger": {"type": "construction", "word": "jest za gorąco (кому?)"}, "rule": "state_dat", "exception": false,
      "distractors": [{"form": "babcię", "case": "B", "number": "sg"}, {"form": "babcią", "case": "N", "number": "sg"}, {"form": "babcia", "case": "M", "number": "sg"}]}]},
   {"id": "state_dat-003", "text": "Po filmie było {0} smutno.", "translation": "После фильма ей было грустно.", "source": "llm",
    "slots": [{"answer": "jej", "lemma": "ona", "case": "C", "number": "sg", "gender": "f", "pos": "pron",
-     "trigger": {"type": "construction", "word": "było smutno"}, "rule": "state_dat", "exception": false,
+     "trigger": {"type": "construction", "word": "było smutno (кому?)"}, "rule": "state_dat", "exception": false,
      "distractors": [{"form": "ją", "case": "B", "number": "sg"}, {"form": "nią", "case": "N", "number": "sg"}, {"form": "niej", "case": "Ms", "number": "sg"}]}]},
   {"id": "state_dat-004", "text": "Po tej rozmowie było {0} wstyd.", "translation": "После этого разговора ему было стыдно.", "source": "llm",
    "slots": [{"answer": "mu", "lemma": "on", "case": "C", "number": "sg", "gender": "m-pers", "pos": "pron",
-     "trigger": {"type": "construction", "word": "było wstyd"}, "rule": "state_dat", "exception": false,
+     "trigger": {"type": "construction", "word": "było wstyd (кому?)"}, "rule": "state_dat", "exception": false,
      "distractors": [{"form": "go", "case": "B", "number": "sg"}, {"form": "nim", "case": "N", "number": "sg"}, {"form": "jego", "case": "D", "number": "sg"}]}]},
-  {"id":"state_dat-005","text":"W samochodzie {0} jest za gorąco.","translation":"В машине собаке слишком жарко.","source":"llm","slots":[{"answer":"psu","lemma":"pies","case":"C","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"construction","word":"jest za gorąco"},"rule":"state_dat","exception":false,"tags":["alternation"],"distractors":[{"form":"psa","case":"D","number":"sg"},{"form":"psem","case":"N","number":"sg"},{"form":"pies","case":"M","number":"sg"}]}]},
-  {"id":"state_dat-006","text":"{0} było zimno w szkole.","translation":"Детям было холодно в школе.","source":"llm","slots":[{"answer":"Dzieciom","lemma":"dziecko","case":"C","number":"pl","gender":"n","pos":"noun","trigger":{"type":"construction","word":"było zimno"},"rule":"state_dat","exception":true,"exceptionNote":"dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach","distractors":[{"form":"Dzieci","case":"M","number":"pl"},{"form":"Dziećmi","case":"N","number":"pl"},{"form":"Dziecko","case":"M","number":"sg"}]}]},
-  {"id":"state_dat-007","text":"Czy {0} nie jest zimno w tym pokoju?","translation":"Вам не холодно в этой комнате?","source":"llm","slots":[{"answer":"wam","lemma":"wy","case":"C","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"jest zimno"},"rule":"state_dat","exception":false,"distractors":[{"form":"was","case":"B","number":"pl"},{"form":"wami","case":"N","number":"pl"},{"form":"wy","case":"M","number":"pl"}]}]},
-  {"id":"state_dat-008","text":"Po długim spacerze chciało {0} się pić.","translation":"После долгой прогулки нам захотелось пить.","source":"llm","slots":[{"answer":"nam","lemma":"my","case":"C","number":"pl","gender":"f","pos":"pron","trigger":{"type":"construction","word":"chciało się"},"rule":"state_dat","exception":false,"distractors":[{"form":"nas","case":"B","number":"pl"},{"form":"nami","case":"N","number":"pl"},{"form":"my","case":"M","number":"pl"}]}]},
-  {"id":"state_dat-009","text":"{0} jest przykro, że nie przyjechałeś.","translation":"Маме обидно, что ты не приехал.","source":"llm","slots":[{"answer":"Mamie","lemma":"mama","case":"C","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"jest przykro"},"rule":"state_dat","exception":false,"distractors":[{"form":"Mama","case":"M","number":"sg"},{"form":"Mamę","case":"B","number":"sg"},{"form":"Mamą","case":"N","number":"sg"}]}]},
-  {"id":"state_dat-010","text":"{0} jest nudno na tej lekcji.","translation":"Ученикам скучно на этом уроке.","source":"llm","slots":[{"answer":"Uczniom","lemma":"uczeń","case":"C","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"jest nudno"},"rule":"state_dat","exception":false,"distractors":[{"form":"Uczniowie","case":"M","number":"pl"},{"form":"Uczniów","case":"D","number":"pl"},{"form":"Uczniami","case":"N","number":"pl"}]}]},
+  {"id":"state_dat-005","text":"W samochodzie {0} jest za gorąco.","translation":"В машине собаке слишком жарко.","source":"llm","slots":[{"answer":"psu","lemma":"pies","case":"C","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"construction","word":"jest za gorąco (кому?)"},"rule":"state_dat","exception":false,"tags":["alternation"],"distractors":[{"form":"psa","case":"D","number":"sg"},{"form":"psem","case":"N","number":"sg"},{"form":"pies","case":"M","number":"sg"}]}]},
+  {"id":"state_dat-006","text":"{0} było zimno w szkole.","translation":"Детям было холодно в школе.","source":"llm","slots":[{"answer":"Dzieciom","lemma":"dziecko","case":"C","number":"pl","gender":"n","pos":"noun","trigger":{"type":"construction","word":"było zimno (кому?)"},"rule":"state_dat","exception":true,"exceptionNote":"dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach","distractors":[{"form":"Dzieci","case":"M","number":"pl"},{"form":"Dziećmi","case":"N","number":"pl"},{"form":"Dziecko","case":"M","number":"sg"}]}]},
+  {"id":"state_dat-007","text":"Czy {0} nie jest zimno w tym pokoju?","translation":"Вам не холодно в этой комнате?","source":"llm","slots":[{"answer":"wam","lemma":"wy","case":"C","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"jest zimno (кому?)"},"rule":"state_dat","exception":false,"distractors":[{"form":"was","case":"B","number":"pl"},{"form":"wami","case":"N","number":"pl"},{"form":"wy","case":"M","number":"pl"}]}]},
+  {"id":"state_dat-008","text":"Po długim spacerze chciało {0} się pić.","translation":"После долгой прогулки нам захотелось пить.","source":"llm","slots":[{"answer":"nam","lemma":"my","case":"C","number":"pl","gender":"f","pos":"pron","trigger":{"type":"construction","word":"chciało się (кому?)"},"rule":"state_dat","exception":false,"distractors":[{"form":"nas","case":"B","number":"pl"},{"form":"nami","case":"N","number":"pl"},{"form":"my","case":"M","number":"pl"}]}]},
+  {"id":"state_dat-009","text":"{0} jest przykro, że nie przyjechałeś.","translation":"Маме обидно, что ты не приехал.","source":"llm","slots":[{"answer":"Mamie","lemma":"mama","case":"C","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"jest przykro (кому?)"},"rule":"state_dat","exception":false,"distractors":[{"form":"Mama","case":"M","number":"sg"},{"form":"Mamę","case":"B","number":"sg"},{"form":"Mamą","case":"N","number":"sg"}]}]},
+  {"id":"state_dat-010","text":"{0} jest nudno na tej lekcji.","translation":"Ученикам скучно на этом уроке.","source":"llm","slots":[{"answer":"Uczniom","lemma":"uczeń","case":"C","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"jest nudno (кому?)"},"rule":"state_dat","exception":false,"distractors":[{"form":"Uczniowie","case":"M","number":"pl"},{"form":"Uczniów","case":"D","number":"pl"},{"form":"Uczniami","case":"N","number":"pl"}]}]},
   {
     "id": "state_dat-011", "text": "Tym {1} {0} jest bardzo zimno.", "translation": "Этим бедным людям очень холодно.",
     "source": "llm",
     "slots": [{
       "answer": "ludziom", "lemma": "człowiek", "case": "C", "number": "pl", "gender": "m-pers", "pos": "noun",
-      "trigger": { "type": "construction", "word": "jest zimno" }, "rule": "state_dat", "exception": true,
+      "trigger": { "type": "construction", "word": "jest zimno (кому?)" }, "rule": "state_dat", "exception": true,
       "exceptionNote": "człowiek → мн. ч. ludzie (другой корень): ludzi, ludziom, ludźmi, o ludziach",
       "distractors": [
         { "form": "ludziach", "case": "Ms", "number": "pl" },
@@ -43,7 +43,7 @@
       ]
     }, {
       "answer": "biednym", "lemma": "biedny", "case": "C", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "construction", "word": "jest zimno" }, "rule": "state_dat", "exception": false,
+      "trigger": { "type": "construction", "word": "jest zimno (кому?)" }, "rule": "state_dat", "exception": false,
       "distractors": [
         { "form": "biednemu", "case": "C", "number": "sg", "gender": "m-anim" },
         { "form": "biednych", "case": "Ms", "number": "pl" },
@@ -56,7 +56,7 @@
     "source": "llm",
     "slots": [{
       "answer": "psu", "lemma": "pies", "case": "C", "number": "sg", "gender": "m-anim", "pos": "noun",
-      "trigger": { "type": "construction", "word": "jest smutno" }, "rule": "state_dat", "exception": false,
+      "trigger": { "type": "construction", "word": "jest smutno (кому?)" }, "rule": "state_dat", "exception": false,
       "distractors": [
         { "form": "psie", "case": "Ms", "number": "sg" },
         { "form": "psa", "case": "D", "number": "sg" },
@@ -64,7 +64,7 @@
       ]
     }, {
       "answer": "staremu", "lemma": "stary", "case": "C", "number": "sg", "gender": "m-anim", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "construction", "word": "jest smutno" }, "rule": "state_dat", "exception": false,
+      "trigger": { "type": "construction", "word": "jest smutno (кому?)" }, "rule": "state_dat", "exception": false,
       "distractors": [
         { "form": "starej", "case": "C", "number": "sg", "gender": "f" },
         { "form": "starym", "case": "Ms", "number": "sg" },
@@ -74,12 +74,12 @@
   },
   {"id": "state_dat-013", "text": "Latem {1} {0} jest za gorąco w mieście.", "translation": "Летом пожилым людям слишком жарко в городе.", "source": "llm",
    "slots": [
-     {"answer": "ludziom", "lemma": "człowiek", "case": "C", "number": "pl", "gender": "m-pers", "pos": "noun", "trigger": {"type": "construction", "word": "jest za gorąco"}, "rule": "state_dat", "exception": true, "exceptionNote": "człowiek → мн. ч. ludzie (другой корень): ludzi, ludziom, ludźmi, o ludziach", "distractors": [{"form": "ludzi", "case": "B", "number": "pl"}, {"form": "ludzie", "case": "M", "number": "pl"}, {"form": "ludźmi", "case": "N", "number": "pl"}]},
-     {"answer": "starym", "lemma": "stary", "case": "C", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0, "trigger": {"type": "construction", "word": "jest za gorąco"}, "rule": "state_dat", "exception": false, "distractors": [{"form": "starej", "case": "C", "number": "sg", "gender": "f"}, {"form": "starych", "case": "B", "number": "pl"}, {"form": "starzy", "case": "M", "number": "pl"}]}]},
+     {"answer": "ludziom", "lemma": "człowiek", "case": "C", "number": "pl", "gender": "m-pers", "pos": "noun", "trigger": {"type": "construction", "word": "jest za gorąco (кому?)"}, "rule": "state_dat", "exception": true, "exceptionNote": "człowiek → мн. ч. ludzie (другой корень): ludzi, ludziom, ludźmi, o ludziach", "distractors": [{"form": "ludzi", "case": "B", "number": "pl"}, {"form": "ludzie", "case": "M", "number": "pl"}, {"form": "ludźmi", "case": "N", "number": "pl"}]},
+     {"answer": "starym", "lemma": "stary", "case": "C", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0, "trigger": {"type": "construction", "word": "jest za gorąco (кому?)"}, "rule": "state_dat", "exception": false, "distractors": [{"form": "starej", "case": "C", "number": "sg", "gender": "f"}, {"form": "starych", "case": "B", "number": "pl"}, {"form": "starzy", "case": "M", "number": "pl"}]}]},
   {"id": "state_dat-014", "text": "Po spacerze {0} było zimno.", "translation": "После прогулки внучке было холодно.", "source": "llm",
    "slots": [
-     {"answer": "wnuczce", "lemma": "wnuczka", "case": "C", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "construction", "word": "było zimno"}, "rule": "state_dat", "exception": false, "distractors": [{"form": "wnuczkę", "case": "B", "number": "sg"}, {"form": "wnuczki", "case": "D", "number": "sg"}, {"form": "wnuczka", "case": "M", "number": "sg"}]}]},
+     {"answer": "wnuczce", "lemma": "wnuczka", "case": "C", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "construction", "word": "było zimno (кому?)"}, "rule": "state_dat", "exception": false, "distractors": [{"form": "wnuczkę", "case": "B", "number": "sg"}, {"form": "wnuczki", "case": "D", "number": "sg"}, {"form": "wnuczka", "case": "M", "number": "sg"}]}]},
   {"id": "state_dat-015", "text": "Po obiedzie {0} chciało się spać.", "translation": "После обеда студентам хотелось спать.", "source": "llm",
    "slots": [
-     {"answer": "studentom", "lemma": "student", "case": "C", "number": "pl", "gender": "m-pers", "pos": "noun", "trigger": {"type": "construction", "word": "chciało się"}, "rule": "state_dat", "exception": false, "distractors": [{"form": "studentów", "case": "B", "number": "pl"}, {"form": "studenci", "case": "M", "number": "pl"}, {"form": "studentami", "case": "N", "number": "pl"}]}]}
+     {"answer": "studentom", "lemma": "student", "case": "C", "number": "pl", "gender": "m-pers", "pos": "noun", "trigger": {"type": "construction", "word": "chciało się (кому?)"}, "rule": "state_dat", "exception": false, "distractors": [{"form": "studentów", "case": "B", "number": "pl"}, {"form": "studenci", "case": "M", "number": "pl"}, {"form": "studentami", "case": "N", "number": "pl"}]}]}
 ]
