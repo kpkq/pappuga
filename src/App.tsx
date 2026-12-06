@@ -61,7 +61,7 @@ export default function App() {
           <LangSwitch />
         </nav>
       </header>
-      <main className="mx-auto max-w-4xl px-4 py-8">
+      <main className="mx-auto max-w-4xl px-4 py-4 sm:py-8">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/train" element={<TrainPage />} />

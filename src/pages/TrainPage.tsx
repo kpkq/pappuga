@@ -12,7 +12,7 @@ export default function TrainPage() {
   if (!isModuleId(module)) return <Navigate to={trainPath(DEFAULT_MODULE)} replace state={location.state} />;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <ModuleTabs active={module} hrefOf={trainPath} />
       {module === 'cases' ? <CasesTrain /> : module === 'chunks' ? <ChunksTrain /> : <DialogsTrain />}
     </div>

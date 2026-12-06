@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { uiPrefs } from './prefs';
 import { t } from '../core/i18n';
 
@@ -23,6 +23,27 @@ export function TypeAnswer({
   const [value, setValue] = useState('');
   const [showKeys] = useState(() => uiPrefs.load().polishKeys);
   const ref = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  /** Телефон: клавиатура закрывает поле, если оно в нижней половине экрана. Докручиваем страницу так,
+   *  чтобы поле и буквы были над клавиатурой, но верх поля не уезжал за край экрана. */
+  const reveal = useCallback(() => {
+    const vv = window.visualViewport;
+    const input = ref.current;
+    const form = formRef.current;
+    if (!vv || !input || !form || document.activeElement !== input) return;
+    const top = vv.offsetTop + 8;
+    const bottom = vv.offsetTop + vv.height - 8;
+    const delta = Math.min(form.getBoundingClientRect().bottom - bottom, input.getBoundingClientRect().top - top);
+    if (delta > 0) window.scrollBy({ top: delta, behavior: 'smooth' });
+  }, []);
+
+  // клавиатура открылась (видимая область сжалась) — показать поле
+  useEffect(() => {
+    const vv = window.visualViewport;
+    vv?.addEventListener('resize', reveal);
+    return () => vv?.removeEventListener('resize', reveal);
+  }, [reveal]);
 
   useEffect(() => {
     if (!disabled) ref.current?.focus();
@@ -57,13 +78,14 @@ export function TypeAnswer({
         : 'border-slate-300 bg-white focus:border-slate-500';
 
   return (
-    <form className="space-y-2" onSubmit={submit}>
+    <form ref={formRef} className="space-y-2" onSubmit={submit}>
       <div className="flex gap-2">
         <input
           ref={ref}
           value={value}
           disabled={disabled}
           onChange={(e) => setValue(e.target.value)}
+          onFocus={() => setTimeout(reveal, 300)}
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="off"

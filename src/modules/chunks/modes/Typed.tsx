@@ -39,7 +39,7 @@ export function Typed({
   const mask = hintMask(source, level);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {ex.mode === 'cloze' ? (
         <div className="space-y-2">
           <p className="text-2xl leading-relaxed" lang="pl">

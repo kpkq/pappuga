@@ -121,7 +121,7 @@ export function ChunkSession({
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5 sm:space-y-8">
       <div className="space-y-2">
         <div className="flex items-center justify-between text-sm text-slate-500">
           <span>
