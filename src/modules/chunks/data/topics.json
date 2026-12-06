@@ -16,5 +16,7 @@
   { "id": "contacts", "title": "Связь и общение: телефон и сообщения", "order": 17, "group": "communication" },
   { "id": "talking", "title": "Связь и общение: разговор и новости", "order": 18, "group": "communication" },
   { "id": "compare", "title": "Сравнение: основы", "order": 19, "group": "comparison" },
-  { "id": "contrast", "title": "Сравнение: обороты", "order": 20, "group": "comparison" }
+  { "id": "contrast", "title": "Сравнение: обороты", "order": 20, "group": "comparison" },
+  { "id": "taxi", "title": "Транспорт: такси и машина", "order": 21, "group": "transport" },
+  { "id": "transit", "title": "Транспорт: автобус и поезд", "order": 22, "group": "transport" }
 ]

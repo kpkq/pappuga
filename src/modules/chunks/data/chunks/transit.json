@@ -1,0 +1,361 @@
+[
+  {
+    "id": "transit-001",
+    "topic": "transit",
+    "pl": "jechać autobusem",
+    "ru": "ехать на автобусе",
+    "type": "collocation",
+    "level": "A1",
+    "variants": [
+      { "pl": "jechać tramwajem", "ru": "ехать на трамвае" },
+      { "pl": "jechać pociągiem", "ru": "ехать на поезде" }
+    ],
+    "examples": [
+      { "text": "Do pracy {0}.", "answer": "jeżdżę autobusem", "ru": "На работу я езжу на автобусе." },
+      { "text": "Do centrum najlepiej {0}.", "answer": "jechać tramwajem", "ru": "В центр лучше всего ехать на трамвае." },
+      { "text": "{0} do Krakowa.", "answer": "Jedziemy pociągiem", "ru": "Мы едем в Краков на поезде." }
+    ],
+    "distractors": [
+      { "text": "jechać na autobusie", "kind": "prep" },
+      { "text": "jechać autobus", "kind": "case" },
+      { "text": "iść autobusem", "kind": "word" }
+    ],
+    "pattern": "jechać czymś",
+    "rules": ["tool_instr"],
+    "l1Trap": "«На автобусе» — по-польски без предлога: чем? — Narzędnik (autobusem, tramwajem, pociągiem).",
+    "note": "w autobusie — «в автобусе» (внутри): W autobusie było tłoczno."
+  },
+  {
+    "id": "transit-002",
+    "topic": "transit",
+    "pl": "wsiąść do autobusu",
+    "ru": "сесть в автобус",
+    "type": "collocation",
+    "level": "A2",
+    "variants": [
+      { "pl": "wsiąść do tramwaju", "ru": "сесть в трамвай" },
+      { "pl": "wsiąść do pociągu", "ru": "сесть на поезд" }
+    ],
+    "examples": [
+      { "text": "{0} na przystanku pod domem.", "answer": "Wsiadam do autobusu", "ru": "Я сажусь в автобус на остановке у дома." },
+      { "text": "Szybko, {0}!", "answer": "wsiadaj do tramwaju", "ru": "Быстрее, садись в трамвай!" },
+      { "text": "{0} w Warszawie o ósmej.", "answer": "Wsiadłem do pociągu", "accept": ["Wsiadłam do pociągu"], "ru": "Я сел на поезд в Варшаве в восемь." }
+    ],
+    "distractors": [
+      { "text": "usiąść do autobusu", "kind": "word" },
+      { "text": "wsiąść na autobus", "kind": "prep" },
+      { "text": "wsiąść do autobus", "kind": "case" }
+    ],
+    "pattern": "wsiąść do czegoś",
+    "rules": ["prep_gen"],
+    "l1Trap": "«Сесть в автобус» — wsiąść do + Dopełniacz; usiąść — «сесть» на стул или в кресло.",
+    "note": "Выйти из автобуса — wysiąść z autobusu."
+  },
+  {
+    "id": "transit-003",
+    "topic": "transit",
+    "pl": "wysiadam na następnym",
+    "ru": "я выхожу на следующей",
+    "type": "phrase",
+    "level": "A2",
+    "variants": [
+      { "pl": "wysiadam na końcowym", "ru": "я выхожу на конечной" }
+    ],
+    "examples": [
+      { "text": "Przepraszam, {0}, mogę przejść?", "answer": "wysiadam na następnym", "ru": "Извините, я выхожу на следующей, можно пройти?" },
+      { "text": "– Wysiada pani? – Tak, {0}.", "answer": "wysiadam na następnym", "ru": "— Вы выходите? — Да, выхожу на следующей." },
+      { "text": "Nie spiesz się, {0}.", "answer": "wysiadamy na końcowym", "ru": "Не торопись, мы выходим на конечной." }
+    ],
+    "distractors": [
+      { "text": "wychodzę na następnym", "kind": "word" },
+      { "text": "wysiadam w następnym", "kind": "prep" },
+      { "text": "wysiadam na następny", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "«На следующей» — женский род (остановка), а przystanek — мужской: na następnym. «Выходить» из транспорта — wysiadać, не wychodzić.",
+    "note": "Перед выходом спрашивают: Wysiada pan? / Wysiada pani? — Вы выходите?"
+  },
+  {
+    "id": "transit-004",
+    "topic": "transit",
+    "pl": "który autobus jedzie do",
+    "ru": "какой автобус идёт до…",
+    "type": "frame",
+    "level": "A2",
+    "accept": ["jaki autobus jedzie do"],
+    "variants": [
+      { "pl": "który tramwaj jedzie do", "ru": "какой трамвай идёт до…", "accept": ["jaki tramwaj jedzie do"] }
+    ],
+    "examples": [
+      { "text": "Przepraszam, {0} centrum?", "answer": "który autobus jedzie do", "accept": ["jaki autobus jedzie do"], "ru": "Извините, какой автобус идёт в центр?" },
+      { "text": "Nie wiesz, {0} dworca?", "answer": "który tramwaj jedzie do", "accept": ["jaki tramwaj jedzie do"], "ru": "Не знаешь, какой трамвай идёт до вокзала?" }
+    ],
+    "distractors": [
+      { "text": "który autobus idzie do", "kind": "word" },
+      { "text": "który autobus chodzi do", "kind": "word" },
+      { "text": "który autobus jedzie w", "kind": "prep" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "Автобус по-польски не «идёт», а «едет»: jedzie (регулярно ходит — jeździ). «В центр, до вокзала» — do + Dopełniacz."
+  },
+  {
+    "id": "transit-005",
+    "topic": "transit",
+    "pl": "czy tu jest wolne",
+    "ru": "здесь свободно?",
+    "type": "phrase",
+    "level": "A1",
+    "accept": ["czy tutaj jest wolne", "czy to miejsce jest wolne", "czy jest wolne", "tu jest wolne"],
+    "examples": [
+      { "text": "Przepraszam, {0}?", "answer": "czy tu jest wolne", "accept": ["czy tutaj jest wolne", "czy to miejsce jest wolne"], "ru": "Извините, здесь свободно?" },
+      { "text": "{0}? Mogę usiąść?", "answer": "Czy tu jest wolne", "accept": ["Czy tutaj jest wolne", "Czy to miejsce jest wolne"], "ru": "Здесь свободно? Можно сесть?" }
+    ],
+    "distractors": [
+      { "text": "czy tu jest wolno", "kind": "other" },
+      { "text": "czy tu jest swobodne", "kind": "word" },
+      { "text": "czy tu jest wolny", "kind": "other" }
+    ],
+    "l1Trap": "«Свободно» о месте — wolne (прилагательное: miejsce — ср. р.); wolno — «можно» или «медленно»: Tu nie wolno palić."
+  },
+  {
+    "id": "transit-006",
+    "topic": "transit",
+    "pl": "ustąpić miejsca",
+    "ru": "уступить место",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "ustąpić miejsca starszej pani", "ru": "уступить место пожилой женщине" }
+    ],
+    "examples": [
+      { "text": "Młody chłopak {0} kobiecie w ciąży.", "answer": "ustąpił miejsca", "ru": "Молодой парень уступил место беременной женщине." },
+      { "text": "W tramwaju zawsze {0} starszym.", "answer": "ustępuję miejsca", "ru": "В трамвае я всегда уступаю место пожилым." },
+      { "text": "Wstałem i {0}.", "answer": "ustąpiłem miejsca starszej pani", "ru": "Я встал и уступил место пожилой женщине." }
+    ],
+    "distractors": [
+      { "text": "ustąpić miejsce", "kind": "case" },
+      { "text": "ustąpić miejscem", "kind": "case" },
+      { "text": "ustąpić na miejsce", "kind": "prep" }
+    ],
+    "pattern": "ustąpić komuś miejsca",
+    "rules": ["verb_gen", "verb_dat"],
+    "l1Trap": "«Уступить место» — В. п., а ustąpić требует Dopełniacz: miejsca; кому — Celownik (starszej pani)."
+  },
+  {
+    "id": "transit-007",
+    "topic": "transit",
+    "pl": "mogę przejść",
+    "ru": "можно пройти?",
+    "type": "phrase",
+    "level": "A1",
+    "accept": ["można przejść", "czy mogę przejść", "czy można przejść"],
+    "examples": [
+      { "text": "Przepraszam, {0}?", "answer": "mogę przejść", "accept": ["można przejść", "czy mogę przejść"], "ru": "Извините, можно пройти?" },
+      { "text": "Wysiadam na następnym, {0}?", "answer": "mogę przejść", "accept": ["można przejść"], "ru": "Я выхожу на следующей, можно пройти?" }
+    ],
+    "distractors": [
+      { "text": "mogę projść", "kind": "other" },
+      { "text": "mogę przejechać", "kind": "word" },
+      { "text": "mogę przechodzić", "kind": "aspect" }
+    ],
+    "note": "przejść — пройти (пешком), przejechać — проехать."
+  },
+  {
+    "id": "transit-008",
+    "topic": "transit",
+    "pl": "skasować bilet",
+    "ru": "пробить (прокомпостировать) билет",
+    "type": "collocation",
+    "level": "A2",
+    "accept": ["kasować bilet"],
+    "examples": [
+      { "text": "Po wejściu do autobusu trzeba {0}.", "answer": "skasować bilet", "ru": "Войдя в автобус, нужно пробить билет." },
+      { "text": "Zapomniałem {0} i dostałem mandat.", "answer": "skasować bilet", "ru": "Я забыл пробить билет и получил штраф." },
+      { "text": "{0} w kasowniku przy drzwiach.", "answer": "Skasowałem bilet", "accept": ["Skasowałam bilet"], "ru": "Я пробил билет в компостере у дверей." }
+    ],
+    "distractors": [
+      { "text": "przebić bilet", "kind": "word" },
+      { "text": "skasować biletu", "kind": "case" },
+      { "text": "zakasować bilet", "kind": "word" }
+    ],
+    "l1Trap": "Билет не «пробивают» (przebić), а skasować; компостер — kasownik.",
+    "note": "В другом значении skasować — «стереть, удалить»: skasować plik."
+  },
+  {
+    "id": "transit-009",
+    "topic": "transit",
+    "pl": "bilet normalny",
+    "ru": "полный билет",
+    "type": "collocation",
+    "level": "A2",
+    "variants": [
+      { "pl": "bilet ulgowy", "ru": "льготный билет" },
+      { "pl": "bilet miesięczny", "ru": "проездной на месяц" }
+    ],
+    "examples": [
+      { "text": "Poproszę jeden {0}.", "answer": "bilet normalny", "ru": "Один полный билет, пожалуйста." },
+      { "text": "Studenci mogą kupić {0}.", "answer": "bilet ulgowy", "ru": "Студенты могут купить льготный билет." },
+      { "text": "Co miesiąc kupuję {0}.", "answer": "bilet miesięczny", "ru": "Каждый месяц я покупаю проездной." }
+    ],
+    "distractors": [
+      { "text": "bilet pełny", "kind": "word" },
+      { "text": "bilet całkowity", "kind": "word" },
+      { "text": "bilet normalna", "kind": "other" }
+    ],
+    "l1Trap": "«Полный» билет — normalny, не pełny (pełny — «наполненный»: pełny autobus).",
+    "note": "Проездной вообще — bilet okresowy; на месяц — miesięczny, в разговоре часто просто «miesięczny»."
+  },
+  {
+    "id": "transit-010",
+    "topic": "transit",
+    "pl": "jechać na gapę",
+    "ru": "ехать зайцем",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Nie kupił biletu i {0}.", "answer": "jechał na gapę", "ru": "Он не купил билет и ехал зайцем." },
+      { "text": "Kontroler złapał dwie osoby, które {0}.", "answer": "jechały na gapę", "ru": "Контролёр поймал двух человек, которые ехали зайцем." },
+      { "text": "Nigdy nie {0}.", "answer": "jeżdżę na gapę", "ru": "Я никогда не езжу зайцем." }
+    ],
+    "distractors": [
+      { "text": "jechać zającem", "kind": "word" },
+      { "text": "jechać na gapie", "kind": "case" },
+      { "text": "jechać gapą", "kind": "other" }
+    ],
+    "l1Trap": "«Зайцем» дословно не переводится: jechać na gapę (gapa — «ротозей»).",
+    "note": "Контролёр — kontroler, в разговоре kanar; безбилетник — gapowicz."
+  },
+  {
+    "id": "transit-011",
+    "topic": "transit",
+    "pl": "uciekł mi autobus",
+    "ru": "у меня ушёл автобус",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["autobus mi uciekł", "spóźniłem się na autobus", "spóźniłam się na autobus"],
+    "variants": [
+      { "pl": "uciekł mi pociąg", "ru": "у меня ушёл поезд", "accept": ["pociąg mi uciekł", "spóźniłem się na pociąg", "spóźniłam się na pociąg"] }
+    ],
+    "examples": [
+      { "text": "Przepraszam, {0}, będę za pół godziny.", "answer": "uciekł mi autobus", "accept": ["autobus mi uciekł"], "ru": "Извините, у меня ушёл автобус, буду через полчаса." },
+      { "text": "{0} i musiałam czekać godzinę.", "answer": "Uciekł mi pociąg", "accept": ["Pociąg mi uciekł"], "ru": "У меня ушёл поезд, и мне пришлось ждать час." },
+      { "text": "Biegłem, ale {0}.", "answer": "autobus mi uciekł", "accept": ["uciekł mi autobus"], "ru": "Я бежал, но автобус ушёл." }
+    ],
+    "distractors": [
+      { "text": "uciekł mnie autobus", "kind": "case" },
+      { "text": "uciekł u mnie autobus", "kind": "prep" },
+      { "text": "uciekłem autobus", "kind": "other" }
+    ],
+    "rules": ["affected_dat"],
+    "l1Trap": "«У меня ушёл автобус» — кому? Celownik: uciekł mi (не «u mnie»), дословно «автобус мне убежал»."
+  },
+  {
+    "id": "transit-012",
+    "topic": "transit",
+    "pl": "przejechać swój przystanek",
+    "ru": "проехать свою остановку",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["przegapić swój przystanek"],
+    "examples": [
+      { "text": "Zasnąłem i {0}.", "answer": "przejechałem swój przystanek", "accept": ["przejechałam swój przystanek", "przegapiłem swój przystanek", "przegapiłam swój przystanek"], "ru": "Я заснул и проехал свою остановку." },
+      { "text": "Patrz przez okno, żeby nie {0}.", "answer": "przejechać swojego przystanku", "accept": ["przegapić swojego przystanku"], "ru": "Смотри в окно, чтобы не проехать свою остановку." },
+      { "text": "{0}, musimy wrócić.", "answer": "Przejechaliśmy swój przystanek", "accept": ["Przegapiliśmy swój przystanek"], "ru": "Мы проехали свою остановку, придётся вернуться." }
+    ],
+    "distractors": [
+      { "text": "przejechać swoją przystanek", "kind": "other" },
+      { "text": "przejechać przez swój przystanek", "kind": "prep" },
+      { "text": "przyjechać swój przystanek", "kind": "word" }
+    ],
+    "rules": ["neg_genitive"],
+    "l1Trap": "«Свою остановку» — женский род, а przystanek — мужской: swój przystanek. С отрицанием — Dopełniacz: żeby nie przejechać swojego przystanku."
+  },
+  {
+    "id": "transit-013",
+    "topic": "transit",
+    "pl": "jechać z przesiadką",
+    "ru": "ехать с пересадкой",
+    "type": "collocation",
+    "level": "A2",
+    "variants": [
+      { "pl": "jechać bez przesiadki", "ru": "ехать без пересадки" }
+    ],
+    "examples": [
+      { "text": "Na lotnisko trzeba {0} w centrum.", "answer": "jechać z przesiadką", "ru": "В аэропорт нужно ехать с пересадкой в центре." },
+      { "text": "Ten pociąg jest wygodny, {0} do Gdańska.", "answer": "jedziemy bez przesiadki", "ru": "Этот поезд удобный, едем до Гданьска без пересадки." }
+    ],
+    "distractors": [
+      { "text": "jechać z przesiadki", "kind": "case" },
+      { "text": "jechać z przesiadkiem", "kind": "other" },
+      { "text": "jechać na przesiadkę", "kind": "prep" }
+    ],
+    "rules": ["prep_z_instr", "prep_gen"],
+    "note": "Пересесть — przesiąść się: Przesiadam się w Krakowie."
+  },
+  {
+    "id": "transit-014",
+    "topic": "transit",
+    "pl": "co dziesięć minut",
+    "ru": "каждые десять минут",
+    "type": "polyword",
+    "level": "A2",
+    "variants": [
+      { "pl": "co pół godziny", "ru": "каждые полчаса" },
+      { "pl": "co godzinę", "ru": "каждый час" }
+    ],
+    "examples": [
+      { "text": "Autobus jeździ {0}.", "answer": "co dziesięć minut", "ru": "Автобус ходит каждые десять минут." },
+      { "text": "W nocy tramwaje kursują {0}.", "answer": "co pół godziny", "ru": "Ночью трамваи ходят каждые полчаса." },
+      { "text": "Pociąg na lotnisko odjeżdża {0}.", "answer": "co godzinę", "ru": "Поезд в аэропорт отходит каждый час." }
+    ],
+    "distractors": [
+      { "text": "każde dziesięć minut", "kind": "word" },
+      { "text": "co dziesięciu minut", "kind": "case" },
+      { "text": "co dziesięć minuty", "kind": "case" }
+    ],
+    "l1Trap": "«Каждые 10 минут» — co dziesięć minut, не każde. После co — Biernik: co godzinę, co tydzień."
+  },
+  {
+    "id": "transit-015",
+    "topic": "transit",
+    "pl": "o której odjeżdża pociąg",
+    "ru": "во сколько отходит поезд?",
+    "type": "phrase",
+    "level": "A2",
+    "accept": ["o której godzinie odjeżdża pociąg"],
+    "variants": [
+      { "pl": "o której przyjeżdża pociąg", "ru": "во сколько прибывает поезд?", "accept": ["o której godzinie przyjeżdża pociąg"] }
+    ],
+    "examples": [
+      { "text": "Przepraszam, {0} do Krakowa?", "answer": "o której odjeżdża pociąg", "ru": "Извините, во сколько отходит поезд в Краков?" },
+      { "text": "Sprawdź, {0} z Gdańska.", "answer": "o której przyjeżdża pociąg", "ru": "Проверь, во сколько прибывает поезд из Гданьска." }
+    ],
+    "distractors": [
+      { "text": "o którym odjeżdża pociąg", "kind": "other" },
+      { "text": "w której odjeżdża pociąg", "kind": "prep" },
+      { "text": "o której odchodzi pociąg", "kind": "word" }
+    ],
+    "rules": ["time_o_loc"],
+    "l1Trap": "Поезд «отходит» — odjeżdża (от jechać), не odchodzi. «Во сколько» — o której (godzinie), Miejscownik."
+  },
+  {
+    "id": "transit-016",
+    "topic": "transit",
+    "pl": "w godzinach szczytu",
+    "ru": "в час пик",
+    "type": "polyword",
+    "level": "B1",
+    "accept": ["w godzinie szczytu"],
+    "examples": [
+      { "text": "{0} autobusy są pełne.", "answer": "W godzinach szczytu", "accept": ["W godzinie szczytu"], "ru": "В час пик автобусы забиты." },
+      { "text": "Nie lubię jeździć metrem {0}.", "answer": "w godzinach szczytu", "accept": ["w godzinie szczytu"], "ru": "Я не люблю ездить на метро в час пик." },
+      { "text": "{0} lepiej jechać rowerem.", "answer": "W godzinach szczytu", "accept": ["W godzinie szczytu"], "ru": "В час пик лучше ехать на велосипеде." }
+    ],
+    "distractors": [
+      { "text": "w czas szczytu", "kind": "word" },
+      { "text": "w godzinach piku", "kind": "word" },
+      { "text": "w godzinę szczytu", "kind": "case" }
+    ],
+    "l1Trap": "«В час пик» — ед. ч., а по-польски обычно мн. ч.: w godzinach szczytu (szczyt — «вершина»)."
+  }
+]

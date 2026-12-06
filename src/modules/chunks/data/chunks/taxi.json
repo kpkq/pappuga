@@ -1,0 +1,360 @@
+[
+  {
+    "id": "taxi-001",
+    "topic": "taxi",
+    "pl": "skręcić w lewo",
+    "ru": "повернуть налево",
+    "type": "collocation",
+    "level": "A1",
+    "variants": [
+      { "pl": "skręcić w prawo", "ru": "повернуть направо" }
+    ],
+    "examples": [
+      { "text": "Na światłach proszę {0}.", "answer": "skręcić w lewo", "ru": "На светофоре поверните, пожалуйста, налево." },
+      { "text": "Za apteką {0}.", "answer": "skręć w prawo", "ru": "За аптекой поверни направо." },
+      { "text": "Teraz {0} i jesteśmy na miejscu.", "answer": "skręcamy w lewo", "ru": "Теперь поворачиваем налево — и мы на месте." }
+    ],
+    "distractors": [
+      { "text": "obrócić w lewo", "kind": "word" },
+      { "text": "skręcić nalewo", "kind": "other" },
+      { "text": "skręcić lewo", "kind": "prep" }
+    ],
+    "l1Trap": "«Повернуть» на дороге — skręcić (obrócić — повернуть предмет или голову), а «налево» — два слова: w lewo.",
+    "note": "w lewo / w prawo — куда? (направление); где? — po lewej / po prawej: Apteka jest po lewej."
+  },
+  {
+    "id": "taxi-002",
+    "topic": "taxi",
+    "pl": "dalej prosto",
+    "ru": "дальше прямо",
+    "type": "polyword",
+    "level": "A1",
+    "variants": [
+      { "pl": "cały czas prosto", "ru": "всё время прямо" }
+    ],
+    "examples": [
+      { "text": "Na rondzie w prawo, a potem {0}.", "answer": "dalej prosto", "ru": "На кольце направо, а потом дальше прямо." },
+      { "text": "Proszę jechać {0} aż do końca ulicy.", "answer": "cały czas prosto", "ru": "Езжайте всё время прямо до конца улицы." },
+      { "text": "Teraz {0}, to już niedaleko.", "answer": "dalej prosto", "ru": "Теперь дальше прямо, это уже недалеко." }
+    ],
+    "distractors": [
+      { "text": "daleko prosto", "kind": "word" },
+      { "text": "dalej prosta", "kind": "other" },
+      { "text": "dalej wprost", "kind": "word" }
+    ],
+    "note": "dalej — «дальше», daleko — «далеко». Wprost — «прямо» в смысле «напрямую, откровенно»: powiedzieć wprost."
+  },
+  {
+    "id": "taxi-003",
+    "topic": "taxi",
+    "pl": "na światłach",
+    "ru": "на светофоре",
+    "type": "polyword",
+    "level": "A2",
+    "variants": [
+      { "pl": "na skrzyżowaniu", "ru": "на перекрёстке" }
+    ],
+    "examples": [
+      { "text": "{0} proszę skręcić w lewo.", "answer": "Na światłach", "ru": "На светофоре поверните, пожалуйста, налево." },
+      { "text": "Staliśmy {0} pięć minut.", "answer": "na światłach", "ru": "Мы простояли на светофоре пять минут." },
+      { "text": "{0} był wypadek.", "answer": "Na skrzyżowaniu", "ru": "На перекрёстке была авария." }
+    ],
+    "distractors": [
+      { "text": "na świetle", "kind": "other" },
+      { "text": "w światłach", "kind": "prep" },
+      { "text": "na światła", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "«На светофоре» — ед. ч., а по-польски говорят во мн. ч.: na światłach (światła — «огни»).",
+    "note": "Официально светофор — sygnalizacja świetlna, в речи — światła."
+  },
+  {
+    "id": "taxi-004",
+    "topic": "taxi",
+    "pl": "proszę się tu zatrzymać",
+    "ru": "остановитесь здесь, пожалуйста",
+    "type": "phrase",
+    "level": "A1",
+    "accept": ["proszę się tutaj zatrzymać", "proszę zatrzymać się tutaj", "proszę zatrzymać się tu"],
+    "variants": [
+      { "pl": "proszę się tam zatrzymać", "ru": "остановитесь там, пожалуйста", "accept": ["proszę zatrzymać się tam"] }
+    ],
+    "examples": [
+      { "text": "To ten dom, {0}.", "answer": "proszę się tu zatrzymać", "accept": ["proszę się tutaj zatrzymać"], "ru": "Это тот дом, остановитесь здесь, пожалуйста." },
+      { "text": "Widzi pan sklep? {0}.", "answer": "Proszę się tam zatrzymać", "accept": ["Proszę zatrzymać się tam"], "ru": "Видите магазин? Остановитесь там, пожалуйста." }
+    ],
+    "distractors": [
+      { "text": "proszę się tu zatrzymaj", "kind": "other" },
+      { "text": "proszę się tu stanąć", "kind": "other" },
+      { "text": "proszę się tu zatrzymywać", "kind": "aspect" }
+    ],
+    "note": "После proszę — инфинитив, не повелительное. Водителю говорят и короче: Tu proszę. / Może pan tu stanąć? (stanąć — без się)."
+  },
+  {
+    "id": "taxi-005",
+    "topic": "taxi",
+    "pl": "pod samym domem",
+    "ru": "прямо у дома",
+    "type": "collocation",
+    "level": "A2",
+    "variants": [
+      { "pl": "pod samymi drzwiami", "ru": "прямо у дверей" }
+    ],
+    "examples": [
+      { "text": "Może się pan zatrzymać {0}?", "answer": "pod samym domem", "ru": "Можете остановиться прямо у дома?" },
+      { "text": "Taksówka czekała {0}.", "answer": "pod samym domem", "ru": "Такси ждало прямо у дома." },
+      { "text": "Kurier zostawił paczkę {0}.", "answer": "pod samymi drzwiami", "ru": "Курьер оставил посылку прямо у дверей." }
+    ],
+    "distractors": [
+      { "text": "pod samym domu", "kind": "case" },
+      { "text": "u samego domu", "kind": "prep" },
+      { "text": "pod samym domie", "kind": "case" }
+    ],
+    "pattern": "pod + Narzędnik (где?)",
+    "rules": ["prep_place_instr"],
+    "l1Trap": "«У дома, у подъезда» по-польски — pod domem (pod + Narzędnik), а не «u domu»: pod здесь значит «рядом, снаружи», а не «под».",
+    "note": "Куда? — pod + Biernik: Proszę podjechać pod sam dom. — Подъезжайте прямо к дому."
+  },
+  {
+    "id": "taxi-006",
+    "topic": "taxi",
+    "pl": "wjechać przez bramę",
+    "ru": "въехать через ворота",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "wjechać na podwórko", "ru": "въехать во двор", "accept": ["wjechać na podwórze"] },
+      { "pl": "wjechać na parking", "ru": "заехать на парковку" }
+    ],
+    "examples": [
+      { "text": "Proszę {0}, tam jest miejsce.", "answer": "wjechać przez bramę", "ru": "Въезжайте через ворота, там есть место." },
+      { "text": "{0} i zaparkowaliśmy pod blokiem.", "answer": "Wjechaliśmy na podwórko", "accept": ["Wjechaliśmy na podwórze"], "ru": "Мы въехали во двор и припарковались у дома." },
+      { "text": "Można {0} od tyłu.", "answer": "wjechać na parking", "ru": "На парковку можно заехать сзади." }
+    ],
+    "distractors": [
+      { "text": "wjechać przez bramą", "kind": "case" },
+      { "text": "wejść przez bramę", "kind": "word" },
+      { "text": "wjechać przez bramy", "kind": "other" }
+    ],
+    "pattern": "wjechać przez coś / na coś",
+    "rules": ["prep_acc", "motion_acc"],
+    "l1Trap": "«Ворота» по-русски только во мн. ч., а brama — ед. ч.: przez bramę (Biernik). «Во двор» — na podwórko, не w."
+  },
+  {
+    "id": "taxi-007",
+    "topic": "taxi",
+    "pl": "zawrócić na rondzie",
+    "ru": "развернуться на кольце",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "zawrócić na skrzyżowaniu", "ru": "развернуться на перекрёстке" }
+    ],
+    "examples": [
+      { "text": "Pojechaliśmy za daleko, proszę {0}.", "answer": "zawrócić na rondzie", "ru": "Мы проехали слишком далеко, развернитесь, пожалуйста, на кольце." },
+      { "text": "Tu nie można {0}.", "answer": "zawrócić na skrzyżowaniu", "ru": "Здесь нельзя развернуться на перекрёстке." },
+      { "text": "{0} i wróciłem na główną ulicę.", "answer": "Zawróciłem na rondzie", "accept": ["Zawróciłam na rondzie"], "ru": "Я развернулся на кольце и вернулся на главную улицу." }
+    ],
+    "distractors": [
+      { "text": "zawrócić się na rondzie", "kind": "other" },
+      { "text": "obrócić się na rondzie", "kind": "word" },
+      { "text": "zawrócić na rondo", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "«Развернуться» — с -ся, а zawrócić — без się. Кольцо (круговое движение) — rondo: na rondzie."
+  },
+  {
+    "id": "taxi-008",
+    "topic": "taxi",
+    "pl": "gdzie można zaparkować",
+    "ru": "где можно припарковаться?",
+    "type": "phrase",
+    "level": "A2",
+    "accept": ["gdzie mogę zaparkować", "gdzie można parkować", "gdzie tu można zaparkować"],
+    "examples": [
+      { "text": "Przepraszam, {0}?", "answer": "gdzie można zaparkować", "accept": ["gdzie mogę zaparkować"], "ru": "Извините, где можно припарковаться?" },
+      { "text": "Nie wiem, {0} w centrum.", "answer": "gdzie można zaparkować", "ru": "Не знаю, где можно припарковаться в центре." },
+      { "text": "{0} na noc?", "answer": "Gdzie można zaparkować", "accept": ["Gdzie mogę zaparkować"], "ru": "Где можно припарковаться на ночь?" }
+    ],
+    "distractors": [
+      { "text": "gdzie można się zaparkować", "kind": "other" },
+      { "text": "gdzie można przyparkować", "kind": "word" },
+      { "text": "gdzie można parkować się", "kind": "other" }
+    ],
+    "l1Trap": "«Припарковаться» — с -ся, а zaparkować — без się (zaparkować samochód)."
+  },
+  {
+    "id": "taxi-009",
+    "topic": "taxi",
+    "pl": "zapiąć pasy",
+    "ru": "пристегнуть ремни",
+    "type": "collocation",
+    "level": "A2",
+    "accept": ["zapiąć pas"],
+    "examples": [
+      { "text": "Proszę {0}, ruszamy.", "answer": "zapiąć pasy", "accept": ["zapiąć pas"], "ru": "Пристегните, пожалуйста, ремни, мы трогаемся." },
+      { "text": "{0}, jedziemy!", "answer": "Zapnij pasy", "accept": ["Zapnij pas"], "ru": "Пристегнись, поехали!" },
+      { "text": "Zawsze {0}, nawet w mieście.", "answer": "zapinam pasy", "accept": ["zapinam pas"], "ru": "Я всегда пристёгиваюсь, даже в городе." }
+    ],
+    "distractors": [
+      { "text": "przypiąć pasy", "kind": "word" },
+      { "text": "zapiąć pasów", "kind": "case" },
+      { "text": "zapiąć się pasy", "kind": "other" }
+    ],
+    "l1Trap": "«Пристегнуться» — с -ся, а по-польски zapiąć pasy, без się: дословно «застегнуть ремни». Przypiąć — «прикрепить» (przypiąć rower).",
+    "note": "Ремень безопасности — pas bezpieczeństwa."
+  },
+  {
+    "id": "taxi-010",
+    "topic": "taxi",
+    "pl": "zamówić taksówkę",
+    "ru": "вызвать такси",
+    "type": "collocation",
+    "level": "A2",
+    "accept": ["wezwać taksówkę"],
+    "examples": [
+      { "text": "Jest późno, {0}.", "answer": "zamówię taksówkę", "accept": ["wezwę taksówkę"], "ru": "Уже поздно, я вызову такси." },
+      { "text": "Możesz mi {0} na szóstą?", "answer": "zamówić taksówkę", "accept": ["wezwać taksówkę"], "ru": "Можешь вызвать мне такси на шесть?" },
+      { "text": "{0} przez aplikację.", "answer": "Zamówiłem taksówkę", "accept": ["Zamówiłam taksówkę"], "ru": "Я вызвал такси через приложение." }
+    ],
+    "distractors": [
+      { "text": "wywołać taksówkę", "kind": "word" },
+      { "text": "zamówić taksówki", "kind": "case" },
+      { "text": "zamówić taksówką", "kind": "case" }
+    ],
+    "l1Trap": "«Вызвать такси» — zamówić («заказать») или wezwać taksówkę; wywołać — «вызвать» в смысле «спровоцировать» (wywołać skandal)."
+  },
+  {
+    "id": "taxi-011",
+    "topic": "taxi",
+    "pl": "poproszę na lotnisko",
+    "ru": "в аэропорт, пожалуйста",
+    "type": "phrase",
+    "level": "A1",
+    "accept": ["na lotnisko poproszę", "proszę na lotnisko", "na lotnisko proszę"],
+    "variants": [
+      { "pl": "poproszę na dworzec", "ru": "на вокзал, пожалуйста", "accept": ["na dworzec poproszę", "proszę na dworzec"] },
+      { "pl": "poproszę pod ten adres", "ru": "по этому адресу, пожалуйста", "accept": ["pod ten adres poproszę", "proszę pod ten adres"] }
+    ],
+    "examples": [
+      { "text": "– Dokąd jedziemy? – {0}.", "answer": "Poproszę na lotnisko", "accept": ["Na lotnisko poproszę"], "ru": "— Куда едем? — В аэропорт, пожалуйста." },
+      { "text": "Dzień dobry, {0}.", "answer": "poproszę na dworzec", "accept": ["na dworzec poproszę"], "ru": "Здравствуйте, на вокзал, пожалуйста." },
+      { "text": "Tu jest adres, {0}.", "answer": "poproszę pod ten adres", "ru": "Вот адрес, по этому адресу, пожалуйста." }
+    ],
+    "distractors": [
+      { "text": "poproszę w lotnisko", "kind": "prep" },
+      { "text": "poproszę na lotnisku", "kind": "case" },
+      { "text": "poproszę na aeroport", "kind": "word" }
+    ],
+    "rules": ["motion_acc"],
+    "l1Trap": "«В аэропорт» — с na: na lotnisko (Biernik); «по адресу» — pod adres."
+  },
+  {
+    "id": "taxi-012",
+    "topic": "taxi",
+    "pl": "ile się należy",
+    "ru": "сколько с меня?",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["ile płacę", "ile jestem winien", "ile jestem winna"],
+    "examples": [
+      { "text": "Dziękuję, {0}?", "answer": "ile się należy", "accept": ["ile płacę"], "ru": "Спасибо, сколько с меня?" },
+      { "text": "– Jesteśmy na miejscu. – Świetnie, {0}?", "answer": "ile się należy", "accept": ["ile płacę"], "ru": "— Мы на месте. — Отлично, сколько с меня?" },
+      { "text": "Przepraszam, {0} za kurs?", "answer": "ile się należy", "ru": "Извините, сколько с меня за поездку?" }
+    ],
+    "distractors": [
+      { "text": "ile ze mnie", "kind": "prep" },
+      { "text": "ile mi się należy", "kind": "other" },
+      { "text": "ile się należę", "kind": "other" }
+    ],
+    "l1Trap": "«Сколько с меня?» дословно не переводится: ile się należy? (или ile płacę?). Ile mi się należy? — наоборот, «сколько мне причитается»."
+  },
+  {
+    "id": "taxi-013",
+    "topic": "taxi",
+    "pl": "reszty nie trzeba",
+    "ru": "сдачи не надо",
+    "type": "phrase",
+    "level": "A2",
+    "accept": ["nie trzeba reszty", "reszty nie potrzeba"],
+    "examples": [
+      { "text": "Proszę, sto złotych, {0}.", "answer": "reszty nie trzeba", "accept": ["reszty nie potrzeba"], "ru": "Вот, сто злотых, сдачи не надо." },
+      { "text": "Dziękuję za kurs, {0}.", "answer": "reszty nie trzeba", "accept": ["reszty nie potrzeba"], "ru": "Спасибо за поездку, сдачи не надо." }
+    ],
+    "distractors": [
+      { "text": "resztę nie trzeba", "kind": "case" },
+      { "text": "reszta nie trzeba", "kind": "case" },
+      { "text": "resztę nie potrzeba", "kind": "case" }
+    ],
+    "rules": ["neg_genitive"],
+    "note": "Так же: Proszę zatrzymać resztę. — Оставьте сдачу себе. reszta — сдача, drobne — мелочь."
+  },
+  {
+    "id": "taxi-014",
+    "topic": "taxi",
+    "pl": "jesteśmy na miejscu",
+    "ru": "мы приехали (мы на месте)",
+    "type": "phrase",
+    "level": "A2",
+    "variants": [
+      { "pl": "jestem na miejscu", "ru": "я на месте" }
+    ],
+    "examples": [
+      { "text": "Proszę bardzo, {0}.", "answer": "jesteśmy na miejscu", "ru": "Пожалуйста, мы приехали." },
+      { "text": "{0}, czekam przed wejściem.", "answer": "Jestem na miejscu", "ru": "Я на месте, жду у входа." },
+      { "text": "Za pięć minut {0}.", "answer": "będziemy na miejscu", "ru": "Через пять минут будем на месте." }
+    ],
+    "distractors": [
+      { "text": "jesteśmy w miejscu", "kind": "prep" },
+      { "text": "jesteśmy na miejsce", "kind": "case" },
+      { "text": "jesteśmy na miejscach", "kind": "other" }
+    ],
+    "rules": ["location_loc"],
+    "note": "w miejscu — «на одном месте, не двигаясь»: Korek, stoimy w miejscu."
+  },
+  {
+    "id": "taxi-015",
+    "topic": "taxi",
+    "pl": "stać w korku",
+    "ru": "стоять в пробке",
+    "type": "collocation",
+    "level": "A2",
+    "variants": [
+      { "pl": "utknąć w korku", "ru": "застрять в пробке" }
+    ],
+    "examples": [
+      { "text": "Przepraszam za spóźnienie, {0}.", "answer": "stałem w korku", "accept": ["stałam w korku"], "ru": "Извините за опоздание, я стоял в пробке." },
+      { "text": "Codziennie rano {0} pół godziny.", "answer": "stoję w korku", "ru": "Каждое утро я полчаса стою в пробке." },
+      { "text": "{0} na autostradzie.", "answer": "Utknęliśmy w korku", "ru": "Мы застряли в пробке на автостраде." }
+    ],
+    "distractors": [
+      { "text": "stać na korku", "kind": "prep" },
+      { "text": "stać w korek", "kind": "case" },
+      { "text": "stać w korka", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "note": "korek — и пробка на дороге, и пробка от бутылки."
+  },
+  {
+    "id": "taxi-016",
+    "topic": "taxi",
+    "pl": "ustąpić pierwszeństwa",
+    "ru": "уступить дорогу",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Musisz {0} pieszym.", "answer": "ustąpić pierwszeństwa", "ru": "Ты должен уступить дорогу пешеходам." },
+      { "text": "Kierowca nie {0} i doszło do wypadku.", "answer": "ustąpił pierwszeństwa", "ru": "Водитель не уступил дорогу, и произошла авария." },
+      { "text": "Na rondzie trzeba {0}.", "answer": "ustąpić pierwszeństwa", "ru": "На кольце нужно уступить дорогу." }
+    ],
+    "distractors": [
+      { "text": "ustąpić drogę", "kind": "word" },
+      { "text": "ustąpić pierwszeństwo", "kind": "case" },
+      { "text": "ustąpić pierwszeństwem", "kind": "case" }
+    ],
+    "pattern": "ustąpić komuś pierwszeństwa",
+    "rules": ["verb_gen", "verb_dat"],
+    "l1Trap": "Уступают не «дорогу» (drogę), а «первенство» — pierwszeństwo, и в Dopełniaczu: ustąpić pierwszeństwa; кому — Celownik.",
+    "note": "Знак «Уступи дорогу» — «Ustąp pierwszeństwa». Так же: ustąpić miejsca — уступить место."
+  }
+]
