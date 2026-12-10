@@ -177,20 +177,27 @@
   {
     "id": "sequence-009",
     "topic": "sequence",
-    "pl": "na bieżąco",
-    "ru": "в курсе; своевременно, по ходу дела",
-    "type": "polyword",
+    "pl": "być na bieżąco",
+    "ru": "быть в курсе",
+    "type": "collocation",
     "level": "B2",
+    "variants": [
+      { "pl": "na bieżąco z wiadomościami", "ru": "в курсе новостей" },
+      { "pl": "informuj mnie na bieżąco", "ru": "держи меня в курсе" }
+    ],
     "examples": [
-      { "text": "Informuj mnie {0}.", "answer": "na bieżąco", "ru": "Держи меня в курсе." },
-      { "text": "Staram się {0} z wiadomościami.", "answer": "być na bieżąco", "ru": "Я стараюсь быть в курсе новостей." }
+      { "text": "Staram się być {0}.", "answer": "na bieżąco z wiadomościami", "ru": "Я стараюсь быть в курсе новостей." },
+      { "text": "{0}, dobrze?", "answer": "Informuj mnie na bieżąco", "ru": "Держи меня в курсе, хорошо?" },
+      { "text": "Czytam portale, żeby {0}.", "answer": "być na bieżąco", "ru": "Я читаю новостные сайты, чтобы быть в курсе." }
     ],
     "distractors": [
-      { "text": "w kursie", "kind": "word" },
-      { "text": "po bieżąco", "kind": "prep" },
-      { "text": "na bieżące", "kind": "case" }
+      { "text": "być w kursie", "kind": "word" },
+      { "text": "być po bieżąco", "kind": "prep" },
+      { "text": "być na bieżące", "kind": "case" }
     ],
-    "l1Trap": "«Быть в курсе» → być na bieżąco (z czymś); w kursie — дословная калька, так не говорят."
+    "pattern": "być na bieżąco z czymś",
+    "l1Trap": "«Быть в курсе» → być na bieżąco (z czymś); w kursie — дословная калька, так не говорят.",
+    "note": "Ещё na bieżąco — «своевременно, по ходу дела»: Płacę rachunki na bieżąco. — Оплачиваю счета вовремя."
   },
   {
     "id": "sequence-010",

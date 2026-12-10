@@ -75,20 +75,28 @@
     "ru": "остановитесь здесь, пожалуйста",
     "type": "phrase",
     "level": "A1",
-    "accept": ["proszę się tutaj zatrzymać", "proszę zatrzymać się tutaj", "proszę zatrzymać się tu"],
+    "accept": [
+      "proszę się tutaj zatrzymać", "proszę zatrzymać się tutaj", "proszę zatrzymać się tu",
+      "niech się pan tu zatrzyma", "niech pan się tu zatrzyma", "niech się pani tu zatrzyma", "niech pani się tu zatrzyma",
+      "niech się pan tutaj zatrzyma", "niech pan się tutaj zatrzyma", "niech się pani tutaj zatrzyma", "niech pani się tutaj zatrzyma"
+    ],
     "variants": [
-      { "pl": "proszę się tam zatrzymać", "ru": "остановитесь там, пожалуйста", "accept": ["proszę zatrzymać się tam"] }
+      {
+        "pl": "proszę się tam zatrzymać",
+        "ru": "остановитесь там, пожалуйста",
+        "accept": ["proszę zatrzymać się tam", "niech się pan tam zatrzyma", "niech pan się tam zatrzyma", "niech się pani tam zatrzyma", "niech pani się tam zatrzyma"]
+      }
     ],
     "examples": [
-      { "text": "To ten dom, {0}.", "answer": "proszę się tu zatrzymać", "accept": ["proszę się tutaj zatrzymać"], "ru": "Это тот дом, остановитесь здесь, пожалуйста." },
-      { "text": "Widzi pan sklep? {0}.", "answer": "Proszę się tam zatrzymać", "accept": ["Proszę zatrzymać się tam"], "ru": "Видите магазин? Остановитесь там, пожалуйста." }
+      { "text": "To ten dom, {0}.", "answer": "proszę się tu zatrzymać", "accept": ["proszę się tutaj zatrzymać", "niech się pan tu zatrzyma", "niech pan się tu zatrzyma"], "ru": "Это тот дом, остановитесь здесь, пожалуйста." },
+      { "text": "Widzi pan sklep? {0}.", "answer": "Proszę się tam zatrzymać", "accept": ["Proszę zatrzymać się tam", "Niech się pan tam zatrzyma", "Niech pan się tam zatrzyma"], "ru": "Видите магазин? Остановитесь там, пожалуйста." }
     ],
     "distractors": [
       { "text": "proszę się tu zatrzymaj", "kind": "other" },
       { "text": "proszę się tu stanąć", "kind": "other" },
       { "text": "proszę się tu zatrzymywać", "kind": "aspect" }
     ],
-    "note": "После proszę — инфинитив, не повелительное. Водителю говорят и короче: Tu proszę. / Może pan tu stanąć? (stanąć — без się)."
+    "note": "После proszę — инфинитив, не повелительное. Можно и niech się pan tu zatrzyma — чуть ближе к указанию. Водителю говорят и короче: Tu proszę. / Może pan tu stanąć? (stanąć — без się)."
   },
   {
     "id": "taxi-005",

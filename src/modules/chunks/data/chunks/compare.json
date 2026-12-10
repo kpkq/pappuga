@@ -196,9 +196,10 @@
     "ru": "никакого сравнения, не сравнить",
     "type": "phrase",
     "level": "A2",
+    "accept": ["nie do porównania", "to nie do porównania"],
     "examples": [
-      { "text": "Domowy chleb a kupiony — {0}!", "answer": "nie ma porównania", "ru": "Домашний хлеб и покупной — никакого сравнения!" },
-      { "text": "{0} z tym, co było wcześniej.", "answer": "Nie ma porównania", "ru": "Не сравнить с тем, что было раньше." }
+      { "text": "Domowy chleb a kupiony — {0}!", "answer": "nie ma porównania", "accept": ["nie do porównania"], "ru": "Домашний хлеб и покупной — никакого сравнения!" },
+      { "text": "{0} z tym, co było wcześniej.", "answer": "Nie ma porównania", "accept": ["Nie do porównania"], "ru": "Не сравнить с тем, что было раньше." }
     ],
     "distractors": [
       { "text": "nie ma porównanie", "kind": "case" },
