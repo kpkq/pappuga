@@ -8,5 +8,13 @@
   { "id": "paperwork", "title": "Формальности" },
   { "id": "communication", "title": "Связь и общение" },
   { "id": "comparison", "title": "Сравнение" },
-  { "id": "transport", "title": "Транспорт" }
+  { "id": "transport", "title": "Транспорт" },
+  { "id": "health", "title": "Здоровье" },
+  { "id": "home", "title": "Дом" },
+  { "id": "food", "title": "Еда" },
+  { "id": "shopping", "title": "Покупки" },
+  { "id": "courtesy", "title": "Вежливость" },
+  { "id": "plans", "title": "Планы и встречи" },
+  { "id": "leisure", "title": "Отдых" },
+  { "id": "skytime", "title": "Погода и время" }
 ]

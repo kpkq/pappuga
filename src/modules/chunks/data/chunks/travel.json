@@ -1,0 +1,264 @@
+[
+  {
+    "id": "travel-001",
+    "topic": "travel",
+    "pl": "zarezerwować nocleg",
+    "ru": "забронировать жильё (ночлег)",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "zarezerwować pokój dwuosobowy", "ru": "забронировать двухместный номер" }
+    ],
+    "examples": [
+      { "text": "Musimy jeszcze {0} w Zakopanem.", "answer": "zarezerwować nocleg", "ru": "Нам ещё нужно забронировать жильё в Закопане." },
+      { "text": "{0} z balkonem.", "answer": "Zarezerwowałem pokój dwuosobowy", "accept": ["Zarezerwowałam pokój dwuosobowy"], "ru": "Я забронировал двухместный номер с балконом." }
+    ],
+    "distractors": [
+      { "text": "zabronować nocleg", "kind": "word" },
+      { "text": "zarezerwować noclegu", "kind": "case" },
+      { "text": "rezerwować nocleg", "kind": "aspect" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Бронировать» — rezerwować; похоже звучащее zabronić — «запретить»!",
+    "note": "Nocleg — ночлег, жильё на ночь (отель, хостел, квартира)."
+  },
+  {
+    "id": "travel-002",
+    "topic": "travel",
+    "pl": "zameldować się w hotelu",
+    "ru": "заселиться в отель",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "wymeldować się z hotelu", "ru": "выселиться из отеля" }
+    ],
+    "examples": [
+      { "text": "{0} i od razu poszliśmy na plażę.", "answer": "Zameldowaliśmy się w hotelu", "ru": "Мы заселились в отель и сразу пошли на пляж." },
+      { "text": "Trzeba {0} do jedenastej.", "answer": "wymeldować się z hotelu", "ru": "Выселиться из отеля нужно до одиннадцати." }
+    ],
+    "distractors": [
+      { "text": "zaselić się w hotelu", "kind": "word" },
+      { "text": "zameldować się do hotelu", "kind": "prep" },
+      { "text": "zameldować w hotelu", "kind": "other" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "«Заселиться» — zameldować się w hotelu (где? — w + Miejscownik); тот же глагол значит и «прописаться» по адресу.",
+    "note": "В отелях говорят и по-английски: check-in, check-out. Doba hotelowa — гостиничные сутки."
+  },
+  {
+    "id": "travel-003",
+    "topic": "travel",
+    "pl": "pokój ze śniadaniem",
+    "ru": "номер с завтраком",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "z widokiem na morze", "ru": "с видом на море" }
+    ],
+    "examples": [
+      { "text": "Szukamy taniego {0}.", "answer": "pokoju ze śniadaniem", "ru": "Мы ищем недорогой номер с завтраком." },
+      { "text": "Poprosiłam o pokój {0}.", "answer": "z widokiem na morze", "ru": "Я попросила номер с видом на море." }
+    ],
+    "distractors": [
+      { "text": "pokój z śniadaniem", "kind": "other" },
+      { "text": "pokój na śniadanie", "kind": "prep" },
+      { "text": "pokój ze śniadanie", "kind": "case" }
+    ],
+    "rules": ["prep_z_instr", "verb_gen"],
+    "l1Trap": "Перед śn-, sz-, w- и т. п. — ze: ze śniadaniem, ze mną. После szukać — Dopełniacz: szukam pokoju. «С видом на» — z widokiem na + Biernik."
+  },
+  {
+    "id": "travel-004",
+    "topic": "travel",
+    "pl": "pojechać nad morze",
+    "ru": "поехать на море",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "pojechać w góry", "ru": "поехать в горы" },
+      { "pl": "pojechać nad jezioro", "ru": "поехать на озеро" }
+    ],
+    "examples": [
+      { "text": "Latem {0}.", "answer": "pojedziemy nad morze", "ru": "Летом мы поедем на море." },
+      { "text": "Na ferie zimowe {0}.", "answer": "jedziemy w góry", "ru": "На зимние каникулы мы едем в горы." },
+      { "text": "W weekend {0} pod namiot.", "answer": "pojechaliśmy nad jezioro", "ru": "На выходных мы поехали на озеро с палаткой." }
+    ],
+    "distractors": [
+      { "text": "pojechać na morze", "kind": "prep" },
+      { "text": "pojechać nad morzem", "kind": "case" },
+      { "text": "pojechać w morze", "kind": "prep" }
+    ],
+    "rules": ["motion_place_acc"],
+    "l1Trap": "«На море, на озеро» (отдыхать) — nad morze, nad jezioro: куда? — nad + Biernik; где? — nad morzem. «В горы» — w góry.",
+    "note": "Pod namiot — «с палаткой» (жить в палатке)."
+  },
+  {
+    "id": "travel-005",
+    "topic": "travel",
+    "pl": "zwiedzać miasto",
+    "ru": "осматривать город",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "zwiedzać muzeum", "ru": "осматривать музей" }
+    ],
+    "examples": [
+      { "text": "Cały dzień {0}.", "answer": "zwiedzaliśmy miasto", "ru": "Весь день мы осматривали город." },
+      { "text": "Chcemy {0} na rowerach.", "answer": "zwiedzić miasto", "accept": ["zwiedzać miasto"], "ru": "Мы хотим посмотреть город на велосипедах." },
+      { "text": "Ile czasu trzeba, żeby {0}?", "answer": "zwiedzić muzeum", "ru": "Сколько времени нужно, чтобы осмотреть музей?" }
+    ],
+    "distractors": [
+      { "text": "zwiedzać po mieście", "kind": "prep" },
+      { "text": "zwiedzać miastem", "kind": "case" },
+      { "text": "osmatrywać miasto", "kind": "word" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Осматривать» достопримечательности — zwiedzać coś (Biernik, без «po»).",
+    "note": "Chodzić po mieście — гулять по городу; zwiedzanie — экскурсия, осмотр."
+  },
+  {
+    "id": "travel-006",
+    "topic": "travel",
+    "pl": "wybrać się na wycieczkę",
+    "ru": "отправиться в поездку (на экскурсию)",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "W niedzielę {0} do Wieliczki.", "answer": "wybieramy się na wycieczkę", "ru": "В воскресенье мы собираемся съездить в Величку." },
+      { "text": "Może {0} rowerową?", "answer": "wybierzemy się na wycieczkę", "ru": "Может, съездим в велопоездку?" }
+    ],
+    "distractors": [
+      { "text": "wybrać się na ekskursję", "kind": "word" },
+      { "text": "wybrać się w wycieczkę", "kind": "prep" },
+      { "text": "wybrać na wycieczkę", "kind": "other" }
+    ],
+    "rules": ["prep_acc"],
+    "l1Trap": "Wycieczka — и экскурсия, и поездка, и поход; wybrać się — «собраться, отправиться» (с się).",
+    "note": "Wybierasz się gdzieś? — Ты куда-то собираешься?"
+  },
+  {
+    "id": "travel-007",
+    "topic": "travel",
+    "pl": "spakować walizkę",
+    "ru": "собрать чемодан",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Wieczorem {0}, bo rano wyjeżdżamy.", "answer": "spakuję walizkę", "ru": "Вечером соберу чемодан, потому что утром мы уезжаем." },
+      { "text": "Pomożesz mi {0}?", "answer": "spakować walizkę", "ru": "Поможешь мне собрать чемодан?" }
+    ],
+    "distractors": [
+      { "text": "zebrać walizkę", "kind": "word" },
+      { "text": "spakować walizką", "kind": "case" },
+      { "text": "pakować walizkę", "kind": "aspect" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Собрать чемодан» — spakować (się); zebrać — собрать грибы, людей, информацию.",
+    "note": "Spakować się — собраться (в дорогу): Już się spakowałeś?"
+  },
+  {
+    "id": "travel-008",
+    "topic": "travel",
+    "pl": "nadać bagaż",
+    "ru": "сдать багаж",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Na lotnisku najpierw musimy {0}.", "answer": "nadać bagaż", "ru": "В аэропорту сначала нужно сдать багаж." },
+      { "text": "{0} i poszliśmy na kawę.", "answer": "Nadaliśmy bagaż", "ru": "Мы сдали багаж и пошли пить кофе." }
+    ],
+    "distractors": [
+      { "text": "zdać bagaż", "kind": "word" },
+      { "text": "nadać bagażu", "kind": "case" },
+      { "text": "nadawać bagaż", "kind": "aspect" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Сдать багаж» — nadać (как посылку: nadać paczkę); zdać — сдать экзамен.",
+    "note": "Bagaż podręczny — ручная кладь."
+  },
+  {
+    "id": "travel-009",
+    "topic": "travel",
+    "pl": "chyba się zgubiliśmy",
+    "ru": "кажется, мы заблудились",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["chyba zabłądziliśmy", "chyba zgubiliśmy się"],
+    "examples": [
+      { "text": "Gdzie my jesteśmy? {0}.", "answer": "Chyba się zgubiliśmy", "accept": ["Chyba zabłądziliśmy", "Chyba zgubiliśmy się"], "ru": "Где мы? Кажется, мы заблудились." },
+      { "text": "{0}, zapytajmy kogoś o drogę.", "answer": "Chyba się zgubiliśmy", "accept": ["Chyba zabłądziliśmy", "Chyba zgubiliśmy się"], "ru": "Кажется, мы заблудились, давай спросим у кого-нибудь дорогу." }
+    ],
+    "distractors": [
+      { "text": "chyba się zabłądziliśmy", "kind": "other" },
+      { "text": "chyba zgubiliśmy", "kind": "other" },
+      { "text": "chyba się gubimy", "kind": "aspect" }
+    ],
+    "l1Trap": "«Заблудиться» — zgubić się (с się) или zabłądzić (без się).",
+    "note": "Zgubić coś — потерять что-то: Zgubiłem klucze."
+  },
+  {
+    "id": "travel-010",
+    "topic": "travel",
+    "pl": "jechać na wakacje",
+    "ru": "ехать в отпуск (на каникулы)",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "być na wakacjach", "ru": "быть в отпуске (на каникулах)" }
+    ],
+    "examples": [
+      { "text": "W lipcu {0} do Chorwacji.", "answer": "jedziemy na wakacje", "ru": "В июле мы едем в отпуск в Хорватию." },
+      { "text": "Kiedy {0}, ktoś ukradł nam rower.", "answer": "byliśmy na wakacjach", "ru": "Пока мы были в отпуске, у нас украли велосипед." }
+    ],
+    "distractors": [
+      { "text": "jechać w otpusk", "kind": "word" },
+      { "text": "jechać na wakacjach", "kind": "case" },
+      { "text": "jechać do wakacji", "kind": "prep" }
+    ],
+    "rules": ["prep_acc", "location_loc"],
+    "l1Trap": "«В отпуск» (поехать) — na wakacje (na + Biernik), «в отпуске» — na wakacjach. Wakacje — только мн. ч.",
+    "note": "Urlop — отпуск на работе: wziąć urlop, być na urlopie; wakacje — сама поездка и отдых."
+  },
+  {
+    "id": "travel-011",
+    "topic": "travel",
+    "pl": "wykupić ubezpieczenie",
+    "ru": "оформить страховку",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Przed wyjazdem warto {0}.", "answer": "wykupić ubezpieczenie", "ru": "Перед поездкой стоит оформить страховку." },
+      { "text": "{0} na narty.", "answer": "Wykupiłem ubezpieczenie", "accept": ["Wykupiłam ubezpieczenie"], "ru": "Я оформил страховку на лыжи." }
+    ],
+    "distractors": [
+      { "text": "oformić ubezpieczenie", "kind": "word" },
+      { "text": "kupić strachowkę", "kind": "word" },
+      { "text": "wykupić ubezpieczeniem", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Оформить страховку» — wykupić ubezpieczenie; «застраховаться» — ubezpieczyć się.",
+    "note": "Wykupić — купить (полностью, заранее): wykupić wycieczkę, bilety wykupione — билеты распроданы."
+  },
+  {
+    "id": "travel-012",
+    "topic": "travel",
+    "pl": "warto zobaczyć",
+    "ru": "стоит посмотреть",
+    "type": "frame",
+    "level": "B1",
+    "variants": [
+      { "pl": "nie warto tam jechać", "ru": "туда не стоит ехать" }
+    ],
+    "examples": [
+      { "text": "Co {0} w Gdańsku?", "answer": "warto zobaczyć", "ru": "Что стоит посмотреть в Гданьске?" },
+      { "text": "Szczerze mówiąc, {0} w sezonie.", "answer": "nie warto tam jechać", "ru": "Честно говоря, туда не стоит ехать в сезон." }
+    ],
+    "distractors": [
+      { "text": "stoi zobaczyć", "kind": "word" },
+      { "text": "warto zobaczać", "kind": "aspect" },
+      { "text": "warte zobaczyć", "kind": "other" }
+    ],
+    "l1Trap": "«Стоит (сделать)» — warto + инфинитив (или warte zobaczenia); stoi — «стоит» в смысле «стоит на месте».",
+    "note": "Nie warto — не стоит; było warto — оно того стоило."
+  }
+]

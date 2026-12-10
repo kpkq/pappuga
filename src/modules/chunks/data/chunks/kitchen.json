@@ -1,0 +1,264 @@
+[
+  {
+    "id": "kitchen-001",
+    "topic": "kitchen",
+    "pl": "obrać ziemniaki",
+    "ru": "почистить картошку",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Możesz {0}, a ja zrobię mięso?", "answer": "obrać ziemniaki", "ru": "Можешь почистить картошку, а я займусь мясом?" },
+      { "text": "{0} i pokroiłam cebulę.", "answer": "Obrałam ziemniaki", "accept": ["Obrałem ziemniaki"], "ru": "Я почистила картошку и нарезала лук." }
+    ],
+    "distractors": [
+      { "text": "wyczyścić ziemniaki", "kind": "word" },
+      { "text": "obrać ziemniaków", "kind": "case" },
+      { "text": "obierać ziemniaki", "kind": "aspect" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Почистить» овощи и фрукты — obrać (obierać); wyczyścić — почистить обувь, ковёр.",
+    "note": "Obierki — очистки."
+  },
+  {
+    "id": "kitchen-002",
+    "topic": "kitchen",
+    "pl": "pokroić w kostkę",
+    "ru": "нарезать кубиками",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "pokroić w plasterki", "ru": "нарезать ломтиками" }
+    ],
+    "examples": [
+      { "text": "Cebulę trzeba {0}.", "answer": "pokroić w kostkę", "ru": "Лук нужно нарезать кубиками." },
+      { "text": "Ogórka {0}.", "answer": "pokrój w plasterki", "ru": "Огурец нарежь ломтиками." }
+    ],
+    "distractors": [
+      { "text": "pokroić kostkami", "kind": "case" },
+      { "text": "porezać w kostkę", "kind": "word" },
+      { "text": "pokroić w kostce", "kind": "case" }
+    ],
+    "rules": ["prep_acc"],
+    "l1Trap": "«Кубиками» (Творительный) — по-польски w kostkę (w + Biernik); «резать» еду — kroić.",
+    "note": "Pokroić w paski — соломкой, drobno posiekać — мелко порубить."
+  },
+  {
+    "id": "kitchen-003",
+    "topic": "kitchen",
+    "pl": "doprowadzić do wrzenia",
+    "ru": "довести до кипения",
+    "type": "collocation",
+    "level": "B2",
+    "examples": [
+      { "text": "Wodę {0} i wrzuć makaron.", "answer": "doprowadź do wrzenia", "ru": "Доведи воду до кипения и брось макароны." },
+      { "text": "Mleko trzeba {0}.", "answer": "doprowadzić do wrzenia", "ru": "Молоко нужно довести до кипения." }
+    ],
+    "distractors": [
+      { "text": "dowieść do wrzenia", "kind": "word" },
+      { "text": "doprowadzić do kipienia", "kind": "word" },
+      { "text": "doprowadzić do wrzenie", "kind": "case" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "«Довести» — doprowadzić (dowieść — доказать); «кипение» — wrzenie (wrzeć — кипеть).",
+    "note": "Woda się gotuje — вода кипит."
+  },
+  {
+    "id": "kitchen-004",
+    "topic": "kitchen",
+    "pl": "gotować na małym ogniu",
+    "ru": "варить на медленном огне",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["gotować na wolnym ogniu"],
+    "examples": [
+      { "text": "Sos trzeba {0} przez godzinę.", "answer": "gotować na małym ogniu", "accept": ["gotować na wolnym ogniu"], "ru": "Соус нужно варить на медленном огне час." },
+      { "text": "Zupę {0}, żeby się nie przypaliła.", "answer": "gotuję na małym ogniu", "accept": ["gotuję na wolnym ogniu"], "ru": "Суп я варю на медленном огне, чтобы не подгорел." }
+    ],
+    "distractors": [
+      { "text": "gotować na powolnym ogniu", "kind": "word" },
+      { "text": "gotować w małym ogniu", "kind": "prep" },
+      { "text": "gotować na małym ognie", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "«На медленном огне» — na małym (wolnym) ogniu: огонь «маленький», а не «медленный»."
+  },
+  {
+    "id": "kitchen-005",
+    "topic": "kitchen",
+    "pl": "dodać szczyptę soli",
+    "ru": "добавить щепотку соли",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "dodać łyżkę cukru", "ru": "добавить ложку сахара" }
+    ],
+    "examples": [
+      { "text": "Na koniec {0}.", "answer": "dodaj szczyptę soli", "ru": "В конце добавь щепотку соли." },
+      { "text": "Do ciasta {0}.", "answer": "dodajemy łyżkę cukru", "ru": "В тесто добавляем ложку сахара." }
+    ],
+    "distractors": [
+      { "text": "dodać szczyptę sól", "kind": "case" },
+      { "text": "dodać szczypta soli", "kind": "case" },
+      { "text": "dodać szczypkę soli", "kind": "word" }
+    ],
+    "rules": ["quantity_gen", "direct_object_acc"],
+    "l1Trap": "Как в русском: szczyptę (Biernik) + soli (Dopełniacz)."
+  },
+  {
+    "id": "kitchen-006",
+    "topic": "kitchen",
+    "pl": "coś się przypala",
+    "ru": "что-то подгорает",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "przypaliły mi się kotlety", "ru": "у меня подгорели котлеты" }
+    ],
+    "examples": [
+      { "text": "Czujesz ten zapach? {0}!", "answer": "Coś się przypala", "ru": "Чувствуешь запах? Что-то подгорает!" },
+      { "text": "Rozmawiałam przez telefon i {0}.", "answer": "przypaliły mi się kotlety", "ru": "Я говорила по телефону, и у меня подгорели котлеты." }
+    ],
+    "distractors": [
+      { "text": "coś się podgorywa", "kind": "word" },
+      { "text": "coś przypala", "kind": "other" },
+      { "text": "coś się spala", "kind": "word" }
+    ],
+    "rules": ["affected_dat"],
+    "l1Trap": "«Подгорать» — przypalać się (с się); «у меня подгорело» — przypaliło mi się (Celownik).",
+    "note": "Spalić się — сгореть целиком (дом, свеча)."
+  },
+  {
+    "id": "kitchen-007",
+    "topic": "kitchen",
+    "pl": "mleko wykipiało",
+    "ru": "молоко убежало",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "Odwróciłem się na chwilę i {0}.", "answer": "mleko wykipiało", "ru": "Я отвернулся на минутку, и молоко убежало." },
+      { "text": "Pilnuj garnka, żeby {0}.", "answer": "mleko nie wykipiało", "ru": "Следи за кастрюлей, чтобы молоко не убежало." }
+    ],
+    "distractors": [
+      { "text": "mleko uciekło", "kind": "word" },
+      { "text": "mleko wykipiało się", "kind": "other" },
+      { "text": "mleko wykipiała", "kind": "other" }
+    ],
+    "l1Trap": "«Молоко убежало» — wykipiało (wykipieć — выкипеть); uciec — только о людях, животных и транспорте.",
+    "note": "Mleko — среднего рода: mleko wykipiało."
+  },
+  {
+    "id": "kitchen-008",
+    "topic": "kitchen",
+    "pl": "nakryć do stołu",
+    "ru": "накрыть на стол",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "sprzątnąć ze stołu", "ru": "убрать со стола" }
+    ],
+    "examples": [
+      { "text": "{0}, zaraz obiad.", "answer": "Nakryj do stołu", "ru": "Накрой на стол, сейчас обед." },
+      { "text": "Pomożesz mi {0}?", "answer": "sprzątnąć ze stołu", "ru": "Поможешь мне убрать со стола?" }
+    ],
+    "distractors": [
+      { "text": "nakryć na stół", "kind": "prep" },
+      { "text": "nakryć do stół", "kind": "case" },
+      { "text": "nakrywać do stołu", "kind": "aspect" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "«Накрыть на стол» → nakryć do stołu (do + Dopełniacz), а не «na stół».",
+    "note": "Siadać do stołu — садиться за стол."
+  },
+  {
+    "id": "kitchen-009",
+    "topic": "kitchen",
+    "pl": "pozmywać naczynia",
+    "ru": "помыть посуду",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["umyć naczynia"],
+    "variants": [
+      { "pl": "wstawić naczynia do zmywarki", "ru": "поставить посуду в посудомойку" }
+    ],
+    "examples": [
+      { "text": "Ja gotowałem, a ty {0}.", "answer": "pozmywaj naczynia", "accept": ["umyj naczynia"], "ru": "Я готовил, а ты помой посуду." },
+      { "text": "{0} i włącz ją.", "answer": "Wstaw naczynia do zmywarki", "ru": "Поставь посуду в посудомойку и включи её." }
+    ],
+    "distractors": [
+      { "text": "pozmywać posudę", "kind": "word" },
+      { "text": "pozmywać naczyń", "kind": "case" },
+      { "text": "pozmywać naczyniami", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Посуда» — naczynia (мн. ч.); «мыть посуду» — zmywać (pozmywać).",
+    "note": "Zmywarka — посудомоечная машина."
+  },
+  {
+    "id": "kitchen-010",
+    "topic": "kitchen",
+    "pl": "przepis na sernik",
+    "ru": "рецепт сырника (чизкейка)",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "przepis na pierogi", "ru": "рецепт вареников" }
+    ],
+    "examples": [
+      { "text": "Masz dobry {0}?", "answer": "przepis na sernik", "ru": "У тебя есть хороший рецепт сырника?" },
+      { "text": "Babcia dała mi swój {0}.", "answer": "przepis na pierogi", "ru": "Бабушка дала мне свой рецепт вареников." }
+    ],
+    "distractors": [
+      { "text": "recepta na sernik", "kind": "word" },
+      { "text": "przepis sernika", "kind": "prep" },
+      { "text": "przepis do sernika", "kind": "prep" }
+    ],
+    "pattern": "przepis na coś",
+    "rules": ["prep_acc"],
+    "l1Trap": "Рецепт блюда — przepis na coś (na + Biernik); recepta — только от врача.",
+    "note": "Sernik — польский творожный пирог, похож на чизкейк."
+  },
+  {
+    "id": "kitchen-011",
+    "topic": "kitchen",
+    "pl": "rozmrozić mięso",
+    "ru": "разморозить мясо",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Zapomniałam {0} na obiad.", "answer": "rozmrozić mięso", "ru": "Я забыла разморозить мясо на обед." },
+      { "text": "{0} w mikrofalówce.", "answer": "Rozmroziłem mięso", "accept": ["Rozmroziłam mięso"], "ru": "Я разморозил мясо в микроволновке." }
+    ],
+    "distractors": [
+      { "text": "razmorozić mięso", "kind": "word" },
+      { "text": "rozmrozić mięsa", "kind": "case" },
+      { "text": "rozmrażać mięso", "kind": "aspect" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "Приставка «раз-» по-польски — roz-: rozmrozić, rozpakować.",
+    "note": "Zamrozić — заморозить; zamrażarka — морозилка."
+  },
+  {
+    "id": "kitchen-012",
+    "topic": "kitchen",
+    "pl": "skończył się cukier",
+    "ru": "закончился сахар",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["cukier się skończył"],
+    "variants": [
+      { "pl": "skończyła nam się kawa", "ru": "у нас закончился кофе", "accept": ["kawa nam się skończyła"] }
+    ],
+    "examples": [
+      { "text": "{0}, kupisz po drodze?", "answer": "Skończył się cukier", "accept": ["Cukier się skończył"], "ru": "Закончился сахар, купишь по дороге?" },
+      { "text": "Idę do sklepu, {0}.", "answer": "skończyła nam się kawa", "accept": ["kawa nam się skończyła"], "ru": "Иду в магазин — у нас закончился кофе." }
+    ],
+    "distractors": [
+      { "text": "zakończył się cukier", "kind": "word" },
+      { "text": "skończył cukier", "kind": "other" },
+      { "text": "skończyło się cukru", "kind": "case" }
+    ],
+    "rules": ["affected_dat"],
+    "l1Trap": "Продукты «заканчиваются» — kończą się (skończyć się); zakończyć się — о событиях: koncert się zakończył. Kawa — женского рода.",
+    "note": "«У нас закончился» — skończył nam się (Celownik), без «u nas»."
+  }
+]

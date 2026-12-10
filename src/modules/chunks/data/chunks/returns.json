@@ -1,0 +1,256 @@
+[
+  {
+    "id": "returns-001",
+    "topic": "returns",
+    "pl": "złożyć zamówienie",
+    "ru": "оформить заказ",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "{0} w poniedziałek, a paczki wciąż nie ma.", "answer": "Złożyłem zamówienie", "accept": ["Złożyłam zamówienie"], "ru": "Я оформил заказ в понедельник, а посылки всё нет." },
+      { "text": "Żeby {0}, trzeba się zalogować.", "answer": "złożyć zamówienie", "ru": "Чтобы оформить заказ, нужно войти в аккаунт." }
+    ],
+    "distractors": [
+      { "text": "zrobić zakaz", "kind": "word" },
+      { "text": "złożyć zamówieniem", "kind": "case" },
+      { "text": "składać zamówienie", "kind": "aspect" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Заказ» — zamówienie; zakaz — запрет! «Оформить заказ» — złożyć zamówienie.",
+    "note": "Проще: zamówić coś przez internet — заказать что-то в интернете."
+  },
+  {
+    "id": "returns-002",
+    "topic": "returns",
+    "pl": "dodać do koszyka",
+    "ru": "добавить в корзину",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "{0} i przejdź do płatności.", "answer": "Dodaj do koszyka", "ru": "Добавь в корзину и перейди к оплате." },
+      { "text": "{0} trzy rzeczy, ale nic nie kupiłem.", "answer": "Dodałem do koszyka", "accept": ["Dodałam do koszyka"], "ru": "Я добавил в корзину три вещи, но ничего не купил." }
+    ],
+    "distractors": [
+      { "text": "dodać w koszyk", "kind": "prep" },
+      { "text": "dodać na koszyk", "kind": "prep" },
+      { "text": "dodać do koszyk", "kind": "case" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "«В корзину» — do koszyka (do + Dopełniacz), не «w koszyk»."
+  },
+  {
+    "id": "returns-003",
+    "topic": "returns",
+    "pl": "zwrócić towar",
+    "ru": "вернуть товар",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "zwrócić pieniądze", "ru": "вернуть деньги" }
+    ],
+    "examples": [
+      { "text": "Masz czternaście dni, żeby {0}.", "answer": "zwrócić towar", "ru": "У тебя есть четырнадцать дней, чтобы вернуть товар." },
+      { "text": "Sklep {0} po tygodniu.", "answer": "zwrócił mi pieniądze", "ru": "Магазин вернул мне деньги через неделю." }
+    ],
+    "distractors": [
+      { "text": "wernąć towar", "kind": "word" },
+      { "text": "zwrócić towaru", "kind": "case" },
+      { "text": "zwracać towar", "kind": "aspect" }
+    ],
+    "pattern": "zwrócić komuś coś",
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Вернуть» вещь в магазин — zwrócić (zwrot — возврат); wrócić — вернуться самому.",
+    "note": "Chcę zrobić zwrot. — Я хочу оформить возврат."
+  },
+  {
+    "id": "returns-004",
+    "topic": "returns",
+    "pl": "złożyć reklamację",
+    "ru": "подать претензию (на брак)",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Buty rozkleiły się po tygodniu, muszę {0}.", "answer": "złożyć reklamację", "ru": "Ботинки расклеились через неделю, мне нужно подать претензию." },
+      { "text": "{0}, ale sklep ją odrzucił.", "answer": "Złożyłam reklamację", "accept": ["Złożyłem reklamację"], "ru": "Я подала претензию, но магазин её отклонил." }
+    ],
+    "distractors": [
+      { "text": "złożyć reklamę", "kind": "word" },
+      { "text": "podać reklamację", "kind": "word" },
+      { "text": "złożyć reklamacji", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "Претензия на брак — reklamacja; reklama — реклама. «Подать» — złożyć (как wniosek, zamówienie).",
+    "note": "Skarga — жалоба на обслуживание или человека."
+  },
+  {
+    "id": "returns-005",
+    "topic": "returns",
+    "pl": "przesyłka nie dotarła",
+    "ru": "посылка не пришла",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["przesyłka nie doszła", "paczka nie dotarła", "paczka nie doszła", "paczka nie przyszła", "przesyłka nie przyszła"],
+    "examples": [
+      { "text": "Minęły dwa tygodnie, a {0}.", "answer": "przesyłka nie dotarła", "accept": ["przesyłka nie doszła", "paczka nie dotarła", "paczka nie doszła", "paczka nie przyszła", "przesyłka nie przyszła"], "ru": "Прошло две недели, а посылка не пришла." },
+      { "text": "Co zrobić, jeśli {0}?", "answer": "przesyłka nie dotarła", "accept": ["przesyłka nie doszła", "paczka nie dotarła", "paczka nie doszła", "paczka nie przyszła", "przesyłka nie przyszła"], "ru": "Что делать, если посылка не пришла?" }
+    ],
+    "distractors": [
+      { "text": "posyłka nie dotarła", "kind": "word" },
+      { "text": "przesyłki nie dotarła", "kind": "case" },
+      { "text": "przesyłka nie dotarła się", "kind": "other" }
+    ],
+    "l1Trap": "«Посылка» — przesyłka или paczka; dotrzeć — «добраться, дойти» (без się).",
+    "note": "Przesyłka — любое отправление: письмо, посылка."
+  },
+  {
+    "id": "returns-006",
+    "topic": "returns",
+    "pl": "śledzić przesyłkę",
+    "ru": "отслеживать посылку",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Możesz {0} w aplikacji.", "answer": "śledzić przesyłkę", "ru": "Ты можешь отслеживать посылку в приложении." },
+      { "text": "Cały dzień {0}, a kurier się nie pojawił.", "answer": "śledziłem przesyłkę", "accept": ["śledziłam przesyłkę"], "ru": "Я весь день следил за посылкой, а курьер так и не появился." }
+    ],
+    "distractors": [
+      { "text": "śledzić za przesyłką", "kind": "prep" },
+      { "text": "śledzić przesyłką", "kind": "case" },
+      { "text": "obserwować przesyłkę", "kind": "word" }
+    ],
+    "pattern": "śledzić coś / kogoś",
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Следить за чем-то» — śledzić coś (Biernik, без za).",
+    "note": "Numer przesyłki — трек-номер."
+  },
+  {
+    "id": "returns-007",
+    "topic": "returns",
+    "pl": "odebrać z paczkomatu",
+    "ru": "забрать из постамата",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["odebrać w paczkomacie"],
+    "examples": [
+      { "text": "Paczkę {0} po pracy.", "answer": "odbiorę z paczkomatu", "accept": ["odbiorę w paczkomacie"], "ru": "Посылку заберу из постамата после работы." },
+      { "text": "Dostałem kod, mogę już {0}.", "answer": "odebrać z paczkomatu", "accept": ["odebrać w paczkomacie"], "ru": "Мне пришёл код, я уже могу забрать посылку из постамата." }
+    ],
+    "distractors": [
+      { "text": "odebrać od paczkomatu", "kind": "prep" },
+      { "text": "odebrać na paczkomacie", "kind": "prep" },
+      { "text": "odebrać z paczkomat", "kind": "case" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "«Из» — z + Dopełniacz: z paczkomatu.",
+    "note": "Paczkomat — ящик для посылок (у InPost); kurier — курьер."
+  },
+  {
+    "id": "returns-008",
+    "topic": "returns",
+    "pl": "zapłacić przy odbiorze",
+    "ru": "заплатить при получении",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Nie mam karty, wolę {0}.", "answer": "zapłacić przy odbiorze", "ru": "У меня нет карты, я лучше заплачу при получении." },
+      { "text": "Czy mogę {0}?", "answer": "zapłacić przy odbiorze", "ru": "Можно заплатить при получении?" }
+    ],
+    "distractors": [
+      { "text": "zapłacić przy otrzymaniu", "kind": "word" },
+      { "text": "zapłacić po odbiorze", "kind": "prep" },
+      { "text": "zapłacić przy odbiór", "kind": "case" }
+    ],
+    "rules": ["prep_przy_loc"],
+    "l1Trap": "«При получении» — przy odbiorze (przy + Miejscownik); odbiór — получение посылки.",
+    "note": "За такую оплату иногда берут доплату: płatność za pobraniem — наложенный платёж."
+  },
+  {
+    "id": "returns-009",
+    "topic": "returns",
+    "pl": "przyszedł uszkodzony",
+    "ru": "пришёл повреждённым",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "przyszła niekompletna", "ru": "пришла некомплектной" }
+    ],
+    "examples": [
+      { "text": "Niestety, telewizor {0}.", "answer": "przyszedł uszkodzony", "ru": "К сожалению, телевизор пришёл повреждённым." },
+      { "text": "Szafka {0}, brakuje śrubek.", "answer": "przyszła niekompletna", "ru": "Шкафчик пришёл некомплектным, не хватает винтов." }
+    ],
+    "distractors": [
+      { "text": "przyszedł uszkodzonym", "kind": "case" },
+      { "text": "przyszedł poszkodowany", "kind": "word" },
+      { "text": "przyszedł powreżdżony", "kind": "word" }
+    ],
+    "l1Trap": "«Пришёл повреждённым» (Творительный) — по-польски прилагательное в Mianowniku: przyszedł uszkodzony. Poszkodowany — пострадавший (о человеке)."
+  },
+  {
+    "id": "returns-010",
+    "topic": "returns",
+    "pl": "wymienić na większy rozmiar",
+    "ru": "поменять на размер больше",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "wymienić na inny kolor", "ru": "поменять на другой цвет" }
+    ],
+    "examples": [
+      { "text": "Czy mogę te buty {0}?", "answer": "wymienić na większy rozmiar", "ru": "Можно поменять эти ботинки на размер больше?" },
+      { "text": "Kurtkę {0}.", "answer": "wymieniłam na inny kolor", "accept": ["wymieniłem na inny kolor"], "ru": "Куртку я поменяла на другой цвет." }
+    ],
+    "distractors": [
+      { "text": "obmienić na większy rozmiar", "kind": "word" },
+      { "text": "wymienić w większy rozmiar", "kind": "prep" },
+      { "text": "wymienić na większym rozmiarze", "kind": "case" }
+    ],
+    "pattern": "wymienić coś na coś",
+    "rules": ["prep_acc"],
+    "l1Trap": "«Поменять на…» — wymienić na + Biernik."
+  },
+  {
+    "id": "returns-011",
+    "topic": "returns",
+    "pl": "wpisać kod rabatowy",
+    "ru": "ввести промокод",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["wprowadzić kod rabatowy"],
+    "examples": [
+      { "text": "Przy płatności {0}.", "answer": "wpisz kod rabatowy", "accept": ["wprowadź kod rabatowy"], "ru": "При оплате введи промокод." },
+      { "text": "{0}, ale nie zadziałał.", "answer": "Wpisałem kod rabatowy", "accept": ["Wpisałam kod rabatowy", "Wprowadziłem kod rabatowy", "Wprowadziłam kod rabatowy"], "ru": "Я ввёл промокод, но он не сработал." }
+    ],
+    "distractors": [
+      { "text": "wpisać promokod", "kind": "word" },
+      { "text": "wwieść kod rabatowy", "kind": "word" },
+      { "text": "wpisać kodu rabatowego", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Ввести» код или пароль — wpisać (wprowadzić); «промокод» — kod rabatowy (rabat — скидка).",
+    "note": "Rabat — скидка: dostałem dziesięć procent rabatu."
+  },
+  {
+    "id": "returns-012",
+    "topic": "returns",
+    "pl": "z darmową dostawą",
+    "ru": "с бесплатной доставкой",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["z bezpłatną dostawą"],
+    "variants": [
+      { "pl": "dostawa jest gratis", "ru": "доставка бесплатно", "accept": ["dostawa jest darmowa", "dostawa jest bezpłatna"] }
+    ],
+    "examples": [
+      { "text": "Zamówiłem buty {0}.", "answer": "z darmową dostawą", "accept": ["z bezpłatną dostawą"], "ru": "Я заказал ботинки с бесплатной доставкой." },
+      { "text": "Przy zamówieniu powyżej stu złotych {0}.", "answer": "dostawa jest gratis", "accept": ["dostawa jest darmowa", "dostawa jest bezpłatna"], "ru": "При заказе от ста злотых доставка бесплатно." }
+    ],
+    "distractors": [
+      { "text": "z darmową dostawką", "kind": "word" },
+      { "text": "z darmowej dostawą", "kind": "case" },
+      { "text": "s darmową dostawą", "kind": "other" }
+    ],
+    "rules": ["prep_z_instr"],
+    "l1Trap": "«С» — всегда z (s нет): z darmową dostawą (z + Narzędnik).",
+    "note": "Dostawka — приставная кровать или столик."
+  }
+]

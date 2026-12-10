@@ -1,0 +1,260 @@
+[
+  {
+    "id": "apologies-001",
+    "topic": "apologies",
+    "pl": "przepraszam za spóźnienie",
+    "ru": "извините за опоздание",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "przepraszam za kłopot", "ru": "извините за беспокойство" }
+    ],
+    "examples": [
+      { "text": "{0}, były straszne korki.", "answer": "Przepraszam za spóźnienie", "ru": "Извините за опоздание, были ужасные пробки." },
+      { "text": "{0}, ale mam jeszcze jedno pytanie.", "answer": "Przepraszam za kłopot", "ru": "Извините за беспокойство, но у меня ещё один вопрос." }
+    ],
+    "distractors": [
+      { "text": "przepraszam za opóźnienie", "kind": "word" },
+      { "text": "przepraszam o spóźnienie", "kind": "prep" },
+      { "text": "przepraszam za spóźnieniem", "kind": "case" }
+    ],
+    "pattern": "przepraszać za coś",
+    "rules": ["prep_acc"],
+    "l1Trap": "О себе — spóźnienie (spóźnić się — опоздать); opóźnienie — задержка поезда или рейса.",
+    "note": "Przepraszam, że… — извините, что…: Przepraszam, że tak późno dzwonię."
+  },
+  {
+    "id": "apologies-002",
+    "topic": "apologies",
+    "pl": "nic się nie stało",
+    "ru": "ничего страшного",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["nic nie szkodzi"],
+    "examples": [
+      { "text": "Przepraszam, nadepnąłem panu na nogę! — {0}.", "answer": "Nic się nie stało", "accept": ["Nic nie szkodzi"], "ru": "Извините, я наступил вам на ногу! — Ничего страшного." },
+      { "text": "Nie przejmuj się, {0}.", "answer": "nic się nie stało", "accept": ["nic nie szkodzi"], "ru": "Не переживай, ничего страшного." }
+    ],
+    "distractors": [
+      { "text": "nic się stało", "kind": "other" },
+      { "text": "nic nie się stało", "kind": "order" },
+      { "text": "niczego się nie stało", "kind": "case" }
+    ],
+    "l1Trap": "Двойное отрицание, как в русском: nic się NIE stało — «ничего не случилось».",
+    "note": "Nic nie szkodzi — «ничего, не беда» (когда извиняются)."
+  },
+  {
+    "id": "apologies-003",
+    "topic": "apologies",
+    "pl": "to nie twoja wina",
+    "ru": "это не твоя вина",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "z mojej winy", "ru": "по моей вине" }
+    ],
+    "examples": [
+      { "text": "Nie przepraszaj, {0}.", "answer": "to nie twoja wina", "ru": "Не извиняйся, это не твоя вина." },
+      { "text": "Spóźniliśmy się {0}, zapomniałem kluczy.", "answer": "z mojej winy", "ru": "Мы опоздали по моей вине — я забыл ключи." }
+    ],
+    "distractors": [
+      { "text": "to nie twoją winą", "kind": "case" },
+      { "text": "to nie po twojej winie", "kind": "prep" },
+      { "text": "to nie twoja wino", "kind": "other" }
+    ],
+    "rules": ["to_jest_nom"],
+    "l1Trap": "После to — Mianownik: to (jest) moja wina. «По моей вине» — z mojej winy (z + Dopełniacz), не «po».",
+    "note": "Wino — вино, wina — вина."
+  },
+  {
+    "id": "apologies-004",
+    "topic": "apologies",
+    "pl": "nie chciałem cię urazić",
+    "ru": "я не хотел тебя обидеть",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["nie chciałam cię urazić", "nie chciałem cię obrazić", "nie chciałam cię obrazić"],
+    "examples": [
+      { "text": "Przepraszam, {0}.", "answer": "nie chciałem cię urazić", "accept": ["nie chciałam cię urazić", "nie chciałem cię obrazić", "nie chciałam cię obrazić"], "ru": "Прости, я не хотел тебя обидеть." },
+      { "text": "To był tylko żart, {0}.", "answer": "nie chciałam cię urazić", "accept": ["nie chciałem cię urazić", "nie chciałam cię obrazić", "nie chciałem cię obrazić"], "ru": "Это была просто шутка, я не хотела тебя обидеть." }
+    ],
+    "distractors": [
+      { "text": "nie chciałem cię obidzić", "kind": "word" },
+      { "text": "nie chciałem ci urazić", "kind": "case" },
+      { "text": "nie chciałem ciebie urazić", "kind": "other" }
+    ],
+    "rules": ["direct_object_acc", "pron_short_long"],
+    "l1Trap": "«Обидеть» — urazić или obrazić (Biernik: cię); без ударения — краткая форма cię, а не ciebie.",
+    "note": "Obrazić się — обидеться: Nie obrażaj się!"
+  },
+  {
+    "id": "apologies-005",
+    "topic": "apologies",
+    "pl": "nie gniewaj się",
+    "ru": "не сердись",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "{0}, zapomniałem o twoich urodzinach.", "answer": "Nie gniewaj się", "ru": "Не сердись, я забыл про твой день рождения." },
+      { "text": "{0} na mnie, naprawdę nie chciałam.", "answer": "Nie gniewaj się", "ru": "Не сердись на меня, я правда не хотела." }
+    ],
+    "distractors": [
+      { "text": "nie serdź się", "kind": "word" },
+      { "text": "nie gniewaj", "kind": "other" },
+      { "text": "nie rozgniewaj się", "kind": "aspect" }
+    ],
+    "pattern": "gniewać się na kogoś",
+    "rules": ["verb_na_acc"],
+    "l1Trap": "«Сердиться на кого-то» — gniewać się na kogoś (na + Biernik), обязательно с się.",
+    "note": "Разговорно также: Nie złość się. / Nie bądź zły."
+  },
+  {
+    "id": "apologies-006",
+    "topic": "apologies",
+    "pl": "jestem ci wdzięczny",
+    "ru": "я тебе благодарен",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["jestem ci wdzięczna"],
+    "variants": [
+      { "pl": "jestem panu bardzo wdzięczny", "ru": "я вам очень благодарен", "accept": ["jestem panu bardzo wdzięczna", "jestem pani bardzo wdzięczny", "jestem pani bardzo wdzięczna"] }
+    ],
+    "examples": [
+      { "text": "{0} za wszystko.", "answer": "Jestem ci wdzięczny", "accept": ["Jestem ci wdzięczna"], "ru": "Я тебе благодарен за всё." },
+      { "text": "{0} za cierpliwość.", "answer": "Jestem panu bardzo wdzięczny", "accept": ["Jestem panu bardzo wdzięczna", "Jestem pani bardzo wdzięczny", "Jestem pani bardzo wdzięczna"], "ru": "Я вам очень благодарен за терпение." }
+    ],
+    "distractors": [
+      { "text": "jestem cię wdzięczny", "kind": "case" },
+      { "text": "jestem tobie wdzięczny", "kind": "other" },
+      { "text": "jestem ci wdzięcznym", "kind": "case" }
+    ],
+    "pattern": "być wdzięcznym komuś za coś",
+    "rules": ["verb_dat", "pron_short_long"],
+    "l1Trap": "Как в русском — Celownik: wdzięczny komuś za coś (za + Biernik). Без ударения — ci, не tobie."
+  },
+  {
+    "id": "apologies-007",
+    "topic": "apologies",
+    "pl": "to ja dziękuję",
+    "ru": "это тебе (вам) спасибо",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "Dziękuję za pomoc! — {0}!", "answer": "To ja dziękuję", "ru": "Спасибо за помощь! — Это вам спасибо!" },
+      { "text": "Dzięki za zaproszenie! — {0}, że przyszliście.", "answer": "To ja dziękuję", "ru": "Спасибо за приглашение! — Это вам спасибо, что пришли." }
+    ],
+    "distractors": [
+      { "text": "to mnie dziękuję", "kind": "case" },
+      { "text": "ja to dziękuję", "kind": "order" },
+      { "text": "to ja dziękuje", "kind": "other" }
+    ],
+    "l1Trap": "«Это тебе спасибо» по-польски — «это я благодарю»: to ja dziękuję.",
+    "note": "Dziękuję — с -ę на конце (1-е лицо); dziękuje — «он благодарит»."
+  },
+  {
+    "id": "apologies-008",
+    "topic": "apologies",
+    "pl": "jak ci się odwdzięczę",
+    "ru": "как мне тебя отблагодарить?",
+    "type": "phrase",
+    "level": "B2",
+    "accept": ["jak mam ci się odwdzięczyć"],
+    "examples": [
+      { "text": "Uratowałeś mi życie! {0}?", "answer": "Jak ci się odwdzięczę", "accept": ["Jak mam ci się odwdzięczyć"], "ru": "Ты спас мне жизнь! Как мне тебя отблагодарить?" },
+      { "text": "Nie wiem, {0}.", "answer": "jak ci się odwdzięczyć", "ru": "Не знаю, как тебя отблагодарить." }
+    ],
+    "distractors": [
+      { "text": "jak cię się odwdzięczę", "kind": "case" },
+      { "text": "jak ci odwdzięczę", "kind": "other" },
+      { "text": "jak ci się wdzięczę", "kind": "word" }
+    ],
+    "pattern": "odwdzięczyć się komuś za coś",
+    "rules": ["verb_dat"],
+    "l1Trap": "«Отблагодарить кого-то» (Винительный) — odwdzięczyć się komuś (Celownik + się).",
+    "note": "Ответ: Nie ma za co! / Daj spokój!"
+  },
+  {
+    "id": "apologies-009",
+    "topic": "apologies",
+    "pl": "przepraszam, że przeszkadzam",
+    "ru": "извините, что беспокою",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "wybacz, że przeszkadzam", "ru": "прости, что отвлекаю" }
+    ],
+    "examples": [
+      { "text": "{0}, czy mogę zadać pytanie?", "answer": "Przepraszam, że przeszkadzam", "ru": "Извините, что беспокою, можно задать вопрос?" },
+      { "text": "{0}, masz chwilę?", "answer": "Wybacz, że przeszkadzam", "ru": "Прости, что отвлекаю, у тебя есть минутка?" }
+    ],
+    "distractors": [
+      { "text": "przepraszam, że mieszam", "kind": "word" },
+      { "text": "przepraszam, co przeszkadzam", "kind": "other" },
+      { "text": "przepraszam, że przeszkodzę", "kind": "aspect" }
+    ],
+    "l1Trap": "«Мешать, отвлекать» — przeszkadzać; mieszać — мешать ложкой. «Что» после «извините» — że, не co."
+  },
+  {
+    "id": "apologies-010",
+    "topic": "apologies",
+    "pl": "to się nie powtórzy",
+    "ru": "это не повторится",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["to się więcej nie powtórzy", "więcej się to nie powtórzy"],
+    "examples": [
+      { "text": "Przepraszam, {0}.", "answer": "to się nie powtórzy", "accept": ["to się więcej nie powtórzy", "więcej się to nie powtórzy"], "ru": "Извините, это не повторится." },
+      { "text": "Obiecuję, że {0}.", "answer": "to się nie powtórzy", "accept": ["to się więcej nie powtórzy", "więcej się to nie powtórzy"], "ru": "Обещаю, что это не повторится." }
+    ],
+    "distractors": [
+      { "text": "to się nie powtarza", "kind": "aspect" },
+      { "text": "to nie się powtórzy", "kind": "order" },
+      { "text": "to się nie powtórzę", "kind": "other" }
+    ],
+    "l1Trap": "Się стоит рано, после первого слова: to się nie powtórzy (не «to nie się»).",
+    "note": "Powtórzę — «я повторю» (1-е лицо)."
+  },
+  {
+    "id": "apologies-011",
+    "topic": "apologies",
+    "pl": "przyjmij moje przeprosiny",
+    "ru": "прими мои извинения",
+    "type": "phrase",
+    "level": "B2",
+    "variants": [
+      { "pl": "proszę przyjąć moje przeprosiny", "ru": "примите, пожалуйста, мои извинения", "accept": ["niech pan przyjmie moje przeprosiny", "niech pani przyjmie moje przeprosiny"] }
+    ],
+    "examples": [
+      { "text": "{0}, zachowałem się okropnie.", "answer": "Przyjmij moje przeprosiny", "ru": "Прими мои извинения, я вёл себя ужасно." },
+      { "text": "{0} za to zamieszanie.", "answer": "Proszę przyjąć moje przeprosiny", "ru": "Примите, пожалуйста, мои извинения за эту путаницу." }
+    ],
+    "distractors": [
+      { "text": "przyjmij moje izwinienia", "kind": "word" },
+      { "text": "przyjmij moich przeprosin", "kind": "case" },
+      { "text": "przyjmuj moje przeprosiny", "kind": "aspect" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Извинения» — przeprosiny (только мн. ч., od przepraszać).",
+    "note": "Formalnie w mailu: Z góry przepraszam za… — Заранее извиняюсь за…"
+  },
+  {
+    "id": "apologies-012",
+    "topic": "apologies",
+    "pl": "z góry dziękuję",
+    "ru": "заранее спасибо",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["dziękuję z góry"],
+    "examples": [
+      { "text": "Proszę o informację. {0}.", "answer": "Z góry dziękuję", "accept": ["Dziękuję z góry"], "ru": "Прошу сообщить. Заранее спасибо." },
+      { "text": "{0} za szybką odpowiedź.", "answer": "Z góry dziękuję", "ru": "Заранее спасибо за быстрый ответ." }
+    ],
+    "distractors": [
+      { "text": "naprzód dziękuję", "kind": "word" },
+      { "text": "od góry dziękuję", "kind": "prep" },
+      { "text": "z góry dziękuje", "kind": "other" }
+    ],
+    "l1Trap": "«Заранее» в благодарности — z góry (букв. «сверху»).",
+    "note": "Обычно в конце письма или сообщения."
+  }
+]

@@ -1,0 +1,277 @@
+[
+  {
+    "id": "changes-001",
+    "topic": "changes",
+    "pl": "przełożyć spotkanie",
+    "ru": "перенести встречу",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["przenieść spotkanie"],
+    "variants": [
+      { "pl": "przełożyć wizytę na środę", "ru": "перенести визит на среду", "accept": ["przenieść wizytę na środę"] }
+    ],
+    "examples": [
+      { "text": "Czy możemy {0} na inny termin?", "answer": "przełożyć spotkanie", "accept": ["przenieść spotkanie"], "ru": "Можем перенести встречу на другое время?" },
+      { "text": "Lekarz {0}.", "answer": "przełożył wizytę na środę", "accept": ["przeniósł wizytę na środę"], "ru": "Врач перенёс приём на среду." }
+    ],
+    "distractors": [
+      { "text": "perenieść spotkanie", "kind": "word" },
+      { "text": "przełożyć spotkaniem", "kind": "case" },
+      { "text": "przekładać spotkanie", "kind": "aspect" }
+    ],
+    "pattern": "przełożyć coś na kiedy",
+    "rules": ["direct_object_acc", "prep_acc"],
+    "l1Trap": "«Перенести» встречу — przełożyć (или przenieść); «на когда» — na + Biernik: na środę, na inny termin.",
+    "note": "Przełożyć — ещё «переложить» и «перевести (книгу)»: przełożyć z angielskiego."
+  },
+  {
+    "id": "changes-002",
+    "topic": "changes",
+    "pl": "odwołać spotkanie",
+    "ru": "отменить встречу",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "odwołali lot", "ru": "рейс отменили" }
+    ],
+    "examples": [
+      { "text": "Szef {0} w ostatniej chwili.", "answer": "odwołał spotkanie", "ru": "Шеф отменил встречу в последний момент." },
+      { "text": "{0} z powodu mgły.", "answer": "Odwołali lot", "ru": "Рейс отменили из-за тумана." }
+    ],
+    "distractors": [
+      { "text": "otmienić spotkanie", "kind": "word" },
+      { "text": "zwołać spotkanie", "kind": "word" },
+      { "text": "odwołać się spotkanie", "kind": "other" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Отменить» встречу, концерт, рейс — odwołać; zwołać — наоборот, «созвать». Odwołać się (od decyzji) — обжаловать.",
+    "note": "Безличное «отменили» — 3-е лицо мн. ч.: odwołali, przełożyli."
+  },
+  {
+    "id": "changes-003",
+    "topic": "changes",
+    "pl": "coś mi wypadło",
+    "ru": "у меня появились дела",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "Przepraszam, {0} i nie mogę przyjść.", "answer": "coś mi wypadło", "ru": "Извини, у меня кое-что случилось, и я не могу прийти." },
+      { "text": "{0}, możemy się spotkać jutro?", "answer": "Coś mi wypadło", "ru": "У меня появились дела, можем встретиться завтра?" }
+    ],
+    "distractors": [
+      { "text": "coś mnie wypadło", "kind": "case" },
+      { "text": "u mnie coś wypadło", "kind": "prep" },
+      { "text": "coś mi wypadało", "kind": "aspect" }
+    ],
+    "rules": ["affected_dat"],
+    "l1Trap": "«У меня возникли дела» → «что-то мне выпало»: coś mi wypadło (Celownik), без «u mnie».",
+    "note": "Wypadło mi z głowy — вылетело из головы."
+  },
+  {
+    "id": "changes-004",
+    "topic": "changes",
+    "pl": "spóźnię się trochę",
+    "ru": "я немного опоздаю",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["trochę się spóźnię"],
+    "variants": [
+      { "pl": "spóźniłem się na pociąg", "ru": "я опоздал на поезд", "accept": ["spóźniłam się na pociąg"] }
+    ],
+    "examples": [
+      { "text": "Stoję w korku, {0}.", "answer": "spóźnię się trochę", "accept": ["trochę się spóźnię"], "ru": "Стою в пробке, я немного опоздаю." },
+      { "text": "{0} i czekałem godzinę na następny.", "answer": "Spóźniłem się na pociąg", "accept": ["Spóźniłam się na pociąg"], "ru": "Я опоздал на поезд и час ждал следующего." }
+    ],
+    "distractors": [
+      { "text": "zapóźnię się trochę", "kind": "word" },
+      { "text": "opóźnię się trochę", "kind": "word" },
+      { "text": "spóźnię trochę", "kind": "other" }
+    ],
+    "pattern": "spóźnić się na coś / do czegoś",
+    "rules": ["prep_acc"],
+    "l1Trap": "«Опоздать» — spóźnić się (с się); opóźnienie — задержка поезда. «На поезд» — na pociąg (na + Biernik), «на работу» — do pracy.",
+    "note": "На сколько: spóźnię się o dziesięć minut (o + Biernik)."
+  },
+  {
+    "id": "changes-005",
+    "topic": "changes",
+    "pl": "zdążyć na czas",
+    "ru": "успеть вовремя",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "zdążyć na autobus", "ru": "успеть на автобус" }
+    ],
+    "examples": [
+      { "text": "Boję się, że nie {0}.", "answer": "zdążę na czas", "ru": "Боюсь, что не успею вовремя." },
+      { "text": "Biegłem, ale {0}.", "answer": "nie zdążyłem na autobus", "accept": ["nie zdążyłam na autobus"], "ru": "Я бежал, но не успел на автобус." }
+    ],
+    "distractors": [
+      { "text": "uspieć na czas", "kind": "word" },
+      { "text": "zdążyć w czas", "kind": "prep" },
+      { "text": "zdążać na czas", "kind": "aspect" }
+    ],
+    "pattern": "zdążyć na coś / z czymś",
+    "rules": ["prep_acc"],
+    "l1Trap": "«Успеть» — zdążyć (na + Biernik: na autobus, na czas); «вовремя» — na czas.",
+    "note": "Zdążyć z czymś — успеть сделать: Nie zdążę z raportem."
+  },
+  {
+    "id": "changes-006",
+    "topic": "changes",
+    "pl": "przesunąć o godzinę",
+    "ru": "сдвинуть на час",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "przesunąć o tydzień", "ru": "сдвинуть на неделю" }
+    ],
+    "examples": [
+      { "text": "Czy możemy spotkanie {0}?", "answer": "przesunąć o godzinę", "ru": "Можем сдвинуть встречу на час?" },
+      { "text": "Termin oddania pracy {0}.", "answer": "przesunęli o tydzień", "ru": "Срок сдачи работы сдвинули на неделю." }
+    ],
+    "distractors": [
+      { "text": "przesunąć na godzinę", "kind": "prep" },
+      { "text": "przesunąć o godzinie", "kind": "case" },
+      { "text": "sdwinąć o godzinę", "kind": "word" }
+    ],
+    "pattern": "przesunąć coś o ile / na kiedy",
+    "rules": ["prep_o_acc"],
+    "l1Trap": "«На сколько» (разница) — o + Biernik: przesunąć o godzinę; na — «на когда»: przesunąć na piątek.",
+    "note": "Так же: starszy o rok — старше на год, droższy o sto złotych."
+  },
+  {
+    "id": "changes-007",
+    "topic": "changes",
+    "pl": "jestem w drodze",
+    "ru": "я уже в пути",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["już jestem w drodze", "jestem już w drodze"],
+    "examples": [
+      { "text": "Nie denerwuj się, {0}.", "answer": "jestem w drodze", "accept": ["już jestem w drodze", "jestem już w drodze"], "ru": "Не нервничай, я уже в пути." },
+      { "text": "Gdzie jesteś? — {0}, za dziesięć minut będę.", "answer": "Jestem w drodze", "accept": ["Już jestem w drodze", "Jestem już w drodze"], "ru": "Ты где? — Я в пути, через десять минут буду." }
+    ],
+    "distractors": [
+      { "text": "jestem na drodze", "kind": "prep" },
+      { "text": "jestem w puti", "kind": "word" },
+      { "text": "jestem w drogę", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "«В пути» — w drodze; na drodze — буквально «на дороге (на проезжей части)».",
+    "note": "Po drodze — по пути: Kupię chleb po drodze."
+  },
+  {
+    "id": "changes-008",
+    "topic": "changes",
+    "pl": "będę za kwadrans",
+    "ru": "буду через пятнадцать минут",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["będę za piętnaście minut"],
+    "variants": [
+      { "pl": "będę za pół godziny", "ru": "буду через полчаса" }
+    ],
+    "examples": [
+      { "text": "Już jadę, {0}.", "answer": "będę za kwadrans", "accept": ["będę za piętnaście minut"], "ru": "Уже еду, буду через пятнадцать минут." },
+      { "text": "Wychodzę z pracy, {0}.", "answer": "będę za pół godziny", "ru": "Выхожу с работы, буду через полчаса." }
+    ],
+    "distractors": [
+      { "text": "będę przez kwadrans", "kind": "prep" },
+      { "text": "będę po kwadransie", "kind": "prep" },
+      { "text": "będę za kwadransa", "kind": "case" }
+    ],
+    "rules": ["time_za_acc"],
+    "l1Trap": "«Через 15 минут» — za kwadrans (za + Biernik); przez — «в течение»: przez godzinę — целый час.",
+    "note": "Kwadrans — четверть часа: za kwadrans ósma — без пятнадцати восемь."
+  },
+  {
+    "id": "changes-009",
+    "topic": "changes",
+    "pl": "może innym razem",
+    "ru": "может, в другой раз",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["może kiedy indziej"],
+    "examples": [
+      { "text": "Dziś nie mogę, {0}.", "answer": "może innym razem", "accept": ["może kiedy indziej"], "ru": "Сегодня не могу, может, в другой раз." },
+      { "text": "Szkoda, że nie wyszło. {0}!", "answer": "Może innym razem", "accept": ["Może kiedy indziej"], "ru": "Жаль, что не получилось. Может, в другой раз!" }
+    ],
+    "distractors": [
+      { "text": "może drugim razem", "kind": "word" },
+      { "text": "może w inny raz", "kind": "prep" },
+      { "text": "może innego razu", "kind": "case" }
+    ],
+    "l1Trap": "«В другой раз» — innym razem (Narzędnik без предлога); drugi — «второй».",
+    "note": "Так же: tym razem — на этот раз, następnym razem — в следующий раз."
+  },
+  {
+    "id": "changes-010",
+    "topic": "changes",
+    "pl": "trzeba było uprzedzić",
+    "ru": "надо было предупредить",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["trzeba było mnie uprzedzić"],
+    "variants": [
+      { "pl": "uprzedzę cię wcześniej", "ru": "я предупрежу тебя заранее" }
+    ],
+    "examples": [
+      { "text": "Czekałem na ciebie godzinę, {0}!", "answer": "trzeba było uprzedzić", "accept": ["trzeba było mnie uprzedzić"], "ru": "Я ждал тебя час — надо было предупредить!" },
+      { "text": "Jeśli nie będę mógł przyjść, {0}.", "answer": "uprzedzę cię wcześniej", "ru": "Если не смогу прийти, я предупрежу тебя заранее." }
+    ],
+    "distractors": [
+      { "text": "trzeba było predupredzić", "kind": "word" },
+      { "text": "trzeba było ostrzec", "kind": "word" },
+      { "text": "trzeba by uprzedzić", "kind": "other" }
+    ],
+    "pattern": "uprzedzić kogoś o czymś",
+    "l1Trap": "«Предупредить» о планах — uprzedzić; ostrzec — предостеречь об опасности. «Надо было» — trzeba było (trzeba by — «надо бы»).",
+    "note": "Uprzedzić kogoś o czymś — предупредить кого-то о чём-то (o + Miejscownik)."
+  },
+  {
+    "id": "changes-011",
+    "topic": "changes",
+    "pl": "mamy zmianę planów",
+    "ru": "у нас смена планов",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "plany się zmieniły", "ru": "планы поменялись", "accept": ["zmieniły się plany"] }
+    ],
+    "examples": [
+      { "text": "Słuchajcie, {0}: jedziemy jutro, nie dziś.", "answer": "mamy zmianę planów", "ru": "Слушайте, у нас смена планов: едем завтра, а не сегодня." },
+      { "text": "Sorry, {0}, impreza jest u Kasi.", "answer": "plany się zmieniły", "accept": ["zmieniły się plany"], "ru": "Извини, планы поменялись, вечеринка у Каси." }
+    ],
+    "distractors": [
+      { "text": "u nas zmiana planów", "kind": "prep" },
+      { "text": "mamy zmiana planów", "kind": "case" },
+      { "text": "mamy zmianę plany", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc", "possession_gen"],
+    "l1Trap": "«У нас» — mamy…, без «u nas»; zmianę — Biernik, planów — Dopełniacz мн. ч."
+  },
+  {
+    "id": "changes-012",
+    "topic": "changes",
+    "pl": "mam obsuwę",
+    "ru": "я задерживаюсь (разг.)",
+    "type": "phrase",
+    "level": "B2",
+    "variants": [
+      { "pl": "mamy obsuwę z projektem", "ru": "у нас отставание по проекту" }
+    ],
+    "examples": [
+      { "text": "Sorry, {0}, będę za dwadzieścia minut.", "answer": "mam obsuwę", "ru": "Извини, я задерживаюсь, буду через двадцать минут." },
+      { "text": "{0}, nie zdążymy do piątku.", "answer": "Mamy obsuwę z projektem", "ru": "У нас отставание по проекту, к пятнице не успеем." }
+    ],
+    "distractors": [
+      { "text": "mam obsuwy", "kind": "case" },
+      { "text": "jestem w obsuwie", "kind": "prep" },
+      { "text": "mam zasuwę", "kind": "word" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "Разговорное: obsuwa — «съезд, сдвиг» сроков (od obsunąć się — съехать). Нейтрально: spóźnię się / mamy opóźnienie.",
+    "note": "Zasuwa — засов."
+  }
+]

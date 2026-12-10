@@ -1,0 +1,258 @@
+[
+  {
+    "id": "store-001",
+    "topic": "store",
+    "pl": "tylko się rozglądam",
+    "ru": "я просто смотрю",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["ja się tylko rozglądam", "tylko oglądam", "na razie tylko się rozglądam"],
+    "examples": [
+      { "text": "Mogę w czymś pomóc? — Dziękuję, {0}.", "answer": "tylko się rozglądam", "accept": ["ja się tylko rozglądam", "tylko oglądam"], "ru": "Могу чем-то помочь? — Спасибо, я просто смотрю." },
+      { "text": "Nie, nic nie kupuję, {0}.", "answer": "tylko się rozglądam", "accept": ["ja się tylko rozglądam", "tylko oglądam"], "ru": "Нет, я ничего не покупаю, просто смотрю." }
+    ],
+    "distractors": [
+      { "text": "prosto patrzę", "kind": "word" },
+      { "text": "tylko się oglądam", "kind": "other" },
+      { "text": "tylko rozglądam", "kind": "other" }
+    ],
+    "l1Trap": "«Просто смотрю» — tylko się rozglądam; prosto по-польски — «прямо», а не «просто».",
+    "note": "Oglądać się — оглядываться назад: Nie oglądaj się!"
+  },
+  {
+    "id": "store-002",
+    "topic": "store",
+    "pl": "stać w kolejce",
+    "ru": "стоять в очереди",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "kto ostatni w kolejce", "ru": "кто последний в очереди?", "accept": ["kto jest ostatni w kolejce", "kto jest ostatni"] }
+    ],
+    "examples": [
+      { "text": "{0} pół godziny.", "answer": "Stałem w kolejce", "accept": ["Stałam w kolejce"], "ru": "Я простоял в очереди полчаса." },
+      { "text": "Przepraszam, {0}?", "answer": "kto ostatni w kolejce", "accept": ["kto jest ostatni w kolejce", "kto jest ostatni"], "ru": "Извините, кто последний в очереди?" }
+    ],
+    "distractors": [
+      { "text": "stać w kolejkę", "kind": "case" },
+      { "text": "stać na kolejce", "kind": "prep" },
+      { "text": "stać za kolejką", "kind": "prep" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "«Очередь» — kolejka; kolej — железная дорога.",
+    "note": "Bez kolejki — без очереди; wepchnąć się do kolejki — влезть без очереди."
+  },
+  {
+    "id": "store-003",
+    "topic": "store",
+    "pl": "kupić w promocji",
+    "ru": "купить по акции",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["kupić na promocji"],
+    "variants": [
+      { "pl": "jest w promocji", "ru": "продаётся по акции", "accept": ["jest na promocji"] }
+    ],
+    "examples": [
+      { "text": "Masło {0} za pół ceny.", "answer": "kupiłem w promocji", "accept": ["kupiłam w promocji", "kupiłem na promocji", "kupiłam na promocji"], "ru": "Масло я купил по акции за полцены." },
+      { "text": "Ta kawa {0} do niedzieli.", "answer": "jest w promocji", "accept": ["jest na promocji"], "ru": "Этот кофе по акции до воскресенья." }
+    ],
+    "distractors": [
+      { "text": "kupić po akcji", "kind": "word" },
+      { "text": "kupić po promocji", "kind": "prep" },
+      { "text": "kupić w promocję", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "«По акции» — w promocji (разг. и na promocji); akcja — акция компании или кампания.",
+    "note": "Dwa w cenie jednego — два по цене одного."
+  },
+  {
+    "id": "store-004",
+    "topic": "store",
+    "pl": "minął termin ważności",
+    "ru": "истёк срок годности",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "sprawdzić datę ważności", "ru": "проверить срок годности", "accept": ["sprawdzić termin ważności"] }
+    ],
+    "examples": [
+      { "text": "Nie jedz tego jogurtu, {0}.", "answer": "minął termin ważności", "ru": "Не ешь этот йогурт, у него истёк срок годности." },
+      { "text": "Zawsze {0} na mleku.", "answer": "sprawdzam datę ważności", "accept": ["sprawdzam termin ważności"], "ru": "Я всегда проверяю срок годности на молоке." }
+    ],
+    "distractors": [
+      { "text": "minął termin godności", "kind": "word" },
+      { "text": "minęło termin ważności", "kind": "other" },
+      { "text": "minął termin ważnością", "kind": "case" }
+    ],
+    "rules": ["possession_gen"],
+    "l1Trap": "«Срок годности» — termin (data) ważności; godność — достоинство.",
+    "note": "Przeterminowany — просроченный: przeterminowany jogurt."
+  },
+  {
+    "id": "store-005",
+    "topic": "store",
+    "pl": "chodzić po sklepach",
+    "ru": "ходить по магазинам",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "W sobotę {0} cały dzień.", "answer": "chodziłyśmy po sklepach", "accept": ["chodziliśmy po sklepach"], "ru": "В субботу мы весь день ходили по магазинам." },
+      { "text": "Nie znoszę {0} przed świętami.", "answer": "chodzić po sklepach", "ru": "Терпеть не могу ходить по магазинам перед праздниками." }
+    ],
+    "distractors": [
+      { "text": "chodzić po magazynach", "kind": "word" },
+      { "text": "chodzić po sklepy", "kind": "case" },
+      { "text": "chodzić na sklepy", "kind": "prep" }
+    ],
+    "rules": ["prep_po_loc"],
+    "l1Trap": "«Магазин» — sklep; magazyn — склад (или журнал). По магазинам — po sklepach (po + Miejscownik).",
+    "note": "Iść do sklepu po chleb — пойти в магазин за хлебом."
+  },
+  {
+    "id": "store-006",
+    "topic": "store",
+    "pl": "kupić na raty",
+    "ru": "купить в рассрочку",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Lodówkę {0}.", "answer": "kupiliśmy na raty", "ru": "Холодильник мы купили в рассрочку." },
+      { "text": "Czy ten telefon można {0}?", "answer": "kupić na raty", "ru": "Этот телефон можно купить в рассрочку?" }
+    ],
+    "distractors": [
+      { "text": "kupić w raty", "kind": "prep" },
+      { "text": "kupić w rassroczkę", "kind": "word" },
+      { "text": "kupić na ratach", "kind": "case" }
+    ],
+    "rules": ["prep_acc"],
+    "l1Trap": "«В рассрочку» — na raty (na + Biernik мн. ч.).",
+    "note": "Raty zero procent — беспроцентная рассрочка."
+  },
+  {
+    "id": "store-007",
+    "topic": "store",
+    "pl": "kupić na wyprzedaży",
+    "ru": "купить на распродаже",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Tę kurtkę {0} za pół ceny.", "answer": "kupiłam na wyprzedaży", "accept": ["kupiłem na wyprzedaży"], "ru": "Эту куртку я купила на распродаже за полцены." },
+      { "text": "Poczekaj do stycznia, wtedy można {0}.", "answer": "kupić na wyprzedaży", "ru": "Подожди до января, тогда можно будет купить на распродаже." }
+    ],
+    "distractors": [
+      { "text": "kupić na rasprodaży", "kind": "word" },
+      { "text": "kupić w wyprzedaży", "kind": "prep" },
+      { "text": "kupić na wyprzedaż", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "«Распродажа» — wyprzedaż (od wyprzedać — распродать).",
+    "note": "Przecena — уценка: Te buty są przecenione."
+  },
+  {
+    "id": "store-008",
+    "topic": "store",
+    "pl": "jest coś tańszego",
+    "ru": "есть что-нибудь подешевле?",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["czy jest coś tańszego", "macie coś tańszego", "czy macie coś tańszego", "ma pan coś tańszego", "ma pani coś tańszego"],
+    "examples": [
+      { "text": "Przepraszam, {0}?", "answer": "jest coś tańszego", "accept": ["czy jest coś tańszego", "macie coś tańszego", "czy macie coś tańszego", "ma pan coś tańszego", "ma pani coś tańszego"], "ru": "Извините, есть что-нибудь подешевле?" },
+      { "text": "Ten telewizor jest za drogi, {0}?", "answer": "jest coś tańszego", "accept": ["czy jest coś tańszego", "macie coś tańszego", "czy macie coś tańszego", "ma pan coś tańszego", "ma pani coś tańszego"], "ru": "Этот телевизор слишком дорогой, есть что-нибудь подешевле?" }
+    ],
+    "distractors": [
+      { "text": "jest coś tańsze", "kind": "case" },
+      { "text": "jest coś podeszewlej", "kind": "word" },
+      { "text": "jest coś bardziej tańszego", "kind": "other" }
+    ],
+    "l1Trap": "«Подешевле» — tańszy (сравнительная степень от tani); после coś прилагательное в Dopełniaczu: coś tańszego.",
+    "note": "Так же: coś większego, coś lżejszego."
+  },
+  {
+    "id": "store-009",
+    "topic": "store",
+    "pl": "wydać resztę",
+    "ru": "дать сдачу",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Kasjerka źle mi {0}.", "answer": "wydała resztę", "ru": "Кассирша неправильно дала мне сдачу." },
+      { "text": "Nie mam z czego {0}.", "answer": "wydać reszty", "ru": "Мне не с чего дать сдачу." }
+    ],
+    "distractors": [
+      { "text": "dać sdaczę", "kind": "word" },
+      { "text": "wydać resztą", "kind": "case" },
+      { "text": "wydawać resztę", "kind": "aspect" }
+    ],
+    "pattern": "wydać komuś resztę",
+    "rules": ["direct_object_acc", "neg_genitive"],
+    "l1Trap": "«Дать сдачу» — wydać resztę (reszta — и «остаток», и «сдача»); после nie — Dopełniacz: nie mam z czego wydać reszty.",
+    "note": "W sklepie pytają: Ma pan drobne? — У вас есть мелочь?"
+  },
+  {
+    "id": "store-010",
+    "topic": "store",
+    "pl": "zapłacić w kasie samoobsługowej",
+    "ru": "оплатить на кассе самообслуживания",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Masz tylko chleb, możesz {0}.", "answer": "zapłacić w kasie samoobsługowej", "ru": "У тебя только хлеб — можешь оплатить на кассе самообслуживания." },
+      { "text": "{0}, bo była kolejka.", "answer": "Zapłaciłem w kasie samoobsługowej", "accept": ["Zapłaciłam w kasie samoobsługowej"], "ru": "Я оплатил на кассе самообслуживания, потому что была очередь." }
+    ],
+    "distractors": [
+      { "text": "zapłacić w kasie samoobsługi", "kind": "word" },
+      { "text": "zapłacić w kasę samoobsługową", "kind": "case" },
+      { "text": "zapłacić przy kasa samoobsługowa", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "«На кассе» — w kasie (w + Miejscownik); kasa samoobsługowa — прилагательное, не «samoobsługi».",
+    "note": "Разговорно — samoobsługowa: Idę do samoobsługowej."
+  },
+  {
+    "id": "store-011",
+    "topic": "store",
+    "pl": "poproszę reklamówkę",
+    "ru": "дайте, пожалуйста, пакет",
+    "type": "phrase",
+    "level": "A2",
+    "accept": ["poproszę torbę", "poproszę siatkę", "poproszę o reklamówkę", "poproszę jedną reklamówkę"],
+    "examples": [
+      { "text": "I jeszcze {0}.", "answer": "poproszę reklamówkę", "accept": ["poproszę torbę", "poproszę siatkę", "poproszę o reklamówkę", "poproszę jedną reklamówkę"], "ru": "И ещё пакет, пожалуйста." },
+      { "text": "{0}, zapomniałam swojej torby.", "answer": "Poproszę reklamówkę", "accept": ["Poproszę torbę", "Poproszę siatkę", "Poproszę o reklamówkę"], "ru": "Дайте, пожалуйста, пакет — я забыла свою сумку." }
+    ],
+    "distractors": [
+      { "text": "poproszę pakiet", "kind": "word" },
+      { "text": "poproszę reklamówka", "kind": "case" },
+      { "text": "poproszę reklamówką", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Пакет» в магазине — reklamówka (siatka, torba); pakiet — пакет услуг или пакет акций.",
+    "note": "Reklamówka — от reklama: на пакетах печатают рекламу."
+  },
+  {
+    "id": "store-012",
+    "topic": "store",
+    "pl": "dwa w cenie jednego",
+    "ru": "два по цене одного",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["dwa za cenę jednego"],
+    "variants": [
+      { "pl": "drugi produkt za złotówkę", "ru": "второй товар за один злотый", "accept": ["drugi za złotówkę"] }
+    ],
+    "examples": [
+      { "text": "Te jogurty są teraz {0}.", "answer": "dwa w cenie jednego", "accept": ["dwa za cenę jednego"], "ru": "Эти йогурты сейчас идут два по цене одного." },
+      { "text": "W tym tygodniu jest promocja: {0}.", "answer": "drugi produkt za złotówkę", "accept": ["drugi za złotówkę"], "ru": "На этой неделе акция: второй товар за один злотый." }
+    ],
+    "distractors": [
+      { "text": "dwa po cenie jednego", "kind": "prep" },
+      { "text": "dwa na cenie jednego", "kind": "prep" },
+      { "text": "dwa w cenie jeden", "kind": "case" }
+    ],
+    "rules": ["possession_gen"],
+    "l1Trap": "«По цене» — w cenie (w + Miejscownik), не «po cenie»: w cenie jednego.",
+    "note": "Złotówka — разг. «один злотый»."
+  }
+]

@@ -1,0 +1,270 @@
+[
+  {
+    "id": "meeting-001",
+    "topic": "meeting",
+    "pl": "umówmy się na kawę",
+    "ru": "давай встретимся на кофе",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "umówiłem się z kolegą", "ru": "я договорился встретиться с другом", "accept": ["umówiłam się z kolegą", "umówiłam się z koleżanką", "umówiłem się z koleżanką"] }
+    ],
+    "examples": [
+      { "text": "{0} w przyszłym tygodniu.", "answer": "Umówmy się na kawę", "ru": "Давай встретимся на кофе на следующей неделе." },
+      { "text": "Dziś nie mogę, {0} na siódmą.", "answer": "umówiłem się z kolegą", "accept": ["umówiłam się z kolegą", "umówiłam się z koleżanką", "umówiłem się z koleżanką"], "ru": "Сегодня не могу, я договорился встретиться с другом в семь." }
+    ],
+    "distractors": [
+      { "text": "dogowórmy się na kawę", "kind": "word" },
+      { "text": "umówmy się do kawy", "kind": "prep" },
+      { "text": "umówmy się na kawie", "kind": "case" }
+    ],
+    "pattern": "umówić się z kimś na coś / na którą",
+    "rules": ["prep_acc", "prep_z_instr"],
+    "l1Trap": "umówić się — «договориться о встрече»: z kimś (Narzędnik), na coś (na kawę, na randkę) и na godzinę (na siódmą).",
+    "note": "Randka — свидание: Umówiła się z nim na randkę."
+  },
+  {
+    "id": "meeting-002",
+    "topic": "meeting",
+    "pl": "pasuje ci w piątek",
+    "ru": "тебе удобно в пятницу?",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["czy pasuje ci w piątek", "w piątek ci pasuje"],
+    "variants": [
+      { "pl": "pasuje panu o dziesiątej", "ru": "вам удобно в десять?", "accept": ["czy pasuje panu o dziesiątej", "pasuje pani o dziesiątej", "czy pasuje pani o dziesiątej"] }
+    ],
+    "examples": [
+      { "text": "{0}? Mam wolny wieczór.", "answer": "Pasuje ci w piątek", "accept": ["Czy pasuje ci w piątek", "W piątek ci pasuje"], "ru": "Тебе удобно в пятницу? У меня свободный вечер." },
+      { "text": "{0}, czy woli pan później?", "answer": "Pasuje panu o dziesiątej", "accept": ["Czy pasuje panu o dziesiątej"], "ru": "Вам удобно в десять или вы предпочитаете позже?" }
+    ],
+    "distractors": [
+      { "text": "pasuje cię w piątek", "kind": "case" },
+      { "text": "pasuje ci w piątku", "kind": "case" },
+      { "text": "pasuje ci na piątek", "kind": "prep" }
+    ],
+    "pattern": "pasuje komuś",
+    "rules": ["verb_dat", "time_w_acc"],
+    "l1Trap": "«Тебе удобно?» — pasuje ci? (Celownik); «в пятницу» — w piątek (Biernik), не «w piątku».",
+    "note": "Ответ: Pasuje! / Nie bardzo, może w sobotę?"
+  },
+  {
+    "id": "meeting-003",
+    "topic": "meeting",
+    "pl": "masz wolną chwilę",
+    "ru": "у тебя есть свободная минутка?",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["czy masz wolną chwilę", "masz chwilę"],
+    "variants": [
+      { "pl": "będziesz miał wolną chwilę", "ru": "у тебя будет свободная минутка", "accept": ["będziesz miała wolną chwilę"] }
+    ],
+    "examples": [
+      { "text": "{0}? Chciałbym coś omówić.", "answer": "Masz wolną chwilę", "accept": ["Czy masz wolną chwilę", "Masz chwilę"], "ru": "У тебя есть свободная минутка? Я хотел бы кое-что обсудить." },
+      { "text": "Zadzwoń, jak {0}.", "answer": "będziesz miał wolną chwilę", "accept": ["będziesz miała wolną chwilę"], "ru": "Позвони, когда у тебя будет свободная минутка." }
+    ],
+    "distractors": [
+      { "text": "masz swobodną chwilę", "kind": "word" },
+      { "text": "u ciebie jest wolna chwila", "kind": "prep" },
+      { "text": "masz wolnej chwili", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Свободный» о времени — wolny; swobodny — непринуждённый. «У тебя есть» — masz, без «u ciebie».",
+    "note": "Chwila — минутка, мгновение: Chwileczkę! — Минуточку!"
+  },
+  {
+    "id": "meeting-004",
+    "topic": "meeting",
+    "pl": "spotkajmy się pod zegarem",
+    "ru": "давай встретимся у часов",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "spotkajmy się przed kinem", "ru": "давай встретимся перед кинотеатром" }
+    ],
+    "examples": [
+      { "text": "{0} na dworcu o szóstej.", "answer": "Spotkajmy się pod zegarem", "ru": "Давай встретимся у часов на вокзале в шесть." },
+      { "text": "{0}, dobrze?", "answer": "Spotkajmy się przed kinem", "ru": "Давай встретимся перед кинотеатром, хорошо?" }
+    ],
+    "distractors": [
+      { "text": "spotkajmy się u zegara", "kind": "prep" },
+      { "text": "spotkajmy się pod zegar", "kind": "case" },
+      { "text": "spotkajmy pod zegarem", "kind": "other" }
+    ],
+    "pattern": "pod / przed + Narzędnik (где?)",
+    "rules": ["prep_place_instr"],
+    "l1Trap": "«У часов, у входа» — pod zegarem, pod wejściem (pod + Narzędnik); «u» — только с людьми: u mamy.",
+    "note": "Куда? — pod + Biernik: Podejdź pod zegar."
+  },
+  {
+    "id": "meeting-005",
+    "topic": "meeting",
+    "pl": "o której się widzimy",
+    "ru": "во сколько встречаемся?",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["o której się spotykamy", "o której się spotkamy", "o której się zobaczymy"],
+    "examples": [
+      { "text": "{0} jutro?", "answer": "O której się widzimy", "accept": ["O której się spotykamy", "O której się spotkamy", "O której się zobaczymy"], "ru": "Во сколько встречаемся завтра?" },
+      { "text": "No dobra, to {0}?", "answer": "o której się widzimy", "accept": ["o której się spotykamy", "o której się spotkamy", "o której się zobaczymy"], "ru": "Ну ладно, так во сколько встречаемся?" }
+    ],
+    "distractors": [
+      { "text": "w której się widzimy", "kind": "prep" },
+      { "text": "o którą się widzimy", "kind": "case" },
+      { "text": "o której widzimy", "kind": "other" }
+    ],
+    "rules": ["time_o_loc"],
+    "l1Trap": "«Во сколько?» — o której (godzinie)? (o + Miejscownik); widzimy się — «видимся», с się.",
+    "note": "Ответ: O siódmej. / Koło ósmej. — В семь. / Около восьми."
+  },
+  {
+    "id": "meeting-006",
+    "topic": "meeting",
+    "pl": "jesteśmy umówieni",
+    "ru": "договорились (встреча в силе)",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["jesteśmy umówione", "jesteśmy dogadani"],
+    "examples": [
+      { "text": "Do zobaczenia w sobotę, {0}.", "answer": "jesteśmy umówieni", "accept": ["jesteśmy umówione", "jesteśmy dogadani"], "ru": "До встречи в субботу, договорились." },
+      { "text": "Czyli {0} na jutro?", "answer": "jesteśmy umówieni", "accept": ["jesteśmy umówione", "jesteśmy dogadani"], "ru": "Значит, на завтра договорились?" }
+    ],
+    "distractors": [
+      { "text": "jesteśmy dogovoreni", "kind": "word" },
+      { "text": "jesteśmy umówiony", "kind": "other" },
+      { "text": "jesteśmy umówionymi", "kind": "case" }
+    ],
+    "l1Trap": "«Договорились» о встрече — jesteśmy umówieni (букв. «мы договорённые»), прилагательное в Mianowniku мн. ч.",
+    "note": "Разг.: Umowa stoi! / Jesteśmy dogadani. Женщины о себе — umówione."
+  },
+  {
+    "id": "meeting-007",
+    "topic": "meeting",
+    "pl": "wpadnę po ciebie",
+    "ru": "я за тобой заеду (зайду)",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["przyjadę po ciebie", "przyjdę po ciebie", "podjadę po ciebie"],
+    "examples": [
+      { "text": "{0} o siódmej.", "answer": "Wpadnę po ciebie", "accept": ["Przyjadę po ciebie", "Przyjdę po ciebie", "Podjadę po ciebie"], "ru": "Я заеду за тобой в семь." },
+      { "text": "Nie bierz taksówki, {0}.", "answer": "wpadnę po ciebie", "accept": ["przyjadę po ciebie", "przyjdę po ciebie", "podjadę po ciebie"], "ru": "Не бери такси, я за тобой заеду." }
+    ],
+    "distractors": [
+      { "text": "wpadnę za tobą", "kind": "prep" },
+      { "text": "wpadnę po tobie", "kind": "case" },
+      { "text": "wpadnę po cię", "kind": "other" }
+    ],
+    "pattern": "przyjść / przyjechać po kogoś",
+    "rules": ["prep_po_acc", "pron_after_prep"],
+    "l1Trap": "«Зайти за кем-то» — po + Biernik: po ciebie; za tobą — «позади тебя». После предлога — полная форма: po ciebie.",
+    "note": "Так же «за чем-то»: iść po chleb — пойти за хлебом."
+  },
+  {
+    "id": "meeting-008",
+    "topic": "meeting",
+    "pl": "jesteśmy w kontakcie",
+    "ru": "будем на связи",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["bądźmy w kontakcie", "pozostajemy w kontakcie"],
+    "examples": [
+      { "text": "No to {0}, pa!", "answer": "jesteśmy w kontakcie", "accept": ["bądźmy w kontakcie"], "ru": "Ну, будем на связи, пока!" },
+      { "text": "Daj znać, jak dojedziesz, {0}.", "answer": "jesteśmy w kontakcie", "accept": ["bądźmy w kontakcie"], "ru": "Дай знать, как доедешь, будем на связи." }
+    ],
+    "distractors": [
+      { "text": "jesteśmy na związku", "kind": "word" },
+      { "text": "jesteśmy na kontakcie", "kind": "prep" },
+      { "text": "jesteśmy w kontakt", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "«На связи» — w kontakcie; związek — отношения или союз.",
+    "note": "W mailu: Pozostaję w kontakcie. — Остаюсь на связи."
+  },
+  {
+    "id": "meeting-009",
+    "topic": "meeting",
+    "pl": "mam inne plany",
+    "ru": "у меня другие планы",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "Niestety, na sobotę {0}.", "answer": "mam inne plany", "ru": "К сожалению, на субботу у меня другие планы." },
+      { "text": "Nie przyjdę na imprezę, {0}.", "answer": "mam inne plany", "ru": "Я не приду на вечеринку, у меня другие планы." }
+    ],
+    "distractors": [
+      { "text": "mam drugie plany", "kind": "word" },
+      { "text": "u mnie inne plany", "kind": "prep" },
+      { "text": "mam innych planów", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Другой» — inny; drugi — «второй». «У меня» — mam, без «u mnie»."
+  },
+  {
+    "id": "meeting-010",
+    "topic": "meeting",
+    "pl": "nie dam rady",
+    "ru": "не получится, не смогу",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["chyba nie dam rady"],
+    "variants": [
+      { "pl": "nie dam rady przyjść", "ru": "не смогу прийти" }
+    ],
+    "examples": [
+      { "text": "W piątek {0}, mam dużo pracy.", "answer": "nie dam rady", "accept": ["chyba nie dam rady"], "ru": "В пятницу не получится, у меня много работы." },
+      { "text": "Sorry, dziś {0}.", "answer": "nie dam rady przyjść", "ru": "Извини, сегодня не смогу прийти." }
+    ],
+    "distractors": [
+      { "text": "nie dam radę", "kind": "case" },
+      { "text": "nie dam porady", "kind": "word" },
+      { "text": "nie dostanę rady", "kind": "word" }
+    ],
+    "rules": ["neg_genitive"],
+    "l1Trap": "dać radę — «справиться, суметь» (rada — совет); с nie — Dopełniacz: nie dam rady.",
+    "note": "Утвердительно: Dam radę! — Справлюсь!"
+  },
+  {
+    "id": "meeting-011",
+    "topic": "meeting",
+    "pl": "jak ci wygodniej",
+    "ru": "как тебе удобнее",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["jak ci wygodnie", "jak wolisz"],
+    "variants": [
+      { "pl": "jak panu wygodniej", "ru": "как вам удобнее", "accept": ["jak pani wygodniej", "jak pan woli", "jak pani woli"] }
+    ],
+    "examples": [
+      { "text": "Możemy się spotkać u mnie albo w kawiarni, {0}.", "answer": "jak ci wygodniej", "accept": ["jak ci wygodnie", "jak wolisz"], "ru": "Можем встретиться у меня или в кафе, как тебе удобнее." },
+      { "text": "Może pan zadzwonić albo napisać, {0}.", "answer": "jak panu wygodniej", "accept": ["jak pan woli"], "ru": "Можете позвонить или написать, как вам удобнее." }
+    ],
+    "distractors": [
+      { "text": "jak tobie udobniej", "kind": "word" },
+      { "text": "jak cię wygodniej", "kind": "case" },
+      { "text": "jak ci wygodniejszy", "kind": "other" }
+    ],
+    "rules": ["state_dat"],
+    "l1Trap": "«Удобно» — wygodnie (wygodny — удобный); кому — Celownik: ci, panu.",
+    "note": "Как тебе лучше: jak wolisz — «как предпочитаешь»."
+  },
+  {
+    "id": "meeting-012",
+    "topic": "meeting",
+    "pl": "do zobaczenia na miejscu",
+    "ru": "увидимся на месте",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["widzimy się na miejscu"],
+    "examples": [
+      { "text": "Dobra, {0}!", "answer": "do zobaczenia na miejscu", "accept": ["widzimy się na miejscu"], "ru": "Ладно, увидимся на месте!" },
+      { "text": "{0}, ja będę trochę wcześniej.", "answer": "Do zobaczenia na miejscu", "accept": ["Widzimy się na miejscu"], "ru": "Увидимся на месте, я буду чуть раньше." }
+    ],
+    "distractors": [
+      { "text": "do widzenia na miejscu", "kind": "word" },
+      { "text": "do zobaczenia w miejscu", "kind": "prep" },
+      { "text": "do zobaczenia na miejsce", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "«Увидимся» — do zobaczenia (до встречи); do widzenia — нейтральное «до свидания», без договорённости о встрече."
+  }
+]

@@ -1,0 +1,262 @@
+[
+  {
+    "id": "repairs-001",
+    "topic": "repairs",
+    "pl": "zepsuła się pralka",
+    "ru": "сломалась стиральная машина",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["pralka się zepsuła"],
+    "variants": [
+      { "pl": "zepsuł się zamek", "ru": "сломался замок", "accept": ["zamek się zepsuł"] }
+    ],
+    "examples": [
+      { "text": "{0} i w łazience jest pełno wody.", "answer": "Zepsuła się pralka", "accept": ["Pralka się zepsuła"], "ru": "Сломалась стиральная машина, и в ванной полно воды." },
+      { "text": "Nie mogę wejść do domu, {0}.", "answer": "zepsuł się zamek", "accept": ["zamek się zepsuł"], "ru": "Не могу войти в дом — сломался замок." },
+      { "text": "Wczoraj {0} i robię pranie u mamy.", "answer": "zepsuła mi się pralka", "accept": ["pralka mi się zepsuła"], "ru": "Вчера у меня сломалась стиралка, и я стираю у мамы." }
+    ],
+    "distractors": [
+      { "text": "złamała się pralka", "kind": "word" },
+      { "text": "zepsuła pralka", "kind": "other" },
+      { "text": "zepsuł się pralka", "kind": "other" }
+    ],
+    "rules": ["affected_dat"],
+    "l1Trap": "Техника «ломается» — psuje się (zepsuć się); złamać — сломать ногу или ветку. «У меня сломалась» — zepsuła mi się (Celownik).",
+    "note": "Разговорно и popsuć się: Popsuł się telewizor."
+  },
+  {
+    "id": "repairs-002",
+    "topic": "repairs",
+    "pl": "cieknie kran",
+    "ru": "течёт кран",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["kran cieknie"],
+    "variants": [
+      { "pl": "cieknie z sufitu", "ru": "с потолка течёт", "accept": ["z sufitu cieknie"] }
+    ],
+    "examples": [
+      { "text": "W kuchni {0} i nie mogę go zakręcić.", "answer": "cieknie kran", "accept": ["kran cieknie"], "ru": "На кухне течёт кран, и я не могу его закрутить." },
+      { "text": "{0}, chyba sąsiad nas zalał.", "answer": "Cieknie z sufitu", "accept": ["Z sufitu cieknie"], "ru": "С потолка течёт — кажется, сосед нас затопил." }
+    ],
+    "distractors": [
+      { "text": "płynie kran", "kind": "word" },
+      { "text": "cieknie kranem", "kind": "case" },
+      { "text": "cieknie się kran", "kind": "other" }
+    ],
+    "l1Trap": "О протечке — ciec (cieknie); płynąć — плыть или течь о реке.",
+    "note": "Kapie z kranu — из крана капает."
+  },
+  {
+    "id": "repairs-003",
+    "topic": "repairs",
+    "pl": "wezwać hydraulika",
+    "ru": "вызвать сантехника",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "wezwać elektryka", "ru": "вызвать электрика" }
+    ],
+    "examples": [
+      { "text": "Rura pękła, trzeba {0}.", "answer": "wezwać hydraulika", "ru": "Лопнула труба, нужно вызвать сантехника." },
+      { "text": "{0}, ale przyjdzie dopiero jutro.", "answer": "Wezwałem elektryka", "accept": ["Wezwałam elektryka"], "ru": "Я вызвал электрика, но он придёт только завтра." }
+    ],
+    "distractors": [
+      { "text": "wyzwać hydraulika", "kind": "word" },
+      { "text": "wezwać santechnika", "kind": "word" },
+      { "text": "wezwać hydraulik", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Вызвать» мастера — wezwać; wyzwać — обозвать или вызвать на поединок. Сантехник — hydraulik.",
+    "note": "Можно и zadzwonić po hydraulika (po + Biernik)."
+  },
+  {
+    "id": "repairs-004",
+    "topic": "repairs",
+    "pl": "oddać do naprawy",
+    "ru": "отдать в ремонт",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Ekran pękł, telefon trzeba {0}.", "answer": "oddać do naprawy", "ru": "Экран треснул, телефон нужно отдать в ремонт." },
+      { "text": "{0}, będzie gotowy w piątek.", "answer": "Oddałam laptopa do naprawy", "accept": ["Oddałem laptopa do naprawy", "Oddałam laptop do naprawy", "Oddałem laptop do naprawy"], "ru": "Я отдала ноутбук в ремонт, он будет готов в пятницу." }
+    ],
+    "distractors": [
+      { "text": "oddać w remont", "kind": "prep" },
+      { "text": "oddać do remontu", "kind": "word" },
+      { "text": "oddać do naprawie", "kind": "case" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "Вещь отдают «в ремонт» — do naprawy (do + Dopełniacz); remont — ремонт квартиры или дома."
+  },
+  {
+    "id": "repairs-005",
+    "topic": "repairs",
+    "pl": "robić remont",
+    "ru": "делать ремонт (квартиры)",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Sąsiedzi od miesiąca {0}.", "answer": "robią remont", "ru": "Соседи уже месяц делают ремонт." },
+      { "text": "W tym roku {0} łazienki.", "answer": "zrobimy remont", "ru": "В этом году мы сделаем ремонт ванной." }
+    ],
+    "distractors": [
+      { "text": "robić naprawę", "kind": "word" },
+      { "text": "robić remontu", "kind": "case" },
+      { "text": "robić w remoncie", "kind": "prep" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "Remont — только ремонт помещения (или дороги); починка вещи — naprawa: naprawa pralki.",
+    "note": "Mieszkanie do remontu — квартира, требующая ремонта."
+  },
+  {
+    "id": "repairs-006",
+    "topic": "repairs",
+    "pl": "wymienić żarówkę",
+    "ru": "поменять лампочку",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "wymienić zamek w drzwiach", "ru": "поменять замок в двери" }
+    ],
+    "examples": [
+      { "text": "Pomożesz mi {0} w przedpokoju?", "answer": "wymienić żarówkę", "ru": "Поможешь мне поменять лампочку в прихожей?" },
+      { "text": "Po włamaniu {0}.", "answer": "wymieniliśmy zamek w drzwiach", "ru": "После взлома мы поменяли замок в двери." }
+    ],
+    "distractors": [
+      { "text": "zamienić żarówkę", "kind": "word" },
+      { "text": "wymienić żarówką", "kind": "case" },
+      { "text": "wymieniać żarówkę", "kind": "aspect" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Поменять» сломанное на новое — wymienić; zamienić — поменять местами или обменяться.",
+    "note": "Przepaliła się żarówka — перегорела лампочка."
+  },
+  {
+    "id": "repairs-007",
+    "topic": "repairs",
+    "pl": "wywaliło korki",
+    "ru": "выбило пробки",
+    "type": "phrase",
+    "level": "B2",
+    "accept": ["wybiło korki"],
+    "examples": [
+      { "text": "Włączyłam czajnik i {0}.", "answer": "wywaliło korki", "accept": ["wybiło korki"], "ru": "Я включила чайник, и выбило пробки." },
+      { "text": "Znowu {0}, w całym mieszkaniu nie ma światła.", "answer": "wywaliło korki", "accept": ["wybiło korki"], "ru": "Опять выбило пробки, во всей квартире нет света." }
+    ],
+    "distractors": [
+      { "text": "wywaliło probki", "kind": "word" },
+      { "text": "wywaliło korków", "kind": "case" },
+      { "text": "wywalało korki", "kind": "aspect" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "Безличное, как в русском «выбило»: wywaliło korki (Biernik). Пробки — korki (как пробки от бутылок и пробки на дороге).",
+    "note": "Разговорное. Нейтрально: Nie ma prądu. — Нет электричества."
+  },
+  {
+    "id": "repairs-008",
+    "topic": "repairs",
+    "pl": "zatkał się zlew",
+    "ru": "засорилась мойка",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["zlew się zatkał"],
+    "variants": [
+      { "pl": "zatkała się toaleta", "ru": "засорился унитаз", "accept": ["toaleta się zatkała"] }
+    ],
+    "examples": [
+      { "text": "{0}, woda w ogóle nie schodzi.", "answer": "Zatkał się zlew", "accept": ["Zlew się zatkał"], "ru": "Засорилась мойка, вода совсем не уходит." },
+      { "text": "Pomocy, {0}!", "answer": "zatkała się toaleta", "accept": ["toaleta się zatkała"], "ru": "Помогите, засорился унитаз!" }
+    ],
+    "distractors": [
+      { "text": "zasorył się zlew", "kind": "word" },
+      { "text": "zatkał zlew", "kind": "other" },
+      { "text": "zatykał się zlew", "kind": "aspect" }
+    ],
+    "l1Trap": "«Засориться» — zatkać się (zatkany — забитый); zlew — кухонная мойка, umywalka — раковина в ванной.",
+    "note": "Toaleta — и унитаз, и туалет; формально унитаз — sedes."
+  },
+  {
+    "id": "repairs-009",
+    "topic": "repairs",
+    "pl": "pomalować ściany",
+    "ru": "покрасить стены",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "W weekend {0} w sypialni.", "answer": "pomalujemy ściany", "ru": "В выходные покрасим стены в спальне." },
+      { "text": "Chcę {0} na biało.", "answer": "pomalować ściany", "ru": "Хочу покрасить стены в белый цвет." }
+    ],
+    "distractors": [
+      { "text": "pokrasić ściany", "kind": "word" },
+      { "text": "zamalować ściany", "kind": "word" },
+      { "text": "pomalować ścian", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Покрасить» — pomalować (malować — и рисовать, и красить); «в белый цвет» — na biało.",
+    "note": "Zamalować — закрасить (сверху): zamalować napis."
+  },
+  {
+    "id": "repairs-010",
+    "topic": "repairs",
+    "pl": "wiercić w ścianie",
+    "ru": "сверлить стену",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Sąsiad od siódmej rano {0}!", "answer": "wierci w ścianie", "ru": "Сосед с семи утра сверлит стену!" },
+      { "text": "W niedzielę nie wypada {0}.", "answer": "wiercić w ścianie", "ru": "В воскресенье неприлично сверлить стену." }
+    ],
+    "distractors": [
+      { "text": "wiercić ścianę", "kind": "prep" },
+      { "text": "wiercić w ścianę", "kind": "case" },
+      { "text": "świdrować w ścianie", "kind": "word" }
+    ],
+    "rules": ["verb_w_loc"],
+    "l1Trap": "«Сверлить стену» (Винительный) — по-польски сверлят «в стене»: wiercić w ścianie (Miejscownik).",
+    "note": "Wywiercić dziurę w ścianie — просверлить дырку в стене."
+  },
+  {
+    "id": "repairs-011",
+    "topic": "repairs",
+    "pl": "zamek się zacina",
+    "ru": "замок заедает",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "drzwi się zacinają", "ru": "дверь заедает" }
+    ],
+    "examples": [
+      { "text": "{0}, trzeba mocno przekręcić klucz.", "answer": "Zamek się zacina", "ru": "Замок заедает, нужно сильно повернуть ключ." },
+      { "text": "Pchnij mocniej, {0}.", "answer": "drzwi się zacinają", "ru": "Толкни сильнее, дверь заедает." }
+    ],
+    "distractors": [
+      { "text": "zamek zajeżdża", "kind": "word" },
+      { "text": "zamek zacina", "kind": "other" },
+      { "text": "zamek się zajada", "kind": "word" }
+    ],
+    "l1Trap": "«Заедает» — zacina się (с się). Drzwi — только мн. ч.: drzwi się zacinają.",
+    "note": "О компьютере — «тормозит, виснет»: Komputer się zacina."
+  },
+  {
+    "id": "repairs-012",
+    "topic": "repairs",
+    "pl": "złota rączka",
+    "ru": "мастер на все руки",
+    "type": "collocation",
+    "level": "B2",
+    "examples": [
+      { "text": "Mój tata to prawdziwa {0}.", "answer": "złota rączka", "ru": "Мой папа — настоящий мастер на все руки." },
+      { "text": "Szukam {0} do drobnych napraw.", "answer": "złotej rączki", "ru": "Ищу мастера для мелкого ремонта." },
+      { "text": "Mój mąż jest {0}.", "answer": "złotą rączką", "ru": "Мой муж — мастер на все руки." }
+    ],
+    "distractors": [
+      { "text": "mistrz na wszystkie ręce", "kind": "word" },
+      { "text": "złota rąka", "kind": "other" },
+      { "text": "złoty rączka", "kind": "other" }
+    ],
+    "rules": ["byc_instr"],
+    "l1Trap": "«Мастер на все руки» — złota rączka (букв. «золотая ручка»); и о мужчине — в женском роде: on jest złotą rączką.",
+    "note": "Złota rączka — и услуга «муж на час» в объявлениях."
+  }
+]

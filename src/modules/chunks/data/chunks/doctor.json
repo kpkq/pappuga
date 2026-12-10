@@ -1,0 +1,278 @@
+[
+  {
+    "id": "doctor-001",
+    "topic": "doctor",
+    "pl": "co panu dolega",
+    "ru": "на что вы жалуетесь (что вас беспокоит)",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["co pani dolega"],
+    "examples": [
+      { "text": "Dzień dobry, {0}?", "answer": "co panu dolega", "accept": ["co pani dolega"], "ru": "Здравствуйте, на что жалуетесь?" },
+      { "text": "{0}? — Od trzech dni mam kaszel.", "answer": "Co pani dolega", "accept": ["Co panu dolega"], "ru": "Что вас беспокоит? — Уже три дня кашляю." }
+    ],
+    "distractors": [
+      { "text": "co pana dolega", "kind": "case" },
+      { "text": "co panu boli", "kind": "word" },
+      { "text": "co u pana dolega", "kind": "prep" }
+    ],
+    "pattern": "dolegać komuś",
+    "rules": ["verb_dat"],
+    "l1Trap": "dolegać — с Celownikiem: co panu dolega? (букв. «что вам досаждает»), не «pana» и не «u pana».",
+    "note": "Так врач начинает приём. Ответ: Boli mnie… / Mam… / Od tygodnia…"
+  },
+  {
+    "id": "doctor-002",
+    "topic": "doctor",
+    "pl": "boli mnie gardło",
+    "ru": "у меня болит горло",
+    "type": "collocation",
+    "level": "A2",
+    "variants": [
+      { "pl": "bolą mnie plecy", "ru": "у меня болит спина" },
+      { "pl": "boli mnie ząb", "ru": "у меня болит зуб" }
+    ],
+    "examples": [
+      { "text": "Panie doktorze, {0}, kiedy przełykam.", "answer": "boli mnie gardło", "ru": "Доктор, у меня болит горло, когда я глотаю." },
+      { "text": "Po całym dniu przy komputerze {0}.", "answer": "bolą mnie plecy", "ru": "После целого дня за компьютером у меня болит спина." },
+      { "text": "{0} od wczoraj.", "answer": "Boli mnie gardło", "ru": "У меня со вчерашнего дня болит горло." }
+    ],
+    "distractors": [
+      { "text": "boli mi gardło", "kind": "case" },
+      { "text": "u mnie boli gardło", "kind": "prep" },
+      { "text": "boli mnie gardła", "kind": "case" }
+    ],
+    "pattern": "boli mnie coś",
+    "rules": ["boli_acc"],
+    "l1Trap": "«У меня болит» → boli mnie (Biernik), не «u mnie» и не «mi». Plecy — только мн. ч.: bolą mnie plecy."
+  },
+  {
+    "id": "doctor-003",
+    "topic": "doctor",
+    "pl": "chyba się przeziębiłem",
+    "ru": "кажется, я простудился",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["chyba się przeziębiłam", "chyba przeziębiłem się", "chyba przeziębiłam się"],
+    "variants": [
+      { "pl": "chyba coś mnie bierze", "ru": "кажется, я заболеваю", "accept": ["chyba mnie coś bierze"] }
+    ],
+    "examples": [
+      { "text": "Mam katar i boli mnie głowa, {0}.", "answer": "chyba się przeziębiłem", "accept": ["chyba się przeziębiłam", "chyba przeziębiłem się", "chyba przeziębiłam się"], "ru": "У меня насморк и болит голова — кажется, я простудился." },
+      { "text": "{0}, zostanę dziś w domu.", "answer": "Chyba coś mnie bierze", "accept": ["Chyba mnie coś bierze"], "ru": "Кажется, я заболеваю, останусь сегодня дома." }
+    ],
+    "distractors": [
+      { "text": "chyba przeziębiłem", "kind": "other" },
+      { "text": "chyba się prostudziłem", "kind": "word" },
+      { "text": "chyba się przeziębiam", "kind": "aspect" }
+    ],
+    "l1Trap": "«Простудиться» — przeziębić się: обязательно с się и в совершенном виде.",
+    "note": "Coś mnie bierze — разг. «что-то меня берёт», т. е. начинаю заболевать."
+  },
+  {
+    "id": "doctor-004",
+    "topic": "doctor",
+    "pl": "zapisać się do lekarza",
+    "ru": "записаться к врачу",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "zapisać się do dentysty", "ru": "записаться к стоматологу" }
+    ],
+    "examples": [
+      { "text": "Kaszel nie przechodzi, muszę {0}.", "answer": "zapisać się do lekarza", "ru": "Кашель не проходит, мне нужно записаться к врачу." },
+      { "text": "{0} na wtorek.", "answer": "Zapisałem się do dentysty", "accept": ["Zapisałam się do dentysty"], "ru": "Я записался к стоматологу на вторник." }
+    ],
+    "distractors": [
+      { "text": "zapisać się na lekarza", "kind": "prep" },
+      { "text": "zapisać się u lekarza", "kind": "prep" },
+      { "text": "zapisać się do lekarzowi", "kind": "case" }
+    ],
+    "pattern": "zapisać się do kogoś (na kiedy)",
+    "rules": ["prep_gen"],
+    "l1Trap": "Русское «к врачу» → do lekarza (do + Dopełniacz): к людям тоже «идут» через do.",
+    "note": "Iść do lekarza — пойти к врачу; być u lekarza — быть у врача."
+  },
+  {
+    "id": "doctor-005",
+    "topic": "doctor",
+    "pl": "zmierzyć temperaturę",
+    "ru": "измерить температуру",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "zmierzyć ciśnienie", "ru": "измерить давление" }
+    ],
+    "examples": [
+      { "text": "{0} i wyszło trzydzieści osiem stopni.", "answer": "Zmierzyłem temperaturę", "accept": ["Zmierzyłam temperaturę"], "ru": "Я измерил температуру — вышло тридцать восемь градусов." },
+      { "text": "Pielęgniarka musi panu {0}.", "answer": "zmierzyć ciśnienie", "ru": "Медсестре нужно измерить вам давление." }
+    ],
+    "distractors": [
+      { "text": "zmierzyć gorączkę", "kind": "word" },
+      { "text": "zmierzyć temperatury", "kind": "case" },
+      { "text": "zmierzyć temperaturą", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«У меня температура» — mam gorączkę (жар), а temperatura — то, что измеряют: zmierzyć temperaturę."
+  },
+  {
+    "id": "doctor-006",
+    "topic": "doctor",
+    "pl": "skierowanie do specjalisty",
+    "ru": "направление к специалисту",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "skierowanie na badania", "ru": "направление на обследование (анализы)" }
+    ],
+    "examples": [
+      { "text": "Lekarz rodzinny dał mi {0}.", "answer": "skierowanie do specjalisty", "ru": "Семейный врач дал мне направление к специалисту." },
+      { "text": "Bez {0} pana nie przyjmą.", "answer": "skierowania do specjalisty", "ru": "Без направления к специалисту вас не примут." },
+      { "text": "Dostałam {0} krwi.", "answer": "skierowanie na badania", "ru": "Я получила направление на анализы крови." }
+    ],
+    "distractors": [
+      { "text": "kierunek do specjalisty", "kind": "word" },
+      { "text": "skierowanie na specjalistę", "kind": "prep" },
+      { "text": "skierowanie do specjalista", "kind": "case" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "«Направление» к врачу — skierowanie; kierunek — направление движения.",
+    "note": "К врачу — do + Dopełniacz; на анализы — na + Biernik."
+  },
+  {
+    "id": "doctor-007",
+    "topic": "doctor",
+    "pl": "przepisać antybiotyk",
+    "ru": "выписать антибиотик",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "wypisać receptę", "ru": "выписать рецепт" }
+    ],
+    "examples": [
+      { "text": "Lekarz {0} na tydzień.", "answer": "przepisał mi antybiotyk", "ru": "Врач выписал мне антибиотик на неделю." },
+      { "text": "Czy może mi pan {0}?", "answer": "wypisać receptę", "ru": "Вы можете выписать мне рецепт?" }
+    ],
+    "distractors": [
+      { "text": "napisać antybiotyk", "kind": "word" },
+      { "text": "przepisywać antybiotyk", "kind": "aspect" },
+      { "text": "przepisać antybiotyku", "kind": "case" }
+    ],
+    "pattern": "przepisać komuś lek",
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Выписать лекарство» — przepisać (lek). Wypisać — рецепт (receptę) или из больницы (wypisać ze szpitala).",
+    "note": "Przepisać ещё значит «переписать»: przepisać tekst."
+  },
+  {
+    "id": "doctor-008",
+    "topic": "doctor",
+    "pl": "jestem na zwolnieniu",
+    "ru": "я на больничном",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["jestem na zwolnieniu lekarskim", "jestem na L4"],
+    "variants": [
+      { "pl": "dostać zwolnienie lekarskie", "ru": "получить больничный" }
+    ],
+    "examples": [
+      { "text": "Marek {0} do piątku.", "answer": "jest na zwolnieniu", "accept": ["jest na zwolnieniu lekarskim", "jest na L4"], "ru": "Марек на больничном до пятницы." },
+      { "text": "{0} na tydzień.", "answer": "Dostałem zwolnienie lekarskie", "accept": ["Dostałam zwolnienie lekarskie"], "ru": "Мне дали больничный на неделю." },
+      { "text": "Nie przyjdę, od jutra {0}.", "answer": "jestem na zwolnieniu", "accept": ["jestem na zwolnieniu lekarskim", "jestem na L4"], "ru": "Я не приду, с завтрашнего дня я на больничном." }
+    ],
+    "distractors": [
+      { "text": "jestem na szpitalnym", "kind": "word" },
+      { "text": "jestem w zwolnieniu", "kind": "prep" },
+      { "text": "jestem na zwolnienie", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "«Больничный» — zwolnienie lekarskie (в речи — L4: jestem na L4); szpital — только сама больница.",
+    "note": "L4 читается «el cztery» — по номеру старого бланка."
+  },
+  {
+    "id": "doctor-009",
+    "topic": "doctor",
+    "pl": "odebrać wyniki badań",
+    "ru": "забрать результаты анализов",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Jutro muszę {0}.", "answer": "odebrać wyniki badań", "ru": "Завтра мне нужно забрать результаты анализов." },
+      { "text": "{0} przez internet.", "answer": "Odebrałem wyniki badań", "accept": ["Odebrałam wyniki badań"], "ru": "Я получил результаты анализов через интернет." }
+    ],
+    "distractors": [
+      { "text": "odebrać wyniki analizów", "kind": "word" },
+      { "text": "odebrać rezultaty badań", "kind": "word" },
+      { "text": "odebrać wyników badań", "kind": "case" }
+    ],
+    "rules": ["possession_gen"],
+    "l1Trap": "«Анализы» у врача — badania (badanie krwi — анализ крови); «результаты» — wyniki."
+  },
+  {
+    "id": "doctor-010",
+    "topic": "doctor",
+    "pl": "przyjść na czczo",
+    "ru": "прийти натощак",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "brać na czczo", "ru": "принимать натощак" }
+    ],
+    "examples": [
+      { "text": "Na badanie krwi trzeba {0}.", "answer": "przyjść na czczo", "ru": "На анализ крови нужно прийти натощак." },
+      { "text": "Te tabletki trzeba {0}.", "answer": "brać na czczo", "ru": "Эти таблетки нужно принимать натощак." }
+    ],
+    "distractors": [
+      { "text": "przyjść na czczu", "kind": "case" },
+      { "text": "przyjść po czczo", "kind": "prep" },
+      { "text": "przyjść naczczo", "kind": "other" }
+    ],
+    "note": "Na czczo — «натощак», пишется раздельно; слово czczo встречается только в этом выражении."
+  },
+  {
+    "id": "doctor-011",
+    "topic": "doctor",
+    "pl": "jestem uczulony na orzechy",
+    "ru": "у меня аллергия на орехи",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["jestem uczulona na orzechy", "mam uczulenie na orzechy", "mam alergię na orzechy"],
+    "variants": [
+      { "pl": "mam alergię na koty", "ru": "у меня аллергия на кошек", "accept": ["mam uczulenie na koty", "jestem uczulony na koty", "jestem uczulona na koty"] }
+    ],
+    "examples": [
+      { "text": "Nie mogę tego jeść, {0}.", "answer": "jestem uczulony na orzechy", "accept": ["jestem uczulona na orzechy", "mam uczulenie na orzechy", "mam alergię na orzechy"], "ru": "Мне нельзя это есть — у меня аллергия на орехи." },
+      { "text": "{0}, więc nie mogę u was nocować.", "answer": "Mam alergię na koty", "accept": ["Mam uczulenie na koty", "Jestem uczulony na koty", "Jestem uczulona na koty"], "ru": "У меня аллергия на кошек, поэтому я не могу у вас ночевать." }
+    ],
+    "distractors": [
+      { "text": "jestem alergiczny na orzechy", "kind": "word" },
+      { "text": "jestem uczulony do orzechów", "kind": "prep" },
+      { "text": "jestem uczulony na orzechach", "kind": "case" }
+    ],
+    "pattern": "uczulony na coś / alergia na coś",
+    "rules": ["prep_acc"],
+    "l1Trap": "«Аллергия на…» — na + Biernik, как в русском; но «у меня аллергия» чаще говорят jestem uczulony (букв. «я сенсибилизирован»)."
+  },
+  {
+    "id": "doctor-012",
+    "topic": "doctor",
+    "pl": "już mi przeszło",
+    "ru": "уже прошло",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "od razu mi przeszło", "ru": "сразу прошло" }
+    ],
+    "examples": [
+      { "text": "Bolała mnie głowa, ale {0}.", "answer": "już mi przeszło", "ru": "Болела голова, но уже прошло." },
+      { "text": "Wziąłem tabletkę i {0}.", "answer": "od razu mi przeszło", "ru": "Я выпил таблетку, и сразу прошло." }
+    ],
+    "distractors": [
+      { "text": "już mnie przeszło", "kind": "case" },
+      { "text": "już u mnie przeszło", "kind": "prep" },
+      { "text": "już mi przechodziło", "kind": "aspect" }
+    ],
+    "rules": ["affected_dat"],
+    "l1Trap": "«У меня прошло» → przeszło mi (Celownik), без «u mnie».",
+    "note": "Так же про обиду или злость: Już mi przeszło. — Я уже не сержусь."
+  }
+]

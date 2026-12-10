@@ -1,0 +1,269 @@
+[
+  {
+    "id": "deadlines-001",
+    "topic": "deadlines",
+    "pl": "skończyć do piątku",
+    "ru": "закончить к пятнице",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "oddać do końca miesiąca", "ru": "сдать до конца месяца" }
+    ],
+    "examples": [
+      { "text": "Raport musimy {0}.", "answer": "skończyć do piątku", "ru": "Отчёт нам нужно закончить к пятнице." },
+      { "text": "Pracę dyplomową trzeba {0}.", "answer": "oddać do końca miesiąca", "ru": "Дипломную работу нужно сдать до конца месяца." }
+    ],
+    "distractors": [
+      { "text": "skończyć k piątku", "kind": "prep" },
+      { "text": "skończyć na piątek", "kind": "prep" },
+      { "text": "skończyć do piątek", "kind": "case" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "«К пятнице» (срок) — do piątku (do + Dopełniacz); польского «k» в этом значении нет.",
+    "note": "Na piątek — «на пятницу» (задание на пятницу)."
+  },
+  {
+    "id": "deadlines-002",
+    "topic": "deadlines",
+    "pl": "zaczynam od poniedziałku",
+    "ru": "начинаю с понедельника",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "zaczynam od jutra", "ru": "начинаю с завтрашнего дня" }
+    ],
+    "examples": [
+      { "text": "Dietę {0}.", "answer": "zaczynam od poniedziałku", "ru": "Диету начинаю с понедельника." },
+      { "text": "Nową pracę {0}.", "answer": "zaczynam od jutra", "ru": "Новую работу начинаю с завтрашнего дня." }
+    ],
+    "distractors": [
+      { "text": "zaczynam z poniedziałku", "kind": "prep" },
+      { "text": "zaczynam od poniedziałek", "kind": "case" },
+      { "text": "zaczynam od poniedziałka", "kind": "case" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "«С понедельника» (начиная с) — od poniedziałku (od + Dopełniacz), не «z». Poniedziałek → poniedziałku (не -ka).",
+    "note": "Od rana do wieczora — с утра до вечера."
+  },
+  {
+    "id": "deadlines-003",
+    "topic": "deadlines",
+    "pl": "zadzwonię w przyszłym tygodniu",
+    "ru": "позвоню на следующей неделе",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "wyjeżdżam w tym tygodniu", "ru": "я уезжаю на этой неделе" }
+    ],
+    "examples": [
+      { "text": "Teraz nie mam czasu, {0}.", "answer": "zadzwonię w przyszłym tygodniu", "ru": "Сейчас нет времени, позвоню на следующей неделе." },
+      { "text": "Nie mogę się spotkać, {0}.", "answer": "wyjeżdżam w tym tygodniu", "ru": "Не могу встретиться, я уезжаю на этой неделе." }
+    ],
+    "distractors": [
+      { "text": "zadzwonię na przyszłym tygodniu", "kind": "prep" },
+      { "text": "zadzwonię w przyszły tydzień", "kind": "case" },
+      { "text": "zadzwonię w następującym tygodniu", "kind": "word" }
+    ],
+    "rules": ["time_w_loc"],
+    "l1Trap": "«На этой / следующей неделе» — w tym / w przyszłym tygodniu (w + Miejscownik), не «na».",
+    "note": "Можно и w następnym tygodniu; następujący — «следующий (далее)» в перечислениях."
+  },
+  {
+    "id": "deadlines-004",
+    "topic": "deadlines",
+    "pl": "pod koniec roku",
+    "ru": "в конце года (ближе к концу)",
+    "type": "polyword",
+    "level": "B1",
+    "variants": [
+      { "pl": "pod koniec miesiąca", "ru": "в конце месяца" }
+    ],
+    "examples": [
+      { "text": "{0} zawsze mam najwięcej pracy.", "answer": "Pod koniec roku", "ru": "В конце года у меня всегда больше всего работы." },
+      { "text": "Pensję dostajemy {0}.", "answer": "pod koniec miesiąca", "ru": "Зарплату мы получаем в конце месяца." }
+    ],
+    "distractors": [
+      { "text": "w koniec roku", "kind": "prep" },
+      { "text": "pod końcem roku", "kind": "case" },
+      { "text": "pod koniec roka", "kind": "case" }
+    ],
+    "rules": ["prep_acc"],
+    "l1Trap": "«В конце, к концу (года)» — pod koniec roku (pod + Biernik); na końcu — «в конце» в пространстве: na końcu ulicy.",
+    "note": "Na początku roku — в начале года."
+  },
+  {
+    "id": "deadlines-005",
+    "topic": "deadlines",
+    "pl": "przekroczyć termin",
+    "ru": "нарушить срок, просрочить",
+    "type": "collocation",
+    "level": "B2",
+    "examples": [
+      { "text": "Jeśli {0}, zapłacisz karę.", "answer": "przekroczysz termin", "ru": "Если нарушишь срок, заплатишь штраф." },
+      { "text": "{0} o dwa dni.", "answer": "Przekroczyliśmy termin", "ru": "Мы просрочили на два дня." }
+    ],
+    "distractors": [
+      { "text": "prosroczyć termin", "kind": "word" },
+      { "text": "przekroczyć terminu", "kind": "case" },
+      { "text": "przekraczać termin", "kind": "aspect" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Просрочить, нарушить срок» — przekroczyć termin (букв. «переступить»); «уложиться в срок» — dotrzymać terminu.",
+    "note": "Przekroczyć — ещё «превысить»: przekroczyć prędkość."
+  },
+  {
+    "id": "deadlines-006",
+    "topic": "deadlines",
+    "pl": "zostało nam mało czasu",
+    "ru": "у нас осталось мало времени",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "zostały mi dwa dni", "ru": "у меня осталось два дня" }
+    ],
+    "examples": [
+      { "text": "Pospieszmy się, {0}.", "answer": "zostało nam mało czasu", "ru": "Давайте поторопимся, у нас осталось мало времени." },
+      { "text": "Do egzaminu {0}.", "answer": "zostały mi dwa dni", "ru": "До экзамена у меня осталось два дня." }
+    ],
+    "distractors": [
+      { "text": "u nas zostało mało czasu", "kind": "prep" },
+      { "text": "zostało nam mało czas", "kind": "case" },
+      { "text": "zostało nas mało czasu", "kind": "case" }
+    ],
+    "rules": ["affected_dat", "quantity_gen", "numeral_2_4_nom"],
+    "l1Trap": "«У нас осталось» — zostało nam (Celownik), без «u nas»; mało + Dopełniacz. С 2–4 — мн. ч.: zostały dwa dni.",
+    "note": "С 5+ — снова ср. род: zostało pięć dni."
+  },
+  {
+    "id": "deadlines-007",
+    "topic": "deadlines",
+    "pl": "w ciągu tygodnia",
+    "ru": "в течение недели",
+    "type": "polyword",
+    "level": "B1",
+    "variants": [
+      { "pl": "w ciągu dwóch dni", "ru": "в течение двух дней" }
+    ],
+    "examples": [
+      { "text": "Odpowiemy panu {0}.", "answer": "w ciągu tygodnia", "ru": "Мы ответим вам в течение недели." },
+      { "text": "Paczka dotrze {0}.", "answer": "w ciągu dwóch dni", "ru": "Посылка придёт в течение двух дней." }
+    ],
+    "distractors": [
+      { "text": "w tieczenie tygodnia", "kind": "word" },
+      { "text": "przez ciąg tygodnia", "kind": "prep" },
+      { "text": "w ciągu tydzień", "kind": "case" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "«В течение» — w ciągu + Dopełniacz.",
+    "note": "Przez tydzień — «целую неделю» (длительность): Przez tydzień padało."
+  },
+  {
+    "id": "deadlines-008",
+    "topic": "deadlines",
+    "pl": "którego dzisiaj jest",
+    "ru": "какое сегодня число?",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["którego jest dzisiaj", "którego dziś jest", "którego jest dziś", "którego dzisiaj mamy", "którego dziś mamy"],
+    "examples": [
+      { "text": "{0}? — Piętnastego.", "answer": "Którego dzisiaj jest", "accept": ["Którego jest dzisiaj", "Którego dziś jest", "Którego jest dziś", "Którego dzisiaj mamy", "Którego dziś mamy"], "ru": "Какое сегодня число? — Пятнадцатое." },
+      { "text": "Nie pamiętam, {0}.", "answer": "którego dzisiaj jest", "accept": ["którego jest dzisiaj", "którego dziś jest", "którego jest dziś", "którego dzisiaj mamy", "którego dziś mamy"], "ru": "Не помню, какое сегодня число." }
+    ],
+    "distractors": [
+      { "text": "jaka dzisiaj jest liczba", "kind": "word" },
+      { "text": "który dzisiaj jest", "kind": "case" },
+      { "text": "których dzisiaj jest", "kind": "other" }
+    ],
+    "rules": ["date_gen"],
+    "l1Trap": "«Какое число?» — którego? (Dopełniacz, как и ответ: piętnastego); liczba — число в математике.",
+    "note": "Jaki dziś dzień? — какой сегодня день недели?"
+  },
+  {
+    "id": "deadlines-009",
+    "topic": "deadlines",
+    "pl": "raz na miesiąc",
+    "ru": "раз в месяц",
+    "type": "polyword",
+    "level": "B1",
+    "accept": ["raz w miesiącu"],
+    "variants": [
+      { "pl": "dwa razy w tygodniu", "ru": "два раза в неделю", "accept": ["dwa razy na tydzień"] }
+    ],
+    "examples": [
+      { "text": "Odwiedzam rodziców {0}.", "answer": "raz na miesiąc", "accept": ["raz w miesiącu"], "ru": "Я навещаю родителей раз в месяц." },
+      { "text": "Na basen chodzę {0}.", "answer": "dwa razy w tygodniu", "accept": ["dwa razy na tydzień"], "ru": "В бассейн я хожу два раза в неделю." }
+    ],
+    "distractors": [
+      { "text": "raz w miesiąc", "kind": "case" },
+      { "text": "raz za miesiąc", "kind": "prep" },
+      { "text": "raz na miesiącu", "kind": "case" }
+    ],
+    "l1Trap": "«Раз в месяц» — raz na miesiąc (na + Biernik) или raz w miesiącu (w + Miejscownik), но не «w miesiąc».",
+    "note": "Co miesiąc — каждый месяц."
+  },
+  {
+    "id": "deadlines-010",
+    "topic": "deadlines",
+    "pl": "znamy się od dawna",
+    "ru": "мы давно знакомы",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "mieszkam tu od roku", "ru": "я живу здесь уже год" }
+    ],
+    "examples": [
+      { "text": "{0}, jeszcze ze szkoły.", "answer": "Znamy się od dawna", "ru": "Мы давно знакомы, ещё со школы." },
+      { "text": "{0} i nadal nie znam sąsiadów.", "answer": "Mieszkam tu od roku", "ru": "Я живу здесь уже год и до сих пор не знаю соседей." }
+    ],
+    "distractors": [
+      { "text": "znamy się od dawno", "kind": "other" },
+      { "text": "znamy siebie od dawna", "kind": "other" },
+      { "text": "znaliśmy się od dawna", "kind": "other" }
+    ],
+    "l1Trap": "Действие длится до сих пор — настоящее время + od: znamy się od dawna, mieszkam tu od roku (od + Dopełniacz).",
+    "note": "Dawno — «давно» в прошлом: Dawno cię nie widziałem."
+  },
+  {
+    "id": "deadlines-011",
+    "topic": "deadlines",
+    "pl": "kupić z wyprzedzeniem",
+    "ru": "купить заранее",
+    "type": "collocation",
+    "level": "B2",
+    "variants": [
+      { "pl": "zarezerwować z wyprzedzeniem", "ru": "забронировать заранее" }
+    ],
+    "examples": [
+      { "text": "Bilety lotnicze lepiej {0}.", "answer": "kupić z wyprzedzeniem", "ru": "Авиабилеты лучше покупать заранее." },
+      { "text": "W sezonie stolik trzeba {0}.", "answer": "zarezerwować z wyprzedzeniem", "ru": "В сезон столик нужно бронировать заранее." }
+    ],
+    "distractors": [
+      { "text": "kupić zaranie", "kind": "word" },
+      { "text": "kupić z wyprzedzenia", "kind": "case" },
+      { "text": "kupić na wyprzedzenie", "kind": "prep" }
+    ],
+    "rules": ["prep_z_instr"],
+    "l1Trap": "«Заранее» (с запасом времени) — z wyprzedzeniem (z + Narzędnik); проще — wcześniej.",
+    "note": "Z tygodniowym wyprzedzeniem — за неделю."
+  },
+  {
+    "id": "deadlines-012",
+    "topic": "deadlines",
+    "pl": "to jest na wczoraj",
+    "ru": "это нужно было ещё вчера",
+    "type": "phrase",
+    "level": "B2",
+    "accept": ["to na wczoraj"],
+    "examples": [
+      { "text": "Szef mówi, że {0}.", "answer": "to jest na wczoraj", "accept": ["to na wczoraj"], "ru": "Шеф говорит, что это нужно было ещё вчера." },
+      { "text": "Pospiesz się z tym raportem, {0}!", "answer": "to jest na wczoraj", "accept": ["to na wczoraj"], "ru": "Поторопись с отчётом, он нужен был ещё вчера!" }
+    ],
+    "distractors": [
+      { "text": "to jest do wczoraj", "kind": "prep" },
+      { "text": "to jest za wczoraj", "kind": "prep" },
+      { "text": "to jest na wczorajsze", "kind": "other" }
+    ],
+    "l1Trap": "Ирония про срочность: na wczoraj — «к вчерашнему дню», т. е. горит.",
+    "note": "Разговорное, чаще на работе."
+  }
+]

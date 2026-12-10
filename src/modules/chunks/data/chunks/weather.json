@@ -1,0 +1,265 @@
+[
+  {
+    "id": "weather-001",
+    "topic": "weather",
+    "pl": "leje jak z cebra",
+    "ru": "льёт как из ведра",
+    "type": "phrase",
+    "level": "B2",
+    "examples": [
+      { "text": "Weź parasol, {0}.", "answer": "leje jak z cebra", "ru": "Возьми зонт, льёт как из ведра." },
+      { "text": "Cały dzień {0}.", "answer": "lało jak z cebra", "ru": "Весь день лило как из ведра." }
+    ],
+    "distractors": [
+      { "text": "leje jak z cebru", "kind": "case" },
+      { "text": "leje jak do cebra", "kind": "prep" },
+      { "text": "leje się jak z cebra", "kind": "other" }
+    ],
+    "l1Trap": "«Как из ведра» — jak z cebra (ceber — старинная деревянная кадка); безличное leje, без się.",
+    "note": "Просто: Pada deszcz. / Leje. — Идёт дождь. / Льёт."
+  },
+  {
+    "id": "weather-002",
+    "topic": "weather",
+    "pl": "zanosi się na deszcz",
+    "ru": "собирается дождь",
+    "type": "phrase",
+    "level": "B2",
+    "accept": ["zbiera się na deszcz"],
+    "variants": [
+      { "pl": "zanosi się na burzę", "ru": "собирается гроза", "accept": ["zbiera się na burzę"] }
+    ],
+    "examples": [
+      { "text": "Weź kurtkę, {0}.", "answer": "zanosi się na deszcz", "accept": ["zbiera się na deszcz"], "ru": "Возьми куртку, собирается дождь." },
+      { "text": "Jest parno, {0}.", "answer": "zanosi się na burzę", "accept": ["zbiera się na burzę"], "ru": "Душно, собирается гроза." }
+    ],
+    "distractors": [
+      { "text": "zanosi się do deszczu", "kind": "prep" },
+      { "text": "zanosi się na deszczu", "kind": "case" },
+      { "text": "zanosi na deszcz", "kind": "other" }
+    ],
+    "rules": ["verb_na_acc"],
+    "l1Trap": "«Собирается дождь» — безличное zanosi się (zbiera się) na deszcz: na + Biernik, с się.",
+    "note": "И не о погоде: Zanosi się na kłótnię. — Назревает ссора."
+  },
+  {
+    "id": "weather-003",
+    "topic": "weather",
+    "pl": "przemoknąć do suchej nitki",
+    "ru": "промокнуть до нитки",
+    "type": "collocation",
+    "level": "B2",
+    "examples": [
+      { "text": "Nie miałem parasola i {0}.", "answer": "przemokłem do suchej nitki", "accept": ["przemokłam do suchej nitki"], "ru": "У меня не было зонта, и я промок до нитки." },
+      { "text": "Dzieci wróciły {0}.", "answer": "przemoknięte do suchej nitki", "ru": "Дети вернулись промокшие до нитки." }
+    ],
+    "distractors": [
+      { "text": "promoknąć do suchej nitki", "kind": "word" },
+      { "text": "przemoknąć do suchą nitkę", "kind": "case" },
+      { "text": "przemoknąć na suchą nitkę", "kind": "prep" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "«До нитки» — do suchej nitki (букв. «до сухой нитки»): do + Dopełniacz.",
+    "note": "Przemoknięty — промокший."
+  },
+  {
+    "id": "weather-004",
+    "topic": "weather",
+    "pl": "chwycił mróz",
+    "ru": "ударил мороз",
+    "type": "phrase",
+    "level": "B2",
+    "examples": [
+      { "text": "W nocy {0} i drogi są śliskie.", "answer": "chwycił mróz", "ru": "Ночью ударил мороз, и дороги скользкие." },
+      { "text": "Jak {0}, pojedziemy na łyżwy.", "answer": "chwyci mróz", "ru": "Когда ударит мороз, поедем кататься на коньках." }
+    ],
+    "distractors": [
+      { "text": "uderzył mróz", "kind": "word" },
+      { "text": "chwycił mrozu", "kind": "case" },
+      { "text": "chwytał mróz", "kind": "aspect" }
+    ],
+    "l1Trap": "«Ударил мороз» — chwycił mróz (букв. «схватил»); uderzyć — ударить рукой.",
+    "note": "Na dworze jest mróz — на улице мороз."
+  },
+  {
+    "id": "weather-005",
+    "topic": "weather",
+    "pl": "dziesięć stopni mrozu",
+    "ru": "десять градусов мороза",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["minus dziesięć stopni"],
+    "variants": [
+      { "pl": "trzydzieści stopni w cieniu", "ru": "тридцать градусов в тени" }
+    ],
+    "examples": [
+      { "text": "Dziś rano było {0}.", "answer": "dziesięć stopni mrozu", "accept": ["minus dziesięć stopni"], "ru": "Сегодня утром было десять градусов мороза." },
+      { "text": "W lipcu było {0}.", "answer": "trzydzieści stopni w cieniu", "ru": "В июле было тридцать градусов в тени." }
+    ],
+    "distractors": [
+      { "text": "dziesięć stopniów mrozu", "kind": "case" },
+      { "text": "dziesięć stopnie mrozu", "kind": "case" },
+      { "text": "dziesięć gradusów mrozu", "kind": "word" }
+    ],
+    "rules": ["numeral_gen"],
+    "l1Trap": "«Градусов» — stopni (Dopełniacz мн. ч. от stopień); после 5+ — Dopełniacz, после 2–4 — dwa stopnie.",
+    "note": "Jest pięć stopni na plusie / na minusie — плюс / минус пять."
+  },
+  {
+    "id": "weather-006",
+    "topic": "weather",
+    "pl": "według prognozy ma padać",
+    "ru": "по прогнозу будет дождь",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "według prognozy będzie ciepło", "ru": "по прогнозу будет тепло", "accept": ["według prognozy ma być ciepło"] }
+    ],
+    "examples": [
+      { "text": "Weź parasol, {0}.", "answer": "według prognozy ma padać", "ru": "Возьми зонт, по прогнозу будет дождь." },
+      { "text": "{0} przez cały weekend.", "answer": "Według prognozy będzie ciepło", "accept": ["Według prognozy ma być ciepło"], "ru": "По прогнозу все выходные будет тепло." }
+    ],
+    "distractors": [
+      { "text": "po prognozie ma padać", "kind": "prep" },
+      { "text": "według prognozie ma padać", "kind": "case" },
+      { "text": "według prognozy ma padać się", "kind": "other" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "«По прогнозу» — według prognozy (według + Dopełniacz), не «po prognozie». Ma padać — «обещают дождь».",
+    "note": "Ma + инфинитив — «должно, обещают»: Jutro ma być słońce."
+  },
+  {
+    "id": "weather-007",
+    "topic": "weather",
+    "pl": "zrobiło się zimno",
+    "ru": "стало холодно",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["zrobiło się chłodno"],
+    "variants": [
+      { "pl": "zrobiło się ciemno", "ru": "стемнело" }
+    ],
+    "examples": [
+      { "text": "Wieczorem {0}, weź sweter.", "answer": "zrobiło się zimno", "accept": ["zrobiło się chłodno"], "ru": "Вечером похолодало, возьми свитер." },
+      { "text": "Zimą o czwartej już {0}.", "answer": "robi się ciemno", "ru": "Зимой в четыре уже темнеет." }
+    ],
+    "distractors": [
+      { "text": "stało się zimno", "kind": "word" },
+      { "text": "zrobiło się zimne", "kind": "other" },
+      { "text": "zrobił się zimno", "kind": "other" }
+    ],
+    "l1Trap": "«Стало холодно (темно)» — zrobiło się zimno (ciemno), букв. «сделалось»; stać się — «случиться».",
+    "note": "Ochłodziło się — похолодало."
+  },
+  {
+    "id": "weather-008",
+    "topic": "weather",
+    "pl": "wieje od okna",
+    "ru": "из окна дует",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "strasznie wieje", "ru": "ужасный ветер (сильно дует)" }
+    ],
+    "examples": [
+      { "text": "Usiądź tutaj, tam {0}.", "answer": "wieje od okna", "ru": "Садись сюда, там из окна дует." },
+      { "text": "Zapnij kurtkę, {0}.", "answer": "strasznie wieje", "ru": "Застегни куртку, ужасный ветер." }
+    ],
+    "distractors": [
+      { "text": "duje od okna", "kind": "word" },
+      { "text": "wieje z okno", "kind": "case" },
+      { "text": "wieje od okno", "kind": "case" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "«Дует» — wieje (wiać); «из окна» о сквозняке — od okna (od + Dopełniacz).",
+    "note": "Przeciąg — сквозняк."
+  },
+  {
+    "id": "weather-009",
+    "topic": "weather",
+    "pl": "pogoda jest pod psem",
+    "ru": "погода — хуже некуда",
+    "type": "phrase",
+    "level": "B2",
+    "accept": ["jest psia pogoda"],
+    "examples": [
+      { "text": "Nie wychodzę z domu, {0}.", "answer": "pogoda jest pod psem", "ru": "Не выхожу из дома, погода хуже некуда." },
+      { "text": "Cały tydzień {0}.", "answer": "pogoda była pod psem", "ru": "Всю неделю погода была отвратительная." }
+    ],
+    "distractors": [
+      { "text": "pogoda jest sobacza", "kind": "word" },
+      { "text": "pogoda jest pod psa", "kind": "case" },
+      { "text": "pogoda jest nad psem", "kind": "prep" }
+    ],
+    "rules": ["prep_place_instr"],
+    "l1Trap": "«Собачья погода» — pogoda pod psem (букв. «под собакой»), разг. и psia pogoda.",
+    "note": "Pod psem — разг. «из рук вон плохо» и не только о погоде: Humor mam pod psem."
+  },
+  {
+    "id": "weather-010",
+    "topic": "weather",
+    "pl": "spadł śnieg",
+    "ru": "выпал снег",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "spadło dużo śniegu", "ru": "выпало много снега" }
+    ],
+    "examples": [
+      { "text": "W nocy {0} i wszystko jest białe.", "answer": "spadł śnieg", "ru": "Ночью выпал снег, и всё белое." },
+      { "text": "W górach {0}.", "answer": "spadło dużo śniegu", "ru": "В горах выпало много снега." }
+    ],
+    "distractors": [
+      { "text": "wypadł śnieg", "kind": "word" },
+      { "text": "spadło śnieg", "kind": "other" },
+      { "text": "spadał śnieg", "kind": "aspect" }
+    ],
+    "rules": ["quantity_gen"],
+    "l1Trap": "«Выпал снег» — spadł śnieg; wypaść — «выпасть» из рук. С dużo глагол в ср. роде: spadło dużo śniegu (Dopełniacz).",
+    "note": "Pada śnieg — идёт снег."
+  },
+  {
+    "id": "weather-011",
+    "topic": "weather",
+    "pl": "jest parno",
+    "ru": "душно, парит (о погоде)",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "w pokoju jest duszno", "ru": "в комнате душно" }
+    ],
+    "examples": [
+      { "text": "{0}, chyba będzie burza.", "answer": "Jest parno", "ru": "Парит, наверное, будет гроза." },
+      { "text": "Otwórz okno, {0}.", "answer": "w pokoju jest duszno", "ru": "Открой окно, в комнате душно." }
+    ],
+    "distractors": [
+      { "text": "jest parne", "kind": "other" },
+      { "text": "jest parnie", "kind": "other" },
+      { "text": "jest parnym", "kind": "case" }
+    ],
+    "l1Trap": "На улице (жарко и влажно) — parno; в помещении — duszno. Наречия на -o: parno, duszno, zimno.",
+    "note": "Upał — жара: Ale upał!"
+  },
+  {
+    "id": "weather-012",
+    "topic": "weather",
+    "pl": "przejaśnia się",
+    "ru": "проясняется",
+    "type": "phrase",
+    "level": "B1",
+    "variants": [
+      { "pl": "ma się przejaśnić", "ru": "обещают прояснения", "accept": ["ma się rozpogodzić"] }
+    ],
+    "examples": [
+      { "text": "Chyba {0}, możemy iść na spacer.", "answer": "się przejaśnia", "accept": ["przejaśnia się"], "ru": "Кажется, проясняется, можем идти гулять." },
+      { "text": "Po południu {0}.", "answer": "ma się przejaśnić", "accept": ["ma się rozpogodzić"], "ru": "После обеда обещают прояснения." }
+    ],
+    "distractors": [
+      { "text": "projaśnia się", "kind": "word" },
+      { "text": "przejaśnia", "kind": "other" },
+      { "text": "przejaśniają się", "kind": "other" }
+    ],
+    "l1Trap": "Безличное, с się: przejaśnia się (rozpogadza się) — небо проясняется.",
+    "note": "Rozpogodzić się — распогодиться."
+  }
+]

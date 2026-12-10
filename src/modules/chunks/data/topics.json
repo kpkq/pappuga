@@ -18,5 +18,21 @@
   { "id": "compare", "title": "Сравнение: основы", "order": 19, "group": "comparison" },
   { "id": "contrast", "title": "Сравнение: обороты", "order": 20, "group": "comparison" },
   { "id": "taxi", "title": "Транспорт: такси и машина", "order": 21, "group": "transport" },
-  { "id": "transit", "title": "Транспорт: автобус и поезд", "order": 22, "group": "transport" }
+  { "id": "transit", "title": "Транспорт: автобус и поезд", "order": 22, "group": "transport" },
+  { "id": "doctor", "title": "Здоровье: у врача", "order": 23, "group": "health" },
+  { "id": "pharmacy", "title": "Здоровье: аптека и лечение", "order": 24, "group": "health" },
+  { "id": "renting", "title": "Дом: аренда и соседи", "order": 25, "group": "home" },
+  { "id": "repairs", "title": "Дом: поломки и ремонт", "order": 26, "group": "home" },
+  { "id": "dining", "title": "Еда: кафе и ресторан", "order": 27, "group": "food" },
+  { "id": "kitchen", "title": "Еда: на кухне", "order": 28, "group": "food" },
+  { "id": "store", "title": "Покупки: в магазине", "order": 29, "group": "shopping" },
+  { "id": "returns", "title": "Покупки: онлайн и возврат", "order": 30, "group": "shopping" },
+  { "id": "requests", "title": "Вежливость: просьбы и предложения", "order": 31, "group": "courtesy" },
+  { "id": "apologies", "title": "Вежливость: извинения и благодарность", "order": 32, "group": "courtesy" },
+  { "id": "meeting", "title": "Планы и встречи: договориться", "order": 33, "group": "plans" },
+  { "id": "changes", "title": "Планы и встречи: перенести и отменить", "order": 34, "group": "plans" },
+  { "id": "travel", "title": "Отдых: поездки и отель", "order": 35, "group": "leisure" },
+  { "id": "hobby", "title": "Отдых: выходные и хобби", "order": 36, "group": "leisure" },
+  { "id": "weather", "title": "Погода и время: погода", "order": 37, "group": "skytime" },
+  { "id": "deadlines", "title": "Погода и время: сроки и даты", "order": 38, "group": "skytime" }
 ]

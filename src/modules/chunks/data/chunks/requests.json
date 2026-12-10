@@ -1,0 +1,276 @@
+[
+  {
+    "id": "requests-001",
+    "topic": "requests",
+    "pl": "mógłbyś mi pomóc",
+    "ru": "не мог бы ты мне помочь?",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["czy mógłbyś mi pomóc", "mogłabyś mi pomóc", "czy mogłabyś mi pomóc"],
+    "variants": [
+      { "pl": "mógłby mi pan pomóc", "ru": "не могли бы вы мне помочь?", "accept": ["czy mógłby mi pan pomóc", "mogłaby mi pani pomóc", "czy mogłaby mi pani pomóc"] }
+    ],
+    "examples": [
+      { "text": "{0} z tą walizką?", "answer": "Mógłbyś mi pomóc", "accept": ["Czy mógłbyś mi pomóc", "Mogłabyś mi pomóc", "Czy mogłabyś mi pomóc"], "ru": "Не мог бы ты помочь мне с этим чемоданом?" },
+      { "text": "Przepraszam, {0}? Nie wiem, jak kupić bilet.", "answer": "mógłby mi pan pomóc", "accept": ["czy mógłby mi pan pomóc", "mogłaby mi pani pomóc", "czy mogłaby mi pani pomóc"], "ru": "Извините, не могли бы вы мне помочь? Не знаю, как купить билет." }
+    ],
+    "distractors": [
+      { "text": "mógłbyś mnie pomóc", "kind": "case" },
+      { "text": "możesz by mi pomóc", "kind": "other" },
+      { "text": "mógłbyś mi pomagać", "kind": "aspect" }
+    ],
+    "pattern": "pomóc komuś w czymś",
+    "rules": ["verb_dat"],
+    "l1Trap": "«Помочь мне» — pomóc mi (Celownik), не mnie. Вежливое «не мог бы» — mógłbyś (частица by приклеивается к глаголу).",
+    "note": "Женщине: mogłabyś; на «вы»: mógłby pan / mogłaby pani."
+  },
+  {
+    "id": "requests-002",
+    "topic": "requests",
+    "pl": "mam do ciebie prośbę",
+    "ru": "у меня к тебе просьба",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["mam prośbę do ciebie"],
+    "variants": [
+      { "pl": "mam do pana prośbę", "ru": "у меня к вам просьба", "accept": ["mam do pani prośbę", "mam prośbę do pana", "mam prośbę do pani"] }
+    ],
+    "examples": [
+      { "text": "Słuchaj, {0}: podlejesz mi kwiaty?", "answer": "mam do ciebie prośbę", "accept": ["mam prośbę do ciebie"], "ru": "Слушай, у меня к тебе просьба: польёшь мне цветы?" },
+      { "text": "Panie Tomku, {0}.", "answer": "mam do pana prośbę", "accept": ["mam prośbę do pana"], "ru": "Томек, у меня к вам просьба." }
+    ],
+    "distractors": [
+      { "text": "u mnie do ciebie prośba", "kind": "prep" },
+      { "text": "mam ku tobie prośbę", "kind": "prep" },
+      { "text": "mam do ciebie prośba", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc", "prep_gen"],
+    "l1Trap": "«У меня к тебе просьба» → «имею к тебе просьбу»: mam do ciebie prośbę (Biernik; «к» = do + Dopełniacz).",
+    "note": "Panie Tomku — Wołacz: так обращаются на «вы» по имени."
+  },
+  {
+    "id": "requests-003",
+    "topic": "requests",
+    "pl": "byłbyś tak miły",
+    "ru": "будь так добр",
+    "type": "frame",
+    "level": "B2",
+    "accept": ["czy byłbyś tak miły", "byłabyś tak miła", "czy byłabyś tak miła"],
+    "variants": [
+      { "pl": "byłby pan tak miły", "ru": "будьте так добры", "accept": ["czy byłby pan tak miły", "byłaby pani tak miła", "czy byłaby pani tak miła", "byłby pan tak uprzejmy"] }
+    ],
+    "examples": [
+      { "text": "{0} i podał mi sól?", "answer": "Byłbyś tak miły", "accept": ["Czy byłbyś tak miły"], "ru": "Будь так добр, передай мне соль." },
+      { "text": "{0} i zamknął okno?", "answer": "Byłby pan tak miły", "accept": ["Czy byłby pan tak miły", "Byłby pan tak uprzejmy"], "ru": "Будьте так добры, закройте окно." }
+    ],
+    "distractors": [
+      { "text": "byłbyś taki miły", "kind": "word" },
+      { "text": "byłbyś tak miłym", "kind": "case" },
+      { "text": "byłeś tak miły", "kind": "other" }
+    ],
+    "l1Trap": "Тут tak (а не taki): byłbyś tak miły. Продолжение — тоже прошедшая форма: …i podał mi sól? (не «podać»).",
+    "note": "Uprzejmy — вежливый, ещё формальнее: Czy byłby pan tak uprzejmy…"
+  },
+  {
+    "id": "requests-004",
+    "topic": "requests",
+    "pl": "nie masz nic przeciwko",
+    "ru": "ты не против?",
+    "type": "frame",
+    "level": "B2",
+    "accept": ["nie masz nic przeciw"],
+    "examples": [
+      { "text": "{0}, jeśli otworzę okno?", "answer": "Nie masz nic przeciwko", "accept": ["Nie masz nic przeciw"], "ru": "Ты не против, если я открою окно?" },
+      { "text": "Jeśli {0}, przyjdę z dziewczyną.", "answer": "nie masz nic przeciwko", "accept": ["nie masz nic przeciw"], "ru": "Если ты не против, я приду с девушкой." }
+    ],
+    "distractors": [
+      { "text": "nie jesteś przeciw", "kind": "word" },
+      { "text": "nie masz nic naprzeciwko", "kind": "word" },
+      { "text": "nie masz coś przeciwko", "kind": "case" }
+    ],
+    "pattern": "mieć coś przeciwko czemuś",
+    "rules": ["neg_genitive"],
+    "l1Trap": "«Ты не против?» → «не имеешь ничего против?»: nie masz nic przeciwko? После nie — nic, не coś. Naprzeciwko — «напротив».",
+    "note": "На «вы»: Nie ma pan nic przeciwko?"
+  },
+  {
+    "id": "requests-005",
+    "topic": "requests",
+    "pl": "co powiesz na spacer",
+    "ru": "как насчёт прогулки?",
+    "type": "frame",
+    "level": "B1",
+    "variants": [
+      { "pl": "co powiesz na kino", "ru": "как насчёт кино?" }
+    ],
+    "examples": [
+      { "text": "{0}? Jest taka ładna pogoda.", "answer": "Co powiesz na spacer", "ru": "Как насчёт прогулки? Такая хорошая погода." },
+      { "text": "{0} w sobotę?", "answer": "Co powiesz na kino", "ru": "Как насчёт кино в субботу?" }
+    ],
+    "distractors": [
+      { "text": "co powiesz o spacerze", "kind": "prep" },
+      { "text": "co powiesz na spacerze", "kind": "case" },
+      { "text": "co mówisz na spacer", "kind": "aspect" }
+    ],
+    "pattern": "co powiesz na coś",
+    "rules": ["prep_acc"],
+    "l1Trap": "«Как насчёт…?» → «что скажешь на…?»: co powiesz na + Biernik.",
+    "note": "На «вы»: Co pan powie na…? Можно и: A może spacer?"
+  },
+  {
+    "id": "requests-006",
+    "topic": "requests",
+    "pl": "wpadnij do nas",
+    "ru": "заходи к нам",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["wpadnij do nas kiedyś"],
+    "variants": [
+      { "pl": "wpadnę do ciebie", "ru": "я к тебе заскочу" }
+    ],
+    "examples": [
+      { "text": "{0} w weekend, zrobię obiad.", "answer": "Wpadnij do nas", "ru": "Заходи к нам на выходных, я приготовлю обед." },
+      { "text": "{0} po pracy, dobrze?", "answer": "Wpadnę do ciebie", "ru": "Я заскочу к тебе после работы, хорошо?" }
+    ],
+    "distractors": [
+      { "text": "wpadnij u nas", "kind": "prep" },
+      { "text": "wpadnij k nam", "kind": "prep" },
+      { "text": "wpadnij do nami", "kind": "case" }
+    ],
+    "pattern": "wpaść do kogoś",
+    "rules": ["prep_gen"],
+    "l1Trap": "«Заходи к нам» — wpadnij do nas (к людям — do + Dopełniacz); wpaść — разг. «заскочить».",
+    "note": "Wpaść ещё — «упасть внутрь» и «попасться»: wpadł do wody, złodziej wpadł."
+  },
+  {
+    "id": "requests-007",
+    "topic": "requests",
+    "pl": "częstuj się",
+    "ru": "угощайся",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["poczęstuj się"],
+    "variants": [
+      { "pl": "proszę się częstować", "ru": "угощайтесь, пожалуйста", "accept": ["niech się pan częstuje", "niech się pani częstuje", "niech pan się częstuje", "niech pani się częstuje", "częstujcie się"] }
+    ],
+    "examples": [
+      { "text": "{0}, upiekłam ciasto.", "answer": "Częstuj się", "accept": ["Poczęstuj się"], "ru": "Угощайся, я испекла пирог." },
+      { "text": "Kawa, herbata? {0}!", "answer": "Proszę się częstować", "accept": ["Niech się pan częstuje", "Niech się pani częstuje", "Częstujcie się"], "ru": "Кофе, чай? Угощайтесь!" }
+    ],
+    "distractors": [
+      { "text": "ugoszczaj się", "kind": "word" },
+      { "text": "częstuj", "kind": "other" },
+      { "text": "częstuj siebie", "kind": "other" }
+    ],
+    "pattern": "częstować kogoś czymś",
+    "l1Trap": "«Угощайся» — częstuj się (обязательно с się).",
+    "note": "Poczęstować kogoś czymś — угостить кого-то чем-то, как в русском: poczęstował mnie cukierkiem."
+  },
+  {
+    "id": "requests-008",
+    "topic": "requests",
+    "pl": "nie krępuj się",
+    "ru": "не стесняйся",
+    "type": "phrase",
+    "level": "B2",
+    "variants": [
+      { "pl": "proszę się nie krępować", "ru": "не стесняйтесь, пожалуйста" }
+    ],
+    "examples": [
+      { "text": "Bierz, ile chcesz, {0}.", "answer": "nie krępuj się", "ru": "Бери сколько хочешь, не стесняйся." },
+      { "text": "Gdyby pan czegoś potrzebował, {0}.", "answer": "proszę się nie krępować", "ru": "Если вам что-то понадобится, не стесняйтесь." }
+    ],
+    "distractors": [
+      { "text": "nie stesniaj się", "kind": "word" },
+      { "text": "nie krępuj siebie", "kind": "other" },
+      { "text": "nie skrępuj się", "kind": "aspect" }
+    ],
+    "l1Trap": "«Не стесняйся» — nie krępuj się (krępować — стеснять, сковывать).",
+    "note": "Krępujące pytanie — неловкий вопрос."
+  },
+  {
+    "id": "requests-009",
+    "topic": "requests",
+    "pl": "jeśli to nie problem",
+    "ru": "если тебе не трудно",
+    "type": "frame",
+    "level": "B1",
+    "accept": ["jeżeli to nie problem", "jeśli to nie kłopot", "jeżeli to nie kłopot"],
+    "examples": [
+      { "text": "{0}, odbierz mnie z lotniska.", "answer": "Jeśli to nie problem", "accept": ["Jeżeli to nie problem", "Jeśli to nie kłopot", "Jeżeli to nie kłopot"], "ru": "Если тебе не трудно, забери меня из аэропорта." },
+      { "text": "Zadzwoń do mnie wieczorem, {0}.", "answer": "jeśli to nie problem", "accept": ["jeżeli to nie problem", "jeśli to nie kłopot", "jeżeli to nie kłopot"], "ru": "Позвони мне вечером, если тебе не трудно." }
+    ],
+    "distractors": [
+      { "text": "jeśli tobie nie trudno", "kind": "word" },
+      { "text": "jeśli to nie problemem", "kind": "case" },
+      { "text": "jeśli to nie jest problemu", "kind": "case" }
+    ],
+    "l1Trap": "«Если тебе не трудно» — по-польски «если это не проблема»: jeśli to nie problem / kłopot; калька с trudno звучит странно.",
+    "note": "После to — Mianownik: to nie problem, to (jest) kłopot."
+  },
+  {
+    "id": "requests-010",
+    "topic": "requests",
+    "pl": "pożyczysz mi długopis",
+    "ru": "одолжишь мне ручку?",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "pożyczyłem od niej książkę", "ru": "я взял у неё книгу (почитать)", "accept": ["pożyczyłam od niej książkę"] }
+    ],
+    "examples": [
+      { "text": "{0}? Mój nie pisze.", "answer": "Pożyczysz mi długopis", "ru": "Одолжишь мне ручку? Моя не пишет." },
+      { "text": "{0} na tydzień.", "answer": "Pożyczyłem od niej książkę", "accept": ["Pożyczyłam od niej książkę"], "ru": "Я взял у неё книгу на неделю." }
+    ],
+    "distractors": [
+      { "text": "odolżysz mi długopis", "kind": "word" },
+      { "text": "pożyczysz mnie długopis", "kind": "case" },
+      { "text": "pożyczysz mi długopisu", "kind": "case" }
+    ],
+    "pattern": "pożyczyć komuś coś / pożyczyć coś od kogoś",
+    "rules": ["verb_dat"],
+    "l1Trap": "pożyczyć — и «одолжить кому-то» (komuś), и «взять на время у кого-то» (od kogoś).",
+    "note": "Pożyczka — заём, кредит."
+  },
+  {
+    "id": "requests-011",
+    "topic": "requests",
+    "pl": "zrobisz mi przysługę",
+    "ru": "сделаешь мне одолжение?",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "{0}? Odbierz Kasię ze szkoły.", "answer": "Zrobisz mi przysługę", "ru": "Сделаешь мне одолжение? Забери Касю из школы." },
+      { "text": "Kiedyś {0}, więc teraz mu pomogę.", "answer": "zrobił mi przysługę", "ru": "Когда-то он сделал мне одолжение, так что теперь я ему помогу." }
+    ],
+    "distractors": [
+      { "text": "zrobisz mi usługę", "kind": "word" },
+      { "text": "zrobisz mi odolżenie", "kind": "word" },
+      { "text": "zrobisz mnie przysługę", "kind": "case" }
+    ],
+    "pattern": "zrobić komuś przysługę",
+    "rules": ["verb_dat"],
+    "l1Trap": "«Одолжение» — przysługa; usługa — (платная) услуга.",
+    "note": "Wyświadczyć komuś przysługę — оказать услугу (книжнее)."
+  },
+  {
+    "id": "requests-012",
+    "topic": "requests",
+    "pl": "dziękuję, nie trzeba",
+    "ru": "спасибо, не нужно",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["nie trzeba, dziękuję", "dzięki, nie trzeba", "dziękuję, nie potrzeba", "nie trzeba, dzięki"],
+    "examples": [
+      { "text": "Pomóc panu? — {0}, poradzę sobie.", "answer": "Dziękuję, nie trzeba", "accept": ["Nie trzeba, dziękuję", "Dziękuję, nie potrzeba"], "ru": "Вам помочь? — Спасибо, не нужно, я справлюсь." },
+      { "text": "Podwieźć cię? — {0}, mam blisko.", "answer": "Dziękuję, nie trzeba", "accept": ["Dzięki, nie trzeba", "Nie trzeba, dzięki", "Nie trzeba, dziękuję"], "ru": "Тебя подвезти? — Спасибо, не нужно, мне близко." }
+    ],
+    "distractors": [
+      { "text": "dziękuję, nie nado", "kind": "word" },
+      { "text": "dziękuję, nie musi", "kind": "word" },
+      { "text": "dziękuję, nie trzebaj", "kind": "other" }
+    ],
+    "l1Trap": "«Не нужно» — nie trzeba (trzeba не меняется).",
+    "note": "Poradzę sobie — я справлюсь (сам)."
+  }
+]

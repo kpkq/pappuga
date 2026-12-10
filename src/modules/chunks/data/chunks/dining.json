@@ -1,0 +1,262 @@
+[
+  {
+    "id": "dining-001",
+    "topic": "dining",
+    "pl": "stolik dla dwóch osób",
+    "ru": "столик на двоих",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["stolik dla dwojga", "stolik dla dwóch"],
+    "variants": [
+      { "pl": "stolik dla czterech osób", "ru": "столик на четверых", "accept": ["stolik dla czworga", "stolik dla czterech"] }
+    ],
+    "examples": [
+      { "text": "Chciałbym zarezerwować {0} na ósmą.", "answer": "stolik dla dwóch osób", "accept": ["stolik dla dwojga", "stolik dla dwóch"], "ru": "Я хотел бы забронировать столик на двоих на восемь." },
+      { "text": "Czy jest wolny {0}?", "answer": "stolik dla czterech osób", "accept": ["stolik dla czworga", "stolik dla czterech"], "ru": "Есть свободный столик на четверых?" }
+    ],
+    "distractors": [
+      { "text": "stolik na dwoje", "kind": "prep" },
+      { "text": "stolik na dwóch", "kind": "prep" },
+      { "text": "stolik dla dwie osoby", "kind": "case" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "«На двоих» — dla dwóch osób (dla + Dopełniacz).",
+    "note": "W restauracji pytają: Dla ilu osób? — На сколько человек?"
+  },
+  {
+    "id": "dining-002",
+    "topic": "dining",
+    "pl": "co pan poleca",
+    "ru": "что вы посоветуете",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["co pani poleca", "co by pan polecił", "co by pani poleciła"],
+    "examples": [
+      { "text": "Jestem tu pierwszy raz, {0}?", "answer": "co pan poleca", "accept": ["co pani poleca", "co by pan polecił", "co by pani poleciła"], "ru": "Я здесь первый раз — что вы посоветуете?" },
+      { "text": "{0} na deser?", "answer": "Co pani poleca", "accept": ["Co pan poleca", "Co by pani poleciła", "Co by pan polecił"], "ru": "Что посоветуете на десерт?" }
+    ],
+    "distractors": [
+      { "text": "co pan radzi", "kind": "word" },
+      { "text": "co panu poleca", "kind": "case" },
+      { "text": "czego pan poleca", "kind": "case" }
+    ],
+    "pattern": "polecić komuś coś",
+    "l1Trap": "«Посоветовать» блюдо, фильм, место — polecić (polecać); radzić — давать совет, как поступить.",
+    "note": "Polecam! — Рекомендую!"
+  },
+  {
+    "id": "dining-003",
+    "topic": "dining",
+    "pl": "wziąć na wynos",
+    "ru": "взять с собой (еду)",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "zjeść na miejscu", "ru": "поесть здесь (в заведении)" }
+    ],
+    "examples": [
+      { "text": "Pizzę {0}, zjemy w domu.", "answer": "weźmiemy na wynos", "ru": "Пиццу возьмём с собой, съедим дома." },
+      { "text": "Wolę {0}, tu jest przyjemnie.", "answer": "zjeść na miejscu", "ru": "Я лучше поем здесь, тут приятно." }
+    ],
+    "distractors": [
+      { "text": "wziąć ze sobą", "kind": "word" },
+      { "text": "wziąć do wynosu", "kind": "prep" },
+      { "text": "wziąć na wynosie", "kind": "case" }
+    ],
+    "l1Trap": "Еда «с собой» — na wynos; ze sobą — о вещах: weź parasol ze sobą.",
+    "note": "Kawa na wynos — кофе с собой."
+  },
+  {
+    "id": "dining-004",
+    "topic": "dining",
+    "pl": "czy mogę prosić o",
+    "ru": "можно (мне)…?",
+    "type": "frame",
+    "level": "B1",
+    "accept": ["czy mogę poprosić o"],
+    "examples": [
+      { "text": "{0} sól?", "answer": "Czy mogę prosić o", "accept": ["Czy mogę poprosić o"], "ru": "Можно соль?" },
+      { "text": "Przepraszam, {0} jeszcze jedną łyżeczkę?", "answer": "czy mogę prosić o", "accept": ["czy mogę poprosić o"], "ru": "Извините, можно ещё одну ложечку?" }
+    ],
+    "distractors": [
+      { "text": "czy mogę prosić na", "kind": "prep" },
+      { "text": "czy mogę prosić za", "kind": "prep" },
+      { "text": "czy mogę prosić od", "kind": "prep" }
+    ],
+    "pattern": "prosić o coś",
+    "rules": ["prep_o_acc"],
+    "l1Trap": "«Просить что-то» — prosić o coś (o + Biernik): czy mogę prosić o rachunek?",
+    "note": "Вежливее, чем poproszę; так просят и в гостях."
+  },
+  {
+    "id": "dining-005",
+    "topic": "dining",
+    "pl": "zamawiałem coś innego",
+    "ru": "я заказывал другое",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["zamawiałam coś innego", "zamówiłem coś innego", "zamówiłam coś innego"],
+    "examples": [
+      { "text": "Przepraszam, ale {0}.", "answer": "zamawiałem coś innego", "accept": ["zamawiałam coś innego", "zamówiłem coś innego", "zamówiłam coś innego"], "ru": "Извините, но я заказывал другое." },
+      { "text": "To chyba pomyłka, {0}.", "answer": "zamawiałam coś innego", "accept": ["zamawiałem coś innego", "zamówiłam coś innego", "zamówiłem coś innego"], "ru": "Это, кажется, ошибка — я заказывала другое." }
+    ],
+    "distractors": [
+      { "text": "zakazywałem coś innego", "kind": "word" },
+      { "text": "zamawiałem coś inne", "kind": "case" },
+      { "text": "zamawiałem inne coś", "kind": "order" }
+    ],
+    "l1Trap": "«Заказать» — zamówić (zamawiać); zakazać — запретить! После coś — Dopełniacz: coś innego."
+  },
+  {
+    "id": "dining-006",
+    "topic": "dining",
+    "pl": "płacimy osobno",
+    "ru": "мы платим раздельно",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["płacimy oddzielnie", "płacimy rozdzielnie", "osobno płacimy"],
+    "variants": [
+      { "pl": "płacę za wszystkich", "ru": "я плачу за всех" }
+    ],
+    "examples": [
+      { "text": "Proszę pani, {0}.", "answer": "płacimy osobno", "accept": ["płacimy oddzielnie", "płacimy rozdzielnie"], "ru": "Девушка, мы платим раздельно." },
+      { "text": "Dziś moje urodziny, {0}.", "answer": "płacę za wszystkich", "ru": "Сегодня мой день рождения, я плачу за всех." }
+    ],
+    "distractors": [
+      { "text": "płacimy razdzielno", "kind": "word" },
+      { "text": "płacimy na osobno", "kind": "prep" },
+      { "text": "płacimy po osobności", "kind": "other" }
+    ],
+    "l1Trap": "«Раздельно» — osobno (oddzielnie); «за всех» — za wszystkich (za + Biernik, для людей = Dopełniacz).",
+    "note": "Официант может спросить: Razem czy osobno? — Вместе или раздельно?"
+  },
+  {
+    "id": "dining-007",
+    "topic": "dining",
+    "pl": "dziś ja stawiam",
+    "ru": "сегодня я угощаю",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["dzisiaj ja stawiam", "ja dziś stawiam", "ja dzisiaj stawiam"],
+    "variants": [
+      { "pl": "stawiam ci piwo", "ru": "угощаю тебя пивом" }
+    ],
+    "examples": [
+      { "text": "Schowaj portfel, {0}.", "answer": "dziś ja stawiam", "accept": ["dzisiaj ja stawiam", "ja dziś stawiam", "ja dzisiaj stawiam"], "ru": "Убери кошелёк, сегодня я угощаю." },
+      { "text": "Dzięki za pomoc, {0}.", "answer": "stawiam ci piwo", "ru": "Спасибо за помощь, угощаю тебя пивом." }
+    ],
+    "distractors": [
+      { "text": "dziś ja ugaszczam", "kind": "word" },
+      { "text": "dziś ja stoję", "kind": "word" },
+      { "text": "stawiam cię piwem", "kind": "case" }
+    ],
+    "pattern": "postawić komuś coś",
+    "rules": ["verb_dat"],
+    "l1Trap": "«Угощать кого-то чем-то» (В. + Т.) — по-польски stawiać komuś coś (Celownik + Biernik): stawiam ci kawę.",
+    "note": "Częstować — угощать тем, что у тебя есть: Poczęstuj się ciastkiem."
+  },
+  {
+    "id": "dining-008",
+    "topic": "dining",
+    "pl": "zostawić napiwek",
+    "ru": "оставить чаевые",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Ile się zwykle {0}?", "answer": "zostawia napiwku", "ru": "Сколько обычно оставляют чаевых?" },
+      { "text": "{0}, bo obsługa była świetna.", "answer": "Zostawiliśmy duży napiwek", "ru": "Мы оставили большие чаевые, потому что обслуживание было отличным." }
+    ],
+    "distractors": [
+      { "text": "zostawić czajowe", "kind": "word" },
+      { "text": "zostawić na napiwek", "kind": "prep" },
+      { "text": "zostawić napiwkiem", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Чаевые» (мн. ч.) — napiwek (ед. ч.): zostawić napiwek, duży napiwek.",
+    "note": "Ile + Dopełniacz: ile napiwku? — сколько чаевых?"
+  },
+  {
+    "id": "dining-009",
+    "topic": "dining",
+    "pl": "w rachunku jest błąd",
+    "ru": "в счёте ошибка",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["w rachunku jest pomyłka", "jest błąd w rachunku", "jest pomyłka w rachunku"],
+    "examples": [
+      { "text": "Przepraszam, chyba {0}.", "answer": "w rachunku jest błąd", "accept": ["w rachunku jest pomyłka", "jest błąd w rachunku", "jest pomyłka w rachunku"], "ru": "Извините, кажется, в счёте ошибка." },
+      { "text": "{0}: policzyli nam dwa piwa za dużo.", "answer": "W rachunku jest błąd", "accept": ["W rachunku jest pomyłka"], "ru": "В счёте ошибка: нам посчитали два лишних пива." }
+    ],
+    "distractors": [
+      { "text": "w rachunku jest oszybka", "kind": "word" },
+      { "text": "w rachunek jest błąd", "kind": "case" },
+      { "text": "w rachunku jest błędu", "kind": "case" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "«Ошибка» — błąd или pomyłka; rachunek — счёт в ресторане, paragon — чек из кассы."
+  },
+  {
+    "id": "dining-010",
+    "topic": "dining",
+    "pl": "macie coś wegetariańskiego",
+    "ru": "у вас есть что-нибудь вегетарианское?",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["czy macie coś wegetariańskiego", "jest coś wegetariańskiego"],
+    "variants": [
+      { "pl": "macie coś bez glutenu", "ru": "у вас есть что-нибудь без глютена?", "accept": ["czy macie coś bez glutenu", "jest coś bez glutenu"] }
+    ],
+    "examples": [
+      { "text": "Przepraszam, {0}?", "answer": "macie coś wegetariańskiego", "accept": ["czy macie coś wegetariańskiego", "jest coś wegetariańskiego"], "ru": "Извините, у вас есть что-нибудь вегетарианское?" },
+      { "text": "{0}? Nie mogę jeść pszenicy.", "answer": "Macie coś bez glutenu", "accept": ["Czy macie coś bez glutenu", "Jest coś bez glutenu"], "ru": "У вас есть что-нибудь без глютена? Мне нельзя пшеницу." }
+    ],
+    "distractors": [
+      { "text": "macie coś wegetariańskie", "kind": "case" },
+      { "text": "u was jest coś wegetariańskiego", "kind": "prep" },
+      { "text": "macie czegoś wegetariańskiego", "kind": "case" }
+    ],
+    "l1Trap": "«У вас есть…?» — macie…? (или jest…?), без «u was». После coś прилагательное — в Dopełniaczu: coś wegetariańskiego."
+  },
+  {
+    "id": "dining-011",
+    "topic": "dining",
+    "pl": "zupa jest przesolona",
+    "ru": "суп пересолен",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "sos jest za ostry", "ru": "соус слишком острый" }
+    ],
+    "examples": [
+      { "text": "Przepraszam, ale {0}.", "answer": "zupa jest przesolona", "ru": "Извините, но суп пересолен." },
+      { "text": "Dla dziecka {0}.", "answer": "sos jest za ostry", "ru": "Для ребёнка соус слишком острый." }
+    ],
+    "distractors": [
+      { "text": "zupa jest peresolona", "kind": "word" },
+      { "text": "zupa jest przesoloną", "kind": "case" },
+      { "text": "zupa jest przesolony", "kind": "other" }
+    ],
+    "l1Trap": "Прилагательное после jest — в Mianowniku (zupa jest przesolona), в отличие от существительного (jest kucharzem).",
+    "note": "Za + прилагательное — «слишком»: za słony, za zimny, za drogi."
+  },
+  {
+    "id": "dining-012",
+    "topic": "dining",
+    "pl": "podzielić rachunek na pół",
+    "ru": "разделить счёт пополам",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Może {0}?", "answer": "podzielimy rachunek na pół", "ru": "Может, разделим счёт пополам?" },
+      { "text": "Z siostrą zawsze {0}.", "answer": "dzielimy rachunek na pół", "ru": "С сестрой мы всегда делим счёт пополам." }
+    ],
+    "distractors": [
+      { "text": "podzielić rachunek popolam", "kind": "word" },
+      { "text": "podzielić rachunku na pół", "kind": "case" },
+      { "text": "podzielić rachunek na pól", "kind": "other" }
+    ],
+    "rules": ["prep_acc"],
+    "l1Trap": "«Пополам» — na pół, раздельно и через ó.",
+    "note": "Pół — «половина» (pół godziny); pól — Dopełniacz мн. ч. от pole (поле)."
+  }
+]

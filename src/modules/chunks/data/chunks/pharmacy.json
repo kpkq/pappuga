@@ -1,0 +1,262 @@
+[
+  {
+    "id": "pharmacy-001",
+    "topic": "pharmacy",
+    "pl": "coś na ból głowy",
+    "ru": "что-нибудь от головной боли",
+    "type": "frame",
+    "level": "B1",
+    "variants": [
+      { "pl": "coś na kaszel", "ru": "что-нибудь от кашля" },
+      { "pl": "coś na sen", "ru": "что-нибудь для сна" }
+    ],
+    "examples": [
+      { "text": "Poproszę {0}.", "answer": "coś na ból głowy", "ru": "Дайте, пожалуйста, что-нибудь от головной боли." },
+      { "text": "Ma pani {0} dla dziecka?", "answer": "coś na kaszel", "ru": "У вас есть что-нибудь от кашля для ребёнка?" },
+      { "text": "Nie mogę spać, potrzebuję {0}.", "answer": "czegoś na sen", "ru": "Не могу спать, мне нужно что-нибудь для сна." }
+    ],
+    "distractors": [
+      { "text": "coś od bólu głowy", "kind": "prep" },
+      { "text": "coś dla bólu głowy", "kind": "prep" },
+      { "text": "coś na bólu głowy", "kind": "case" }
+    ],
+    "pattern": "lek na coś",
+    "rules": ["prep_acc"],
+    "l1Trap": "«Лекарство от…» — na + Biernik: lek na kaszel, coś na ból głowy; «od» здесь не говорят.",
+    "note": "После potrzebuję — Dopełniacz: potrzebuję czegoś na sen."
+  },
+  {
+    "id": "pharmacy-002",
+    "topic": "pharmacy",
+    "pl": "lek na receptę",
+    "ru": "лекарство по рецепту",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "lek bez recepty", "ru": "лекарство без рецепта" }
+    ],
+    "examples": [
+      { "text": "Niestety, to jest {0}.", "answer": "lek na receptę", "ru": "К сожалению, это лекарство по рецепту." },
+      { "text": "Czy jest jakiś {0} na alergię?", "answer": "lek bez recepty", "ru": "Есть какое-нибудь лекарство от аллергии без рецепта?" }
+    ],
+    "distractors": [
+      { "text": "lek po recepcie", "kind": "prep" },
+      { "text": "lek z receptą", "kind": "prep" },
+      { "text": "lek na recepcie", "kind": "case" }
+    ],
+    "rules": ["prep_acc"],
+    "l1Trap": "«По рецепту» — na receptę (na + Biernik), а не «po recepcie».",
+    "note": "W aptece pytają: Czy ma pan receptę? — У вас есть рецепт?"
+  },
+  {
+    "id": "pharmacy-003",
+    "topic": "pharmacy",
+    "pl": "brać dwa razy dziennie",
+    "ru": "принимать два раза в день",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["brać dwa razy na dzień", "zażywać dwa razy dziennie"],
+    "variants": [
+      { "pl": "brać po jedzeniu", "ru": "принимать после еды", "accept": ["brać po posiłku"] }
+    ],
+    "examples": [
+      { "text": "Te tabletki trzeba {0}.", "answer": "brać dwa razy dziennie", "accept": ["brać dwa razy na dzień", "zażywać dwa razy dziennie"], "ru": "Эти таблетки нужно принимать два раза в день." },
+      { "text": "Syrop proszę {0}.", "answer": "brać po jedzeniu", "accept": ["brać po posiłku"], "ru": "Сироп принимайте после еды." }
+    ],
+    "distractors": [
+      { "text": "pić dwa razy dziennie", "kind": "word" },
+      { "text": "brać dwa razy w dzień", "kind": "prep" },
+      { "text": "brać dwa raza dziennie", "kind": "case" }
+    ],
+    "l1Trap": "«Пить таблетки» — по-польски brać (zażywać) tabletki; «в день» — dziennie или na dzień, не «w dzień»."
+  },
+  {
+    "id": "pharmacy-004",
+    "topic": "pharmacy",
+    "pl": "mam zawroty głowy",
+    "ru": "у меня кружится голова",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Od rana {0} i jest mi niedobrze.", "answer": "mam zawroty głowy", "ru": "С утра у меня кружится голова и меня подташнивает." },
+      { "text": "Po tym leku {0}.", "answer": "miałem zawroty głowy", "accept": ["miałam zawroty głowy"], "ru": "После этого лекарства у меня кружилась голова." }
+    ],
+    "distractors": [
+      { "text": "mam krążenie głowy", "kind": "word" },
+      { "text": "mam zawroty głowa", "kind": "case" },
+      { "text": "kręci mnie głowa", "kind": "other" }
+    ],
+    "l1Trap": "Голова здесь не «кружится» сама: по-польски «имею головокружения» — mam zawroty głowy (мн. ч.).",
+    "note": "Разговорно то же: Kręci mi się w głowie."
+  },
+  {
+    "id": "pharmacy-005",
+    "topic": "pharmacy",
+    "pl": "czuję się do niczego",
+    "ru": "чувствую себя паршиво",
+    "type": "phrase",
+    "level": "B1",
+    "examples": [
+      { "text": "Nie idę dziś do pracy, {0}.", "answer": "czuję się do niczego", "ru": "Я сегодня не иду на работу, чувствую себя паршиво." },
+      { "text": "Od rana {0}, chyba mam grypę.", "answer": "czuję się do niczego", "ru": "С утра чувствую себя паршиво — кажется, у меня грипп." }
+    ],
+    "distractors": [
+      { "text": "czuję siebie do niczego", "kind": "other" },
+      { "text": "czuję się na nic", "kind": "prep" },
+      { "text": "czuję się do niczym", "kind": "case" }
+    ],
+    "l1Trap": "«Чувствую себя» — czuję się (не siebie); «паршиво» — do niczego (букв. «ни к чему не годен»).",
+    "note": "Ещё разговорное: czuję się fatalnie / kiepsko. Do niczego и про вещь: Ten nóż jest do niczego."
+  },
+  {
+    "id": "pharmacy-006",
+    "topic": "pharmacy",
+    "pl": "zbić gorączkę",
+    "ru": "сбить температуру",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["zbić temperaturę"],
+    "examples": [
+      { "text": "Paracetamol pomoże {0}.", "answer": "zbić gorączkę", "accept": ["zbić temperaturę"], "ru": "Парацетамол поможет сбить температуру." },
+      { "text": "Od wczoraj nie mogę {0}.", "answer": "zbić gorączki", "accept": ["zbić temperatury"], "ru": "Со вчерашнего дня не могу сбить температуру." }
+    ],
+    "distractors": [
+      { "text": "pobić gorączkę", "kind": "word" },
+      { "text": "zbić gorączką", "kind": "case" },
+      { "text": "zbijać gorączkę", "kind": "aspect" }
+    ],
+    "rules": ["direct_object_acc", "neg_genitive"],
+    "l1Trap": "«Температура» в смысле «жар» — чаще gorączka: mam gorączkę, zbić gorączkę.",
+    "note": "После nie — Dopełniacz: nie mogę zbić gorączki."
+  },
+  {
+    "id": "pharmacy-007",
+    "topic": "pharmacy",
+    "pl": "skutki uboczne",
+    "ru": "побочные эффекты",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Czy ten lek ma {0}?", "answer": "skutki uboczne", "ru": "У этого лекарства есть побочные эффекты?" },
+      { "text": "Ten syrop nie ma {0}.", "answer": "skutków ubocznych", "ru": "У этого сиропа нет побочных эффектов." },
+      { "text": "Przeczytaj ulotkę, tam są opisane {0}.", "answer": "skutki uboczne", "ru": "Прочитай вкладыш, там описаны побочные эффекты." }
+    ],
+    "distractors": [
+      { "text": "efekty poboczne", "kind": "word" },
+      { "text": "skutki poboczne", "kind": "word" },
+      { "text": "uboczne skutki", "kind": "order" }
+    ],
+    "rules": ["neg_genitive"],
+    "l1Trap": "«Побочные эффекты» — skutki uboczne; «poboczny» нет (pobocze — обочина).",
+    "note": "Ulotka — вкладыш в упаковке лекарства."
+  },
+  {
+    "id": "pharmacy-008",
+    "topic": "pharmacy",
+    "pl": "wziąć coś przeciwbólowego",
+    "ru": "принять обезболивающее",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["wziąć lek przeciwbólowy", "wziąć tabletkę przeciwbólową"],
+    "variants": [
+      { "pl": "masz coś przeciwbólowego", "ru": "у тебя есть обезболивающее?" }
+    ],
+    "examples": [
+      { "text": "Boli mnie ząb, muszę {0}.", "answer": "wziąć coś przeciwbólowego", "accept": ["wziąć lek przeciwbólowy", "wziąć tabletkę przeciwbólową"], "ru": "У меня болит зуб, нужно принять обезболивающее." },
+      { "text": "{0}? Strasznie boli mnie głowa.", "answer": "Masz coś przeciwbólowego", "ru": "У тебя есть обезболивающее? Ужасно болит голова." }
+    ],
+    "distractors": [
+      { "text": "wziąć coś obezbolającego", "kind": "word" },
+      { "text": "wziąć coś przeciwbólowe", "kind": "case" },
+      { "text": "wypić coś przeciwbólowego", "kind": "word" }
+    ],
+    "l1Trap": "«Обезболивающее» — przeciwbólowy (przeciw + ból); после coś прилагательное в Dopełniaczu: coś przeciwbólowego.",
+    "note": "Так же: coś słodkiego, coś ciepłego."
+  },
+  {
+    "id": "pharmacy-009",
+    "topic": "pharmacy",
+    "pl": "dojść do siebie",
+    "ru": "прийти в себя, оправиться",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Musisz odpocząć i {0}.", "answer": "dojść do siebie", "ru": "Тебе нужно отдохнуть и прийти в себя." },
+      { "text": "Po grypie długo {0}.", "answer": "dochodziłem do siebie", "accept": ["dochodziłam do siebie"], "ru": "После гриппа я долго приходил в себя." },
+      { "text": "Dzięki, już {0}.", "answer": "doszłam do siebie", "accept": ["doszedłem do siebie"], "ru": "Спасибо, я уже пришла в себя." }
+    ],
+    "distractors": [
+      { "text": "przyjść w siebie", "kind": "prep" },
+      { "text": "dojść w siebie", "kind": "prep" },
+      { "text": "dojść do sobie", "kind": "case" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "«Прийти в себя» → dojść do siebie (do + Dopełniacz), а не «w siebie».",
+    "note": "И после болезни, и после шока: Po wypadku długo nie mogła dojść do siebie."
+  },
+  {
+    "id": "pharmacy-010",
+    "topic": "pharmacy",
+    "pl": "wracaj do zdrowia",
+    "ru": "выздоравливай",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["wracaj szybko do zdrowia"],
+    "variants": [
+      { "pl": "szybkiego powrotu do zdrowia", "ru": "скорейшего выздоровления" }
+    ],
+    "examples": [
+      { "text": "Słyszałem, że jesteś chora. {0}!", "answer": "Wracaj do zdrowia", "accept": ["Wracaj szybko do zdrowia"], "ru": "Я слышал, что ты болеешь. Выздоравливай!" },
+      { "text": "Życzymy panu {0}!", "answer": "szybkiego powrotu do zdrowia", "ru": "Желаем вам скорейшего выздоровления!" }
+    ],
+    "distractors": [
+      { "text": "wracaj w zdrowie", "kind": "prep" },
+      { "text": "wracaj na zdrowie", "kind": "prep" },
+      { "text": "wracaj do zdrowiu", "kind": "case" }
+    ],
+    "rules": ["prep_gen", "verb_gen"],
+    "l1Trap": "По-польски желают «возвращаться к здоровью»: wracaj do zdrowia. После życzyć — Dopełniacz: życzę szybkiego powrotu."
+  },
+  {
+    "id": "pharmacy-011",
+    "topic": "pharmacy",
+    "pl": "uważaj na siebie",
+    "ru": "береги себя",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["dbaj o siebie"],
+    "examples": [
+      { "text": "Do zobaczenia, {0}!", "answer": "uważaj na siebie", "accept": ["dbaj o siebie"], "ru": "До встречи, береги себя!" },
+      { "text": "Na drogach jest ślisko, {0}.", "answer": "uważaj na siebie", "ru": "На дорогах скользко, береги себя." }
+    ],
+    "distractors": [
+      { "text": "uważaj o siebie", "kind": "prep" },
+      { "text": "uważaj na sobie", "kind": "case" },
+      { "text": "pilnuj siebie", "kind": "word" }
+    ],
+    "pattern": "uważać na kogoś / na coś",
+    "rules": ["verb_na_acc"],
+    "l1Trap": "«Береги себя» — uważaj na siebie (na + Biernik) или dbaj o siebie (o + Biernik).",
+    "note": "Uważaj! — «Осторожно!»: Uważaj na samochody."
+  },
+  {
+    "id": "pharmacy-012",
+    "topic": "pharmacy",
+    "pl": "apteka całodobowa",
+    "ru": "круглосуточная аптека",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Gdzie jest najbliższa {0}?", "answer": "apteka całodobowa", "ru": "Где ближайшая круглосуточная аптека?" },
+      { "text": "W nocy pojechaliśmy do {0}.", "answer": "apteki całodobowej", "ru": "Ночью мы поехали в круглосуточную аптеку." }
+    ],
+    "distractors": [
+      { "text": "apteka całodzienna", "kind": "word" },
+      { "text": "apteka całonocna", "kind": "word" },
+      { "text": "apteka całodobowo", "kind": "other" }
+    ],
+    "rules": ["prep_gen"],
+    "l1Trap": "«Круглосуточный» — całodobowy (doba — сутки); «в аптеку» — do apteki (do + Dopełniacz).",
+    "note": "Apteka dyżurna — дежурная аптека, открытая ночью и в праздники по графику."
+  }
+]

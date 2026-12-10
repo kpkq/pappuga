@@ -1,0 +1,269 @@
+[
+  {
+    "id": "hobby-001",
+    "topic": "hobby",
+    "pl": "interesuję się fotografią",
+    "ru": "я увлекаюсь фотографией",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "interesuje mnie historia", "ru": "меня интересует история" }
+    ],
+    "examples": [
+      { "text": "Od dziecka {0}.", "answer": "interesuję się fotografią", "ru": "Я с детства увлекаюсь фотографией." },
+      { "text": "{0}, zwłaszcza średniowiecze.", "answer": "Interesuje mnie historia", "ru": "Меня интересует история, особенно Средневековье." }
+    ],
+    "distractors": [
+      { "text": "uwlekam się fotografią", "kind": "word" },
+      { "text": "interesuję się fotografię", "kind": "case" },
+      { "text": "interesuję się w fotografii", "kind": "prep" }
+    ],
+    "pattern": "interesować się czymś / interesuje mnie coś",
+    "rules": ["verb_instr", "boli_acc"],
+    "l1Trap": "«Увлекаюсь, интересуюсь» — interesuję się czymś (Narzędnik); «меня интересует» — interesuje mnie (Biernik).",
+    "note": "Hobby не склоняется: moje hobby to wędkarstwo."
+  },
+  {
+    "id": "hobby-002",
+    "topic": "hobby",
+    "pl": "grać na gitarze",
+    "ru": "играть на гитаре",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "grać w tenisa", "ru": "играть в теннис" },
+      { "pl": "grać w szachy", "ru": "играть в шахматы" }
+    ],
+    "examples": [
+      { "text": "Od roku {0}.", "answer": "gram na gitarze", "ru": "Я уже год играю на гитаре." },
+      { "text": "W niedzielę {0} z tatą.", "answer": "gram w tenisa", "ru": "В воскресенье я играю в теннис с папой." },
+      { "text": "Dziadek uczy mnie {0}.", "answer": "grać w szachy", "ru": "Дедушка учит меня играть в шахматы." }
+    ],
+    "distractors": [
+      { "text": "grać w gitarę", "kind": "prep" },
+      { "text": "grać na gitarę", "kind": "case" },
+      { "text": "igrać na gitarze", "kind": "word" }
+    ],
+    "rules": ["verb_na_loc", "prep_acc"],
+    "l1Trap": "Как в русском: на инструменте — na + Miejscownik, в игру — w + Biernik. Но tenis, squash — как одушевлённые: grać w tenisa, w squasha.",
+    "note": "Grać w piłkę — играть в мяч (в футбол), grać w karty — в карты."
+  },
+  {
+    "id": "hobby-003",
+    "topic": "hobby",
+    "pl": "chodzić na siłownię",
+    "ru": "ходить в спортзал",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "chodzić na basen", "ru": "ходить в бассейн" }
+    ],
+    "examples": [
+      { "text": "{0} trzy razy w tygodniu.", "answer": "Chodzę na siłownię", "ru": "Я хожу в спортзал три раза в неделю." },
+      { "text": "Lekarz kazał mi {0}.", "answer": "chodzić na basen", "ru": "Врач велел мне ходить в бассейн." }
+    ],
+    "distractors": [
+      { "text": "chodzić do siłowni", "kind": "prep" },
+      { "text": "chodzić w siłownię", "kind": "prep" },
+      { "text": "chodzić na siłowni", "kind": "case" }
+    ],
+    "rules": ["motion_acc"],
+    "l1Trap": "«В спортзал, в бассейн» — na siłownię, na basen (na + Biernik); где? — na siłowni, na basenie.",
+    "note": "Siłownia — тренажёрный зал (od siła — сила)."
+  },
+  {
+    "id": "hobby-004",
+    "topic": "hobby",
+    "pl": "spędzić weekend",
+    "ru": "провести выходные",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "spędzić czas z rodziną", "ru": "провести время с семьёй" }
+    ],
+    "examples": [
+      { "text": "Jak {0}?", "answer": "spędziłeś weekend", "accept": ["spędziłaś weekend"], "ru": "Как ты провёл выходные?" },
+      { "text": "{0} na działce u rodziców.", "answer": "Spędziliśmy weekend", "ru": "Мы провели выходные на даче у родителей." }
+    ],
+    "distractors": [
+      { "text": "prowadzić weekend", "kind": "word" },
+      { "text": "spędzić weekendem", "kind": "case" },
+      { "text": "spędzić weekendu", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Провести» время — spędzić (czas, weekend, wakacje); prowadzić — вести (машину, урок, дела).",
+    "note": "Działka — дачный участок. Weekend — ед. ч. («выходные»)."
+  },
+  {
+    "id": "hobby-005",
+    "topic": "hobby",
+    "pl": "wyskoczymy na piwo",
+    "ru": "сходим на пиво?",
+    "type": "phrase",
+    "level": "B2",
+    "accept": ["skoczymy na piwo", "wyskoczymy na piwko", "może wyskoczymy na piwo"],
+    "variants": [
+      { "pl": "wyskoczyć na pizzę", "ru": "сходить поесть пиццы" }
+    ],
+    "examples": [
+      { "text": "{0} po pracy?", "answer": "Wyskoczymy na piwo", "accept": ["Skoczymy na piwo", "Wyskoczymy na piwko"], "ru": "Сходим на пиво после работы?" },
+      { "text": "W piątek {0} z kolegami.", "answer": "wyskoczyłem na pizzę", "accept": ["wyskoczyłam na pizzę"], "ru": "В пятницу я сходил с друзьями поесть пиццы." }
+    ],
+    "distractors": [
+      { "text": "wyskoczymy za piwem", "kind": "prep" },
+      { "text": "wyskoczymy na piwie", "kind": "case" },
+      { "text": "wyskoczymy po piwie", "kind": "prep" }
+    ],
+    "rules": ["prep_acc"],
+    "l1Trap": "«Сходить на пиво, выпить пива» — wyskoczyć na piwo (na + Biernik); po piwo — сходить купить пиво (а «за пивом» — za piwem — значит «позади пива»).",
+    "note": "Wyskoczyć — разг. «выскочить ненадолго»: wyskoczę do sklepu."
+  },
+  {
+    "id": "hobby-006",
+    "topic": "hobby",
+    "pl": "znaleźć czas na sport",
+    "ru": "найти время на спорт",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "znaleźć czas na czytanie", "ru": "найти время на чтение" }
+    ],
+    "examples": [
+      { "text": "Przy dwójce dzieci trudno {0}.", "answer": "znaleźć czas na sport", "ru": "С двумя детьми трудно найти время на спорт." },
+      { "text": "Na urlopie w końcu {0}.", "answer": "znalazłam czas na czytanie", "accept": ["znalazłem czas na czytanie"], "ru": "В отпуске я наконец нашла время на чтение." }
+    ],
+    "distractors": [
+      { "text": "znaleźć czas dla sportu", "kind": "prep" },
+      { "text": "znaleźć czasu na sport", "kind": "case" },
+      { "text": "najść czas na sport", "kind": "word" }
+    ],
+    "pattern": "czas na coś",
+    "rules": ["prep_acc"],
+    "l1Trap": "«Время на что-то» — czas na coś (na + Biernik); «для себя» — dla siebie.",
+    "note": "Przy dwójce dzieci — при двух детях (dwójka — «двое»)."
+  },
+  {
+    "id": "hobby-007",
+    "topic": "hobby",
+    "pl": "zapisać się na kurs",
+    "ru": "записаться на курсы",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "{0} tańca.", "answer": "Zapisałam się na kurs", "accept": ["Zapisałem się na kurs"], "ru": "Я записалась на курсы танцев." },
+      { "text": "Chcę {0} gotowania.", "answer": "zapisać się na kurs", "ru": "Я хочу записаться на кулинарные курсы." }
+    ],
+    "distractors": [
+      { "text": "zapisać się w kurs", "kind": "prep" },
+      { "text": "zapisać się na kursie", "kind": "case" },
+      { "text": "zapisać na kurs", "kind": "other" }
+    ],
+    "pattern": "zapisać się na coś / do czegoś",
+    "rules": ["prep_acc"],
+    "l1Trap": "«Курсы» — обычно kurs (ед. ч.) + Dopełniacz: kurs tańca, kurs polskiego. «Записаться» — с się.",
+    "note": "Zapisać się do klubu, do szkoły — do + Dopełniacz."
+  },
+  {
+    "id": "hobby-008",
+    "topic": "hobby",
+    "pl": "jeździć na nartach",
+    "ru": "кататься на лыжах",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "jeździć na rolkach", "ru": "кататься на роликах" },
+      { "pl": "jeździć na rowerze", "ru": "кататься на велосипеде" }
+    ],
+    "examples": [
+      { "text": "Zimą {0} w Alpach.", "answer": "jeździmy na nartach", "ru": "Зимой мы катаемся на лыжах в Альпах." },
+      { "text": "Dzieci {0} w parku.", "answer": "jeżdżą na rolkach", "ru": "Дети катаются на роликах в парке." }
+    ],
+    "distractors": [
+      { "text": "katać się na nartach", "kind": "word" },
+      { "text": "jeździć na narty", "kind": "case" },
+      { "text": "jeździć nartami", "kind": "case" }
+    ],
+    "rules": ["verb_na_loc"],
+    "l1Trap": "«Кататься» на лыжах, велосипеде — jeździć na + Miejscownik; jechać na narty — «ехать кататься на лыжах» (куда?).",
+    "note": "Jeżdżę — я езжу: jeździć → jeżdżę, jeździsz."
+  },
+  {
+    "id": "hobby-009",
+    "topic": "hobby",
+    "pl": "dostać bilety na koncert",
+    "ru": "достать билеты на концерт",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Udało mi się {0}!", "answer": "dostać bilety na koncert", "ru": "Мне удалось достать билеты на концерт!" },
+      { "text": "Nie mogliśmy {0}, wszystko wyprzedane.", "answer": "dostać biletów na koncert", "ru": "Мы не смогли достать билеты на концерт — всё распродано." }
+    ],
+    "distractors": [
+      { "text": "dostać bilety do koncertu", "kind": "prep" },
+      { "text": "dostać bilety na koncercie", "kind": "case" },
+      { "text": "dostać bileta na koncert", "kind": "case" }
+    ],
+    "rules": ["prep_acc", "neg_genitive"],
+    "l1Trap": "«Билеты на концерт» — bilety na koncert (na + Biernik), но в театр и кино — do: bilety do kina. После nie — Dopełniacz: nie dostaliśmy biletów.",
+    "note": "Dostać — и «получить», и «достать»."
+  },
+  {
+    "id": "hobby-010",
+    "topic": "hobby",
+    "pl": "leżeć do góry brzuchem",
+    "ru": "лежать кверху пузом (бездельничать)",
+    "type": "collocation",
+    "level": "B2",
+    "examples": [
+      { "text": "Cały weekend {0}.", "answer": "leżałem do góry brzuchem", "accept": ["leżałam do góry brzuchem"], "ru": "Все выходные я лежал кверху пузом." },
+      { "text": "Na urlopie chcę tylko {0}.", "answer": "leżeć do góry brzuchem", "ru": "В отпуске хочу только лежать кверху пузом." }
+    ],
+    "distractors": [
+      { "text": "leżeć kwerchu brzuchem", "kind": "word" },
+      { "text": "leżeć do góry brzuch", "kind": "case" },
+      { "text": "leżeć na górze brzuchem", "kind": "prep" }
+    ],
+    "l1Trap": "«Кверху пузом» — do góry brzuchem: «вверх» = do góry, «пузом» — Narzędnik, как в русском.",
+    "note": "Разговорное, с иронией. Нейтрально: odpoczywać, nic nie robić."
+  },
+  {
+    "id": "hobby-011",
+    "topic": "hobby",
+    "pl": "wyspać się",
+    "ru": "выспаться",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "W sobotę w końcu {0}.", "answer": "się wyspałem", "accept": ["wyspałem się", "się wyspałam", "wyspałam się"], "ru": "В субботу я наконец выспался." },
+      { "text": "Muszę {0} przed podróżą.", "answer": "się wyspać", "accept": ["wyspać się"], "ru": "Мне нужно выспаться перед поездкой." }
+    ],
+    "distractors": [
+      { "text": "wysypać się", "kind": "word" },
+      { "text": "wyspać", "kind": "other" },
+      { "text": "wysypiać się", "kind": "aspect" }
+    ],
+    "l1Trap": "«Выспаться» — wyspać się; wysypać się — «высыпаться» о крупе или песке!",
+    "note": "Nie wyspałem się — я не выспался; niewyspany — невыспавшийся."
+  },
+  {
+    "id": "hobby-012",
+    "topic": "hobby",
+    "pl": "nudzi mi się",
+    "ru": "мне скучно",
+    "type": "phrase",
+    "level": "B1",
+    "accept": ["nudzę się", "jest mi nudno"],
+    "examples": [
+      { "text": "W domu {0}, chodźmy gdzieś.", "answer": "nudzi mi się", "accept": ["nudzę się", "jest mi nudno"], "ru": "Дома мне скучно, пойдём куда-нибудь." },
+      { "text": "Na tym filmie strasznie {0}.", "answer": "się nudziłem", "accept": ["się nudziłam", "nudziłem się", "nudziłam się", "mi się nudziło", "nudziło mi się"], "ru": "На этом фильме мне было ужасно скучно." }
+    ],
+    "distractors": [
+      { "text": "tęsknię", "kind": "word" },
+      { "text": "nudzi mnie się", "kind": "case" },
+      { "text": "skucznie mi", "kind": "word" }
+    ],
+    "rules": ["state_dat"],
+    "l1Trap": "«Скучать» без дела — nudzić się (nudzi mi się); «скучать по кому-то» — tęsknić za kimś.",
+    "note": "Nudny — скучный: nudny film."
+  }
+]

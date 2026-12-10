@@ -1,0 +1,266 @@
+[
+  {
+    "id": "renting-001",
+    "topic": "renting",
+    "pl": "wynająć mieszkanie",
+    "ru": "снять квартиру",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "wynająć pokój", "ru": "снять комнату" }
+    ],
+    "examples": [
+      { "text": "Chcemy {0} blisko pracy.", "answer": "wynająć mieszkanie", "ru": "Мы хотим снять квартиру поближе к работе." },
+      { "text": "Na studiach {0} u starszej pani.", "answer": "wynajmowałem pokój", "accept": ["wynajmowałam pokój"], "ru": "Во время учёбы я снимал комнату у пожилой женщины." }
+    ],
+    "distractors": [
+      { "text": "zdjąć mieszkanie", "kind": "word" },
+      { "text": "wynająć mieszkania", "kind": "case" },
+      { "text": "wynajmować mieszkanie", "kind": "aspect" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Снять квартиру» — wynająć; zdjąć — снять с себя или со стены.",
+    "note": "Wynająć — и «снять», и «сдать»: wynająć komuś mieszkanie — сдать квартиру кому-то. Mieszkanie do wynajęcia — квартира в аренду."
+  },
+  {
+    "id": "renting-002",
+    "topic": "renting",
+    "pl": "podpisać umowę najmu",
+    "ru": "подписать договор аренды",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Jutro {0} na rok.", "answer": "podpisujemy umowę najmu", "ru": "Завтра подписываем договор аренды на год." },
+      { "text": "Zanim się wprowadzisz, musisz {0}.", "answer": "podpisać umowę najmu", "ru": "Прежде чем въедешь, тебе нужно подписать договор аренды." }
+    ],
+    "distractors": [
+      { "text": "podpisać dogowór najmu", "kind": "word" },
+      { "text": "podpisać kontrakt arendy", "kind": "word" },
+      { "text": "podpisać umowa najmu", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Договор» — umowa (dogowór нет), «аренды» — najmu (od wynajmować)."
+  },
+  {
+    "id": "renting-003",
+    "topic": "renting",
+    "pl": "wpłacić kaucję",
+    "ru": "внести залог",
+    "type": "collocation",
+    "level": "B1",
+    "accept": ["wnieść kaucję"],
+    "variants": [
+      { "pl": "oddać kaucję", "ru": "вернуть залог", "accept": ["zwrócić kaucję"] }
+    ],
+    "examples": [
+      { "text": "Przy podpisaniu umowy trzeba {0}.", "answer": "wpłacić kaucję", "accept": ["wnieść kaucję"], "ru": "При подписании договора нужно внести залог." },
+      { "text": "Właściciel nie chce {0}.", "answer": "oddać kaucji", "accept": ["zwrócić kaucji"], "ru": "Хозяин не хочет возвращать залог." }
+    ],
+    "distractors": [
+      { "text": "wpłacić zalog", "kind": "word" },
+      { "text": "wpłacić na kaucję", "kind": "prep" },
+      { "text": "wpłacić kaucji", "kind": "case" }
+    ],
+    "rules": ["direct_object_acc", "neg_genitive"],
+    "l1Trap": "«Залог» за квартиру — kaucja. После nie — Dopełniacz: nie chce oddać kaucji."
+  },
+  {
+    "id": "renting-004",
+    "topic": "renting",
+    "pl": "płacić za media",
+    "ru": "платить за коммуналку",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Ile miesięcznie {0}?", "answer": "płacicie za media", "ru": "Сколько вы платите в месяц за коммуналку?" },
+      { "text": "Oprócz czynszu {0} osobno.", "answer": "płacę za media", "ru": "Кроме аренды я отдельно плачу за коммунальные услуги." }
+    ],
+    "distractors": [
+      { "text": "płacić za komunalne", "kind": "word" },
+      { "text": "płacić media", "kind": "prep" },
+      { "text": "płacić za mediów", "kind": "case" }
+    ],
+    "pattern": "płacić za coś",
+    "rules": ["prep_acc"],
+    "l1Trap": "«Коммуналка» — media (вода, свет, газ, отопление); czynsz — квартплата или аренда.",
+    "note": "W ogłoszeniach: 2500 zł + media — 2500 злотых плюс коммунальные."
+  },
+  {
+    "id": "renting-005",
+    "topic": "renting",
+    "pl": "wliczone w cenę",
+    "ru": "включено в стоимость",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "wliczony w czynsz", "ru": "включён в квартплату" }
+    ],
+    "examples": [
+      { "text": "Czy media są {0}?", "answer": "wliczone w cenę", "ru": "Коммунальные включены в стоимость?" },
+      { "text": "Internet jest {0}.", "answer": "wliczony w czynsz", "ru": "Интернет включён в квартплату." }
+    ],
+    "distractors": [
+      { "text": "włączone w cenę", "kind": "word" },
+      { "text": "wliczone na cenę", "kind": "prep" },
+      { "text": "wliczone w cenie", "kind": "case" }
+    ],
+    "rules": ["prep_acc"],
+    "l1Trap": "«Включено в стоимость» — wliczone w cenę (w + Biernik); włączyć — включить свет или прибор.",
+    "note": "Короче: Śniadanie jest w cenie. — Завтрак входит в стоимость."
+  },
+  {
+    "id": "renting-006",
+    "topic": "renting",
+    "pl": "wprowadzić się",
+    "ru": "въехать (в квартиру)",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "wyprowadzić się od rodziców", "ru": "съехать от родителей" }
+    ],
+    "examples": [
+      { "text": "W sobotę {0} do nowego mieszkania.", "answer": "wprowadzamy się", "ru": "В субботу мы въезжаем в новую квартиру." },
+      { "text": "Kiedy możemy {0}?", "answer": "się wprowadzić", "accept": ["wprowadzić się"], "ru": "Когда мы можем въехать?" },
+      { "text": "W wieku dwudziestu lat {0}.", "answer": "wyprowadziłem się od rodziców", "accept": ["wyprowadziłam się od rodziców"], "ru": "В двадцать лет я съехал от родителей." }
+    ],
+    "distractors": [
+      { "text": "wjechać do mieszkania", "kind": "word" },
+      { "text": "wprowadzić", "kind": "other" },
+      { "text": "wprowadzać się", "kind": "aspect" }
+    ],
+    "pattern": "wprowadzić się do czegoś / wyprowadzić się z czegoś",
+    "l1Trap": "«Въехать» в квартиру — wprowadzić się (букв. «ввести себя»); wjechać — въехать на машине.",
+    "note": "Przeprowadzić się — переехать: Przeprowadziliśmy się do Gdańska."
+  },
+  {
+    "id": "renting-007",
+    "topic": "renting",
+    "pl": "mieszkam na trzecim piętrze",
+    "ru": "я живу на четвёртом этаже",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "mieszkam na parterze", "ru": "я живу на первом этаже" }
+    ],
+    "examples": [
+      { "text": "{0}, a windy nie ma.", "answer": "Mieszkam na trzecim piętrze", "ru": "Я живу на четвёртом этаже, а лифта нет." },
+      { "text": "Babcia {0}, to dla niej wygodne.", "answer": "mieszka na parterze", "ru": "Бабушка живёт на первом этаже, ей так удобно." }
+    ],
+    "distractors": [
+      { "text": "mieszkam na czwartym piętrze", "kind": "word" },
+      { "text": "mieszkam na trzecim etażu", "kind": "word" },
+      { "text": "mieszkam w trzecim piętrze", "kind": "prep" }
+    ],
+    "rules": ["location_loc"],
+    "l1Trap": "Этажи считают без первого: parter — первый этаж, pierwsze piętro — второй. Наш четвёртый этаж — trzecie piętro."
+  },
+  {
+    "id": "renting-008",
+    "topic": "renting",
+    "pl": "zalać sąsiadów",
+    "ru": "затопить соседей",
+    "type": "collocation",
+    "level": "B1",
+    "variants": [
+      { "pl": "zalał nas sąsiad", "ru": "нас затопил сосед" }
+    ],
+    "examples": [
+      { "text": "Pękła rura i {0} z dołu.", "answer": "zalaliśmy sąsiadów", "ru": "Лопнула труба, и мы затопили соседей снизу." },
+      { "text": "{0} z góry.", "answer": "Zalał nas sąsiad", "ru": "Нас затопил сосед сверху." }
+    ],
+    "distractors": [
+      { "text": "zatopić sąsiadów", "kind": "word" },
+      { "text": "zalać sąsiadom", "kind": "case" },
+      { "text": "zalewać sąsiadów", "kind": "aspect" }
+    ],
+    "rules": ["acc_pl_virile"],
+    "l1Trap": "«Затопить соседей» — zalać (zatopić — затопить корабль). Sąsiadów — Biernik мн. ч. для людей, совпадает с Dopełniaczem."
+  },
+  {
+    "id": "renting-009",
+    "topic": "renting",
+    "pl": "hałasować po nocach",
+    "ru": "шуметь по ночам",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "Sąsiedzi znowu {0}.", "answer": "hałasują po nocach", "ru": "Соседи опять шумят по ночам." },
+      { "text": "Nie lubię, kiedy ktoś {0}.", "answer": "hałasuje po nocach", "ru": "Не люблю, когда кто-то шумит по ночам." }
+    ],
+    "distractors": [
+      { "text": "szumieć po nocach", "kind": "word" },
+      { "text": "hałasować w nocach", "kind": "prep" },
+      { "text": "hałasować po noce", "kind": "case" }
+    ],
+    "rules": ["prep_po_loc"],
+    "l1Trap": "Люди «шумят» — hałasują; szumieć — шуметь о море, ветре, деревьях.",
+    "note": "Po nocach — po + Miejscownik мн. ч., как po sklepach."
+  },
+  {
+    "id": "renting-010",
+    "topic": "renting",
+    "pl": "przestrzegać ciszy nocnej",
+    "ru": "соблюдать ночную тишину",
+    "type": "collocation",
+    "level": "B1",
+    "examples": [
+      { "text": "W naszym bloku trzeba {0}.", "answer": "przestrzegać ciszy nocnej", "ru": "В нашем доме нужно соблюдать тишину по ночам." },
+      { "text": "Studenci z góry nie {0}.", "answer": "przestrzegają ciszy nocnej", "ru": "Студенты сверху не соблюдают ночную тишину." }
+    ],
+    "distractors": [
+      { "text": "przestrzegać ciszę nocną", "kind": "case" },
+      { "text": "trzymać ciszę nocną", "kind": "word" },
+      { "text": "przestrzegać o ciszy nocnej", "kind": "prep" }
+    ],
+    "pattern": "przestrzegać czegoś",
+    "rules": ["verb_gen"],
+    "l1Trap": "«Соблюдать что» (Винительный) — przestrzegać czego (Dopełniacz).",
+    "note": "Cisza nocna — по правилам дома обычно с 22:00 до 6:00."
+  },
+  {
+    "id": "renting-011",
+    "topic": "renting",
+    "pl": "zwrócić mu uwagę",
+    "ru": "сделать ему замечание",
+    "type": "collocation",
+    "level": "B2",
+    "variants": [
+      { "pl": "zwrócić sąsiadom uwagę", "ru": "сделать замечание соседям" }
+    ],
+    "examples": [
+      { "text": "Sąsiad parkuje na moim miejscu, muszę {0}.", "answer": "zwrócić mu uwagę", "ru": "Сосед паркуется на моём месте, мне надо сделать ему замечание." },
+      { "text": "{0}, że palą na klatce.", "answer": "Zwróciłem sąsiadom uwagę", "accept": ["Zwróciłam sąsiadom uwagę"], "ru": "Я сделал соседям замечание, что они курят в подъезде." }
+    ],
+    "distractors": [
+      { "text": "zrobić mu uwagę", "kind": "word" },
+      { "text": "zwrócić go uwagę", "kind": "case" },
+      { "text": "zwrócić mu uwagi", "kind": "case" }
+    ],
+    "pattern": "zwrócić komuś uwagę",
+    "rules": ["verb_dat"],
+    "l1Trap": "«Сделать замечание кому-то» — zwrócić komuś uwagę (Celownik); zwrócić uwagę na coś — «обратить внимание на что-то».",
+    "note": "Klatka (schodowa) — подъезд, лестничная клетка."
+  },
+  {
+    "id": "renting-012",
+    "topic": "renting",
+    "pl": "wypowiedzieć umowę",
+    "ru": "расторгнуть договор",
+    "type": "collocation",
+    "level": "B2",
+    "accept": ["rozwiązać umowę"],
+    "examples": [
+      { "text": "Chcę {0} najmu od przyszłego miesiąca.", "answer": "wypowiedzieć umowę", "accept": ["rozwiązać umowę"], "ru": "Я хочу расторгнуть договор аренды со следующего месяца." },
+      { "text": "Właściciel {0} bez powodu.", "answer": "wypowiedział nam umowę", "ru": "Хозяин расторг с нами договор без причины." }
+    ],
+    "distractors": [
+      { "text": "przerwać umowę", "kind": "word" },
+      { "text": "wypowiedzieć umowy", "kind": "case" },
+      { "text": "wypowiadać umowę", "kind": "aspect" }
+    ],
+    "pattern": "wypowiedzieć komuś umowę",
+    "rules": ["direct_object_acc"],
+    "l1Trap": "«Расторгнуть договор» — wypowiedzieć umowę (с уведомлением) или rozwiązać umowę (по соглашению).",
+    "note": "Okres wypowiedzenia — срок уведомления: miesięczny okres wypowiedzenia."
+  }
+]
