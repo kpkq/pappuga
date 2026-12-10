@@ -101,7 +101,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
   const { known } = useKnownMarks();
 
   const s = useMemo(() => {
-    const states = chunkStates(attempts, Date.now(), chunkSrs());
+    const states = chunkStates(attempts, Date.now(), chunkSrs(), chunks);
     const byTopic = toMap(byPrefix(attempts, 'topic'));
     return {
       all: overall(attempts),

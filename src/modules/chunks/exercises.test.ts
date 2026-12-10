@@ -16,7 +16,18 @@ import {
   type ClozeExercise,
   type ProduceExercise,
 } from './exercises';
-import { attemptKey, chunkState, chunkStates, lastAttempts, nextStage, progressCounts } from './progress';
+import {
+  attemptKey,
+  chunkState,
+  chunkStates,
+  lastAttempts,
+  nextStage,
+  openVariants,
+  progressCounts,
+  variantChoices,
+  variantCycle,
+  variantResults,
+} from './progress';
 
 const DAY = 86_400_000;
 const T0 = new Date(2026, 10, 1, 12).getTime();
@@ -250,6 +261,68 @@ describe('варианты чанка', () => {
     expect(wrong.correct).toBe(false);
     expect(wrong.tags).toContain('variant:2');
     expect(hintMask(produceTarget(ex).pl, 1)).toBe('z_____ w______ o z______');
+  });
+  const prod = (n: number, correct: boolean, ts: number, tags: string[] = []) =>
+    att(withVariants.id, 'produce', correct, ts, { tags: [...(n ? [`variant:${n}`] : []), ...tags] });
+
+  it('закрытый вариант (последний ответ верный, без подсказки) больше не спрашивается', () => {
+    const res = variantResults([prod(0, true, T0), prod(2, true, T0 + 1, ['hinted']), prod(1, false, T0 + 2)]);
+    expect(openVariants(withVariants, res)).toEqual([1, 2]);
+    const r = rng();
+    const seen = new Set(
+      Array.from({ length: 30 }, () => (makeExercise(withVariants, 'produce', r, false, [1, 2]) as ProduceExercise).variant ?? 0),
+    );
+    expect(seen).toEqual(new Set([1, 2]));
+  });
+  it('ошибка открывает вариант заново, исправление — закрывает', () => {
+    expect(openVariants(withVariants, variantResults([prod(1, true, T0), prod(1, false, T0 + 1)]))).toEqual([0, 1, 2]);
+    expect(openVariants(withVariants, variantResults([prod(1, false, T0), prod(1, true, T0 + 1)]))).toEqual([0, 2]);
+  });
+  it('закрыты все — по кругу: больше ошибок раньше, потом следующий', () => {
+    // ошибки: вариант 2 — дважды, основная — раз, вариант 1 — ни разу; все потом исправлены
+    const hist = [
+      prod(2, false, T0), prod(2, false, T0 + 1), prod(0, false, T0 + 2),
+      prod(0, true, T0 + 3), prod(1, true, T0 + 4), prod(2, true, T0 + 5),
+    ];
+    let res = variantResults(hist);
+    expect(variantCycle(withVariants, res)).toEqual([2, 0, 1]);
+    // последним спрашивали 2 → дальше 0, потом 1, потом снова 2
+    expect(variantChoices(withVariants, res)).toEqual([0]);
+    res = variantResults([...hist, prod(0, true, T0 + 6)]);
+    expect(variantChoices(withVariants, res)).toEqual([1]);
+    res = variantResults([...hist, prod(0, true, T0 + 6), prod(1, true, T0 + 7)]);
+    expect(variantChoices(withVariants, res)).toEqual([2]);
+    // без ошибок — по порядку в чанке
+    expect(variantChoices(withVariants, variantResults([prod(0, true, T0), prod(1, true, T0 + 1), prod(2, true, T0 + 2)]))).toEqual([0]);
+    // пока есть незакрытый — спрашивается он
+    expect(variantChoices(withVariants, variantResults([...hist, prod(1, false, T0 + 6)]))).toEqual([1]);
+  });
+  it('подбор подхода спрашивает только незакрытый вариант', () => {
+    const res = variantResults([prod(0, true, T0), prod(1, true, T0)]);
+    const last = new Map([[withVariants.id, prod(1, true, T0)]]);
+    const s = { ...DEFAULT_CHUNK_SETTINGS, auto: true, pool: 'all' as const, count: 1 };
+    for (let i = 0; i < 10; i++) {
+      const [ex] = buildChunkExercises([withVariants], s, rng(), new Map(), last, undefined, { variants: res });
+      expect((ex as ProduceExercise).variant).toBe(2);
+    }
+  });
+  it('«выучено» — только когда закрыты все варианты', () => {
+    // верно в 3 разных дня, но вариант 2 ни разу не спрошен
+    const list = [prod(0, true, T0), prod(1, true, T0 + DAY), prod(0, true, T0 + 2 * DAY)];
+    const now = T0 + 2 * DAY + 1000;
+    expect(chunkStates(list, now).get(`input|${withVariants.id}`)!.status).toBe('known');
+    expect(chunkStates(list, now, undefined, [withVariants]).get(`input|${withVariants.id}`)!.status).toBe('learning');
+    const all = [...list, prod(2, true, T0 + 2 * DAY + 500)];
+    expect(chunkStates(all, now, undefined, [withVariants]).get(`input|${withVariants.id}`)!.status).toBe('known');
+  });
+  it('«Повторить ошибки» спрашивает тот же вариант', () => {
+    const ex: ProduceExercise = { key: 'k', chunk: withVariants, intro: false, mode: 'produce', variant: 2 };
+    const main: ProduceExercise = { key: 'k0', chunk: withVariants, intro: false, mode: 'produce' };
+    for (let i = 0; i < 5; i++) {
+      const [a, b] = rebuildExercises([ex, main], rng()).sort((x, y) => ((x as ProduceExercise).variant ?? 0) - ((y as ProduceExercise).variant ?? 0));
+      expect((a as ProduceExercise).variant).toBeUndefined();
+      expect((b as ProduceExercise).variant).toBe(2);
+    }
   });
   it('без вариантов — как раньше, без тега', () => {
     const ex = makeExercise(base, 'produce', rng()) as ProduceExercise;

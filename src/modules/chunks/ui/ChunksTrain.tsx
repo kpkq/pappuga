@@ -11,7 +11,7 @@ import {
   type ChunkExercise,
   type ChunkSettings,
 } from '../exercises';
-import { LADDER } from '../progress';
+import { LADDER, type VariantResults } from '../progress';
 import { nearestCount } from '../../../core/prefs';
 import { chunkPrefs, chunkSmart, type ChunkPrefs } from '../prefs';
 import { useKnownMarks } from '../knownMarks';
@@ -47,10 +47,15 @@ function loadSettings(): ChunkSettings {
 }
 
 /** Поведение подбора из настроек модуля. */
-const buildOptions = (states: Parameters<typeof chunkSmart>[0], p: ChunkPrefs = chunkPrefs.load()) => ({
+const buildOptions = (
+  states: Parameters<typeof chunkSmart>[0],
+  variants: VariantResults,
+  p: ChunkPrefs = chunkPrefs.load(),
+) => ({
   smart: chunkSmart(states, p),
   errorDropsStage: p.errorDropsStage,
   autoIntro: p.autoIntro,
+  variants,
 });
 
 function saveSettings(s: ChunkSettings) {
@@ -90,7 +95,7 @@ export default function ChunksTrain() {
       ? { name: 'session', exercises: saved.exercises, run: Date.now(), startedAt: saved.startedAt, initialAttempts: saved.attempts }
       : { name: 'setup' },
   );
-  const { states, last, loaded, reload } = useChunkProgress();
+  const { states, last, variants, loaded, reload } = useChunkProgress();
   const { known, mark, unmark, unmarkAll } = useKnownMarks();
 
   const startWith = useCallback((exercises: ChunkExercise[]) => {
@@ -120,7 +125,7 @@ export default function ChunksTrain() {
   const start = useCallback(
     (s: ChunkSettings) => {
       saveSettings(s);
-      const exs = buildChunkExercises(chunks, s, Math.random, states, last, known, buildOptions(states));
+      const exs = buildChunkExercises(chunks, s, Math.random, states, last, known, buildOptions(states, variants));
       if (exs.length) {
         setNotice(null);
         const cards = s.cards && !s.auto;
@@ -134,7 +139,7 @@ export default function ChunksTrain() {
       setNotice(t({ ru: 'Под эти фильтры и группу сейчас нет фраз.', pl: 'Dla tych filtrów i grupy nie ma teraz zwrotów.' }));
       setPhase({ name: 'setup' });
     },
-    [launch, states, last, known],
+    [launch, states, last, variants, known],
   );
 
   const trainTopic = (topicIds: string[]) => {
@@ -153,9 +158,9 @@ export default function ChunksTrain() {
       const ids = new Set(nav.ids);
       const picked = chunks.filter((c) => ids.has(c.id));
       const s: ChunkSettings = { ...settings, topics: [], types: [], levels: [], auto: true, pool: 'all', count: picked.length };
-      launch(buildChunkExercises(picked, s, Math.random, states, last, known, buildOptions(states)));
+      launch(buildChunkExercises(picked, s, Math.random, states, last, known, buildOptions(states, variants)));
     } else start(settings);
-  }, [nav.start, nav.ids, loaded, start, launch, settings, states, last, known]);
+  }, [nav.start, nav.ids, loaded, start, launch, settings, states, last, variants, known]);
 
   const progress = useCallback(
     (attempts: Attempt[], exercises: ChunkExercise[]) => {

@@ -1,6 +1,6 @@
 import { computeStates, type ItemState } from '../../core/srs';
 import type { Attempt } from '../../core/types';
-import type { ChunkMode, Skill } from './types';
+import type { Chunk, ChunkMode, Skill } from './types';
 
 /**
  * Лестница ступеней (SPEC §12.3): пропуск → продукция. Узнавание закрывает разминка-сопоставление.
@@ -28,16 +28,87 @@ export interface ChunkSrs {
   knownAfterDays?: number;
 }
 
-/** Статусы чанков: свои интервалы; ответ с подсказкой интервал не продвигает. */
-export const chunkStates = (
+/** Ответы «Продукции» по вариантам одного чанка (0 — основная фраза). */
+export interface VariantStats {
+  /** Вариант закрыт: последний ответ на него верный и без подсказки */
+  closed: Map<number, boolean>;
+  /** Сколько раз ошибался на варианте за всё время */
+  errors: Map<number, number>;
+  /** Какой вариант спрашивали последним */
+  lastAsked: number;
+}
+
+/** id чанка → ответы по вариантам (SPEC §12.2, «Варианты чанка»). */
+export type VariantResults = Map<string, VariantStats>;
+
+export function variantResults(attempts: Attempt[]): VariantResults {
+  const out: VariantResults = new Map();
+  const sorted = attempts.filter((a) => a.module === 'chunks' && a.mode === 'produce').sort((x, y) => x.ts - y.ts);
+  for (const a of sorted) {
+    const tag = a.tags.find((t) => t.startsWith('variant:'));
+    const n = tag ? Number(tag.slice('variant:'.length)) || 0 : 0;
+    let st = out.get(a.itemId);
+    if (!st) out.set(a.itemId, (st = { closed: new Map(), errors: new Map(), lastAsked: n }));
+    st.closed.set(n, a.correct && !a.tags.includes('hinted'));
+    if (!a.correct) st.errors.set(n, (st.errors.get(n) ?? 0) + 1);
+    st.lastAsked = n;
+  }
+  return out;
+}
+
+const variantNumbers = (chunk: Pick<Chunk, 'variants'>) =>
+  Array.from({ length: (chunk.variants?.length ?? 0) + 1 }, (_, n) => n);
+
+/** Незакрытые варианты чанка (0 — основная фраза); без вариантов — пусто. */
+export function openVariants(chunk: Pick<Chunk, 'id' | 'variants'>, results: VariantResults): number[] {
+  if (!chunk.variants?.length) return [];
+  const st = results.get(chunk.id);
+  return variantNumbers(chunk).filter((n) => st?.closed.get(n) !== true);
+}
+
+/** Круг вариантов по числу ошибок: больше ошибок — раньше, поровну — по порядку в чанке. */
+export function variantCycle(chunk: Pick<Chunk, 'id' | 'variants'>, results: VariantResults): number[] {
+  const errors = results.get(chunk.id)?.errors;
+  return variantNumbers(chunk).sort((a, b) => (errors?.get(b) ?? 0) - (errors?.get(a) ?? 0) || a - b);
+}
+
+/**
+ * Из каких вариантов выбирать в «Продукции»: незакрытые; закрыты все — следующий по кругу ошибок
+ * после последнего спрошенного. Без вариантов — пусто.
+ */
+export function variantChoices(chunk: Pick<Chunk, 'id' | 'variants'>, results: VariantResults): number[] {
+  if (!chunk.variants?.length) return [];
+  const open = openVariants(chunk, results);
+  if (open.length) return open;
+  const cycle = variantCycle(chunk, results);
+  const i = cycle.indexOf(results.get(chunk.id)?.lastAsked ?? -1);
+  return [cycle[(i + 1) % cycle.length]];
+}
+
+/**
+ * Статусы чанков: свои интервалы; ответ с подсказкой интервал не продвигает.
+ * chunks — для чанков с вариантами «выучено» только когда закрыты все варианты, иначе «изучается».
+ */
+export function chunkStates(
   attempts: Attempt[],
   now: number = Date.now(),
   srs: ChunkSrs = { intervals: CHUNK_INTERVAL_DAYS },
-) =>
-  computeStates(attempts, attemptKey, now, {
+  chunks: Pick<Chunk, 'id' | 'variants'>[] = [],
+): Map<string, ItemState> {
+  const states = computeStates(attempts, attemptKey, now, {
     ...srs,
     holds: (a) => a.tags.includes('hinted'),
   });
+  const withVariants = chunks.filter((c) => c.variants?.length);
+  if (!withVariants.length) return states;
+  const results = variantResults(attempts);
+  for (const c of withVariants) {
+    const key = itemKey('input', c.id);
+    const st = states.get(key);
+    if (st?.status === 'known' && openVariants(c, results).length) states.set(key, { ...st, status: 'learning' });
+  }
+  return states;
+}
 
 /** dropOnError — ошибка опускает ступень (настройка, по умолчанию да). */
 export function nextStage(

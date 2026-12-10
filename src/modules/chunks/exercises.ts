@@ -3,7 +3,7 @@ import type { AttemptDraft } from '../../core/session/useSession';
 import { DEFAULT_SMART, smartNewQuota, type SmartOptions } from '../../core/srs';
 import type { Attempt } from '../../core/types';
 import { checkTyped } from './check';
-import { chunkState, LADDER, nextStage, type StateMap } from './progress';
+import { chunkState, LADDER, nextStage, variantChoices, type StateMap, type VariantResults } from './progress';
 import { chunkTags, HINTED, SELF_ACCEPTED } from './tags';
 import type { Chunk, ChunkExample, ChunkMode, ChunkType, Level } from './types';
 import { localized, t } from '../../core/i18n';
@@ -73,13 +73,24 @@ export interface ProduceExercise extends Base {
 }
 export type ChunkExercise = ClozeExercise | ProduceExercise;
 
-export function makeExercise(chunk: Chunk, mode: ChunkMode, rng: Rng = Math.random, intro = false): ChunkExercise {
+/**
+ * open — из каких вариантов выбирать (0 — основная фраза, SPEC §12.2; progress.ts → variantChoices):
+ * спрашивается случайный из них; пусто или не задано — любой поровну. variant — спросить ровно этот («Повторить ошибки»).
+ */
+export function makeExercise(
+  chunk: Chunk,
+  mode: ChunkMode,
+  rng: Rng = Math.random,
+  intro = false,
+  open: number[] = [],
+  variant?: number,
+): ChunkExercise {
   const base = { key: `${mode}:${chunk.id}`, chunk, intro };
   if (mode === 'cloze') return { ...base, mode, example: pickOne(chunk.examples, rng) };
-  // основная фраза — тоже вариант: выбираем поровну среди всех
   const count = chunk.variants?.length ?? 0;
-  const n = count ? Math.floor(rng() * (count + 1)) : 0;
-  return n > 0 ? { ...base, key: `${base.key}:${n}`, mode, variant: n } : { ...base, mode };
+  const pool = open.filter((i) => i >= 0 && i <= count);
+  const n = !count ? 0 : variant !== undefined ? variant : pool.length ? pickOne(pool, rng) : Math.floor(rng() * (count + 1));
+  return n > 0 && n <= count ? { ...base, key: `${base.key}:${n}`, mode, variant: n } : { ...base, mode };
 }
 
 /** Чанки под фильтры настройки. Отмеченные «Уже знаю» не участвуют никогда. */
@@ -123,6 +134,8 @@ export interface BuildOptions {
   errorDropsStage?: boolean;
   /** Карточка знакомства перед новым чанком (по умолчанию да) */
   autoIntro?: boolean;
+  /** Последние ответы по вариантам — «Продукция» спрашивает незакрытые, потом по кругу ошибок */
+  variants?: VariantResults;
 }
 
 /** «Авто»: каждая фраза на своей ступени (и пустой выбор ступеней считается авто). */
@@ -172,16 +185,17 @@ export function buildChunkExercises(
       rng,
       // знакомство само — только в «Авто»; вручную запускается ровно выбранное (SPEC §12.3)
       isAuto(s) && (opts.autoIntro ?? true) && chunkState(c.id, states).status === 'new',
+      opts.variants ? variantChoices(c, opts.variants) : [],
     ),
   );
 }
 
-/** «Повторить ошибки»: те же чанки и ступени, без карточек знакомства (кроме отмеченных «Уже знаю»). */
+/** «Повторить ошибки»: те же чанки, ступени и варианты, без карточек знакомства (кроме отмеченных «Уже знаю»). */
 export const rebuildExercises = (exs: ChunkExercise[], rng: Rng = Math.random, known: ReadonlySet<string> = NO_MARKS) =>
   shuffle(
     exs.filter((e) => !known.has(e.chunk.id)),
     rng,
-  ).map((e) => makeExercise(e.chunk, e.mode, rng, false));
+  ).map((e) => makeExercise(e.chunk, e.mode, rng, false, [], e.mode === 'produce' ? (e.variant ?? 0) : undefined));
 
 /** Что спрашивает «Продукция»: основная фраза или выбранный вариант. */
 export function produceTarget(ex: ProduceExercise): { pl: string; ru: string; accept: string[] } {
