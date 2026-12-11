@@ -55,12 +55,12 @@
     "ru": "принимать два раза в день",
     "type": "collocation",
     "level": "B1",
-    "accept": ["brać dwa razy na dzień", "zażywać dwa razy dziennie"],
+    "accept": ["brać dwa razy na dzień", "brać dwa razy na dobę", "zażywać dwa razy dziennie"],
     "variants": [
       { "pl": "brać po jedzeniu", "ru": "принимать после еды", "accept": ["brać po posiłku"] }
     ],
     "examples": [
-      { "text": "Te tabletki trzeba {0}.", "answer": "brać dwa razy dziennie", "accept": ["brać dwa razy na dzień", "zażywać dwa razy dziennie"], "ru": "Эти таблетки нужно принимать два раза в день." },
+      { "text": "Te tabletki trzeba {0}.", "answer": "brać dwa razy dziennie", "accept": ["brać dwa razy na dzień", "brać dwa razy na dobę", "zażywać dwa razy dziennie"], "ru": "Эти таблетки нужно принимать два раза в день." },
       { "text": "Syrop proszę {0}.", "answer": "brać po jedzeniu", "accept": ["brać po posiłku"], "ru": "Сироп принимайте после еды." }
     ],
     "distractors": [
@@ -68,7 +68,7 @@
       { "text": "brać dwa razy w dzień", "kind": "prep" },
       { "text": "brać dwa raza dziennie", "kind": "case" }
     ],
-    "l1Trap": "«Пить таблетки» — по-польски brać (zażywać) tabletki; «в день» — dziennie или na dzień, не «w dzień»."
+    "l1Trap": "«Пить таблетки» — по-польски brać (zażywać) tabletki; «в день» — dziennie, na dzień или na dobę (na dobę — «в сутки», так пишут в инструкциях к лекарствам), не «w dzień»."
   },
   {
     "id": "pharmacy-004",
