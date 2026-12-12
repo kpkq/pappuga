@@ -13,7 +13,16 @@ import { useKnownMarks } from '../knownMarks';
 import { ERROR_KIND_LABELS, topicsCount, TYPE_LABELS } from '../labels';
 import { chunkSrs } from '../prefs';
 import { chunkStates, LADDER, progressCounts, type StateMap } from '../progress';
-import { errorKindCounts, myVariants, problemChunks, selfAcceptedShare } from '../stats';
+import {
+  errorKindCounts,
+  levelThresholds,
+  memoryHistory,
+  memoryLevels,
+  myVariants,
+  problemChunks,
+  selfAcceptedShare,
+} from '../stats';
+import { MemoryHistoryCard, MemoryLevelsCard } from './MemoryLevels';
 import { CHUNK_TYPES, LEVELS, type ChunkErrorKind } from '../types';
 import type { ChunkPreset } from './ChunksTrain';
 import { t, tp } from '../../../core/i18n';
@@ -101,12 +110,18 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
   const { known } = useKnownMarks();
 
   const s = useMemo(() => {
-    const states = chunkStates(attempts, Date.now(), chunkSrs(), chunks);
+    const srs = chunkSrs();
+    const now = Date.now();
+    const states = chunkStates(attempts, now, srs, chunks);
+    const th = levelThresholds(srs);
     const byTopic = toMap(byPrefix(attempts, 'topic'));
     return {
       all: overall(attempts),
       streak: streak(attempts),
       manual: selfAcceptedShare(attempts),
+      th,
+      memory: memoryLevels(chunks.map((c) => c.id), states, th, known),
+      history: memoryHistory(attempts, chunks, srs, now),
       topics: topicRows(byTopic, states, known),
       problems: problemChunks(attempts, { known }),
       kinds: errorKindCounts(attempts),
@@ -188,6 +203,9 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
         />
         <StatTile label={t({ ru: 'Засчитано вручную', pl: 'Zaliczone ręcznie' })} value={pct(s.manual.share)} hint={answers(s.manual.count)} />
       </div>
+
+      <MemoryLevelsCard levels={s.memory} th={s.th} known={known} onTrain={(ids) => train({ ids })} />
+      <MemoryHistoryCard history={s.history} th={s.th} />
 
       <Card
         title={t({ ru: 'По темам', pl: 'Według tematów' })}

@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import type { Attempt } from '../../core/types';
-import { errorKindCounts, myVariants, problemChunks, selfAcceptedShare } from './stats';
+import { chunkStates } from './progress';
+import {
+  errorKindCounts,
+  levelThresholds,
+  memoryHistory,
+  memoryLevel,
+  memoryLevels,
+  myVariants,
+  problemChunks,
+  selfAcceptedShare,
+} from './stats';
 
 let seq = 0;
 const att = (itemId: string, correct: boolean, extra: Partial<Attempt> = {}): Attempt => ({
@@ -80,5 +90,80 @@ describe('myVariants', () => {
   });
   it('share of self-accepted answers', () => {
     expect(selfAcceptedShare([att('a', true, { tags: ['self-accepted'] }), att('b', true)])).toEqual({ count: 1, share: 0.5 });
+  });
+});
+
+describe('memory levels', () => {
+  const DAY = 86_400_000;
+  const T0 = new Date(2026, 10, 1, 12).getTime();
+  const srs = { intervals: [1, 2, 3, 5, 7], knownAfterDays: 3 };
+  const th = levelThresholds(srs);
+  const at = (itemId: string, correct: boolean, day: number, extra: Partial<Attempt> = {}) =>
+    att(itemId, correct, { ts: T0 + day * DAY, ...extra });
+  // id → число «верных» дней подряд
+  const streak = (id: string, n: number) => Array.from({ length: n }, (_, d) => at(id, true, d));
+
+  it('пороги из настроек', () => {
+    expect(th).toEqual({ known: 3, solid: 5, forever: 8, maxInterval: 7 });
+    expect(levelThresholds({ intervals: [7], knownAfterDays: 2 })).toMatchObject({ solid: 3, forever: 6 });
+  });
+
+  it('уровень по серии верных дней', () => {
+    const data = [
+      at('err', true, 0),
+      at('err', false, 1),
+      ...streak('l1', 1),
+      at('hint', true, 0, { tags: ['hinted'] }),
+      ...streak('al', 2),
+      ...streak('kn', 4),
+      ...streak('so', 6),
+      ...streak('fo', 8),
+    ];
+    const states = chunkStates(data, T0 + 20 * DAY, srs);
+    const lv = (id: string, known?: Set<string>) => memoryLevel(id, states, th, known);
+    expect(lv('none')).toBe('new');
+    expect(lv('none', new Set(['none']))).toBe('forever');
+    expect(lv('err')).toBe('error');
+    expect(lv('l1')).toBe('learning');
+    expect(lv('hint')).toBe('learning');
+    expect(lv('al')).toBe('almost');
+    expect(lv('kn')).toBe('known');
+    expect(lv('so')).toBe('solid');
+    expect(lv('fo')).toBe('forever');
+  });
+
+  it('незакрытые варианты держат на «почти выучено»', () => {
+    const chunk = { id: 'v', variants: [{ pl: 'x', ru: 'y' }] };
+    const states = chunkStates(streak('v', 6), T0 + 20 * DAY, srs, [chunk]);
+    expect(memoryLevel('v', states, th)).toBe('almost');
+  });
+
+  it('memoryLevels группирует и сортирует по сроку', () => {
+    const data = [...streak('a', 1), at('b', true, 5)];
+    const states = chunkStates(data, T0 + 20 * DAY, srs);
+    const out = memoryLevels(['a', 'b', 'c'], states, th);
+    expect(out.learning).toEqual(['a', 'b']);
+    expect(out.new).toEqual(['c']);
+  });
+
+  it('динамика: уровни на конец каждого дня', () => {
+    const data = [...streak('a', 3), at('b', true, 1), at('b', false, 2)];
+    const chunkList = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+    const hist = memoryHistory(data, chunkList, srs, T0 + 2 * DAY);
+    expect(hist).toHaveLength(7); // ответы только 3 дня — но не меньше недели
+    const last3 = hist.slice(-3).map((d) => d.counts);
+    expect(last3[0]).toMatchObject({ new: 2, learning: 1 });
+    expect(last3[1]).toMatchObject({ new: 1, almost: 1, learning: 1 });
+    expect(last3[2]).toMatchObject({ new: 1, known: 1, error: 1 });
+    expect(hist[0].counts.new).toBe(3);
+    // дни идут подряд, последний — сегодня
+    expect(new Date(hist[6].day).getDate()).toBe(new Date(T0 + 2 * DAY).getDate());
+    expect(new Date(hist[5].day).getDate()).toBe(new Date(T0 + DAY).getDate());
+  });
+
+  it('динамика не длиннее 30 дней', () => {
+    const hist = memoryHistory([at('a', true, 0)], [{ id: 'a' }], srs, T0 + 100 * DAY);
+    expect(hist).toHaveLength(30);
+    expect(hist.every((d) => d.counts.learning === 1)).toBe(true);
   });
 });

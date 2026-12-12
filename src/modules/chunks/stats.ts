@@ -1,8 +1,11 @@
 // Расчёты для вкладки «Чанки» на странице статистики (SPEC §12.6). Всё — из Attempt[].
 import { tagValues } from '../../core/stats/aggregate';
+import { KNOWN_AFTER_DAYS, startOfDay } from '../../core/srs';
 import type { Attempt } from '../../core/types';
 import { normalize } from './check';
+import { chunkStates, itemKey, type ChunkSrs, type StateMap } from './progress';
 import { SELF_ACCEPTED } from './tags';
+import type { Chunk } from './types';
 
 const isChunk = (a: Attempt) => a.module === 'chunks';
 
@@ -87,3 +90,114 @@ export const selfAcceptedShare = (attempts: Attempt[]) => {
   const n = list.filter((a) => a.tags.includes(SELF_ACCEPTED)).length;
   return { count: n, share: list.length ? n / list.length : 0 };
 };
+
+// ── Уровни памяти и динамика (SPEC §12.6) ──────────────────────────────────
+
+/** От «не начато» к «навсегда»; порядок — порядок на шкале. */
+export const MEMORY_LEVELS = ['new', 'error', 'learning', 'almost', 'known', 'solid', 'forever'] as const;
+export type MemoryLevel = (typeof MEMORY_LEVELS)[number];
+
+/** Пороги уровней в «верных» днях подряд. */
+export interface LevelThresholds {
+  /** «Выучено» — порог из настроек */
+  known: number;
+  /** «Закреплено» — интервал дошёл до максимума */
+  solid: number;
+  /** «Навсегда» — максимальный интервал пережит трижды */
+  forever: number;
+  /** Максимальный интервал, дней (для подписи) */
+  maxInterval: number;
+}
+
+export function levelThresholds(srs: ChunkSrs): LevelThresholds {
+  const known = srs.knownAfterDays ?? KNOWN_AFTER_DAYS;
+  const solid = Math.max(known + 1, srs.intervals.length);
+  return { known, solid, forever: solid + 3, maxInterval: srs.intervals[srs.intervals.length - 1] };
+}
+
+/** Уровень одной фразы. known — отметки «Уже знаю» (сразу «навсегда»). */
+export function memoryLevel(
+  chunkId: string,
+  states: StateMap,
+  th: LevelThresholds,
+  known: ReadonlySet<string> = new Set(),
+): MemoryLevel {
+  if (known.has(chunkId)) return 'forever';
+  const st = states.get(itemKey('input', chunkId));
+  if (!st) return 'new';
+  if (st.status === 'error') return 'error';
+  const days = st.streakDays;
+  // «изучается» с большой серией бывает у чанков с незакрытыми вариантами — им тоже «почти»
+  if (st.status !== 'known') return days >= th.known - 1 ? 'almost' : 'learning';
+  if (days >= th.forever) return 'forever';
+  if (days >= th.solid) return 'solid';
+  return 'known';
+}
+
+export type LevelCounts = Record<MemoryLevel, number>;
+const zeroCounts = (): LevelCounts =>
+  Object.fromEntries(MEMORY_LEVELS.map((l) => [l, 0])) as LevelCounts;
+
+/** Фразы по уровням: уровень → id. Внутри уровня — ближайший срок повторения первым. */
+export function memoryLevels(
+  chunkIds: string[],
+  states: StateMap,
+  th: LevelThresholds,
+  known: ReadonlySet<string> = new Set(),
+): Record<MemoryLevel, string[]> {
+  const out = Object.fromEntries(MEMORY_LEVELS.map((l) => [l, [] as string[]])) as Record<MemoryLevel, string[]>;
+  for (const id of chunkIds) out[memoryLevel(id, states, th, known)].push(id);
+  const due = (id: string) => states.get(itemKey('input', id))?.nextDue ?? Infinity;
+  for (const l of MEMORY_LEVELS) if (l !== 'new') out[l].sort((a, b) => due(a) - due(b));
+  return out;
+}
+
+export interface DayLevels {
+  /** Начало дня */
+  day: number;
+  counts: LevelCounts;
+}
+
+/** Начало дня, отстоящего от dayStart на n дней (с учётом перехода на летнее время). */
+function shiftDay(dayStart: number, n: number): number {
+  const d = new Date(dayStart);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n).getTime();
+}
+
+/**
+ * Динамика: сколько фраз было на каждом уровне в конце каждого дня. Последний день — сегодня.
+ * Начинается с первого дня с ответами, но не раньше, чем `days` дней назад, и не короче `minDays`.
+ * Отметки «Уже знаю» не учитываются — у них нет даты.
+ */
+export function memoryHistory(
+  attempts: Attempt[],
+  chunkList: Pick<Chunk, 'id' | 'variants'>[],
+  srs: ChunkSrs,
+  now: number = Date.now(),
+  opts: { days?: number; minDays?: number } = {},
+): DayLevels[] {
+  const { days = 30, minDays = 7 } = opts;
+  const own = attempts.filter(isChunk).sort((a, b) => a.ts - b.ts);
+  const today = startOfDay(now);
+  const first = own.length ? startOfDay(own[0].ts) : today;
+  let span = days;
+  for (let n = minDays; n < days; n++)
+    if (shiftDay(today, -(n - 1)) <= first) {
+      span = n;
+      break;
+    }
+  const th = levelThresholds(srs);
+  const ids = chunkList.map((c) => c.id);
+  const out: DayLevels[] = [];
+  let upto = 0;
+  for (let i = span - 1; i >= 0; i--) {
+    const day = shiftDay(today, -i);
+    const end = shiftDay(day, 1);
+    while (upto < own.length && own[upto].ts < end) upto++;
+    const states = chunkStates(own.slice(0, upto), end - 1, srs, chunkList);
+    const counts = zeroCounts();
+    for (const id of ids) counts[memoryLevel(id, states, th)]++;
+    out.push({ day, counts });
+  }
+  return out;
+}
