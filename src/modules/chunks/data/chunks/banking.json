@@ -140,7 +140,7 @@
     "type": "collocation",
     "level": "B1",
     "variants": [
-      { "pl": "odebrać przesyłkę", "ru": "забрать отправление" }
+      { "pl": "odebrać przesyłkę", "ru": "забрать посылку (официальное слово, как в уведомлениях о доставке)" }
     ],
     "examples": [
       { "text": "Muszę {0} z paczkomatu.", "answer": "odebrać paczkę", "ru": "Мне нужно забрать посылку из почтомата." },
