@@ -1,12 +1,10 @@
-import { useState } from 'react';
-import { getLang, t, tp } from '../../../core/i18n';
-import { Card } from '../../../ui/stats';
-import { chunksById } from '../data';
-import { phrases } from '../labels';
-import { MEMORY_LEVELS, type DayLevels, type LevelThresholds, type MemoryLevel } from '../stats';
+import { useState, type ReactNode } from 'react';
+import { getLang, t, tp } from '../core/i18n';
+import { MEMORY_LEVELS, type DayLevels, type LevelThresholds, type MemoryLevel } from '../core/stats/levels';
+import { Card } from './stats';
 
 /**
- * «Уровни памяти» и «Динамика» во вкладке «Чанки» статистики (SPEC §12.6).
+ * «Уровни памяти» и «Динамика» на странице статистики (SPEC §11, §12.6) — общие для модулей.
  * Цвета — одна шкала бренда от светлого (изучается) к самому тёмному (навсегда);
  * ошибки — жёлтым клювом, новые — серым. Каждый уровень всегда подписан текстом.
  */
@@ -22,7 +20,7 @@ const LEVEL_CLS: Record<MemoryLevel, string> = {
 
 const days = (n: number) => `${n} ${tp(n, { ru: ['день', 'дня', 'дней'], pl: ['dzień', 'dni', 'dni'] })}`;
 
-function levelInfo(th: LevelThresholds): Record<MemoryLevel, { label: string; hint: string }> {
+function levelInfo(th: LevelThresholds, knownMarks: boolean): Record<MemoryLevel, { label: string; hint: string }> {
   return {
     new: {
       label: t({ ru: 'Новые', pl: 'Nowe' }),
@@ -66,31 +64,51 @@ function levelInfo(th: LevelThresholds): Record<MemoryLevel, { label: string; hi
     forever: {
       label: t({ ru: 'Навсегда', pl: 'Na zawsze' }),
       hint: t({
-        ru: `${days(th.forever)} подряд и больше или «Уже знаю»`,
-        pl: `${days(th.forever)} z rzędu lub więcej albo „Już znam”`,
+        ru: `${days(th.forever)} подряд и больше${knownMarks ? ' или «Уже знаю»' : ''}`,
+        pl: `${days(th.forever)} z rzędu lub więcej${knownMarks ? ' albo „Już znam”' : ''}`,
       }),
     },
   };
 }
 
-/** Сколько фраз можно отправить в «Тренировать эти» за раз. */
+/** Сколько заданий можно отправить в «Тренировать эти» за раз. */
 const TRAIN_LIMIT = 30;
-/** Сколько фраз показывать в раскрытом уровне. */
+/** Сколько заданий показывать в раскрытом уровне. */
 const LIST_LIMIT = 50;
+
+/** Сводка тренировки по выбранному уровню: показ списка и кнопка «Тренировать эти». */
+export interface LevelItems {
+  /** Строка списка; без неё уровни не раскрываются */
+  render: (id: string) => ReactNode;
+  /** Какие из id можно тренировать (например, без «Уже знаю») */
+  trainable?: (id: string) => boolean;
+  onTrain?: (ids: string[]) => void;
+}
+
+/** Выбор над блоками уровней и динамики (тема, навык): подпись и сам контрол. */
+export function LevelsToolbar({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-sm">
+      <span className="text-slate-600">{label}</span>
+      {children}
+    </div>
+  );
+}
 
 export function MemoryLevelsCard({
   levels,
   th,
-  known,
-  onTrain,
+  knownMarks = false,
+  items,
 }: {
   levels: Record<MemoryLevel, string[]>;
   th: LevelThresholds;
-  known: ReadonlySet<string>;
-  onTrain: (ids: string[]) => void;
+  /** У модуля есть отметки «Уже знаю» — упомянуть их в «Навсегда» */
+  knownMarks?: boolean;
+  items?: LevelItems;
 }) {
   const [open, setOpen] = useState<MemoryLevel | null>(null);
-  const info = levelInfo(th);
+  const info = levelInfo(th, knownMarks);
   const total = MEMORY_LEVELS.reduce((n, l) => n + levels[l].length, 0);
   if (!total) return null;
   const learned = levels.known.length + levels.solid.length + levels.forever.length;
@@ -98,10 +116,10 @@ export function MemoryLevelsCard({
   return (
     <Card
       title={t({ ru: 'Уровни памяти', pl: 'Poziomy pamięci' })}
-      hint={t({
-        ru: `Где сейчас все фразы: выучено и выше — ${learned} из ${total}. Нажми на уровень, чтобы увидеть фразы.`,
-        pl: `Gdzie są teraz wszystkie zwroty: opanowane i wyżej — ${learned} z ${total}. Kliknij poziom, aby zobaczyć zwroty.`,
-      })}
+      hint={
+        t({ ru: `Выучено и выше — ${learned} из ${total}.`, pl: `Opanowane i wyżej — ${learned} z ${total}.` }) +
+        (items ? t({ ru: ' Нажми на уровень, чтобы увидеть список.', pl: ' Kliknij poziom, aby zobaczyć listę.' }) : '')
+      }
     >
       <div className="flex h-3 gap-0.5 overflow-hidden rounded-full" aria-hidden>
         {[...MEMORY_LEVELS]
@@ -122,65 +140,66 @@ export function MemoryLevelsCard({
         {MEMORY_LEVELS.map((l) => {
           const ids = levels[l];
           const n = ids.length;
-          const isOpen = open === l;
-          const trainIds = ids.filter((id) => !known.has(id)).slice(0, TRAIN_LIMIT);
+          const expandable = !!items && n > 0;
+          const isOpen = expandable && open === l;
+          const trainIds = items?.onTrain
+            ? ids.filter((id) => items.trainable?.(id) ?? true).slice(0, TRAIN_LIMIT)
+            : [];
+          const row = (
+            <>
+              <span
+                className={`text-slate-400 transition-transform ${isOpen ? 'rotate-90' : ''} ${expandable ? '' : 'invisible'}`}
+              >
+                ▸
+              </span>
+              <span className="min-w-0">
+                <span className="flex items-center gap-1.5 font-medium text-slate-800">
+                  <span className={`inline-block size-2.5 shrink-0 rounded-full ${LEVEL_CLS[l]}`} />
+                  {info[l].label}
+                </span>
+                <span className="block text-xs text-slate-500">{info[l].hint}</span>
+              </span>
+              <span className="h-3 rounded-full bg-slate-100">
+                {n > 0 && (
+                  <span
+                    className={`block h-full rounded-full ${LEVEL_CLS[l]}`}
+                    style={{ width: `${Math.max((n / total) * 100, 1.5)}%` }}
+                  />
+                )}
+              </span>
+              <span className="text-right tabular-nums text-slate-700">{n}</span>
+            </>
+          );
+          const grid =
+            'grid w-full grid-cols-[1rem_8.5rem_1fr_2.5rem] items-center gap-2 rounded text-left text-sm sm:grid-cols-[1rem_15rem_1fr_3rem]';
           return (
             <li key={l} className="py-1.5">
-              <button
-                onClick={() => setOpen(isOpen ? null : l)}
-                disabled={!n}
-                aria-expanded={isOpen}
-                className="grid w-full grid-cols-[1rem_8.5rem_1fr_2.5rem] items-center gap-2 rounded text-left text-sm enabled:hover:bg-slate-50 sm:grid-cols-[1rem_15rem_1fr_3rem]"
-              >
-                <span
-                  className={`text-slate-400 transition-transform ${isOpen ? 'rotate-90' : ''} ${n ? '' : 'invisible'}`}
+              {expandable ? (
+                <button
+                  onClick={() => setOpen(isOpen ? null : l)}
+                  aria-expanded={isOpen}
+                  className={`${grid} hover:bg-slate-50`}
                 >
-                  ▸
-                </span>
-                <span className="min-w-0">
-                  <span className="flex items-center gap-1.5 font-medium text-slate-800">
-                    <span className={`inline-block size-2.5 shrink-0 rounded-full ${LEVEL_CLS[l]}`} />
-                    {info[l].label}
-                  </span>
-                  <span className="block text-xs text-slate-500">{info[l].hint}</span>
-                </span>
-                <span className="h-3 rounded-full bg-slate-100">
-                  {n > 0 && (
-                    <span
-                      className={`block h-full rounded-full ${LEVEL_CLS[l]}`}
-                      style={{ width: `${Math.max((n / total) * 100, 1.5)}%` }}
-                    />
-                  )}
-                </span>
-                <span className="text-right tabular-nums text-slate-700">{n}</span>
-              </button>
-              {isOpen && (
+                  {row}
+                </button>
+              ) : (
+                <div className={grid}>{row}</div>
+              )}
+              {isOpen && items && (
                 <div className="mt-2 space-y-2 border-l-2 border-slate-100 pl-4">
                   <ul className="space-y-0.5 text-sm">
-                    {ids.slice(0, LIST_LIMIT).map((id) => {
-                      const c = chunksById.get(id);
-                      return (
-                        <li key={id}>
-                          <b lang="pl">{c?.pl ?? id}</b>
-                          {c && <span className="text-slate-500"> — {c.ru}</span>}
-                          {known.has(id) && (
-                            <span className="text-xs text-slate-400">
-                              {' '}
-                              · {t({ ru: '«Уже знаю»', pl: '„Już znam”' })}
-                            </span>
-                          )}
-                        </li>
-                      );
-                    })}
+                    {ids.slice(0, LIST_LIMIT).map((id) => (
+                      <li key={id}>{items.render(id)}</li>
+                    ))}
                   </ul>
                   {n > LIST_LIMIT && (
                     <p className="text-xs text-slate-500">
-                      {t({ ru: 'и ещё', pl: 'i jeszcze' })} {phrases(n - LIST_LIMIT)}
+                      {t({ ru: 'и ещё', pl: 'i jeszcze' })} {n - LIST_LIMIT}
                     </p>
                   )}
                   {trainIds.length > 0 && (
                     <button
-                      onClick={() => onTrain(trainIds)}
+                      onClick={() => items.onTrain?.(trainIds)}
                       className="rounded-lg bg-brand-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-brand-700"
                     >
                       {t({ ru: 'Тренировать эти', pl: 'Ćwicz te' })} ({trainIds.length})
@@ -209,10 +228,19 @@ const fmtDay = (ts: number) =>
 const sum = (d: DayLevels, ls: MemoryLevel[]) => ls.reduce((n, l) => n + d.counts[l], 0);
 const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '±0');
 
-export function MemoryHistoryCard({ history, th }: { history: DayLevels[]; th: LevelThresholds }) {
+export function MemoryHistoryCard({
+  history,
+  th,
+  knownMarks = false,
+}: {
+  history: DayLevels[];
+  th: LevelThresholds;
+  /** У модуля есть отметки «Уже знаю» — сказать, что в динамике их нет */
+  knownMarks?: boolean;
+}) {
   const [hover, setHover] = useState<number | null>(null);
   if (history.length === 0) return null;
-  const info = levelInfo(th);
+  const info = levelInfo(th, knownMarks);
   const last = history.length - 1;
   const shown = history[hover ?? last];
   const max = Math.max(1, ...history.map((d) => sum(d, STACK)));
@@ -225,10 +253,15 @@ export function MemoryHistoryCard({ history, th }: { history: DayLevels[]; th: L
   return (
     <Card
       title={t({ ru: 'Динамика', pl: 'Postępy w czasie' })}
-      hint={t({
-        ru: 'Сколько фраз было на каждом уровне в конце дня. Отметки «Уже знаю» здесь не учитываются — у них нет даты.',
-        pl: 'Ile zwrotów było na każdym poziomie na koniec dnia. Oznaczenia „Już znam” nie są tu liczone — nie mają daty.',
-      })}
+      hint={
+        t({ ru: 'Сколько было на каждом уровне в конце дня.', pl: 'Ile było na każdym poziomie na koniec dnia.' }) +
+        (knownMarks
+          ? t({
+              ru: ' Отметки «Уже знаю» здесь не учитываются — у них нет даты.',
+              pl: ' Oznaczenia „Już znam” nie są tu liczone — nie mają daty.',
+            })
+          : '')
+      }
     >
       <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
         <span>

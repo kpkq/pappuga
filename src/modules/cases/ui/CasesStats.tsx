@@ -12,7 +12,12 @@ import {
   type Bucket,
 } from '../../../core/stats/aggregate';
 import type { Attempt } from '../../../core/types';
-import { rules } from '../data';
+import { levelThresholds } from '../../../core/stats/levels';
+import { LevelsToolbar, MemoryHistoryCard, MemoryLevelsCard } from '../../../ui/MemoryLevels';
+import { bank, rules } from '../data';
+import { tasksOf, type TaskSet } from '../exercises';
+import { taskHistory, taskLevels } from '../levels';
+import { casesPrefs, caseStates } from '../prefs';
 import { CASE_LABELS, POS_LABELS, TRIGGER_LABELS } from '../labels';
 import { presetFromTag, tagLabel } from '../statsLabels';
 import { CASES, POS_LIST, TRIGGER_TYPES } from '../types';
@@ -20,6 +25,12 @@ import { AccuracyBars, Card, pct, StatTile } from '../../../ui/stats';
 import { t, tp, type PluralMsg } from '../../../core/i18n';
 
 const toMap = (bs: Bucket[]) => new Map(bs.map((b) => [b.key, b]));
+
+const TASK_SETS: { id: TaskSet; title: () => string }[] = [
+  { id: 'choice', title: () => t({ ru: 'Выбор из вариантов', pl: 'Wybór z odpowiedzi' }) },
+  { id: 'typing', title: () => t({ ru: 'Ввод в предложениях', pl: 'Wpisywanie w zdaniach' }) },
+  { id: 'tables', title: () => t({ ru: 'Склонение и местоимения', pl: 'Odmiana i zaimki' }) },
+];
 
 const ANSWERS = { ru: ['ответ', 'ответа', 'ответов'], pl: ['odpowiedź', 'odpowiedzi', 'odpowiedzi'] } satisfies PluralMsg;
 
@@ -74,6 +85,20 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
       days: daily(attempts).slice(-30),
     };
   }, [attempts]);
+
+  // «Уровни памяти» и «Динамика» — по набору заданий (SPEC §11)
+  const [taskSet, setTaskSet] = useState<TaskSet>('choice');
+  const mem = useMemo(() => {
+    const prefs = casesPrefs.load();
+    const now = Date.now();
+    const th = levelThresholds(prefs);
+    const tasks = tasksOf(bank, taskSet);
+    return {
+      th,
+      levels: taskLevels(tasks, caseStates(attempts, now, prefs), th),
+      history: taskHistory(attempts, tasks, (upto, end) => caseStates(upto, end, prefs), th, now),
+    };
+  }, [attempts, taskSet]);
 
   const train = (tag: string) => {
     const preset = presetFromTag(tag);
@@ -156,6 +181,27 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
         />
         <StatTile label={t({ ru: 'Среднее время', pl: 'Średni czas' })} value={`${(s.avgMs / 1000).toFixed(1)} ${t({ ru: 'с', pl: 's' })}`} />
       </div>
+
+      <LevelsToolbar label={t({ ru: 'Уровни и динамика:', pl: 'Poziomy i postępy:' })}>
+        <span className="flex flex-wrap gap-1" role="group">
+          {TASK_SETS.map((x) => (
+            <button
+              key={x.id}
+              onClick={() => setTaskSet(x.id)}
+              aria-pressed={taskSet === x.id}
+              className={`rounded-lg border px-3 py-1.5 ${
+                taskSet === x.id
+                  ? 'border-brand-600 bg-brand-50 text-brand-700'
+                  : 'border-slate-300 bg-white text-slate-600 hover:border-slate-400'
+              }`}
+            >
+              {x.title()}
+            </button>
+          ))}
+        </span>
+      </LevelsToolbar>
+      <MemoryLevelsCard levels={mem.levels} th={mem.th} />
+      <MemoryHistoryCard history={mem.history} th={mem.th} />
 
       <Card
         title={t({ ru: 'Слабые места', pl: 'Słabe punkty' })}

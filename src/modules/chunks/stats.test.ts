@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import type { Attempt } from '../../core/types';
+import { levelThresholds } from '../../core/stats/levels';
 import { chunkStates } from './progress';
 import {
   errorKindCounts,
-  levelThresholds,
   memoryHistory,
   memoryLevel,
   memoryLevels,
@@ -106,6 +106,8 @@ describe('memory levels', () => {
   it('пороги из настроек', () => {
     expect(th).toEqual({ known: 3, solid: 5, forever: 8, maxInterval: 7 });
     expect(levelThresholds({ intervals: [7], knownAfterDays: 2 })).toMatchObject({ solid: 3, forever: 6 });
+    // падежи: максимальный интервал 30 дней — «навсегда» после одного такого
+    expect(levelThresholds({ intervals: [1, 3, 7, 14, 30], knownAfterDays: 3 })).toMatchObject({ solid: 5, forever: 6 });
   });
 
   it('уровень по серии верных дней', () => {

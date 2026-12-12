@@ -3,68 +3,69 @@ import { Link, useNavigate } from 'react-router-dom';
 import { attemptStore } from '../../../core/attempts/store';
 import { byPrefix, overall, streak, withWithout, type Bucket } from '../../../core/stats/aggregate';
 import type { Attempt } from '../../../core/types';
-import { ProgressBar } from '../../../ui/ProgressBar';
+import { levelThresholds } from '../../../core/stats/levels';
+import { LevelsToolbar, MemoryHistoryCard, MemoryLevelsCard } from '../../../ui/MemoryLevels';
 import { AccuracyBars, Card, pct, StatTile } from '../../../ui/stats';
 import { rulesById } from '../../cases/data';
 import { chunks, chunksById, topicGrid } from '../data';
 import { titleInGroup } from '../groups';
 import { MODE_INFO } from '../exercises';
 import { useKnownMarks } from '../knownMarks';
-import { ERROR_KIND_LABELS, topicsCount, TYPE_LABELS } from '../labels';
+import { ERROR_KIND_LABELS, TYPE_LABELS } from '../labels';
 import { chunkSrs } from '../prefs';
-import { chunkStates, LADDER, progressCounts, type StateMap } from '../progress';
+import { chunkStates, LADDER } from '../progress';
 import {
   errorKindCounts,
-  levelThresholds,
   memoryHistory,
   memoryLevels,
   myVariants,
   problemChunks,
   selfAcceptedShare,
 } from '../stats';
-import { MemoryHistoryCard, MemoryLevelsCard } from './MemoryLevels';
-import { CHUNK_TYPES, LEVELS, type ChunkErrorKind } from '../types';
+import { CHUNK_TYPES, LEVELS, type Chunk, type ChunkErrorKind } from '../types';
 import type { ChunkPreset } from './ChunksTrain';
 import { t, tp } from '../../../core/i18n';
 
 const toMap = (bs: Bucket[]) => new Map(bs.map((b) => [b.key, b]));
 
-/** Строка блока «По темам»: тема или группа тем (SPEC §12.6). */
-interface TopicRow {
-  key: string;
-  title: string;
-  subtitle?: string;
-  topicIds: string[];
-  bucket?: Bucket;
-  counts: ReturnType<typeof progressCounts>;
-  children?: TopicRow[];
+/** Что показывают «Уровни памяти» и «Динамика»: все фразы, группа тем или тема (SPEC §12.6). */
+function scopeChunks(scope: string): Chunk[] {
+  if (!scope) return chunks;
+  if (scope.startsWith('group:')) {
+    const e = topicGrid.find((x) => x.kind === 'group' && x.group.id === scope.slice('group:'.length));
+    const ids = new Set(e?.kind === 'group' ? e.topics.map((x) => x.id) : []);
+    return chunks.filter((c) => ids.has(c.topic));
+  }
+  return chunks.filter((c) => c.topic === scope);
 }
 
-function topicRows(byTopic: Map<string, Bucket>, states: StateMap, known: ReadonlySet<string>): TopicRow[] {
-  const row = (key: string, title: string, topicIds: string[]): TopicRow => {
-    const bs = topicIds.map((id) => byTopic.get(id)).filter((b): b is Bucket => !!b);
-    const total = bs.reduce((n, b) => n + b.total, 0);
-    const correct = bs.reduce((n, b) => n + b.correct, 0);
-    return {
-      key,
-      title,
-      topicIds,
-      bucket: total ? { key, total, correct, accuracy: correct / total } : undefined,
-      counts: progressCounts(
-        chunks.filter((c) => topicIds.includes(c.topic)).map((c) => c.id),
-        states,
-        known,
-      ),
-    };
-  };
-  return topicGrid.map((e) =>
-    e.kind === 'topic'
-      ? row(e.topic.id, e.topic.title, [e.topic.id])
-      : {
-          ...row(`group:${e.group.id}`, e.group.title, e.topics.map((t) => t.id)),
-          subtitle: topicsCount(e.topics.length),
-          children: e.topics.map((t) => row(t.id, titleInGroup(t, e.group), [t.id])),
-        },
+function ScopeSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  return (
+    <select
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="min-w-0 max-w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-800"
+    >
+      <option value="">{t({ ru: 'Все темы', pl: 'Wszystkie tematy' })}</option>
+      {topicGrid.map((e) =>
+        e.kind === 'topic' ? (
+          <option key={e.topic.id} value={e.topic.id}>
+            {e.topic.title}
+          </option>
+        ) : (
+          <optgroup key={e.group.id} label={e.group.title}>
+            <option value={`group:${e.group.id}`}>
+              {e.group.title} — {t({ ru: 'все подтемы', pl: 'wszystkie podtematy' })}
+            </option>
+            {e.topics.map((x) => (
+              <option key={x.id} value={x.id}>
+                {titleInGroup(x, e.group)}
+              </option>
+            ))}
+          </optgroup>
+        ),
+      )}
+    </select>
   );
 }
 
@@ -113,16 +114,13 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
     const srs = chunkSrs();
     const now = Date.now();
     const states = chunkStates(attempts, now, srs, chunks);
-    const th = levelThresholds(srs);
-    const byTopic = toMap(byPrefix(attempts, 'topic'));
     return {
+      srs,
+      now,
+      states,
       all: overall(attempts),
       streak: streak(attempts),
       manual: selfAcceptedShare(attempts),
-      th,
-      memory: memoryLevels(chunks.map((c) => c.id), states, th, known),
-      history: memoryHistory(attempts, chunks, srs, now),
-      topics: topicRows(byTopic, states, known),
       problems: problemChunks(attempts, { known }),
       kinds: errorKindCounts(attempts),
       variants: myVariants(attempts),
@@ -133,6 +131,18 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
       rules: byPrefix(attempts, 'rel-rule').sort((a, b) => a.accuracy - b.accuracy || b.total - a.total),
     };
   }, [attempts, known]);
+
+  // «Уровни памяти» и «Динамика» — по выбранной теме
+  const [scope, setScope] = useState('');
+  const mem = useMemo(() => {
+    const list = scopeChunks(scope);
+    const th = levelThresholds(s.srs);
+    return {
+      th,
+      levels: memoryLevels(list.map((c) => c.id), s.states, th, known),
+      history: memoryHistory(attempts, list, s.srs, s.now),
+    };
+  }, [scope, s, attempts, known]);
 
   const train = (state: ChunkPreset) => navigate('/train/chunks', { state });
 
@@ -204,19 +214,31 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
         <StatTile label={t({ ru: 'Засчитано вручную', pl: 'Zaliczone ręcznie' })} value={pct(s.manual.share)} hint={answers(s.manual.count)} />
       </div>
 
-      <MemoryLevelsCard levels={s.memory} th={s.th} known={known} onTrain={(ids) => train({ ids })} />
-      <MemoryHistoryCard history={s.history} th={s.th} />
-
-      <Card
-        title={t({ ru: 'По темам', pl: 'Według tematów' })}
-        hint={t({ ru: 'Точность ответов и где сейчас фразы темы', pl: 'Trafność odpowiedzi i na jakim etapie są zwroty tematu' })}
-      >
-        <ul className="divide-y divide-slate-100">
-          {s.topics.map((r) => (
-            <TopicRowItem key={r.key} row={r} onTrain={(ids) => train({ preset: { topics: ids }, start: true })} />
-          ))}
-        </ul>
-      </Card>
+      <LevelsToolbar label={t({ ru: 'Уровни и динамика:', pl: 'Poziomy i postępy:' })}>
+        <ScopeSelect value={scope} onChange={setScope} />
+      </LevelsToolbar>
+      <MemoryLevelsCard
+        levels={mem.levels}
+        th={mem.th}
+        knownMarks
+        items={{
+          render: (id) => {
+            const c = chunksById.get(id);
+            return (
+              <>
+                <b lang="pl">{c?.pl ?? id}</b>
+                {c && <span className="text-slate-500"> — {c.ru}</span>}
+                {known.has(id) && (
+                  <span className="text-xs text-slate-400"> · {t({ ru: '«Уже знаю»', pl: '„Już znam”' })}</span>
+                )}
+              </>
+            );
+          },
+          trainable: (id) => !known.has(id),
+          onTrain: (ids) => train({ ids }),
+        }}
+      />
+      <MemoryHistoryCard history={mem.history} th={mem.th} knownMarks />
 
       <Card
         title={t({ ru: 'Проблемные фразы', pl: 'Problematyczne zwroty' })}
@@ -375,52 +397,5 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
         )}
       </Card>
     </div>
-  );
-}
-
-function TopicRowItem({ row, onTrain, nested }: { row: TopicRow; onTrain: (topicIds: string[]) => void; nested?: boolean }) {
-  const [open, setOpen] = useState(false);
-  const { title, subtitle, bucket, counts, children } = row;
-  return (
-    <li className={`space-y-2 ${nested ? 'py-2' : 'py-3'}`}>
-      <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-        <span className="flex items-center gap-1">
-          {children && (
-            <button
-              onClick={() => setOpen((o) => !o)}
-              aria-expanded={open}
-              aria-label={open ? t({ ru: `Свернуть «${title}»`, pl: `Zwiń „${title}”` }) : t({ ru: `Раскрыть «${title}»`, pl: `Rozwiń „${title}”` })}
-              className="-ml-1 flex size-6 shrink-0 items-center justify-center rounded text-slate-500 hover:bg-slate-100 hover:text-slate-800"
-            >
-              <span className={`inline-block transition-transform ${open ? 'rotate-90' : ''}`}>▸</span>
-            </button>
-          )}
-          <span>
-            <span className="font-medium">{title}</span>
-            {subtitle && <span className="text-slate-500"> · {subtitle}</span>}
-            <span className="text-slate-500">
-              {' · '}
-              {bucket
-                ? `${pct(bucket.accuracy)} (${bucket.correct} ${t({ ru: 'из', pl: 'z' })} ${bucket.total})`
-                : t({ ru: 'ещё не тренировал', pl: 'jeszcze nie ćwiczone' })}
-            </span>
-          </span>
-        </span>
-        <button
-          onClick={() => onTrain(row.topicIds)}
-          className="shrink-0 rounded-lg border border-brand-600 px-3 py-1 text-brand-700 hover:bg-brand-50"
-        >
-          {t({ ru: 'Тренировать', pl: 'Ćwicz' })}
-        </button>
-      </div>
-      <ProgressBar counts={counts} />
-      {children && open && (
-        <ul className="divide-y divide-slate-100 border-l-2 border-slate-100 pl-4">
-          {children.map((c) => (
-            <TopicRowItem key={c.key} row={c} onTrain={onTrain} nested />
-          ))}
-        </ul>
-      )}
-    </li>
   );
 }

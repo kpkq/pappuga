@@ -445,7 +445,7 @@ export interface PoolCounts {
 
 const POOL_RANK: Record<Pool, number> = { errors: 0, due: 1, new: 2, rest: 3 };
 /** Состояние кандидата: у парного — худшее из двух слов (ошибка у любого → «Ошибки»). */
-function candState(c: Candidate, states: StateMap): ItemState | undefined {
+function candState(c: Pick<Candidate, 'key' | 'extraKeys'>, states: StateMap): ItemState | undefined {
   let best = states.get(c.key);
   for (const k of c.extraKeys ?? []) {
     const st = states.get(k);
@@ -453,6 +453,28 @@ function candState(c: Candidate, states: StateMap): ItemState | undefined {
   }
   return best;
 }
+
+/** Задание для уровней памяти: ключ статуса и ключи остальных слов пары. */
+export type Task = Pick<Candidate, 'key' | 'extraKeys'>;
+
+/**
+ * Наборы заданий для «Уровней памяти» (SPEC §11). Режимы одного навыка делят статус, поэтому
+ * набор — это режимы одного навыка: выбор; ввод в предложениях; таблицы (клеток склонения
+ * в разы больше, чем предложений, — отдельно, чтобы не заслоняли предложения).
+ */
+export type TaskSet = 'choice' | 'typing' | 'tables';
+export const TASK_SET_MODES: Record<TaskSet, CasesMode[]> = {
+  choice: ['choose-form', 'choose-case'],
+  typing: ['type-form', 'find-error'],
+  tables: ['decline', 'pronouns'],
+};
+
+/** Все задания набора без фильтров; пара «прилагательное + существительное» — одно задание. */
+export const tasksOf = (bank: ContentBank, set: TaskSet): Task[] =>
+  candidates(bank, { ...DEFAULT_SETTINGS, modes: TASK_SET_MODES[set] });
+
+/** Статус задания: у парного — худший из двух слов. */
+export const taskState = (task: Task, states: StateMap): ItemState | undefined => candState(task, states);
 
 /** Сколько заданий в каждой группе — для экрана настройки и главной. */
 export function poolCounts(bank: ContentBank, settings: SessionSettings, states: StateMap = new Map()): PoolCounts {
