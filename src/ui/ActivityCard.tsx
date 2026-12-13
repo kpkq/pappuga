@@ -13,11 +13,12 @@ const fmtDay = (ts: number) =>
 const tasks = (n: number) =>
   `${n} ${tp(n, { ru: ['задание', 'задания', 'заданий'], pl: ['zadanie', 'zadania', 'zadań'] })}`;
 
+/** Части сводки дня — в одном flex-ряду с датой, чтобы ряд не перестраивался при наведении. */
 function DaySummary({ d }: { d: DayActivity }) {
   const wrong = d.total - d.correct;
   if (!d.total) return <span className="text-slate-500">{t({ ru: 'занятий не было', pl: 'bez nauki' })}</span>;
   return (
-    <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+    <>
       <b className="tabular-nums text-slate-900">{tasks(d.total)}</b>
       <span className="flex items-center gap-1.5">
         <span className="inline-block size-2 rounded-full bg-brand-600" />
@@ -28,7 +29,7 @@ function DaySummary({ d }: { d: DayActivity }) {
         {t({ ru: 'ошибки', pl: 'błędy' })} <span className="tabular-nums">{wrong}</span>
       </span>
       <span className="tabular-nums text-slate-500">{pct(d.correct / d.total)}</span>
-    </span>
+    </>
   );
 }
 
@@ -48,9 +49,12 @@ export function ActivityCard({ days }: { days: DayActivity[] }) {
         pl: `Ile zadań rozwiązano w poszczególne dni. W 7 dni — ${week}.`,
       })}
     >
-      {/* Сводка дня под курсором (по умолчанию — сегодня) */}
-      <div className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">
-        <span className="mr-2 font-medium text-slate-800">
+      {/*
+        Сводка дня под курсором (по умолчанию — сегодня). Высота с запасом на две строки на узком экране
+        и на одну на широком — иначе при наведении на другой день график прыгает вниз.
+      */}
+      <div className="flex min-h-[3.75rem] flex-wrap content-center items-center gap-x-3 gap-y-1 rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600 sm:min-h-[2.25rem]">
+        <span className="font-medium text-slate-800">
           {hover === null || hover === last ? t({ ru: 'Сегодня', pl: 'Dziś' }) : fmtDay(shown.day)}:
         </span>
         <DaySummary d={shown} />
