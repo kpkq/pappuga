@@ -8,6 +8,7 @@ import { useProgress } from '../modules/cases/useProgress';
 import { loadActiveSession } from '../modules/cases/activeSession';
 import { MODULES, trainPath } from '../modules/registry';
 import { chunkSession } from '../modules/chunks/activeSession';
+import { verbSession } from '../modules/verbs/activeSession';
 import { useChunkProgress } from '../modules/chunks/useChunkProgress';
 import { useKnownMarks } from '../modules/chunks/knownMarks';
 import { TopicGrid } from '../modules/chunks/ui/TopicGrid';
@@ -41,6 +42,7 @@ export default function HomePage() {
   const dueTotal = recognition.errors + recognition.due + production.errors + production.due;
   const [active] = useState(() => loadActiveSession());
   const [activeChunks] = useState(() => chunkSession.load());
+  const [activeVerbs] = useState(() => verbSession.load());
   const { states: chunkStates } = useChunkProgress();
   const { known: knownChunks } = useKnownMarks();
   const navigate = useNavigate();
@@ -50,6 +52,7 @@ export default function HomePage() {
       {[
         { s: active, to: '/train/cases', title: t({ ru: 'Падежи', pl: 'Przypadki' }) },
         { s: activeChunks, to: '/train/chunks', title: t({ ru: 'Чанки', pl: 'Zwroty' }) },
+        { s: activeVerbs, to: '/train/verbs', title: t({ ru: 'Глаголы', pl: 'Czasowniki' }) },
       ].map(
         ({ s, to, title }) =>
           s && (

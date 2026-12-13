@@ -1,0 +1,1073 @@
+[
+  {
+    "id": "vs-imp-001",
+    "text": "Kasiu, {0} okno, bo jest zimno!",
+    "ru": "Кася, закрой окно, холодно!",
+    "lemma": "zamknąć",
+    "cell": "imp:2sg",
+    "clue": [
+      "Kasiu"
+    ]
+  },
+  {
+    "id": "vs-imp-002",
+    "text": "Dzieci, {0} zabawki z podłogi!",
+    "ru": "Дети, поднимите игрушки с пола!",
+    "lemma": "podnieść",
+    "cell": "imp:2pl",
+    "clue": [
+      "Dzieci"
+    ]
+  },
+  {
+    "id": "vs-imp-003",
+    "text": "Tomku, {0} mi sól, proszę.",
+    "ru": "Томек, дай мне соль, пожалуйста.",
+    "lemma": "dać",
+    "cell": "imp:2sg",
+    "clue": [
+      "Tomku"
+    ]
+  },
+  {
+    "id": "vs-imp-004",
+    "text": "Mamo, {0} na mnie chwilę!",
+    "ru": "Мама, подожди меня минутку!",
+    "lemma": "poczekać",
+    "cell": "imp:2sg",
+    "clue": [
+      "Mamo"
+    ]
+  },
+  {
+    "id": "vs-imp-005",
+    "text": "Chłopaki, {0} do mnie jutro wieczorem!",
+    "ru": "Ребята, приходите ко мне завтра вечером!",
+    "lemma": "przyjść",
+    "cell": "imp:2pl",
+    "clue": [
+      "Chłopaki"
+    ]
+  },
+  {
+    "id": "vs-imp-006",
+    "text": "Kochanie, jest ładna pogoda — {0} razem na spacer!",
+    "ru": "Дорогой, погода хорошая — давай пойдём вместе гулять!",
+    "lemma": "iść",
+    "cell": "imp:1pl",
+    "clue": [
+      "razem"
+    ]
+  },
+  {
+    "id": "vs-imp-007",
+    "text": "Jeśli Marek chce, {0} z nami.",
+    "ru": "Если Марек хочет, пусть едет с нами.",
+    "lemma": "pojechać",
+    "cell": "imp:3sg",
+    "clue": [
+      "Marek"
+    ]
+  },
+  {
+    "id": "vs-imp-008",
+    "text": "Jeśli dzieci są zmęczone, {0} trochę dłużej.",
+    "ru": "Если дети устали, пусть поспят подольше.",
+    "lemma": "spać",
+    "cell": "imp:3pl",
+    "clue": [
+      "dzieci"
+    ]
+  },
+  {
+    "id": "vs-imp-009",
+    "text": "Aniu, {0}, co się stało!",
+    "ru": "Аня, скажи, что случилось!",
+    "lemma": "powiedzieć",
+    "cell": "imp:2sg",
+    "clue": [
+      "Aniu"
+    ]
+  },
+  {
+    "id": "vs-imp-010",
+    "text": "Piotrze, {0} drzwi, ktoś puka!",
+    "ru": "Пётр, открой дверь, кто-то стучит!",
+    "lemma": "otworzyć",
+    "cell": "imp:2sg",
+    "clue": [
+      "Piotrze"
+    ]
+  },
+  {
+    "id": "vs-imp-011",
+    "text": "Proszę was, {0} telefony na czas lekcji!",
+    "ru": "Прошу вас, выключите телефоны на время урока!",
+    "lemma": "wyłączyć",
+    "cell": "imp:2pl",
+    "clue": [
+      "was"
+    ]
+  },
+  {
+    "id": "vs-imp-012",
+    "text": "Zosiu, {0} mamę, czy możemy iść.",
+    "ru": "Зося, спроси маму, можно ли нам пойти.",
+    "lemma": "zapytać",
+    "cell": "imp:2sg",
+    "clue": [
+      "Zosiu"
+    ]
+  },
+  {
+    "id": "vs-imp-013",
+    "text": "Dzieci, {0} głośniej, nic nie słychać!",
+    "ru": "Дети, говорите громче, ничего не слышно!",
+    "lemma": "mówić",
+    "cell": "imp:2pl",
+    "clue": [
+      "Dzieci"
+    ]
+  },
+  {
+    "id": "vs-imp-014",
+    "text": "Pawle, {0} do mnie jutro rano!",
+    "ru": "Павел, позвони мне завтра утром!",
+    "lemma": "zadzwonić",
+    "cell": "imp:2sg",
+    "clue": [
+      "Pawle"
+    ]
+  },
+  {
+    "id": "vs-imp-015",
+    "text": "Kochani, {0} do stołu, obiad gotowy!",
+    "ru": "Дорогие, садитесь за стол, обед готов!",
+    "lemma": "siadać",
+    "cell": "imp:2pl",
+    "clue": [
+      "Kochani"
+    ]
+  },
+  {
+    "id": "vs-imp-016",
+    "text": "Ewo, {0} sobie, że jesteś na plaży.",
+    "ru": "Ева, представь себе, что ты на пляже.",
+    "lemma": "wyobrazić",
+    "cell": "imp:2sg",
+    "clue": [
+      "Ewo"
+    ]
+  },
+  {
+    "id": "vs-imp-017",
+    "text": "Basiu, {0} mi, jak było na wakacjach!",
+    "ru": "Бася, расскажи мне, как было в отпуске!",
+    "lemma": "opowiedzieć",
+    "cell": "imp:2sg",
+    "clue": [
+      "Basiu"
+    ]
+  },
+  {
+    "id": "vs-imp-018",
+    "text": "Słuchajcie, {0} to jeszcze raz od początku!",
+    "ru": "Послушайте, начните это ещё раз с начала!",
+    "lemma": "zacząć",
+    "cell": "imp:2pl",
+    "clue": [
+      "Słuchajcie"
+    ]
+  },
+  {
+    "id": "vs-imp-019",
+    "text": "Jeśli Ania nie rozumie, {0} tekst jeszcze raz.",
+    "ru": "Если Аня не понимает, пусть прочитает текст ещё раз.",
+    "lemma": "przeczytać",
+    "cell": "imp:3sg",
+    "clue": [
+      "Ania"
+    ]
+  },
+  {
+    "id": "vs-imp-020",
+    "text": "Skoro sąsiedzi chcą nowy płot, {0} za niego sami.",
+    "ru": "Раз соседи хотят новый забор, пусть сами за него заплатят.",
+    "lemma": "zapłacić",
+    "cell": "imp:3pl",
+    "clue": [
+      "sąsiedzi"
+    ]
+  },
+  {
+    "id": "vs-imp-021",
+    "text": "Jest późno — {0} już razem do domu!",
+    "ru": "Поздно — давайте уже вместе вернёмся домой!",
+    "lemma": "wracać",
+    "cell": "imp:1pl",
+    "clue": [
+      "razem"
+    ]
+  },
+  {
+    "id": "vs-imp-022",
+    "text": "Mamy chwilę — {0} razem kawę!",
+    "ru": "У нас есть минутка — давай выпьем вместе кофе!",
+    "lemma": "wypić",
+    "cell": "imp:1pl",
+    "clue": [
+      "Mamy"
+    ]
+  },
+  {
+    "id": "vs-imp-023",
+    "text": "Wszyscy jesteśmy głodni, {0} coś!",
+    "ru": "Мы все голодные, давайте что-нибудь съедим!",
+    "lemma": "zjeść",
+    "cell": "imp:1pl",
+    "clue": [
+      "jesteśmy"
+    ]
+  },
+  {
+    "id": "vs-imp-024",
+    "text": "Kasiu, {0} sobie ten sweter, jest ładny.",
+    "ru": "Кася, купи себе этот свитер, он красивый.",
+    "lemma": "kupić",
+    "cell": "imp:2sg",
+    "clue": [
+      "Kasiu"
+    ]
+  },
+  {
+    "id": "vs-imp-025",
+    "text": "Dzieci, {0} babci swoje rysunki!",
+    "ru": "Дети, покажите бабушке свои рисунки!",
+    "lemma": "pokazać",
+    "cell": "imp:2pl",
+    "clue": [
+      "Dzieci"
+    ]
+  },
+  {
+    "id": "vs-imp-026",
+    "text": "Marto, {0} mi, proszę, z tą walizką!",
+    "ru": "Марта, помоги мне, пожалуйста, с этим чемоданом!",
+    "lemma": "pomóc",
+    "cell": "imp:2sg",
+    "clue": [
+      "Marto"
+    ]
+  },
+  {
+    "id": "vs-imp-027",
+    "text": "Jeśli Kuba przyjdzie wcześniej, {0} na nas przed kinem.",
+    "ru": "Если Куба придёт раньше, пусть подождёт нас у кинотеатра.",
+    "lemma": "zaczekać",
+    "cell": "imp:3sg",
+    "clue": [
+      "Kuba"
+    ]
+  },
+  {
+    "id": "vs-imp-028",
+    "text": "Ewo, {0} na mnie, jestem tutaj!",
+    "ru": "Ева, посмотри на меня, я здесь!",
+    "lemma": "spojrzeć",
+    "cell": "imp:2sg",
+    "clue": [
+      "Ewo"
+    ]
+  },
+  {
+    "id": "vs-imp-029",
+    "text": "Studenci, {0} prace do piątku!",
+    "ru": "Студенты, сдайте работы до пятницы!",
+    "lemma": "oddać",
+    "cell": "imp:2pl",
+    "clue": [
+      "Studenci"
+    ]
+  },
+  {
+    "id": "vs-imp-030",
+    "text": "Olu, {0} cicho, dziecko śpi!",
+    "ru": "Оля, тише (будь тихо), ребёнок спит!",
+    "lemma": "być",
+    "cell": "imp:2sg",
+    "clue": [
+      "Olu"
+    ]
+  },
+  {
+    "id": "vs-imp-031",
+    "text": "Chłopcy, {0} grzeczni u babci!",
+    "ru": "Мальчики, будьте послушными у бабушки!",
+    "lemma": "być",
+    "cell": "imp:2pl",
+    "clue": [
+      "Chłopcy"
+    ]
+  },
+  {
+    "id": "vs-pol-001",
+    "text": "Panie doktorze, {0} tutaj.",
+    "ru": "Доктор, садитесь сюда.",
+    "lemma": "usiąść",
+    "cell": "pol:pan",
+    "clue": [
+      "Panie"
+    ]
+  },
+  {
+    "id": "vs-pol-002",
+    "text": "Pani Anno, {0} chwilę, zaraz wracam.",
+    "ru": "Пани Анна, подождите минутку, я сейчас вернусь.",
+    "lemma": "poczekać",
+    "cell": "pol:pani",
+    "clue": [
+      "Pani"
+    ]
+  },
+  {
+    "id": "vs-pol-003",
+    "text": "Proszę państwa, {0} telefony przed koncertem.",
+    "ru": "Дамы и господа, выключите, пожалуйста, телефоны перед концертом.",
+    "lemma": "wyłączyć",
+    "cell": "pol:państwo",
+    "clue": [
+      "państwa"
+    ]
+  },
+  {
+    "id": "vs-pol-004",
+    "text": "Szanowni państwo, {0} do środka!",
+    "ru": "Уважаемые гости, проходите внутрь!",
+    "lemma": "wejść",
+    "cell": "pol:państwo",
+    "clue": [
+      "państwo"
+    ]
+  },
+  {
+    "id": "vs-pol-005",
+    "text": "Panie Tomaszu, {0} mi ten dokument.",
+    "ru": "Пан Томаш, покажите мне этот документ.",
+    "lemma": "pokazać",
+    "cell": "pol:pan",
+    "clue": [
+      "Panie"
+    ]
+  },
+  {
+    "id": "vs-pol-006",
+    "text": "Przepraszam pana, {0}, którędy na dworzec.",
+    "ru": "Извините, скажите, пожалуйста, как пройти к вокзалу.",
+    "lemma": "powiedzieć",
+    "cell": "pol:pan",
+    "clue": [
+      "pana"
+    ]
+  },
+  {
+    "id": "vs-pol-007",
+    "text": "Pani profesor, {0} to jeszcze raz.",
+    "ru": "Пани профессор, объясните это ещё раз.",
+    "lemma": "wyjaśnić",
+    "cell": "pol:pani",
+    "clue": [
+      "Pani"
+    ]
+  },
+  {
+    "id": "vs-pol-008",
+    "text": "Panie kierowco, {0} autobus na następnym przystanku!",
+    "ru": "Водитель, остановите автобус на следующей остановке!",
+    "lemma": "zatrzymać",
+    "cell": "pol:pan",
+    "clue": [
+      "Panie"
+    ]
+  },
+  {
+    "id": "vs-pol-009",
+    "text": "Pani Marto, {0} jutro do biura o dziewiątej.",
+    "ru": "Пани Марта, приходите завтра в офис к девяти.",
+    "lemma": "przyjść",
+    "cell": "pol:pani",
+    "clue": [
+      "Pani"
+    ]
+  },
+  {
+    "id": "vs-pol-010",
+    "text": "Drodzy państwo, {0} chwilę, zaraz zaczynamy.",
+    "ru": "Дорогие гости, подождите минутку, сейчас начинаем.",
+    "lemma": "zaczekać",
+    "cell": "pol:państwo",
+    "clue": [
+      "państwo"
+    ]
+  },
+  {
+    "id": "vs-pol-011",
+    "text": "Panie Janie, {0} do mnie jutro.",
+    "ru": "Пан Ян, позвоните мне завтра.",
+    "lemma": "zadzwonić",
+    "cell": "pol:pan",
+    "clue": [
+      "Panie"
+    ]
+  },
+  {
+    "id": "vs-pol-012",
+    "text": "Pani Ewo, {0} drzwi, jest przeciąg.",
+    "ru": "Пани Ева, закройте дверь, сквозняк.",
+    "lemma": "zamknąć",
+    "cell": "pol:pani",
+    "clue": [
+      "Pani"
+    ]
+  },
+  {
+    "id": "vs-pol-013",
+    "text": "Szanowni państwo, {0} bilety do kontroli.",
+    "ru": "Уважаемые пассажиры, предъявите билеты для проверки.",
+    "lemma": "pokazać",
+    "cell": "pol:państwo",
+    "clue": [
+      "państwo"
+    ]
+  },
+  {
+    "id": "vs-pol-014",
+    "text": "Panie Pawle, {0} dzisiaj wcześniej do domu.",
+    "ru": "Пан Павел, идите сегодня домой пораньше.",
+    "lemma": "iść",
+    "cell": "pol:pan",
+    "clue": [
+      "Panie"
+    ]
+  },
+  {
+    "id": "vs-pol-015",
+    "text": "Pani doktor, {0} moje wyniki.",
+    "ru": "Доктор (пани), проверьте мои результаты.",
+    "lemma": "sprawdzić",
+    "cell": "pol:pani",
+    "clue": [
+      "Pani"
+    ]
+  },
+  {
+    "id": "vs-neg-001",
+    "text": "Kasiu, {0} okna, jest gorąco!",
+    "ru": "Кася, не закрывай окно, жарко!",
+    "lemma": "zamknąć",
+    "cell": "neg:2sg",
+    "clue": [
+      "Kasiu"
+    ]
+  },
+  {
+    "id": "vs-neg-002",
+    "text": "Tomku, {0} o mnie!",
+    "ru": "Томек, не забывай обо мне!",
+    "lemma": "zapomnieć",
+    "cell": "neg:2sg",
+    "clue": [
+      "Tomku"
+    ]
+  },
+  {
+    "id": "vs-neg-003",
+    "text": "Dzieci, {0} same przez ulicę!",
+    "ru": "Дети, не переходите улицу одни!",
+    "lemma": "przejść",
+    "cell": "neg:2pl",
+    "clue": [
+      "Dzieci"
+    ]
+  },
+  {
+    "id": "vs-neg-004",
+    "text": "Olu, {0} mu tych pieniędzy!",
+    "ru": "Оля, не давай ему этих денег!",
+    "lemma": "dać",
+    "cell": "neg:2sg",
+    "clue": [
+      "Olu"
+    ]
+  },
+  {
+    "id": "vs-neg-005",
+    "text": "Marku, {0} jeszcze, film się nie skończył!",
+    "ru": "Марек, не уходи ещё, фильм не кончился!",
+    "lemma": "wyjść",
+    "cell": "neg:2sg",
+    "clue": [
+      "Marku"
+    ]
+  },
+  {
+    "id": "vs-neg-006",
+    "text": "Chłopcy, {0} kamieniami!",
+    "ru": "Мальчики, не бросайтесь камнями!",
+    "lemma": "rzucić",
+    "cell": "neg:2pl",
+    "clue": [
+      "Chłopcy"
+    ]
+  },
+  {
+    "id": "vs-neg-007",
+    "text": "Aniu, {0} tego ciasta, jest dla gości!",
+    "ru": "Аня, не ешь этот пирог, он для гостей!",
+    "lemma": "zjeść",
+    "cell": "neg:2sg",
+    "clue": [
+      "Aniu"
+    ]
+  },
+  {
+    "id": "vs-neg-008",
+    "text": "Tato, {0} telewizora, oglądam mecz!",
+    "ru": "Папа, не выключай телевизор, я смотрю матч!",
+    "lemma": "wyłączyć",
+    "cell": "neg:2sg",
+    "clue": [
+      "Tato"
+    ]
+  },
+  {
+    "id": "vs-neg-009",
+    "text": "Proszę was, {0} nikomu tego listu!",
+    "ru": "Прошу вас, не показывайте никому это письмо!",
+    "lemma": "pokazać",
+    "cell": "neg:2pl",
+    "clue": [
+      "was"
+    ]
+  },
+  {
+    "id": "vs-neg-010",
+    "text": "Basiu, {0} tej sukienki, jest za droga!",
+    "ru": "Бася, не покупай это платье, оно слишком дорогое!",
+    "lemma": "kupić",
+    "cell": "neg:2sg",
+    "clue": [
+      "Basiu"
+    ]
+  },
+  {
+    "id": "vs-neg-011",
+    "text": "Kochani, {0} na mnie, jedźcie beze mnie!",
+    "ru": "Дорогие, не ждите меня, езжайте без меня!",
+    "lemma": "poczekać",
+    "cell": "neg:2pl",
+    "clue": [
+      "Kochani"
+    ]
+  },
+  {
+    "id": "vs-neg-012",
+    "text": "Jacku, {0} do niej teraz, ona śpi!",
+    "ru": "Яцек, не звони ей сейчас, она спит!",
+    "lemma": "zadzwonić",
+    "cell": "neg:2sg",
+    "clue": [
+      "Jacku"
+    ]
+  },
+  {
+    "id": "vs-neg-013",
+    "text": "Ewo, {0} nic mamie, to niespodzianka!",
+    "ru": "Ева, ничего не говори маме, это сюрприз!",
+    "lemma": "powiedzieć",
+    "cell": "neg:2sg",
+    "clue": [
+      "Ewo"
+    ]
+  },
+  {
+    "id": "vs-neg-014",
+    "text": "Dzieci, {0} drzwi obcym!",
+    "ru": "Дети, не открывайте дверь чужим!",
+    "lemma": "otworzyć",
+    "cell": "neg:2pl",
+    "clue": [
+      "Dzieci"
+    ]
+  },
+  {
+    "id": "vs-neg-015",
+    "text": "Piotrze, {0} mnie samej w domu!",
+    "ru": "Пётр, не оставляй меня одну дома!",
+    "lemma": "zostawić",
+    "cell": "neg:2sg",
+    "clue": [
+      "Piotrze"
+    ]
+  },
+  {
+    "id": "vs-neg-016",
+    "text": "Słuchaj, {0} mu, to kłamca!",
+    "ru": "Слушай, не верь ему, он лжец!",
+    "lemma": "uwierzyć",
+    "cell": "neg:2sg",
+    "clue": [
+      "Słuchaj"
+    ]
+  },
+  {
+    "id": "vs-neg-017",
+    "text": "Zosiu, {0} tej walizki, jest za ciężka!",
+    "ru": "Зося, не поднимай этот чемодан, он слишком тяжёлый!",
+    "lemma": "podnieść",
+    "cell": "neg:2sg",
+    "clue": [
+      "Zosiu"
+    ]
+  },
+  {
+    "id": "vs-cond-001",
+    "text": "Byłam taka zmęczona, że {0} cały dzień.",
+    "ru": "Я была такая уставшая, что проспала бы весь день.",
+    "lemma": "spać",
+    "cell": "cond:1sg:f",
+    "clue": [
+      "Byłam"
+    ]
+  },
+  {
+    "id": "vs-cond-002",
+    "text": "Chętnie {0} z tobą do kina, ale jestem chory.",
+    "ru": "Я бы с радостью пошёл с тобой в кино, но я болен.",
+    "lemma": "pójść",
+    "cell": "cond:1sg:m",
+    "clue": [
+      "chory"
+    ]
+  },
+  {
+    "id": "vs-cond-003",
+    "text": "Chętnie {0} ten dom, ale jestem biedna.",
+    "ru": "Я бы с радостью купила этот дом, но я бедная.",
+    "lemma": "kupić",
+    "cell": "cond:1sg:f",
+    "clue": [
+      "biedna"
+    ]
+  },
+  {
+    "id": "vs-cond-004",
+    "text": "Marku, czy {0} mi tę książkę?",
+    "ru": "Марек, ты бы не дал мне эту книгу?",
+    "lemma": "dać",
+    "cell": "cond:2sg:m",
+    "clue": [
+      "Marku"
+    ]
+  },
+  {
+    "id": "vs-cond-005",
+    "text": "Olu, czy {0} mi jutro?",
+    "ru": "Оля, ты бы не помогла мне завтра?",
+    "lemma": "pomóc",
+    "cell": "cond:2sg:f",
+    "clue": [
+      "Olu"
+    ]
+  },
+  {
+    "id": "vs-cond-006",
+    "text": "Tomek mówi, że {0} wszystko, żeby wygrać.",
+    "ru": "Томек говорит, что сделал бы всё, чтобы выиграть.",
+    "lemma": "zrobić",
+    "cell": "cond:3sg:m",
+    "clue": [
+      "Tomek"
+    ]
+  },
+  {
+    "id": "vs-cond-007",
+    "text": "Babcia mówi, że chętnie {0} do nas w niedzielę.",
+    "ru": "Бабушка говорит, что с радостью пришла бы к нам в воскресенье.",
+    "lemma": "przyjść",
+    "cell": "cond:3sg:f",
+    "clue": [
+      "Babcia"
+    ]
+  },
+  {
+    "id": "vs-cond-008",
+    "text": "To dziecko {0} cały dzień, gdyby mogło.",
+    "ru": "Этот ребёнок спал бы весь день, если бы мог.",
+    "lemma": "spać",
+    "cell": "cond:3sg:n",
+    "clue": [
+      "dziecko",
+      "mogło"
+    ]
+  },
+  {
+    "id": "vs-cond-009",
+    "text": "My, chłopaki, chętnie {0} w piłkę.",
+    "ru": "Мы, ребята, с удовольствием поиграли бы в футбол.",
+    "lemma": "grać",
+    "cell": "cond:1pl:m-pers",
+    "clue": [
+      "chłopaki"
+    ]
+  },
+  {
+    "id": "vs-cond-010",
+    "text": "My, dziewczyny, chętnie {0} na zakupy.",
+    "ru": "Мы, девчонки, с удовольствием пошли бы за покупками.",
+    "lemma": "pójść",
+    "cell": "cond:1pl:other",
+    "clue": [
+      "dziewczyny"
+    ]
+  },
+  {
+    "id": "vs-cond-011",
+    "text": "Chłopaki, czy {0} na mnie chwilę?",
+    "ru": "Ребята, вы бы не подождали меня минутку?",
+    "lemma": "zaczekać",
+    "cell": "cond:2pl:m-pers",
+    "clue": [
+      "Chłopaki"
+    ]
+  },
+  {
+    "id": "vs-cond-012",
+    "text": "Dziewczyny, czy {0} mi z tym pudłem?",
+    "ru": "Девчонки, вы бы не помогли мне с этой коробкой?",
+    "lemma": "pomóc",
+    "cell": "cond:2pl:other",
+    "clue": [
+      "Dziewczyny"
+    ]
+  },
+  {
+    "id": "vs-cond-013",
+    "text": "Rodzice mówią, że {0} nowy samochód, gdyby mieli pieniądze.",
+    "ru": "Родители говорят, что купили бы новую машину, если бы у них были деньги.",
+    "lemma": "kupić",
+    "cell": "cond:3pl:m-pers",
+    "clue": [
+      "Rodzice",
+      "mieli"
+    ]
+  },
+  {
+    "id": "vs-cond-014",
+    "text": "Koleżanki mówią, że chętnie {0} z nami.",
+    "ru": "Подруги говорят, что с радостью поехали бы с нами.",
+    "lemma": "pojechać",
+    "cell": "cond:3pl:other",
+    "clue": [
+      "Koleżanki"
+    ]
+  },
+  {
+    "id": "vs-cond-015",
+    "text": "Ewo, na twoim miejscu {0} z nim — powiedział Adam.",
+    "ru": "«Ева, на твоём месте я бы с ним поговорил», — сказал Адам.",
+    "lemma": "porozmawiać",
+    "cell": "cond:1sg:m",
+    "clue": [
+      "powiedział"
+    ]
+  },
+  {
+    "id": "vs-cond-016",
+    "text": "Na twoim miejscu {0} do lekarza — powiedziała mama.",
+    "ru": "«На твоём месте я бы пошла к врачу», — сказала мама.",
+    "lemma": "pójść",
+    "cell": "cond:1sg:f",
+    "clue": [
+      "powiedziała"
+    ]
+  },
+  {
+    "id": "vs-cond-017",
+    "text": "Czy {0} coś, Pawle? — zapytała mama.",
+    "ru": "«Павел, ты бы съел что-нибудь?» — спросила мама.",
+    "lemma": "zjeść",
+    "cell": "cond:2sg:m",
+    "clue": [
+      "Pawle"
+    ]
+  },
+  {
+    "id": "vs-cond-018",
+    "text": "Ona {0} ci, gdyby wiedziała.",
+    "ru": "Она бы тебе помогла, если бы знала.",
+    "lemma": "pomóc",
+    "cell": "cond:3sg:f",
+    "clue": [
+      "Ona",
+      "wiedziała"
+    ]
+  },
+  {
+    "id": "vs-cond-019",
+    "text": "Oni {0} ci prawdę, gdyby ją znali.",
+    "ru": "Они бы сказали тебе правду, если бы её знали.",
+    "lemma": "powiedzieć",
+    "cell": "cond:3pl:m-pers",
+    "clue": [
+      "Oni",
+      "znali"
+    ]
+  },
+  {
+    "id": "vs-cond-020",
+    "text": "Z przyjemnością {0} ten list — powiedział Marek.",
+    "ru": "«С удовольствием прочитал бы это письмо», — сказал Марек.",
+    "lemma": "przeczytać",
+    "cell": "cond:1sg:m",
+    "clue": [
+      "powiedział"
+    ]
+  },
+  {
+    "id": "vs-cond-021",
+    "text": "Bez ciebie {0} bardzo smutna.",
+    "ru": "Без тебя я была бы очень грустной.",
+    "lemma": "być",
+    "cell": "cond:1sg:f",
+    "clue": [
+      "smutna"
+    ]
+  },
+  {
+    "id": "vs-gdyby-001",
+    "text": "{0} więcej czasu, pojechałabym nad morze.",
+    "ru": "Если бы у меня было больше времени, я бы поехала на море.",
+    "lemma": "mieć",
+    "cell": "gdyby:1sg:f",
+    "clue": [
+      "pojechałabym"
+    ]
+  },
+  {
+    "id": "vs-gdyby-002",
+    "text": "{0} więcej pieniędzy, kupiłbym nowy rower.",
+    "ru": "Если бы у меня было больше денег, я бы купил новый велосипед.",
+    "lemma": "mieć",
+    "cell": "gdyby:1sg:m",
+    "clue": [
+      "kupiłbym"
+    ]
+  },
+  {
+    "id": "vs-gdyby-003",
+    "text": "{0} prawdę, nie byłbyś taki spokojny.",
+    "ru": "Если бы ты знал правду, ты бы не был таким спокойным.",
+    "lemma": "wiedzieć",
+    "cell": "gdyby:2sg:m",
+    "clue": [
+      "byłbyś",
+      "spokojny"
+    ]
+  },
+  {
+    "id": "vs-gdyby-004",
+    "text": "{0} wcześniej, zdążyłabyś na pociąg.",
+    "ru": "Если бы ты вышла раньше, ты бы успела на поезд.",
+    "lemma": "wyjść",
+    "cell": "gdyby:2sg:f",
+    "clue": [
+      "zdążyłabyś"
+    ]
+  },
+  {
+    "id": "vs-gdyby-005",
+    "text": "{0} tę książkę, zrozumiałbyś mnie.",
+    "ru": "Если бы ты прочитал эту книгу, ты бы меня понял.",
+    "lemma": "przeczytać",
+    "cell": "gdyby:2sg:m",
+    "clue": [
+      "zrozumiałbyś"
+    ]
+  },
+  {
+    "id": "vs-gdyby-006",
+    "text": "Kasia byłaby szczęśliwa, {0} do niej Marek.",
+    "ru": "Кася была бы счастлива, если бы ей позвонил Марек.",
+    "lemma": "zadzwonić",
+    "cell": "gdyby:3sg:m",
+    "clue": [
+      "Marek"
+    ]
+  },
+  {
+    "id": "vs-gdyby-007",
+    "text": "Ola nie spóźniłaby się, {0} wcześniej z domu.",
+    "ru": "Оля бы не опоздала, если бы вышла из дома раньше.",
+    "lemma": "wyjść",
+    "cell": "gdyby:3sg:f",
+    "clue": [
+      "Ola",
+      "spóźniłaby"
+    ]
+  },
+  {
+    "id": "vs-gdyby-008",
+    "text": "To dziecko nie płakałoby, {0} dłużej.",
+    "ru": "Этот ребёнок не плакал бы, если бы спал подольше.",
+    "lemma": "spać",
+    "cell": "gdyby:3sg:n",
+    "clue": [
+      "dziecko",
+      "płakałoby"
+    ]
+  },
+  {
+    "id": "vs-gdyby-009",
+    "text": "{0} razem, szybciej skończylibyśmy.",
+    "ru": "Если бы мы работали вместе, мы бы быстрее закончили.",
+    "lemma": "pracować",
+    "cell": "gdyby:1pl:m-pers",
+    "clue": [
+      "skończylibyśmy"
+    ]
+  },
+  {
+    "id": "vs-gdyby-010",
+    "text": "{0} wcześniej, nie stałybyśmy w kolejce.",
+    "ru": "Если бы мы пришли раньше, мы бы не стояли в очереди.",
+    "lemma": "przyjść",
+    "cell": "gdyby:1pl:other",
+    "clue": [
+      "stałybyśmy"
+    ]
+  },
+  {
+    "id": "vs-gdyby-011",
+    "text": "{0} mapę, nie zgubilibyście się.",
+    "ru": "Если бы у вас была карта, вы бы не заблудились.",
+    "lemma": "mieć",
+    "cell": "gdyby:2pl:m-pers",
+    "clue": [
+      "zgubilibyście"
+    ]
+  },
+  {
+    "id": "vs-gdyby-012",
+    "text": "{0} mojej rady, nie popełniłybyście tego błędu.",
+    "ru": "Если бы вы послушали моего совета, вы бы не совершили эту ошибку.",
+    "lemma": "słuchać",
+    "cell": "gdyby:2pl:other",
+    "clue": [
+      "popełniłybyście"
+    ]
+  },
+  {
+    "id": "vs-gdyby-013",
+    "text": "Moi bracia przyszliby, {0} o imprezie.",
+    "ru": "Мои братья пришли бы, если бы знали о вечеринке.",
+    "lemma": "wiedzieć",
+    "cell": "gdyby:3pl:m-pers",
+    "clue": [
+      "bracia",
+      "przyszliby"
+    ]
+  },
+  {
+    "id": "vs-gdyby-014",
+    "text": "Koleżanki pomogłyby ci, {0} czas.",
+    "ru": "Подруги помогли бы тебе, если бы у них было время.",
+    "lemma": "mieć",
+    "cell": "gdyby:3pl:other",
+    "clue": [
+      "Koleżanki",
+      "pomogłyby"
+    ]
+  },
+  {
+    "id": "vs-gdyby-015",
+    "text": "{0} bogata, podróżowałabym po świecie.",
+    "ru": "Если бы я была богатой, я бы путешествовала по миру.",
+    "lemma": "być",
+    "cell": "gdyby:1sg:f",
+    "clue": [
+      "bogata"
+    ]
+  },
+  {
+    "id": "vs-gdyby-016",
+    "text": "{0} na twoim miejscu, nie robiłbym tego.",
+    "ru": "Если бы я был на твоём месте, я бы этого не делал.",
+    "lemma": "być",
+    "cell": "gdyby:1sg:m",
+    "clue": [
+      "robiłbym"
+    ]
+  },
+  {
+    "id": "vs-gdyby-017",
+    "text": "{0} z nim, wiedziałabyś, o co chodzi.",
+    "ru": "Если бы ты поговорила с ним, ты бы знала, в чём дело.",
+    "lemma": "porozmawiać",
+    "cell": "gdyby:2sg:f",
+    "clue": [
+      "wiedziałabyś"
+    ]
+  },
+  {
+    "id": "vs-gdyby-018",
+    "text": "{0} tutaj, zobaczylibyśmy więcej.",
+    "ru": "Если бы мы остались здесь, мы бы увидели больше.",
+    "lemma": "zostać",
+    "cell": "gdyby:1pl:m-pers",
+    "clue": [
+      "zobaczylibyśmy"
+    ]
+  },
+  {
+    "id": "vs-gdyby-019",
+    "text": "Marek byłby zdrowszy, {0} mniej słodyczy.",
+    "ru": "Марек был бы здоровее, если бы ел меньше сладкого.",
+    "lemma": "jeść",
+    "cell": "gdyby:3sg:m",
+    "clue": [
+      "Marek",
+      "byłby"
+    ]
+  },
+  {
+    "id": "vs-gdyby-020",
+    "text": "{0} do mnie wczoraj, Pawle, wszystko bym ci wyjaśniła.",
+    "ru": "Павел, если бы ты позвонил мне вчера, я бы тебе всё объяснила.",
+    "lemma": "zadzwonić",
+    "cell": "gdyby:2sg:m",
+    "clue": [
+      "Pawle"
+    ]
+  },
+  {
+    "id": "vs-gdyby-021",
+    "text": "{0} ten film, płakałybyście.",
+    "ru": "Если бы вы посмотрели этот фильм, вы бы плакали.",
+    "lemma": "zobaczyć",
+    "cell": "gdyby:2pl:other",
+    "clue": [
+      "płakałybyście"
+    ]
+  },
+  {
+    "id": "vs-gdyby-022",
+    "text": "Dzieci byłyby szczęśliwe, {0} psa.",
+    "ru": "Дети были бы счастливы, если бы у них появилась собака.",
+    "lemma": "dostać",
+    "cell": "gdyby:3pl:other",
+    "clue": [
+      "Dzieci",
+      "byłyby"
+    ]
+  }
+]

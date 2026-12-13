@@ -1,4 +1,4 @@
-// Проверка контента модулей «Падежи», «Чанки» и «Диалоги»: npm run validate
+// Проверка контента модулей «Падежи», «Чанки», «Диалоги» и «Глаголы»: npm run validate
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Adjective, Guide, Lexeme, Pronoun, Reference, Rule, Sentence } from '../src/modules/cases/types';
@@ -18,6 +18,8 @@ import { chunksReport, validateChunks, validateTopics } from '../src/modules/chu
 import { mainThemes } from '../src/modules/dialogs/themes';
 import type { Dialog } from '../src/modules/dialogs/types';
 import { chunksWithoutDialog, dialogsReport, validateDialogs } from '../src/modules/dialogs/validate';
+import type { Verb, VerbSentence } from '../src/modules/verbs/types';
+import { sentencesReport, validateVerbs, validateVerbSentences, verbsReport } from '../src/modules/verbs/validate';
 
 const dataDir = join(import.meta.dirname, '..', 'src', 'modules', 'cases', 'data');
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
@@ -45,6 +47,9 @@ const dialogsDir = join(import.meta.dirname, '..', 'src', 'modules', 'dialogs', 
 const dialogs = readdirSync(dialogsDir)
   .filter((f) => f.endsWith('.json'))
   .flatMap((f) => readJson<Dialog[]>(join(dialogsDir, f)));
+const verbs = readJson<Verb[]>(join(import.meta.dirname, '..', 'src', 'modules', 'verbs', 'data', 'verbs.json'));
+const verbSentences = readJson<VerbSentence[]>(join(import.meta.dirname, '..', 'src', 'modules', 'verbs', 'data', 'sentences.json'));
+const verbSentenceCheck = validateVerbSentences(verbSentences, verbs);
 const themes = mainThemes([...topics].sort((a, b) => a.order - b.order), topicGroups);
 
 const results = [
@@ -58,6 +63,8 @@ const results = [
   validateTopics(topics, topicGroups),
   validateChunks(chunks, topics, new Set(rules.map((r) => r.id))),
   validateDialogs(dialogs, themes, new Set(rules.map((r) => r.id)), new Set(chunks.map((c) => c.id))),
+  validateVerbs(verbs),
+  { errors: verbSentenceCheck.errors, warnings: [] },
 ];
 const errors = results.flatMap((r) => r.errors);
 const warnings = results.flatMap((r) => r.warnings);
@@ -81,6 +88,9 @@ if (orphans.length) {
   console.log(`  ⚠ чанков без диалога: ${orphans.length}`);
   for (const id of orphans) console.log(`    - ${id}: ${byId.get(id)!.pl}`);
 }
+console.log(verbsReport(verbs));
+console.log(sentencesReport(verbSentences));
+for (const w of verbSentenceCheck.warnings) console.log(`  ⚠ ${w}`);
 if (warnings.length) console.log(`\nПредупреждений: ${warnings.length} (разнообразие предложений)`);
 
 if (errors.length) {

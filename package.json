@@ -11,7 +11,8 @@
     "test": "vitest run",
     "validate": "tsx scripts/validate-data.ts",
     "lexemes:wiktionary": "tsx scripts/wiktionary-lexemes.ts",
-    "adjectives:wiktionary": "tsx scripts/wiktionary-adjectives.ts"
+    "adjectives:wiktionary": "tsx scripts/wiktionary-adjectives.ts",
+    "verbs:wiktionary": "tsx scripts/wiktionary-verbs.ts"
   },
   "dependencies": {
     "dexie": "^4.4.7",

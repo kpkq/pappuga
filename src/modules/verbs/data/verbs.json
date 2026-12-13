@@ -1,0 +1,7068 @@
+[
+  {
+    "lemma": "być",
+    "translation": "быть",
+    "aspect": "impf",
+    "rank": 1,
+    "pres": {
+      "1sg": "jestem",
+      "2sg": "jesteś",
+      "3sg": "jest",
+      "1pl": "jesteśmy",
+      "2pl": "jesteście",
+      "3pl": "są"
+    },
+    "past": {
+      "3sg:m": "był",
+      "3pl:m-pers": "byli",
+      "3sg:f": "była",
+      "3pl:other": "były",
+      "3sg:n": "było"
+    },
+    "imp": {
+      "2sg": "bądź",
+      "3sg": "niech będzie",
+      "1pl": "bądźmy",
+      "2pl": "bądźcie",
+      "3pl": "niech będą"
+    },
+    "cond": {
+      "1sg:m": "byłbym",
+      "2sg:m": "byłbyś",
+      "3sg:m": "byłby",
+      "1pl:m-pers": "bylibyśmy",
+      "2pl:m-pers": "bylibyście",
+      "3pl:m-pers": "byliby",
+      "1sg:f": "byłabym",
+      "2sg:f": "byłabyś",
+      "3sg:f": "byłaby",
+      "1pl:other": "byłybyśmy",
+      "2pl:other": "byłybyście",
+      "3pl:other": "byłyby",
+      "3sg:n": "byłoby"
+    }
+  },
+  {
+    "lemma": "powiedzieć",
+    "translation": "сказать",
+    "aspect": "pf",
+    "rank": 2,
+    "pair": "mówić",
+    "pres": {
+      "1sg": "powiem",
+      "2sg": "powiesz",
+      "3sg": "powie",
+      "1pl": "powiemy",
+      "2pl": "powiecie",
+      "3pl": "powiedzą"
+    },
+    "past": {
+      "3sg:m": "powiedział",
+      "3pl:m-pers": "powiedzieli",
+      "3sg:f": "powiedziała",
+      "3pl:other": "powiedziały",
+      "3sg:n": "powiedziało"
+    },
+    "imp": {
+      "2sg": "powiedz",
+      "3sg": "niech powie",
+      "1pl": "powiedzmy",
+      "2pl": "powiedzcie",
+      "3pl": "niech powiedzą"
+    },
+    "cond": {
+      "1sg:m": "powiedziałbym",
+      "2sg:m": "powiedziałbyś",
+      "3sg:m": "powiedziałby",
+      "1pl:m-pers": "powiedzielibyśmy",
+      "2pl:m-pers": "powiedzielibyście",
+      "3pl:m-pers": "powiedzieliby",
+      "1sg:f": "powiedziałabym",
+      "2sg:f": "powiedziałabyś",
+      "3sg:f": "powiedziałaby",
+      "1pl:other": "powiedziałybyśmy",
+      "2pl:other": "powiedziałybyście",
+      "3pl:other": "powiedziałyby",
+      "3sg:n": "powiedziałoby"
+    }
+  },
+  {
+    "lemma": "zrobić",
+    "translation": "сделать",
+    "aspect": "pf",
+    "rank": 3,
+    "pair": "robić",
+    "pres": {
+      "1sg": "zrobię",
+      "2sg": "zrobisz",
+      "3sg": "zrobi",
+      "1pl": "zrobimy",
+      "2pl": "zrobicie",
+      "3pl": "zrobią"
+    },
+    "past": {
+      "3sg:m": "zrobił",
+      "3pl:m-pers": "zrobili",
+      "3sg:f": "zrobiła",
+      "3pl:other": "zrobiły",
+      "3sg:n": "zrobiło"
+    },
+    "imp": {
+      "2sg": "zrób",
+      "3sg": "niech zrobi",
+      "1pl": "zróbmy",
+      "2pl": "zróbcie",
+      "3pl": "niech zrobią"
+    },
+    "cond": {
+      "1sg:m": "zrobiłbym",
+      "2sg:m": "zrobiłbyś",
+      "3sg:m": "zrobiłby",
+      "1pl:m-pers": "zrobilibyśmy",
+      "2pl:m-pers": "zrobilibyście",
+      "3pl:m-pers": "zrobiliby",
+      "1sg:f": "zrobiłabym",
+      "2sg:f": "zrobiłabyś",
+      "3sg:f": "zrobiłaby",
+      "1pl:other": "zrobiłybyśmy",
+      "2pl:other": "zrobiłybyście",
+      "3pl:other": "zrobiłyby",
+      "3sg:n": "zrobiłoby"
+    }
+  },
+  {
+    "lemma": "mieć",
+    "translation": "иметь",
+    "aspect": "impf",
+    "rank": 4,
+    "pres": {
+      "1sg": "mam",
+      "2sg": "masz",
+      "3sg": "ma",
+      "1pl": "mamy",
+      "2pl": "macie",
+      "3pl": "mają"
+    },
+    "past": {
+      "3sg:m": "miał",
+      "3pl:m-pers": "mieli",
+      "3sg:f": "miała",
+      "3pl:other": "miały",
+      "3sg:n": "miało"
+    },
+    "imp": {
+      "2sg": "miej",
+      "3sg": "niech ma",
+      "1pl": "miejmy",
+      "2pl": "miejcie",
+      "3pl": "niech mają"
+    },
+    "cond": {
+      "1sg:m": "miałbym",
+      "2sg:m": "miałbyś",
+      "3sg:m": "miałby",
+      "1pl:m-pers": "mielibyśmy",
+      "2pl:m-pers": "mielibyście",
+      "3pl:m-pers": "mieliby",
+      "1sg:f": "miałabym",
+      "2sg:f": "miałabyś",
+      "3sg:f": "miałaby",
+      "1pl:other": "miałybyśmy",
+      "2pl:other": "miałybyście",
+      "3pl:other": "miałyby",
+      "3sg:n": "miałoby"
+    }
+  },
+  {
+    "lemma": "mówić",
+    "translation": "говорить",
+    "aspect": "impf",
+    "rank": 5,
+    "pres": {
+      "1sg": "mówię",
+      "2sg": "mówisz",
+      "3sg": "mówi",
+      "1pl": "mówimy",
+      "2pl": "mówicie",
+      "3pl": "mówią"
+    },
+    "past": {
+      "3sg:m": "mówił",
+      "3pl:m-pers": "mówili",
+      "3sg:f": "mówiła",
+      "3pl:other": "mówiły",
+      "3sg:n": "mówiło"
+    },
+    "imp": {
+      "2sg": "mów",
+      "3sg": "niech mówi",
+      "1pl": "mówmy",
+      "2pl": "mówcie",
+      "3pl": "niech mówią"
+    },
+    "cond": {
+      "1sg:m": "mówiłbym",
+      "2sg:m": "mówiłbyś",
+      "3sg:m": "mówiłby",
+      "1pl:m-pers": "mówilibyśmy",
+      "2pl:m-pers": "mówilibyście",
+      "3pl:m-pers": "mówiliby",
+      "1sg:f": "mówiłabym",
+      "2sg:f": "mówiłabyś",
+      "3sg:f": "mówiłaby",
+      "1pl:other": "mówiłybyśmy",
+      "2pl:other": "mówiłybyście",
+      "3pl:other": "mówiłyby",
+      "3sg:n": "mówiłoby"
+    }
+  },
+  {
+    "lemma": "wiedzieć",
+    "translation": "знать",
+    "aspect": "impf",
+    "rank": 6,
+    "pres": {
+      "1sg": "wiem",
+      "2sg": "wiesz",
+      "3sg": "wie",
+      "1pl": "wiemy",
+      "2pl": "wiecie",
+      "3pl": "wiedzą"
+    },
+    "past": {
+      "3sg:m": "wiedział",
+      "3pl:m-pers": "wiedzieli",
+      "3sg:f": "wiedziała",
+      "3pl:other": "wiedziały",
+      "3sg:n": "wiedziało"
+    },
+    "imp": {
+      "2sg": "wiedz",
+      "3sg": "niech wie",
+      "1pl": "wiedzmy",
+      "2pl": "wiedzcie",
+      "3pl": "niech wiedzą"
+    },
+    "cond": {
+      "1sg:m": "wiedziałbym",
+      "2sg:m": "wiedziałbyś",
+      "3sg:m": "wiedziałby",
+      "1pl:m-pers": "wiedzielibyśmy",
+      "2pl:m-pers": "wiedzielibyście",
+      "3pl:m-pers": "wiedzieliby",
+      "1sg:f": "wiedziałabym",
+      "2sg:f": "wiedziałabyś",
+      "3sg:f": "wiedziałaby",
+      "1pl:other": "wiedziałybyśmy",
+      "2pl:other": "wiedziałybyście",
+      "3pl:other": "wiedziałyby",
+      "3sg:n": "wiedziałoby"
+    }
+  },
+  {
+    "lemma": "robić",
+    "translation": "делать",
+    "aspect": "impf",
+    "rank": 7,
+    "pair": "zrobić",
+    "pres": {
+      "1sg": "robię",
+      "2sg": "robisz",
+      "3sg": "robi",
+      "1pl": "robimy",
+      "2pl": "robicie",
+      "3pl": "robią"
+    },
+    "past": {
+      "3sg:m": "robił",
+      "3pl:m-pers": "robili",
+      "3sg:f": "robiła",
+      "3pl:other": "robiły",
+      "3sg:n": "robiło"
+    },
+    "imp": {
+      "2sg": "rób",
+      "3sg": "niech robi",
+      "1pl": "róbmy",
+      "2pl": "róbcie",
+      "3pl": "niech robią"
+    },
+    "cond": {
+      "1sg:m": "robiłbym",
+      "2sg:m": "robiłbyś",
+      "3sg:m": "robiłby",
+      "1pl:m-pers": "robilibyśmy",
+      "2pl:m-pers": "robilibyście",
+      "3pl:m-pers": "robiliby",
+      "1sg:f": "robiłabym",
+      "2sg:f": "robiłabyś",
+      "3sg:f": "robiłaby",
+      "1pl:other": "robiłybyśmy",
+      "2pl:other": "robiłybyście",
+      "3pl:other": "robiłyby",
+      "3sg:n": "robiłoby"
+    }
+  },
+  {
+    "lemma": "znaleźć",
+    "translation": "найти",
+    "aspect": "pf",
+    "rank": 8,
+    "pres": {
+      "1sg": "znajdę",
+      "2sg": "znajdziesz",
+      "3sg": "znajdzie",
+      "1pl": "znajdziemy",
+      "2pl": "znajdziecie",
+      "3pl": "znajdą"
+    },
+    "past": {
+      "3sg:m": "znalazł",
+      "3pl:m-pers": "znaleźli",
+      "3sg:f": "znalazła",
+      "3pl:other": "znalazły",
+      "3sg:n": "znalazło"
+    },
+    "imp": {
+      "2sg": "znajdź",
+      "3sg": "niech znajdzie",
+      "1pl": "znajdźmy",
+      "2pl": "znajdźcie",
+      "3pl": "niech znajdą"
+    },
+    "cond": {
+      "1sg:m": "znalazłbym",
+      "2sg:m": "znalazłbyś",
+      "3sg:m": "znalazłby",
+      "1pl:m-pers": "znaleźlibyśmy",
+      "2pl:m-pers": "znaleźlibyście",
+      "3pl:m-pers": "znaleźliby",
+      "1sg:f": "znalazłabym",
+      "2sg:f": "znalazłabyś",
+      "3sg:f": "znalazłaby",
+      "1pl:other": "znalazłybyśmy",
+      "2pl:other": "znalazłybyście",
+      "3pl:other": "znalazłyby",
+      "3sg:n": "znalazłoby"
+    }
+  },
+  {
+    "lemma": "zobaczyć",
+    "translation": "увидеть",
+    "aspect": "pf",
+    "rank": 9,
+    "pres": {
+      "1sg": "zobaczę",
+      "2sg": "zobaczysz",
+      "3sg": "zobaczy",
+      "1pl": "zobaczymy",
+      "2pl": "zobaczycie",
+      "3pl": "zobaczą"
+    },
+    "past": {
+      "3sg:m": "zobaczył",
+      "3pl:m-pers": "zobaczyli",
+      "3sg:f": "zobaczyła",
+      "3pl:other": "zobaczyły",
+      "3sg:n": "zobaczyło"
+    },
+    "imp": {
+      "2sg": "zobacz",
+      "3sg": "niech zobaczy",
+      "1pl": "zobaczmy",
+      "2pl": "zobaczcie",
+      "3pl": "niech zobaczą"
+    },
+    "cond": {
+      "1sg:m": "zobaczyłbym",
+      "2sg:m": "zobaczyłbyś",
+      "3sg:m": "zobaczyłby",
+      "1pl:m-pers": "zobaczylibyśmy",
+      "2pl:m-pers": "zobaczylibyście",
+      "3pl:m-pers": "zobaczyliby",
+      "1sg:f": "zobaczyłabym",
+      "2sg:f": "zobaczyłabyś",
+      "3sg:f": "zobaczyłaby",
+      "1pl:other": "zobaczyłybyśmy",
+      "2pl:other": "zobaczyłybyście",
+      "3pl:other": "zobaczyłyby",
+      "3sg:n": "zobaczyłoby"
+    }
+  },
+  {
+    "lemma": "iść",
+    "translation": "идти",
+    "aspect": "impf",
+    "rank": 10,
+    "pair": "pójść",
+    "pres": {
+      "1sg": "idę",
+      "2sg": "idziesz",
+      "3sg": "idzie",
+      "1pl": "idziemy",
+      "2pl": "idziecie",
+      "3pl": "idą"
+    },
+    "past": {
+      "3sg:m": "szedł",
+      "3pl:m-pers": "szli",
+      "3sg:f": "szła",
+      "3pl:other": "szły",
+      "3sg:n": "szło"
+    },
+    "imp": {
+      "2sg": "idź",
+      "3sg": "niech idzie",
+      "1pl": "idźmy",
+      "2pl": "idźcie",
+      "3pl": "niech idą"
+    },
+    "cond": {
+      "1sg:m": "szedłbym",
+      "2sg:m": "szedłbyś",
+      "3sg:m": "szedłby",
+      "1pl:m-pers": "szlibyśmy",
+      "2pl:m-pers": "szlibyście",
+      "3pl:m-pers": "szliby",
+      "1sg:f": "szłabym",
+      "2sg:f": "szłabyś",
+      "3sg:f": "szłaby",
+      "1pl:other": "szłybyśmy",
+      "2pl:other": "szłybyście",
+      "3pl:other": "szłyby",
+      "3sg:n": "szłoby"
+    }
+  },
+  {
+    "lemma": "dać",
+    "translation": "дать",
+    "aspect": "pf",
+    "rank": 11,
+    "pair": "dawać",
+    "pres": {
+      "1sg": "dam",
+      "2sg": "dasz",
+      "3sg": "da",
+      "1pl": "damy",
+      "2pl": "dacie",
+      "3pl": "dadzą"
+    },
+    "past": {
+      "3sg:m": "dał",
+      "3pl:m-pers": "dali",
+      "3sg:f": "dała",
+      "3pl:other": "dały",
+      "3sg:n": "dało"
+    },
+    "imp": {
+      "2sg": "daj",
+      "3sg": "niech da",
+      "1pl": "dajmy",
+      "2pl": "dajcie",
+      "3pl": "niech dadzą"
+    },
+    "cond": {
+      "1sg:m": "dałbym",
+      "2sg:m": "dałbyś",
+      "3sg:m": "dałby",
+      "1pl:m-pers": "dalibyśmy",
+      "2pl:m-pers": "dalibyście",
+      "3pl:m-pers": "daliby",
+      "1sg:f": "dałabym",
+      "2sg:f": "dałabyś",
+      "3sg:f": "dałaby",
+      "1pl:other": "dałybyśmy",
+      "2pl:other": "dałybyście",
+      "3pl:other": "dałyby",
+      "3sg:n": "dałoby"
+    }
+  },
+  {
+    "lemma": "zostać",
+    "translation": "остаться",
+    "aspect": "pf",
+    "rank": 12,
+    "pres": {
+      "1sg": "zostanę",
+      "2sg": "zostaniesz",
+      "3sg": "zostanie",
+      "1pl": "zostaniemy",
+      "2pl": "zostaniecie",
+      "3pl": "zostaną"
+    },
+    "past": {
+      "3sg:m": "został",
+      "3pl:m-pers": "zostali",
+      "3sg:f": "została",
+      "3pl:other": "zostały",
+      "3sg:n": "zostało"
+    },
+    "imp": {
+      "2sg": "zostań",
+      "3sg": "niech zostanie",
+      "1pl": "zostańmy",
+      "2pl": "zostańcie",
+      "3pl": "niech zostaną"
+    },
+    "cond": {
+      "1sg:m": "zostałbym",
+      "2sg:m": "zostałbyś",
+      "3sg:m": "zostałby",
+      "1pl:m-pers": "zostalibyśmy",
+      "2pl:m-pers": "zostalibyście",
+      "3pl:m-pers": "zostaliby",
+      "1sg:f": "zostałabym",
+      "2sg:f": "zostałabyś",
+      "3sg:f": "zostałaby",
+      "1pl:other": "zostałybyśmy",
+      "2pl:other": "zostałybyście",
+      "3pl:other": "zostałyby",
+      "3sg:n": "zostałoby"
+    }
+  },
+  {
+    "lemma": "stać",
+    "translation": "стоять",
+    "aspect": "impf",
+    "rank": 13,
+    "pres": {
+      "1sg": "stoję",
+      "2sg": "stoisz",
+      "3sg": "stoi",
+      "1pl": "stoimy",
+      "2pl": "stoicie",
+      "3pl": "stoją"
+    },
+    "past": {
+      "3sg:m": "stał",
+      "3pl:m-pers": "stali",
+      "3sg:f": "stała",
+      "3pl:other": "stały",
+      "3sg:n": "stało"
+    },
+    "imp": {
+      "2sg": "stój",
+      "3sg": "niech stoi",
+      "1pl": "stójmy",
+      "2pl": "stójcie",
+      "3pl": "niech stoją"
+    },
+    "cond": {
+      "1sg:m": "stałbym",
+      "2sg:m": "stałbyś",
+      "3sg:m": "stałby",
+      "1pl:m-pers": "stalibyśmy",
+      "2pl:m-pers": "stalibyście",
+      "3pl:m-pers": "staliby",
+      "1sg:f": "stałabym",
+      "2sg:f": "stałabyś",
+      "3sg:f": "stałaby",
+      "1pl:other": "stałybyśmy",
+      "2pl:other": "stałybyście",
+      "3pl:other": "stałyby",
+      "3sg:n": "stałoby"
+    }
+  },
+  {
+    "lemma": "myśleć",
+    "translation": "думать",
+    "aspect": "impf",
+    "rank": 14,
+    "pres": {
+      "1sg": "myślę",
+      "2sg": "myślisz",
+      "3sg": "myśli",
+      "1pl": "myślimy",
+      "2pl": "myślicie",
+      "3pl": "myślą"
+    },
+    "past": {
+      "3sg:m": "myślał",
+      "3pl:m-pers": "myśleli",
+      "3sg:f": "myślała",
+      "3pl:other": "myślały",
+      "3sg:n": "myślało"
+    },
+    "imp": {
+      "2sg": "myśl",
+      "3sg": "niech myśli",
+      "1pl": "myślmy",
+      "2pl": "myślcie",
+      "3pl": "niech myślą"
+    },
+    "cond": {
+      "1sg:m": "myślałbym",
+      "2sg:m": "myślałbyś",
+      "3sg:m": "myślałby",
+      "1pl:m-pers": "myślelibyśmy",
+      "2pl:m-pers": "myślelibyście",
+      "3pl:m-pers": "myśleliby",
+      "1sg:f": "myślałabym",
+      "2sg:f": "myślałabyś",
+      "3sg:f": "myślałaby",
+      "1pl:other": "myślałybyśmy",
+      "2pl:other": "myślałybyście",
+      "3pl:other": "myślałyby",
+      "3sg:n": "myślałoby"
+    }
+  },
+  {
+    "lemma": "żyć",
+    "translation": "жить",
+    "aspect": "impf",
+    "rank": 15,
+    "pres": {
+      "1sg": "żyję",
+      "2sg": "żyjesz",
+      "3sg": "żyje",
+      "1pl": "żyjemy",
+      "2pl": "żyjecie",
+      "3pl": "żyją"
+    },
+    "past": {
+      "3sg:m": "żył",
+      "3pl:m-pers": "żyli",
+      "3sg:f": "żyła",
+      "3pl:other": "żyły",
+      "3sg:n": "żyło"
+    },
+    "imp": {
+      "2sg": "żyj",
+      "3sg": "niech żyje",
+      "1pl": "żyjmy",
+      "2pl": "żyjcie",
+      "3pl": "niech żyją"
+    },
+    "cond": {
+      "1sg:m": "żyłbym",
+      "2sg:m": "żyłbyś",
+      "3sg:m": "żyłby",
+      "1pl:m-pers": "żylibyśmy",
+      "2pl:m-pers": "żylibyście",
+      "3pl:m-pers": "żyliby",
+      "1sg:f": "żyłabym",
+      "2sg:f": "żyłabyś",
+      "3sg:f": "żyłaby",
+      "1pl:other": "żyłybyśmy",
+      "2pl:other": "żyłybyście",
+      "3pl:other": "żyłyby",
+      "3sg:n": "żyłoby"
+    }
+  },
+  {
+    "lemma": "zrozumieć",
+    "translation": "понять",
+    "aspect": "pf",
+    "rank": 16,
+    "pres": {
+      "1sg": "zrozumiem",
+      "2sg": "zrozumiesz",
+      "3sg": "zrozumie",
+      "1pl": "zrozumiemy",
+      "2pl": "zrozumiecie",
+      "3pl": "zrozumieją"
+    },
+    "past": {
+      "3sg:m": "zrozumiał",
+      "3pl:m-pers": "zrozumieli",
+      "3sg:f": "zrozumiała",
+      "3pl:other": "zrozumiały",
+      "3sg:n": "zrozumiało"
+    },
+    "imp": {
+      "2sg": "zrozum",
+      "3sg": "niech zrozumie",
+      "1pl": "zrozummy",
+      "2pl": "zrozumcie",
+      "3pl": "niech zrozumieją"
+    },
+    "cond": {
+      "1sg:m": "zrozumiałbym",
+      "2sg:m": "zrozumiałbyś",
+      "3sg:m": "zrozumiałby",
+      "1pl:m-pers": "zrozumielibyśmy",
+      "2pl:m-pers": "zrozumielibyście",
+      "3pl:m-pers": "zrozumieliby",
+      "1sg:f": "zrozumiałabym",
+      "2sg:f": "zrozumiałabyś",
+      "3sg:f": "zrozumiałaby",
+      "1pl:other": "zrozumiałybyśmy",
+      "2pl:other": "zrozumiałybyście",
+      "3pl:other": "zrozumiałyby",
+      "3sg:n": "zrozumiałoby"
+    }
+  },
+  {
+    "lemma": "wrócić",
+    "translation": "вернуться",
+    "aspect": "pf",
+    "rank": 17,
+    "pair": "wracać",
+    "pres": {
+      "1sg": "wrócę",
+      "2sg": "wrócisz",
+      "3sg": "wróci",
+      "1pl": "wrócimy",
+      "2pl": "wrócicie",
+      "3pl": "wrócą"
+    },
+    "past": {
+      "3sg:m": "wrócił",
+      "3pl:m-pers": "wrócili",
+      "3sg:f": "wróciła",
+      "3pl:other": "wróciły",
+      "3sg:n": "wróciło"
+    },
+    "imp": {
+      "2sg": "wróć",
+      "3sg": "niech wróci",
+      "1pl": "wróćmy",
+      "2pl": "wróćcie",
+      "3pl": "niech wrócą"
+    },
+    "cond": {
+      "1sg:m": "wróciłbym",
+      "2sg:m": "wróciłbyś",
+      "3sg:m": "wróciłby",
+      "1pl:m-pers": "wrócilibyśmy",
+      "2pl:m-pers": "wrócilibyście",
+      "3pl:m-pers": "wróciliby",
+      "1sg:f": "wróciłabym",
+      "2sg:f": "wróciłabyś",
+      "3sg:f": "wróciłaby",
+      "1pl:other": "wróciłybyśmy",
+      "2pl:other": "wróciłybyście",
+      "3pl:other": "wróciłyby",
+      "3sg:n": "wróciłoby"
+    }
+  },
+  {
+    "lemma": "widzieć",
+    "translation": "видеть",
+    "aspect": "impf",
+    "rank": 18,
+    "pres": {
+      "1sg": "widzę",
+      "2sg": "widzisz",
+      "3sg": "widzi",
+      "1pl": "widzimy",
+      "2pl": "widzicie",
+      "3pl": "widzą"
+    },
+    "past": {
+      "3sg:m": "widział",
+      "3pl:m-pers": "widzieli",
+      "3sg:f": "widziała",
+      "3pl:other": "widziały",
+      "3sg:n": "widziało"
+    },
+    "imp": {
+      "2sg": "widź",
+      "3sg": "niech widzi",
+      "1pl": "widźmy",
+      "2pl": "widźcie",
+      "3pl": "niech widzą"
+    },
+    "cond": {
+      "1sg:m": "widziałbym",
+      "2sg:m": "widziałbyś",
+      "3sg:m": "widziałby",
+      "1pl:m-pers": "widzielibyśmy",
+      "2pl:m-pers": "widzielibyście",
+      "3pl:m-pers": "widzieliby",
+      "1sg:f": "widziałabym",
+      "2sg:f": "widziałabyś",
+      "3sg:f": "widziałaby",
+      "1pl:other": "widziałybyśmy",
+      "2pl:other": "widziałybyście",
+      "3pl:other": "widziałyby",
+      "3sg:n": "widziałoby"
+    }
+  },
+  {
+    "lemma": "wziąć",
+    "translation": "взять",
+    "aspect": "pf",
+    "rank": 19,
+    "pair": "brać",
+    "pres": {
+      "1sg": "wezmę",
+      "2sg": "weźmiesz",
+      "3sg": "weźmie",
+      "1pl": "weźmiemy",
+      "2pl": "weźmiecie",
+      "3pl": "wezmą"
+    },
+    "past": {
+      "3sg:m": "wziął",
+      "3pl:m-pers": "wzięli",
+      "3sg:f": "wzięła",
+      "3pl:other": "wzięły",
+      "3sg:n": "wzięło"
+    },
+    "imp": {
+      "2sg": "weź",
+      "3sg": "niech weźmie",
+      "1pl": "weźmy",
+      "2pl": "weźcie",
+      "3pl": "niech wezmą"
+    },
+    "cond": {
+      "1sg:m": "wziąłbym",
+      "2sg:m": "wziąłbyś",
+      "3sg:m": "wziąłby",
+      "1pl:m-pers": "wzięlibyśmy",
+      "2pl:m-pers": "wzięlibyście",
+      "3pl:m-pers": "wzięliby",
+      "1sg:f": "wzięłabym",
+      "2sg:f": "wzięłabyś",
+      "3sg:f": "wzięłaby",
+      "1pl:other": "wzięłybyśmy",
+      "2pl:other": "wzięłybyście",
+      "3pl:other": "wzięłyby",
+      "3sg:n": "wzięłoby"
+    }
+  },
+  {
+    "lemma": "zabić",
+    "translation": "убить",
+    "aspect": "pf",
+    "rank": 20,
+    "pres": {
+      "1sg": "zabiję",
+      "2sg": "zabijesz",
+      "3sg": "zabije",
+      "1pl": "zabijemy",
+      "2pl": "zabijecie",
+      "3pl": "zabiją"
+    },
+    "past": {
+      "3sg:m": "zabił",
+      "3pl:m-pers": "zabili",
+      "3sg:f": "zabiła",
+      "3pl:other": "zabiły",
+      "3sg:n": "zabiło"
+    },
+    "imp": {
+      "2sg": "zabij",
+      "3sg": "niech zabije",
+      "1pl": "zabijmy",
+      "2pl": "zabijcie",
+      "3pl": "niech zabiją"
+    },
+    "cond": {
+      "1sg:m": "zabiłbym",
+      "2sg:m": "zabiłbyś",
+      "3sg:m": "zabiłby",
+      "1pl:m-pers": "zabilibyśmy",
+      "2pl:m-pers": "zabilibyście",
+      "3pl:m-pers": "zabiliby",
+      "1sg:f": "zabiłabym",
+      "2sg:f": "zabiłabyś",
+      "3sg:f": "zabiłaby",
+      "1pl:other": "zabiłybyśmy",
+      "2pl:other": "zabiłybyście",
+      "3pl:other": "zabiłyby",
+      "3sg:n": "zabiłoby"
+    }
+  },
+  {
+    "lemma": "czekać",
+    "translation": "ждать",
+    "aspect": "impf",
+    "rank": 21,
+    "pair": "zaczekać",
+    "pres": {
+      "1sg": "czekam",
+      "2sg": "czekasz",
+      "3sg": "czeka",
+      "1pl": "czekamy",
+      "2pl": "czekacie",
+      "3pl": "czekają"
+    },
+    "past": {
+      "3sg:m": "czekał",
+      "3pl:m-pers": "czekali",
+      "3sg:f": "czekała",
+      "3pl:other": "czekały",
+      "3sg:n": "czekało"
+    },
+    "imp": {
+      "2sg": "czekaj",
+      "3sg": "niech czeka",
+      "1pl": "czekajmy",
+      "2pl": "czekajcie",
+      "3pl": "niech czekają"
+    },
+    "cond": {
+      "1sg:m": "czekałbym",
+      "2sg:m": "czekałbyś",
+      "3sg:m": "czekałby",
+      "1pl:m-pers": "czekalibyśmy",
+      "2pl:m-pers": "czekalibyście",
+      "3pl:m-pers": "czekaliby",
+      "1sg:f": "czekałabym",
+      "2sg:f": "czekałabyś",
+      "3sg:f": "czekałaby",
+      "1pl:other": "czekałybyśmy",
+      "2pl:other": "czekałybyście",
+      "3pl:other": "czekałyby",
+      "3sg:n": "czekałoby"
+    }
+  },
+  {
+    "lemma": "szukać",
+    "translation": "искать",
+    "aspect": "impf",
+    "rank": 22,
+    "pres": {
+      "1sg": "szukam",
+      "2sg": "szukasz",
+      "3sg": "szuka",
+      "1pl": "szukamy",
+      "2pl": "szukacie",
+      "3pl": "szukają"
+    },
+    "past": {
+      "3sg:m": "szukał",
+      "3pl:m-pers": "szukali",
+      "3sg:f": "szukała",
+      "3pl:other": "szukały",
+      "3sg:n": "szukało"
+    },
+    "imp": {
+      "2sg": "szukaj",
+      "3sg": "niech szuka",
+      "1pl": "szukajmy",
+      "2pl": "szukajcie",
+      "3pl": "niech szukają"
+    },
+    "cond": {
+      "1sg:m": "szukałbym",
+      "2sg:m": "szukałbyś",
+      "3sg:m": "szukałby",
+      "1pl:m-pers": "szukalibyśmy",
+      "2pl:m-pers": "szukalibyście",
+      "3pl:m-pers": "szukaliby",
+      "1sg:f": "szukałabym",
+      "2sg:f": "szukałabyś",
+      "3sg:f": "szukałaby",
+      "1pl:other": "szukałybyśmy",
+      "2pl:other": "szukałybyście",
+      "3pl:other": "szukałyby",
+      "3sg:n": "szukałoby"
+    }
+  },
+  {
+    "lemma": "dostać",
+    "translation": "получить",
+    "aspect": "pf",
+    "rank": 23,
+    "pres": {
+      "1sg": "dostanę",
+      "2sg": "dostaniesz",
+      "3sg": "dostanie",
+      "1pl": "dostaniemy",
+      "2pl": "dostaniecie",
+      "3pl": "dostaną"
+    },
+    "past": {
+      "3sg:m": "dostał",
+      "3pl:m-pers": "dostali",
+      "3sg:f": "dostała",
+      "3pl:other": "dostały",
+      "3sg:n": "dostało"
+    },
+    "imp": {
+      "2sg": "dostań",
+      "3sg": "niech dostanie",
+      "1pl": "dostańmy",
+      "2pl": "dostańcie",
+      "3pl": "niech dostaną"
+    },
+    "cond": {
+      "1sg:m": "dostałbym",
+      "2sg:m": "dostałbyś",
+      "3sg:m": "dostałby",
+      "1pl:m-pers": "dostalibyśmy",
+      "2pl:m-pers": "dostalibyście",
+      "3pl:m-pers": "dostaliby",
+      "1sg:f": "dostałabym",
+      "2sg:f": "dostałabyś",
+      "3sg:f": "dostałaby",
+      "1pl:other": "dostałybyśmy",
+      "2pl:other": "dostałybyście",
+      "3pl:other": "dostałyby",
+      "3sg:n": "dostałoby"
+    }
+  },
+  {
+    "lemma": "wyjść",
+    "translation": "выйти",
+    "aspect": "pf",
+    "rank": 24,
+    "pair": "wychodzić",
+    "pres": {
+      "1sg": "wyjdę",
+      "2sg": "wyjdziesz",
+      "3sg": "wyjdzie",
+      "1pl": "wyjdziemy",
+      "2pl": "wyjdziecie",
+      "3pl": "wyjdą"
+    },
+    "past": {
+      "3sg:m": "wyszedł",
+      "3pl:m-pers": "wyszli",
+      "3sg:f": "wyszła",
+      "3pl:other": "wyszły",
+      "3sg:n": "wyszło"
+    },
+    "imp": {
+      "2sg": "wyjdź",
+      "3sg": "niech wyjdzie",
+      "1pl": "wyjdźmy",
+      "2pl": "wyjdźcie",
+      "3pl": "niech wyjdą"
+    },
+    "cond": {
+      "1sg:m": "wyszedłbym",
+      "2sg:m": "wyszedłbyś",
+      "3sg:m": "wyszedłby",
+      "1pl:m-pers": "wyszlibyśmy",
+      "2pl:m-pers": "wyszlibyście",
+      "3pl:m-pers": "wyszliby",
+      "1sg:f": "wyszłabym",
+      "2sg:f": "wyszłabyś",
+      "3sg:f": "wyszłaby",
+      "1pl:other": "wyszłybyśmy",
+      "2pl:other": "wyszłybyście",
+      "3pl:other": "wyszłyby",
+      "3sg:n": "wyszłoby"
+    }
+  },
+  {
+    "lemma": "poznać",
+    "translation": "познакомиться; узнать",
+    "aspect": "pf",
+    "rank": 25,
+    "pres": {
+      "1sg": "poznam",
+      "2sg": "poznasz",
+      "3sg": "pozna",
+      "1pl": "poznamy",
+      "2pl": "poznacie",
+      "3pl": "poznają"
+    },
+    "past": {
+      "3sg:m": "poznał",
+      "3pl:m-pers": "poznali",
+      "3sg:f": "poznała",
+      "3pl:other": "poznały",
+      "3sg:n": "poznało"
+    },
+    "imp": {
+      "2sg": "poznaj",
+      "3sg": "niech pozna",
+      "1pl": "poznajmy",
+      "2pl": "poznajcie",
+      "3pl": "niech poznają"
+    },
+    "cond": {
+      "1sg:m": "poznałbym",
+      "2sg:m": "poznałbyś",
+      "3sg:m": "poznałby",
+      "1pl:m-pers": "poznalibyśmy",
+      "2pl:m-pers": "poznalibyście",
+      "3pl:m-pers": "poznaliby",
+      "1sg:f": "poznałabym",
+      "2sg:f": "poznałabyś",
+      "3sg:f": "poznałaby",
+      "1pl:other": "poznałybyśmy",
+      "2pl:other": "poznałybyście",
+      "3pl:other": "poznałyby",
+      "3sg:n": "poznałoby"
+    }
+  },
+  {
+    "lemma": "spać",
+    "translation": "спать",
+    "aspect": "impf",
+    "rank": 26,
+    "pres": {
+      "1sg": "śpię",
+      "2sg": "śpisz",
+      "3sg": "śpi",
+      "1pl": "śpimy",
+      "2pl": "śpicie",
+      "3pl": "śpią"
+    },
+    "past": {
+      "3sg:m": "spał",
+      "3pl:m-pers": "spali",
+      "3sg:f": "spała",
+      "3pl:other": "spały",
+      "3sg:n": "spało"
+    },
+    "imp": {
+      "2sg": "śpij",
+      "3sg": "niech śpi",
+      "1pl": "śpijmy",
+      "2pl": "śpijcie",
+      "3pl": "niech śpią"
+    },
+    "cond": {
+      "1sg:m": "spałbym",
+      "2sg:m": "spałbyś",
+      "3sg:m": "spałby",
+      "1pl:m-pers": "spalibyśmy",
+      "2pl:m-pers": "spalibyście",
+      "3pl:m-pers": "spaliby",
+      "1sg:f": "spałabym",
+      "2sg:f": "spałabyś",
+      "3sg:f": "spałaby",
+      "1pl:other": "spałybyśmy",
+      "2pl:other": "spałybyście",
+      "3pl:other": "spałyby",
+      "3sg:n": "spałoby"
+    }
+  },
+  {
+    "lemma": "pójść",
+    "translation": "пойти",
+    "aspect": "pf",
+    "rank": 27,
+    "pair": "iść",
+    "pres": {
+      "1sg": "pójdę",
+      "2sg": "pójdziesz",
+      "3sg": "pójdzie",
+      "1pl": "pójdziemy",
+      "2pl": "pójdziecie",
+      "3pl": "pójdą"
+    },
+    "past": {
+      "3sg:m": "poszedł",
+      "3pl:m-pers": "poszli",
+      "3sg:f": "poszła",
+      "3pl:other": "poszły",
+      "3sg:n": "poszło"
+    },
+    "imp": {
+      "2sg": "pójdź",
+      "3sg": "niech pójdzie",
+      "1pl": "pójdźmy",
+      "2pl": "pójdźcie",
+      "3pl": "niech pójdą"
+    },
+    "cond": {
+      "1sg:m": "poszedłbym",
+      "2sg:m": "poszedłbyś",
+      "3sg:m": "poszedłby",
+      "1pl:m-pers": "poszlibyśmy",
+      "2pl:m-pers": "poszlibyście",
+      "3pl:m-pers": "poszliby",
+      "1sg:f": "poszłabym",
+      "2sg:f": "poszłabyś",
+      "3sg:f": "poszłaby",
+      "1pl:other": "poszłybyśmy",
+      "2pl:other": "poszłybyście",
+      "3pl:other": "poszłyby",
+      "3sg:n": "poszłoby"
+    }
+  },
+  {
+    "lemma": "zabrać",
+    "translation": "забрать",
+    "aspect": "pf",
+    "rank": 28,
+    "pair": "zabierać",
+    "pres": {
+      "1sg": "zabiorę",
+      "2sg": "zabierzesz",
+      "3sg": "zabierze",
+      "1pl": "zabierzemy",
+      "2pl": "zabierzecie",
+      "3pl": "zabiorą"
+    },
+    "past": {
+      "3sg:m": "zabrał",
+      "3pl:m-pers": "zabrali",
+      "3sg:f": "zabrała",
+      "3pl:other": "zabrały",
+      "3sg:n": "zabrało"
+    },
+    "imp": {
+      "2sg": "zabierz",
+      "3sg": "niech zabierze",
+      "1pl": "zabierzmy",
+      "2pl": "zabierzcie",
+      "3pl": "niech zabiorą"
+    },
+    "cond": {
+      "1sg:m": "zabrałbym",
+      "2sg:m": "zabrałbyś",
+      "3sg:m": "zabrałby",
+      "1pl:m-pers": "zabralibyśmy",
+      "2pl:m-pers": "zabralibyście",
+      "3pl:m-pers": "zabraliby",
+      "1sg:f": "zabrałabym",
+      "2sg:f": "zabrałabyś",
+      "3sg:f": "zabrałaby",
+      "1pl:other": "zabrałybyśmy",
+      "2pl:other": "zabrałybyście",
+      "3pl:other": "zabrałyby",
+      "3sg:n": "zabrałoby"
+    }
+  },
+  {
+    "lemma": "przyznać",
+    "translation": "признать",
+    "aspect": "pf",
+    "rank": 29,
+    "pres": {
+      "1sg": "przyznam",
+      "2sg": "przyznasz",
+      "3sg": "przyzna",
+      "1pl": "przyznamy",
+      "2pl": "przyznacie",
+      "3pl": "przyznają"
+    },
+    "past": {
+      "3sg:m": "przyznał",
+      "3pl:m-pers": "przyznali",
+      "3sg:f": "przyznała",
+      "3pl:other": "przyznały",
+      "3sg:n": "przyznało"
+    },
+    "imp": {
+      "2sg": "przyznaj",
+      "3sg": "niech przyzna",
+      "1pl": "przyznajmy",
+      "2pl": "przyznajcie",
+      "3pl": "niech przyznają"
+    },
+    "cond": {
+      "1sg:m": "przyznałbym",
+      "2sg:m": "przyznałbyś",
+      "3sg:m": "przyznałby",
+      "1pl:m-pers": "przyznalibyśmy",
+      "2pl:m-pers": "przyznalibyście",
+      "3pl:m-pers": "przyznaliby",
+      "1sg:f": "przyznałabym",
+      "2sg:f": "przyznałabyś",
+      "3sg:f": "przyznałaby",
+      "1pl:other": "przyznałybyśmy",
+      "2pl:other": "przyznałybyście",
+      "3pl:other": "przyznałyby",
+      "3sg:n": "przyznałoby"
+    }
+  },
+  {
+    "lemma": "patrzeć",
+    "translation": "смотреть",
+    "aspect": "impf",
+    "rank": 30,
+    "pres": {
+      "1sg": "patrzę",
+      "2sg": "patrzysz",
+      "3sg": "patrzy",
+      "1pl": "patrzymy",
+      "2pl": "patrzycie",
+      "3pl": "patrzą"
+    },
+    "past": {
+      "3sg:m": "patrzał",
+      "3pl:m-pers": "patrzeli",
+      "3sg:f": "patrzała",
+      "3pl:other": "patrzały",
+      "3sg:n": "patrzało"
+    },
+    "imp": {
+      "2sg": "patrz",
+      "3sg": "niech patrzy",
+      "1pl": [
+        "patrzmy",
+        "patrzajmy"
+      ],
+      "2pl": [
+        "patrzcie",
+        "patrzajcie"
+      ],
+      "3pl": "niech patrzą"
+    },
+    "cond": {
+      "1sg:m": "patrzałbym",
+      "2sg:m": "patrzałbyś",
+      "3sg:m": "patrzałby",
+      "1pl:m-pers": "patrzelibyśmy",
+      "2pl:m-pers": "patrzelibyście",
+      "3pl:m-pers": "patrzeliby",
+      "1sg:f": "patrzałabym",
+      "2sg:f": "patrzałabyś",
+      "3sg:f": "patrzałaby",
+      "1pl:other": "patrzałybyśmy",
+      "2pl:other": "patrzałybyście",
+      "3pl:other": "patrzałyby",
+      "3sg:n": "patrzałoby"
+    }
+  },
+  {
+    "lemma": "sprawdzić",
+    "translation": "проверить",
+    "aspect": "pf",
+    "rank": 31,
+    "pair": "sprawdzać",
+    "pres": {
+      "1sg": "sprawdzę",
+      "2sg": "sprawdzisz",
+      "3sg": "sprawdzi",
+      "1pl": "sprawdzimy",
+      "2pl": "sprawdzicie",
+      "3pl": "sprawdzą"
+    },
+    "past": {
+      "3sg:m": "sprawdził",
+      "3pl:m-pers": "sprawdzili",
+      "3sg:f": "sprawdziła",
+      "3pl:other": "sprawdziły",
+      "3sg:n": "sprawdziło"
+    },
+    "imp": {
+      "2sg": "sprawdź",
+      "3sg": "niech sprawdzi",
+      "1pl": "sprawdźmy",
+      "2pl": "sprawdźcie",
+      "3pl": "niech sprawdzą"
+    },
+    "cond": {
+      "1sg:m": "sprawdziłbym",
+      "2sg:m": "sprawdziłbyś",
+      "3sg:m": "sprawdziłby",
+      "1pl:m-pers": "sprawdzilibyśmy",
+      "2pl:m-pers": "sprawdzilibyście",
+      "3pl:m-pers": "sprawdziliby",
+      "1sg:f": "sprawdziłabym",
+      "2sg:f": "sprawdziłabyś",
+      "3sg:f": "sprawdziłaby",
+      "1pl:other": "sprawdziłybyśmy",
+      "2pl:other": "sprawdziłybyście",
+      "3pl:other": "sprawdziłyby",
+      "3sg:n": "sprawdziłoby"
+    }
+  },
+  {
+    "lemma": "znać",
+    "translation": "знать",
+    "aspect": "impf",
+    "rank": 32,
+    "pres": {
+      "1sg": "znam",
+      "2sg": "znasz",
+      "3sg": "zna",
+      "1pl": "znamy",
+      "2pl": "znacie",
+      "3pl": "znają"
+    },
+    "past": {
+      "3sg:m": "znał",
+      "3pl:m-pers": "znali",
+      "3sg:f": "znała",
+      "3pl:other": "znały",
+      "3sg:n": "znało"
+    },
+    "imp": {
+      "2sg": "znaj",
+      "3sg": "niech zna",
+      "1pl": "znajmy",
+      "2pl": "znajcie",
+      "3pl": "niech znają"
+    },
+    "cond": {
+      "1sg:m": "znałbym",
+      "2sg:m": "znałbyś",
+      "3sg:m": "znałby",
+      "1pl:m-pers": "znalibyśmy",
+      "2pl:m-pers": "znalibyście",
+      "3pl:m-pers": "znaliby",
+      "1sg:f": "znałabym",
+      "2sg:f": "znałabyś",
+      "3sg:f": "znałaby",
+      "1pl:other": "znałybyśmy",
+      "2pl:other": "znałybyście",
+      "3pl:other": "znałyby",
+      "3sg:n": "znałoby"
+    }
+  },
+  {
+    "lemma": "wejść",
+    "translation": "войти",
+    "aspect": "pf",
+    "rank": 33,
+    "pair": "wchodzić",
+    "pres": {
+      "1sg": "wejdę",
+      "2sg": "wejdziesz",
+      "3sg": "wejdzie",
+      "1pl": "wejdziemy",
+      "2pl": "wejdziecie",
+      "3pl": "wejdą"
+    },
+    "past": {
+      "3sg:m": "wszedł",
+      "3pl:m-pers": "weszli",
+      "3sg:f": "weszła",
+      "3pl:other": "weszły",
+      "3sg:n": "weszło"
+    },
+    "imp": {
+      "2sg": "wejdź",
+      "3sg": "niech wejdzie",
+      "1pl": "wejdźmy",
+      "2pl": "wejdźcie",
+      "3pl": "niech wejdą"
+    },
+    "cond": {
+      "1sg:m": "wszedłbym",
+      "2sg:m": "wszedłbyś",
+      "3sg:m": "wszedłby",
+      "1pl:m-pers": "weszlibyśmy",
+      "2pl:m-pers": "weszlibyście",
+      "3pl:m-pers": "weszliby",
+      "1sg:f": "weszłabym",
+      "2sg:f": "weszłabyś",
+      "3sg:f": "weszłaby",
+      "1pl:other": "weszłybyśmy",
+      "2pl:other": "weszłybyście",
+      "3pl:other": "weszłyby",
+      "3sg:n": "weszłoby"
+    }
+  },
+  {
+    "lemma": "przekonać",
+    "translation": "убедить",
+    "aspect": "pf",
+    "rank": 34,
+    "pres": {
+      "1sg": "przekonam",
+      "2sg": "przekonasz",
+      "3sg": "przekona",
+      "1pl": "przekonamy",
+      "2pl": "przekonacie",
+      "3pl": "przekonają"
+    },
+    "past": {
+      "3sg:m": "przekonał",
+      "3pl:m-pers": "przekonali",
+      "3sg:f": "przekonała",
+      "3pl:other": "przekonały",
+      "3sg:n": "przekonało"
+    },
+    "imp": {
+      "2sg": "przekonaj",
+      "3sg": "niech przekona",
+      "1pl": "przekonajmy",
+      "2pl": "przekonajcie",
+      "3pl": "niech przekonają"
+    },
+    "cond": {
+      "1sg:m": "przekonałbym",
+      "2sg:m": "przekonałbyś",
+      "3sg:m": "przekonałby",
+      "1pl:m-pers": "przekonalibyśmy",
+      "2pl:m-pers": "przekonalibyście",
+      "3pl:m-pers": "przekonaliby",
+      "1sg:f": "przekonałabym",
+      "2sg:f": "przekonałabyś",
+      "3sg:f": "przekonałaby",
+      "1pl:other": "przekonałybyśmy",
+      "2pl:other": "przekonałybyście",
+      "3pl:other": "przekonałyby",
+      "3sg:n": "przekonałoby"
+    }
+  },
+  {
+    "lemma": "rozmawiać",
+    "translation": "разговаривать",
+    "aspect": "impf",
+    "rank": 35,
+    "pres": {
+      "1sg": "rozmawiam",
+      "2sg": "rozmawiasz",
+      "3sg": "rozmawia",
+      "1pl": "rozmawiamy",
+      "2pl": "rozmawiacie",
+      "3pl": "rozmawiają"
+    },
+    "past": {
+      "3sg:m": "rozmawiał",
+      "3pl:m-pers": "rozmawiali",
+      "3sg:f": "rozmawiała",
+      "3pl:other": "rozmawiały",
+      "3sg:n": "rozmawiało"
+    },
+    "imp": {
+      "2sg": "rozmawiaj",
+      "3sg": "niech rozmawia",
+      "1pl": "rozmawiajmy",
+      "2pl": "rozmawiajcie",
+      "3pl": "niech rozmawiają"
+    },
+    "cond": {
+      "1sg:m": "rozmawiałbym",
+      "2sg:m": "rozmawiałbyś",
+      "3sg:m": "rozmawiałby",
+      "1pl:m-pers": "rozmawialibyśmy",
+      "2pl:m-pers": "rozmawialibyście",
+      "3pl:m-pers": "rozmawialiby",
+      "1sg:f": "rozmawiałabym",
+      "2sg:f": "rozmawiałabyś",
+      "3sg:f": "rozmawiałaby",
+      "1pl:other": "rozmawiałybyśmy",
+      "2pl:other": "rozmawiałybyście",
+      "3pl:other": "rozmawiałyby",
+      "3sg:n": "rozmawiałoby"
+    }
+  },
+  {
+    "lemma": "jechać",
+    "translation": "ехать",
+    "aspect": "impf",
+    "rank": 36,
+    "pres": {
+      "1sg": "jadę",
+      "2sg": "jedziesz",
+      "3sg": "jedzie",
+      "1pl": "jedziemy",
+      "2pl": "jedziecie",
+      "3pl": "jadą"
+    },
+    "past": {
+      "3sg:m": "jechał",
+      "3pl:m-pers": "jechali",
+      "3sg:f": "jechała",
+      "3pl:other": "jechały",
+      "3sg:n": "jechało"
+    },
+    "imp": {
+      "2sg": "jedź",
+      "3sg": "niech jedzie",
+      "1pl": "jedźmy",
+      "2pl": "jedźcie",
+      "3pl": "niech jadą"
+    },
+    "cond": {
+      "1sg:m": "jechałbym",
+      "2sg:m": "jechałbyś",
+      "3sg:m": "jechałby",
+      "1pl:m-pers": "jechalibyśmy",
+      "2pl:m-pers": "jechalibyście",
+      "3pl:m-pers": "jechaliby",
+      "1sg:f": "jechałabym",
+      "2sg:f": "jechałabyś",
+      "3sg:f": "jechałaby",
+      "1pl:other": "jechałybyśmy",
+      "2pl:other": "jechałybyście",
+      "3pl:other": "jechałyby",
+      "3sg:n": "jechałoby"
+    }
+  },
+  {
+    "lemma": "spotkać",
+    "translation": "встретить",
+    "aspect": "pf",
+    "rank": 37,
+    "pres": {
+      "1sg": "spotkam",
+      "2sg": "spotkasz",
+      "3sg": "spotka",
+      "1pl": "spotkamy",
+      "2pl": "spotkacie",
+      "3pl": "spotkają"
+    },
+    "past": {
+      "3sg:m": "spotkał",
+      "3pl:m-pers": "spotkali",
+      "3sg:f": "spotkała",
+      "3pl:other": "spotkały",
+      "3sg:n": "spotkało"
+    },
+    "imp": {
+      "2sg": "spotkaj",
+      "3sg": "niech spotka",
+      "1pl": "spotkajmy",
+      "2pl": "spotkajcie",
+      "3pl": "niech spotkają"
+    },
+    "cond": {
+      "1sg:m": "spotkałbym",
+      "2sg:m": "spotkałbyś",
+      "3sg:m": "spotkałby",
+      "1pl:m-pers": "spotkalibyśmy",
+      "2pl:m-pers": "spotkalibyście",
+      "3pl:m-pers": "spotkaliby",
+      "1sg:f": "spotkałabym",
+      "2sg:f": "spotkałabyś",
+      "3sg:f": "spotkałaby",
+      "1pl:other": "spotkałybyśmy",
+      "2pl:other": "spotkałybyście",
+      "3pl:other": "spotkałyby",
+      "3sg:n": "spotkałoby"
+    }
+  },
+  {
+    "lemma": "wyobrazić",
+    "translation": "представить (себе)",
+    "aspect": "pf",
+    "rank": 38,
+    "pres": {
+      "1sg": "wyobrażę",
+      "2sg": "wyobrazisz",
+      "3sg": "wyobrazi",
+      "1pl": "wyobrazimy",
+      "2pl": "wyobrazicie",
+      "3pl": "wyobrażą"
+    },
+    "past": {
+      "3sg:m": "wyobraził",
+      "3pl:m-pers": "wyobrazili",
+      "3sg:f": "wyobraziła",
+      "3pl:other": "wyobraziły",
+      "3sg:n": "wyobraziło"
+    },
+    "imp": {
+      "2sg": "wyobraź",
+      "3sg": "niech wyobrazi",
+      "1pl": "wyobraźmy",
+      "2pl": "wyobraźcie",
+      "3pl": "niech wyobrażą"
+    },
+    "cond": {
+      "1sg:m": "wyobraziłbym",
+      "2sg:m": "wyobraziłbyś",
+      "3sg:m": "wyobraziłby",
+      "1pl:m-pers": "wyobrazilibyśmy",
+      "2pl:m-pers": "wyobrazilibyście",
+      "3pl:m-pers": "wyobraziliby",
+      "1sg:f": "wyobraziłabym",
+      "2sg:f": "wyobraziłabyś",
+      "3sg:f": "wyobraziłaby",
+      "1pl:other": "wyobraziłybyśmy",
+      "2pl:other": "wyobraziłybyście",
+      "3pl:other": "wyobraziłyby",
+      "3sg:n": "wyobraziłoby"
+    }
+  },
+  {
+    "lemma": "powstrzymać",
+    "translation": "сдержать",
+    "aspect": "pf",
+    "rank": 39,
+    "pair": "powstrzymywać",
+    "pres": {
+      "1sg": "powstrzymam",
+      "2sg": "powstrzymasz",
+      "3sg": "powstrzyma",
+      "1pl": "powstrzymamy",
+      "2pl": "powstrzymacie",
+      "3pl": "powstrzymają"
+    },
+    "past": {
+      "3sg:m": "powstrzymał",
+      "3pl:m-pers": "powstrzymali",
+      "3sg:f": "powstrzymała",
+      "3pl:other": "powstrzymały",
+      "3sg:n": "powstrzymało"
+    },
+    "imp": {
+      "2sg": "powstrzymaj",
+      "3sg": "niech powstrzyma",
+      "1pl": "powstrzymajmy",
+      "2pl": "powstrzymajcie",
+      "3pl": "niech powstrzymają"
+    },
+    "cond": {
+      "1sg:m": "powstrzymałbym",
+      "2sg:m": "powstrzymałbyś",
+      "3sg:m": "powstrzymałby",
+      "1pl:m-pers": "powstrzymalibyśmy",
+      "2pl:m-pers": "powstrzymalibyście",
+      "3pl:m-pers": "powstrzymaliby",
+      "1sg:f": "powstrzymałabym",
+      "2sg:f": "powstrzymałabyś",
+      "3sg:f": "powstrzymałaby",
+      "1pl:other": "powstrzymałybyśmy",
+      "2pl:other": "powstrzymałybyście",
+      "3pl:other": "powstrzymałyby",
+      "3sg:n": "powstrzymałoby"
+    }
+  },
+  {
+    "lemma": "pozwolić",
+    "translation": "разрешить",
+    "aspect": "pf",
+    "rank": 40,
+    "pair": "pozwalać",
+    "pres": {
+      "1sg": "pozwolę",
+      "2sg": "pozwolisz",
+      "3sg": "pozwoli",
+      "1pl": "pozwolimy",
+      "2pl": "pozwolicie",
+      "3pl": "pozwolą"
+    },
+    "past": {
+      "3sg:m": "pozwolił",
+      "3pl:m-pers": "pozwolili",
+      "3sg:f": "pozwoliła",
+      "3pl:other": "pozwoliły",
+      "3sg:n": "pozwoliło"
+    },
+    "imp": {
+      "2sg": "pozwól",
+      "3sg": "niech pozwoli",
+      "1pl": "pozwólmy",
+      "2pl": "pozwólcie",
+      "3pl": "niech pozwolą"
+    },
+    "cond": {
+      "1sg:m": "pozwoliłbym",
+      "2sg:m": "pozwoliłbyś",
+      "3sg:m": "pozwoliłby",
+      "1pl:m-pers": "pozwolilibyśmy",
+      "2pl:m-pers": "pozwolilibyście",
+      "3pl:m-pers": "pozwoliliby",
+      "1sg:f": "pozwoliłabym",
+      "2sg:f": "pozwoliłabyś",
+      "3sg:f": "pozwoliłaby",
+      "1pl:other": "pozwoliłybyśmy",
+      "2pl:other": "pozwoliłybyście",
+      "3pl:other": "pozwoliłyby",
+      "3sg:n": "pozwoliłoby"
+    }
+  },
+  {
+    "lemma": "wierzyć",
+    "translation": "верить",
+    "aspect": "impf",
+    "rank": 41,
+    "pair": "uwierzyć",
+    "pres": {
+      "1sg": "wierzę",
+      "2sg": "wierzysz",
+      "3sg": "wierzy",
+      "1pl": "wierzymy",
+      "2pl": "wierzycie",
+      "3pl": "wierzą"
+    },
+    "past": {
+      "3sg:m": "wierzył",
+      "3pl:m-pers": "wierzyli",
+      "3sg:f": "wierzyła",
+      "3pl:other": "wierzyły",
+      "3sg:n": "wierzyło"
+    },
+    "imp": {
+      "2sg": "wierz",
+      "3sg": "niech wierzy",
+      "1pl": "wierzmy",
+      "2pl": "wierzcie",
+      "3pl": "niech wierzą"
+    },
+    "cond": {
+      "1sg:m": "wierzyłbym",
+      "2sg:m": "wierzyłbyś",
+      "3sg:m": "wierzyłby",
+      "1pl:m-pers": "wierzylibyśmy",
+      "2pl:m-pers": "wierzylibyście",
+      "3pl:m-pers": "wierzyliby",
+      "1sg:f": "wierzyłabym",
+      "2sg:f": "wierzyłabyś",
+      "3sg:f": "wierzyłaby",
+      "1pl:other": "wierzyłybyśmy",
+      "2pl:other": "wierzyłybyście",
+      "3pl:other": "wierzyłyby",
+      "3sg:n": "wierzyłoby"
+    }
+  },
+  {
+    "lemma": "uwierzyć",
+    "translation": "поверить",
+    "aspect": "pf",
+    "rank": 42,
+    "pair": "wierzyć",
+    "pres": {
+      "1sg": "uwierzę",
+      "2sg": "uwierzysz",
+      "3sg": "uwierzy",
+      "1pl": "uwierzymy",
+      "2pl": "uwierzycie",
+      "3pl": "uwierzą"
+    },
+    "past": {
+      "3sg:m": "uwierzył",
+      "3pl:m-pers": "uwierzyli",
+      "3sg:f": "uwierzyła",
+      "3pl:other": "uwierzyły",
+      "3sg:n": "uwierzyło"
+    },
+    "imp": {
+      "2sg": "uwierz",
+      "3sg": "niech uwierzy",
+      "1pl": "uwierzmy",
+      "2pl": "uwierzcie",
+      "3pl": "niech uwierzą"
+    },
+    "cond": {
+      "1sg:m": "uwierzyłbym",
+      "2sg:m": "uwierzyłbyś",
+      "3sg:m": "uwierzyłby",
+      "1pl:m-pers": "uwierzylibyśmy",
+      "2pl:m-pers": "uwierzylibyście",
+      "3pl:m-pers": "uwierzyliby",
+      "1sg:f": "uwierzyłabym",
+      "2sg:f": "uwierzyłabyś",
+      "3sg:f": "uwierzyłaby",
+      "1pl:other": "uwierzyłybyśmy",
+      "2pl:other": "uwierzyłybyście",
+      "3pl:other": "uwierzyłyby",
+      "3sg:n": "uwierzyłoby"
+    }
+  },
+  {
+    "lemma": "porozmawiać",
+    "translation": "поговорить",
+    "aspect": "pf",
+    "rank": 43,
+    "pres": {
+      "1sg": "porozmawiam",
+      "2sg": "porozmawiasz",
+      "3sg": "porozmawia",
+      "1pl": "porozmawiamy",
+      "2pl": "porozmawiacie",
+      "3pl": "porozmawiają"
+    },
+    "past": {
+      "3sg:m": "porozmawiał",
+      "3pl:m-pers": "porozmawiali",
+      "3sg:f": "porozmawiała",
+      "3pl:other": "porozmawiały",
+      "3sg:n": "porozmawiało"
+    },
+    "imp": {
+      "2sg": "porozmawiaj",
+      "3sg": "niech porozmawia",
+      "1pl": "porozmawiajmy",
+      "2pl": "porozmawiajcie",
+      "3pl": "niech porozmawiają"
+    },
+    "cond": {
+      "1sg:m": "porozmawiałbym",
+      "2sg:m": "porozmawiałbyś",
+      "3sg:m": "porozmawiałby",
+      "1pl:m-pers": "porozmawialibyśmy",
+      "2pl:m-pers": "porozmawialibyście",
+      "3pl:m-pers": "porozmawialiby",
+      "1sg:f": "porozmawiałabym",
+      "2sg:f": "porozmawiałabyś",
+      "3sg:f": "porozmawiałaby",
+      "1pl:other": "porozmawiałybyśmy",
+      "2pl:other": "porozmawiałybyście",
+      "3pl:other": "porozmawiałyby",
+      "3sg:n": "porozmawiałoby"
+    }
+  },
+  {
+    "lemma": "ukryć",
+    "translation": "укрыть",
+    "aspect": "pf",
+    "rank": 44,
+    "pair": "ukrywać",
+    "pres": {
+      "1sg": "ukryję",
+      "2sg": "ukryjesz",
+      "3sg": "ukryje",
+      "1pl": "ukryjemy",
+      "2pl": "ukryjecie",
+      "3pl": "ukryją"
+    },
+    "past": {
+      "3sg:m": "ukrył",
+      "3pl:m-pers": "ukryli",
+      "3sg:f": "ukryła",
+      "3pl:other": "ukryły",
+      "3sg:n": "ukryło"
+    },
+    "imp": {
+      "2sg": "ukryj",
+      "3sg": "niech ukryje",
+      "1pl": "ukryjmy",
+      "2pl": "ukryjcie",
+      "3pl": "niech ukryją"
+    },
+    "cond": {
+      "1sg:m": "ukryłbym",
+      "2sg:m": "ukryłbyś",
+      "3sg:m": "ukryłby",
+      "1pl:m-pers": "ukrylibyśmy",
+      "2pl:m-pers": "ukrylibyście",
+      "3pl:m-pers": "ukryliby",
+      "1sg:f": "ukryłabym",
+      "2sg:f": "ukryłabyś",
+      "3sg:f": "ukryłaby",
+      "1pl:other": "ukryłybyśmy",
+      "2pl:other": "ukryłybyście",
+      "3pl:other": "ukryłyby",
+      "3sg:n": "ukryłoby"
+    }
+  },
+  {
+    "lemma": "zatrzymać",
+    "translation": "остановить",
+    "aspect": "pf",
+    "rank": 45,
+    "pair": "zatrzymywać",
+    "pres": {
+      "1sg": "zatrzymam",
+      "2sg": "zatrzymasz",
+      "3sg": "zatrzyma",
+      "1pl": "zatrzymamy",
+      "2pl": "zatrzymacie",
+      "3pl": "zatrzymają"
+    },
+    "past": {
+      "3sg:m": "zatrzymał",
+      "3pl:m-pers": "zatrzymali",
+      "3sg:f": "zatrzymała",
+      "3pl:other": "zatrzymały",
+      "3sg:n": "zatrzymało"
+    },
+    "imp": {
+      "2sg": "zatrzymaj",
+      "3sg": "niech zatrzyma",
+      "1pl": "zatrzymajmy",
+      "2pl": "zatrzymajcie",
+      "3pl": "niech zatrzymają"
+    },
+    "cond": {
+      "1sg:m": "zatrzymałbym",
+      "2sg:m": "zatrzymałbyś",
+      "3sg:m": "zatrzymałby",
+      "1pl:m-pers": "zatrzymalibyśmy",
+      "2pl:m-pers": "zatrzymalibyście",
+      "3pl:m-pers": "zatrzymaliby",
+      "1sg:f": "zatrzymałabym",
+      "2sg:f": "zatrzymałabyś",
+      "3sg:f": "zatrzymałaby",
+      "1pl:other": "zatrzymałybyśmy",
+      "2pl:other": "zatrzymałybyście",
+      "3pl:other": "zatrzymałyby",
+      "3sg:n": "zatrzymałoby"
+    }
+  },
+  {
+    "lemma": "liczyć",
+    "translation": "считать",
+    "aspect": "impf",
+    "rank": 46,
+    "pres": {
+      "1sg": "liczę",
+      "2sg": "liczysz",
+      "3sg": "liczy",
+      "1pl": "liczymy",
+      "2pl": "liczycie",
+      "3pl": "liczą"
+    },
+    "past": {
+      "3sg:m": "liczył",
+      "3pl:m-pers": "liczyli",
+      "3sg:f": "liczyła",
+      "3pl:other": "liczyły",
+      "3sg:n": "liczyło"
+    },
+    "imp": {
+      "2sg": "licz",
+      "3sg": "niech liczy",
+      "1pl": "liczmy",
+      "2pl": "liczcie",
+      "3pl": "niech liczą"
+    },
+    "cond": {
+      "1sg:m": "liczyłbym",
+      "2sg:m": "liczyłbyś",
+      "3sg:m": "liczyłby",
+      "1pl:m-pers": "liczylibyśmy",
+      "2pl:m-pers": "liczylibyście",
+      "3pl:m-pers": "liczyliby",
+      "1sg:f": "liczyłabym",
+      "2sg:f": "liczyłabyś",
+      "3sg:f": "liczyłaby",
+      "1pl:other": "liczyłybyśmy",
+      "2pl:other": "liczyłybyście",
+      "3pl:other": "liczyłyby",
+      "3sg:n": "liczyłoby"
+    }
+  },
+  {
+    "lemma": "przejść",
+    "translation": "перейти",
+    "aspect": "pf",
+    "rank": 47,
+    "pair": "przechodzić",
+    "pres": {
+      "1sg": "przejdę",
+      "2sg": "przejdziesz",
+      "3sg": "przejdzie",
+      "1pl": "przejdziemy",
+      "2pl": "przejdziecie",
+      "3pl": "przejdą"
+    },
+    "past": {
+      "3sg:m": "przeszedł",
+      "3pl:m-pers": "przeszli",
+      "3sg:f": "przeszła",
+      "3pl:other": "przeszły",
+      "3sg:n": "przeszło"
+    },
+    "imp": {
+      "2sg": "przejdź",
+      "3sg": "niech przejdzie",
+      "1pl": "przejdźmy",
+      "2pl": "przejdźcie",
+      "3pl": "niech przejdą"
+    },
+    "cond": {
+      "1sg:m": "przeszedłbym",
+      "2sg:m": "przeszedłbyś",
+      "3sg:m": "przeszedłby",
+      "1pl:m-pers": "przeszlibyśmy",
+      "2pl:m-pers": "przeszlibyście",
+      "3pl:m-pers": "przeszliby",
+      "1sg:f": "przeszłabym",
+      "2sg:f": "przeszłabyś",
+      "3sg:f": "przeszłaby",
+      "1pl:other": "przeszłybyśmy",
+      "2pl:other": "przeszłybyście",
+      "3pl:other": "przeszłyby",
+      "3sg:n": "przeszłoby"
+    }
+  },
+  {
+    "lemma": "zmienić",
+    "translation": "сменить",
+    "aspect": "pf",
+    "rank": 48,
+    "pair": "zmieniać",
+    "pres": {
+      "1sg": "zmienię",
+      "2sg": "zmienisz",
+      "3sg": "zmieni",
+      "1pl": "zmienimy",
+      "2pl": "zmienicie",
+      "3pl": "zmienią"
+    },
+    "past": {
+      "3sg:m": "zmienił",
+      "3pl:m-pers": "zmienili",
+      "3sg:f": "zmieniła",
+      "3pl:other": "zmieniły",
+      "3sg:n": "zmieniło"
+    },
+    "imp": {
+      "2sg": "zmień",
+      "3sg": "niech zmieni",
+      "1pl": "zmieńmy",
+      "2pl": "zmieńcie",
+      "3pl": "niech zmienią"
+    },
+    "cond": {
+      "1sg:m": "zmieniłbym",
+      "2sg:m": "zmieniłbyś",
+      "3sg:m": "zmieniłby",
+      "1pl:m-pers": "zmienilibyśmy",
+      "2pl:m-pers": "zmienilibyście",
+      "3pl:m-pers": "zmieniliby",
+      "1sg:f": "zmieniłabym",
+      "2sg:f": "zmieniłabyś",
+      "3sg:f": "zmieniłaby",
+      "1pl:other": "zmieniłybyśmy",
+      "2pl:other": "zmieniłybyście",
+      "3pl:other": "zmieniłyby",
+      "3sg:n": "zmieniłoby"
+    }
+  },
+  {
+    "lemma": "słyszeć",
+    "translation": "слышать",
+    "aspect": "impf",
+    "rank": 49,
+    "pres": {
+      "1sg": "słyszę",
+      "2sg": "słyszysz",
+      "3sg": "słyszy",
+      "1pl": "słyszymy",
+      "2pl": "słyszycie",
+      "3pl": "słyszą"
+    },
+    "past": {
+      "3sg:m": "słyszał",
+      "3pl:m-pers": "słyszeli",
+      "3sg:f": "słyszała",
+      "3pl:other": "słyszały",
+      "3sg:n": "słyszało"
+    },
+    "imp": {
+      "2sg": "słysz",
+      "3sg": "niech słyszy",
+      "1pl": "słyszmy",
+      "2pl": "słyszcie",
+      "3pl": "niech słyszą"
+    },
+    "cond": {
+      "1sg:m": "słyszałbym",
+      "2sg:m": "słyszałbyś",
+      "3sg:m": "słyszałby",
+      "1pl:m-pers": "słyszelibyśmy",
+      "2pl:m-pers": "słyszelibyście",
+      "3pl:m-pers": "słyszeliby",
+      "1sg:f": "słyszałabym",
+      "2sg:f": "słyszałabyś",
+      "3sg:f": "słyszałaby",
+      "1pl:other": "słyszałybyśmy",
+      "2pl:other": "słyszałybyście",
+      "3pl:other": "słyszałyby",
+      "3sg:n": "słyszałoby"
+    }
+  },
+  {
+    "lemma": "odpowiedzieć",
+    "translation": "ответить",
+    "aspect": "pf",
+    "rank": 50,
+    "pair": "odpowiadać",
+    "pres": {
+      "1sg": "odpowiem",
+      "2sg": "odpowiesz",
+      "3sg": "odpowie",
+      "1pl": "odpowiemy",
+      "2pl": "odpowiecie",
+      "3pl": "odpowiedzą"
+    },
+    "past": {
+      "3sg:m": "odpowiedział",
+      "3pl:m-pers": "odpowiedzieli",
+      "3sg:f": "odpowiedziała",
+      "3pl:other": "odpowiedziały",
+      "3sg:n": "odpowiedziało"
+    },
+    "imp": {
+      "2sg": "odpowiedz",
+      "3sg": "niech odpowie",
+      "1pl": "odpowiedzmy",
+      "2pl": "odpowiedzcie",
+      "3pl": "niech odpowiedzą"
+    },
+    "cond": {
+      "1sg:m": "odpowiedziałbym",
+      "2sg:m": "odpowiedziałbyś",
+      "3sg:m": "odpowiedziałby",
+      "1pl:m-pers": "odpowiedzielibyśmy",
+      "2pl:m-pers": "odpowiedzielibyście",
+      "3pl:m-pers": "odpowiedzieliby",
+      "1sg:f": "odpowiedziałabym",
+      "2sg:f": "odpowiedziałabyś",
+      "3sg:f": "odpowiedziałaby",
+      "1pl:other": "odpowiedziałybyśmy",
+      "2pl:other": "odpowiedziałybyście",
+      "3pl:other": "odpowiedziałyby",
+      "3sg:n": "odpowiedziałoby"
+    }
+  },
+  {
+    "lemma": "uczynić",
+    "translation": "сделать (книжн.)",
+    "aspect": "pf",
+    "rank": 51,
+    "pair": "czynić",
+    "pres": {
+      "1sg": "uczynię",
+      "2sg": "uczynisz",
+      "3sg": "uczyni",
+      "1pl": "uczynimy",
+      "2pl": "uczynicie",
+      "3pl": "uczynią"
+    },
+    "past": {
+      "3sg:m": "uczynił",
+      "3pl:m-pers": "uczynili",
+      "3sg:f": "uczyniła",
+      "3pl:other": "uczyniły",
+      "3sg:n": "uczyniło"
+    },
+    "imp": {
+      "2sg": "uczyń",
+      "3sg": "niech uczyni",
+      "1pl": "uczyńmy",
+      "2pl": "uczyńcie",
+      "3pl": "niech uczynią"
+    },
+    "cond": {
+      "1sg:m": "uczyniłbym",
+      "2sg:m": "uczyniłbyś",
+      "3sg:m": "uczyniłby",
+      "1pl:m-pers": "uczynilibyśmy",
+      "2pl:m-pers": "uczynilibyście",
+      "3pl:m-pers": "uczyniliby",
+      "1sg:f": "uczyniłabym",
+      "2sg:f": "uczyniłabyś",
+      "3sg:f": "uczyniłaby",
+      "1pl:other": "uczyniłybyśmy",
+      "2pl:other": "uczyniłybyście",
+      "3pl:other": "uczyniłyby",
+      "3sg:n": "uczyniłoby"
+    }
+  },
+  {
+    "lemma": "zdobyć",
+    "translation": "добыть, завоевать",
+    "aspect": "pf",
+    "rank": 52,
+    "pres": {
+      "1sg": "zdobędę",
+      "2sg": "zdobędziesz",
+      "3sg": "zdobędzie",
+      "1pl": "zdobędziemy",
+      "2pl": "zdobędziecie",
+      "3pl": "zdobędą"
+    },
+    "past": {
+      "3sg:m": "zdobył",
+      "3pl:m-pers": "zdobyli",
+      "3sg:f": "zdobyła",
+      "3pl:other": "zdobyły",
+      "3sg:n": "zdobyło"
+    },
+    "imp": {
+      "2sg": "zdobądź",
+      "3sg": "niech zdobędzie",
+      "1pl": "zdobądźmy",
+      "2pl": "zdobądźcie",
+      "3pl": "niech zdobędą"
+    },
+    "cond": {
+      "1sg:m": "zdobyłbym",
+      "2sg:m": "zdobyłbyś",
+      "3sg:m": "zdobyłby",
+      "1pl:m-pers": "zdobylibyśmy",
+      "2pl:m-pers": "zdobylibyście",
+      "3pl:m-pers": "zdobyliby",
+      "1sg:f": "zdobyłabym",
+      "2sg:f": "zdobyłabyś",
+      "3sg:f": "zdobyłaby",
+      "1pl:other": "zdobyłybyśmy",
+      "2pl:other": "zdobyłybyście",
+      "3pl:other": "zdobyłyby",
+      "3sg:n": "zdobyłoby"
+    }
+  },
+  {
+    "lemma": "zachować",
+    "translation": "сохранить",
+    "aspect": "pf",
+    "rank": 53,
+    "pres": {
+      "1sg": "zachowam",
+      "2sg": "zachowasz",
+      "3sg": "zachowa",
+      "1pl": "zachowamy",
+      "2pl": "zachowacie",
+      "3pl": "zachowają"
+    },
+    "past": {
+      "3sg:m": "zachował",
+      "3pl:m-pers": "zachowali",
+      "3sg:f": "zachowała",
+      "3pl:other": "zachowały",
+      "3sg:n": "zachowało"
+    },
+    "imp": {
+      "2sg": "zachowaj",
+      "3sg": "niech zachowa",
+      "1pl": "zachowajmy",
+      "2pl": "zachowajcie",
+      "3pl": "niech zachowają"
+    },
+    "cond": {
+      "1sg:m": "zachowałbym",
+      "2sg:m": "zachowałbyś",
+      "3sg:m": "zachowałby",
+      "1pl:m-pers": "zachowalibyśmy",
+      "2pl:m-pers": "zachowalibyście",
+      "3pl:m-pers": "zachowaliby",
+      "1sg:f": "zachowałabym",
+      "2sg:f": "zachowałabyś",
+      "3sg:f": "zachowałaby",
+      "1pl:other": "zachowałybyśmy",
+      "2pl:other": "zachowałybyście",
+      "3pl:other": "zachowałyby",
+      "3sg:n": "zachowałoby"
+    }
+  },
+  {
+    "lemma": "trzymać",
+    "translation": "держать",
+    "aspect": "impf",
+    "rank": 54,
+    "pres": {
+      "1sg": "trzymam",
+      "2sg": "trzymasz",
+      "3sg": "trzyma",
+      "1pl": "trzymamy",
+      "2pl": "trzymacie",
+      "3pl": "trzymają"
+    },
+    "past": {
+      "3sg:m": "trzymał",
+      "3pl:m-pers": "trzymali",
+      "3sg:f": "trzymała",
+      "3pl:other": "trzymały",
+      "3sg:n": "trzymało"
+    },
+    "imp": {
+      "2sg": "trzymaj",
+      "3sg": "niech trzyma",
+      "1pl": "trzymajmy",
+      "2pl": "trzymajcie",
+      "3pl": "niech trzymają"
+    },
+    "cond": {
+      "1sg:m": "trzymałbym",
+      "2sg:m": "trzymałbyś",
+      "3sg:m": "trzymałby",
+      "1pl:m-pers": "trzymalibyśmy",
+      "2pl:m-pers": "trzymalibyście",
+      "3pl:m-pers": "trzymaliby",
+      "1sg:f": "trzymałabym",
+      "2sg:f": "trzymałabyś",
+      "3sg:f": "trzymałaby",
+      "1pl:other": "trzymałybyśmy",
+      "2pl:other": "trzymałybyście",
+      "3pl:other": "trzymałyby",
+      "3sg:n": "trzymałoby"
+    }
+  },
+  {
+    "lemma": "pokazać",
+    "translation": "показать",
+    "aspect": "pf",
+    "rank": 55,
+    "pair": "pokazywać",
+    "pres": {
+      "1sg": "pokażę",
+      "2sg": "pokażesz",
+      "3sg": "pokaże",
+      "1pl": "pokażemy",
+      "2pl": "pokażecie",
+      "3pl": "pokażą"
+    },
+    "past": {
+      "3sg:m": "pokazał",
+      "3pl:m-pers": "pokazali",
+      "3sg:f": "pokazała",
+      "3pl:other": "pokazały",
+      "3sg:n": "pokazało"
+    },
+    "imp": {
+      "2sg": "pokaż",
+      "3sg": "niech pokaże",
+      "1pl": "pokażmy",
+      "2pl": "pokażcie",
+      "3pl": "niech pokażą"
+    },
+    "cond": {
+      "1sg:m": "pokazałbym",
+      "2sg:m": "pokazałbyś",
+      "3sg:m": "pokazałby",
+      "1pl:m-pers": "pokazalibyśmy",
+      "2pl:m-pers": "pokazalibyście",
+      "3pl:m-pers": "pokazaliby",
+      "1sg:f": "pokazałabym",
+      "2sg:f": "pokazałabyś",
+      "3sg:f": "pokazałaby",
+      "1pl:other": "pokazałybyśmy",
+      "2pl:other": "pokazałybyście",
+      "3pl:other": "pokazałyby",
+      "3sg:n": "pokazałoby"
+    }
+  },
+  {
+    "lemma": "pisać",
+    "translation": "писать",
+    "aspect": "impf",
+    "rank": 56,
+    "pair": "napisać",
+    "pres": {
+      "1sg": "piszę",
+      "2sg": "piszesz",
+      "3sg": "pisze",
+      "1pl": "piszemy",
+      "2pl": "piszecie",
+      "3pl": "piszą"
+    },
+    "past": {
+      "3sg:m": "pisał",
+      "3pl:m-pers": "pisali",
+      "3sg:f": "pisała",
+      "3pl:other": "pisały",
+      "3sg:n": "pisało"
+    },
+    "imp": {
+      "2sg": "pisz",
+      "3sg": "niech pisze",
+      "1pl": "piszmy",
+      "2pl": "piszcie",
+      "3pl": "niech piszą"
+    },
+    "cond": {
+      "1sg:m": "pisałbym",
+      "2sg:m": "pisałbyś",
+      "3sg:m": "pisałby",
+      "1pl:m-pers": "pisalibyśmy",
+      "2pl:m-pers": "pisalibyście",
+      "3pl:m-pers": "pisaliby",
+      "1sg:f": "pisałabym",
+      "2sg:f": "pisałabyś",
+      "3sg:f": "pisałaby",
+      "1pl:other": "pisałybyśmy",
+      "2pl:other": "pisałybyście",
+      "3pl:other": "pisałyby",
+      "3sg:n": "pisałoby"
+    }
+  },
+  {
+    "lemma": "zająć",
+    "translation": "занять",
+    "aspect": "pf",
+    "rank": 57,
+    "pair": "zajmować",
+    "pres": {
+      "1sg": "zajmę",
+      "2sg": "zajmiesz",
+      "3sg": "zajmie",
+      "1pl": "zajmiemy",
+      "2pl": "zajmiecie",
+      "3pl": "zajmą"
+    },
+    "past": {
+      "3sg:m": "zajął",
+      "3pl:m-pers": "zajęli",
+      "3sg:f": "zajęła",
+      "3pl:other": "zajęły",
+      "3sg:n": "zajęło"
+    },
+    "imp": {
+      "2sg": "zajmij",
+      "3sg": "niech zajmie",
+      "1pl": "zajmijmy",
+      "2pl": "zajmijcie",
+      "3pl": "niech zajmą"
+    },
+    "cond": {
+      "1sg:m": "zająłbym",
+      "2sg:m": "zająłbyś",
+      "3sg:m": "zająłby",
+      "1pl:m-pers": "zajęlibyśmy",
+      "2pl:m-pers": "zajęlibyście",
+      "3pl:m-pers": "zajęliby",
+      "1sg:f": "zajęłabym",
+      "2sg:f": "zajęłabyś",
+      "3sg:f": "zajęłaby",
+      "1pl:other": "zajęłybyśmy",
+      "2pl:other": "zajęłybyście",
+      "3pl:other": "zajęłyby",
+      "3sg:n": "zajęłoby"
+    }
+  },
+  {
+    "lemma": "pracować",
+    "translation": "работать",
+    "aspect": "impf",
+    "rank": 58,
+    "pres": {
+      "1sg": "pracuję",
+      "2sg": "pracujesz",
+      "3sg": "pracuje",
+      "1pl": "pracujemy",
+      "2pl": "pracujecie",
+      "3pl": "pracują"
+    },
+    "past": {
+      "3sg:m": "pracował",
+      "3pl:m-pers": "pracowali",
+      "3sg:f": "pracowała",
+      "3pl:other": "pracowały",
+      "3sg:n": "pracowało"
+    },
+    "imp": {
+      "2sg": "pracuj",
+      "3sg": "niech pracuje",
+      "1pl": "pracujmy",
+      "2pl": "pracujcie",
+      "3pl": "niech pracują"
+    },
+    "cond": {
+      "1sg:m": "pracowałbym",
+      "2sg:m": "pracowałbyś",
+      "3sg:m": "pracowałby",
+      "1pl:m-pers": "pracowalibyśmy",
+      "2pl:m-pers": "pracowalibyście",
+      "3pl:m-pers": "pracowaliby",
+      "1sg:f": "pracowałabym",
+      "2sg:f": "pracowałabyś",
+      "3sg:f": "pracowałaby",
+      "1pl:other": "pracowałybyśmy",
+      "2pl:other": "pracowałybyście",
+      "3pl:other": "pracowałyby",
+      "3sg:n": "pracowałoby"
+    }
+  },
+  {
+    "lemma": "czytać",
+    "translation": "читать",
+    "aspect": "impf",
+    "rank": 59,
+    "pair": "przeczytać",
+    "pres": {
+      "1sg": "czytam",
+      "2sg": "czytasz",
+      "3sg": "czyta",
+      "1pl": "czytamy",
+      "2pl": "czytacie",
+      "3pl": "czytają"
+    },
+    "past": {
+      "3sg:m": "czytał",
+      "3pl:m-pers": "czytali",
+      "3sg:f": "czytała",
+      "3pl:other": "czytały",
+      "3sg:n": "czytało"
+    },
+    "imp": {
+      "2sg": "czytaj",
+      "3sg": "niech czyta",
+      "1pl": "czytajmy",
+      "2pl": "czytajcie",
+      "3pl": "niech czytają"
+    },
+    "cond": {
+      "1sg:m": "czytałbym",
+      "2sg:m": "czytałbyś",
+      "3sg:m": "czytałby",
+      "1pl:m-pers": "czytalibyśmy",
+      "2pl:m-pers": "czytalibyście",
+      "3pl:m-pers": "czytaliby",
+      "1sg:f": "czytałabym",
+      "2sg:f": "czytałabyś",
+      "3sg:f": "czytałaby",
+      "1pl:other": "czytałybyśmy",
+      "2pl:other": "czytałybyście",
+      "3pl:other": "czytałyby",
+      "3sg:n": "czytałoby"
+    }
+  },
+  {
+    "lemma": "dotrzeć",
+    "translation": "добраться",
+    "aspect": "pf",
+    "rank": 60,
+    "pres": {
+      "1sg": "dotrę",
+      "2sg": "dotrzesz",
+      "3sg": "dotrze",
+      "1pl": "dotrzemy",
+      "2pl": "dotrzecie",
+      "3pl": "dotrą"
+    },
+    "past": {
+      "3sg:m": "dotarł",
+      "3pl:m-pers": "dotarli",
+      "3sg:f": "dotarła",
+      "3pl:other": "dotarły",
+      "3sg:n": "dotarło"
+    },
+    "imp": {
+      "2sg": "dotrzyj",
+      "3sg": "niech dotrze",
+      "1pl": "dotrzyjmy",
+      "2pl": "dotrzyjcie",
+      "3pl": "niech dotrą"
+    },
+    "cond": {
+      "1sg:m": "dotarłbym",
+      "2sg:m": "dotarłbyś",
+      "3sg:m": "dotarłby",
+      "1pl:m-pers": "dotarlibyśmy",
+      "2pl:m-pers": "dotarlibyście",
+      "3pl:m-pers": "dotarliby",
+      "1sg:f": "dotarłabym",
+      "2sg:f": "dotarłabyś",
+      "3sg:f": "dotarłaby",
+      "1pl:other": "dotarłybyśmy",
+      "2pl:other": "dotarłybyście",
+      "3pl:other": "dotarłyby",
+      "3sg:n": "dotarłoby"
+    }
+  },
+  {
+    "lemma": "słuchać",
+    "translation": "слушать",
+    "aspect": "impf",
+    "rank": 61,
+    "pres": {
+      "1sg": "słucham",
+      "2sg": "słuchasz",
+      "3sg": "słucha",
+      "1pl": "słuchamy",
+      "2pl": "słuchacie",
+      "3pl": "słuchają"
+    },
+    "past": {
+      "3sg:m": "słuchał",
+      "3pl:m-pers": "słuchali",
+      "3sg:f": "słuchała",
+      "3pl:other": "słuchały",
+      "3sg:n": "słuchało"
+    },
+    "imp": {
+      "2sg": "słuchaj",
+      "3sg": "niech słucha",
+      "1pl": "słuchajmy",
+      "2pl": "słuchajcie",
+      "3pl": "niech słuchają"
+    },
+    "cond": {
+      "1sg:m": "słuchałbym",
+      "2sg:m": "słuchałbyś",
+      "3sg:m": "słuchałby",
+      "1pl:m-pers": "słuchalibyśmy",
+      "2pl:m-pers": "słuchalibyście",
+      "3pl:m-pers": "słuchaliby",
+      "1sg:f": "słuchałabym",
+      "2sg:f": "słuchałabyś",
+      "3sg:f": "słuchałaby",
+      "1pl:other": "słuchałybyśmy",
+      "2pl:other": "słuchałybyście",
+      "3pl:other": "słuchałyby",
+      "3sg:n": "słuchałoby"
+    }
+  },
+  {
+    "lemma": "spojrzeć",
+    "translation": "взглянуть",
+    "aspect": "pf",
+    "rank": 62,
+    "pair": "patrzeć",
+    "pres": {
+      "1sg": "spojrzę",
+      "2sg": "spojrzysz",
+      "3sg": "spojrzy",
+      "1pl": "spojrzymy",
+      "2pl": "spojrzycie",
+      "3pl": "spojrzą"
+    },
+    "past": {
+      "3sg:m": "spojrzał",
+      "3pl:m-pers": "spojrzeli",
+      "3sg:f": "spojrzała",
+      "3pl:other": "spojrzały",
+      "3sg:n": "spojrzało"
+    },
+    "imp": {
+      "2sg": [
+        "spójrz",
+        "spojrzyj"
+      ],
+      "3sg": "niech spojrzy",
+      "1pl": [
+        "spójrzmy",
+        "spojrzyjmy"
+      ],
+      "2pl": [
+        "spójrzcie",
+        "spojrzyjcie"
+      ],
+      "3pl": "niech spojrzą"
+    },
+    "cond": {
+      "1sg:m": "spojrzałbym",
+      "2sg:m": "spojrzałbyś",
+      "3sg:m": "spojrzałby",
+      "1pl:m-pers": "spojrzelibyśmy",
+      "2pl:m-pers": "spojrzelibyście",
+      "3pl:m-pers": "spojrzeliby",
+      "1sg:f": "spojrzałabym",
+      "2sg:f": "spojrzałabyś",
+      "3sg:f": "spojrzałaby",
+      "1pl:other": "spojrzałybyśmy",
+      "2pl:other": "spojrzałybyście",
+      "3pl:other": "spojrzałyby",
+      "3sg:n": "spojrzałoby"
+    }
+  },
+  {
+    "lemma": "odejść",
+    "translation": "уйти",
+    "aspect": "pf",
+    "rank": 63,
+    "pair": "odchodzić",
+    "pres": {
+      "1sg": "odejdę",
+      "2sg": "odejdziesz",
+      "3sg": "odejdzie",
+      "1pl": "odejdziemy",
+      "2pl": "odejdziecie",
+      "3pl": "odejdą"
+    },
+    "past": {
+      "3sg:m": "odszedł",
+      "3pl:m-pers": "odeszli",
+      "3sg:f": "odeszła",
+      "3pl:other": "odeszły",
+      "3sg:n": "odeszło"
+    },
+    "imp": {
+      "2sg": "odejdź",
+      "3sg": "niech odejdzie",
+      "1pl": "odejdźmy",
+      "2pl": "odejdźcie",
+      "3pl": "niech odejdą"
+    },
+    "cond": {
+      "1sg:m": "odszedłbym",
+      "2sg:m": "odszedłbyś",
+      "3sg:m": "odszedłby",
+      "1pl:m-pers": "odeszlibyśmy",
+      "2pl:m-pers": "odeszlibyście",
+      "3pl:m-pers": "odeszliby",
+      "1sg:f": "odeszłabym",
+      "2sg:f": "odeszłabyś",
+      "3sg:f": "odeszłaby",
+      "1pl:other": "odeszłybyśmy",
+      "2pl:other": "odeszłybyście",
+      "3pl:other": "odeszłyby",
+      "3sg:n": "odeszłoby"
+    }
+  },
+  {
+    "lemma": "wracać",
+    "translation": "возвращаться",
+    "aspect": "impf",
+    "rank": 64,
+    "pair": "wrócić",
+    "pres": {
+      "1sg": "wracam",
+      "2sg": "wracasz",
+      "3sg": "wraca",
+      "1pl": "wracamy",
+      "2pl": "wracacie",
+      "3pl": "wracają"
+    },
+    "past": {
+      "3sg:m": "wracał",
+      "3pl:m-pers": "wracali",
+      "3sg:f": "wracała",
+      "3pl:other": "wracały",
+      "3sg:n": "wracało"
+    },
+    "imp": {
+      "2sg": "wracaj",
+      "3sg": "niech wraca",
+      "1pl": "wracajmy",
+      "2pl": "wracajcie",
+      "3pl": "niech wracają"
+    },
+    "cond": {
+      "1sg:m": "wracałbym",
+      "2sg:m": "wracałbyś",
+      "3sg:m": "wracałby",
+      "1pl:m-pers": "wracalibyśmy",
+      "2pl:m-pers": "wracalibyście",
+      "3pl:m-pers": "wracaliby",
+      "1sg:f": "wracałabym",
+      "2sg:f": "wracałabyś",
+      "3sg:f": "wracałaby",
+      "1pl:other": "wracałybyśmy",
+      "2pl:other": "wracałybyście",
+      "3pl:other": "wracałyby",
+      "3sg:n": "wracałoby"
+    }
+  },
+  {
+    "lemma": "wyjaśnić",
+    "translation": "объяснить",
+    "aspect": "pf",
+    "rank": 65,
+    "pair": "wyjaśniać",
+    "pres": {
+      "1sg": "wyjaśnię",
+      "2sg": "wyjaśnisz",
+      "3sg": "wyjaśni",
+      "1pl": "wyjaśnimy",
+      "2pl": "wyjaśnicie",
+      "3pl": "wyjaśnią"
+    },
+    "past": {
+      "3sg:m": "wyjaśnił",
+      "3pl:m-pers": "wyjaśnili",
+      "3sg:f": "wyjaśniła",
+      "3pl:other": "wyjaśniły",
+      "3sg:n": "wyjaśniło"
+    },
+    "imp": {
+      "2sg": "wyjaśnij",
+      "3sg": "niech wyjaśni",
+      "1pl": "wyjaśnijmy",
+      "2pl": "wyjaśnijcie",
+      "3pl": "niech wyjaśnią"
+    },
+    "cond": {
+      "1sg:m": "wyjaśniłbym",
+      "2sg:m": "wyjaśniłbyś",
+      "3sg:m": "wyjaśniłby",
+      "1pl:m-pers": "wyjaśnilibyśmy",
+      "2pl:m-pers": "wyjaśnilibyście",
+      "3pl:m-pers": "wyjaśniliby",
+      "1sg:f": "wyjaśniłabym",
+      "2sg:f": "wyjaśniłabyś",
+      "3sg:f": "wyjaśniłaby",
+      "1pl:other": "wyjaśniłybyśmy",
+      "2pl:other": "wyjaśniłybyście",
+      "3pl:other": "wyjaśniłyby",
+      "3sg:n": "wyjaśniłoby"
+    }
+  },
+  {
+    "lemma": "utrzymać",
+    "translation": "удержать",
+    "aspect": "pf",
+    "rank": 66,
+    "pres": {
+      "1sg": "utrzymam",
+      "2sg": "utrzymasz",
+      "3sg": "utrzyma",
+      "1pl": "utrzymamy",
+      "2pl": "utrzymacie",
+      "3pl": "utrzymają"
+    },
+    "past": {
+      "3sg:m": "utrzymał",
+      "3pl:m-pers": "utrzymali",
+      "3sg:f": "utrzymała",
+      "3pl:other": "utrzymały",
+      "3sg:n": "utrzymało"
+    },
+    "imp": {
+      "2sg": "utrzymaj",
+      "3sg": "niech utrzyma",
+      "1pl": "utrzymajmy",
+      "2pl": "utrzymajcie",
+      "3pl": "niech utrzymają"
+    },
+    "cond": {
+      "1sg:m": "utrzymałbym",
+      "2sg:m": "utrzymałbyś",
+      "3sg:m": "utrzymałby",
+      "1pl:m-pers": "utrzymalibyśmy",
+      "2pl:m-pers": "utrzymalibyście",
+      "3pl:m-pers": "utrzymaliby",
+      "1sg:f": "utrzymałabym",
+      "2sg:f": "utrzymałabyś",
+      "3sg:f": "utrzymałaby",
+      "1pl:other": "utrzymałybyśmy",
+      "2pl:other": "utrzymałybyście",
+      "3pl:other": "utrzymałyby",
+      "3sg:n": "utrzymałoby"
+    }
+  },
+  {
+    "lemma": "walczyć",
+    "translation": "бороться",
+    "aspect": "impf",
+    "rank": 67,
+    "pres": {
+      "1sg": "walczę",
+      "2sg": "walczysz",
+      "3sg": "walczy",
+      "1pl": "walczymy",
+      "2pl": "walczycie",
+      "3pl": "walczą"
+    },
+    "past": {
+      "3sg:m": "walczył",
+      "3pl:m-pers": "walczyli",
+      "3sg:f": "walczyła",
+      "3pl:other": "walczyły",
+      "3sg:n": "walczyło"
+    },
+    "imp": {
+      "2sg": "walcz",
+      "3sg": "niech walczy",
+      "1pl": "walczmy",
+      "2pl": "walczcie",
+      "3pl": "niech walczą"
+    },
+    "cond": {
+      "1sg:m": "walczyłbym",
+      "2sg:m": "walczyłbyś",
+      "3sg:m": "walczyłby",
+      "1pl:m-pers": "walczylibyśmy",
+      "2pl:m-pers": "walczylibyście",
+      "3pl:m-pers": "walczyliby",
+      "1sg:f": "walczyłabym",
+      "2sg:f": "walczyłabyś",
+      "3sg:f": "walczyłaby",
+      "1pl:other": "walczyłybyśmy",
+      "2pl:other": "walczyłybyście",
+      "3pl:other": "walczyłyby",
+      "3sg:n": "walczyłoby"
+    }
+  },
+  {
+    "lemma": "chodzić",
+    "translation": "ходить",
+    "aspect": "impf",
+    "rank": 68,
+    "pres": {
+      "1sg": "chodzę",
+      "2sg": "chodzisz",
+      "3sg": "chodzi",
+      "1pl": "chodzimy",
+      "2pl": "chodzicie",
+      "3pl": "chodzą"
+    },
+    "past": {
+      "3sg:m": "chodził",
+      "3pl:m-pers": "chodzili",
+      "3sg:f": "chodziła",
+      "3pl:other": "chodziły",
+      "3sg:n": "chodziło"
+    },
+    "imp": {
+      "2sg": "chodź",
+      "3sg": "niech chodzi",
+      "1pl": "chodźmy",
+      "2pl": "chodźcie",
+      "3pl": "niech chodzą"
+    },
+    "cond": {
+      "1sg:m": "chodziłbym",
+      "2sg:m": "chodziłbyś",
+      "3sg:m": "chodziłby",
+      "1pl:m-pers": "chodzilibyśmy",
+      "2pl:m-pers": "chodzilibyście",
+      "3pl:m-pers": "chodziliby",
+      "1sg:f": "chodziłabym",
+      "2sg:f": "chodziłabyś",
+      "3sg:f": "chodziłaby",
+      "1pl:other": "chodziłybyśmy",
+      "2pl:other": "chodziłybyście",
+      "3pl:other": "chodziłyby",
+      "3sg:n": "chodziłoby"
+    }
+  },
+  {
+    "lemma": "zapytać",
+    "translation": "спросить",
+    "aspect": "pf",
+    "rank": 69,
+    "pair": "pytać",
+    "pres": {
+      "1sg": "zapytam",
+      "2sg": "zapytasz",
+      "3sg": "zapyta",
+      "1pl": "zapytamy",
+      "2pl": "zapytacie",
+      "3pl": "zapytają"
+    },
+    "past": {
+      "3sg:m": "zapytał",
+      "3pl:m-pers": "zapytali",
+      "3sg:f": "zapytała",
+      "3pl:other": "zapytały",
+      "3sg:n": "zapytało"
+    },
+    "imp": {
+      "2sg": "zapytaj",
+      "3sg": "niech zapyta",
+      "1pl": "zapytajmy",
+      "2pl": "zapytajcie",
+      "3pl": "niech zapytają"
+    },
+    "cond": {
+      "1sg:m": "zapytałbym",
+      "2sg:m": "zapytałbyś",
+      "3sg:m": "zapytałby",
+      "1pl:m-pers": "zapytalibyśmy",
+      "2pl:m-pers": "zapytalibyście",
+      "3pl:m-pers": "zapytaliby",
+      "1sg:f": "zapytałabym",
+      "2sg:f": "zapytałabyś",
+      "3sg:f": "zapytałaby",
+      "1pl:other": "zapytałybyśmy",
+      "2pl:other": "zapytałybyście",
+      "3pl:other": "zapytałyby",
+      "3sg:n": "zapytałoby"
+    }
+  },
+  {
+    "lemma": "zacząć",
+    "translation": "начать",
+    "aspect": "pf",
+    "rank": 70,
+    "pair": "zaczynać",
+    "pres": {
+      "1sg": "zacznę",
+      "2sg": "zaczniesz",
+      "3sg": "zacznie",
+      "1pl": "zaczniemy",
+      "2pl": "zaczniecie",
+      "3pl": "zaczną"
+    },
+    "past": {
+      "3sg:m": "zaczął",
+      "3pl:m-pers": "zaczęli",
+      "3sg:f": "zaczęła",
+      "3pl:other": "zaczęły",
+      "3sg:n": "zaczęło"
+    },
+    "imp": {
+      "2sg": "zacznij",
+      "3sg": "niech zacznie",
+      "1pl": "zacznijmy",
+      "2pl": "zacznijcie",
+      "3pl": "niech zaczną"
+    },
+    "cond": {
+      "1sg:m": "zacząłbym",
+      "2sg:m": "zacząłbyś",
+      "3sg:m": "zacząłby",
+      "1pl:m-pers": "zaczęlibyśmy",
+      "2pl:m-pers": "zaczęlibyście",
+      "3pl:m-pers": "zaczęliby",
+      "1sg:f": "zaczęłabym",
+      "2sg:f": "zaczęłabyś",
+      "3sg:f": "zaczęłaby",
+      "1pl:other": "zaczęłybyśmy",
+      "2pl:other": "zaczęłybyście",
+      "3pl:other": "zaczęłyby",
+      "3sg:n": "zaczęłoby"
+    }
+  },
+  {
+    "lemma": "zapomnieć",
+    "translation": "забыть",
+    "aspect": "pf",
+    "rank": 71,
+    "pair": "zapominać",
+    "pres": {
+      "1sg": "zapomnę",
+      "2sg": "zapomnisz",
+      "3sg": "zapomni",
+      "1pl": "zapomnimy",
+      "2pl": "zapomnicie",
+      "3pl": "zapomną"
+    },
+    "past": {
+      "3sg:m": "zapomniał",
+      "3pl:m-pers": "zapomnieli",
+      "3sg:f": "zapomniała",
+      "3pl:other": "zapomniały",
+      "3sg:n": "zapomniało"
+    },
+    "imp": {
+      "2sg": "zapomnij",
+      "3sg": "niech zapomni",
+      "1pl": "zapomnijmy",
+      "2pl": "zapomnijcie",
+      "3pl": "niech zapomną"
+    },
+    "cond": {
+      "1sg:m": "zapomniałbym",
+      "2sg:m": "zapomniałbyś",
+      "3sg:m": "zapomniałby",
+      "1pl:m-pers": "zapomnielibyśmy",
+      "2pl:m-pers": "zapomnielibyście",
+      "3pl:m-pers": "zapomnieliby",
+      "1sg:f": "zapomniałabym",
+      "2sg:f": "zapomniałabyś",
+      "3sg:f": "zapomniałaby",
+      "1pl:other": "zapomniałybyśmy",
+      "2pl:other": "zapomniałybyście",
+      "3pl:other": "zapomniałyby",
+      "3sg:n": "zapomniałoby"
+    }
+  },
+  {
+    "lemma": "przyjąć",
+    "translation": "принять",
+    "aspect": "pf",
+    "rank": 72,
+    "pair": "przyjmować",
+    "pres": {
+      "1sg": "przyjmę",
+      "2sg": "przyjmiesz",
+      "3sg": "przyjmie",
+      "1pl": "przyjmiemy",
+      "2pl": "przyjmiecie",
+      "3pl": "przyjmą"
+    },
+    "past": {
+      "3sg:m": "przyjął",
+      "3pl:m-pers": "przyjęli",
+      "3sg:f": "przyjęła",
+      "3pl:other": "przyjęły",
+      "3sg:n": "przyjęło"
+    },
+    "imp": {
+      "2sg": "przyjmij",
+      "3sg": "niech przyjmie",
+      "1pl": "przyjmijmy",
+      "2pl": "przyjmijcie",
+      "3pl": "niech przyjmą"
+    },
+    "cond": {
+      "1sg:m": "przyjąłbym",
+      "2sg:m": "przyjąłbyś",
+      "3sg:m": "przyjąłby",
+      "1pl:m-pers": "przyjęlibyśmy",
+      "2pl:m-pers": "przyjęlibyście",
+      "3pl:m-pers": "przyjęliby",
+      "1sg:f": "przyjęłabym",
+      "2sg:f": "przyjęłabyś",
+      "3sg:f": "przyjęłaby",
+      "1pl:other": "przyjęłybyśmy",
+      "2pl:other": "przyjęłybyście",
+      "3pl:other": "przyjęłyby",
+      "3sg:n": "przyjęłoby"
+    }
+  },
+  {
+    "lemma": "usłyszeć",
+    "translation": "услышать",
+    "aspect": "pf",
+    "rank": 73,
+    "pres": {
+      "1sg": "usłyszę",
+      "2sg": "usłyszysz",
+      "3sg": "usłyszy",
+      "1pl": "usłyszymy",
+      "2pl": "usłyszycie",
+      "3pl": "usłyszą"
+    },
+    "past": {
+      "3sg:m": "usłyszał",
+      "3pl:m-pers": "usłyszeli",
+      "3sg:f": "usłyszała",
+      "3pl:other": "usłyszały",
+      "3sg:n": "usłyszało"
+    },
+    "imp": {
+      "2sg": "usłysz",
+      "3sg": "niech usłyszy",
+      "1pl": "usłyszmy",
+      "2pl": "usłyszcie",
+      "3pl": "niech usłyszą"
+    },
+    "cond": {
+      "1sg:m": "usłyszałbym",
+      "2sg:m": "usłyszałbyś",
+      "3sg:m": "usłyszałby",
+      "1pl:m-pers": "usłyszelibyśmy",
+      "2pl:m-pers": "usłyszelibyście",
+      "3pl:m-pers": "usłyszeliby",
+      "1sg:f": "usłyszałabym",
+      "2sg:f": "usłyszałabyś",
+      "3sg:f": "usłyszałaby",
+      "1pl:other": "usłyszałybyśmy",
+      "2pl:other": "usłyszałybyście",
+      "3pl:other": "usłyszałyby",
+      "3sg:n": "usłyszałoby"
+    }
+  },
+  {
+    "lemma": "jeść",
+    "translation": "есть",
+    "aspect": "impf",
+    "rank": 74,
+    "pair": "zjeść",
+    "pres": {
+      "1sg": "jem",
+      "2sg": "jesz",
+      "3sg": "je",
+      "1pl": "jemy",
+      "2pl": "jecie",
+      "3pl": "jedzą"
+    },
+    "past": {
+      "3sg:m": "jadł",
+      "3pl:m-pers": "jedli",
+      "3sg:f": "jadła",
+      "3pl:other": "jadły",
+      "3sg:n": "jadło"
+    },
+    "imp": {
+      "2sg": "jedz",
+      "3sg": "niech je",
+      "1pl": "jedzmy",
+      "2pl": "jedzcie",
+      "3pl": "niech jedzą"
+    },
+    "cond": {
+      "1sg:m": "jadłbym",
+      "2sg:m": "jadłbyś",
+      "3sg:m": "jadłby",
+      "1pl:m-pers": "jedlibyśmy",
+      "2pl:m-pers": "jedlibyście",
+      "3pl:m-pers": "jedliby",
+      "1sg:f": "jadłabym",
+      "2sg:f": "jadłabyś",
+      "3sg:f": "jadłaby",
+      "1pl:other": "jadłybyśmy",
+      "2pl:other": "jadłybyście",
+      "3pl:other": "jadłyby",
+      "3sg:n": "jadłoby"
+    }
+  },
+  {
+    "lemma": "pomyśleć",
+    "translation": "подумать",
+    "aspect": "pf",
+    "rank": 75,
+    "pair": "myśleć",
+    "pres": {
+      "1sg": "pomyślę",
+      "2sg": "pomyślisz",
+      "3sg": "pomyśli",
+      "1pl": "pomyślimy",
+      "2pl": "pomyślicie",
+      "3pl": "pomyślą"
+    },
+    "past": {
+      "3sg:m": "pomyślał",
+      "3pl:m-pers": "pomyśleli",
+      "3sg:f": "pomyślała",
+      "3pl:other": "pomyślały",
+      "3sg:n": "pomyślało"
+    },
+    "imp": {
+      "2sg": "pomyśl",
+      "3sg": "niech pomyśli",
+      "1pl": "pomyślmy",
+      "2pl": "pomyślcie",
+      "3pl": "niech pomyślą"
+    },
+    "cond": {
+      "1sg:m": "pomyślałbym",
+      "2sg:m": "pomyślałbyś",
+      "3sg:m": "pomyślałby",
+      "1pl:m-pers": "pomyślelibyśmy",
+      "2pl:m-pers": "pomyślelibyście",
+      "3pl:m-pers": "pomyśleliby",
+      "1sg:f": "pomyślałabym",
+      "2sg:f": "pomyślałabyś",
+      "3sg:f": "pomyślałaby",
+      "1pl:other": "pomyślałybyśmy",
+      "2pl:other": "pomyślałybyście",
+      "3pl:other": "pomyślałyby",
+      "3sg:n": "pomyślałoby"
+    }
+  },
+  {
+    "lemma": "zostawić",
+    "translation": "оставить",
+    "aspect": "pf",
+    "rank": 76,
+    "pair": "zostawiać",
+    "pres": {
+      "1sg": "zostawię",
+      "2sg": "zostawisz",
+      "3sg": "zostawi",
+      "1pl": "zostawimy",
+      "2pl": "zostawicie",
+      "3pl": "zostawią"
+    },
+    "past": {
+      "3sg:m": "zostawił",
+      "3pl:m-pers": "zostawili",
+      "3sg:f": "zostawiła",
+      "3pl:other": "zostawiły",
+      "3sg:n": "zostawiło"
+    },
+    "imp": {
+      "2sg": "zostaw",
+      "3sg": "niech zostawi",
+      "1pl": "zostawmy",
+      "2pl": "zostawcie",
+      "3pl": "niech zostawią"
+    },
+    "cond": {
+      "1sg:m": "zostawiłbym",
+      "2sg:m": "zostawiłbyś",
+      "3sg:m": "zostawiłby",
+      "1pl:m-pers": "zostawilibyśmy",
+      "2pl:m-pers": "zostawilibyście",
+      "3pl:m-pers": "zostawiliby",
+      "1sg:f": "zostawiłabym",
+      "2sg:f": "zostawiłabyś",
+      "3sg:f": "zostawiłaby",
+      "1pl:other": "zostawiłybyśmy",
+      "2pl:other": "zostawiłybyście",
+      "3pl:other": "zostawiłyby",
+      "3sg:n": "zostawiłoby"
+    }
+  },
+  {
+    "lemma": "otworzyć",
+    "translation": "открыть",
+    "aspect": "pf",
+    "rank": 77,
+    "pair": "otwierać",
+    "pres": {
+      "1sg": "otworzę",
+      "2sg": "otworzysz",
+      "3sg": "otworzy",
+      "1pl": "otworzymy",
+      "2pl": "otworzycie",
+      "3pl": "otworzą"
+    },
+    "past": {
+      "3sg:m": "otworzył",
+      "3pl:m-pers": "otworzyli",
+      "3sg:f": "otworzyła",
+      "3pl:other": "otworzyły",
+      "3sg:n": "otworzyło"
+    },
+    "imp": {
+      "2sg": "otwórz",
+      "3sg": "niech otworzy",
+      "1pl": "otwórzmy",
+      "2pl": "otwórzcie",
+      "3pl": "niech otworzą"
+    },
+    "cond": {
+      "1sg:m": "otworzyłbym",
+      "2sg:m": "otworzyłbyś",
+      "3sg:m": "otworzyłby",
+      "1pl:m-pers": "otworzylibyśmy",
+      "2pl:m-pers": "otworzylibyście",
+      "3pl:m-pers": "otworzyliby",
+      "1sg:f": "otworzyłabym",
+      "2sg:f": "otworzyłabyś",
+      "3sg:f": "otworzyłaby",
+      "1pl:other": "otworzyłybyśmy",
+      "2pl:other": "otworzyłybyście",
+      "3pl:other": "otworzyłyby",
+      "3sg:n": "otworzyłoby"
+    }
+  },
+  {
+    "lemma": "umrzeć",
+    "translation": "умереть",
+    "aspect": "pf",
+    "rank": 78,
+    "pair": "umierać",
+    "pres": {
+      "1sg": "umrę",
+      "2sg": "umrzesz",
+      "3sg": "umrze",
+      "1pl": "umrzemy",
+      "2pl": "umrzecie",
+      "3pl": "umrą"
+    },
+    "past": {
+      "3sg:m": "umarł",
+      "3pl:m-pers": "umarli",
+      "3sg:f": "umarła",
+      "3pl:other": "umarły",
+      "3sg:n": "umarło"
+    },
+    "imp": {
+      "2sg": "umrzyj",
+      "3sg": "niech umrze",
+      "1pl": "umrzyjmy",
+      "2pl": "umrzyjcie",
+      "3pl": "niech umrą"
+    },
+    "cond": {
+      "1sg:m": "umarłbym",
+      "2sg:m": "umarłbyś",
+      "3sg:m": "umarłby",
+      "1pl:m-pers": "umarlibyśmy",
+      "2pl:m-pers": "umarlibyście",
+      "3pl:m-pers": "umarliby",
+      "1sg:f": "umarłabym",
+      "2sg:f": "umarłabyś",
+      "3sg:f": "umarłaby",
+      "1pl:other": "umarłybyśmy",
+      "2pl:other": "umarłybyście",
+      "3pl:other": "umarłyby",
+      "3sg:n": "umarłoby"
+    }
+  },
+  {
+    "lemma": "kupić",
+    "translation": "купить",
+    "aspect": "pf",
+    "rank": 79,
+    "pair": "kupować",
+    "pres": {
+      "1sg": "kupię",
+      "2sg": "kupisz",
+      "3sg": "kupi",
+      "1pl": "kupimy",
+      "2pl": "kupicie",
+      "3pl": "kupią"
+    },
+    "past": {
+      "3sg:m": "kupił",
+      "3pl:m-pers": "kupili",
+      "3sg:f": "kupiła",
+      "3pl:other": "kupiły",
+      "3sg:n": "kupiło"
+    },
+    "imp": {
+      "2sg": "kup",
+      "3sg": "niech kupi",
+      "1pl": "kupmy",
+      "2pl": "kupcie",
+      "3pl": "niech kupią"
+    },
+    "cond": {
+      "1sg:m": "kupiłbym",
+      "2sg:m": "kupiłbyś",
+      "3sg:m": "kupiłby",
+      "1pl:m-pers": "kupilibyśmy",
+      "2pl:m-pers": "kupilibyście",
+      "3pl:m-pers": "kupiliby",
+      "1sg:f": "kupiłabym",
+      "2sg:f": "kupiłabyś",
+      "3sg:f": "kupiłaby",
+      "1pl:other": "kupiłybyśmy",
+      "2pl:other": "kupiłybyście",
+      "3pl:other": "kupiłyby",
+      "3sg:n": "kupiłoby"
+    }
+  },
+  {
+    "lemma": "oddać",
+    "translation": "отдать",
+    "aspect": "pf",
+    "rank": 80,
+    "pair": "oddawać",
+    "pres": {
+      "1sg": "oddam",
+      "2sg": "oddasz",
+      "3sg": "odda",
+      "1pl": "oddamy",
+      "2pl": "oddacie",
+      "3pl": "oddadzą"
+    },
+    "past": {
+      "3sg:m": "oddał",
+      "3pl:m-pers": "oddali",
+      "3sg:f": "oddała",
+      "3pl:other": "oddały",
+      "3sg:n": "oddało"
+    },
+    "imp": {
+      "2sg": "oddaj",
+      "3sg": "niech odda",
+      "1pl": "oddajmy",
+      "2pl": "oddajcie",
+      "3pl": "niech oddadzą"
+    },
+    "cond": {
+      "1sg:m": "oddałbym",
+      "2sg:m": "oddałbyś",
+      "3sg:m": "oddałby",
+      "1pl:m-pers": "oddalibyśmy",
+      "2pl:m-pers": "oddalibyście",
+      "3pl:m-pers": "oddaliby",
+      "1sg:f": "oddałabym",
+      "2sg:f": "oddałabyś",
+      "3sg:f": "oddałaby",
+      "1pl:other": "oddałybyśmy",
+      "2pl:other": "oddałybyście",
+      "3pl:other": "oddałyby",
+      "3sg:n": "oddałoby"
+    }
+  },
+  {
+    "lemma": "opuścić",
+    "translation": "покинуть; опустить",
+    "aspect": "pf",
+    "rank": 81,
+    "pres": {
+      "1sg": "opuszczę",
+      "2sg": "opuścisz",
+      "3sg": "opuści",
+      "1pl": "opuścimy",
+      "2pl": "opuścicie",
+      "3pl": "opuszczą"
+    },
+    "past": {
+      "3sg:m": "opuścił",
+      "3pl:m-pers": "opuścili",
+      "3sg:f": "opuściła",
+      "3pl:other": "opuściły",
+      "3sg:n": "opuściło"
+    },
+    "imp": {
+      "2sg": "opuść",
+      "3sg": "niech opuści",
+      "1pl": "opuśćmy",
+      "2pl": "opuśćcie",
+      "3pl": "niech opuszczą"
+    },
+    "cond": {
+      "1sg:m": "opuściłbym",
+      "2sg:m": "opuściłbyś",
+      "3sg:m": "opuściłby",
+      "1pl:m-pers": "opuścilibyśmy",
+      "2pl:m-pers": "opuścilibyście",
+      "3pl:m-pers": "opuściliby",
+      "1sg:f": "opuściłabym",
+      "2sg:f": "opuściłabyś",
+      "3sg:f": "opuściłaby",
+      "1pl:other": "opuściłybyśmy",
+      "2pl:other": "opuściłybyście",
+      "3pl:other": "opuściłyby",
+      "3sg:n": "opuściłoby"
+    }
+  },
+  {
+    "lemma": "okazać",
+    "translation": "проявить, показать",
+    "aspect": "pf",
+    "rank": 82,
+    "pair": "okazywać",
+    "pres": {
+      "1sg": "okażę",
+      "2sg": "okażesz",
+      "3sg": "okaże",
+      "1pl": "okażemy",
+      "2pl": "okażecie",
+      "3pl": "okażą"
+    },
+    "past": {
+      "3sg:m": "okazał",
+      "3pl:m-pers": "okazali",
+      "3sg:f": "okazała",
+      "3pl:other": "okazały",
+      "3sg:n": "okazało"
+    },
+    "imp": {
+      "2sg": "okaż",
+      "3sg": "niech okaże",
+      "1pl": "okażmy",
+      "2pl": "okażcie",
+      "3pl": "niech okażą"
+    },
+    "cond": {
+      "1sg:m": "okazałbym",
+      "2sg:m": "okazałbyś",
+      "3sg:m": "okazałby",
+      "1pl:m-pers": "okazalibyśmy",
+      "2pl:m-pers": "okazalibyście",
+      "3pl:m-pers": "okazaliby",
+      "1sg:f": "okazałabym",
+      "2sg:f": "okazałabyś",
+      "3sg:f": "okazałaby",
+      "1pl:other": "okazałybyśmy",
+      "2pl:other": "okazałybyście",
+      "3pl:other": "okazałyby",
+      "3sg:n": "okazałoby"
+    }
+  },
+  {
+    "lemma": "odnaleźć",
+    "translation": "найти",
+    "aspect": "pf",
+    "rank": 83,
+    "pres": {
+      "1sg": "odnajdę",
+      "2sg": "odnajdziesz",
+      "3sg": "odnajdzie",
+      "1pl": "odnajdziemy",
+      "2pl": "odnajdziecie",
+      "3pl": "odnajdą"
+    },
+    "past": {
+      "3sg:m": "odnalazł",
+      "3pl:m-pers": "odnaleźli",
+      "3sg:f": "odnalazła",
+      "3pl:other": "odnalazły",
+      "3sg:n": "odnalazło"
+    },
+    "imp": {
+      "2sg": "odnajdź",
+      "3sg": "niech odnajdzie",
+      "1pl": "odnajdźmy",
+      "2pl": "odnajdźcie",
+      "3pl": "niech odnajdą"
+    },
+    "cond": {
+      "1sg:m": "odnalazłbym",
+      "2sg:m": "odnalazłbyś",
+      "3sg:m": "odnalazłby",
+      "1pl:m-pers": "odnaleźlibyśmy",
+      "2pl:m-pers": "odnaleźlibyście",
+      "3pl:m-pers": "odnaleźliby",
+      "1sg:f": "odnalazłabym",
+      "2sg:f": "odnalazłabyś",
+      "3sg:f": "odnalazłaby",
+      "1pl:other": "odnalazłybyśmy",
+      "2pl:other": "odnalazłybyście",
+      "3pl:other": "odnalazłyby",
+      "3sg:n": "odnalazłoby"
+    }
+  },
+  {
+    "lemma": "przyjść",
+    "translation": "прийти",
+    "aspect": "pf",
+    "rank": 84,
+    "pair": "przychodzić",
+    "pres": {
+      "1sg": "przyjdę",
+      "2sg": "przyjdziesz",
+      "3sg": "przyjdzie",
+      "1pl": "przyjdziemy",
+      "2pl": "przyjdziecie",
+      "3pl": "przyjdą"
+    },
+    "past": {
+      "3sg:m": "przyszedł",
+      "3pl:m-pers": "przyszli",
+      "3sg:f": "przyszła",
+      "3pl:other": "przyszły",
+      "3sg:n": "przyszło"
+    },
+    "imp": {
+      "2sg": "przyjdź",
+      "3sg": "niech przyjdzie",
+      "1pl": "przyjdźmy",
+      "2pl": "przyjdźcie",
+      "3pl": "niech przyjdą"
+    },
+    "cond": {
+      "1sg:m": "przyszedłbym",
+      "2sg:m": "przyszedłbyś",
+      "3sg:m": "przyszedłby",
+      "1pl:m-pers": "przyszlibyśmy",
+      "2pl:m-pers": "przyszlibyście",
+      "3pl:m-pers": "przyszliby",
+      "1sg:f": "przyszłabym",
+      "2sg:f": "przyszłabyś",
+      "3sg:f": "przyszłaby",
+      "1pl:other": "przyszłybyśmy",
+      "2pl:other": "przyszłybyście",
+      "3pl:other": "przyszłyby",
+      "3sg:n": "przyszłoby"
+    }
+  },
+  {
+    "lemma": "działać",
+    "translation": "действовать",
+    "aspect": "impf",
+    "rank": 85,
+    "pres": {
+      "1sg": "działam",
+      "2sg": "działasz",
+      "3sg": "działa",
+      "1pl": "działamy",
+      "2pl": "działacie",
+      "3pl": "działają"
+    },
+    "past": {
+      "3sg:m": "działał",
+      "3pl:m-pers": "działali",
+      "3sg:f": "działała",
+      "3pl:other": "działały",
+      "3sg:n": "działało"
+    },
+    "imp": {
+      "2sg": "działaj",
+      "3sg": "niech działa",
+      "1pl": "działajmy",
+      "2pl": "działajcie",
+      "3pl": "niech działają"
+    },
+    "cond": {
+      "1sg:m": "działałbym",
+      "2sg:m": "działałbyś",
+      "3sg:m": "działałby",
+      "1pl:m-pers": "działalibyśmy",
+      "2pl:m-pers": "działalibyście",
+      "3pl:m-pers": "działaliby",
+      "1sg:f": "działałabym",
+      "2sg:f": "działałabyś",
+      "3sg:f": "działałaby",
+      "1pl:other": "działałybyśmy",
+      "2pl:other": "działałybyście",
+      "3pl:other": "działałyby",
+      "3sg:n": "działałoby"
+    }
+  },
+  {
+    "lemma": "pozostać",
+    "translation": "остаться",
+    "aspect": "pf",
+    "rank": 86,
+    "pres": {
+      "1sg": "pozostanę",
+      "2sg": "pozostaniesz",
+      "3sg": "pozostanie",
+      "1pl": "pozostaniemy",
+      "2pl": "pozostaniecie",
+      "3pl": "pozostaną"
+    },
+    "past": {
+      "3sg:m": "pozostał",
+      "3pl:m-pers": "pozostali",
+      "3sg:f": "pozostała",
+      "3pl:other": "pozostały",
+      "3sg:n": "pozostało"
+    },
+    "imp": {
+      "2sg": "pozostań",
+      "3sg": "niech pozostanie",
+      "1pl": "pozostańmy",
+      "2pl": "pozostańcie",
+      "3pl": "niech pozostaną"
+    },
+    "cond": {
+      "1sg:m": "pozostałbym",
+      "2sg:m": "pozostałbyś",
+      "3sg:m": "pozostałby",
+      "1pl:m-pers": "pozostalibyśmy",
+      "2pl:m-pers": "pozostalibyście",
+      "3pl:m-pers": "pozostaliby",
+      "1sg:f": "pozostałabym",
+      "2sg:f": "pozostałabyś",
+      "3sg:f": "pozostałaby",
+      "1pl:other": "pozostałybyśmy",
+      "2pl:other": "pozostałybyście",
+      "3pl:other": "pozostałyby",
+      "3sg:n": "pozostałoby"
+    }
+  },
+  {
+    "lemma": "brać",
+    "translation": "брать",
+    "aspect": "impf",
+    "rank": 87,
+    "pair": "wziąć",
+    "pres": {
+      "1sg": "biorę",
+      "2sg": "bierzesz",
+      "3sg": "bierze",
+      "1pl": "bierzemy",
+      "2pl": "bierzecie",
+      "3pl": "biorą"
+    },
+    "past": {
+      "3sg:m": "brał",
+      "3pl:m-pers": "brali",
+      "3sg:f": "brała",
+      "3pl:other": "brały",
+      "3sg:n": "brało"
+    },
+    "imp": {
+      "2sg": "bierz",
+      "3sg": "niech bierze",
+      "1pl": "bierzmy",
+      "2pl": "bierzcie",
+      "3pl": "niech biorą"
+    },
+    "cond": {
+      "1sg:m": "brałbym",
+      "2sg:m": "brałbyś",
+      "3sg:m": "brałby",
+      "1pl:m-pers": "bralibyśmy",
+      "2pl:m-pers": "bralibyście",
+      "3pl:m-pers": "braliby",
+      "1sg:f": "brałabym",
+      "2sg:f": "brałabyś",
+      "3sg:f": "brałaby",
+      "1pl:other": "brałybyśmy",
+      "2pl:other": "brałybyście",
+      "3pl:other": "brałyby",
+      "3sg:n": "brałoby"
+    }
+  },
+  {
+    "lemma": "czuć",
+    "translation": "чувствовать",
+    "aspect": "impf",
+    "rank": 88,
+    "pres": {
+      "1sg": "czuję",
+      "2sg": "czujesz",
+      "3sg": "czuje",
+      "1pl": "czujemy",
+      "2pl": "czujecie",
+      "3pl": "czują"
+    },
+    "past": {
+      "3sg:m": "czuł",
+      "3pl:m-pers": "czuli",
+      "3sg:f": "czuła",
+      "3pl:other": "czuły",
+      "3sg:n": "czuło"
+    },
+    "imp": {
+      "2sg": "czuj",
+      "3sg": "niech czuje",
+      "1pl": "czujmy",
+      "2pl": "czujcie",
+      "3pl": "niech czują"
+    },
+    "cond": {
+      "1sg:m": "czułbym",
+      "2sg:m": "czułbyś",
+      "3sg:m": "czułby",
+      "1pl:m-pers": "czulibyśmy",
+      "2pl:m-pers": "czulibyście",
+      "3pl:m-pers": "czuliby",
+      "1sg:f": "czułabym",
+      "2sg:f": "czułabyś",
+      "3sg:f": "czułaby",
+      "1pl:other": "czułybyśmy",
+      "2pl:other": "czułybyście",
+      "3pl:other": "czułyby",
+      "3sg:n": "czułoby"
+    }
+  },
+  {
+    "lemma": "nazwać",
+    "translation": "назвать",
+    "aspect": "pf",
+    "rank": 89,
+    "pair": "nazywać",
+    "pres": {
+      "1sg": "nazwę",
+      "2sg": "nazwiesz",
+      "3sg": "nazwie",
+      "1pl": "nazwiemy",
+      "2pl": "nazwiecie",
+      "3pl": "nazwą"
+    },
+    "past": {
+      "3sg:m": "nazwał",
+      "3pl:m-pers": "nazwali",
+      "3sg:f": "nazwała",
+      "3pl:other": "nazwały",
+      "3sg:n": "nazwało"
+    },
+    "imp": {
+      "2sg": "nazwij",
+      "3sg": "niech nazwie",
+      "1pl": "nazwijmy",
+      "2pl": "nazwijcie",
+      "3pl": "niech nazwą"
+    },
+    "cond": {
+      "1sg:m": "nazwałbym",
+      "2sg:m": "nazwałbyś",
+      "3sg:m": "nazwałby",
+      "1pl:m-pers": "nazwalibyśmy",
+      "2pl:m-pers": "nazwalibyście",
+      "3pl:m-pers": "nazwaliby",
+      "1sg:f": "nazwałabym",
+      "2sg:f": "nazwałabyś",
+      "3sg:f": "nazwałaby",
+      "1pl:other": "nazwałybyśmy",
+      "2pl:other": "nazwałybyście",
+      "3pl:other": "nazwałyby",
+      "3sg:n": "nazwałoby"
+    }
+  },
+  {
+    "lemma": "grać",
+    "translation": "играть",
+    "aspect": "impf",
+    "rank": 90,
+    "pres": {
+      "1sg": "gram",
+      "2sg": "grasz",
+      "3sg": "gra",
+      "1pl": "gramy",
+      "2pl": "gracie",
+      "3pl": "grają"
+    },
+    "past": {
+      "3sg:m": "grał",
+      "3pl:m-pers": "grali",
+      "3sg:f": "grała",
+      "3pl:other": "grały",
+      "3sg:n": "grało"
+    },
+    "imp": {
+      "2sg": "graj",
+      "3sg": "niech gra",
+      "1pl": "grajmy",
+      "2pl": "grajcie",
+      "3pl": "niech grają"
+    },
+    "cond": {
+      "1sg:m": "grałbym",
+      "2sg:m": "grałbyś",
+      "3sg:m": "grałby",
+      "1pl:m-pers": "gralibyśmy",
+      "2pl:m-pers": "gralibyście",
+      "3pl:m-pers": "graliby",
+      "1sg:f": "grałabym",
+      "2sg:f": "grałabyś",
+      "3sg:f": "grałaby",
+      "1pl:other": "grałybyśmy",
+      "2pl:other": "grałybyście",
+      "3pl:other": "grałyby",
+      "3sg:n": "grałoby"
+    }
+  },
+  {
+    "lemma": "udać",
+    "translation": "притвориться, изобразить",
+    "aspect": "pf",
+    "rank": 91,
+    "pres": {
+      "1sg": "udam",
+      "2sg": "udasz",
+      "3sg": "uda",
+      "1pl": "udamy",
+      "2pl": "udacie",
+      "3pl": "udadzą"
+    },
+    "past": {
+      "3sg:m": "udał",
+      "3pl:m-pers": "udali",
+      "3sg:f": "udała",
+      "3pl:other": "udały",
+      "3sg:n": "udało"
+    },
+    "imp": {
+      "2sg": "udaj",
+      "3sg": "niech uda",
+      "1pl": "udajmy",
+      "2pl": "udajcie",
+      "3pl": "niech udadzą"
+    },
+    "cond": {
+      "1sg:m": "udałbym",
+      "2sg:m": "udałbyś",
+      "3sg:m": "udałby",
+      "1pl:m-pers": "udalibyśmy",
+      "2pl:m-pers": "udalibyście",
+      "3pl:m-pers": "udaliby",
+      "1sg:f": "udałabym",
+      "2sg:f": "udałabyś",
+      "3sg:f": "udałaby",
+      "1pl:other": "udałybyśmy",
+      "2pl:other": "udałybyście",
+      "3pl:other": "udałyby",
+      "3sg:n": "udałoby"
+    }
+  },
+  {
+    "lemma": "spróbować",
+    "translation": "попробовать",
+    "aspect": "pf",
+    "rank": 92,
+    "pair": "próbować",
+    "pres": {
+      "1sg": "spróbuję",
+      "2sg": "spróbujesz",
+      "3sg": "spróbuje",
+      "1pl": "spróbujemy",
+      "2pl": "spróbujecie",
+      "3pl": "spróbują"
+    },
+    "past": {
+      "3sg:m": "spróbował",
+      "3pl:m-pers": "spróbowali",
+      "3sg:f": "spróbowała",
+      "3pl:other": "spróbowały",
+      "3sg:n": "spróbowało"
+    },
+    "imp": {
+      "2sg": "spróbuj",
+      "3sg": "niech spróbuje",
+      "1pl": "spróbujmy",
+      "2pl": "spróbujcie",
+      "3pl": "niech spróbują"
+    },
+    "cond": {
+      "1sg:m": "spróbowałbym",
+      "2sg:m": "spróbowałbyś",
+      "3sg:m": "spróbowałby",
+      "1pl:m-pers": "spróbowalibyśmy",
+      "2pl:m-pers": "spróbowalibyście",
+      "3pl:m-pers": "spróbowaliby",
+      "1sg:f": "spróbowałabym",
+      "2sg:f": "spróbowałabyś",
+      "3sg:f": "spróbowałaby",
+      "1pl:other": "spróbowałybyśmy",
+      "2pl:other": "spróbowałybyście",
+      "3pl:other": "spróbowałyby",
+      "3sg:n": "spróbowałoby"
+    }
+  },
+  {
+    "lemma": "nauczyć",
+    "translation": "научить",
+    "aspect": "pf",
+    "rank": 93,
+    "pair": "uczyć",
+    "pres": {
+      "1sg": "nauczę",
+      "2sg": "nauczysz",
+      "3sg": "nauczy",
+      "1pl": "nauczymy",
+      "2pl": "nauczycie",
+      "3pl": "nauczą"
+    },
+    "past": {
+      "3sg:m": "nauczył",
+      "3pl:m-pers": "nauczyli",
+      "3sg:f": "nauczyła",
+      "3pl:other": "nauczyły",
+      "3sg:n": "nauczyło"
+    },
+    "imp": {
+      "2sg": "naucz",
+      "3sg": "niech nauczy",
+      "1pl": "nauczmy",
+      "2pl": "nauczcie",
+      "3pl": "niech nauczą"
+    },
+    "cond": {
+      "1sg:m": "nauczyłbym",
+      "2sg:m": "nauczyłbyś",
+      "3sg:m": "nauczyłby",
+      "1pl:m-pers": "nauczylibyśmy",
+      "2pl:m-pers": "nauczylibyście",
+      "3pl:m-pers": "nauczyliby",
+      "1sg:f": "nauczyłabym",
+      "2sg:f": "nauczyłabyś",
+      "3sg:f": "nauczyłaby",
+      "1pl:other": "nauczyłybyśmy",
+      "2pl:other": "nauczyłybyście",
+      "3pl:other": "nauczyłyby",
+      "3sg:n": "nauczyłoby"
+    }
+  },
+  {
+    "lemma": "rzucić",
+    "translation": "бросить",
+    "aspect": "pf",
+    "rank": 94,
+    "pair": "rzucać",
+    "pres": {
+      "1sg": "rzucę",
+      "2sg": "rzucisz",
+      "3sg": "rzuci",
+      "1pl": "rzucimy",
+      "2pl": "rzucicie",
+      "3pl": "rzucą"
+    },
+    "past": {
+      "3sg:m": "rzucił",
+      "3pl:m-pers": "rzucili",
+      "3sg:f": "rzuciła",
+      "3pl:other": "rzuciły",
+      "3sg:n": "rzuciło"
+    },
+    "imp": {
+      "2sg": "rzuć",
+      "3sg": "niech rzuci",
+      "1pl": "rzućmy",
+      "2pl": "rzućcie",
+      "3pl": "niech rzucą"
+    },
+    "cond": {
+      "1sg:m": "rzuciłbym",
+      "2sg:m": "rzuciłbyś",
+      "3sg:m": "rzuciłby",
+      "1pl:m-pers": "rzucilibyśmy",
+      "2pl:m-pers": "rzucilibyście",
+      "3pl:m-pers": "rzuciliby",
+      "1sg:f": "rzuciłabym",
+      "2sg:f": "rzuciłabyś",
+      "3sg:f": "rzuciłaby",
+      "1pl:other": "rzuciłybyśmy",
+      "2pl:other": "rzuciłybyście",
+      "3pl:other": "rzuciłyby",
+      "3sg:n": "rzuciłoby"
+    }
+  },
+  {
+    "lemma": "rozumieć",
+    "translation": "понимать",
+    "aspect": "impf",
+    "rank": 95,
+    "pres": {
+      "1sg": "rozumiem",
+      "2sg": "rozumiesz",
+      "3sg": "rozumie",
+      "1pl": "rozumiemy",
+      "2pl": "rozumiecie",
+      "3pl": "rozumieją"
+    },
+    "past": {
+      "3sg:m": "rozumiał",
+      "3pl:m-pers": "rozumieli",
+      "3sg:f": "rozumiała",
+      "3pl:other": "rozumiały",
+      "3sg:n": "rozumiało"
+    },
+    "imp": {
+      "2sg": "rozumiej",
+      "3sg": "niech rozumie",
+      "1pl": "rozumiejmy",
+      "2pl": "rozumiejcie",
+      "3pl": "niech rozumieją"
+    },
+    "cond": {
+      "1sg:m": "rozumiałbym",
+      "2sg:m": "rozumiałbyś",
+      "3sg:m": "rozumiałby",
+      "1pl:m-pers": "rozumielibyśmy",
+      "2pl:m-pers": "rozumielibyście",
+      "3pl:m-pers": "rozumieliby",
+      "1sg:f": "rozumiałabym",
+      "2sg:f": "rozumiałabyś",
+      "3sg:f": "rozumiałaby",
+      "1pl:other": "rozumiałybyśmy",
+      "2pl:other": "rozumiałybyście",
+      "3pl:other": "rozumiałyby",
+      "3sg:n": "rozumiałoby"
+    }
+  },
+  {
+    "lemma": "prosić",
+    "translation": "просить",
+    "aspect": "impf",
+    "rank": 96,
+    "pres": {
+      "1sg": "proszę",
+      "2sg": "prosisz",
+      "3sg": "prosi",
+      "1pl": "prosimy",
+      "2pl": "prosicie",
+      "3pl": "proszą"
+    },
+    "past": {
+      "3sg:m": "prosił",
+      "3pl:m-pers": "prosili",
+      "3sg:f": "prosiła",
+      "3pl:other": "prosiły",
+      "3sg:n": "prosiło"
+    },
+    "imp": {
+      "2sg": "proś",
+      "3sg": "niech prosi",
+      "1pl": "prośmy",
+      "2pl": "proście",
+      "3pl": "niech proszą"
+    },
+    "cond": {
+      "1sg:m": "prosiłbym",
+      "2sg:m": "prosiłbyś",
+      "3sg:m": "prosiłby",
+      "1pl:m-pers": "prosilibyśmy",
+      "2pl:m-pers": "prosilibyście",
+      "3pl:m-pers": "prosiliby",
+      "1sg:f": "prosiłabym",
+      "2sg:f": "prosiłabyś",
+      "3sg:f": "prosiłaby",
+      "1pl:other": "prosiłybyśmy",
+      "2pl:other": "prosiłybyście",
+      "3pl:other": "prosiłyby",
+      "3sg:n": "prosiłoby"
+    }
+  },
+  {
+    "lemma": "opowiedzieć",
+    "translation": "рассказать",
+    "aspect": "pf",
+    "rank": 97,
+    "pair": "opowiadać",
+    "pres": {
+      "1sg": "opowiem",
+      "2sg": "opowiesz",
+      "3sg": "opowie",
+      "1pl": "opowiemy",
+      "2pl": "opowiecie",
+      "3pl": "opowiedzą"
+    },
+    "past": {
+      "3sg:m": "opowiedział",
+      "3pl:m-pers": "opowiedzieli",
+      "3sg:f": "opowiedziała",
+      "3pl:other": "opowiedziały",
+      "3sg:n": "opowiedziało"
+    },
+    "imp": {
+      "2sg": "opowiedz",
+      "3sg": "niech opowie",
+      "1pl": "opowiedzmy",
+      "2pl": "opowiedzcie",
+      "3pl": "niech opowiedzą"
+    },
+    "cond": {
+      "1sg:m": "opowiedziałbym",
+      "2sg:m": "opowiedziałbyś",
+      "3sg:m": "opowiedziałby",
+      "1pl:m-pers": "opowiedzielibyśmy",
+      "2pl:m-pers": "opowiedzielibyście",
+      "3pl:m-pers": "opowiedzieliby",
+      "1sg:f": "opowiedziałabym",
+      "2sg:f": "opowiedziałabyś",
+      "3sg:f": "opowiedziałaby",
+      "1pl:other": "opowiedziałybyśmy",
+      "2pl:other": "opowiedziałybyście",
+      "3pl:other": "opowiedziałyby",
+      "3sg:n": "opowiedziałoby"
+    }
+  },
+  {
+    "lemma": "podnieść",
+    "translation": "поднять",
+    "aspect": "pf",
+    "rank": 98,
+    "pair": "podnosić",
+    "pres": {
+      "1sg": "podniosę",
+      "2sg": "podniesiesz",
+      "3sg": "podniesie",
+      "1pl": "podniesiemy",
+      "2pl": "podniesiecie",
+      "3pl": "podniosą"
+    },
+    "past": {
+      "3sg:m": "podniósł",
+      "3pl:m-pers": "podnieśli",
+      "3sg:f": "podniosła",
+      "3pl:other": "podniosły",
+      "3sg:n": "podniosło"
+    },
+    "imp": {
+      "2sg": "podnieś",
+      "3sg": "niech podniesie",
+      "1pl": "podnieśmy",
+      "2pl": "podnieście",
+      "3pl": "niech podniosą"
+    },
+    "cond": {
+      "1sg:m": "podniósłbym",
+      "2sg:m": "podniósłbyś",
+      "3sg:m": "podniósłby",
+      "1pl:m-pers": "podnieślibyśmy",
+      "2pl:m-pers": "podnieślibyście",
+      "3pl:m-pers": "podnieśliby",
+      "1sg:f": "podniosłabym",
+      "2sg:f": "podniosłabyś",
+      "3sg:f": "podniosłaby",
+      "1pl:other": "podniosłybyśmy",
+      "2pl:other": "podniosłybyście",
+      "3pl:other": "podniosłyby",
+      "3sg:n": "podniosłoby"
+    }
+  },
+  {
+    "lemma": "dokonać",
+    "translation": "совершить",
+    "aspect": "pf",
+    "rank": 99,
+    "pres": {
+      "1sg": "dokonam",
+      "2sg": "dokonasz",
+      "3sg": "dokona",
+      "1pl": "dokonamy",
+      "2pl": "dokonacie",
+      "3pl": "dokonają"
+    },
+    "past": {
+      "3sg:m": "dokonał",
+      "3pl:m-pers": "dokonali",
+      "3sg:f": "dokonała",
+      "3pl:other": "dokonały",
+      "3sg:n": "dokonało"
+    },
+    "imp": {
+      "2sg": "dokonaj",
+      "3sg": "niech dokona",
+      "1pl": "dokonajmy",
+      "2pl": "dokonajcie",
+      "3pl": "niech dokonają"
+    },
+    "cond": {
+      "1sg:m": "dokonałbym",
+      "2sg:m": "dokonałbyś",
+      "3sg:m": "dokonałby",
+      "1pl:m-pers": "dokonalibyśmy",
+      "2pl:m-pers": "dokonalibyście",
+      "3pl:m-pers": "dokonaliby",
+      "1sg:f": "dokonałabym",
+      "2sg:f": "dokonałabyś",
+      "3sg:f": "dokonałaby",
+      "1pl:other": "dokonałybyśmy",
+      "2pl:other": "dokonałybyście",
+      "3pl:other": "dokonałyby",
+      "3sg:n": "dokonałoby"
+    }
+  },
+  {
+    "lemma": "uciekać",
+    "translation": "убегать",
+    "aspect": "impf",
+    "rank": 100,
+    "pres": {
+      "1sg": "uciekam",
+      "2sg": "uciekasz",
+      "3sg": "ucieka",
+      "1pl": "uciekamy",
+      "2pl": "uciekacie",
+      "3pl": "uciekają"
+    },
+    "past": {
+      "3sg:m": "uciekał",
+      "3pl:m-pers": "uciekali",
+      "3sg:f": "uciekała",
+      "3pl:other": "uciekały",
+      "3sg:n": "uciekało"
+    },
+    "imp": {
+      "2sg": "uciekaj",
+      "3sg": "niech ucieka",
+      "1pl": "uciekajmy",
+      "2pl": "uciekajcie",
+      "3pl": "niech uciekają"
+    },
+    "cond": {
+      "1sg:m": "uciekałbym",
+      "2sg:m": "uciekałbyś",
+      "3sg:m": "uciekałby",
+      "1pl:m-pers": "uciekalibyśmy",
+      "2pl:m-pers": "uciekalibyście",
+      "3pl:m-pers": "uciekaliby",
+      "1sg:f": "uciekałabym",
+      "2sg:f": "uciekałabyś",
+      "3sg:f": "uciekałaby",
+      "1pl:other": "uciekałybyśmy",
+      "2pl:other": "uciekałybyście",
+      "3pl:other": "uciekałyby",
+      "3sg:n": "uciekałoby"
+    }
+  },
+  {
+    "lemma": "zamknąć",
+    "translation": "закрыть",
+    "aspect": "pf",
+    "pair": "zamykać",
+    "pres": {
+      "1sg": "zamknę",
+      "2sg": "zamkniesz",
+      "3sg": "zamknie",
+      "1pl": "zamkniemy",
+      "2pl": "zamkniecie",
+      "3pl": "zamkną"
+    },
+    "past": {
+      "3sg:m": "zamknął",
+      "3pl:m-pers": "zamknęli",
+      "3sg:f": "zamknęła",
+      "3pl:other": "zamknęły",
+      "3sg:n": "zamknęło"
+    },
+    "imp": {
+      "2sg": "zamknij",
+      "3sg": "niech zamknie",
+      "1pl": "zamknijmy",
+      "2pl": "zamknijcie",
+      "3pl": "niech zamkną"
+    },
+    "cond": {
+      "1sg:m": "zamknąłbym",
+      "2sg:m": "zamknąłbyś",
+      "3sg:m": "zamknąłby",
+      "1pl:m-pers": "zamknęlibyśmy",
+      "2pl:m-pers": "zamknęlibyście",
+      "3pl:m-pers": "zamknęliby",
+      "1sg:f": "zamknęłabym",
+      "2sg:f": "zamknęłabyś",
+      "3sg:f": "zamknęłaby",
+      "1pl:other": "zamknęłybyśmy",
+      "2pl:other": "zamknęłybyście",
+      "3pl:other": "zamknęłyby",
+      "3sg:n": "zamknęłoby"
+    }
+  },
+  {
+    "lemma": "zadzwonić",
+    "translation": "позвонить",
+    "aspect": "pf",
+    "pair": "dzwonić",
+    "pres": {
+      "1sg": "zadzwonię",
+      "2sg": "zadzwonisz",
+      "3sg": "zadzwoni",
+      "1pl": "zadzwonimy",
+      "2pl": "zadzwonicie",
+      "3pl": "zadzwonią"
+    },
+    "past": {
+      "3sg:m": "zadzwonił",
+      "3pl:m-pers": "zadzwonili",
+      "3sg:f": "zadzwoniła",
+      "3pl:other": "zadzwoniły",
+      "3sg:n": "zadzwoniło"
+    },
+    "imp": {
+      "2sg": "zadzwoń",
+      "3sg": "niech zadzwoni",
+      "1pl": "zadzwońmy",
+      "2pl": "zadzwońcie",
+      "3pl": "niech zadzwonią"
+    },
+    "cond": {
+      "1sg:m": "zadzwoniłbym",
+      "2sg:m": "zadzwoniłbyś",
+      "3sg:m": "zadzwoniłby",
+      "1pl:m-pers": "zadzwonilibyśmy",
+      "2pl:m-pers": "zadzwonilibyście",
+      "3pl:m-pers": "zadzwoniliby",
+      "1sg:f": "zadzwoniłabym",
+      "2sg:f": "zadzwoniłabyś",
+      "3sg:f": "zadzwoniłaby",
+      "1pl:other": "zadzwoniłybyśmy",
+      "2pl:other": "zadzwoniłybyście",
+      "3pl:other": "zadzwoniłyby",
+      "3sg:n": "zadzwoniłoby"
+    }
+  },
+  {
+    "lemma": "zapłacić",
+    "translation": "заплатить",
+    "aspect": "pf",
+    "pair": "płacić",
+    "pres": {
+      "1sg": "zapłacę",
+      "2sg": "zapłacisz",
+      "3sg": "zapłaci",
+      "1pl": "zapłacimy",
+      "2pl": "zapłacicie",
+      "3pl": "zapłacą"
+    },
+    "past": {
+      "3sg:m": "zapłacił",
+      "3pl:m-pers": "zapłacili",
+      "3sg:f": "zapłaciła",
+      "3pl:other": "zapłaciły",
+      "3sg:n": "zapłaciło"
+    },
+    "imp": {
+      "2sg": "zapłać",
+      "3sg": "niech zapłaci",
+      "1pl": "zapłaćmy",
+      "2pl": "zapłaćcie",
+      "3pl": "niech zapłacą"
+    },
+    "cond": {
+      "1sg:m": "zapłaciłbym",
+      "2sg:m": "zapłaciłbyś",
+      "3sg:m": "zapłaciłby",
+      "1pl:m-pers": "zapłacilibyśmy",
+      "2pl:m-pers": "zapłacilibyście",
+      "3pl:m-pers": "zapłaciliby",
+      "1sg:f": "zapłaciłabym",
+      "2sg:f": "zapłaciłabyś",
+      "3sg:f": "zapłaciłaby",
+      "1pl:other": "zapłaciłybyśmy",
+      "2pl:other": "zapłaciłybyście",
+      "3pl:other": "zapłaciłyby",
+      "3sg:n": "zapłaciłoby"
+    }
+  },
+  {
+    "lemma": "poczekać",
+    "translation": "подождать",
+    "aspect": "pf",
+    "pair": "czekać",
+    "pres": {
+      "1sg": "poczekam",
+      "2sg": "poczekasz",
+      "3sg": "poczeka",
+      "1pl": "poczekamy",
+      "2pl": "poczekacie",
+      "3pl": "poczekają"
+    },
+    "past": {
+      "3sg:m": "poczekał",
+      "3pl:m-pers": "poczekali",
+      "3sg:f": "poczekała",
+      "3pl:other": "poczekały",
+      "3sg:n": "poczekało"
+    },
+    "imp": {
+      "2sg": "poczekaj",
+      "3sg": "niech poczeka",
+      "1pl": "poczekajmy",
+      "2pl": "poczekajcie",
+      "3pl": "niech poczekają"
+    },
+    "cond": {
+      "1sg:m": "poczekałbym",
+      "2sg:m": "poczekałbyś",
+      "3sg:m": "poczekałby",
+      "1pl:m-pers": "poczekalibyśmy",
+      "2pl:m-pers": "poczekalibyście",
+      "3pl:m-pers": "poczekaliby",
+      "1sg:f": "poczekałabym",
+      "2sg:f": "poczekałabyś",
+      "3sg:f": "poczekałaby",
+      "1pl:other": "poczekałybyśmy",
+      "2pl:other": "poczekałybyście",
+      "3pl:other": "poczekałyby",
+      "3sg:n": "poczekałoby"
+    }
+  },
+  {
+    "lemma": "zaczekać",
+    "translation": "подождать",
+    "aspect": "pf",
+    "pair": "czekać",
+    "pres": {
+      "1sg": "zaczekam",
+      "2sg": "zaczekasz",
+      "3sg": "zaczeka",
+      "1pl": "zaczekamy",
+      "2pl": "zaczekacie",
+      "3pl": "zaczekają"
+    },
+    "past": {
+      "3sg:m": "zaczekał",
+      "3pl:m-pers": "zaczekali",
+      "3sg:f": "zaczekała",
+      "3pl:other": "zaczekały",
+      "3sg:n": "zaczekało"
+    },
+    "imp": {
+      "2sg": "zaczekaj",
+      "3sg": "niech zaczeka",
+      "1pl": "zaczekajmy",
+      "2pl": "zaczekajcie",
+      "3pl": "niech zaczekają"
+    },
+    "cond": {
+      "1sg:m": "zaczekałbym",
+      "2sg:m": "zaczekałbyś",
+      "3sg:m": "zaczekałby",
+      "1pl:m-pers": "zaczekalibyśmy",
+      "2pl:m-pers": "zaczekalibyście",
+      "3pl:m-pers": "zaczekaliby",
+      "1sg:f": "zaczekałabym",
+      "2sg:f": "zaczekałabyś",
+      "3sg:f": "zaczekałaby",
+      "1pl:other": "zaczekałybyśmy",
+      "2pl:other": "zaczekałybyście",
+      "3pl:other": "zaczekałyby",
+      "3sg:n": "zaczekałoby"
+    }
+  },
+  {
+    "lemma": "usiąść",
+    "translation": "сесть",
+    "aspect": "pf",
+    "pair": "siadać",
+    "pres": {
+      "1sg": "usiądę",
+      "2sg": "usiądziesz",
+      "3sg": "usiądzie",
+      "1pl": "usiądziemy",
+      "2pl": "usiądziecie",
+      "3pl": "usiądą"
+    },
+    "past": {
+      "3sg:m": "usiadł",
+      "3pl:m-pers": "usiedli",
+      "3sg:f": "usiadła",
+      "3pl:other": "usiadły",
+      "3sg:n": "usiadło"
+    },
+    "imp": {
+      "2sg": "usiądź",
+      "3sg": "niech usiądzie",
+      "1pl": "usiądźmy",
+      "2pl": "usiądźcie",
+      "3pl": "niech usiądą"
+    },
+    "cond": {
+      "1sg:m": "usiadłbym",
+      "2sg:m": "usiadłbyś",
+      "3sg:m": "usiadłby",
+      "1pl:m-pers": "usiedlibyśmy",
+      "2pl:m-pers": "usiedlibyście",
+      "3pl:m-pers": "usiedliby",
+      "1sg:f": "usiadłabym",
+      "2sg:f": "usiadłabyś",
+      "3sg:f": "usiadłaby",
+      "1pl:other": "usiadłybyśmy",
+      "2pl:other": "usiadłybyście",
+      "3pl:other": "usiadłyby",
+      "3sg:n": "usiadłoby"
+    }
+  },
+  {
+    "lemma": "pomóc",
+    "translation": "помочь",
+    "aspect": "pf",
+    "pair": "pomagać",
+    "pres": {
+      "1sg": "pomogę",
+      "2sg": "pomożesz",
+      "3sg": "pomoże",
+      "1pl": "pomożemy",
+      "2pl": "pomożecie",
+      "3pl": "pomogą"
+    },
+    "past": {
+      "3sg:m": "pomógł",
+      "3pl:m-pers": "pomogli",
+      "3sg:f": "pomogła",
+      "3pl:other": "pomogły",
+      "3sg:n": "pomogło"
+    },
+    "imp": {
+      "2sg": "pomóż",
+      "3sg": "niech pomoże",
+      "1pl": "pomóżmy",
+      "2pl": "pomóżcie",
+      "3pl": "niech pomogą"
+    },
+    "cond": {
+      "1sg:m": "pomógłbym",
+      "2sg:m": "pomógłbyś",
+      "3sg:m": "pomógłby",
+      "1pl:m-pers": "pomoglibyśmy",
+      "2pl:m-pers": "pomoglibyście",
+      "3pl:m-pers": "pomogliby",
+      "1sg:f": "pomogłabym",
+      "2sg:f": "pomogłabyś",
+      "3sg:f": "pomogłaby",
+      "1pl:other": "pomogłybyśmy",
+      "2pl:other": "pomogłybyście",
+      "3pl:other": "pomogłyby",
+      "3sg:n": "pomogłoby"
+    }
+  },
+  {
+    "lemma": "przynieść",
+    "translation": "принести",
+    "aspect": "pf",
+    "pair": "przynosić",
+    "pres": {
+      "1sg": "przyniosę",
+      "2sg": "przyniesiesz",
+      "3sg": "przyniesie",
+      "1pl": "przyniesiemy",
+      "2pl": "przyniesiecie",
+      "3pl": "przyniosą"
+    },
+    "past": {
+      "3sg:m": "przyniósł",
+      "3pl:m-pers": "przynieśli",
+      "3sg:f": "przyniosła",
+      "3pl:other": "przyniosły",
+      "3sg:n": "przyniosło"
+    },
+    "imp": {
+      "2sg": "przynieś",
+      "3sg": "niech przyniesie",
+      "1pl": "przynieśmy",
+      "2pl": "przynieście",
+      "3pl": "niech przyniosą"
+    },
+    "cond": {
+      "1sg:m": "przyniósłbym",
+      "2sg:m": "przyniósłbyś",
+      "3sg:m": "przyniósłby",
+      "1pl:m-pers": "przynieślibyśmy",
+      "2pl:m-pers": "przynieślibyście",
+      "3pl:m-pers": "przynieśliby",
+      "1sg:f": "przyniosłabym",
+      "2sg:f": "przyniosłabyś",
+      "3sg:f": "przyniosłaby",
+      "1pl:other": "przyniosłybyśmy",
+      "2pl:other": "przyniosłybyście",
+      "3pl:other": "przyniosłyby",
+      "3sg:n": "przyniosłoby"
+    }
+  },
+  {
+    "lemma": "napisać",
+    "translation": "написать",
+    "aspect": "pf",
+    "pair": "pisać",
+    "pres": {
+      "1sg": "napiszę",
+      "2sg": "napiszesz",
+      "3sg": "napisze",
+      "1pl": "napiszemy",
+      "2pl": "napiszecie",
+      "3pl": "napiszą"
+    },
+    "past": {
+      "3sg:m": "napisał",
+      "3pl:m-pers": "napisali",
+      "3sg:f": "napisała",
+      "3pl:other": "napisały",
+      "3sg:n": "napisało"
+    },
+    "imp": {
+      "2sg": "napisz",
+      "3sg": "niech napisze",
+      "1pl": "napiszmy",
+      "2pl": "napiszcie",
+      "3pl": "niech napiszą"
+    },
+    "cond": {
+      "1sg:m": "napisałbym",
+      "2sg:m": "napisałbyś",
+      "3sg:m": "napisałby",
+      "1pl:m-pers": "napisalibyśmy",
+      "2pl:m-pers": "napisalibyście",
+      "3pl:m-pers": "napisaliby",
+      "1sg:f": "napisałabym",
+      "2sg:f": "napisałabyś",
+      "3sg:f": "napisałaby",
+      "1pl:other": "napisałybyśmy",
+      "2pl:other": "napisałybyście",
+      "3pl:other": "napisałyby",
+      "3sg:n": "napisałoby"
+    }
+  },
+  {
+    "lemma": "przeczytać",
+    "translation": "прочитать",
+    "aspect": "pf",
+    "pair": "czytać",
+    "pres": {
+      "1sg": "przeczytam",
+      "2sg": "przeczytasz",
+      "3sg": "przeczyta",
+      "1pl": "przeczytamy",
+      "2pl": "przeczytacie",
+      "3pl": "przeczytają"
+    },
+    "past": {
+      "3sg:m": "przeczytał",
+      "3pl:m-pers": "przeczytali",
+      "3sg:f": "przeczytała",
+      "3pl:other": "przeczytały",
+      "3sg:n": "przeczytało"
+    },
+    "imp": {
+      "2sg": "przeczytaj",
+      "3sg": "niech przeczyta",
+      "1pl": "przeczytajmy",
+      "2pl": "przeczytajcie",
+      "3pl": "niech przeczytają"
+    },
+    "cond": {
+      "1sg:m": "przeczytałbym",
+      "2sg:m": "przeczytałbyś",
+      "3sg:m": "przeczytałby",
+      "1pl:m-pers": "przeczytalibyśmy",
+      "2pl:m-pers": "przeczytalibyście",
+      "3pl:m-pers": "przeczytaliby",
+      "1sg:f": "przeczytałabym",
+      "2sg:f": "przeczytałabyś",
+      "3sg:f": "przeczytałaby",
+      "1pl:other": "przeczytałybyśmy",
+      "2pl:other": "przeczytałybyście",
+      "3pl:other": "przeczytałyby",
+      "3sg:n": "przeczytałoby"
+    }
+  },
+  {
+    "lemma": "zjeść",
+    "translation": "съесть",
+    "aspect": "pf",
+    "pair": "jeść",
+    "pres": {
+      "1sg": "zjem",
+      "2sg": "zjesz",
+      "3sg": "zje",
+      "1pl": "zjemy",
+      "2pl": "zjecie",
+      "3pl": "zjedzą"
+    },
+    "past": {
+      "3sg:m": "zjadł",
+      "3pl:m-pers": "zjedli",
+      "3sg:f": "zjadła",
+      "3pl:other": "zjadły",
+      "3sg:n": "zjadło"
+    },
+    "imp": {
+      "2sg": "zjedz",
+      "3sg": "niech zje",
+      "1pl": "zjedzmy",
+      "2pl": "zjedzcie",
+      "3pl": "niech zjedzą"
+    },
+    "cond": {
+      "1sg:m": "zjadłbym",
+      "2sg:m": "zjadłbyś",
+      "3sg:m": "zjadłby",
+      "1pl:m-pers": "zjedlibyśmy",
+      "2pl:m-pers": "zjedlibyście",
+      "3pl:m-pers": "zjedliby",
+      "1sg:f": "zjadłabym",
+      "2sg:f": "zjadłabyś",
+      "3sg:f": "zjadłaby",
+      "1pl:other": "zjadłybyśmy",
+      "2pl:other": "zjadłybyście",
+      "3pl:other": "zjadłyby",
+      "3sg:n": "zjadłoby"
+    }
+  },
+  {
+    "lemma": "wypić",
+    "translation": "выпить",
+    "aspect": "pf",
+    "pair": "pić",
+    "pres": {
+      "1sg": "wypiję",
+      "2sg": "wypijesz",
+      "3sg": "wypije",
+      "1pl": "wypijemy",
+      "2pl": "wypijecie",
+      "3pl": "wypiją"
+    },
+    "past": {
+      "3sg:m": "wypił",
+      "3pl:m-pers": "wypili",
+      "3sg:f": "wypiła",
+      "3pl:other": "wypiły",
+      "3sg:n": "wypiło"
+    },
+    "imp": {
+      "2sg": "wypij",
+      "3sg": "niech wypije",
+      "1pl": "wypijmy",
+      "2pl": "wypijcie",
+      "3pl": "niech wypiją"
+    },
+    "cond": {
+      "1sg:m": "wypiłbym",
+      "2sg:m": "wypiłbyś",
+      "3sg:m": "wypiłby",
+      "1pl:m-pers": "wypilibyśmy",
+      "2pl:m-pers": "wypilibyście",
+      "3pl:m-pers": "wypiliby",
+      "1sg:f": "wypiłabym",
+      "2sg:f": "wypiłabyś",
+      "3sg:f": "wypiłaby",
+      "1pl:other": "wypiłybyśmy",
+      "2pl:other": "wypiłybyście",
+      "3pl:other": "wypiłyby",
+      "3sg:n": "wypiłoby"
+    }
+  },
+  {
+    "lemma": "sprzątać",
+    "translation": "убирать",
+    "aspect": "impf",
+    "pres": {
+      "1sg": "sprzątam",
+      "2sg": "sprzątasz",
+      "3sg": "sprząta",
+      "1pl": "sprzątamy",
+      "2pl": "sprzątacie",
+      "3pl": "sprzątają"
+    },
+    "past": {
+      "3sg:m": "sprzątał",
+      "3pl:m-pers": "sprzątali",
+      "3sg:f": "sprzątała",
+      "3pl:other": "sprzątały",
+      "3sg:n": "sprzątało"
+    },
+    "imp": {
+      "2sg": "sprzątaj",
+      "3sg": "niech sprząta",
+      "1pl": "sprzątajmy",
+      "2pl": "sprzątajcie",
+      "3pl": "niech sprzątają"
+    },
+    "cond": {
+      "1sg:m": "sprzątałbym",
+      "2sg:m": "sprzątałbyś",
+      "3sg:m": "sprzątałby",
+      "1pl:m-pers": "sprzątalibyśmy",
+      "2pl:m-pers": "sprzątalibyście",
+      "3pl:m-pers": "sprzątaliby",
+      "1sg:f": "sprzątałabym",
+      "2sg:f": "sprzątałabyś",
+      "3sg:f": "sprzątałaby",
+      "1pl:other": "sprzątałybyśmy",
+      "2pl:other": "sprzątałybyście",
+      "3pl:other": "sprzątałyby",
+      "3sg:n": "sprzątałoby"
+    }
+  },
+  {
+    "lemma": "gotować",
+    "translation": "готовить (еду); варить",
+    "aspect": "impf",
+    "pres": {
+      "1sg": "gotuję",
+      "2sg": "gotujesz",
+      "3sg": "gotuje",
+      "1pl": "gotujemy",
+      "2pl": "gotujecie",
+      "3pl": "gotują"
+    },
+    "past": {
+      "3sg:m": "gotował",
+      "3pl:m-pers": "gotowali",
+      "3sg:f": "gotowała",
+      "3pl:other": "gotowały",
+      "3sg:n": "gotowało"
+    },
+    "imp": {
+      "2sg": "gotuj",
+      "3sg": "niech gotuje",
+      "1pl": "gotujmy",
+      "2pl": "gotujcie",
+      "3pl": "niech gotują"
+    },
+    "cond": {
+      "1sg:m": "gotowałbym",
+      "2sg:m": "gotowałbyś",
+      "3sg:m": "gotowałby",
+      "1pl:m-pers": "gotowalibyśmy",
+      "2pl:m-pers": "gotowalibyście",
+      "3pl:m-pers": "gotowaliby",
+      "1sg:f": "gotowałabym",
+      "2sg:f": "gotowałabyś",
+      "3sg:f": "gotowałaby",
+      "1pl:other": "gotowałybyśmy",
+      "2pl:other": "gotowałybyście",
+      "3pl:other": "gotowałyby",
+      "3sg:n": "gotowałoby"
+    }
+  },
+  {
+    "lemma": "wysłać",
+    "translation": "отправить",
+    "aspect": "pf",
+    "pair": "wysyłać",
+    "pres": {
+      "1sg": "wyślę",
+      "2sg": "wyślesz",
+      "3sg": "wyśle",
+      "1pl": "wyślemy",
+      "2pl": "wyślecie",
+      "3pl": "wyślą"
+    },
+    "past": {
+      "3sg:m": "wysłał",
+      "3pl:m-pers": "wysłali",
+      "3sg:f": "wysłała",
+      "3pl:other": "wysłały",
+      "3sg:n": "wysłało"
+    },
+    "imp": {
+      "2sg": "wyślij",
+      "3sg": "niech wyśle",
+      "1pl": "wyślijmy",
+      "2pl": "wyślijcie",
+      "3pl": "niech wyślą"
+    },
+    "cond": {
+      "1sg:m": "wysłałbym",
+      "2sg:m": "wysłałbyś",
+      "3sg:m": "wysłałby",
+      "1pl:m-pers": "wysłalibyśmy",
+      "2pl:m-pers": "wysłalibyście",
+      "3pl:m-pers": "wysłaliby",
+      "1sg:f": "wysłałabym",
+      "2sg:f": "wysłałabyś",
+      "3sg:f": "wysłałaby",
+      "1pl:other": "wysłałybyśmy",
+      "2pl:other": "wysłałybyście",
+      "3pl:other": "wysłałyby",
+      "3sg:n": "wysłałoby"
+    }
+  },
+  {
+    "lemma": "włączyć",
+    "translation": "включить",
+    "aspect": "pf",
+    "pair": "włączać",
+    "pres": {
+      "1sg": "włączę",
+      "2sg": "włączysz",
+      "3sg": "włączy",
+      "1pl": "włączymy",
+      "2pl": "włączycie",
+      "3pl": "włączą"
+    },
+    "past": {
+      "3sg:m": "włączył",
+      "3pl:m-pers": "włączyli",
+      "3sg:f": "włączyła",
+      "3pl:other": "włączyły",
+      "3sg:n": "włączyło"
+    },
+    "imp": {
+      "2sg": "włącz",
+      "3sg": "niech włączy",
+      "1pl": "włączmy",
+      "2pl": "włączcie",
+      "3pl": "niech włączą"
+    },
+    "cond": {
+      "1sg:m": "włączyłbym",
+      "2sg:m": "włączyłbyś",
+      "3sg:m": "włączyłby",
+      "1pl:m-pers": "włączylibyśmy",
+      "2pl:m-pers": "włączylibyście",
+      "3pl:m-pers": "włączyliby",
+      "1sg:f": "włączyłabym",
+      "2sg:f": "włączyłabyś",
+      "3sg:f": "włączyłaby",
+      "1pl:other": "włączyłybyśmy",
+      "2pl:other": "włączyłybyście",
+      "3pl:other": "włączyłyby",
+      "3sg:n": "włączyłoby"
+    }
+  },
+  {
+    "lemma": "wyłączyć",
+    "translation": "выключить",
+    "aspect": "pf",
+    "pair": "wyłączać",
+    "pres": {
+      "1sg": "wyłączę",
+      "2sg": "wyłączysz",
+      "3sg": "wyłączy",
+      "1pl": "wyłączymy",
+      "2pl": "wyłączycie",
+      "3pl": "wyłączą"
+    },
+    "past": {
+      "3sg:m": "wyłączył",
+      "3pl:m-pers": "wyłączyli",
+      "3sg:f": "wyłączyła",
+      "3pl:other": "wyłączyły",
+      "3sg:n": "wyłączyło"
+    },
+    "imp": {
+      "2sg": "wyłącz",
+      "3sg": "niech wyłączy",
+      "1pl": "wyłączmy",
+      "2pl": "wyłączcie",
+      "3pl": "niech wyłączą"
+    },
+    "cond": {
+      "1sg:m": "wyłączyłbym",
+      "2sg:m": "wyłączyłbyś",
+      "3sg:m": "wyłączyłby",
+      "1pl:m-pers": "wyłączylibyśmy",
+      "2pl:m-pers": "wyłączylibyście",
+      "3pl:m-pers": "wyłączyliby",
+      "1sg:f": "wyłączyłabym",
+      "2sg:f": "wyłączyłabyś",
+      "3sg:f": "wyłączyłaby",
+      "1pl:other": "wyłączyłybyśmy",
+      "2pl:other": "wyłączyłybyście",
+      "3pl:other": "wyłączyłyby",
+      "3sg:n": "wyłączyłoby"
+    }
+  },
+  {
+    "lemma": "pamiętać",
+    "translation": "помнить",
+    "aspect": "impf",
+    "pres": {
+      "1sg": "pamiętam",
+      "2sg": "pamiętasz",
+      "3sg": "pamięta",
+      "1pl": "pamiętamy",
+      "2pl": "pamiętacie",
+      "3pl": "pamiętają"
+    },
+    "past": {
+      "3sg:m": "pamiętał",
+      "3pl:m-pers": "pamiętali",
+      "3sg:f": "pamiętała",
+      "3pl:other": "pamiętały",
+      "3sg:n": "pamiętało"
+    },
+    "imp": {
+      "2sg": "pamiętaj",
+      "3sg": "niech pamięta",
+      "1pl": "pamiętajmy",
+      "2pl": "pamiętajcie",
+      "3pl": "niech pamiętają"
+    },
+    "cond": {
+      "1sg:m": "pamiętałbym",
+      "2sg:m": "pamiętałbyś",
+      "3sg:m": "pamiętałby",
+      "1pl:m-pers": "pamiętalibyśmy",
+      "2pl:m-pers": "pamiętalibyście",
+      "3pl:m-pers": "pamiętaliby",
+      "1sg:f": "pamiętałabym",
+      "2sg:f": "pamiętałabyś",
+      "3sg:f": "pamiętałaby",
+      "1pl:other": "pamiętałybyśmy",
+      "2pl:other": "pamiętałybyście",
+      "3pl:other": "pamiętałyby",
+      "3sg:n": "pamiętałoby"
+    }
+  },
+  {
+    "lemma": "pojechać",
+    "translation": "поехать",
+    "aspect": "pf",
+    "pair": "jechać",
+    "pres": {
+      "1sg": "pojadę",
+      "2sg": "pojedziesz",
+      "3sg": "pojedzie",
+      "1pl": "pojedziemy",
+      "2pl": "pojedziecie",
+      "3pl": "pojadą"
+    },
+    "past": {
+      "3sg:m": "pojechał",
+      "3pl:m-pers": "pojechali",
+      "3sg:f": "pojechała",
+      "3pl:other": "pojechały",
+      "3sg:n": "pojechało"
+    },
+    "imp": {
+      "2sg": "pojedź",
+      "3sg": "niech pojedzie",
+      "1pl": "pojedźmy",
+      "2pl": "pojedźcie",
+      "3pl": "niech pojadą"
+    },
+    "cond": {
+      "1sg:m": "pojechałbym",
+      "2sg:m": "pojechałbyś",
+      "3sg:m": "pojechałby",
+      "1pl:m-pers": "pojechalibyśmy",
+      "2pl:m-pers": "pojechalibyście",
+      "3pl:m-pers": "pojechaliby",
+      "1sg:f": "pojechałabym",
+      "2sg:f": "pojechałabyś",
+      "3sg:f": "pojechałaby",
+      "1pl:other": "pojechałybyśmy",
+      "2pl:other": "pojechałybyście",
+      "3pl:other": "pojechałyby",
+      "3sg:n": "pojechałoby"
+    }
+  },
+  {
+    "lemma": "dawać",
+    "translation": "давать",
+    "aspect": "impf",
+    "pair": "dać",
+    "pres": {
+      "1sg": "daję",
+      "2sg": "dajesz",
+      "3sg": "daje",
+      "1pl": "dajemy",
+      "2pl": "dajecie",
+      "3pl": "dają"
+    },
+    "past": {
+      "3sg:m": "dawał",
+      "3pl:m-pers": "dawali",
+      "3sg:f": "dawała",
+      "3pl:other": "dawały",
+      "3sg:n": "dawało"
+    },
+    "imp": {
+      "2sg": "dawaj",
+      "3sg": "niech daje",
+      "1pl": "dawajmy",
+      "2pl": "dawajcie",
+      "3pl": "niech dają"
+    },
+    "cond": {
+      "1sg:m": "dawałbym",
+      "2sg:m": "dawałbyś",
+      "3sg:m": "dawałby",
+      "1pl:m-pers": "dawalibyśmy",
+      "2pl:m-pers": "dawalibyście",
+      "3pl:m-pers": "dawaliby",
+      "1sg:f": "dawałabym",
+      "2sg:f": "dawałabyś",
+      "3sg:f": "dawałaby",
+      "1pl:other": "dawałybyśmy",
+      "2pl:other": "dawałybyście",
+      "3pl:other": "dawałyby",
+      "3sg:n": "dawałoby"
+    }
+  },
+  {
+    "lemma": "wychodzić",
+    "translation": "выходить",
+    "aspect": "impf",
+    "pair": "wyjść",
+    "pres": {
+      "1sg": "wychodzę",
+      "2sg": "wychodzisz",
+      "3sg": "wychodzi",
+      "1pl": "wychodzimy",
+      "2pl": "wychodzicie",
+      "3pl": "wychodzą"
+    },
+    "past": {
+      "3sg:m": "wychodził",
+      "3pl:m-pers": "wychodzili",
+      "3sg:f": "wychodziła",
+      "3pl:other": "wychodziły",
+      "3sg:n": "wychodziło"
+    },
+    "imp": {
+      "2sg": "wychodź",
+      "3sg": "niech wychodzi",
+      "1pl": "wychodźmy",
+      "2pl": "wychodźcie",
+      "3pl": "niech wychodzą"
+    },
+    "cond": {
+      "1sg:m": "wychodziłbym",
+      "2sg:m": "wychodziłbyś",
+      "3sg:m": "wychodziłby",
+      "1pl:m-pers": "wychodzilibyśmy",
+      "2pl:m-pers": "wychodzilibyście",
+      "3pl:m-pers": "wychodziliby",
+      "1sg:f": "wychodziłabym",
+      "2sg:f": "wychodziłabyś",
+      "3sg:f": "wychodziłaby",
+      "1pl:other": "wychodziłybyśmy",
+      "2pl:other": "wychodziłybyście",
+      "3pl:other": "wychodziłyby",
+      "3sg:n": "wychodziłoby"
+    }
+  },
+  {
+    "lemma": "zabierać",
+    "translation": "забирать",
+    "aspect": "impf",
+    "pair": "zabrać",
+    "pres": {
+      "1sg": "zabieram",
+      "2sg": "zabierasz",
+      "3sg": "zabiera",
+      "1pl": "zabieramy",
+      "2pl": "zabieracie",
+      "3pl": "zabierają"
+    },
+    "past": {
+      "3sg:m": "zabierał",
+      "3pl:m-pers": "zabierali",
+      "3sg:f": "zabierała",
+      "3pl:other": "zabierały",
+      "3sg:n": "zabierało"
+    },
+    "imp": {
+      "2sg": "zabieraj",
+      "3sg": "niech zabiera",
+      "1pl": "zabierajmy",
+      "2pl": "zabierajcie",
+      "3pl": "niech zabierają"
+    },
+    "cond": {
+      "1sg:m": "zabierałbym",
+      "2sg:m": "zabierałbyś",
+      "3sg:m": "zabierałby",
+      "1pl:m-pers": "zabieralibyśmy",
+      "2pl:m-pers": "zabieralibyście",
+      "3pl:m-pers": "zabieraliby",
+      "1sg:f": "zabierałabym",
+      "2sg:f": "zabierałabyś",
+      "3sg:f": "zabierałaby",
+      "1pl:other": "zabierałybyśmy",
+      "2pl:other": "zabierałybyście",
+      "3pl:other": "zabierałyby",
+      "3sg:n": "zabierałoby"
+    }
+  },
+  {
+    "lemma": "sprawdzać",
+    "translation": "проверять",
+    "aspect": "impf",
+    "pair": "sprawdzić",
+    "pres": {
+      "1sg": "sprawdzam",
+      "2sg": "sprawdzasz",
+      "3sg": "sprawdza",
+      "1pl": "sprawdzamy",
+      "2pl": "sprawdzacie",
+      "3pl": "sprawdzają"
+    },
+    "past": {
+      "3sg:m": "sprawdzał",
+      "3pl:m-pers": "sprawdzali",
+      "3sg:f": "sprawdzała",
+      "3pl:other": "sprawdzały",
+      "3sg:n": "sprawdzało"
+    },
+    "imp": {
+      "2sg": "sprawdzaj",
+      "3sg": "niech sprawdza",
+      "1pl": "sprawdzajmy",
+      "2pl": "sprawdzajcie",
+      "3pl": "niech sprawdzają"
+    },
+    "cond": {
+      "1sg:m": "sprawdzałbym",
+      "2sg:m": "sprawdzałbyś",
+      "3sg:m": "sprawdzałby",
+      "1pl:m-pers": "sprawdzalibyśmy",
+      "2pl:m-pers": "sprawdzalibyście",
+      "3pl:m-pers": "sprawdzaliby",
+      "1sg:f": "sprawdzałabym",
+      "2sg:f": "sprawdzałabyś",
+      "3sg:f": "sprawdzałaby",
+      "1pl:other": "sprawdzałybyśmy",
+      "2pl:other": "sprawdzałybyście",
+      "3pl:other": "sprawdzałyby",
+      "3sg:n": "sprawdzałoby"
+    }
+  },
+  {
+    "lemma": "wchodzić",
+    "translation": "входить",
+    "aspect": "impf",
+    "pair": "wejść",
+    "pres": {
+      "1sg": "wchodzę",
+      "2sg": "wchodzisz",
+      "3sg": "wchodzi",
+      "1pl": "wchodzimy",
+      "2pl": "wchodzicie",
+      "3pl": "wchodzą"
+    },
+    "past": {
+      "3sg:m": "wchodził",
+      "3pl:m-pers": "wchodzili",
+      "3sg:f": "wchodziła",
+      "3pl:other": "wchodziły",
+      "3sg:n": "wchodziło"
+    },
+    "imp": {
+      "2sg": "wchodź",
+      "3sg": "niech wchodzi",
+      "1pl": "wchodźmy",
+      "2pl": "wchodźcie",
+      "3pl": "niech wchodzą"
+    },
+    "cond": {
+      "1sg:m": "wchodziłbym",
+      "2sg:m": "wchodziłbyś",
+      "3sg:m": "wchodziłby",
+      "1pl:m-pers": "wchodzilibyśmy",
+      "2pl:m-pers": "wchodzilibyście",
+      "3pl:m-pers": "wchodziliby",
+      "1sg:f": "wchodziłabym",
+      "2sg:f": "wchodziłabyś",
+      "3sg:f": "wchodziłaby",
+      "1pl:other": "wchodziłybyśmy",
+      "2pl:other": "wchodziłybyście",
+      "3pl:other": "wchodziłyby",
+      "3sg:n": "wchodziłoby"
+    }
+  },
+  {
+    "lemma": "powstrzymywać",
+    "translation": "сдерживать",
+    "aspect": "impf",
+    "pair": "powstrzymać",
+    "pres": {
+      "1sg": "powstrzymuję",
+      "2sg": "powstrzymujesz",
+      "3sg": "powstrzymuje",
+      "1pl": "powstrzymujemy",
+      "2pl": "powstrzymujecie",
+      "3pl": "powstrzymują"
+    },
+    "past": {
+      "3sg:m": "powstrzymywał",
+      "3pl:m-pers": "powstrzymywali",
+      "3sg:f": "powstrzymywała",
+      "3pl:other": "powstrzymywały",
+      "3sg:n": "powstrzymywało"
+    },
+    "imp": {
+      "2sg": "powstrzymuj",
+      "3sg": "niech powstrzymuje",
+      "1pl": "powstrzymujmy",
+      "2pl": "powstrzymujcie",
+      "3pl": "niech powstrzymują"
+    },
+    "cond": {
+      "1sg:m": "powstrzymywałbym",
+      "2sg:m": "powstrzymywałbyś",
+      "3sg:m": "powstrzymywałby",
+      "1pl:m-pers": "powstrzymywalibyśmy",
+      "2pl:m-pers": "powstrzymywalibyście",
+      "3pl:m-pers": "powstrzymywaliby",
+      "1sg:f": "powstrzymywałabym",
+      "2sg:f": "powstrzymywałabyś",
+      "3sg:f": "powstrzymywałaby",
+      "1pl:other": "powstrzymywałybyśmy",
+      "2pl:other": "powstrzymywałybyście",
+      "3pl:other": "powstrzymywałyby",
+      "3sg:n": "powstrzymywałoby"
+    }
+  },
+  {
+    "lemma": "pozwalać",
+    "translation": "разрешать",
+    "aspect": "impf",
+    "pair": "pozwolić",
+    "pres": {
+      "1sg": "pozwalam",
+      "2sg": "pozwalasz",
+      "3sg": "pozwala",
+      "1pl": "pozwalamy",
+      "2pl": "pozwalacie",
+      "3pl": "pozwalają"
+    },
+    "past": {
+      "3sg:m": "pozwalał",
+      "3pl:m-pers": "pozwalali",
+      "3sg:f": "pozwalała",
+      "3pl:other": "pozwalały",
+      "3sg:n": "pozwalało"
+    },
+    "imp": {
+      "2sg": "pozwalaj",
+      "3sg": "niech pozwala",
+      "1pl": "pozwalajmy",
+      "2pl": "pozwalajcie",
+      "3pl": "niech pozwalają"
+    },
+    "cond": {
+      "1sg:m": "pozwalałbym",
+      "2sg:m": "pozwalałbyś",
+      "3sg:m": "pozwalałby",
+      "1pl:m-pers": "pozwalalibyśmy",
+      "2pl:m-pers": "pozwalalibyście",
+      "3pl:m-pers": "pozwalaliby",
+      "1sg:f": "pozwalałabym",
+      "2sg:f": "pozwalałabyś",
+      "3sg:f": "pozwalałaby",
+      "1pl:other": "pozwalałybyśmy",
+      "2pl:other": "pozwalałybyście",
+      "3pl:other": "pozwalałyby",
+      "3sg:n": "pozwalałoby"
+    }
+  },
+  {
+    "lemma": "ukrywać",
+    "translation": "скрывать",
+    "aspect": "impf",
+    "pair": "ukryć",
+    "pres": {
+      "1sg": "ukrywam",
+      "2sg": "ukrywasz",
+      "3sg": "ukrywa",
+      "1pl": "ukrywamy",
+      "2pl": "ukrywacie",
+      "3pl": "ukrywają"
+    },
+    "past": {
+      "3sg:m": "ukrywał",
+      "3pl:m-pers": "ukrywali",
+      "3sg:f": "ukrywała",
+      "3pl:other": "ukrywały",
+      "3sg:n": "ukrywało"
+    },
+    "imp": {
+      "2sg": "ukrywaj",
+      "3sg": "niech ukrywa",
+      "1pl": "ukrywajmy",
+      "2pl": "ukrywajcie",
+      "3pl": "niech ukrywają"
+    },
+    "cond": {
+      "1sg:m": "ukrywałbym",
+      "2sg:m": "ukrywałbyś",
+      "3sg:m": "ukrywałby",
+      "1pl:m-pers": "ukrywalibyśmy",
+      "2pl:m-pers": "ukrywalibyście",
+      "3pl:m-pers": "ukrywaliby",
+      "1sg:f": "ukrywałabym",
+      "2sg:f": "ukrywałabyś",
+      "3sg:f": "ukrywałaby",
+      "1pl:other": "ukrywałybyśmy",
+      "2pl:other": "ukrywałybyście",
+      "3pl:other": "ukrywałyby",
+      "3sg:n": "ukrywałoby"
+    }
+  },
+  {
+    "lemma": "zatrzymywać",
+    "translation": "останавливать",
+    "aspect": "impf",
+    "pair": "zatrzymać",
+    "pres": {
+      "1sg": "zatrzymuję",
+      "2sg": "zatrzymujesz",
+      "3sg": "zatrzymuje",
+      "1pl": "zatrzymujemy",
+      "2pl": "zatrzymujecie",
+      "3pl": "zatrzymują"
+    },
+    "past": {
+      "3sg:m": "zatrzymywał",
+      "3pl:m-pers": "zatrzymywali",
+      "3sg:f": "zatrzymywała",
+      "3pl:other": "zatrzymywały",
+      "3sg:n": "zatrzymywało"
+    },
+    "imp": {
+      "2sg": "zatrzymuj",
+      "3sg": "niech zatrzymuje",
+      "1pl": "zatrzymujmy",
+      "2pl": "zatrzymujcie",
+      "3pl": "niech zatrzymują"
+    },
+    "cond": {
+      "1sg:m": "zatrzymywałbym",
+      "2sg:m": "zatrzymywałbyś",
+      "3sg:m": "zatrzymywałby",
+      "1pl:m-pers": "zatrzymywalibyśmy",
+      "2pl:m-pers": "zatrzymywalibyście",
+      "3pl:m-pers": "zatrzymywaliby",
+      "1sg:f": "zatrzymywałabym",
+      "2sg:f": "zatrzymywałabyś",
+      "3sg:f": "zatrzymywałaby",
+      "1pl:other": "zatrzymywałybyśmy",
+      "2pl:other": "zatrzymywałybyście",
+      "3pl:other": "zatrzymywałyby",
+      "3sg:n": "zatrzymywałoby"
+    }
+  },
+  {
+    "lemma": "przechodzić",
+    "translation": "переходить",
+    "aspect": "impf",
+    "pair": "przejść",
+    "pres": {
+      "1sg": "przechodzę",
+      "2sg": "przechodzisz",
+      "3sg": "przechodzi",
+      "1pl": "przechodzimy",
+      "2pl": "przechodzicie",
+      "3pl": "przechodzą"
+    },
+    "past": {
+      "3sg:m": "przechodził",
+      "3pl:m-pers": "przechodzili",
+      "3sg:f": "przechodziła",
+      "3pl:other": "przechodziły",
+      "3sg:n": "przechodziło"
+    },
+    "imp": {
+      "2sg": "przechodź",
+      "3sg": "niech przechodzi",
+      "1pl": "przechodźmy",
+      "2pl": "przechodźcie",
+      "3pl": "niech przechodzą"
+    },
+    "cond": {
+      "1sg:m": "przechodziłbym",
+      "2sg:m": "przechodziłbyś",
+      "3sg:m": "przechodziłby",
+      "1pl:m-pers": "przechodzilibyśmy",
+      "2pl:m-pers": "przechodzilibyście",
+      "3pl:m-pers": "przechodziliby",
+      "1sg:f": "przechodziłabym",
+      "2sg:f": "przechodziłabyś",
+      "3sg:f": "przechodziłaby",
+      "1pl:other": "przechodziłybyśmy",
+      "2pl:other": "przechodziłybyście",
+      "3pl:other": "przechodziłyby",
+      "3sg:n": "przechodziłoby"
+    }
+  },
+  {
+    "lemma": "zmieniać",
+    "translation": "менять",
+    "aspect": "impf",
+    "pair": "zmienić",
+    "pres": {
+      "1sg": "zmieniam",
+      "2sg": "zmieniasz",
+      "3sg": "zmienia",
+      "1pl": "zmieniamy",
+      "2pl": "zmieniacie",
+      "3pl": "zmieniają"
+    },
+    "past": {
+      "3sg:m": "zmieniał",
+      "3pl:m-pers": "zmieniali",
+      "3sg:f": "zmieniała",
+      "3pl:other": "zmieniały",
+      "3sg:n": "zmieniało"
+    },
+    "imp": {
+      "2sg": "zmieniaj",
+      "3sg": "niech zmienia",
+      "1pl": "zmieniajmy",
+      "2pl": "zmieniajcie",
+      "3pl": "niech zmieniają"
+    },
+    "cond": {
+      "1sg:m": "zmieniałbym",
+      "2sg:m": "zmieniałbyś",
+      "3sg:m": "zmieniałby",
+      "1pl:m-pers": "zmienialibyśmy",
+      "2pl:m-pers": "zmienialibyście",
+      "3pl:m-pers": "zmienialiby",
+      "1sg:f": "zmieniałabym",
+      "2sg:f": "zmieniałabyś",
+      "3sg:f": "zmieniałaby",
+      "1pl:other": "zmieniałybyśmy",
+      "2pl:other": "zmieniałybyście",
+      "3pl:other": "zmieniałyby",
+      "3sg:n": "zmieniałoby"
+    }
+  },
+  {
+    "lemma": "odpowiadać",
+    "translation": "отвечать",
+    "aspect": "impf",
+    "pair": "odpowiedzieć",
+    "pres": {
+      "1sg": "odpowiadam",
+      "2sg": "odpowiadasz",
+      "3sg": "odpowiada",
+      "1pl": "odpowiadamy",
+      "2pl": "odpowiadacie",
+      "3pl": "odpowiadają"
+    },
+    "past": {
+      "3sg:m": "odpowiadał",
+      "3pl:m-pers": "odpowiadali",
+      "3sg:f": "odpowiadała",
+      "3pl:other": "odpowiadały",
+      "3sg:n": "odpowiadało"
+    },
+    "imp": {
+      "2sg": "odpowiadaj",
+      "3sg": "niech odpowiada",
+      "1pl": "odpowiadajmy",
+      "2pl": "odpowiadajcie",
+      "3pl": "niech odpowiadają"
+    },
+    "cond": {
+      "1sg:m": "odpowiadałbym",
+      "2sg:m": "odpowiadałbyś",
+      "3sg:m": "odpowiadałby",
+      "1pl:m-pers": "odpowiadalibyśmy",
+      "2pl:m-pers": "odpowiadalibyście",
+      "3pl:m-pers": "odpowiadaliby",
+      "1sg:f": "odpowiadałabym",
+      "2sg:f": "odpowiadałabyś",
+      "3sg:f": "odpowiadałaby",
+      "1pl:other": "odpowiadałybyśmy",
+      "2pl:other": "odpowiadałybyście",
+      "3pl:other": "odpowiadałyby",
+      "3sg:n": "odpowiadałoby"
+    }
+  },
+  {
+    "lemma": "czynić",
+    "translation": "делать",
+    "aspect": "impf",
+    "pair": "uczynić",
+    "pres": {
+      "1sg": "czynię",
+      "2sg": "czynisz",
+      "3sg": "czyni",
+      "1pl": "czynimy",
+      "2pl": "czynicie",
+      "3pl": "czynią"
+    },
+    "past": {
+      "3sg:m": "czynił",
+      "3pl:m-pers": "czynili",
+      "3sg:f": "czyniła",
+      "3pl:other": "czyniły",
+      "3sg:n": "czyniło"
+    },
+    "imp": {
+      "2sg": "czyń",
+      "3sg": "niech czyni",
+      "1pl": "czyńmy",
+      "2pl": "czyńcie",
+      "3pl": "niech czynią"
+    },
+    "cond": {
+      "1sg:m": "czyniłbym",
+      "2sg:m": "czyniłbyś",
+      "3sg:m": "czyniłby",
+      "1pl:m-pers": "czynilibyśmy",
+      "2pl:m-pers": "czynilibyście",
+      "3pl:m-pers": "czyniliby",
+      "1sg:f": "czyniłabym",
+      "2sg:f": "czyniłabyś",
+      "3sg:f": "czyniłaby",
+      "1pl:other": "czyniłybyśmy",
+      "2pl:other": "czyniłybyście",
+      "3pl:other": "czyniłyby",
+      "3sg:n": "czyniłoby"
+    }
+  },
+  {
+    "lemma": "pokazywać",
+    "translation": "показывать",
+    "aspect": "impf",
+    "pair": "pokazać",
+    "pres": {
+      "1sg": "pokazuję",
+      "2sg": "pokazujesz",
+      "3sg": "pokazuje",
+      "1pl": "pokazujemy",
+      "2pl": "pokazujecie",
+      "3pl": "pokazują"
+    },
+    "past": {
+      "3sg:m": "pokazywał",
+      "3pl:m-pers": "pokazywali",
+      "3sg:f": "pokazywała",
+      "3pl:other": "pokazywały",
+      "3sg:n": "pokazywało"
+    },
+    "imp": {
+      "2sg": "pokazuj",
+      "3sg": "niech pokazuje",
+      "1pl": "pokazujmy",
+      "2pl": "pokazujcie",
+      "3pl": "niech pokazują"
+    },
+    "cond": {
+      "1sg:m": "pokazywałbym",
+      "2sg:m": "pokazywałbyś",
+      "3sg:m": "pokazywałby",
+      "1pl:m-pers": "pokazywalibyśmy",
+      "2pl:m-pers": "pokazywalibyście",
+      "3pl:m-pers": "pokazywaliby",
+      "1sg:f": "pokazywałabym",
+      "2sg:f": "pokazywałabyś",
+      "3sg:f": "pokazywałaby",
+      "1pl:other": "pokazywałybyśmy",
+      "2pl:other": "pokazywałybyście",
+      "3pl:other": "pokazywałyby",
+      "3sg:n": "pokazywałoby"
+    }
+  },
+  {
+    "lemma": "zajmować",
+    "translation": "занимать",
+    "aspect": "impf",
+    "pres": {
+      "1sg": "zajmuję",
+      "2sg": "zajmujesz",
+      "3sg": "zajmuje",
+      "1pl": "zajmujemy",
+      "2pl": "zajmujecie",
+      "3pl": "zajmują"
+    },
+    "past": {
+      "3sg:m": "zajmował",
+      "3pl:m-pers": "zajmowali",
+      "3sg:f": "zajmowała",
+      "3pl:other": "zajmowały",
+      "3sg:n": "zajmowało"
+    },
+    "imp": {
+      "2sg": "zajmuj",
+      "3sg": "niech zajmuje",
+      "1pl": "zajmujmy",
+      "2pl": "zajmujcie",
+      "3pl": "niech zajmują"
+    },
+    "cond": {
+      "1sg:m": "zajmowałbym",
+      "2sg:m": "zajmowałbyś",
+      "3sg:m": "zajmowałby",
+      "1pl:m-pers": "zajmowalibyśmy",
+      "2pl:m-pers": "zajmowalibyście",
+      "3pl:m-pers": "zajmowaliby",
+      "1sg:f": "zajmowałabym",
+      "2sg:f": "zajmowałabyś",
+      "3sg:f": "zajmowałaby",
+      "1pl:other": "zajmowałybyśmy",
+      "2pl:other": "zajmowałybyście",
+      "3pl:other": "zajmowałyby",
+      "3sg:n": "zajmowałoby"
+    }
+  },
+  {
+    "lemma": "odchodzić",
+    "translation": "уходить",
+    "aspect": "impf",
+    "pair": "odejść",
+    "pres": {
+      "1sg": "odchodzę",
+      "2sg": "odchodzisz",
+      "3sg": "odchodzi",
+      "1pl": "odchodzimy",
+      "2pl": "odchodzicie",
+      "3pl": "odchodzą"
+    },
+    "past": {
+      "3sg:m": "odchodził",
+      "3pl:m-pers": "odchodzili",
+      "3sg:f": "odchodziła",
+      "3pl:other": "odchodziły",
+      "3sg:n": "odchodziło"
+    },
+    "imp": {
+      "2sg": "odchodź",
+      "3sg": "niech odchodzi",
+      "1pl": "odchodźmy",
+      "2pl": "odchodźcie",
+      "3pl": "niech odchodzą"
+    },
+    "cond": {
+      "1sg:m": "odchodziłbym",
+      "2sg:m": "odchodziłbyś",
+      "3sg:m": "odchodziłby",
+      "1pl:m-pers": "odchodzilibyśmy",
+      "2pl:m-pers": "odchodzilibyście",
+      "3pl:m-pers": "odchodziliby",
+      "1sg:f": "odchodziłabym",
+      "2sg:f": "odchodziłabyś",
+      "3sg:f": "odchodziłaby",
+      "1pl:other": "odchodziłybyśmy",
+      "2pl:other": "odchodziłybyście",
+      "3pl:other": "odchodziłyby",
+      "3sg:n": "odchodziłoby"
+    }
+  },
+  {
+    "lemma": "wyjaśniać",
+    "translation": "объяснять",
+    "aspect": "impf",
+    "pair": "wyjaśnić",
+    "pres": {
+      "1sg": "wyjaśniam",
+      "2sg": "wyjaśniasz",
+      "3sg": "wyjaśnia",
+      "1pl": "wyjaśniamy",
+      "2pl": "wyjaśniacie",
+      "3pl": "wyjaśniają"
+    },
+    "past": {
+      "3sg:m": "wyjaśniał",
+      "3pl:m-pers": "wyjaśniali",
+      "3sg:f": "wyjaśniała",
+      "3pl:other": "wyjaśniały",
+      "3sg:n": "wyjaśniało"
+    },
+    "imp": {
+      "2sg": "wyjaśniaj",
+      "3sg": "niech wyjaśnia",
+      "1pl": "wyjaśniajmy",
+      "2pl": "wyjaśniajcie",
+      "3pl": "niech wyjaśniają"
+    },
+    "cond": {
+      "1sg:m": "wyjaśniałbym",
+      "2sg:m": "wyjaśniałbyś",
+      "3sg:m": "wyjaśniałby",
+      "1pl:m-pers": "wyjaśnialibyśmy",
+      "2pl:m-pers": "wyjaśnialibyście",
+      "3pl:m-pers": "wyjaśnialiby",
+      "1sg:f": "wyjaśniałabym",
+      "2sg:f": "wyjaśniałabyś",
+      "3sg:f": "wyjaśniałaby",
+      "1pl:other": "wyjaśniałybyśmy",
+      "2pl:other": "wyjaśniałybyście",
+      "3pl:other": "wyjaśniałyby",
+      "3sg:n": "wyjaśniałoby"
+    }
+  },
+  {
+    "lemma": "pytać",
+    "translation": "спрашивать",
+    "aspect": "impf",
+    "pres": {
+      "1sg": "pytam",
+      "2sg": "pytasz",
+      "3sg": "pyta",
+      "1pl": "pytamy",
+      "2pl": "pytacie",
+      "3pl": "pytają"
+    },
+    "past": {
+      "3sg:m": "pytał",
+      "3pl:m-pers": "pytali",
+      "3sg:f": "pytała",
+      "3pl:other": "pytały",
+      "3sg:n": "pytało"
+    },
+    "imp": {
+      "2sg": "pytaj",
+      "3sg": "niech pyta",
+      "1pl": "pytajmy",
+      "2pl": "pytajcie",
+      "3pl": "niech pytają"
+    },
+    "cond": {
+      "1sg:m": "pytałbym",
+      "2sg:m": "pytałbyś",
+      "3sg:m": "pytałby",
+      "1pl:m-pers": "pytalibyśmy",
+      "2pl:m-pers": "pytalibyście",
+      "3pl:m-pers": "pytaliby",
+      "1sg:f": "pytałabym",
+      "2sg:f": "pytałabyś",
+      "3sg:f": "pytałaby",
+      "1pl:other": "pytałybyśmy",
+      "2pl:other": "pytałybyście",
+      "3pl:other": "pytałyby",
+      "3sg:n": "pytałoby"
+    }
+  },
+  {
+    "lemma": "zaczynać",
+    "translation": "начинать",
+    "aspect": "impf",
+    "pair": "zacząć",
+    "pres": {
+      "1sg": "zaczynam",
+      "2sg": "zaczynasz",
+      "3sg": "zaczyna",
+      "1pl": "zaczynamy",
+      "2pl": "zaczynacie",
+      "3pl": "zaczynają"
+    },
+    "past": {
+      "3sg:m": "zaczynał",
+      "3pl:m-pers": "zaczynali",
+      "3sg:f": "zaczynała",
+      "3pl:other": "zaczynały",
+      "3sg:n": "zaczynało"
+    },
+    "imp": {
+      "2sg": "zaczynaj",
+      "3sg": "niech zaczyna",
+      "1pl": "zaczynajmy",
+      "2pl": "zaczynajcie",
+      "3pl": "niech zaczynają"
+    },
+    "cond": {
+      "1sg:m": "zaczynałbym",
+      "2sg:m": "zaczynałbyś",
+      "3sg:m": "zaczynałby",
+      "1pl:m-pers": "zaczynalibyśmy",
+      "2pl:m-pers": "zaczynalibyście",
+      "3pl:m-pers": "zaczynaliby",
+      "1sg:f": "zaczynałabym",
+      "2sg:f": "zaczynałabyś",
+      "3sg:f": "zaczynałaby",
+      "1pl:other": "zaczynałybyśmy",
+      "2pl:other": "zaczynałybyście",
+      "3pl:other": "zaczynałyby",
+      "3sg:n": "zaczynałoby"
+    }
+  },
+  {
+    "lemma": "zapominać",
+    "translation": "забывать",
+    "aspect": "impf",
+    "pair": "zapomnieć",
+    "pres": {
+      "1sg": "zapominam",
+      "2sg": "zapominasz",
+      "3sg": "zapomina",
+      "1pl": "zapominamy",
+      "2pl": "zapominacie",
+      "3pl": "zapominają"
+    },
+    "past": {
+      "3sg:m": "zapominał",
+      "3pl:m-pers": "zapominali",
+      "3sg:f": "zapominała",
+      "3pl:other": "zapominały",
+      "3sg:n": "zapominało"
+    },
+    "imp": {
+      "2sg": "zapominaj",
+      "3sg": "niech zapomina",
+      "1pl": "zapominajmy",
+      "2pl": "zapominajcie",
+      "3pl": "niech zapominają"
+    },
+    "cond": {
+      "1sg:m": "zapominałbym",
+      "2sg:m": "zapominałbyś",
+      "3sg:m": "zapominałby",
+      "1pl:m-pers": "zapominalibyśmy",
+      "2pl:m-pers": "zapominalibyście",
+      "3pl:m-pers": "zapominaliby",
+      "1sg:f": "zapominałabym",
+      "2sg:f": "zapominałabyś",
+      "3sg:f": "zapominałaby",
+      "1pl:other": "zapominałybyśmy",
+      "2pl:other": "zapominałybyście",
+      "3pl:other": "zapominałyby",
+      "3sg:n": "zapominałoby"
+    }
+  },
+  {
+    "lemma": "przyjmować",
+    "translation": "принимать",
+    "aspect": "impf",
+    "pres": {
+      "1sg": "przyjmuję",
+      "2sg": "przyjmujesz",
+      "3sg": "przyjmuje",
+      "1pl": "przyjmujemy",
+      "2pl": "przyjmujecie",
+      "3pl": "przyjmują"
+    },
+    "past": {
+      "3sg:m": "przyjmował",
+      "3pl:m-pers": "przyjmowali",
+      "3sg:f": "przyjmowała",
+      "3pl:other": "przyjmowały",
+      "3sg:n": "przyjmowało"
+    },
+    "imp": {
+      "2sg": "przyjmuj",
+      "3sg": "niech przyjmuje",
+      "1pl": "przyjmujmy",
+      "2pl": "przyjmujcie",
+      "3pl": "niech przyjmują"
+    },
+    "cond": {
+      "1sg:m": "przyjmowałbym",
+      "2sg:m": "przyjmowałbyś",
+      "3sg:m": "przyjmowałby",
+      "1pl:m-pers": "przyjmowalibyśmy",
+      "2pl:m-pers": "przyjmowalibyście",
+      "3pl:m-pers": "przyjmowaliby",
+      "1sg:f": "przyjmowałabym",
+      "2sg:f": "przyjmowałabyś",
+      "3sg:f": "przyjmowałaby",
+      "1pl:other": "przyjmowałybyśmy",
+      "2pl:other": "przyjmowałybyście",
+      "3pl:other": "przyjmowałyby",
+      "3sg:n": "przyjmowałoby"
+    }
+  },
+  {
+    "lemma": "zostawiać",
+    "translation": "оставлять",
+    "aspect": "impf",
+    "pair": "zostawić",
+    "pres": {
+      "1sg": "zostawiam",
+      "2sg": "zostawiasz",
+      "3sg": "zostawia",
+      "1pl": "zostawiamy",
+      "2pl": "zostawiacie",
+      "3pl": "zostawiają"
+    },
+    "past": {
+      "3sg:m": "zostawiał",
+      "3pl:m-pers": "zostawiali",
+      "3sg:f": "zostawiała",
+      "3pl:other": "zostawiały",
+      "3sg:n": "zostawiało"
+    },
+    "imp": {
+      "2sg": "zostawiaj",
+      "3sg": "niech zostawia",
+      "1pl": "zostawiajmy",
+      "2pl": "zostawiajcie",
+      "3pl": "niech zostawiają"
+    },
+    "cond": {
+      "1sg:m": "zostawiałbym",
+      "2sg:m": "zostawiałbyś",
+      "3sg:m": "zostawiałby",
+      "1pl:m-pers": "zostawialibyśmy",
+      "2pl:m-pers": "zostawialibyście",
+      "3pl:m-pers": "zostawialiby",
+      "1sg:f": "zostawiałabym",
+      "2sg:f": "zostawiałabyś",
+      "3sg:f": "zostawiałaby",
+      "1pl:other": "zostawiałybyśmy",
+      "2pl:other": "zostawiałybyście",
+      "3pl:other": "zostawiałyby",
+      "3sg:n": "zostawiałoby"
+    }
+  },
+  {
+    "lemma": "otwierać",
+    "translation": "открывать",
+    "aspect": "impf",
+    "pair": "otworzyć",
+    "pres": {
+      "1sg": "otwieram",
+      "2sg": "otwierasz",
+      "3sg": "otwiera",
+      "1pl": "otwieramy",
+      "2pl": "otwieracie",
+      "3pl": "otwierają"
+    },
+    "past": {
+      "3sg:m": "otwierał",
+      "3pl:m-pers": "otwierali",
+      "3sg:f": "otwierała",
+      "3pl:other": "otwierały",
+      "3sg:n": "otwierało"
+    },
+    "imp": {
+      "2sg": "otwieraj",
+      "3sg": "niech otwiera",
+      "1pl": "otwierajmy",
+      "2pl": "otwierajcie",
+      "3pl": "niech otwierają"
+    },
+    "cond": {
+      "1sg:m": "otwierałbym",
+      "2sg:m": "otwierałbyś",
+      "3sg:m": "otwierałby",
+      "1pl:m-pers": "otwieralibyśmy",
+      "2pl:m-pers": "otwieralibyście",
+      "3pl:m-pers": "otwieraliby",
+      "1sg:f": "otwierałabym",
+      "2sg:f": "otwierałabyś",
+      "3sg:f": "otwierałaby",
+      "1pl:other": "otwierałybyśmy",
+      "2pl:other": "otwierałybyście",
+      "3pl:other": "otwierałyby",
+      "3sg:n": "otwierałoby"
+    }
+  },
+  {
+    "lemma": "umierać",
+    "translation": "умирать",
+    "aspect": "impf",
+    "pair": "umrzeć",
+    "pres": {
+      "1sg": "umieram",
+      "2sg": "umierasz",
+      "3sg": "umiera",
+      "1pl": "umieramy",
+      "2pl": "umieracie",
+      "3pl": "umierają"
+    },
+    "past": {
+      "3sg:m": "umierał",
+      "3pl:m-pers": "umierali",
+      "3sg:f": "umierała",
+      "3pl:other": "umierały",
+      "3sg:n": "umierało"
+    },
+    "imp": {
+      "2sg": "umieraj",
+      "3sg": "niech umiera",
+      "1pl": "umierajmy",
+      "2pl": "umierajcie",
+      "3pl": "niech umierają"
+    },
+    "cond": {
+      "1sg:m": "umierałbym",
+      "2sg:m": "umierałbyś",
+      "3sg:m": "umierałby",
+      "1pl:m-pers": "umieralibyśmy",
+      "2pl:m-pers": "umieralibyście",
+      "3pl:m-pers": "umieraliby",
+      "1sg:f": "umierałabym",
+      "2sg:f": "umierałabyś",
+      "3sg:f": "umierałaby",
+      "1pl:other": "umierałybyśmy",
+      "2pl:other": "umierałybyście",
+      "3pl:other": "umierałyby",
+      "3sg:n": "umierałoby"
+    }
+  },
+  {
+    "lemma": "kupować",
+    "translation": "покупать",
+    "aspect": "impf",
+    "pair": "kupić",
+    "pres": {
+      "1sg": "kupuję",
+      "2sg": "kupujesz",
+      "3sg": "kupuje",
+      "1pl": "kupujemy",
+      "2pl": "kupujecie",
+      "3pl": "kupują"
+    },
+    "past": {
+      "3sg:m": "kupował",
+      "3pl:m-pers": "kupowali",
+      "3sg:f": "kupowała",
+      "3pl:other": "kupowały",
+      "3sg:n": "kupowało"
+    },
+    "imp": {
+      "2sg": "kupuj",
+      "3sg": "niech kupuje",
+      "1pl": "kupujmy",
+      "2pl": "kupujcie",
+      "3pl": "niech kupują"
+    },
+    "cond": {
+      "1sg:m": "kupowałbym",
+      "2sg:m": "kupowałbyś",
+      "3sg:m": "kupowałby",
+      "1pl:m-pers": "kupowalibyśmy",
+      "2pl:m-pers": "kupowalibyście",
+      "3pl:m-pers": "kupowaliby",
+      "1sg:f": "kupowałabym",
+      "2sg:f": "kupowałabyś",
+      "3sg:f": "kupowałaby",
+      "1pl:other": "kupowałybyśmy",
+      "2pl:other": "kupowałybyście",
+      "3pl:other": "kupowałyby",
+      "3sg:n": "kupowałoby"
+    }
+  },
+  {
+    "lemma": "oddawać",
+    "translation": "отдавать",
+    "aspect": "impf",
+    "pair": "oddać",
+    "pres": {
+      "1sg": "oddaję",
+      "2sg": "oddajesz",
+      "3sg": "oddaje",
+      "1pl": "oddajemy",
+      "2pl": "oddajecie",
+      "3pl": "oddają"
+    },
+    "past": {
+      "3sg:m": "oddawał",
+      "3pl:m-pers": "oddawali",
+      "3sg:f": "oddawała",
+      "3pl:other": "oddawały",
+      "3sg:n": "oddawało"
+    },
+    "imp": {
+      "2sg": "oddawaj",
+      "3sg": "niech oddaje",
+      "1pl": "oddawajmy",
+      "2pl": "oddawajcie",
+      "3pl": "niech oddają"
+    },
+    "cond": {
+      "1sg:m": "oddawałbym",
+      "2sg:m": "oddawałbyś",
+      "3sg:m": "oddawałby",
+      "1pl:m-pers": "oddawalibyśmy",
+      "2pl:m-pers": "oddawalibyście",
+      "3pl:m-pers": "oddawaliby",
+      "1sg:f": "oddawałabym",
+      "2sg:f": "oddawałabyś",
+      "3sg:f": "oddawałaby",
+      "1pl:other": "oddawałybyśmy",
+      "2pl:other": "oddawałybyście",
+      "3pl:other": "oddawałyby",
+      "3sg:n": "oddawałoby"
+    }
+  },
+  {
+    "lemma": "okazywać",
+    "translation": "проявлять, показывать",
+    "aspect": "impf",
+    "pair": "okazać",
+    "pres": {
+      "1sg": "okazuję",
+      "2sg": "okazujesz",
+      "3sg": "okazuje",
+      "1pl": "okazujemy",
+      "2pl": "okazujecie",
+      "3pl": "okazują"
+    },
+    "past": {
+      "3sg:m": "okazywał",
+      "3pl:m-pers": "okazywali",
+      "3sg:f": "okazywała",
+      "3pl:other": "okazywały",
+      "3sg:n": "okazywało"
+    },
+    "imp": {
+      "2sg": "okazuj",
+      "3sg": "niech okazuje",
+      "1pl": "okazujmy",
+      "2pl": "okazujcie",
+      "3pl": "niech okazują"
+    },
+    "cond": {
+      "1sg:m": "okazywałbym",
+      "2sg:m": "okazywałbyś",
+      "3sg:m": "okazywałby",
+      "1pl:m-pers": "okazywalibyśmy",
+      "2pl:m-pers": "okazywalibyście",
+      "3pl:m-pers": "okazywaliby",
+      "1sg:f": "okazywałabym",
+      "2sg:f": "okazywałabyś",
+      "3sg:f": "okazywałaby",
+      "1pl:other": "okazywałybyśmy",
+      "2pl:other": "okazywałybyście",
+      "3pl:other": "okazywałyby",
+      "3sg:n": "okazywałoby"
+    }
+  },
+  {
+    "lemma": "przychodzić",
+    "translation": "приходить",
+    "aspect": "impf",
+    "pair": "przyjść",
+    "pres": {
+      "1sg": "przychodzę",
+      "2sg": "przychodzisz",
+      "3sg": "przychodzi",
+      "1pl": "przychodzimy",
+      "2pl": "przychodzicie",
+      "3pl": "przychodzą"
+    },
+    "past": {
+      "3sg:m": "przychodził",
+      "3pl:m-pers": "przychodzili",
+      "3sg:f": "przychodziła",
+      "3pl:other": "przychodziły",
+      "3sg:n": "przychodziło"
+    },
+    "imp": {
+      "2sg": "przychodź",
+      "3sg": "niech przychodzi",
+      "1pl": "przychodźmy",
+      "2pl": "przychodźcie",
+      "3pl": "niech przychodzą"
+    },
+    "cond": {
+      "1sg:m": "przychodziłbym",
+      "2sg:m": "przychodziłbyś",
+      "3sg:m": "przychodziłby",
+      "1pl:m-pers": "przychodzilibyśmy",
+      "2pl:m-pers": "przychodzilibyście",
+      "3pl:m-pers": "przychodziliby",
+      "1sg:f": "przychodziłabym",
+      "2sg:f": "przychodziłabyś",
+      "3sg:f": "przychodziłaby",
+      "1pl:other": "przychodziłybyśmy",
+      "2pl:other": "przychodziłybyście",
+      "3pl:other": "przychodziłyby",
+      "3sg:n": "przychodziłoby"
+    }
+  },
+  {
+    "lemma": "nazywać",
+    "translation": "называть",
+    "aspect": "impf",
+    "pair": "nazwać",
+    "pres": {
+      "1sg": "nazywam",
+      "2sg": "nazywasz",
+      "3sg": "nazywa",
+      "1pl": "nazywamy",
+      "2pl": "nazywacie",
+      "3pl": "nazywają"
+    },
+    "past": {
+      "3sg:m": "nazywał",
+      "3pl:m-pers": "nazywali",
+      "3sg:f": "nazywała",
+      "3pl:other": "nazywały",
+      "3sg:n": "nazywało"
+    },
+    "imp": {
+      "2sg": "nazywaj",
+      "3sg": "niech nazywa",
+      "1pl": "nazywajmy",
+      "2pl": "nazywajcie",
+      "3pl": "niech nazywają"
+    },
+    "cond": {
+      "1sg:m": "nazywałbym",
+      "2sg:m": "nazywałbyś",
+      "3sg:m": "nazywałby",
+      "1pl:m-pers": "nazywalibyśmy",
+      "2pl:m-pers": "nazywalibyście",
+      "3pl:m-pers": "nazywaliby",
+      "1sg:f": "nazywałabym",
+      "2sg:f": "nazywałabyś",
+      "3sg:f": "nazywałaby",
+      "1pl:other": "nazywałybyśmy",
+      "2pl:other": "nazywałybyście",
+      "3pl:other": "nazywałyby",
+      "3sg:n": "nazywałoby"
+    }
+  },
+  {
+    "lemma": "próbować",
+    "translation": "пробовать",
+    "aspect": "impf",
+    "pair": "spróbować",
+    "pres": {
+      "1sg": "próbuję",
+      "2sg": "próbujesz",
+      "3sg": "próbuje",
+      "1pl": "próbujemy",
+      "2pl": "próbujecie",
+      "3pl": "próbują"
+    },
+    "past": {
+      "3sg:m": "próbował",
+      "3pl:m-pers": "próbowali",
+      "3sg:f": "próbowała",
+      "3pl:other": "próbowały",
+      "3sg:n": "próbowało"
+    },
+    "imp": {
+      "2sg": "próbuj",
+      "3sg": "niech próbuje",
+      "1pl": "próbujmy",
+      "2pl": "próbujcie",
+      "3pl": "niech próbują"
+    },
+    "cond": {
+      "1sg:m": "próbowałbym",
+      "2sg:m": "próbowałbyś",
+      "3sg:m": "próbowałby",
+      "1pl:m-pers": "próbowalibyśmy",
+      "2pl:m-pers": "próbowalibyście",
+      "3pl:m-pers": "próbowaliby",
+      "1sg:f": "próbowałabym",
+      "2sg:f": "próbowałabyś",
+      "3sg:f": "próbowałaby",
+      "1pl:other": "próbowałybyśmy",
+      "2pl:other": "próbowałybyście",
+      "3pl:other": "próbowałyby",
+      "3sg:n": "próbowałoby"
+    }
+  },
+  {
+    "lemma": "uczyć",
+    "translation": "учить",
+    "aspect": "impf",
+    "pair": "nauczyć",
+    "pres": {
+      "1sg": "uczę",
+      "2sg": "uczysz",
+      "3sg": "uczy",
+      "1pl": "uczymy",
+      "2pl": "uczycie",
+      "3pl": "uczą"
+    },
+    "past": {
+      "3sg:m": "uczył",
+      "3pl:m-pers": "uczyli",
+      "3sg:f": "uczyła",
+      "3pl:other": "uczyły",
+      "3sg:n": "uczyło"
+    },
+    "imp": {
+      "2sg": "ucz",
+      "3sg": "niech uczy",
+      "1pl": "uczmy",
+      "2pl": "uczcie",
+      "3pl": "niech uczą"
+    },
+    "cond": {
+      "1sg:m": "uczyłbym",
+      "2sg:m": "uczyłbyś",
+      "3sg:m": "uczyłby",
+      "1pl:m-pers": "uczylibyśmy",
+      "2pl:m-pers": "uczylibyście",
+      "3pl:m-pers": "uczyliby",
+      "1sg:f": "uczyłabym",
+      "2sg:f": "uczyłabyś",
+      "3sg:f": "uczyłaby",
+      "1pl:other": "uczyłybyśmy",
+      "2pl:other": "uczyłybyście",
+      "3pl:other": "uczyłyby",
+      "3sg:n": "uczyłoby"
+    }
+  },
+  {
+    "lemma": "rzucać",
+    "translation": "кидать",
+    "aspect": "impf",
+    "pair": "rzucić",
+    "pres": {
+      "1sg": "rzucam",
+      "2sg": "rzucasz",
+      "3sg": "rzuca",
+      "1pl": "rzucamy",
+      "2pl": "rzucacie",
+      "3pl": "rzucają"
+    },
+    "past": {
+      "3sg:m": "rzucał",
+      "3pl:m-pers": "rzucali",
+      "3sg:f": "rzucała",
+      "3pl:other": "rzucały",
+      "3sg:n": "rzucało"
+    },
+    "imp": {
+      "2sg": "rzucaj",
+      "3sg": "niech rzuca",
+      "1pl": "rzucajmy",
+      "2pl": "rzucajcie",
+      "3pl": "niech rzucają"
+    },
+    "cond": {
+      "1sg:m": "rzucałbym",
+      "2sg:m": "rzucałbyś",
+      "3sg:m": "rzucałby",
+      "1pl:m-pers": "rzucalibyśmy",
+      "2pl:m-pers": "rzucalibyście",
+      "3pl:m-pers": "rzucaliby",
+      "1sg:f": "rzucałabym",
+      "2sg:f": "rzucałabyś",
+      "3sg:f": "rzucałaby",
+      "1pl:other": "rzucałybyśmy",
+      "2pl:other": "rzucałybyście",
+      "3pl:other": "rzucałyby",
+      "3sg:n": "rzucałoby"
+    }
+  },
+  {
+    "lemma": "opowiadać",
+    "translation": "рассказывать",
+    "aspect": "impf",
+    "pair": "opowiedzieć",
+    "pres": {
+      "1sg": "opowiadam",
+      "2sg": "opowiadasz",
+      "3sg": "opowiada",
+      "1pl": "opowiadamy",
+      "2pl": "opowiadacie",
+      "3pl": "opowiadają"
+    },
+    "past": {
+      "3sg:m": "opowiadał",
+      "3pl:m-pers": "opowiadali",
+      "3sg:f": "opowiadała",
+      "3pl:other": "opowiadały",
+      "3sg:n": "opowiadało"
+    },
+    "imp": {
+      "2sg": "opowiadaj",
+      "3sg": "niech opowiada",
+      "1pl": "opowiadajmy",
+      "2pl": "opowiadajcie",
+      "3pl": "niech opowiadają"
+    },
+    "cond": {
+      "1sg:m": "opowiadałbym",
+      "2sg:m": "opowiadałbyś",
+      "3sg:m": "opowiadałby",
+      "1pl:m-pers": "opowiadalibyśmy",
+      "2pl:m-pers": "opowiadalibyście",
+      "3pl:m-pers": "opowiadaliby",
+      "1sg:f": "opowiadałabym",
+      "2sg:f": "opowiadałabyś",
+      "3sg:f": "opowiadałaby",
+      "1pl:other": "opowiadałybyśmy",
+      "2pl:other": "opowiadałybyście",
+      "3pl:other": "opowiadałyby",
+      "3sg:n": "opowiadałoby"
+    }
+  },
+  {
+    "lemma": "podnosić",
+    "translation": "поднимать",
+    "aspect": "impf",
+    "pair": "podnieść",
+    "pres": {
+      "1sg": "podnoszę",
+      "2sg": "podnosisz",
+      "3sg": "podnosi",
+      "1pl": "podnosimy",
+      "2pl": "podnosicie",
+      "3pl": "podnoszą"
+    },
+    "past": {
+      "3sg:m": "podnosił",
+      "3pl:m-pers": "podnosili",
+      "3sg:f": "podnosiła",
+      "3pl:other": "podnosiły",
+      "3sg:n": "podnosiło"
+    },
+    "imp": {
+      "2sg": "podnoś",
+      "3sg": "niech podnosi",
+      "1pl": "podnośmy",
+      "2pl": "podnoście",
+      "3pl": "niech podnoszą"
+    },
+    "cond": {
+      "1sg:m": "podnosiłbym",
+      "2sg:m": "podnosiłbyś",
+      "3sg:m": "podnosiłby",
+      "1pl:m-pers": "podnosilibyśmy",
+      "2pl:m-pers": "podnosilibyście",
+      "3pl:m-pers": "podnosiliby",
+      "1sg:f": "podnosiłabym",
+      "2sg:f": "podnosiłabyś",
+      "3sg:f": "podnosiłaby",
+      "1pl:other": "podnosiłybyśmy",
+      "2pl:other": "podnosiłybyście",
+      "3pl:other": "podnosiłyby",
+      "3sg:n": "podnosiłoby"
+    }
+  },
+  {
+    "lemma": "zamykać",
+    "translation": "закрывать",
+    "aspect": "impf",
+    "pair": "zamknąć",
+    "pres": {
+      "1sg": "zamykam",
+      "2sg": "zamykasz",
+      "3sg": "zamyka",
+      "1pl": "zamykamy",
+      "2pl": "zamykacie",
+      "3pl": "zamykają"
+    },
+    "past": {
+      "3sg:m": "zamykał",
+      "3pl:m-pers": "zamykali",
+      "3sg:f": "zamykała",
+      "3pl:other": "zamykały",
+      "3sg:n": "zamykało"
+    },
+    "imp": {
+      "2sg": "zamykaj",
+      "3sg": "niech zamyka",
+      "1pl": "zamykajmy",
+      "2pl": "zamykajcie",
+      "3pl": "niech zamykają"
+    },
+    "cond": {
+      "1sg:m": "zamykałbym",
+      "2sg:m": "zamykałbyś",
+      "3sg:m": "zamykałby",
+      "1pl:m-pers": "zamykalibyśmy",
+      "2pl:m-pers": "zamykalibyście",
+      "3pl:m-pers": "zamykaliby",
+      "1sg:f": "zamykałabym",
+      "2sg:f": "zamykałabyś",
+      "3sg:f": "zamykałaby",
+      "1pl:other": "zamykałybyśmy",
+      "2pl:other": "zamykałybyście",
+      "3pl:other": "zamykałyby",
+      "3sg:n": "zamykałoby"
+    }
+  },
+  {
+    "lemma": "dzwonić",
+    "translation": "звонить",
+    "aspect": "impf",
+    "pair": "zadzwonić",
+    "pres": {
+      "1sg": "dzwonię",
+      "2sg": "dzwonisz",
+      "3sg": "dzwoni",
+      "1pl": "dzwonimy",
+      "2pl": "dzwonicie",
+      "3pl": "dzwonią"
+    },
+    "past": {
+      "3sg:m": "dzwonił",
+      "3pl:m-pers": "dzwonili",
+      "3sg:f": "dzwoniła",
+      "3pl:other": "dzwoniły",
+      "3sg:n": "dzwoniło"
+    },
+    "imp": {
+      "2sg": "dzwoń",
+      "3sg": "niech dzwoni",
+      "1pl": "dzwońmy",
+      "2pl": "dzwońcie",
+      "3pl": "niech dzwonią"
+    },
+    "cond": {
+      "1sg:m": "dzwoniłbym",
+      "2sg:m": "dzwoniłbyś",
+      "3sg:m": "dzwoniłby",
+      "1pl:m-pers": "dzwonilibyśmy",
+      "2pl:m-pers": "dzwonilibyście",
+      "3pl:m-pers": "dzwoniliby",
+      "1sg:f": "dzwoniłabym",
+      "2sg:f": "dzwoniłabyś",
+      "3sg:f": "dzwoniłaby",
+      "1pl:other": "dzwoniłybyśmy",
+      "2pl:other": "dzwoniłybyście",
+      "3pl:other": "dzwoniłyby",
+      "3sg:n": "dzwoniłoby"
+    }
+  },
+  {
+    "lemma": "płacić",
+    "translation": "платить",
+    "aspect": "impf",
+    "pair": "zapłacić",
+    "pres": {
+      "1sg": "płacę",
+      "2sg": "płacisz",
+      "3sg": "płaci",
+      "1pl": "płacimy",
+      "2pl": "płacicie",
+      "3pl": "płacą"
+    },
+    "past": {
+      "3sg:m": "płacił",
+      "3pl:m-pers": "płacili",
+      "3sg:f": "płaciła",
+      "3pl:other": "płaciły",
+      "3sg:n": "płaciło"
+    },
+    "imp": {
+      "2sg": "płać",
+      "3sg": "niech płaci",
+      "1pl": "płaćmy",
+      "2pl": "płaćcie",
+      "3pl": "niech płacą"
+    },
+    "cond": {
+      "1sg:m": "płaciłbym",
+      "2sg:m": "płaciłbyś",
+      "3sg:m": "płaciłby",
+      "1pl:m-pers": "płacilibyśmy",
+      "2pl:m-pers": "płacilibyście",
+      "3pl:m-pers": "płaciliby",
+      "1sg:f": "płaciłabym",
+      "2sg:f": "płaciłabyś",
+      "3sg:f": "płaciłaby",
+      "1pl:other": "płaciłybyśmy",
+      "2pl:other": "płaciłybyście",
+      "3pl:other": "płaciłyby",
+      "3sg:n": "płaciłoby"
+    }
+  },
+  {
+    "lemma": "siadać",
+    "translation": "садиться",
+    "aspect": "impf",
+    "pres": {
+      "1sg": "siadam",
+      "2sg": "siadasz",
+      "3sg": "siada",
+      "1pl": "siadamy",
+      "2pl": "siadacie",
+      "3pl": "siadają"
+    },
+    "past": {
+      "3sg:m": "siadał",
+      "3pl:m-pers": "siadali",
+      "3sg:f": "siadała",
+      "3pl:other": "siadały",
+      "3sg:n": "siadało"
+    },
+    "imp": {
+      "2sg": "siadaj",
+      "3sg": "niech siada",
+      "1pl": "siadajmy",
+      "2pl": "siadajcie",
+      "3pl": "niech siadają"
+    },
+    "cond": {
+      "1sg:m": "siadałbym",
+      "2sg:m": "siadałbyś",
+      "3sg:m": "siadałby",
+      "1pl:m-pers": "siadalibyśmy",
+      "2pl:m-pers": "siadalibyście",
+      "3pl:m-pers": "siadaliby",
+      "1sg:f": "siadałabym",
+      "2sg:f": "siadałabyś",
+      "3sg:f": "siadałaby",
+      "1pl:other": "siadałybyśmy",
+      "2pl:other": "siadałybyście",
+      "3pl:other": "siadałyby",
+      "3sg:n": "siadałoby"
+    }
+  },
+  {
+    "lemma": "pomagać",
+    "translation": "помогать",
+    "aspect": "impf",
+    "pair": "pomóc",
+    "pres": {
+      "1sg": "pomagam",
+      "2sg": "pomagasz",
+      "3sg": "pomaga",
+      "1pl": "pomagamy",
+      "2pl": "pomagacie",
+      "3pl": "pomagają"
+    },
+    "past": {
+      "3sg:m": "pomagał",
+      "3pl:m-pers": "pomagali",
+      "3sg:f": "pomagała",
+      "3pl:other": "pomagały",
+      "3sg:n": "pomagało"
+    },
+    "imp": {
+      "2sg": "pomagaj",
+      "3sg": "niech pomaga",
+      "1pl": "pomagajmy",
+      "2pl": "pomagajcie",
+      "3pl": "niech pomagają"
+    },
+    "cond": {
+      "1sg:m": "pomagałbym",
+      "2sg:m": "pomagałbyś",
+      "3sg:m": "pomagałby",
+      "1pl:m-pers": "pomagalibyśmy",
+      "2pl:m-pers": "pomagalibyście",
+      "3pl:m-pers": "pomagaliby",
+      "1sg:f": "pomagałabym",
+      "2sg:f": "pomagałabyś",
+      "3sg:f": "pomagałaby",
+      "1pl:other": "pomagałybyśmy",
+      "2pl:other": "pomagałybyście",
+      "3pl:other": "pomagałyby",
+      "3sg:n": "pomagałoby"
+    }
+  },
+  {
+    "lemma": "przynosić",
+    "translation": "приносить",
+    "aspect": "impf",
+    "pair": "przynieść",
+    "pres": {
+      "1sg": "przynoszę",
+      "2sg": "przynosisz",
+      "3sg": "przynosi",
+      "1pl": "przynosimy",
+      "2pl": "przynosicie",
+      "3pl": "przynoszą"
+    },
+    "past": {
+      "3sg:m": "przynosił",
+      "3pl:m-pers": "przynosili",
+      "3sg:f": "przynosiła",
+      "3pl:other": "przynosiły",
+      "3sg:n": "przynosiło"
+    },
+    "imp": {
+      "2sg": "przynoś",
+      "3sg": "niech przynosi",
+      "1pl": "przynośmy",
+      "2pl": "przynoście",
+      "3pl": "niech przynoszą"
+    },
+    "cond": {
+      "1sg:m": "przynosiłbym",
+      "2sg:m": "przynosiłbyś",
+      "3sg:m": "przynosiłby",
+      "1pl:m-pers": "przynosilibyśmy",
+      "2pl:m-pers": "przynosilibyście",
+      "3pl:m-pers": "przynosiliby",
+      "1sg:f": "przynosiłabym",
+      "2sg:f": "przynosiłabyś",
+      "3sg:f": "przynosiłaby",
+      "1pl:other": "przynosiłybyśmy",
+      "2pl:other": "przynosiłybyście",
+      "3pl:other": "przynosiłyby",
+      "3sg:n": "przynosiłoby"
+    }
+  },
+  {
+    "lemma": "pić",
+    "translation": "пить",
+    "aspect": "impf",
+    "pres": {
+      "1sg": "piję",
+      "2sg": "pijesz",
+      "3sg": "pije",
+      "1pl": "pijemy",
+      "2pl": "pijecie",
+      "3pl": "piją"
+    },
+    "past": {
+      "3sg:m": "pił",
+      "3pl:m-pers": "pili",
+      "3sg:f": "piła",
+      "3pl:other": "piły",
+      "3sg:n": "piło"
+    },
+    "imp": {
+      "2sg": "pij",
+      "3sg": "niech pije",
+      "1pl": "pijmy",
+      "2pl": "pijcie",
+      "3pl": "niech piją"
+    },
+    "cond": {
+      "1sg:m": "piłbym",
+      "2sg:m": "piłbyś",
+      "3sg:m": "piłby",
+      "1pl:m-pers": "pilibyśmy",
+      "2pl:m-pers": "pilibyście",
+      "3pl:m-pers": "piliby",
+      "1sg:f": "piłabym",
+      "2sg:f": "piłabyś",
+      "3sg:f": "piłaby",
+      "1pl:other": "piłybyśmy",
+      "2pl:other": "piłybyście",
+      "3pl:other": "piłyby",
+      "3sg:n": "piłoby"
+    }
+  },
+  {
+    "lemma": "wysyłać",
+    "translation": "посылать",
+    "aspect": "impf",
+    "pres": {
+      "1sg": "wysyłam",
+      "2sg": "wysyłasz",
+      "3sg": "wysyła",
+      "1pl": "wysyłamy",
+      "2pl": "wysyłacie",
+      "3pl": "wysyłają"
+    },
+    "past": {
+      "3sg:m": "wysyłał",
+      "3pl:m-pers": "wysyłali",
+      "3sg:f": "wysyłała",
+      "3pl:other": "wysyłały",
+      "3sg:n": "wysyłało"
+    },
+    "imp": {
+      "2sg": "wysyłaj",
+      "3sg": "niech wysyła",
+      "1pl": "wysyłajmy",
+      "2pl": "wysyłajcie",
+      "3pl": "niech wysyłają"
+    },
+    "cond": {
+      "1sg:m": "wysyłałbym",
+      "2sg:m": "wysyłałbyś",
+      "3sg:m": "wysyłałby",
+      "1pl:m-pers": "wysyłalibyśmy",
+      "2pl:m-pers": "wysyłalibyście",
+      "3pl:m-pers": "wysyłaliby",
+      "1sg:f": "wysyłałabym",
+      "2sg:f": "wysyłałabyś",
+      "3sg:f": "wysyłałaby",
+      "1pl:other": "wysyłałybyśmy",
+      "2pl:other": "wysyłałybyście",
+      "3pl:other": "wysyłałyby",
+      "3sg:n": "wysyłałoby"
+    }
+  },
+  {
+    "lemma": "włączać",
+    "translation": "включать",
+    "aspect": "impf",
+    "pair": "włączyć",
+    "pres": {
+      "1sg": "włączam",
+      "2sg": "włączasz",
+      "3sg": "włącza",
+      "1pl": "włączamy",
+      "2pl": "włączacie",
+      "3pl": "włączają"
+    },
+    "past": {
+      "3sg:m": "włączał",
+      "3pl:m-pers": "włączali",
+      "3sg:f": "włączała",
+      "3pl:other": "włączały",
+      "3sg:n": "włączało"
+    },
+    "imp": {
+      "2sg": "włączaj",
+      "3sg": "niech włącza",
+      "1pl": "włączajmy",
+      "2pl": "włączajcie",
+      "3pl": "niech włączają"
+    },
+    "cond": {
+      "1sg:m": "włączałbym",
+      "2sg:m": "włączałbyś",
+      "3sg:m": "włączałby",
+      "1pl:m-pers": "włączalibyśmy",
+      "2pl:m-pers": "włączalibyście",
+      "3pl:m-pers": "włączaliby",
+      "1sg:f": "włączałabym",
+      "2sg:f": "włączałabyś",
+      "3sg:f": "włączałaby",
+      "1pl:other": "włączałybyśmy",
+      "2pl:other": "włączałybyście",
+      "3pl:other": "włączałyby",
+      "3sg:n": "włączałoby"
+    }
+  },
+  {
+    "lemma": "wyłączać",
+    "translation": "выключать",
+    "aspect": "impf",
+    "pair": "wyłączyć",
+    "pres": {
+      "1sg": "wyłączam",
+      "2sg": "wyłączasz",
+      "3sg": "wyłącza",
+      "1pl": "wyłączamy",
+      "2pl": "wyłączacie",
+      "3pl": "wyłączają"
+    },
+    "past": {
+      "3sg:m": "wyłączał",
+      "3pl:m-pers": "wyłączali",
+      "3sg:f": "wyłączała",
+      "3pl:other": "wyłączały",
+      "3sg:n": "wyłączało"
+    },
+    "imp": {
+      "2sg": "wyłączaj",
+      "3sg": "niech wyłącza",
+      "1pl": "wyłączajmy",
+      "2pl": "wyłączajcie",
+      "3pl": "niech wyłączają"
+    },
+    "cond": {
+      "1sg:m": "wyłączałbym",
+      "2sg:m": "wyłączałbyś",
+      "3sg:m": "wyłączałby",
+      "1pl:m-pers": "wyłączalibyśmy",
+      "2pl:m-pers": "wyłączalibyście",
+      "3pl:m-pers": "wyłączaliby",
+      "1sg:f": "wyłączałabym",
+      "2sg:f": "wyłączałabyś",
+      "3sg:f": "wyłączałaby",
+      "1pl:other": "wyłączałybyśmy",
+      "2pl:other": "wyłączałybyście",
+      "3pl:other": "wyłączałyby",
+      "3sg:n": "wyłączałoby"
+    }
+  }
+]

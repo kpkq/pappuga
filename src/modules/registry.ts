@@ -1,7 +1,7 @@
 // Реестр учебных модулей. Ядро про него не знает — это слой приложения (страницы, навигация).
 import { t } from '../core/i18n';
 
-export type ModuleId = 'cases' | 'chunks' | 'dialogs';
+export type ModuleId = 'cases' | 'chunks' | 'dialogs' | 'verbs';
 
 export interface ModuleInfo {
   id: ModuleId;
@@ -37,6 +37,20 @@ export const MODULES: ModuleInfo[] = [
       return t({
         ru: 'Готовые фразы по темам: работа, магазин, кафе — учишь, как говорят на самом деле',
         pl: 'Gotowe zwroty według tematów: praca, sklep, kawiarnia — uczysz się, jak naprawdę się mówi',
+      });
+    },
+    ready: true,
+  },
+  {
+    id: 'verbs',
+    get title() {
+      return t({ ru: 'Глаголы', pl: 'Czasowniki' });
+    },
+    emoji: '🔁',
+    get hint() {
+      return t({
+        ru: 'Повелительное и условное наклонение: zrób, zróbcie, zrobiłabym — формы из таблиц Викисловаря',
+        pl: 'Tryb rozkazujący i przypuszczający: zrób, zróbcie, zrobiłabym — formy z tabel Wikisłownika',
       });
     },
     ready: true,
