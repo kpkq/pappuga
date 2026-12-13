@@ -6,6 +6,8 @@ import type { Attempt } from '../../../core/types';
 import { activityByDay } from '../../../core/stats/activity';
 import { levelThresholds } from '../../../core/stats/levels';
 import { ActivityCard } from '../../../ui/ActivityCard';
+import { HardWordsCard } from '../../../ui/HardWordsCard';
+import { chunkWords } from '../hardWords';
 import { LevelsToolbar, MemoryHistoryCard, MemoryLevelsCard } from '../../../ui/MemoryLevels';
 import { AccuracyBars, Card, pct, StatTile } from '../../../ui/stats';
 import { rulesById } from '../../cases/data';
@@ -123,6 +125,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
       all: overall(attempts),
       streak: streak(attempts),
       manual: selfAcceptedShare(attempts),
+      words: chunkWords(attempts),
       activity: activityByDay(attempts),
       problems: problemChunks(attempts, { known }),
       kinds: errorKindCounts(attempts),
@@ -245,6 +248,23 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
         }}
       />
       <MemoryHistoryCard history={mem.history} th={mem.th} knownMarks />
+
+      <HardWordsCard
+        // отмеченные «Уже знаю» в подход не попадают — и здесь не показываем
+        progress={{ ...s.words, hard: s.words.hard.filter((w) => !known.has(w.key)) }}
+        title={t({ ru: 'Трудные фразы', pl: 'Trudne zwroty' })}
+        noun={{ ru: 'фраз', pl: 'zwrotów' }}
+        label={(id) => {
+          const c = chunksById.get(id);
+          return (
+            <>
+              <b lang="pl">{c?.pl ?? id}</b>
+              {c && <span className="text-slate-500"> — {c.ru}</span>}
+            </>
+          );
+        }}
+        onTrain={() => train({ preset: { pool: 'hard', topics: [], types: [], levels: [] } })}
+      />
 
       <Card
         title={t({ ru: 'Проблемные фразы', pl: 'Problematyczne zwroty' })}

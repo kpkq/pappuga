@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import type { Attempt } from '../../../core/types';
 import { verbSession } from '../activeSession';
 import { verbs, verbsByLemma } from '../data';
@@ -22,11 +23,13 @@ type Phase =
 
 /** /train/verbs — модуль «Глаголы» (SPEC §16). */
 export default function VerbsTrain() {
-  const [settings, setSettings] = useState<VerbSettings>(loadVerbSettings);
+  // переход из статистики («Тренировать трудные слова») — с готовыми настройками
+  const preset = (useLocation().state as { preset?: Partial<VerbSettings> } | null)?.preset;
+  const [settings, setSettings] = useState<VerbSettings>(() => ({ ...loadVerbSettings(), ...preset }));
   // незаконченный подход продолжается сразу («Завершить» в подходе — сбросить)
   const [phase, setPhase] = useState<Phase>(() => {
     const saved = verbSession.load();
-    return saved
+    return saved && !preset
       ? {
           name: 'session',
           exercises: saved.exercises,
@@ -36,7 +39,7 @@ export default function VerbsTrain() {
         }
       : { name: 'setup' };
   });
-  const { states, reload } = useVerbProgress();
+  const { states, dayStart, words, reload } = useVerbProgress();
 
   const startWith = useCallback((exercises: VerbExercise[]) => {
     const startedAt = Date.now();
@@ -52,9 +55,9 @@ export default function VerbsTrain() {
 
   const start = useCallback(() => {
     saveVerbSettings(settings);
-    const exs = buildVerbExercises(verbs, settings, Math.random, states);
+    const exs = buildVerbExercises(verbs, settings, Math.random, states, { words });
     if (exs.length) startWith(exs);
-  }, [settings, states, startWith]);
+  }, [settings, states, words, startWith]);
 
   const finish = useCallback(
     (attempts: Attempt[]) => {
@@ -94,5 +97,5 @@ export default function VerbsTrain() {
       />
     );
 
-  return <VerbSetupForm settings={settings} states={states} onChange={setSettings} onStart={start} />;
+  return <VerbSetupForm settings={settings} states={states} dayStart={dayStart} words={words} onChange={setSettings} onStart={start} />;
 }

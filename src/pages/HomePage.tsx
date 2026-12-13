@@ -4,6 +4,7 @@ import { attemptStore } from '../core/attempts/store';
 import { bank, lexemes, rules, sentences } from '../modules/cases/data';
 import { CASES_MODES, DEFAULT_SETTINGS, poolCounts } from '../modules/cases/exercises';
 import { ProgressBar } from '../ui/ProgressBar';
+import { startOfDay } from '../core/srs';
 import { useProgress } from '../modules/cases/useProgress';
 import { loadActiveSession } from '../modules/cases/activeSession';
 import { MODULES, trainPath } from '../modules/registry';
@@ -36,14 +37,22 @@ export default function HomePage() {
   }, []);
 
   const exceptions = sentences.filter((s) => s.slots.some((sl) => sl.exception)).length;
-  const { states } = useProgress();
+  const { states, dayStart } = useProgress();
   const recognition = useMemo(() => poolCounts(bank, DEFAULT_SETTINGS, states), [states]);
   const production = useMemo(() => poolCounts(bank, { ...DEFAULT_SETTINGS, modes: ['type-form'] }, states), [states]);
+  // на начало сегодня — для «+N за сегодня»
+  const before = useMemo(() => {
+    const today = startOfDay(Date.now());
+    return {
+      recognition: poolCounts(bank, DEFAULT_SETTINGS, dayStart, today),
+      production: poolCounts(bank, { ...DEFAULT_SETTINGS, modes: ['type-form'] }, dayStart, today),
+    };
+  }, [dayStart]);
   const dueTotal = recognition.errors + recognition.due + production.errors + production.due;
   const [active] = useState(() => loadActiveSession());
   const [activeChunks] = useState(() => chunkSession.load());
   const [activeVerbs] = useState(() => verbSession.load());
-  const { states: chunkStates } = useChunkProgress();
+  const { states: chunkStates, dayStart: chunkDayStart } = useChunkProgress();
   const { known: knownChunks } = useKnownMarks();
   const navigate = useNavigate();
 
@@ -171,13 +180,13 @@ export default function HomePage() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <div className="text-sm font-medium">{t({ ru: 'Выбор из вариантов', pl: 'Wybór z odpowiedzi' })}</div>
-            <ProgressBar counts={recognition} />
+            <ProgressBar counts={recognition} before={before.recognition} />
           </div>
           <div className="space-y-1.5">
             <div className="text-sm font-medium">
               {t({ ru: 'Ввод с клавиатуры (предложения)', pl: 'Wpisywanie z klawiatury (zdania)' })}
             </div>
-            <ProgressBar counts={production} />
+            <ProgressBar counts={production} before={before.production} />
           </div>
         </div>
       </section>
@@ -220,6 +229,7 @@ export default function HomePage() {
         </div>
         <TopicGrid
           states={chunkStates}
+          dayStart={chunkDayStart}
           known={knownChunks}
           onTrain={(ids) =>
             navigate('/train/chunks', { state: { preset: { topics: ids }, start: true } satisfies ChunkPreset })

@@ -105,7 +105,7 @@ export default function CasesTrain() {
   const [phase, setPhase] = useState<Phase>(() =>
     saved && !preset ? resumePhase(saved) : { name: 'setup' },
   );
-  const { states, hard, reload } = useProgress();
+  const { states, dayStart, words, reload } = useProgress();
 
   const startWith = useCallback((exercises: CasesExercise[], phaseSize?: number) => {
     const startedAt = Date.now();
@@ -117,9 +117,9 @@ export default function CasesTrain() {
   const start = () => {
     saveSettings(settings);
     if (settings.twoPhase) {
-      const { exercises, phaseSize } = buildTwoPhase(bank, settings, Math.random, states, casesSmart(states), hard);
+      const { exercises, phaseSize } = buildTwoPhase(bank, settings, Math.random, states, casesSmart(states), words);
       startWith(exercises, phaseSize);
-    } else startWith(buildExercises(bank, settings, Math.random, states, casesSmart(states), hard));
+    } else startWith(buildExercises(bank, settings, Math.random, states, casesSmart(states), words));
   };
 
   const progress = useCallback(
@@ -209,7 +209,7 @@ export default function CasesTrain() {
           </span>
         </div>
       )}
-      <SetupForm settings={settings} states={states} hard={hard} onChange={setSettings} onStart={start} />
+      <SetupForm settings={settings} states={states} dayStart={dayStart} words={words} onChange={setSettings} onStart={start} />
     </div>
   );
 }

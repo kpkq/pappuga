@@ -124,7 +124,7 @@ export const MODE_INFO: Record<VerbMode, { title: string; hint: string }> = {
   }),
 };
 
-export const POOL_INFO: Record<'smart' | 'new' | 'errors' | 'due' | 'all', { title: string; hint: string }> = {
+export const POOL_INFO: Record<'smart' | 'new' | 'errors' | 'due' | 'hard' | 'all', { title: string; hint: string }> = {
   smart: localized({
     title: { ru: 'Умная', pl: 'Inteligentna' },
     hint: {
@@ -142,6 +142,13 @@ export const POOL_INFO: Record<'smart' | 'new' | 'errors' | 'due' | 'all', { tit
   errors: localized({
     title: { ru: 'Ошибки', pl: 'Błędy' },
     hint: { ru: 'Ошибался сегодня (даже если исправил) и неисправленные с прошлых дней', pl: 'Błąd dzisiaj (nawet poprawiony) i niepoprawione z wcześniejszych dni' },
+  }),
+  hard: localized({
+    title: { ru: 'Трудные слова', pl: 'Trudne słowa' },
+    hint: {
+      ru: 'Глаголы, где ты ошибался, пока не ответишь на них верно в 3 разных дня: сначала где ошибок больше; засчитанные сегодня — в конце',
+      pl: 'Czasowniki z błędem, dopóki nie odpowiesz poprawnie w 3 różne dni: najpierw te z większą liczbą błędów; zaliczone dziś — na końcu',
+    },
   }),
   due: localized({
     title: { ru: 'Повторение', pl: 'Powtórka' },

@@ -1,3 +1,5 @@
+import type { WordSets } from '../../../core/hardWords';
+import { startOfDay } from '../../../core/srs';
 import { useMemo } from 'react';
 import { t } from '../../../core/i18n';
 import { ProgressBar } from '../../../ui/ProgressBar';
@@ -24,7 +26,7 @@ const chip = (active: boolean) =>
 const card = (active: boolean) =>
   `rounded-lg border-2 p-3 text-left transition ${active ? 'border-brand-600 bg-brand-50' : 'border-slate-200 bg-white hover:border-slate-400'}`;
 
-const POOLS: VerbPool[] = ['smart', 'new', 'errors', 'due', 'all'];
+const POOLS: VerbPool[] = ['smart', 'new', 'errors', 'due', 'hard', 'all'];
 
 /** Виды форм — вперемешку внутри режима (SPEC §16.2). */
 const mix = (): [string, string][] => [
@@ -38,21 +40,27 @@ const mix = (): [string, string][] => [
 export function VerbSetupForm({
   settings,
   states,
+  dayStart,
+  words,
   onChange,
   onStart,
 }: {
   settings: VerbSettings;
   states: StateMap;
+  /** Статусы на начало сегодня — для «+N за сегодня» */
+  dayStart: StateMap;
+  words: WordSets;
   onChange: (s: VerbSettings) => void;
   onStart: () => void;
 }) {
   const set = (patch: Partial<VerbSettings>) => onChange({ ...settings, ...patch });
   const counts = progressCounts(verbs, settings, states);
+  const before = progressCounts(verbs, settings, dayStart, startOfDay(Date.now()));
   const poolCount = useMemo(() => {
     const out = {} as Record<VerbPool, number>;
-    for (const p of POOLS) out[p] = pickCandidates(verbs, { ...settings, pool: p }, Math.random, states).length;
+    for (const p of POOLS) out[p] = pickCandidates(verbs, { ...settings, pool: p }, Math.random, states, { words }).length;
     return out;
-  }, [settings, states]);
+  }, [settings, states, words]);
   const available = poolCount[settings.pool];
   const inScope = filteredVerbs(verbs, settings).length;
   const allModes = MODE_ORDER.every((m) => settings.modes.includes(m));
@@ -124,7 +132,7 @@ export function VerbSetupForm({
               checked={settings.hard}
               onChange={(e) => set({ hard: e.target.checked })}
             />
-            {t({ ru: 'Только трудные формы', pl: 'Tylko trudne formy' })}
+            {t({ ru: 'Только неправильные формы', pl: 'Tylko nieregularne formy' })}
           </label>
         </div>
         <div className="space-y-2">
@@ -149,7 +157,7 @@ export function VerbSetupForm({
           ))}
         </div>
         <p className="text-xs text-slate-500">{POOL_INFO[settings.pool].hint}</p>
-        <ProgressBar counts={counts} />
+        <ProgressBar counts={counts} before={before} />
         <p className="text-xs text-slate-400">
           {t({
             ru: `Глаголов в выборке: ${inScope}. Формы — из таблиц Викисловаря.`,
@@ -167,7 +175,12 @@ export function VerbSetupForm({
           {t({ ru: 'Начать', pl: 'Zacznij' })}
         </button>
         <span className="text-sm text-slate-500">
-          {available === 0
+          {available === 0 && settings.pool === 'hard'
+            ? t({
+                ru: 'Трудных глаголов нет: все глаголы с ошибками уже отвечены верно в 3 разных дня (или они не под эти фильтры)',
+                pl: 'Brak trudnych czasowników: wszystkie z błędami już poprawnie w 3 różne dni (albo nie pasują do filtrów)',
+              })
+            : available === 0
             ? t({
                 ru: 'Нет форм под эти фильтры',
                 pl: 'Brak form dla tych filtrów',

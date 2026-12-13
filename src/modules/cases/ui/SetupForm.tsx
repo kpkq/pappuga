@@ -17,11 +17,12 @@ import {
   type SessionSettings,
   type StateMap,
 } from '../exercises';
-import type { HardMap } from '../hardWords';
+import type { WordSets } from '../../../core/hardWords';
 import { CASE_LABELS, caseHint } from '../labels';
 import { SKILL_LABELS, skillOfMode } from '../progress';
 import { CASES, type Case } from '../types';
 import { ProgressBar } from '../../../ui/ProgressBar';
+import { startOfDay } from '../../../core/srs';
 import { casesPrefs, casesSmart } from '../prefs';
 import { t } from '../../../core/i18n';
 
@@ -39,14 +40,17 @@ function toggle<T>(list: T[], v: T): T[] {
 export function SetupForm({
   settings,
   states,
-  hard,
+  dayStart,
+  words,
   onChange,
   onStart,
 }: {
   settings: SessionSettings;
   states: StateMap;
-  /** Трудные слова (лемма → ошибок в последних ответах) — для группы «Трудные слова» */
-  hard: HardMap;
+  /** Статусы на начало сегодня — для «+N за сегодня» */
+  dayStart: StateMap;
+  /** Трудные и недавно трудные слова — для группы «Трудные слова» */
+  words: WordSets;
   onChange: (s: SessionSettings) => void;
   onStart: () => void;
 }) {
@@ -54,9 +58,10 @@ export function SetupForm({
   const visible = useMemo(() => ALL_MODES.filter((m) => prefs.visibleModes.includes(m)), [prefs]);
   // в «Двух фазах» выбор режимов не участвует — считаем по «Впиши форму»
   const eff = useMemo(() => effectiveSettings(settings), [settings]);
-  const available = useMemo(() => countAvailable(bank, eff, states, hard), [eff, states, hard]);
+  const available = useMemo(() => countAvailable(bank, eff, states, words), [eff, states, words]);
   const counts = useMemo(() => poolCounts(bank, eff, states), [eff, states]);
-  const poolCount = (p: PoolChoice) => countAvailable(bank, { ...eff, pool: p }, states, hard);
+  const before = useMemo(() => poolCounts(bank, eff, dayStart, startOfDay(Date.now())), [eff, dayStart]);
+  const poolCount = (p: PoolChoice) => countAvailable(bank, { ...eff, pool: p }, states, words);
   const sentenceMode = eff.modes.some(isSentenceMode);
   const skills = [...new Set(eff.modes.map(skillOfMode))];
   const allSelected = !settings.twoPhase && visible.every((m) => settings.modes.includes(m));
@@ -188,7 +193,7 @@ export function SetupForm({
         </div>
         <p className="text-xs text-slate-500">{POOL_CHOICES.find((p) => p.id === settings.pool)?.hint}</p>
         {settings.pool === 'smart' && <NewLimitNote left={casesSmart(states).newLeft} />}
-        <ProgressBar counts={counts} />
+        <ProgressBar counts={counts} before={before} />
       </section>
 
       <section className="space-y-2">
@@ -364,8 +369,8 @@ export function SetupForm({
         <span className="text-sm text-slate-500">
           {available === 0 && settings.pool === 'hard'
             ? t({
-                ru: 'Трудных слов нет: ни в одном слове нет ошибок в последних 5 ответах (или они не под эти фильтры)',
-                pl: 'Brak trudnych słów: żadne słowo nie ma błędu w ostatnich 5 odpowiedziach (albo nie pasuje do filtrów)',
+                ru: 'Трудных слов нет: все слова с ошибками уже отвечены верно в 3 разных дня (или они не под эти фильтры)',
+                pl: 'Brak trudnych słów: wszystkie słowa z błędami już poprawnie w 3 różne dni (albo nie pasują do filtrów)',
               })
             : available === 0
             ? t({ ru: 'Нет заданий под эти фильтры', pl: 'Brak zadań dla tych filtrów' })

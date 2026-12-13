@@ -1,6 +1,7 @@
 import { pickOne, shuffle, type Rng } from '../../core/random';
 import type { AttemptDraft } from '../../core/session/useSession';
 import { DEFAULT_SMART, hadRecentError, smartNewQuota, type SmartOptions } from '../../core/srs';
+import { hardOrder, NO_WORDS, recoveredPicks, type WordSets } from '../../core/hardWords';
 import type { Attempt } from '../../core/types';
 import { checkTyped } from './check';
 import { chunkState, itemKey, LADDER, nextStage, variantChoices, type StateMap, type VariantResults } from './progress';
@@ -21,12 +22,13 @@ export const MODE_INFO: Record<ChunkMode, { title: string; hint: string }> = {
 
 const NO_MARKS: ReadonlySet<string> = new Set();
 
-export type PoolChoice = 'smart' | 'new' | 'errors' | 'due' | 'all';
+export type PoolChoice = 'smart' | 'new' | 'errors' | 'due' | 'hard' | 'all';
 export const POOL_CHOICES: { id: PoolChoice; title: string; hint: string }[] = [
   { id: 'smart', get title() { return t({ ru: 'Умная', pl: 'Inteligentna' }); }, get hint() { return t({ ru: 'Ошибки и повторения, но часть мест — новым (сколько — в настройках)', pl: 'Błędy i powtórki, ale część miejsc dla nowych (ile — w ustawieniach)' }); } },
   { id: 'new', get title() { return t({ ru: 'Новые', pl: 'Nowe' }); }, get hint() { return t({ ru: 'Только фразы, которых ещё не было', pl: 'Tylko zwroty, których jeszcze nie było' }); } },
   { id: 'errors', get title() { return t({ ru: 'Ошибки', pl: 'Błędy' }); }, get hint() { return t({ ru: 'Где ошибался сегодня — даже если потом исправил, и неисправленные с прошлых дней (они первыми)', pl: 'Gdzie był błąd dzisiaj — nawet jeśli potem poprawiony — i niepoprawione z wcześniejszych dni (one najpierw)' }); } },
   { id: 'due', get title() { return t({ ru: 'Повторение', pl: 'Powtórka' }); }, get hint() { return t({ ru: 'Всё, что уже отвечал верно (сначала с подошедшим сроком)', pl: 'Wszystko, na co już odpowiedziałeś poprawnie (najpierw to, na co przyszła pora)' }); } },
+  { id: 'hard', get title() { return t({ ru: 'Трудные фразы', pl: 'Trudne zwroty' }); }, get hint() { return t({ ru: 'Фразы, где ты ошибался, пока не ответишь на них верно в 3 разных дня: сначала где ошибок больше; засчитанные сегодня — в конце', pl: 'Zwroty z błędem, dopóki nie odpowiesz poprawnie w 3 różne dni: najpierw te z większą liczbą błędów; zaliczone dziś — na końcu' }); } },
   { id: 'all', get title() { return t({ ru: 'Все', pl: 'Wszystkie' }); }, get hint() { return t({ ru: 'Случайно, без учёта прогресса', pl: 'Losowo, bez względu na postępy' }); } },
 ];
 
@@ -127,9 +129,14 @@ export function countAvailable(
   states: StateMap,
   known: ReadonlySet<string> = NO_MARKS,
   now: number = Date.now(),
+  words: WordSets = NO_WORDS,
 ): number {
   return candidates(chunks, s, known).filter((c) =>
-    s.pool === 'errors' ? recentError(c, states, now) : inPool(s.pool, groupOf(c, states)),
+    s.pool === 'hard'
+      ? words.hard.has(c.id)
+      : s.pool === 'errors'
+        ? recentError(c, states, now)
+        : inPool(s.pool, groupOf(c, states)),
   ).length;
 }
 
@@ -144,6 +151,8 @@ export interface BuildOptions {
   variants?: VariantResults;
   /** Текущее время — для группы «Ошибки» (недавние ошибки) */
   now?: number;
+  /** Трудные и недавно трудные фразы (SPEC §8) */
+  words?: WordSets;
 }
 
 /** «Авто»: каждая фраза на своей ступени (и пустой выбор ступеней считается авто). */
@@ -171,7 +180,11 @@ export function buildChunkExercises(
   const smart = opts.smart ?? DEFAULT_SMART;
   const cands = candidates(chunks, s, known);
   let picked: Chunk[];
+  const words = opts.words ?? NO_WORDS;
+  const ids = (c: Chunk) => [c.id];
   if (s.pool === 'all') picked = shuffle(cands, rng);
+  // «Трудные фразы»: от самых трудных, засчитанные сегодня — в конце (SPEC §8)
+  else if (s.pool === 'hard') picked = hardOrder(cands, ids, words.hard, rng);
   else {
     const g: Record<Group, Chunk[]> = { errors: [], due: [], new: [], rest: [] };
     for (const c of cands) g[groupOf(c, states)].push(c);
@@ -181,7 +194,12 @@ export function buildChunkExercises(
       const fresh = shuffle(g.new, rng).slice(0, smart.newLeft);
       const reserved = fresh.slice(0, smartNewQuota(s.count, smart.newQuota));
       const extra = fresh.slice(reserved.length);
-      picked = [...reserved, ...shuffle(g.errors, rng), ...shuffle(g.due, rng), ...extra, ...rest];
+      const due = shuffle(g.due, rng);
+      // недавно вышедшие из трудных фразы — до RECOVERED_SLOTS мест сразу после ошибок
+      const boost = recoveredPicks([...due, ...rest], ids, words.recovered);
+      const boosted = new Set(boost);
+      const without = (list: Chunk[]) => list.filter((c) => !boosted.has(c));
+      picked = [...reserved, ...shuffle(g.errors, rng), ...boost, ...without(due), ...extra, ...without(rest)];
     }
     else if (s.pool === 'due') picked = [...shuffle(g.due, rng), ...rest];
     // «Ошибки»: сначала неисправленные, потом исправленные за последние дни

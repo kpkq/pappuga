@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ProgressBar } from '../../../ui/ProgressBar';
+import type { WordSets } from '../../../core/hardWords';
+import { startOfDay } from '../../../core/srs';
 import { chunks, topicsById } from '../data';
 import {
   candidates,
@@ -28,6 +30,8 @@ const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x
 export function ChunkSetupForm({
   settings,
   states,
+  dayStart,
+  words,
   known,
   onUnmarkKnown,
   onUnmarkAllKnown,
@@ -37,6 +41,10 @@ export function ChunkSetupForm({
 }: {
   settings: ChunkSettings;
   states: StateMap;
+  /** Статусы на начало сегодня — для «+N за сегодня» */
+  dayStart: StateMap;
+  /** Трудные фразы — для группы «Трудные фразы» */
+  words: WordSets;
   known: ReadonlySet<string>;
   onUnmarkKnown: (chunkId: string) => void;
   onUnmarkAllKnown: () => void;
@@ -55,7 +63,13 @@ export function ChunkSetupForm({
     states,
     known,
   );
-  const poolCount = (p: PoolChoice) => countAvailable(chunks, { ...settings, pool: p }, states, known);
+  const before = progressCounts(
+    scope.map((c) => c.id),
+    dayStart,
+    known,
+    startOfDay(Date.now()),
+  );
+  const poolCount = (p: PoolChoice) => countAvailable(chunks, { ...settings, pool: p }, states, known, Date.now(), words);
   const hidden = chunks.filter((c) => known.has(c.id));
   const available = poolCount(settings.pool);
 
@@ -90,6 +104,7 @@ export function ChunkSetupForm({
         </div>
         <TopicGrid
           states={states}
+          dayStart={dayStart}
           known={known}
           selected={settings.topics}
           onChange={(topics) => set({ topics })}
@@ -165,7 +180,7 @@ export function ChunkSetupForm({
         </div>
         <p className="text-xs text-slate-500">{POOL_CHOICES.find((p) => p.id === settings.pool)?.hint}</p>
         {settings.pool === 'smart' && <NewLimitNote left={chunkSmart(states).newLeft} />}
-        <ProgressBar counts={counts} />
+        <ProgressBar counts={counts} before={before} />
       </section>
 
       <section className="flex flex-wrap gap-x-8 gap-y-4">
@@ -202,7 +217,12 @@ export function ChunkSetupForm({
           {t({ ru: 'Начать', pl: 'Zacznij' })}
         </button>
         <span className="text-sm text-slate-500">
-          {available === 0
+          {available === 0 && settings.pool === 'hard'
+            ? t({
+                ru: 'Трудных фраз нет: все фразы с ошибками уже отвечены верно в 3 разных дня (или они не под эти фильтры)',
+                pl: 'Brak trudnych zwrotów: wszystkie z błędami już poprawnie w 3 różne dni (albo nie pasują do filtrów)',
+              })
+            : available === 0
             ? t({ ru: 'Нет фраз под эти фильтры', pl: 'Brak zwrotów dla tych filtrów' })
             : t({
                 ru: `Доступно фраз: ${available}${available < settings.count ? ` — подход будет из ${available}` : ''}`,

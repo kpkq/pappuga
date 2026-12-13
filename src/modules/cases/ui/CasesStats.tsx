@@ -17,7 +17,8 @@ import { ActivityCard } from '../../../ui/ActivityCard';
 import { LevelsToolbar, MemoryHistoryCard, MemoryLevelsCard } from '../../../ui/MemoryLevels';
 import { bank, rules } from '../data';
 import { TASK_SET_MODES, tasksOf, type CasesMode, type TaskSet } from '../exercises';
-import { HARD_WINDOW, hardWords } from '../hardWords';
+import { caseWords } from '../hardWords';
+import { HardWordsCard } from '../../../ui/HardWordsCard';
 import { startOfDay } from '../../../core/srs';
 import { taskHistory, taskLevels } from '../levels';
 import { casesPrefs, caseStates } from '../prefs';
@@ -86,7 +87,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
         minAttempts: 5,
       }),
       activity: activityByDay(attempts),
-      hard: hardWords(attempts),
+      hard: caseWords(attempts),
     };
   }, [attempts]);
 
@@ -230,53 +231,13 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
       />
       <MemoryHistoryCard history={mem.history} th={mem.th} />
 
-      <Card
+      <HardWordsCard
+        progress={s.hard}
         title={t({ ru: 'Трудные слова', pl: 'Trudne słowa' })}
-        hint={t({
-          ru: `Слова, где есть ошибки в последних ${HARD_WINDOW} ответах (все режимы). Старые ошибки не считаются — выученное слово отсюда уходит само.`,
-          pl: `Słowa z błędami w ostatnich ${HARD_WINDOW} odpowiedziach (wszystkie tryby). Stare błędy się nie liczą — opanowane słowo samo stąd znika.`,
-        })}
-      >
-        {s.hard.length === 0 ? (
-          <p className="text-sm text-slate-500">
-            {t({
-              ru: 'Сейчас трудных слов нет — в последних ответах на каждое слово ошибок нет.',
-              pl: 'Teraz nie ma trudnych słów — w ostatnich odpowiedziach na każde słowo nie ma błędów.',
-            })}
-          </p>
-        ) : (
-          <>
-            <ul className="divide-y divide-slate-100">
-              {s.hard.slice(0, 10).map((w) => (
-                <li key={w.lemma} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2 text-sm">
-                  <b lang="pl">{w.lemma}</b>
-                  <span className="tabular-nums text-slate-600">
-                    {t({
-                      ru: `${w.errors} из последних ${w.recent} неверно`,
-                      pl: `${w.errors} z ostatnich ${w.recent} błędnie`,
-                    })}
-                    <span className="text-slate-400">
-                      {' '}
-                      · {t({ ru: 'всего', pl: 'łącznie' })} {w.totalErrors}/{w.total}
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            {s.hard.length > 10 && (
-              <p className="text-xs text-slate-500">
-                {t({ ru: 'и ещё', pl: 'i jeszcze' })} {s.hard.length - 10}
-              </p>
-            )}
-            <button
-              onClick={() => navigate('/train/cases', { state: { preset: { pool: 'hard' } } })}
-              className="rounded-lg bg-brand-600 px-4 py-2 font-medium text-white hover:bg-brand-700"
-            >
-              {t({ ru: 'Тренировать трудные слова', pl: 'Ćwicz trudne słowa' })} ({s.hard.length})
-            </button>
-          </>
-        )}
-      </Card>
+        noun={{ ru: 'слов', pl: 'słów' }}
+        label={(lemma) => <b lang="pl">{lemma}</b>}
+        onTrain={() => navigate('/train/cases', { state: { preset: { pool: 'hard' } } })}
+      />
 
       <Card
         title={t({ ru: 'Слабые места', pl: 'Słabe punkty' })}

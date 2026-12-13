@@ -78,7 +78,7 @@ export function startOfDay(ts: number): number {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 }
 
-function addDays(dayStart: number, n: number): number {
+export function addDays(dayStart: number, n: number): number {
   const d = new Date(dayStart);
   d.setDate(d.getDate() + n);
   return d.getTime();

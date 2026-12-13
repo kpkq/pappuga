@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { attemptStore } from '../../../core/attempts/store';
 import { byPrefix, overall, streak, withWithout, type Bucket } from '../../../core/stats/aggregate';
 import { activityByDay } from '../../../core/stats/activity';
@@ -9,6 +9,8 @@ import { isTypoAccepted } from '../../../core/typo';
 import type { Attempt } from '../../../core/types';
 import { t, tp } from '../../../core/i18n';
 import { ActivityCard } from '../../../ui/ActivityCard';
+import { HardWordsCard } from '../../../ui/HardWordsCard';
+import { verbWords } from '../hardWords';
 import { LevelsToolbar, MemoryHistoryCard, MemoryLevelsCard } from '../../../ui/MemoryLevels';
 import { AccuracyBars, Card, pct, StatTile } from '../../../ui/stats';
 import { verbs, verbsByLemma } from '../data';
@@ -84,6 +86,7 @@ export default function VerbsStats() {
 }
 
 function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => void }) {
+  const navigate = useNavigate();
   const s = useMemo(() => {
     const hard = withWithout(attempts, 'hard');
     return {
@@ -104,6 +107,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
         })),
       ),
       hard,
+      words: verbWords(attempts),
     };
   }, [attempts]);
 
@@ -217,6 +221,14 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
       />
       <MemoryHistoryCard history={mem.history} th={mem.th} />
 
+      <HardWordsCard
+        progress={s.words}
+        title={t({ ru: 'Трудные слова', pl: 'Trudne słowa' })}
+        noun={{ ru: 'глаголов', pl: 'czasowników' }}
+        label={(lemma) => <b lang="pl">{lemma}</b>}
+        onTrain={() => navigate('/train/verbs', { state: { preset: { pool: 'hard', hard: false, top: 0 } } })}
+      />
+
       <Card
         title={t({ ru: 'Трудные места', pl: 'Trudne miejsca' })}
         hint={t({
@@ -297,12 +309,12 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
           <AccuracyBars rows={(['impf', 'pf'] as const).map((a) => ({ key: a, label: ASPECT_FULL[a], bucket: s.aspects.get(a) }))} />
         </Card>
         <Card
-          title={t({ ru: 'Трудные формы', pl: 'Trudne formy' })}
+          title={t({ ru: 'Неправильные формы', pl: 'Formy nieregularne' })}
           hint={t({ ru: 'Формы, которые не строятся по аналогии: zrób, weź, jadłabym', pl: 'Formy, których nie tworzy się przez analogię: zrób, weź, jadłabym' })}
         >
           <AccuracyBars
             rows={[
-              { key: 'hard', label: t({ ru: 'Трудные', pl: 'Trudne' }), bucket: s.hard.with.total ? s.hard.with : undefined },
+              { key: 'hard', label: t({ ru: 'Неправильные', pl: 'Nieregularne' }), bucket: s.hard.with.total ? s.hard.with : undefined },
               { key: 'plain', label: t({ ru: 'Обычные', pl: 'Zwykłe' }), bucket: s.hard.without.total ? s.hard.without : undefined },
             ]}
           />

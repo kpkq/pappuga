@@ -13,7 +13,8 @@ export interface ProgressCounts {
  * Полоска прогресса по статусам. Цвета — один оттенок бренда от светлого (изучается)
  * к тёмному (выучено) + ошибки оранжевым (не путать с красным бренда); подписи всегда текстом.
  */
-export function ProgressBar({ counts }: { counts: ProgressCounts }) {
+/** before — те же счётчики на начало сегодня: рядом с каждым статусом «+N» / «−N» за сегодня. */
+export function ProgressBar({ counts, before }: { counts: ProgressCounts; before?: ProgressCounts }) {
   const { total } = counts;
   if (!total) return null;
   const learning = counts.learning;
@@ -22,10 +23,10 @@ export function ProgressBar({ counts }: { counts: ProgressCounts }) {
   const fresh = counts.new;
   const seg = (n: number) => `${(n / total) * 100}%`;
   const items = [
-    { n: known, label: t({ ru: 'выучено', pl: 'opanowane' }), cls: 'bg-brand-700' },
-    { n: learning, label: t({ ru: 'изучается', pl: 'w nauce' }), cls: 'bg-brand-200' },
-    { n: errors, label: t({ ru: 'ошибки', pl: 'błędy' }), cls: 'bg-beak-500' },
-    { n: fresh, label: t({ ru: 'новые', pl: 'nowe' }), cls: 'bg-slate-200' },
+    { n: known, was: before?.known, label: t({ ru: 'выучено', pl: 'opanowane' }), cls: 'bg-brand-700' },
+    { n: learning, was: before?.learning, label: t({ ru: 'изучается', pl: 'w nauce' }), cls: 'bg-brand-200' },
+    { n: errors, was: before?.errors, label: t({ ru: 'ошибки', pl: 'błędy' }), cls: 'bg-beak-500' },
+    { n: fresh, was: before?.new, label: t({ ru: 'новые', pl: 'nowe' }), cls: 'bg-slate-200' },
   ];
   return (
     <div className="space-y-1.5">
@@ -42,6 +43,15 @@ export function ProgressBar({ counts }: { counts: ProgressCounts }) {
           <span key={it.label} className="flex items-center gap-1.5">
             <span className={`inline-block size-2 rounded-full ${it.cls}`} />
             {it.label} {it.n}
+            {it.was !== undefined && it.n !== it.was && (
+              <span
+                title={t({ ru: 'за сегодня', pl: 'dzisiaj' })}
+                className="rounded bg-slate-100 px-1 tabular-nums text-slate-700"
+              >
+                {it.n > it.was ? '+' : '−'}
+                {Math.abs(it.n - it.was)}
+              </span>
+            )}
           </span>
         ))}
         {counts.due > 0 && <span className="text-brand-700">· {t({ ru: 'на повторение сегодня', pl: 'do powtórki dziś' })}: {counts.due}</span>}

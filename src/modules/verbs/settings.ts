@@ -15,7 +15,7 @@ export function loadVerbSettings(): VerbSettings {
       top: Number(saved.top),
       count: Number(saved.count),
       hard: saved.hard === true,
-      pool: (['smart', 'new', 'errors', 'due', 'all'] as VerbPool[]).includes(saved.pool as VerbPool)
+      pool: (['smart', 'new', 'errors', 'due', 'hard', 'all'] as VerbPool[]).includes(saved.pool as VerbPool)
         ? saved.pool!
         : DEFAULT_VERB_SETTINGS.pool,
     };

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ProgressBar } from '../../../ui/ProgressBar';
+import { startOfDay } from '../../../core/srs';
 import { chunks, topicGrid } from '../data';
 import { titleInGroup } from '../groups';
 import { phrases, topicsCount } from '../labels';
@@ -11,6 +12,8 @@ type Check = 'on' | 'off' | 'some';
 
 interface Common {
   states: StateMap;
+  /** Статусы на начало сегодня — для «+N за сегодня» */
+  dayStart?: StateMap;
   known: ReadonlySet<string>;
   /** Есть — карточки выбираются (настройка подхода) */
   selected?: string[];
@@ -27,19 +30,21 @@ const chunkIds = (topicIds: string[]) => chunks.filter((c) => topicIds.includes(
  */
 export function TopicGrid({
   states,
+  dayStart,
   known,
   selected,
   onChange,
   onTrain,
 }: {
   states: StateMap;
+  dayStart?: StateMap;
   /** Отмеченные «Уже знаю» — в полоске как выученные */
   known: ReadonlySet<string>;
   selected?: string[];
   onChange?: (topicIds: string[]) => void;
   onTrain: (topicIds: string[]) => void;
 }) {
-  const common: Common = { states, known, selected, onChange, onTrain };
+  const common: Common = { states, dayStart, known, selected, onChange, onTrain };
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {topicGrid.map((e) =>
@@ -115,6 +120,7 @@ function Card({
   expand,
   children,
   states,
+  dayStart,
   known,
   onTrain,
 }: Common & {
@@ -130,6 +136,7 @@ function Card({
 }) {
   const ids = chunkIds(topicIds);
   const counts = progressCounts(ids, states, known);
+  const before = dayStart && progressCounts(ids, dayStart, known, startOfDay(Date.now()));
   const label = (
     <span className="font-medium">
       {title}
@@ -193,7 +200,7 @@ function Card({
           </button>
         </span>
       </div>
-      <ProgressBar counts={counts} />
+      <ProgressBar counts={counts} before={before} />
       {children}
     </div>
   );

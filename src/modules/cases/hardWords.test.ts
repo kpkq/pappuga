@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest';
+import { NO_WORDS, RECOVERED_SLOTS, wordSets } from '../../core/hardWords';
 import type { Attempt } from '../../core/types';
 import { bank } from './data';
 import { buildExercises, countAvailable, DEFAULT_SETTINGS, isSentenceExercise } from './exercises';
-import { hardMap, hardWords } from './hardWords';
+import { caseWords } from './hardWords';
+import { caseStates } from './prefs';
 
+const DAY = 86_400_000;
+const NOW = new Date(2026, 10, 20, 12).getTime();
 let seq = 0;
-const att = (lemma: string, correct: boolean, extra: Partial<Attempt> = {}): Attempt => ({
+const att = (lemma: string, correct: boolean, daysAgo = 1, extra: Partial<Attempt> = {}): Attempt => ({
   id: `a${seq++}`,
-  ts: 1000 + seq,
+  ts: NOW - daysAgo * DAY + seq,
   module: 'cases',
   mode: 'choose-form',
   itemId: 'x',
@@ -18,71 +22,77 @@ const att = (lemma: string, correct: boolean, extra: Partial<Attempt> = {}): Att
   ms: 1000,
   ...extra,
 });
-const many = (lemma: string, pattern: string) => [...pattern].map((c) => att(lemma, c === '+'));
+const lemmasOf = (e: ReturnType<typeof buildExercises>[number]) =>
+  isSentenceExercise(e)
+    ? [e.sentence.slots[e.slotIdx].lemma, ...(e.pair ? [e.sentence.slots[e.pair.slotIdx].lemma] : [])]
+    : [];
 
-describe('hardWords', () => {
-  it('считает ошибки только в последних 5 ответах', () => {
-    const words = hardWords([
-      // много старых ошибок, потом 5 верных — уже не трудное
-      ...many('stary', '-----------+++++'),
-      // первая же ошибка — 1 из 1, не «100%», а одна ошибка
-      ...many('nowy', '-'),
-      // 3 из последних 5
-      ...many('trudny', '++++-+--'),
-    ]);
-    expect(words.map((w) => [w.lemma, w.errors, w.recent])).toEqual([
-      ['trudny', 3, 5],
-      ['nowy', 1, 1],
-    ]);
-    expect(words[0]).toMatchObject({ total: 8, totalErrors: 3 });
-  });
-
-  it('при равенстве — где ошибка свежее', () => {
-    const words = hardWords([...many('a', '-+'), ...many('b', '-+')]);
-    expect(words.map((w) => w.lemma)).toEqual(['b', 'a']);
-  });
-
-  it('чужие модули и ответы без леммы не считаются', () => {
-    expect(hardWords([att('x', false, { module: 'chunks' }), att('y', false, { tags: [] })])).toEqual([]);
+describe('caseWords', () => {
+  it('слово — лемма; чужие модули и ответы без леммы не считаются', () => {
+    const p = caseWords([att('kot', false), att('x', false, 1, { module: 'chunks' }), att('y', false, 1, { tags: [] })], NOW);
+    expect(p.hard.map((w) => w.key)).toEqual(['kot']);
   });
 });
 
 describe('группа «Трудные слова»', () => {
-  const s0 = bank.sentences[0];
-  const lemma = s0.slots[0].lemma;
-  const hard = hardMap(hardWords(many(lemma, '--')));
+  const lemma = bank.sentences[0].slots[0].lemma;
+  const words = wordSets(caseWords([att(lemma, false), att(lemma, false)], NOW));
   const settings = { ...DEFAULT_SETTINGS, pool: 'hard' as const, count: 10 };
 
   it('берёт только задания с трудными словами', () => {
-    const n = countAvailable(bank, settings, new Map(), hard);
+    const n = countAvailable(bank, settings, new Map(), words, NOW);
     expect(n).toBeGreaterThan(0);
-    const exs = buildExercises(bank, settings, Math.random, new Map(), undefined, hard);
+    const exs = buildExercises(bank, settings, Math.random, new Map(), undefined, words, NOW);
     expect(exs.length).toBe(Math.min(10, n));
-    for (const e of exs) {
-      expect(isSentenceExercise(e)).toBe(true);
-      if (isSentenceExercise(e)) {
-        const lemmas = [e.sentence.slots[e.slotIdx].lemma, ...(e.pair ? [e.sentence.slots[e.pair.slotIdx].lemma] : [])];
-        expect(lemmas).toContain(lemma);
-      }
-    }
+    for (const e of exs) expect(lemmasOf(e)).toContain(lemma);
   });
 
   it('без трудных слов — пусто', () => {
-    expect(countAvailable(bank, settings, new Map(), new Map())).toBe(0);
-    expect(buildExercises(bank, settings, Math.random, new Map(), undefined, new Map())).toEqual([]);
+    expect(countAvailable(bank, settings, new Map(), NO_WORDS, NOW)).toBe(0);
+    expect(buildExercises(bank, settings, Math.random, new Map(), undefined, NO_WORDS, NOW)).toEqual([]);
   });
 
   it('разные слова идут по кругу: самое трудное не занимает весь подход', () => {
     const lemmas = [...new Set(bank.sentences.flatMap((x) => x.slots.map((sl) => sl.lemma)))].slice(0, 3);
-    const h = hardMap(hardWords([...many(lemmas[0], '---'), ...many(lemmas[1], '-'), ...many(lemmas[2], '-')]));
-    const exs = buildExercises(bank, { ...settings, count: 3 }, Math.random, new Map(), undefined, h);
-    const got = new Set(
-      exs.flatMap((e) =>
-        isSentenceExercise(e)
-          ? [e.sentence.slots[e.slotIdx].lemma, ...(e.pair ? [e.sentence.slots[e.pair.slotIdx].lemma] : [])]
-          : [],
-      ),
+    const w = wordSets(
+      caseWords([att(lemmas[0], false), att(lemmas[0], false), att(lemmas[1], false), att(lemmas[2], false)], NOW),
     );
+    const exs = buildExercises(bank, { ...settings, count: 3 }, Math.random, new Map(), undefined, w, NOW);
+    const got = new Set(exs.flatMap(lemmasOf));
     for (const l of lemmas) expect(got).toContain(l);
+  });
+});
+
+describe('«Умная»: недавно трудные слова', () => {
+  // все одиночные предложения решены верно давно (повторение не подошло), кроме слов-«выпускников»
+  const single = bank.sentences.filter((s) => s.slots.length === 1);
+  const solved = single.map((s) => ({
+    id: `s${seq++}`,
+    ts: NOW - 2 * DAY,
+    module: 'cases' as const,
+    mode: 'choose-form' as const,
+    itemId: s.id,
+    slot: 0,
+    correct: true,
+    expected: 'x',
+    given: 'x',
+    tags: [`lemma:${s.slots[0].lemma}`],
+    ms: 1000,
+  }));
+  const recoveredLemmas = [...new Set(single.map((s) => s.slots[0].lemma))].slice(-3);
+  const exitHistory = recoveredLemmas.flatMap((l) => [att(l, false, 5), att(l, true, 5), att(l, true, 4), att(l, true, 3)]);
+  const all = [...solved, ...exitHistory];
+  const settings = { ...DEFAULT_SETTINGS, modes: ['choose-form' as const], count: 10 };
+
+  it(`даёт им до ${RECOVERED_SLOTS} мест в подходе`, () => {
+    const words = wordSets(caseWords(all, NOW));
+    expect([...words.recovered.keys()].sort()).toEqual([...recoveredLemmas].sort());
+    const smart = { newQuota: 0, newLeft: 0 };
+    const states = caseStates(all, NOW);
+    for (let i = 0; i < 5; i++) {
+      const exs = buildExercises(bank, settings, Math.random, states, smart, words, NOW);
+      const hits = exs.filter((e) => lemmasOf(e).some((l) => recoveredLemmas.includes(l)));
+      expect(hits.length).toBeGreaterThanOrEqual(RECOVERED_SLOTS);
+    }
   });
 });

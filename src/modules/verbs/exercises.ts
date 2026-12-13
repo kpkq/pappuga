@@ -10,6 +10,7 @@ import {
   type ItemState,
   type SmartOptions,
 } from '../../core/srs';
+import { hardOrder, NO_WORDS, recoveredPicks, type WordSets } from '../../core/hardWords';
 import type { Attempt } from '../../core/types';
 import { checkTyped, normalize } from '../cases/answer';
 import {
@@ -441,14 +442,14 @@ export function gradeTable(v: Verb, ex: VerbExercise, given: string[]): AttemptD
 
 /* ---------- подбор ---------- */
 
-export type VerbPool = 'smart' | 'new' | 'errors' | 'due' | 'all';
+export type VerbPool = 'smart' | 'new' | 'errors' | 'due' | 'hard' | 'all';
 
 export interface VerbSettings {
   /** Режимы подхода (хотя бы один); виды форм внутри — вперемешку (SPEC §16.2) */
   modes: VerbMode[];
   /** Топ-N по rank; 0 — все (и глаголы без rank) */
   top: number;
-  /** Только трудные формы (SPEC §16.2) */
+  /** Только неправильные формы (SPEC §16.2); ключ `hard` в хранилище — старый, не переименовывать */
   hard: boolean;
   pool: VerbPool;
   count: number;
@@ -490,7 +491,7 @@ export function tableRoots(v: Verb): CellId[] {
 /** Таблица трудная, если трудная хоть одна её клетка. */
 const tableHard = (v: Verb, root: CellId) => tableCells(v, root).some((c) => isHard(v, c));
 
-/** Предложения под фильтры: топ-N к ним не применяется (подобраны вручную), «Только трудные» — да. */
+/** Предложения под фильтры: топ-N к ним не применяется (подобраны вручную), «Только неправильные формы» — да. */
 export function sentenceCandidates(s: Pick<VerbSettings, 'hard'>, list: VerbSentence[] = sentenceList): Candidate[] {
   return list.flatMap((sentence) => {
     const verb = lookup.get(sentence.lemma);
@@ -531,6 +532,8 @@ export function makeExercise(c: Candidate, rng: Rng = Math.random): VerbExercise
 export interface BuildOptions {
   smart?: SmartOptions;
   now?: number;
+  /** Трудные и недавно трудные глаголы (SPEC §8) */
+  words?: WordSets;
 }
 
 /** Доля видов форм в подходе: клеток условного и gdyby у глагола 26, повелительных — 10, а нужны все поровну. */
@@ -614,14 +617,30 @@ function pickFrom(cands: Candidate[], s: VerbSettings, rng: Rng, states: StateMa
   const smart = opts.smart ?? DEFAULT_SMART;
   const now = opts.now ?? Date.now();
   const st = (c: Candidate) => states.get(candKey(c));
+  const words = opts.words ?? NO_WORDS;
+  const lemmas = (c: Candidate) => [c.verb.lemma];
   if (s.pool === 'all') return mixKinds(cands, rng);
+  // «Трудные слова»: по кругу глаголов от самых трудных (SPEC §8)
+  if (s.pool === 'hard') return hardOrder(cands, lemmas, words.hard, rng);
   const g: Record<'new' | 'errors' | 'due' | 'rest', Candidate[]> = { new: [], errors: [], due: [], rest: [] };
   for (const c of cands) g[poolOf(st(c))].push(c);
   const rest = [...g.rest].sort((a, b) => st(a)!.lastTs - st(b)!.lastTs);
   if (s.pool === 'smart') {
     const fresh = mixKinds(g.new, rng).slice(0, smart.newLeft);
     const reserved = fresh.slice(0, smartNewQuota(s.count, smart.newQuota));
-    return [...reserved, ...mixKinds(g.errors, rng), ...mixKinds(g.due, rng), ...fresh.slice(reserved.length), ...rest];
+    const due = mixKinds(g.due, rng);
+    // недавно вышедшие из трудных глаголы — до RECOVERED_SLOTS мест сразу после ошибок
+    const boost = recoveredPicks([...due, ...rest], lemmas, words.recovered);
+    const boosted = new Set(boost);
+    const without = (list: Candidate[]) => list.filter((c) => !boosted.has(c));
+    return [
+      ...reserved,
+      ...mixKinds(g.errors, rng),
+      ...boost,
+      ...without(due),
+      ...fresh.slice(reserved.length),
+      ...without(rest),
+    ];
   }
   if (s.pool === 'due') return [...mixKinds(g.due, rng), ...rest];
   if (s.pool === 'errors')

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { NO_WORDS } from '../../core/hardWords';
 import type { Attempt } from '../../core/types';
 import { bank } from './data';
 import { buildExercises, countAvailable, DEFAULT_SETTINGS, isSentenceExercise, poolCounts } from './exercises';
@@ -39,8 +40,8 @@ const settings = { ...DEFAULT_SETTINGS, pool: 'errors' as const, count: 10 };
 
 describe('группа «Ошибки» у падежей', () => {
   it('ошибки сегодня, даже исправленные, и неисправленные', () => {
-    expect(countAvailable(bank, settings, states, new Map(), NOW)).toBe(2);
-    const exs = buildExercises(bank, settings, Math.random, states, undefined, new Map(), NOW);
+    expect(countAvailable(bank, settings, states, NO_WORDS, NOW)).toBe(2);
+    const exs = buildExercises(bank, settings, Math.random, states, undefined, NO_WORDS, NOW);
     const ids = exs.map((e) => (isSentenceExercise(e) ? e.sentence.id : e.itemId)).sort();
     expect(ids).toEqual([fixed, open].sort());
   });
