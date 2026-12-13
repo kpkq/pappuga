@@ -24,6 +24,8 @@ export interface ItemState {
   lastTs: number;
   /** Когда снова показать (начало дня), для верно отвеченных */
   nextDue?: number;
+  /** Последний неверный ответ (даже если потом исправлен) */
+  lastErrorTs?: number;
 }
 
 /** Интервал до следующего повторения по числу «верных» дней подряд: 1 → 1 день, 2 → 3, 3 → 7, … */
@@ -112,6 +114,13 @@ export function computeStates(
   for (const [key, list] of byKey) {
     list.sort((x, y) => x.ts - y.ts);
     const last = list[list.length - 1];
+    let lastErrorTs: number | undefined;
+    for (let i = list.length - 1; i >= 0; i--)
+      if (!list[i].correct) {
+        lastErrorTs = list[i].ts;
+        break;
+      }
+    const err = lastErrorTs === undefined ? {} : { lastErrorTs };
     if (!last.correct) {
       out.set(key, {
         status: 'error',
@@ -120,6 +129,7 @@ export function computeStates(
         attempts: list.length,
         firstTs: list[0].ts,
         lastTs: last.ts,
+        ...err,
       });
       continue;
     }
@@ -140,9 +150,26 @@ export function computeStates(
       firstTs: list[0].ts,
       lastTs: last.ts,
       nextDue,
+      ...err,
     });
   }
   return out;
+}
+
+/**
+ * Группа «Ошибки» в настройке подхода и в полосках прогресса (SPEC §8): задания, где ошибался
+ * за последние RECENT_ERROR_DAYS дней (сегодня — первый из них), даже если потом ответил верно,
+ * и где последний ответ неверный (как бы давно это ни было). «Умная» берёт первыми только вторые.
+ */
+export const RECENT_ERROR_DAYS = 7;
+export function hadRecentError(
+  st: ItemState | undefined,
+  now: number = Date.now(),
+  days: number = RECENT_ERROR_DAYS,
+): boolean {
+  if (!st) return false;
+  if (st.status === 'error') return true;
+  return st.lastErrorTs !== undefined && st.lastErrorTs >= addDays(startOfDay(now), -(days - 1));
 }
 
 /** Группа для подбора: новые, ошибки, на повторение, остальные (верно, срок не подошёл). */

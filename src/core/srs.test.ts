@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeStates, poolOf, startOfDay } from './srs';
+import { computeStates, hadRecentError, poolOf, startOfDay } from './srs';
 import type { Attempt } from './types';
 
 const DAY = 86_400_000;
@@ -69,5 +69,30 @@ describe('computeStates', () => {
   it('новое задание и пропуск ключей', () => {
     expect(poolOf(undefined)).toBe('new');
     expect(computeStates([att('x', true, t0)], () => null).size).toBe(0);
+  });
+});
+
+describe('недавние ошибки (группа «Ошибки»)', () => {
+  const now = t0 + 10 * DAY;
+  it('исправленная ошибка за последние 7 дней — ещё в «Ошибках», раньше — уже нет', () => {
+    const st = computeStates(
+      [att('a', false, now - 6 * DAY), att('a', true, now - 6 * DAY + 1), att('b', false, now - 7 * DAY), att('b', true, now - 5 * DAY)],
+      key,
+      now,
+    );
+    expect(st.get('a')!.lastErrorTs).toBe(now - 6 * DAY);
+    expect(hadRecentError(st.get('a'), now)).toBe(true); // 7-й день, считая сегодня
+    expect(hadRecentError(st.get('b'), now)).toBe(false); // 8 дней назад
+    expect(poolOf(st.get('a'))).not.toBe('errors'); // «Умная» его первым не берёт
+  });
+  it('последний ответ неверный — в «Ошибках», как бы давно ни был', () => {
+    const st = computeStates([att('c', false, now - 30 * DAY)], key, now);
+    expect(hadRecentError(st.get('c'), now)).toBe(true);
+  });
+  it('без ошибок и без ответов — нет', () => {
+    const st = computeStates([att('d', true, now)], key, now);
+    expect(st.get('d')!.lastErrorTs).toBeUndefined();
+    expect(hadRecentError(st.get('d'), now)).toBe(false);
+    expect(hadRecentError(undefined, now)).toBe(false);
   });
 });

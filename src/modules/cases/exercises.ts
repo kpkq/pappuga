@@ -1,5 +1,13 @@
 import type { AttemptDraft } from '../../core/session/useSession';
-import { DEFAULT_SMART, poolOf, smartNewQuota, type ItemState, type Pool, type SmartOptions } from '../../core/srs';
+import {
+  DEFAULT_SMART,
+  hadRecentError,
+  poolOf,
+  smartNewQuota,
+  type ItemState,
+  type Pool,
+  type SmartOptions,
+} from '../../core/srs';
 import type { Tag } from '../../core/types';
 import { checkTyped, normalize, type FormContext } from './answer';
 import {
@@ -43,7 +51,7 @@ export type PoolChoice = 'smart' | 'new' | 'errors' | 'due' | 'hard' | 'all';
 export const POOL_CHOICES: { id: PoolChoice; title: string; hint: string }[] = [
   { id: 'smart', get title() { return t({ ru: 'Умная', pl: 'Inteligentna' }); }, get hint() { return t({ ru: 'Ошибки и повторения, но часть мест — новым (сколько — в настройках)', pl: 'Błędy i powtórki, ale część miejsc dla nowych (ile — w ustawieniach)' }); } },
   { id: 'new', get title() { return t({ ru: 'Новые', pl: 'Nowe' }); }, get hint() { return t({ ru: 'Только то, что ещё не решал', pl: 'Tylko to, czego jeszcze nie rozwiązywałeś' }); } },
-  { id: 'errors', get title() { return t({ ru: 'Ошибки', pl: 'Błędy' }); }, get hint() { return t({ ru: 'Где последний ответ был неверным', pl: 'Gdzie ostatnia odpowiedź była błędna' }); } },
+  { id: 'errors', get title() { return t({ ru: 'Ошибки', pl: 'Błędy' }); }, get hint() { return t({ ru: 'Где ошибался за последние 7 дней — даже если потом исправил (сначала неисправленные)', pl: 'Gdzie był błąd w ostatnich 7 dniach — nawet jeśli potem poprawiony (najpierw niepoprawione)' }); } },
   { id: 'due', get title() { return t({ ru: 'Повторение', pl: 'Powtórka' }); }, get hint() { return t({ ru: 'Всё, что уже решал верно (сначала то, что давно не повторял)', pl: 'Wszystko, co już rozwiązałeś poprawnie (najpierw to, czego dawno nie powtarzałeś)' }); } },
   { id: 'hard', get title() { return t({ ru: 'Трудные слова', pl: 'Trudne słowa' }); }, get hint() { return t({ ru: 'Слова, где ты ошибался в последних 5 ответах: сначала где ошибок больше; задания разных слов вперемешку', pl: 'Słowa z błędem w ostatnich 5 odpowiedziach: najpierw te z większą liczbą błędów; zadania różnych słów na przemian' }); } },
   { id: 'all', get title() { return t({ ru: 'Все', pl: 'Wszystkie' }); }, get hint() { return t({ ru: 'Случайно из всех, без учёта прогресса', pl: 'Losowo ze wszystkich, bez względu na postępy' }); } },
@@ -492,12 +500,28 @@ export const tasksOf = (bank: ContentBank, set: TaskSet): Task[] =>
 /** Статус задания: у парного — худший из двух слов. */
 export const taskState = (task: Task, states: StateMap): ItemState | undefined => candState(task, states);
 
-/** Сколько заданий в каждой группе — для экрана настройки и главной. */
-export function poolCounts(bank: ContentBank, settings: SessionSettings, states: StateMap = new Map()): PoolCounts {
+/** Группа «Ошибки»: ошибался недавно по любому слову задания (у пары — по любому из двух). */
+const recentError = (c: Pick<Candidate, 'key' | 'extraKeys'>, states: StateMap, now: number) =>
+  [c.key, ...(c.extraKeys ?? [])].some((k) => hadRecentError(states.get(k), now));
+
+/**
+ * Сколько заданий в каждой группе — для экрана настройки и главной. «Ошибки» — недавние ошибки
+ * (hadRecentError), такие задания в «изучается» / «выучено» / «на повторение» не считаются.
+ */
+export function poolCounts(
+  bank: ContentBank,
+  settings: SessionSettings,
+  states: StateMap = new Map(),
+  now: number = Date.now(),
+): PoolCounts {
   const c: PoolCounts = { total: 0, new: 0, errors: 0, due: 0, rest: 0, learning: 0, known: 0 };
   for (const cand of candidates(bank, settings)) {
     const st = candState(cand, states);
     c.total++;
+    if (recentError(cand, states, now)) {
+      c.errors++;
+      continue;
+    }
     c[poolOf(st)]++;
     if (st?.status === 'learning') c.learning++;
     if (st?.status === 'known') c.known++;
@@ -518,10 +542,18 @@ export function countAvailable(
   s: SessionSettings,
   states: StateMap = new Map(),
   hard: HardMap = new Map(),
+  now: number = Date.now(),
 ): number {
   const items = new Set<string>();
-  for (const c of candidates(bank, s))
-    if (s.pool === 'hard' ? hardScore(c, hard) > 0 : inPool(s.pool, poolOf(candState(c, states)))) items.add(c.item);
+  for (const c of candidates(bank, s)) {
+    const ok =
+      s.pool === 'hard'
+        ? hardScore(c, hard) > 0
+        : s.pool === 'errors'
+          ? recentError(c, states, now)
+          : inPool(s.pool, poolOf(candState(c, states)));
+    if (ok) items.add(c.item);
+  }
   return items.size;
 }
 
@@ -584,6 +616,7 @@ export function buildExercises(
   states: StateMap = new Map(),
   smart: SmartOptions = DEFAULT_SMART,
   hard: HardMap = new Map(),
+  now: number = Date.now(),
 ): CasesExercise[] {
   const cands = candidates(bank, settings);
   const pool = settings.pool ?? 'smart';
@@ -611,6 +644,15 @@ export function buildExercises(
     }
     // «Повторение»: всё решённое верно — сначала то, у чего подошёл срок, потом остальное (давно не виденное раньше)
     else if (pool === 'due') picked = [...shuffle(groups.due, rng), ...rest];
+    // «Ошибки»: сначала неисправленные (последний ответ неверный), потом исправленные за последние дни
+    else if (pool === 'errors')
+      picked = [
+        ...shuffle(groups.errors, rng),
+        ...shuffle(
+          cands.filter((c) => poolOf(candState(c, states)) !== 'errors' && recentError(c, states, now)),
+          rng,
+        ),
+      ];
     else picked = shuffle(groups[pool], rng);
   }
   // одно предложение — один раз за подход, даже если выбрано несколько режимов или в нём два слота

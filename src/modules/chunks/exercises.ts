@@ -1,9 +1,9 @@
 import { pickOne, shuffle, type Rng } from '../../core/random';
 import type { AttemptDraft } from '../../core/session/useSession';
-import { DEFAULT_SMART, smartNewQuota, type SmartOptions } from '../../core/srs';
+import { DEFAULT_SMART, hadRecentError, smartNewQuota, type SmartOptions } from '../../core/srs';
 import type { Attempt } from '../../core/types';
 import { checkTyped } from './check';
-import { chunkState, LADDER, nextStage, variantChoices, type StateMap, type VariantResults } from './progress';
+import { chunkState, itemKey, LADDER, nextStage, variantChoices, type StateMap, type VariantResults } from './progress';
 import { chunkTags, HINTED, SELF_ACCEPTED } from './tags';
 import type { Chunk, ChunkExample, ChunkMode, ChunkType, Level } from './types';
 import { localized, t } from '../../core/i18n';
@@ -25,7 +25,7 @@ export type PoolChoice = 'smart' | 'new' | 'errors' | 'due' | 'all';
 export const POOL_CHOICES: { id: PoolChoice; title: string; hint: string }[] = [
   { id: 'smart', get title() { return t({ ru: 'Умная', pl: 'Inteligentna' }); }, get hint() { return t({ ru: 'Ошибки и повторения, но часть мест — новым (сколько — в настройках)', pl: 'Błędy i powtórki, ale część miejsc dla nowych (ile — w ustawieniach)' }); } },
   { id: 'new', get title() { return t({ ru: 'Новые', pl: 'Nowe' }); }, get hint() { return t({ ru: 'Только фразы, которых ещё не было', pl: 'Tylko zwroty, których jeszcze nie było' }); } },
-  { id: 'errors', get title() { return t({ ru: 'Ошибки', pl: 'Błędy' }); }, get hint() { return t({ ru: 'Где последний ответ был неверным', pl: 'Gdzie ostatnia odpowiedź była błędna' }); } },
+  { id: 'errors', get title() { return t({ ru: 'Ошибки', pl: 'Błędy' }); }, get hint() { return t({ ru: 'Где ошибался за последние 7 дней — даже если потом исправил (сначала неисправленные)', pl: 'Gdzie był błąd w ostatnich 7 dniach — nawet jeśli potem poprawiony (najpierw niepoprawione)' }); } },
   { id: 'due', get title() { return t({ ru: 'Повторение', pl: 'Powtórka' }); }, get hint() { return t({ ru: 'Всё, что уже отвечал верно (сначала с подошедшим сроком)', pl: 'Wszystko, na co już odpowiedziałeś poprawnie (najpierw to, na co przyszła pora)' }); } },
   { id: 'all', get title() { return t({ ru: 'Все', pl: 'Wszystkie' }); }, get hint() { return t({ ru: 'Случайно, без учёта прогресса', pl: 'Losowo, bez względu na postępy' }); } },
 ];
@@ -112,6 +112,9 @@ const groupOf = (c: Chunk, states: StateMap): Group => {
   return st.due ? 'due' : 'rest';
 };
 
+/** Группа «Ошибки»: ошибался за последние дни или последний ответ неверный (SPEC §8). */
+const recentError = (c: Chunk, states: StateMap, now: number) => hadRecentError(states.get(itemKey('input', c.id)), now);
+
 function inPool(choice: PoolChoice, g: Group): boolean {
   if (choice === 'smart' || choice === 'all') return true;
   if (choice === 'due') return g === 'due' || g === 'rest';
@@ -123,8 +126,11 @@ export function countAvailable(
   s: ChunkSettings,
   states: StateMap,
   known: ReadonlySet<string> = NO_MARKS,
+  now: number = Date.now(),
 ): number {
-  return candidates(chunks, s, known).filter((c) => inPool(s.pool, groupOf(c, states))).length;
+  return candidates(chunks, s, known).filter((c) =>
+    s.pool === 'errors' ? recentError(c, states, now) : inPool(s.pool, groupOf(c, states)),
+  ).length;
 }
 
 /** Поведение подбора из настроек модуля (prefs.ts). */
@@ -136,6 +142,8 @@ export interface BuildOptions {
   autoIntro?: boolean;
   /** Последние ответы по вариантам — «Продукция» спрашивает незакрытые, потом по кругу ошибок */
   variants?: VariantResults;
+  /** Текущее время — для группы «Ошибки» (недавние ошибки) */
+  now?: number;
 }
 
 /** «Авто»: каждая фраза на своей ступени (и пустой выбор ступеней считается авто). */
@@ -176,6 +184,15 @@ export function buildChunkExercises(
       picked = [...reserved, ...shuffle(g.errors, rng), ...shuffle(g.due, rng), ...extra, ...rest];
     }
     else if (s.pool === 'due') picked = [...shuffle(g.due, rng), ...rest];
+    // «Ошибки»: сначала неисправленные, потом исправленные за последние дни
+    else if (s.pool === 'errors')
+      picked = [
+        ...shuffle(g.errors, rng),
+        ...shuffle(
+          cands.filter((c) => groupOf(c, states) !== 'errors' && recentError(c, states, opts.now ?? Date.now())),
+          rng,
+        ),
+      ];
     else picked = shuffle(g[s.pool], rng);
   }
   return shuffle(picked.slice(0, s.count), rng).map((c) =>
