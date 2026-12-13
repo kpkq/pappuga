@@ -45,3 +45,11 @@ describe('группа «Ошибки» у чанков', () => {
     expect(progressCounts([fixed], states, new Set([fixed]), NOW)).toMatchObject({ errors: 0, known: 1 });
   });
 });
+
+describe('«+N сегодня» у ошибок', () => {
+  it('считает задания с ошибкой сегодня', () => {
+    const today = [att('t1', false, NOW - 1000), att('t1', true, NOW - 500)];
+    const st = chunkStates([...data, ...today], NOW);
+    expect(progressCounts([fixed, open, 't1'], st, new Set(), NOW)).toMatchObject({ errors: 3, errorsToday: 1 });
+  });
+});

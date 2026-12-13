@@ -172,6 +172,10 @@ export function hadRecentError(
   return st.lastErrorTs !== undefined && st.lastErrorTs >= addDays(startOfDay(now), -(days - 1));
 }
 
+/** Ошибался сегодня (для «+N» у ошибок). */
+export const erredToday = (st: ItemState | undefined, now: number = Date.now()): boolean =>
+  st?.lastErrorTs !== undefined && st.lastErrorTs >= startOfDay(now);
+
 /** Группа для подбора: новые, ошибки, на повторение, остальные (верно, срок не подошёл). */
 export type Pool = 'new' | 'errors' | 'due' | 'rest';
 

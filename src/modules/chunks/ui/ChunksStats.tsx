@@ -3,7 +3,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { attemptStore } from '../../../core/attempts/store';
 import { byPrefix, overall, streak, withWithout, type Bucket } from '../../../core/stats/aggregate';
 import type { Attempt } from '../../../core/types';
+import { activityByDay } from '../../../core/stats/activity';
 import { levelThresholds } from '../../../core/stats/levels';
+import { ActivityCard } from '../../../ui/ActivityCard';
 import { LevelsToolbar, MemoryHistoryCard, MemoryLevelsCard } from '../../../ui/MemoryLevels';
 import { AccuracyBars, Card, pct, StatTile } from '../../../ui/stats';
 import { rulesById } from '../../cases/data';
@@ -121,6 +123,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
       all: overall(attempts),
       streak: streak(attempts),
       manual: selfAcceptedShare(attempts),
+      activity: activityByDay(attempts),
       problems: problemChunks(attempts, { known }),
       kinds: errorKindCounts(attempts),
       variants: myVariants(attempts),
@@ -213,6 +216,8 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
         />
         <StatTile label={t({ ru: 'Засчитано вручную', pl: 'Zaliczone ręcznie' })} value={pct(s.manual.share)} hint={answers(s.manual.count)} />
       </div>
+
+      <ActivityCard days={s.activity} />
 
       <LevelsToolbar label={t({ ru: 'Уровни и динамика:', pl: 'Poziomy i postępy:' })}>
         <ScopeSelect value={scope} onChange={setScope} />

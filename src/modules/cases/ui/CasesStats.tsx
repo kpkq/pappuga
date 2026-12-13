@@ -4,7 +4,6 @@ import { attemptStore } from '../../../core/attempts/store';
 import {
   byPrefix,
   confusion,
-  daily,
   overall,
   streak,
   weakSpots,
@@ -12,7 +11,9 @@ import {
   type Bucket,
 } from '../../../core/stats/aggregate';
 import type { Attempt } from '../../../core/types';
+import { activityByDay } from '../../../core/stats/activity';
 import { levelThresholds } from '../../../core/stats/levels';
+import { ActivityCard } from '../../../ui/ActivityCard';
 import { LevelsToolbar, MemoryHistoryCard, MemoryLevelsCard } from '../../../ui/MemoryLevels';
 import { bank, rules } from '../data';
 import { TASK_SET_MODES, tasksOf, type CasesMode, type TaskSet } from '../exercises';
@@ -84,7 +85,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
         plainTags: ['exception', 'alternation'],
         minAttempts: 5,
       }),
-      days: daily(attempts).slice(-30),
+      activity: activityByDay(attempts),
       hard: hardWords(attempts),
     };
   }, [attempts]);
@@ -193,6 +194,8 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
         />
         <StatTile label={t({ ru: 'Среднее время', pl: 'Średni czas' })} value={`${(s.avgMs / 1000).toFixed(1)} ${t({ ru: 'с', pl: 's' })}`} />
       </div>
+
+      <ActivityCard days={s.activity} />
 
       <LevelsToolbar label={t({ ru: 'Уровни и динамика:', pl: 'Poziomy i postępy:' })}>
         <span className="flex flex-wrap gap-1" role="group">
@@ -425,33 +428,6 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
             ))}
           </tbody>
         </table>
-      </Card>
-
-      <Card
-        title={t({ ru: 'По дням', pl: 'Według dni' })}
-        hint={t({
-          ru: 'Точность за день; наведи, чтобы увидеть детали (последние 30 дней с занятиями)',
-          pl: 'Trafność danego dnia; najedź, aby zobaczyć szczegóły (ostatnie 30 dni nauki)',
-        })}
-      >
-        <div className="flex h-32 items-end gap-1 border-b border-slate-200">
-          {s.days.map((d) => (
-            <div
-              key={d.key}
-              title={`${d.key}: ${pct(d.accuracy)} (${d.correct} ${t({ ru: 'из', pl: 'z' })} ${d.total})`}
-              className="group flex h-full max-w-10 flex-1 flex-col justify-end"
-            >
-              <div
-                className="rounded-t bg-brand-600 group-hover:bg-brand-800"
-                style={{ height: `${Math.max(d.accuracy * 100, 2)}%` }}
-              />
-            </div>
-          ))}
-        </div>
-        <div className="flex justify-between text-xs text-slate-400">
-          <span>{s.days[0]?.key}</span>
-          <span>{s.days.length > 1 ? s.days[s.days.length - 1].key : ''}</span>
-        </div>
       </Card>
     </div>
   );

@@ -1,6 +1,7 @@
 import type { AttemptDraft } from '../../core/session/useSession';
 import {
   DEFAULT_SMART,
+  erredToday,
   hadRecentError,
   poolOf,
   smartNewQuota,
@@ -465,6 +466,8 @@ export interface PoolCounts {
   rest: number;
   learning: number;
   known: number;
+  /** Из «ошибок» — с ошибкой сегодня */
+  errorsToday: number;
 }
 
 const POOL_RANK: Record<Pool, number> = { errors: 0, due: 1, new: 2, rest: 3 };
@@ -514,12 +517,13 @@ export function poolCounts(
   states: StateMap = new Map(),
   now: number = Date.now(),
 ): PoolCounts {
-  const c: PoolCounts = { total: 0, new: 0, errors: 0, due: 0, rest: 0, learning: 0, known: 0 };
+  const c: PoolCounts = { total: 0, new: 0, errors: 0, due: 0, rest: 0, learning: 0, known: 0, errorsToday: 0 };
   for (const cand of candidates(bank, settings)) {
     const st = candState(cand, states);
     c.total++;
     if (recentError(cand, states, now)) {
       c.errors++;
+      if ([cand.key, ...(cand.extraKeys ?? [])].some((k) => erredToday(states.get(k), now))) c.errorsToday++;
       continue;
     }
     c[poolOf(st)]++;
