@@ -17,6 +17,7 @@ import {
   type SessionSettings,
   type StateMap,
 } from '../exercises';
+import type { HardMap } from '../hardWords';
 import { CASE_LABELS, caseHint } from '../labels';
 import { SKILL_LABELS, skillOfMode } from '../progress';
 import { CASES, type Case } from '../types';
@@ -38,11 +39,14 @@ function toggle<T>(list: T[], v: T): T[] {
 export function SetupForm({
   settings,
   states,
+  hard,
   onChange,
   onStart,
 }: {
   settings: SessionSettings;
   states: StateMap;
+  /** Трудные слова (лемма → ошибок в последних ответах) — для группы «Трудные слова» */
+  hard: HardMap;
   onChange: (s: SessionSettings) => void;
   onStart: () => void;
 }) {
@@ -50,9 +54,9 @@ export function SetupForm({
   const visible = useMemo(() => ALL_MODES.filter((m) => prefs.visibleModes.includes(m)), [prefs]);
   // в «Двух фазах» выбор режимов не участвует — считаем по «Впиши форму»
   const eff = useMemo(() => effectiveSettings(settings), [settings]);
-  const available = useMemo(() => countAvailable(bank, eff, states), [eff, states]);
+  const available = useMemo(() => countAvailable(bank, eff, states, hard), [eff, states, hard]);
   const counts = useMemo(() => poolCounts(bank, eff, states), [eff, states]);
-  const poolCount = (p: PoolChoice) => countAvailable(bank, { ...eff, pool: p }, states);
+  const poolCount = (p: PoolChoice) => countAvailable(bank, { ...eff, pool: p }, states, hard);
   const sentenceMode = eff.modes.some(isSentenceMode);
   const skills = [...new Set(eff.modes.map(skillOfMode))];
   const allSelected = !settings.twoPhase && visible.every((m) => settings.modes.includes(m));
@@ -358,7 +362,12 @@ export function SetupForm({
           {t({ ru: 'Начать', pl: 'Zacznij' })}
         </button>
         <span className="text-sm text-slate-500">
-          {available === 0
+          {available === 0 && settings.pool === 'hard'
+            ? t({
+                ru: 'Трудных слов нет: ни в одном слове нет ошибок в последних 5 ответах (или они не под эти фильтры)',
+                pl: 'Brak trudnych słów: żadne słowo nie ma błędu w ostatnich 5 odpowiedziach (albo nie pasuje do filtrów)',
+              })
+            : available === 0
             ? t({ ru: 'Нет заданий под эти фильтры', pl: 'Brak zadań dla tych filtrów' })
             : t({
                 ru: `Доступно заданий: ${available}${available < settings.count ? ` — подход будет из ${available}` : ''}`,

@@ -13,6 +13,7 @@ import {
   makeAdjDeclineExercise,
   makeDeclineExercise,
 } from './decline';
+import type { HardMap } from './hardWords';
 import { itemKey, skillOfMode } from './progress';
 import { candidatePronounPrompts, makePronounExercise } from './pronounExercises';
 import { slotTags } from './tags';
@@ -38,12 +39,13 @@ export const isSentenceMode = (m: CasesMode): m is SentenceMode =>
   m === 'choose-form' || m === 'choose-case' || m === 'type-form' || m === 'find-error';
 
 /** Какие задания брать: умный подбор по статусам или конкретная группа. */
-export type PoolChoice = 'smart' | 'new' | 'errors' | 'due' | 'all';
+export type PoolChoice = 'smart' | 'new' | 'errors' | 'due' | 'hard' | 'all';
 export const POOL_CHOICES: { id: PoolChoice; title: string; hint: string }[] = [
   { id: 'smart', get title() { return t({ ru: 'Умная', pl: 'Inteligentna' }); }, get hint() { return t({ ru: 'Ошибки и повторения, но часть мест — новым (сколько — в настройках)', pl: 'Błędy i powtórki, ale część miejsc dla nowych (ile — w ustawieniach)' }); } },
   { id: 'new', get title() { return t({ ru: 'Новые', pl: 'Nowe' }); }, get hint() { return t({ ru: 'Только то, что ещё не решал', pl: 'Tylko to, czego jeszcze nie rozwiązywałeś' }); } },
   { id: 'errors', get title() { return t({ ru: 'Ошибки', pl: 'Błędy' }); }, get hint() { return t({ ru: 'Где последний ответ был неверным', pl: 'Gdzie ostatnia odpowiedź była błędna' }); } },
   { id: 'due', get title() { return t({ ru: 'Повторение', pl: 'Powtórka' }); }, get hint() { return t({ ru: 'Всё, что уже решал верно (сначала то, что давно не повторял)', pl: 'Wszystko, co już rozwiązałeś poprawnie (najpierw to, czego dawno nie powtarzałeś)' }); } },
+  { id: 'hard', get title() { return t({ ru: 'Трудные слова', pl: 'Trudne słowa' }); }, get hint() { return t({ ru: 'Слова, где ты ошибался в последних 5 ответах: сначала где ошибок больше; задания разных слов вперемешку', pl: 'Słowa z błędem w ostatnich 5 odpowiedziach: najpierw te z większą liczbą błędów; zadania różnych słów na przemian' }); } },
   { id: 'all', get title() { return t({ ru: 'Все', pl: 'Wszystkie' }); }, get hint() { return t({ ru: 'Случайно из всех, без учёта прогресса', pl: 'Losowo ze wszystkich, bez względu na postępy' }); } },
 ];
 
@@ -359,6 +361,8 @@ interface Candidate {
   /** Что не повторяется в подходе: предложение целиком (в нём может быть два слота), иначе — само задание */
   group: string;
   builds: ((rng: Rng) => CasesExercise)[];
+  /** Слова задания (у пары — оба): для «Трудных слов» */
+  lemmas: string[];
 }
 
 /** Участвует ли режим при данных фильтрах. */
@@ -375,12 +379,20 @@ function candidates(bank: ContentBank, given: SessionSettings): Candidate[] {
   // «Словосочетания» — оба слова пары, остальные чипы не учитываются
   const settings: SessionSettings = onlyPairs ? { ...given, pos: ['noun', 'adj'] } : given;
   const byKey = new Map<string, Candidate>();
-  const add = (key: string, item: string, build: (rng: Rng) => CasesExercise, group = item, extraKeys?: string[]) => {
+  const add = (
+    key: string,
+    item: string,
+    build: (rng: Rng) => CasesExercise,
+    lemmas: string[],
+    group = item,
+    extraKeys?: string[],
+  ) => {
     const c = byKey.get(key);
     if (c) {
       c.builds.push(build);
       if (extraKeys) c.extraKeys = [...new Set([...(c.extraKeys ?? []), ...extraKeys])];
-    } else byKey.set(key, { key, item, group, builds: [build], ...(extraKeys ? { extraKeys } : {}) });
+      c.lemmas = [...new Set([...c.lemmas, ...lemmas])];
+    } else byKey.set(key, { key, item, group, builds: [build], lemmas, ...(extraKeys ? { extraKeys } : {}) });
   };
   // выбраны и существительные, и прилагательные — пара из предложения становится одним заданием
   const pairs = posAllowed(settings.pos, 'noun') && posAllowed(settings.pos, 'adj');
@@ -392,17 +404,20 @@ function candidates(bank: ContentBank, given: SessionSettings): Candidate[] {
       if (posAllowed(settings.pos, 'noun') && !onlyPairs)
         for (const c of candidateCells(bank.lexemes, settings)) {
           const itemId = `lexeme:${c.lexeme.lemma}:${c.number}:${c.case}`;
-          add(itemKey(skill, itemId), itemId, (rng) => makeDeclineExercise(c, newKey(itemId, rng)));
+          add(itemKey(skill, itemId), itemId, (rng) => makeDeclineExercise(c, newKey(itemId, rng)), [c.lexeme.lemma]);
         }
       if (posAllowed(settings.pos, 'adj'))
         for (const g of candidateAdjGroups(bank.adjectives ?? [], settings))
-          add(itemKey(skill, g.itemId), g.itemId, (rng) =>
-            makeAdjDeclineExercise(g, bank.lexemes, rng, newKey(g.itemId, rng), pairs),
+          add(
+            itemKey(skill, g.itemId),
+            g.itemId,
+            (rng) => makeAdjDeclineExercise(g, bank.lexemes, rng, newKey(g.itemId, rng), pairs),
+            [g.adjective.lemma],
           );
     } else if (mode === 'pronouns') {
       for (const p of candidatePronounPrompts(bank.pronouns, settings)) {
         const ex = makePronounExercise(p, '');
-        add(itemKey(skill, ex.itemId), ex.itemId, (rng) => ({ ...ex, key: newKey(ex.itemId, rng) }));
+        add(itemKey(skill, ex.itemId), ex.itemId, (rng) => ({ ...ex, key: newKey(ex.itemId, rng) }), [p.pronoun.lemma]);
       }
     } else {
       for (const { sentence, slotIdx } of candidateSlots(bank.sentences, settings)) {
@@ -414,17 +429,18 @@ function candidates(bank: ContentBank, given: SessionSettings): Candidate[] {
         const item = `${sentence.id}#${slotIdx}`;
         if (adjIdx < 0) {
           if (onlyPairs) continue;
-          add(key, item, (rng) => makeExercise(sentence, slotIdx, mode, rng), sentence.id);
+          add(key, item, (rng) => makeExercise(sentence, slotIdx, mode, rng), [slot.lemma], sentence.id);
           continue;
         }
         const extra = [itemKey(skill, sentence.id, adjIdx)];
+        const both = [slot.lemma, sentence.slots[adjIdx].lemma];
         if (mode === 'choose-form' || mode === 'type-form')
-          add(key, item, (rng) => makePairExercise(sentence, slotIdx, adjIdx, mode, rng), sentence.id, extra);
+          add(key, item, (rng) => makePairExercise(sentence, slotIdx, adjIdx, mode, rng), both, sentence.id, extra);
         else if (mode === 'find-error')
           // ошибка — в одном из двух слов
-          add(key, item, (rng) => makeExercise(sentence, rng() < 0.5 ? slotIdx : adjIdx, mode, rng), sentence.id, extra);
+          add(key, item, (rng) => makeExercise(sentence, rng() < 0.5 ? slotIdx : adjIdx, mode, rng), both, sentence.id, extra);
         // «Определи падеж»: у пары падеж один — спрашиваем по существительному
-        else add(key, item, (rng) => makeExercise(sentence, slotIdx, mode, rng), sentence.id);
+        else add(key, item, (rng) => makeExercise(sentence, slotIdx, mode, rng), [slot.lemma], sentence.id);
       }
     }
   }
@@ -497,10 +513,49 @@ function inPool(choice: PoolChoice, p: Pool): boolean {
 }
 
 /** Сколько разных заданий (предложений / клеток) доступно под настройки с учётом группы. */
-export function countAvailable(bank: ContentBank, s: SessionSettings, states: StateMap = new Map()): number {
+export function countAvailable(
+  bank: ContentBank,
+  s: SessionSettings,
+  states: StateMap = new Map(),
+  hard: HardMap = new Map(),
+): number {
   const items = new Set<string>();
-  for (const c of candidates(bank, s)) if (inPool(s.pool, poolOf(candState(c, states)))) items.add(c.item);
+  for (const c of candidates(bank, s))
+    if (s.pool === 'hard' ? hardScore(c, hard) > 0 : inPool(s.pool, poolOf(candState(c, states)))) items.add(c.item);
   return items.size;
+}
+
+/** Трудность задания — самое трудное из его слов (ошибок в последних ответах). */
+const hardScore = (c: Pick<Candidate, 'lemmas'>, hard: HardMap) => Math.max(0, ...c.lemmas.map((l) => hard.get(l) ?? 0));
+
+/**
+ * «Трудные слова»: задания с трудными словами; слова по убыванию трудности (равные — случайно),
+ * задания разных слов по кругу — чтобы одно слово с 20 предложениями не заняло весь подход.
+ */
+function hardOrder(cands: Candidate[], hard: HardMap, rng: Rng): Candidate[] {
+  const byWord = new Map<string, Candidate[]>();
+  for (const c of shuffle(cands, rng)) {
+    if (!hardScore(c, hard)) continue;
+    // задание относим к самому трудному своему слову
+    const word = c.lemmas.reduce((a, b) => ((hard.get(b) ?? 0) > (hard.get(a) ?? 0) ? b : a));
+    const list = byWord.get(word);
+    if (list) list.push(c);
+    else byWord.set(word, [c]);
+  }
+  const words = shuffle([...byWord.keys()], rng).sort((a, b) => (hard.get(b) ?? 0) - (hard.get(a) ?? 0));
+  const out: Candidate[] = [];
+  for (let round = 0; ; round++) {
+    let added = false;
+    for (const w of words) {
+      const c = byWord.get(w)![round];
+      if (c) {
+        out.push(c);
+        added = true;
+      }
+    }
+    if (!added) break;
+  }
+  return out;
 }
 
 export { SMART_NEW_QUOTA } from '../../core/srs';
@@ -528,12 +583,15 @@ export function buildExercises(
   rng: Rng = Math.random,
   states: StateMap = new Map(),
   smart: SmartOptions = DEFAULT_SMART,
+  hard: HardMap = new Map(),
 ): CasesExercise[] {
   const cands = candidates(bank, settings);
   const pool = settings.pool ?? 'smart';
   let picked: Candidate[];
   let reserved: Candidate[] = []; // идут первыми, до квоты
   if (pool === 'all') picked = shuffle(cands, rng);
+  // «Трудные слова»: по кругу слов от самых трудных; отбор ниже берёт по порядку, потом перемешивает
+  else if (pool === 'hard') picked = hardOrder(cands, hard, rng);
   else {
     const groups: Record<Pool, Candidate[]> = { errors: [], due: [], new: [], rest: [] };
     for (const c of cands) groups[poolOf(candState(c, states))].push(c);
@@ -581,8 +639,9 @@ export function buildTwoPhase(
   rng: Rng = Math.random,
   states: StateMap = new Map(),
   smart: SmartOptions = DEFAULT_SMART,
+  hard: HardMap = new Map(),
 ): { exercises: SentenceExercise[]; phaseSize: number } {
-  const picked = buildExercises(bank, effectiveSettings(settings), rng, states, smart) as SentenceExercise[];
+  const picked = buildExercises(bank, effectiveSettings(settings), rng, states, smart, hard) as SentenceExercise[];
   const again = (e: SentenceExercise, mode: 'choose-form' | 'type-form') =>
     e.pair ? makePairExercise(e.sentence, e.slotIdx, e.pair.slotIdx, mode, rng) : makeExercise(e.sentence, e.slotIdx, mode, rng);
   const phase1 = picked.map((e) => again(e, 'choose-form'));

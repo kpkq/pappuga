@@ -127,6 +127,7 @@ export function MemoryLevelsCard({
   knownMarks = false,
   items,
   history,
+  errorsNote,
 }: {
   levels: Record<MemoryLevel, string[]>;
   th: LevelThresholds;
@@ -135,6 +136,8 @@ export function MemoryLevelsCard({
   items?: LevelItems;
   /** Динамика того же набора — для «+N за сегодня» */
   history?: DayLevels[];
+  /** Пояснение к строке «Ошибки» (например, что есть ошибки и в других наборах) */
+  errorsNote?: string;
 }) {
   const [open, setOpen] = useState<MemoryLevel | null>(null);
   const info = levelInfo(th, knownMarks);
@@ -194,7 +197,10 @@ export function MemoryLevelsCard({
                   <span className={`inline-block size-2.5 shrink-0 rounded-full ${LEVEL_CLS[l]}`} />
                   {info[l].label}
                 </span>
-                <span className="block text-xs text-slate-500">{info[l].hint}</span>
+                <span className="block text-xs text-slate-500">
+                  {info[l].hint}
+                  {l === 'error' && errorsNote && <span className="block text-slate-700">{errorsNote}</span>}
+                </span>
               </span>
               <span className={l === 'error' ? '' : 'h-3 rounded-full bg-slate-100'}>
                 {n > 0 && l !== 'error' && (
