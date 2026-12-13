@@ -200,7 +200,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
           ))}
         </span>
       </LevelsToolbar>
-      <MemoryLevelsCard levels={mem.levels} th={mem.th} />
+      <MemoryLevelsCard levels={mem.levels} th={mem.th} history={mem.history} />
       <MemoryHistoryCard history={mem.history} th={mem.th} />
 
       <Card
@@ -314,7 +314,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
                           className={`flex h-10 items-center justify-center rounded tabular-nums ${
                             v ? 'ring-slate-400 hover:ring-2' : 'bg-slate-50 text-slate-300'
                           } ${alpha > 0.55 ? 'text-white' : 'text-slate-800'}`}
-                          style={v ? { backgroundColor: `rgba(190, 18, 60, ${alpha})` } : undefined}
+                          style={v ? { backgroundColor: `rgba(220, 20, 60, ${alpha})` } : undefined}
                         >
                           {v || '·'}
                         </div>
@@ -370,7 +370,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
               className="group flex h-full max-w-10 flex-1 flex-col justify-end"
             >
               <div
-                className="rounded-t bg-sky-600 group-hover:bg-sky-800"
+                className="rounded-t bg-brand-600 group-hover:bg-brand-800"
                 style={{ height: `${Math.max(d.accuracy * 100, 2)}%` }}
               />
             </div>

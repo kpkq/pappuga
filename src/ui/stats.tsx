@@ -46,7 +46,7 @@ export function AccuracyBars({ rows }: { rows: BarRow[] }) {
             <div className="h-3 rounded-full bg-slate-100">
               {b && (
                 <div
-                  className="h-full rounded-full bg-sky-600 transition-colors group-hover:bg-sky-800"
+                  className="h-full rounded-full bg-brand-600 transition-colors group-hover:bg-brand-800"
                   style={{ width: `${Math.max(b.accuracy * 100, 2)}%` }}
                 />
               )}

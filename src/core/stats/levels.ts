@@ -3,7 +3,11 @@
 import { KNOWN_AFTER_DAYS, startOfDay, type ItemState } from '../srs';
 import type { Attempt } from '../types';
 
-/** От «не начато» к «навсегда»; порядок — порядок на шкале. */
+/**
+ * От «не начато» к «навсегда»; порядок — порядок на шкале.
+ * 'error' — не уровень, а счётчик: сколько неверных ответов за день (повторные тоже). Задание,
+ * у которого последний ответ неверный, — на уровне «изучается».
+ */
 export const MEMORY_LEVELS = ['new', 'error', 'learning', 'almost', 'known', 'solid', 'forever'] as const;
 export type MemoryLevel = (typeof MEMORY_LEVELS)[number];
 
@@ -29,13 +33,16 @@ export function levelThresholds(srs: { intervals: number[]; knownAfterDays?: num
   return { known, solid, forever: solid + Math.max(1, Math.ceil(FOREVER_DAYS / maxInterval)), maxInterval };
 }
 
+/** Уровни заданий — всё, кроме счётчика ошибок. */
+export type TaskLevel = Exclude<MemoryLevel, 'error'>;
+
 /**
- * Уровень задания по его статусу. «Изучается» с большой серией (например, у чанка с незакрытыми
- * вариантами) — «почти выучено».
+ * Уровень задания по его статусу. Последний ответ неверный — «изучается» (серия обнулилась).
+ * «Изучается» с большой серией (например, у чанка с незакрытыми вариантами) — «почти выучено».
  */
-export function levelOf(st: ItemState | undefined, th: LevelThresholds): MemoryLevel {
+export function levelOf(st: ItemState | undefined, th: LevelThresholds): TaskLevel {
   if (!st) return 'new';
-  if (st.status === 'error') return 'error';
+  if (st.status === 'error') return 'learning';
   const days = st.streakDays;
   if (st.status !== 'known') return days >= th.known - 1 ? 'almost' : 'learning';
   if (days >= th.forever) return 'forever';
@@ -61,7 +68,8 @@ export function shiftDay(dayStart: number, n: number): number {
 /**
  * Динамика: уровни в конце каждого дня. Последний день — сегодня. Начинается с первого дня
  * с ответами, но не раньше, чем `days` дней назад, и не короче `minDays`.
- * countAt(ответы до конца дня, конец дня) — счётчики уровней на этот момент.
+ * countAt(ответы до конца дня, конец дня) — счётчики уровней на этот момент;
+ * `error` — сколько неверных ответов из attempts было в этот день (считается здесь).
  */
 export function levelHistory(
   attempts: Attempt[],
@@ -84,8 +92,11 @@ export function levelHistory(
   for (let i = span - 1; i >= 0; i--) {
     const day = shiftDay(today, -i);
     const end = shiftDay(day, 1);
+    const from = upto;
     while (upto < sorted.length && sorted[upto].ts < end) upto++;
-    out.push({ day, counts: countAt(sorted.slice(0, upto), end - 1) });
+    let errors = 0;
+    for (let j = from; j < upto; j++) if (sorted[j].ts >= day && !sorted[j].correct) errors++;
+    out.push({ day, counts: { ...countAt(sorted.slice(0, upto), end - 1), error: errors } });
   }
   return out;
 }

@@ -10,6 +10,7 @@ import {
 } from '../../core/stats/levels';
 import type { Attempt } from '../../core/types';
 import { taskState, type StateMap, type Task } from './exercises';
+import { attemptKey } from './progress';
 
 /** Задания по уровням: уровень → ключи заданий. */
 export function taskLevels(tasks: Task[], states: StateMap, th: LevelThresholds): Record<MemoryLevel, string[]> {
@@ -18,7 +19,10 @@ export function taskLevels(tasks: Task[], states: StateMap, th: LevelThresholds)
   return out;
 }
 
-/** Динамика: уровни заданий в конце каждого дня. statesAt — статусы по ответам до конца дня. */
+/**
+ * Динамика: уровни заданий в конце каждого дня. statesAt — статусы по ответам до конца дня.
+ * Ошибки за день — только по ответам на задания этого набора.
+ */
 export function taskHistory(
   attempts: Attempt[],
   tasks: Task[],
@@ -26,8 +30,12 @@ export function taskHistory(
   th: LevelThresholds,
   now: number = Date.now(),
 ): DayLevels[] {
+  const keys = new Set(tasks.flatMap((x) => [x.key, ...(x.extraKeys ?? [])]));
   return levelHistory(
-    attempts.filter((a) => a.module === 'cases'),
+    attempts.filter((a) => {
+      const k = attemptKey(a);
+      return k !== null && keys.has(k);
+    }),
     (upto, end) => {
       const states = statesAt(upto, end);
       const counts = zeroCounts();

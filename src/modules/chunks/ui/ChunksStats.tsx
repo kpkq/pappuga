@@ -221,6 +221,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
         levels={mem.levels}
         th={mem.th}
         knownMarks
+        history={mem.history}
         items={{
           render: (id) => {
             const c = chunksById.get(id);
@@ -306,7 +307,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
                 <div key={k.kind} className="grid grid-cols-[9rem_1fr_3rem] items-center gap-3 text-sm">
                   <span className="truncate text-slate-700">{ERROR_KIND_LABELS[k.kind as ChunkErrorKind] ?? k.kind}</span>
                   <div className="h-3 rounded-full bg-slate-100">
-                    <div className="h-full rounded-full bg-sky-600" style={{ width: `${(k.count / kindMax) * 100}%` }} />
+                    <div className="h-full rounded-full bg-brand-600" style={{ width: `${(k.count / kindMax) * 100}%` }} />
                   </div>
                   <span className="text-right tabular-nums text-slate-600">{k.count}</span>
                 </div>

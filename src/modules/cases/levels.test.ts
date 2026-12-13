@@ -48,7 +48,8 @@ describe('уровни памяти падежей', () => {
     const list = [0, 1, 2].map((d) => att('type-form', id, Number(nounSlot), true, d));
     list.push(att('type-form', id, adjSlot, false, 3));
     const lv = taskLevels([pair], states(list), th);
-    expect(lv.error).toEqual([pair.key]);
+    expect(lv.learning).toEqual([pair.key]);
+    expect(lv.known).toEqual([]);
   });
 
   it('динамика по дням', () => {
@@ -59,5 +60,22 @@ describe('уровни памяти падежей', () => {
     expect(
       hist.slice(-3).map((d) => (Object.keys(d.counts) as (keyof typeof d.counts)[]).find((k) => d.counts[k])),
     ).toEqual(['learning', 'almost', 'known']);
+  });
+});
+
+describe('ошибки за день', () => {
+  it('считаются все неверные ответы дня, повторные тоже, только по своему набору', () => {
+    const task = { key: itemKey('recognition', 's1', 0) };
+    const list = [
+      att('choose-form', 's1', 0, false, 2),
+      att('choose-form', 's1', 0, false, 2),
+      att('choose-form', 's1', 0, true, 2),
+      att('type-form', 's1', 0, false, 2), // другой навык — не в этом наборе
+      att('choose-form', 's1', 0, false, 1),
+    ];
+    const hist = taskHistory(list, [task], (upto, end) => states(upto, end), th, T0 + 2 * DAY);
+    expect(hist.at(-1)!.counts.error).toBe(2);
+    expect(hist.at(-2)!.counts.error).toBe(1);
+    expect(hist.at(-1)!.counts.learning).toBe(1);
   });
 });

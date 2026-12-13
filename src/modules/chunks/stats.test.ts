@@ -125,7 +125,7 @@ describe('memory levels', () => {
     const lv = (id: string, known?: Set<string>) => memoryLevel(id, states, th, known);
     expect(lv('none')).toBe('new');
     expect(lv('none', new Set(['none']))).toBe('forever');
-    expect(lv('err')).toBe('error');
+    expect(lv('err')).toBe('learning'); // последний ответ неверный — серия обнулилась
     expect(lv('l1')).toBe('learning');
     expect(lv('hint')).toBe('learning');
     expect(lv('al')).toBe('almost');
@@ -156,7 +156,9 @@ describe('memory levels', () => {
     const last3 = hist.slice(-3).map((d) => d.counts);
     expect(last3[0]).toMatchObject({ new: 2, learning: 1 });
     expect(last3[1]).toMatchObject({ new: 1, almost: 1, learning: 1 });
-    expect(last3[2]).toMatchObject({ new: 1, known: 1, error: 1 });
+    // b ошибся во 2-й день: уровень «изучается», ошибка — в счётчике дня
+    expect(last3[2]).toMatchObject({ new: 1, known: 1, learning: 1, error: 1 });
+    expect(last3[1].error).toBe(0);
     expect(hist[0].counts.new).toBe(3);
     // дни идут подряд, последний — сегодня
     expect(new Date(hist[6].day).getDate()).toBe(new Date(T0 + 2 * DAY).getDate());
