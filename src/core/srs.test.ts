@@ -48,21 +48,37 @@ describe('computeStates', () => {
   });
 
   it('ошибка обнуляет серию', () => {
-    const list = [att('x', true, t0), att('x', true, t0 + DAY), att('x', false, t0 + 2 * DAY), att('x', true, t0 + 3 * DAY)];
+    const list = [
+      att('x', true, t0),
+      att('x', true, t0 + DAY),
+      att('x', false, t0 + 2 * DAY),
+      att('x', true, t0 + 3 * DAY),
+    ];
     expect(computeStates(list, key, t0 + 3 * DAY + 1).get('x')).toMatchObject({ status: 'learning', streakDays: 1 });
   });
 
   it('свои интервалы модуля', () => {
-    const list = [att('x', true, t0), att('x', true, t0 + DAY), att('x', true, t0 + 2 * DAY), att('x', true, t0 + 3 * DAY), att('x', true, t0 + 4 * DAY), att('x', true, t0 + 5 * DAY)];
+    const list = [
+      att('x', true, t0),
+      att('x', true, t0 + DAY),
+      att('x', true, t0 + 2 * DAY),
+      att('x', true, t0 + 3 * DAY),
+      att('x', true, t0 + 4 * DAY),
+      att('x', true, t0 + 5 * DAY),
+    ];
     const s = computeStates(list, key, t0 + 5 * DAY, { intervals: [1, 2, 3, 5, 7] }).get('x')!;
     expect(s.nextDue).toBe(startOfDay(t0 + 5 * DAY) + 7 * DAY);
   });
 
   it('«удержанные» ответы не продвигают интервал и не рвут серию', () => {
     const holds = (a: Attempt) => a.tags.includes('hinted');
-    const after = computeStates([att('x', true, t0), att('x', true, t0 + DAY, ['hinted'])], key, t0 + DAY + 1, { holds }).get('x')!;
+    const after = computeStates([att('x', true, t0), att('x', true, t0 + DAY, ['hinted'])], key, t0 + DAY + 1, {
+      holds,
+    }).get('x')!;
     expect(after).toMatchObject({ status: 'learning', streakDays: 1 });
-    const onlyHinted = computeStates([att('x', false, t0), att('x', true, t0 + 1000, ['hinted'])], key, t0 + 2000, { holds }).get('x')!;
+    const onlyHinted = computeStates([att('x', false, t0), att('x', true, t0 + 1000, ['hinted'])], key, t0 + 2000, {
+      holds,
+    }).get('x')!;
     expect(onlyHinted).toMatchObject({ status: 'learning', streakDays: 0, due: true });
   });
 
@@ -74,15 +90,21 @@ describe('computeStates', () => {
 
 describe('недавние ошибки (группа «Ошибки»)', () => {
   const now = t0 + 10 * DAY;
-  it('исправленная ошибка за последние 7 дней — ещё в «Ошибках», раньше — уже нет', () => {
+  it('исправленная сегодня ошибка — в «Ошибках», вчерашняя исправленная — уже нет', () => {
+    const today = startOfDay(now);
     const st = computeStates(
-      [att('a', false, now - 6 * DAY), att('a', true, now - 6 * DAY + 1), att('b', false, now - 7 * DAY), att('b', true, now - 5 * DAY)],
+      [
+        att('a', false, today + 1000),
+        att('a', true, today + 2000),
+        att('b', false, today - 1000),
+        att('b', true, today + 3000),
+      ],
       key,
       now,
     );
-    expect(st.get('a')!.lastErrorTs).toBe(now - 6 * DAY);
-    expect(hadRecentError(st.get('a'), now)).toBe(true); // 7-й день, считая сегодня
-    expect(hadRecentError(st.get('b'), now)).toBe(false); // 8 дней назад
+    expect(st.get('a')!.lastErrorTs).toBe(today + 1000);
+    expect(hadRecentError(st.get('a'), now)).toBe(true);
+    expect(hadRecentError(st.get('b'), now)).toBe(false); // ошибка вчера в 23:59
     expect(poolOf(st.get('a'))).not.toBe('errors'); // «Умная» его первым не берёт
   });
   it('последний ответ неверный — в «Ошибках», как бы давно ни был', () => {

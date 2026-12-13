@@ -25,12 +25,12 @@ const att = (itemId: string, slot: number, correct: boolean, ts: number): Attemp
 const single = bank.sentences.filter((s) => s.slots.length === 1).slice(0, 3);
 const [fixed, old, open] = single.map((s) => s.id);
 const data = [
-  // ошибся и исправил 2 дня назад — в «Ошибках»
-  att(fixed, 0, false, NOW - 2 * DAY),
-  att(fixed, 0, true, NOW - 2 * DAY + 1000),
-  // ошибся и исправил 10 дней назад — уже нет
-  att(old, 0, false, NOW - 10 * DAY),
-  att(old, 0, true, NOW - 10 * DAY + 1000),
+  // ошибся и исправил сегодня — в «Ошибках»
+  att(fixed, 0, false, NOW - 2000),
+  att(fixed, 0, true, NOW - 1000),
+  // ошибся и исправил вчера — уже нет
+  att(old, 0, false, NOW - DAY),
+  att(old, 0, true, NOW - DAY + 1000),
   // не исправил — в «Ошибках»
   att(open, 0, false, NOW - DAY),
 ];
@@ -38,14 +38,14 @@ const states = caseStates(data, NOW);
 const settings = { ...DEFAULT_SETTINGS, pool: 'errors' as const, count: 10 };
 
 describe('группа «Ошибки» у падежей', () => {
-  it('недавние ошибки, даже исправленные', () => {
+  it('ошибки сегодня, даже исправленные, и неисправленные', () => {
     expect(countAvailable(bank, settings, states, new Map(), NOW)).toBe(2);
     const exs = buildExercises(bank, settings, Math.random, states, undefined, new Map(), NOW);
     const ids = exs.map((e) => (isSentenceExercise(e) ? e.sentence.id : e.itemId)).sort();
     expect(ids).toEqual([fixed, open].sort());
   });
 
-  it('полоска прогресса: исправленная недавняя ошибка — в «ошибках», не в «изучается»', () => {
+  it('полоска прогресса: исправленная сегодня ошибка — в «ошибках», не в «изучается»', () => {
     const c = poolCounts(bank, DEFAULT_SETTINGS, states, NOW);
     expect(c.errors).toBe(2);
     expect(c.learning).toBe(1); // old

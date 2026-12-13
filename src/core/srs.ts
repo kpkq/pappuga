@@ -158,10 +158,10 @@ export function computeStates(
 
 /**
  * Группа «Ошибки» в настройке подхода и в полосках прогресса (SPEC §8): задания, где ошибался
- * за последние RECENT_ERROR_DAYS дней (сегодня — первый из них), даже если потом ответил верно,
+ * за последние RECENT_ERROR_DAYS дней (1 — только сегодня), даже если потом ответил верно,
  * и где последний ответ неверный (как бы давно это ни было). «Умная» берёт первыми только вторые.
  */
-export const RECENT_ERROR_DAYS = 7;
+export const RECENT_ERROR_DAYS = 1;
 export function hadRecentError(
   st: ItemState | undefined,
   now: number = Date.now(),
@@ -171,10 +171,6 @@ export function hadRecentError(
   if (st.status === 'error') return true;
   return st.lastErrorTs !== undefined && st.lastErrorTs >= addDays(startOfDay(now), -(days - 1));
 }
-
-/** Ошибался сегодня (для «+N» у ошибок). */
-export const erredToday = (st: ItemState | undefined, now: number = Date.now()): boolean =>
-  st?.lastErrorTs !== undefined && st.lastErrorTs >= startOfDay(now);
 
 /** Группа для подбора: новые, ошибки, на повторение, остальные (верно, срок не подошёл). */
 export type Pool = 'new' | 'errors' | 'due' | 'rest';

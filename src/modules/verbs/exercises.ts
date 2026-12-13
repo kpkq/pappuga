@@ -7,7 +7,6 @@ import {
   hadRecentError,
   poolOf,
   smartNewQuota,
-  startOfDay,
   type ItemState,
   type SmartOptions,
 } from '../../core/srs';
@@ -648,17 +647,14 @@ export function rebuildExercises(exs: VerbExercise[], byLemma: Map<string, Verb>
 
 /** Счётчики для полоски прогресса: по заданиям выбранных режимов. */
 export function progressCounts(verbs: Verb[], s: VerbSettings, states: StateMap, now: number = Date.now()) {
-  const counts = { total: 0, new: 0, learning: 0, known: 0, errors: 0, due: 0, errorsToday: 0 };
-  const today = startOfDay(now);
+  const counts = { total: 0, new: 0, learning: 0, known: 0, errors: 0, due: 0 };
   for (const mode of s.modes)
     for (const c of candidates(verbs, s, mode)) {
       counts.total++;
       const state = states.get(candKey(c));
       if (!state) counts.new++;
-      else if (hadRecentError(state, now)) {
-        counts.errors++;
-        if (state.lastErrorTs !== undefined && state.lastErrorTs >= today) counts.errorsToday++;
-      } else if (state.status === 'known') counts.known++;
+      else if (hadRecentError(state, now)) counts.errors++;
+      else if (state.status === 'known') counts.known++;
       else counts.learning++;
       if (state?.due && state.status !== 'error') counts.due++;
     }

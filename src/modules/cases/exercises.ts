@@ -1,7 +1,6 @@
 import type { AttemptDraft } from '../../core/session/useSession';
 import {
   DEFAULT_SMART,
-  erredToday,
   hadRecentError,
   poolOf,
   smartNewQuota,
@@ -52,7 +51,7 @@ export type PoolChoice = 'smart' | 'new' | 'errors' | 'due' | 'hard' | 'all';
 export const POOL_CHOICES: { id: PoolChoice; title: string; hint: string }[] = [
   { id: 'smart', get title() { return t({ ru: 'Умная', pl: 'Inteligentna' }); }, get hint() { return t({ ru: 'Ошибки и повторения, но часть мест — новым (сколько — в настройках)', pl: 'Błędy i powtórki, ale część miejsc dla nowych (ile — w ustawieniach)' }); } },
   { id: 'new', get title() { return t({ ru: 'Новые', pl: 'Nowe' }); }, get hint() { return t({ ru: 'Только то, что ещё не решал', pl: 'Tylko to, czego jeszcze nie rozwiązywałeś' }); } },
-  { id: 'errors', get title() { return t({ ru: 'Ошибки', pl: 'Błędy' }); }, get hint() { return t({ ru: 'Где ошибался за последние 7 дней — даже если потом исправил (сначала неисправленные)', pl: 'Gdzie był błąd w ostatnich 7 dniach — nawet jeśli potem poprawiony (najpierw niepoprawione)' }); } },
+  { id: 'errors', get title() { return t({ ru: 'Ошибки', pl: 'Błędy' }); }, get hint() { return t({ ru: 'Где ошибался сегодня — даже если потом исправил, и неисправленные с прошлых дней (они первыми)', pl: 'Gdzie był błąd dzisiaj — nawet jeśli potem poprawiony — i niepoprawione z wcześniejszych dni (one najpierw)' }); } },
   { id: 'due', get title() { return t({ ru: 'Повторение', pl: 'Powtórka' }); }, get hint() { return t({ ru: 'Всё, что уже решал верно (сначала то, что давно не повторял)', pl: 'Wszystko, co już rozwiązałeś poprawnie (najpierw to, czego dawno nie powtarzałeś)' }); } },
   { id: 'hard', get title() { return t({ ru: 'Трудные слова', pl: 'Trudne słowa' }); }, get hint() { return t({ ru: 'Слова, где ты ошибался в последних 5 ответах: сначала где ошибок больше; задания разных слов вперемешку', pl: 'Słowa z błędem w ostatnich 5 odpowiedziach: najpierw te z większą liczbą błędów; zadania różnych słów na przemian' }); } },
   { id: 'all', get title() { return t({ ru: 'Все', pl: 'Wszystkie' }); }, get hint() { return t({ ru: 'Случайно из всех, без учёта прогресса', pl: 'Losowo ze wszystkich, bez względu na postępy' }); } },
@@ -466,8 +465,6 @@ export interface PoolCounts {
   rest: number;
   learning: number;
   known: number;
-  /** Из «ошибок» — с ошибкой сегодня */
-  errorsToday: number;
 }
 
 const POOL_RANK: Record<Pool, number> = { errors: 0, due: 1, new: 2, rest: 3 };
@@ -517,13 +514,12 @@ export function poolCounts(
   states: StateMap = new Map(),
   now: number = Date.now(),
 ): PoolCounts {
-  const c: PoolCounts = { total: 0, new: 0, errors: 0, due: 0, rest: 0, learning: 0, known: 0, errorsToday: 0 };
+  const c: PoolCounts = { total: 0, new: 0, errors: 0, due: 0, rest: 0, learning: 0, known: 0 };
   for (const cand of candidates(bank, settings)) {
     const st = candState(cand, states);
     c.total++;
     if (recentError(cand, states, now)) {
       c.errors++;
-      if ([cand.key, ...(cand.extraKeys ?? [])].some((k) => erredToday(states.get(k), now))) c.errorsToday++;
       continue;
     }
     c[poolOf(st)]++;

@@ -141,7 +141,7 @@ export const POOL_INFO: Record<'smart' | 'new' | 'errors' | 'due' | 'all', { tit
   }),
   errors: localized({
     title: { ru: 'Ошибки', pl: 'Błędy' },
-    hint: { ru: 'Ошибался за последние 7 дней', pl: 'Błędy z ostatnich 7 dni' },
+    hint: { ru: 'Ошибался сегодня (даже если исправил) и неисправленные с прошлых дней', pl: 'Błąd dzisiaj (nawet poprawiony) i niepoprawione z wcześniejszych dni' },
   }),
   due: localized({
     title: { ru: 'Повторение', pl: 'Powtórka' },

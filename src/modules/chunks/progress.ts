@@ -1,4 +1,4 @@
-import { computeStates, erredToday, hadRecentError, type ItemState } from '../../core/srs';
+import { computeStates, hadRecentError, type ItemState } from '../../core/srs';
 import type { Attempt } from '../../core/types';
 import type { Chunk, ChunkMode, Skill } from './types';
 
@@ -167,8 +167,6 @@ export interface ProgressCounts {
   known: number;
   errors: number;
   due: number;
-  /** Из «ошибок» — с ошибкой сегодня */
-  errorsToday: number;
 }
 
 /** Полоска прогресса: «ошибки» — недавние ошибки, даже исправленные (SPEC §8). */
@@ -178,16 +176,13 @@ export function progressCounts(
   known: ReadonlySet<string> = NO_MARKS,
   now: number = Date.now(),
 ): ProgressCounts {
-  const c: ProgressCounts = { total: 0, new: 0, learning: 0, known: 0, errors: 0, due: 0, errorsToday: 0 };
+  const c: ProgressCounts = { total: 0, new: 0, learning: 0, known: 0, errors: 0, due: 0 };
   for (const id of chunkIds) {
     const st = chunkState(id, states, known);
     const raw = states.get(itemKey('input', id));
     c.total++;
     if (st.status === 'new') c.new++;
-    else if (st.status === 'error' || (!known.has(id) && hadRecentError(raw, now))) {
-      c.errors++;
-      if (erredToday(raw, now)) c.errorsToday++;
-    }
+    else if (st.status === 'error' || (!known.has(id) && hadRecentError(raw, now))) c.errors++;
     else {
       if (st.status === 'known') c.known++;
       else c.learning++;

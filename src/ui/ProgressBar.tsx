@@ -7,8 +7,6 @@ export interface ProgressCounts {
   known: number;
   errors: number;
   due: number;
-  /** Из «ошибок» — сколько заданий с ошибкой сегодня (для «+N») */
-  errorsToday?: number;
 }
 
 /**
@@ -23,11 +21,10 @@ export function ProgressBar({ counts }: { counts: ProgressCounts }) {
   const errors = counts.errors;
   const fresh = counts.new;
   const seg = (n: number) => `${(n / total) * 100}%`;
-  const items: { n: number; label: string; cls: string; today?: number }[] = [
+  const items = [
     { n: known, label: t({ ru: 'выучено', pl: 'opanowane' }), cls: 'bg-brand-700' },
     { n: learning, label: t({ ru: 'изучается', pl: 'w nauce' }), cls: 'bg-brand-200' },
-    // ошибки — за последние 7 дней (SPEC §8), «+N» — из них сегодня
-    { n: errors, label: t({ ru: 'ошибки', pl: 'błędy' }), cls: 'bg-beak-500', today: counts.errorsToday },
+    { n: errors, label: t({ ru: 'ошибки', pl: 'błędy' }), cls: 'bg-beak-500' },
     { n: fresh, label: t({ ru: 'новые', pl: 'nowe' }), cls: 'bg-slate-200' },
   ];
   return (
@@ -45,21 +42,9 @@ export function ProgressBar({ counts }: { counts: ProgressCounts }) {
           <span key={it.label} className="flex items-center gap-1.5">
             <span className={`inline-block size-2 rounded-full ${it.cls}`} />
             {it.label} {it.n}
-            {!!it.today && (
-              <span
-                title={t({ ru: 'ошибся сегодня', pl: 'błąd dzisiaj' })}
-                className="rounded bg-beak-300/40 px-1 tabular-nums text-slate-700"
-              >
-                +{it.today}
-              </span>
-            )}
           </span>
         ))}
-        {counts.due > 0 && (
-          <span className="text-brand-700">
-            · {t({ ru: 'на повторение сегодня', pl: 'do powtórki dziś' })}: {counts.due}
-          </span>
-        )}
+        {counts.due > 0 && <span className="text-brand-700">· {t({ ru: 'на повторение сегодня', pl: 'do powtórki dziś' })}: {counts.due}</span>}
       </div>
     </div>
   );

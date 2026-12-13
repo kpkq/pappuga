@@ -29,8 +29,8 @@ function levelInfo(th: LevelThresholds, knownMarks: boolean): Record<MemoryLevel
     error: {
       label: t({ ru: 'Ошибки', pl: 'Błędy' }),
       hint: t({
-        ru: 'неверных ответов за 7 дней, повторные тоже; +N — сегодня',
-        pl: 'błędnych odpowiedzi w 7 dni, powtórne też; +N — dzisiaj',
+        ru: 'неверных ответов за сегодня, повторные тоже',
+        pl: 'błędnych odpowiedzi dzisiaj, powtórne też',
       }),
     },
     learning: {
@@ -147,8 +147,6 @@ export function MemoryLevelsCard({
   const delta = todayDelta(history);
   // «Ошибки» — не уровень, а неверные ответы за сегодня (из динамики)
   const errorsToday = history?.length ? history[history.length - 1].counts.error : null;
-  // за последние 7 дней (как группа «Ошибки» в подходе), сегодня — «+N»
-  const errorsWeek = history?.length ? history.slice(-7).reduce((n, d) => n + d.counts.error, 0) : 0;
   const learnedToday = delta ? LEARNED.reduce((n, l) => n + delta[l], 0) : 0;
 
   return (
@@ -181,7 +179,7 @@ export function MemoryLevelsCard({
         {MEMORY_LEVELS.map((l) => {
           if (l === 'error' && errorsToday === null) return null;
           const ids = l === 'error' ? [] : levels[l];
-          const n = l === 'error' ? errorsWeek : ids.length;
+          const n = l === 'error' ? (errorsToday ?? 0) : ids.length;
           const expandable = !!items && ids.length > 0;
           const isOpen = expandable && open === l;
           const trainIds = items?.onTrain
@@ -213,7 +211,7 @@ export function MemoryLevelsCard({
                 )}
               </span>
               <span className="flex items-center justify-end gap-1 tabular-nums text-slate-700">
-                {l === 'error' ? <Delta n={errorsToday ?? 0} /> : delta && <Delta n={delta[l]} />}
+                {delta && l !== 'error' && <Delta n={delta[l]} />}
                 {n}
               </span>
             </>
