@@ -163,8 +163,8 @@ export default function HomePage() {
             <h2 className="font-semibold">{t({ ru: 'Падежи — твой прогресс', pl: 'Przypadki — twoje postępy' })}</h2>
             <p className="text-sm text-slate-500">
               {t({
-                ru: 'Выучено = верно в 3 разных дня подряд. Решённое возвращается на повторение через 1, 3, 7 дней.',
-                pl: 'Opanowane = poprawnie w 3 różne dni z rzędu. Rozwiązane wraca do powtórki po 1, 3 i 7 dniach.',
+                ru: 'Выучено = верно 3 раза подряд в срок: сейчас, через 1 день и ещё через 3. Дальше повторение через 7, 14, 30 дней. Ответ раньше срока — тренировка, в зачёт не идёт.',
+                pl: 'Opanowane = poprawnie 3 razy z rzędu w terminie: teraz, po 1 dniu i po kolejnych 3. Dalej powtórki po 7, 14, 30 dniach. Odpowiedź przed terminem to trening, nie liczy się.',
               })}
             </p>
           </div>

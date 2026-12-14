@@ -54,12 +54,13 @@ describe('уровни памяти падежей', () => {
 
   it('динамика по дням', () => {
     const task = { key: itemKey('recognition', 's1', 0) };
-    const list = [0, 1, 2].map((d) => att('choose-form', 's1', 0, true, d));
-    const hist = taskHistory(list, [task], (upto, end) => states(upto, end), th, T0 + 2 * DAY);
+    // в срок: сегодня, через 1 день, ещё через 3 (интервалы падежей 1 → 3 → 7 …); день 3 — ответа нет
+    const list = [0, 1, 4].map((d) => att('choose-form', 's1', 0, true, d));
+    const hist = taskHistory(list, [task], (upto, end) => states(upto, end), th, T0 + 4 * DAY);
     expect(hist).toHaveLength(7);
     expect(
-      hist.slice(-3).map((d) => (Object.keys(d.counts) as (keyof typeof d.counts)[]).find((k) => d.counts[k])),
-    ).toEqual(['learning', 'almost', 'known']);
+      hist.slice(-5).map((d) => (Object.keys(d.counts) as (keyof typeof d.counts)[]).find((k) => d.counts[k])),
+    ).toEqual(['learning', 'almost', 'almost', 'almost', 'known']);
   });
 });
 

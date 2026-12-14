@@ -61,9 +61,10 @@ describe('настройки чанков (этап 13)', () => {
 
   it('свои интервалы и порог', () => {
     const DAY = 86_400_000;
-    const list = [att('c1', 'cloze', true, T0), att('c1', 'cloze', true, T0 + DAY)];
-    const st = chunkStates(list, T0 + DAY, { intervals: [4, 9], knownAfterDays: 2 }).get('input|c1')!;
+    // второй шаг — в срок, через 4 дня
+    const list = [att('c1', 'cloze', true, T0), att('c1', 'cloze', true, T0 + 4 * DAY)];
+    const st = chunkStates(list, T0 + 4 * DAY, { intervals: [4, 9], knownAfterDays: 2 }).get('input|c1')!;
     expect(st.status).toBe('known');
-    expect(st.nextDue).toBe(new Date(2026, 10, 11).getTime());
+    expect(st.nextDue).toBe(new Date(2026, 10, 14).getTime());
   });
 });

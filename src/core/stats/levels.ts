@@ -11,7 +11,7 @@ import type { Attempt } from '../types';
 export const MEMORY_LEVELS = ['new', 'error', 'learning', 'almost', 'known', 'solid', 'forever'] as const;
 export type MemoryLevel = (typeof MEMORY_LEVELS)[number];
 
-/** Пороги уровней в «верных» днях подряд. */
+/** Пороги уровней в шагах серии (верных ответах в срок, см. computeStates). */
 export interface LevelThresholds {
   /** «Выучено» — порог из настроек */
   known: number;

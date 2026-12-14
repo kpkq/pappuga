@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeStates } from '../../core/srs';
+import { computeStates, startOfDay } from '../../core/srs';
 import type { Attempt } from '../../core/types';
 import { chunks } from './data';
 import {
@@ -92,8 +92,13 @@ describe('chunk status', () => {
     const error = [...learning, att('c1', 'cloze', false, T0 + DAY)];
     expect(chunkState('c1', computeStates(error, attemptKey, now))).toMatchObject({ status: 'error', due: true });
 
-    const known = [0, 1, 2].map((d) => att('c1', 'produce', true, T0 + d * DAY));
-    expect(chunkState('c1', computeStates(known, attemptKey, T0 + 3 * DAY)).status).toBe('known');
+    // в срок: сегодня, через 1 день, ещё через 2 (интервалы чанков 1 → 2 → 3 …)
+    const known = [0, 1, 3].map((d) => att('c1', 'produce', true, T0 + d * DAY));
+    const opts = { intervals: [1, 2, 3, 5, 7] };
+    expect(chunkState('c1', computeStates(known, attemptKey, T0 + 3 * DAY, opts)).status).toBe('known');
+    // досрочно (на 3-й день подряд) — ещё не выучено
+    const early = [0, 1, 2].map((d) => att('c1', 'produce', true, T0 + d * DAY));
+    expect(chunkState('c1', computeStates(early, attemptKey, T0 + 2 * DAY, opts)).status).toBe('learning');
   });
   it('counts progress for a topic', () => {
     const states = computeStates([att('a', 'cloze', true, T0), att('b', 'cloze', false, T0)], attemptKey, T0);
@@ -143,9 +148,10 @@ describe('chunk intervals and the smart pool', () => {
     expect(buildChunkExercises(chunks, s, rng(), states)).toHaveLength(fresh.length);
   });
   it('intervals stop growing at 7 days', () => {
-    const list = [0, 1, 2, 3, 4, 5, 6].map((d) => att('c1', 'produce', true, T0 + d * DAY));
-    const st = chunkStates(list, T0 + 6 * DAY).get('input|c1')!;
-    expect(st.nextDue).toBe(new Date(2026, 10, 14).getTime());
+    // в срок: +1, +2, +3, +5, +7 дней — дальше интервал 7 не растёт
+    const list = [0, 1, 3, 6, 11, 18, 25].map((d) => att('c1', 'produce', true, T0 + d * DAY));
+    const st = chunkStates(list, T0 + 25 * DAY).get('input|c1')!;
+    expect(st.nextDue).toBe(startOfDay(T0 + 25 * DAY) + 7 * DAY);
   });
 });
 
@@ -307,12 +313,12 @@ describe('варианты чанка', () => {
     }
   });
   it('«выучено» — только когда закрыты все варианты', () => {
-    // верно в 3 разных дня, но вариант 2 ни разу не спрошен
-    const list = [prod(0, true, T0), prod(1, true, T0 + DAY), prod(0, true, T0 + 2 * DAY)];
-    const now = T0 + 2 * DAY + 1000;
+    // верно в срок 3 раза, но вариант 2 ни разу не спрошен
+    const list = [prod(0, true, T0), prod(1, true, T0 + DAY), prod(0, true, T0 + 3 * DAY)];
+    const now = T0 + 3 * DAY + 1000;
     expect(chunkStates(list, now).get(`input|${withVariants.id}`)!.status).toBe('known');
     expect(chunkStates(list, now, undefined, [withVariants]).get(`input|${withVariants.id}`)!.status).toBe('learning');
-    const all = [...list, prod(2, true, T0 + 2 * DAY + 500)];
+    const all = [...list, prod(2, true, T0 + 3 * DAY + 500)];
     expect(chunkStates(all, now, undefined, [withVariants]).get(`input|${withVariants.id}`)!.status).toBe('known');
   });
   it('«Повторить ошибки» спрашивает тот же вариант', () => {

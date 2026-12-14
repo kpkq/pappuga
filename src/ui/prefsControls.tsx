@@ -284,8 +284,8 @@ export function SelectionRows<T extends SelectionPrefs>({
       <PrefRow
         label={t({ ru: 'Интервалы повторения', pl: 'Odstępy powtórek' })}
         hint={t({
-          ru: 'Через сколько дней повторять после 1-го, 2-го, … «верного» дня подряд',
-          pl: 'Po ilu dniach powtarzać po 1., 2., … „poprawnym” dniu z rzędu',
+          ru: 'Через сколько дней повторять после 1-го, 2-го, … засчитанного ответа. Ответ раньше срока не засчитывается',
+          pl: 'Po ilu dniach powtarzać po 1., 2., … zaliczonej odpowiedzi. Odpowiedź przed terminem się nie liczy',
         })}
       >
         <IntervalsField value={value.intervals} presets={presets} onChange={(intervals) => set({ intervals })} />
@@ -293,13 +293,13 @@ export function SelectionRows<T extends SelectionPrefs>({
       <PrefRow
         label={t({ ru: '«Выучено» после', pl: '„Opanowane” po' })}
         hint={t({
-          ru: 'Верно в столько разных дней подряд. Статусы пересчитаются по всей истории',
-          pl: 'Poprawnie w tylu różnych dniach z rzędu. Statusy przeliczą się dla całej historii',
+          ru: 'Столько верных ответов в срок подряд, без ошибок. Статусы пересчитаются по всей истории',
+          pl: 'Tyle poprawnych odpowiedzi w terminie z rzędu, bez błędów. Statusy przeliczą się dla całej historii',
         })}
       >
         <Choice
           value={value.knownAfterDays}
-          options={[2, 3, 4, 5].map((n) => ({ id: n, title: t({ ru: `${n} дн.`, pl: `${n} dni` }) }))}
+          options={[2, 3, 4, 5].map((n) => ({ id: n, title: t({ ru: `${n} ${n < 5 ? 'раза' : 'раз'}`, pl: `${n} razy` }) }))}
           onChange={(n) => set({ knownAfterDays: n })}
         />
       </PrefRow>

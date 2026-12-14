@@ -19,6 +19,8 @@ const LEVEL_CLS: Record<MemoryLevel, string> = {
 };
 
 const days = (n: number) => `${n} ${tp(n, { ru: ['день', 'дня', 'дней'], pl: ['dzień', 'dni', 'dni'] })}`;
+/** Шаги серии — верные ответы в срок (SPEC §8: ответ раньше срока не засчитывается). */
+const times = (n: number) => `${n} ${tp(n, { ru: ['раз', 'раза', 'раз'], pl: ['raz', 'razy', 'razy'] })}`;
 
 function levelInfo(th: LevelThresholds, knownMarks: boolean): Record<MemoryLevel, { label: string; hint: string }> {
   return {
@@ -43,29 +45,29 @@ function levelInfo(th: LevelThresholds, knownMarks: boolean): Record<MemoryLevel
     almost: {
       label: t({ ru: 'Почти выучено', pl: 'Prawie opanowane' }),
       hint: t({
-        ru: 'ещё один верный день — и выучено',
-        pl: 'jeszcze jeden dobry dzień i opanowane',
+        ru: 'ещё один верный ответ в срок — и выучено',
+        pl: 'jeszcze jedna poprawna odpowiedź w terminie i opanowane',
       }),
     },
     known: {
       label: t({ ru: 'Выучено', pl: 'Opanowane' }),
       hint: t({
-        ru: `верно ${days(th.known)} подряд и больше`,
-        pl: `poprawnie ${days(th.known)} z rzędu lub więcej`,
+        ru: `верно в срок ${times(th.known)} подряд и больше`,
+        pl: `poprawnie w terminie ${times(th.known)} z rzędu lub więcej`,
       }),
     },
     solid: {
       label: t({ ru: 'Закреплено', pl: 'Utrwalone' }),
       hint: t({
-        ru: `${days(th.solid)} подряд и больше, повторение раз в ${days(th.maxInterval)}`,
-        pl: `${days(th.solid)} z rzędu lub więcej, powtórka co ${days(th.maxInterval)}`,
+        ru: `в срок ${times(th.solid)} подряд и больше, повторение раз в ${days(th.maxInterval)}`,
+        pl: `w terminie ${times(th.solid)} z rzędu lub więcej, powtórka co ${days(th.maxInterval)}`,
       }),
     },
     forever: {
       label: t({ ru: 'Навсегда', pl: 'Na zawsze' }),
       hint: t({
-        ru: `${days(th.forever)} подряд и больше${knownMarks ? ' или «Уже знаю»' : ''}`,
-        pl: `${days(th.forever)} z rzędu lub więcej${knownMarks ? ' albo „Już znam”' : ''}`,
+        ru: `в срок ${times(th.forever)} подряд и больше${knownMarks ? ' или «Уже знаю»' : ''}`,
+        pl: `w terminie ${times(th.forever)} z rzędu lub więcej${knownMarks ? ' albo „Już znam”' : ''}`,
       }),
     },
   };

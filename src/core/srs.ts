@@ -6,8 +6,11 @@ import type { Attempt } from './types';
  *
  * new      — ещё не отвечал
  * error    — последний ответ неверный (повторить в первую очередь)
- * learning — верно подряд, но меньше чем в 3 разных дня
- * known    — верно подряд в 3+ разных дня
+ * learning — после последней ошибки засчитано меньше knownAfterDays «шагов»
+ * known    — засчитано knownAfterDays+ шагов
+ * Шаг (streakDays) — день с верным ответом **в срок**: первый верный ответ (после ошибки или впервые),
+ * дальше — верный ответ не раньше nextDue. Досрочный верный ответ (до срока, в том числе повторный
+ * в тот же день) шаг не засчитывает и срок не сдвигает; ошибка сбрасывает серию в ноль (SPEC §8).
  * Выученные и изучаемые снова становятся «на повторение» (due), когда подходит срок.
  */
 export type ItemStatus = 'new' | 'error' | 'learning' | 'known';
@@ -16,7 +19,7 @@ export interface ItemState {
   status: Exclude<ItemStatus, 'new'>;
   /** Пора повторить: ошибка или подошёл срок */
   due: boolean;
-  /** В скольких разных днях подряд (без ошибок) отвечал верно */
+  /** Сколько шагов засчитано после последней ошибки: дней с верным ответом в срок (см. выше) */
   streakDays: number;
   attempts: number;
   /** Первая попытка (для лимита новых в день) */
@@ -28,7 +31,7 @@ export interface ItemState {
   lastErrorTs?: number;
 }
 
-/** Интервал до следующего повторения по числу «верных» дней подряд: 1 → 1 день, 2 → 3, 3 → 7, … */
+/** Интервал до следующего повторения по числу засчитанных шагов: 1 → 1 день, 2 → 3, 3 → 7, … */
 export const INTERVAL_DAYS = [1, 3, 7, 14, 30];
 export const KNOWN_AFTER_DAYS = 3;
 
@@ -85,11 +88,11 @@ export function addDays(dayStart: number, n: number): number {
 }
 
 export interface SrsOptions {
-  /** Интервалы в днях по числу «верных» дней подряд (по умолчанию INTERVAL_DAYS) */
+  /** Интервалы в днях по числу засчитанных шагов (по умолчанию INTERVAL_DAYS) */
   intervals?: number[];
   /** Верные ответы, которые серию не рвут, но и «верным днём» не считаются (например, с подсказкой) */
   holds?: (a: Attempt) => boolean;
-  /** Сколько «верных» дней подряд нужно для «выучено» (по умолчанию KNOWN_AFTER_DAYS) */
+  /** Сколько шагов (верных ответов в срок) нужно для «выучено» (по умолчанию KNOWN_AFTER_DAYS) */
   knownAfterDays?: number;
 }
 
@@ -133,15 +136,20 @@ export function computeStates(
       });
       continue;
     }
-    // верные ответы подряд в конце истории
-    const days = new Set<number>();
-    for (let i = list.length - 1; i >= 0 && list[i].correct; i--)
-      if (!opts.holds?.(list[i])) days.add(startOfDay(list[i].ts));
-    const streakDays = days.size;
+    // верные ответы после последней ошибки: шаг — только в срок (досрочный ответ не засчитывается)
+    let from = list.length;
+    while (from > 0 && list[from - 1].correct) from--;
+    let streakDays = 0;
+    let nextDue: number | undefined;
+    for (let i = from; i < list.length; i++) {
+      if (opts.holds?.(list[i])) continue;
+      const day = startOfDay(list[i].ts);
+      if (nextDue !== undefined && day < nextDue) continue; // досрочно
+      streakDays++;
+      nextDue = addDays(day, intervals[Math.min(streakDays, intervals.length) - 1]);
+    }
     // только «удержанные» ответы (например, все с подсказкой) — срок уже подошёл
-    const nextDue = streakDays
-      ? addDays(startOfDay(last.ts), intervals[Math.min(streakDays, intervals.length) - 1])
-      : startOfDay(last.ts);
+    if (nextDue === undefined) nextDue = startOfDay(last.ts);
     out.set(key, {
       status: streakDays >= knownAfter ? 'known' : 'learning',
       due: now >= nextDue,

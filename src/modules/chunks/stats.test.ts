@@ -100,8 +100,13 @@ describe('memory levels', () => {
   const th = levelThresholds(srs);
   const at = (itemId: string, correct: boolean, day: number, extra: Partial<Attempt> = {}) =>
     att(itemId, correct, { ts: T0 + day * DAY, ...extra });
-  // id → число «верных» дней подряд
-  const streak = (id: string, n: number) => Array.from({ length: n }, (_, d) => at(id, true, d));
+  // id → n верных ответов, каждый в срок (через 1, 2, 3, 5, 7, 7… дней): серия n шагов
+  const onTimeDays = (n: number) => {
+    const out = [0];
+    for (let k = 1; k < n; k++) out.push(out[k - 1] + srs.intervals[Math.min(k, srs.intervals.length) - 1]);
+    return out;
+  };
+  const streak = (id: string, n: number) => onTimeDays(n).map((d) => at(id, true, d));
 
   it('пороги из настроек', () => {
     expect(th).toEqual({ known: 3, solid: 5, forever: 8, maxInterval: 7 });
@@ -121,7 +126,7 @@ describe('memory levels', () => {
       ...streak('so', 6),
       ...streak('fo', 8),
     ];
-    const states = chunkStates(data, T0 + 20 * DAY, srs);
+    const states = chunkStates(data, T0 + 40 * DAY, srs);
     const lv = (id: string, known?: Set<string>) => memoryLevel(id, states, th, known);
     expect(lv('none')).toBe('new');
     expect(lv('none', new Set(['none']))).toBe('forever');
@@ -136,33 +141,34 @@ describe('memory levels', () => {
 
   it('незакрытые варианты держат на «почти выучено»', () => {
     const chunk = { id: 'v', variants: [{ pl: 'x', ru: 'y' }] };
-    const states = chunkStates(streak('v', 6), T0 + 20 * DAY, srs, [chunk]);
+    const states = chunkStates(streak('v', 6), T0 + 40 * DAY, srs, [chunk]);
     expect(memoryLevel('v', states, th)).toBe('almost');
   });
 
   it('memoryLevels группирует и сортирует по сроку', () => {
     const data = [...streak('a', 1), at('b', true, 5)];
-    const states = chunkStates(data, T0 + 20 * DAY, srs);
+    const states = chunkStates(data, T0 + 40 * DAY, srs);
     const out = memoryLevels(['a', 'b', 'c'], states, th);
     expect(out.learning).toEqual(['a', 'b']);
     expect(out.new).toEqual(['c']);
   });
 
   it('динамика: уровни на конец каждого дня', () => {
-    const data = [...streak('a', 3), at('b', true, 1), at('b', false, 2)];
+    // a — в срок в дни 0, 1, 3; b — верно в день 1, ошибка в день 3
+    const data = [...streak('a', 3), at('b', true, 1), at('b', false, 3)];
     const chunkList = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
-    const hist = memoryHistory(data, chunkList, srs, T0 + 2 * DAY);
-    expect(hist).toHaveLength(7); // ответы только 3 дня — но не меньше недели
-    const last3 = hist.slice(-3).map((d) => d.counts);
-    expect(last3[0]).toMatchObject({ new: 2, learning: 1 });
-    expect(last3[1]).toMatchObject({ new: 1, almost: 1, learning: 1 });
-    // b ошибся во 2-й день: уровень «изучается», ошибка — в счётчике дня
-    expect(last3[2]).toMatchObject({ new: 1, known: 1, learning: 1, error: 1 });
-    expect(last3[1].error).toBe(0);
+    const hist = memoryHistory(data, chunkList, srs, T0 + 3 * DAY);
+    expect(hist).toHaveLength(7); // ответы только 4 дня — но не меньше недели
+    const last4 = hist.slice(-4).map((d) => d.counts);
+    expect(last4[0]).toMatchObject({ new: 2, learning: 1 });
+    expect(last4[1]).toMatchObject({ new: 1, almost: 1, learning: 1 });
+    expect(last4[2]).toMatchObject({ new: 1, almost: 1, learning: 1, error: 0 });
+    // b ошибся в 3-й день: уровень «изучается», ошибка — в счётчике дня
+    expect(last4[3]).toMatchObject({ new: 1, known: 1, learning: 1, error: 1 });
     expect(hist[0].counts.new).toBe(3);
     // дни идут подряд, последний — сегодня
-    expect(new Date(hist[6].day).getDate()).toBe(new Date(T0 + 2 * DAY).getDate());
-    expect(new Date(hist[5].day).getDate()).toBe(new Date(T0 + DAY).getDate());
+    expect(new Date(hist[6].day).getDate()).toBe(new Date(T0 + 3 * DAY).getDate());
+    expect(new Date(hist[5].day).getDate()).toBe(new Date(T0 + 2 * DAY).getDate());
   });
 
   it('динамика не длиннее 30 дней', () => {

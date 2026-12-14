@@ -39,12 +39,30 @@ describe('computeStates', () => {
     expect(s.streakDays).toBe(1);
   });
 
-  it('верно в 3 разных дня подряд — выучено, интервал 7 дней', () => {
-    const list = [att('x', true, t0), att('x', true, t0 + DAY), att('x', true, t0 + 3 * DAY)];
-    const s = computeStates(list, key, t0 + 3 * DAY + 1000).get('x')!;
+  it('верно в срок 3 раза (через 1 и 3 дня) — выучено, интервал 7 дней', () => {
+    const list = [att('x', true, t0), att('x', true, t0 + DAY), att('x', true, t0 + 4 * DAY)];
+    const s = computeStates(list, key, t0 + 4 * DAY + 1000).get('x')!;
     expect(s).toMatchObject({ status: 'known', streakDays: 3, due: false });
-    expect(s.nextDue).toBe(startOfDay(t0 + 3 * DAY) + 7 * DAY);
-    expect(computeStates(list, key, t0 + 10 * DAY).get('x')!.due).toBe(true);
+    expect(s.nextDue).toBe(startOfDay(t0 + 4 * DAY) + 7 * DAY);
+    expect(computeStates(list, key, t0 + 11 * DAY).get('x')!.due).toBe(true);
+  });
+
+  it('досрочный верный ответ шаг не засчитывает и срок не сдвигает', () => {
+    // пн, вт — в срок; ср, чт — досрочно (срок — пт); пт — в срок
+    const early = [0, 1, 2, 3].map((d) => att('x', true, t0 + d * DAY));
+    const s = computeStates(early, key, t0 + 3 * DAY + 1000).get('x')!;
+    expect(s).toMatchObject({ status: 'learning', streakDays: 2, due: false });
+    expect(s.nextDue).toBe(startOfDay(t0 + DAY) + 3 * DAY);
+    const onTime = computeStates([...early, att('x', true, t0 + 4 * DAY)], key, t0 + 4 * DAY + 1000).get('x')!;
+    expect(onTime).toMatchObject({ status: 'known', streakDays: 3 });
+    // много верных ответов в один день — один шаг
+    const sameDay = [1, 2, 3].map((h) => att('y', true, t0 + h * 1000));
+    expect(computeStates(sameDay, key, t0 + 4000).get('y')!.streakDays).toBe(1);
+  });
+
+  it('досрочная ошибка всё равно сбрасывает серию', () => {
+    const list = [att('x', true, t0), att('x', true, t0 + DAY), att('x', false, t0 + 2 * DAY), att('x', true, t0 + 2 * DAY + 1)];
+    expect(computeStates(list, key, t0 + 2 * DAY + 2).get('x')).toMatchObject({ status: 'learning', streakDays: 1 });
   });
 
   it('ошибка обнуляет серию', () => {
@@ -58,16 +76,11 @@ describe('computeStates', () => {
   });
 
   it('свои интервалы модуля', () => {
-    const list = [
-      att('x', true, t0),
-      att('x', true, t0 + DAY),
-      att('x', true, t0 + 2 * DAY),
-      att('x', true, t0 + 3 * DAY),
-      att('x', true, t0 + 4 * DAY),
-      att('x', true, t0 + 5 * DAY),
-    ];
-    const s = computeStates(list, key, t0 + 5 * DAY, { intervals: [1, 2, 3, 5, 7] }).get('x')!;
-    expect(s.nextDue).toBe(startOfDay(t0 + 5 * DAY) + 7 * DAY);
+    // в срок: 0, +1, +2, +3, +5, +7 дней
+    const list = [0, 1, 3, 6, 11, 18].map((d) => att('x', true, t0 + d * DAY));
+    const s = computeStates(list, key, t0 + 18 * DAY, { intervals: [1, 2, 3, 5, 7] }).get('x')!;
+    expect(s.streakDays).toBe(6);
+    expect(s.nextDue).toBe(startOfDay(t0 + 18 * DAY) + 7 * DAY);
   });
 
   it('«удержанные» ответы не продвигают интервал и не рвут серию', () => {
