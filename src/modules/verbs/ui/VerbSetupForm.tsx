@@ -3,7 +3,7 @@ import { startOfDay } from '../../../core/srs';
 import { useMemo } from 'react';
 import { t } from '../../../core/i18n';
 import { ProgressBar } from '../../../ui/ProgressBar';
-import { wordsAndTasks } from '../../../ui/HardWordsCard';
+import { HardDoneNote } from '../../../ui/HardWordsCard';
 import { hardWordCount } from '../../../core/hardWords';
 import { verbs } from '../data';
 import {
@@ -63,7 +63,7 @@ export function VerbSetupForm({
     for (const p of POOLS) out[p] = pickCandidates(verbs, { ...settings, pool: p }, Math.random, states, { words }).length;
     return out;
   }, [settings, states, words]);
-  // «Трудные слова»: и глаголов, и заданий с ними
+  // «Трудные слова»: число глаголов (не заданий); все засчитаны сегодня — плашка «второй круг»
   const hardVerbs = useMemo(
     () =>
       hardWordCount(
@@ -161,22 +161,27 @@ export function VerbSetupForm({
 
       <section className="space-y-3 rounded-lg border border-slate-200 bg-white p-4">
         <h2 className="text-sm font-medium text-slate-500">{t({ ru: 'Какие формы', pl: 'Jakie formy' })}</h2>
+        <HardDoneNote
+          total={hardVerbs.total}
+          left={hardVerbs.left}
+          noun={{ ru: 'трудные глаголы', pl: 'trudne czasowniki' }}
+        />
         <div className="flex flex-wrap gap-2">
           {POOLS.map((p) => (
             <button key={p} title={POOL_INFO[p].hint} className={chip(settings.pool === p)} onClick={() => set({ pool: p })}>
-              {POOL_INFO[p].title}{' '}
-              <span className="opacity-70">
-                {p === 'hard'
-                  ? wordsAndTasks(hardVerbs, poolCount[p], {
-                      ru: ['глагол', 'глагола', 'глаголов'],
-                      pl: ['czasownik', 'czasowniki', 'czasowników'],
-                    })
-                  : poolCount[p]}
-              </span>
+              {POOL_INFO[p].title} <span className="opacity-70">{p === 'hard' ? hardVerbs.total : poolCount[p]}</span>
             </button>
           ))}
         </div>
         <p className="text-xs text-slate-500">{POOL_INFO[settings.pool].hint}</p>
+        {settings.pool === 'hard' && (
+          <p className="text-xs text-slate-500">
+            {t({
+              ru: 'Только режимы с вводом — «Проспрягай», «Заполни таблицу», «В предложении», какие бы ни были выбраны выше: ошибся — напиши форму сам.',
+              pl: 'Tylko tryby z wpisywaniem — „Odmień”, „Uzupełnij tabelę”, „W zdaniu”, niezależnie od wyboru wyżej: był błąd — napisz formę sam.',
+            })}
+          </p>
+        )}
         <ProgressBar counts={counts} before={before} />
         <p className="text-xs text-slate-400">
           {t({

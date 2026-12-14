@@ -116,7 +116,8 @@ export default function CasesTrain() {
 
   const start = () => {
     saveSettings(settings);
-    if (settings.twoPhase) {
+    // «Трудные слова» — без «Двух фаз»: только режимы с вводом (effectiveSettings)
+    if (settings.twoPhase && settings.pool !== 'hard') {
       const { exercises, phaseSize } = buildTwoPhase(bank, settings, Math.random, states, casesSmart(states), words);
       startWith(exercises, phaseSize);
     } else startWith(buildExercises(bank, settings, Math.random, states, casesSmart(states), words));

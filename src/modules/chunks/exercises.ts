@@ -1,7 +1,7 @@
 import { pickOne, shuffle, type Rng } from '../../core/random';
 import type { AttemptDraft } from '../../core/session/useSession';
 import { DEFAULT_SMART, hadRecentError, smartNewQuota, type SmartOptions } from '../../core/srs';
-import { hardOrder, NO_WORDS, recoveredPicks, type WordSets } from '../../core/hardWords';
+import { hardOrder, hardWordCount, NO_WORDS, recoveredPicks, type WordSets } from '../../core/hardWords';
 import type { Attempt } from '../../core/types';
 import { checkTyped } from './check';
 import { chunkState, itemKey, LADDER, nextStage, variantChoices, type StateMap, type VariantResults } from './progress';
@@ -139,6 +139,10 @@ export function countAvailable(
         : inPool(s.pool, groupOf(c, states)),
   ).length;
 }
+
+/** Трудные фразы под фильтры: всего и не засчитанных сегодня — для плашки «второй круг». */
+export const hardPhrasesAvailable = (chunks: Chunk[], s: ChunkSettings, known: ReadonlySet<string>, words: WordSets) =>
+  hardWordCount(candidates(chunks, s, known), (c) => [c.id], words.hard);
 
 /** Поведение подбора из настроек модуля (prefs.ts). */
 export interface BuildOptions {

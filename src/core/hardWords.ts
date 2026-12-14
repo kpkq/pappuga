@@ -187,7 +187,10 @@ export function recoveredPicks<T>(
   return out;
 }
 
-/** Что нужно подбору: трудные слова и недавно вышедшие из них. */
+/**
+ * Что нужно подбору: трудные слова и недавно вышедшие из них. Засчитанные сегодня остаются
+ * в группе, но в конце очереди (hardOrder): решать их дальше можно — это уже второй круг.
+ */
 export interface WordSets {
   hard: HardMap;
   recovered: ReadonlyMap<string, number>;
@@ -206,9 +209,16 @@ export function taskPriority(st: ItemState | undefined): number {
   return st.lastErrorTs !== undefined ? 1 : 2;
 }
 
-/** Сколько разных трудных слов в заданиях (у пары — оба слова, если оба трудные). */
-export function hardWordCount<T>(items: T[], keysOf: (t: T) => string[], hard: HardMap): number {
+/**
+ * Трудные слова в заданиях (у пары — оба слова, если оба трудные): сколько всего и сколько из них
+ * сегодня ещё не засчитано. total > 0 и left = 0 — всё прорешано, дальше второй круг.
+ */
+export function hardWordCount<T>(
+  items: T[],
+  keysOf: (t: T) => string[],
+  hard: HardMap,
+): { total: number; left: number } {
   const words = new Set<string>();
   for (const it of items) for (const k of keysOf(it)) if (hard.has(k)) words.add(k);
-  return words.size;
+  return { total: words.size, left: [...words].filter((k) => !hard.get(k)!.doneToday).length };
 }

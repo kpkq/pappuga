@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { HARD_EXIT_DAYS, HARD_WINDOW, RECOVERED_DAYS, RECOVERED_SLOTS, type WordProgress } from '../core/hardWords';
-import { t, tp } from '../core/i18n';
+import { t } from '../core/i18n';
 import { Card } from './stats';
 
 const TOP = 10;
@@ -98,14 +98,27 @@ export function HardWordsCard({
   );
 }
 
-const WORD_FORMS = { ru: ['слово', 'слова', 'слов'], pl: ['słowo', 'słowa', 'słów'] } as const;
-
-/** Подпись кнопки группы «Трудные слова»: «12 слов · 165 заданий» (слов и заданий с ними под фильтры). */
-export function wordsAndTasks(
-  words: number,
-  tasks: number,
-  forms: { ru: readonly [string, string, string]; pl: readonly [string, string, string] } = WORD_FORMS,
-): string {
-  const task = tp(tasks, { ru: ['задание', 'задания', 'заданий'], pl: ['zadanie', 'zadania', 'zadań'] });
-  return `${words} ${tp(words, forms as Parameters<typeof tp>[1])} · ${tasks} ${task}`;
+/**
+ * Плашка над выбором группы (SPEC §8): все трудные слова под выбранные фильтры сегодня уже засчитаны.
+ * Группа остаётся доступной — дальше второй круг; пользователь должен это знать.
+ */
+export function HardDoneNote({
+  total,
+  left,
+  noun = { ru: 'трудные слова', pl: 'trudne słowa' },
+}: {
+  total: number;
+  left: number;
+  noun?: { ru: string; pl: string };
+}) {
+  if (!total || left) return null;
+  return (
+    <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-900">
+      ✓{' '}
+      {t({
+        ru: `Ты сегодня прорешал все ${noun.ru} (${total}) — день им засчитан. Можно решать дальше, но это уже второй круг: к выходу из трудных он не приближает, следующий день засчитается завтра.`,
+        pl: `Dziś przerobiłeś wszystkie ${noun.pl} (${total}) — dzień zaliczony. Możesz ćwiczyć dalej, ale to już druga runda: nie przybliża wyjścia z trudnych, kolejny dzień zaliczy się jutro.`,
+      })}
+    </p>
+  );
 }

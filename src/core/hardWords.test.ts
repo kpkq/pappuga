@@ -154,6 +154,18 @@ describe('порядок внутри трудного слова', () => {
 
   it('hardWordCount — разные трудные слова в заданиях', () => {
     const hard = hardMap(wordProgress([att('a', false, 1), att('b', false, 1)], (a) => a.itemId, NOW).hard);
-    expect(hardWordCount(['a', 'ab', 'c'], (s) => [...s], hard)).toBe(2);
+    expect(hardWordCount(['a', 'ab', 'c'], (s) => [...s], hard)).toEqual({ total: 2, left: 2 });
+  });
+
+  it('засчитанное сегодня слово остаётся в группе, но не в «осталось»', () => {
+    const p = wordProgress([att('a', false, 1), att('b', false, 1), att('a', true, 0)], (a) => a.itemId, NOW);
+    const hard = hardMap(p.hard);
+    expect(hard.get('a')!.doneToday).toBe(true);
+    expect(hardWordCount(['a', 'b'], (s) => [s], hard)).toEqual({ total: 2, left: 1 });
+    // всё прорешано — группа не пустеет, засчитанные идут вторым кругом
+    const p2 = wordProgress([att('a', false, 1), att('a', true, 0)], (a) => a.itemId, NOW);
+    const h2 = hardMap(p2.hard);
+    expect(hardWordCount(['a1'], () => ['a'], h2)).toEqual({ total: 1, left: 0 });
+    expect(hardOrder(['a1', 'a2'], () => ['a'], h2, Math.random)).toHaveLength(2);
   });
 });

@@ -145,8 +145,14 @@ export const DEFAULT_SETTINGS: SessionSettings = {
 };
 
 /** В режиме «Две фазы» выбор режимов не участвует: подбор идёт по прогрессу ввода. */
+/**
+ * «Трудные слова» — только режимы с вводом, какие бы ни были выбраны: ошибся в слове — честная
+ * проверка в том, чтобы написать форму самому, а не выбрать (SPEC §8).
+ */
+export const HARD_MODES: CasesMode[] = ['type-form', 'decline', 'pronouns'];
+
 export const effectiveSettings = (s: SessionSettings): SessionSettings =>
-  s.twoPhase ? { ...s, modes: ['type-form'] } : s;
+  s.pool === 'hard' ? { ...s, twoPhase: false, modes: HARD_MODES } : s.twoPhase ? { ...s, modes: ['type-form'] } : s;
 
 export interface ContentBank {
   sentences: Sentence[];
@@ -553,6 +559,7 @@ export function countAvailable(
   now: number = Date.now(),
 ): number {
   const items = new Set<string>();
+  if (s.pool === 'hard') s = effectiveSettings(s);
   for (const c of candidates(bank, s)) {
     const ok =
       s.pool === 'hard'
@@ -565,9 +572,9 @@ export function countAvailable(
   return items.size;
 }
 
-/** Сколько трудных слов в заданиях под фильтры — для кнопки «Трудные слова». */
-export const hardWordsAvailable = (bank: ContentBank, s: SessionSettings, words: WordSets): number =>
-  hardWordCount(candidates(bank, s), (c) => c.lemmas, words.hard);
+/** Трудные слова в заданиях под фильтры (всего и не засчитанных сегодня) — для кнопки и плашки. */
+export const hardWordsAvailable = (bank: ContentBank, s: SessionSettings, words: WordSets) =>
+  hardWordCount(candidates(bank, effectiveSettings({ ...s, pool: 'hard' })), (c) => c.lemmas, words.hard);
 
 export { SMART_NEW_QUOTA } from '../../core/srs';
 
@@ -597,6 +604,7 @@ export function buildExercises(
   words: WordSets = NO_WORDS,
   now: number = Date.now(),
 ): CasesExercise[] {
+  if (settings.pool === 'hard') settings = effectiveSettings(settings);
   const cands = candidates(bank, settings);
   const pool = settings.pool ?? 'smart';
   let picked: Candidate[];

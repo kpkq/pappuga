@@ -23,7 +23,7 @@ import { CASE_LABELS, caseHint } from '../labels';
 import { SKILL_LABELS, skillOfMode } from '../progress';
 import { CASES, type Case } from '../types';
 import { ProgressBar } from '../../../ui/ProgressBar';
-import { wordsAndTasks } from '../../../ui/HardWordsCard';
+import { HardDoneNote } from '../../../ui/HardWordsCard';
 import { startOfDay } from '../../../core/srs';
 import { casesPrefs, casesSmart } from '../prefs';
 import { t } from '../../../core/i18n';
@@ -63,9 +63,10 @@ export function SetupForm({
   const available = useMemo(() => countAvailable(bank, eff, states, words), [eff, states, words]);
   const counts = useMemo(() => poolCounts(bank, eff, states), [eff, states]);
   const before = useMemo(() => poolCounts(bank, eff, dayStart, startOfDay(Date.now())), [eff, dayStart]);
-  const poolCount = (p: PoolChoice) => countAvailable(bank, { ...eff, pool: p }, states, words);
-  // «Трудные слова»: и слов, и заданий с ними — иначе 165 заданий выглядят как 165 слов
-  const hardLabel = () => wordsAndTasks(hardWordsAvailable(bank, eff, words), poolCount('hard'));
+  // у каждой группы свои режимы: «Трудные слова» — только с вводом (effectiveSettings)
+  const poolCount = (p: PoolChoice) => countAvailable(bank, effectiveSettings({ ...settings, pool: p }), states, words);
+  // «Трудные слова» — число слов (не заданий); все засчитаны сегодня — плашка «второй круг»
+  const hard = useMemo(() => hardWordsAvailable(bank, settings, words), [settings, words]);
   const sentenceMode = eff.modes.some(isSentenceMode);
   const skills = [...new Set(eff.modes.map(skillOfMode))];
   const allSelected = !settings.twoPhase && visible.every((m) => settings.modes.includes(m));
@@ -183,6 +184,7 @@ export function SetupForm({
             {t({ ru: 'прогресс', pl: 'postępy' })}: {skills.map((s) => SKILL_LABELS[s]).join(' + ')}
           </span>
         </div>
+        <HardDoneNote total={hard.total} left={hard.left} />
         <div className="flex flex-wrap gap-2">
           {POOL_CHOICES.map((p) => (
             <button
@@ -191,11 +193,19 @@ export function SetupForm({
               className={chip(settings.pool === p.id)}
               onClick={() => set({ pool: p.id })}
             >
-              {p.title} <span className="opacity-70">{p.id === 'hard' ? hardLabel() : poolCount(p.id)}</span>
+              {p.title} <span className="opacity-70">{p.id === 'hard' ? hard.total : poolCount(p.id)}</span>
             </button>
           ))}
         </div>
         <p className="text-xs text-slate-500">{POOL_CHOICES.find((p) => p.id === settings.pool)?.hint}</p>
+        {settings.pool === 'hard' && (
+          <p className="text-xs text-slate-500">
+            {t({
+              ru: 'Только режимы с вводом — «Впиши форму», «Просклоняй», «Местоимения», какие бы ни были выбраны выше: ошибся — напиши форму сам.',
+              pl: 'Tylko tryby z wpisywaniem — „Wpisz formę”, „Odmień”, „Zaimki”, niezależnie od wyboru wyżej: był błąd — napisz formę sam.',
+            })}
+          </p>
+        )}
         {settings.pool === 'smart' && <NewLimitNote left={casesSmart(states).newLeft} />}
         <ProgressBar counts={counts} before={before} />
       </section>

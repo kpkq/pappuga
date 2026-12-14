@@ -2,7 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { NO_WORDS, RECOVERED_SLOTS, wordSets } from '../../core/hardWords';
 import type { Attempt } from '../../core/types';
 import { bank } from './data';
-import { buildExercises, countAvailable, DEFAULT_SETTINGS, hardWordsAvailable, isSentenceExercise } from './exercises';
+import {
+  buildExercises,
+  countAvailable,
+  DEFAULT_SETTINGS,
+  HARD_MODES,
+  hardWordsAvailable,
+  isSentenceExercise,
+} from './exercises';
 import { caseWords } from './hardWords';
 import { caseStates } from './prefs';
 
@@ -25,7 +32,9 @@ const att = (lemma: string, correct: boolean, daysAgo = 1, extra: Partial<Attemp
 const lemmasOf = (e: ReturnType<typeof buildExercises>[number]) =>
   isSentenceExercise(e)
     ? [e.sentence.slots[e.slotIdx].lemma, ...(e.pair ? [e.sentence.slots[e.pair.slotIdx].lemma] : [])]
-    : [];
+    : e.mode === 'decline'
+      ? [e.adjective?.lemma ?? e.lexeme.lemma]
+      : [];
 
 describe('caseWords', () => {
   it('слово — лемма; чужие модули и ответы без леммы не считаются', () => {
@@ -45,6 +54,12 @@ describe('группа «Трудные слова»', () => {
     const exs = buildExercises(bank, settings, Math.random, new Map(), undefined, words, NOW);
     expect(exs.length).toBe(Math.min(10, n));
     for (const e of exs) expect(lemmasOf(e)).toContain(lemma);
+  });
+
+  it('только режимы с вводом, какие бы ни были выбраны', () => {
+    const exs = buildExercises(bank, { ...settings, modes: ['choose-form', 'find-error'] }, Math.random, new Map(), undefined, words, NOW);
+    expect(exs.length).toBeGreaterThan(0);
+    for (const e of exs) expect(HARD_MODES).toContain(e.mode);
   });
 
   it('без трудных слов — пусто', () => {
@@ -105,8 +120,8 @@ describe('«Трудные слова»: внутри слова — снача�
     const wrong = own[own.length - 1];
     const list: Attempt[] = [
       // остальные предложения слова решены верно, одно — с ошибкой
-      ...own.slice(0, -1).map((s) => att(lemma, true, 2, { itemId: s.id, slot: 0 })),
-      att(lemma, false, 1, { itemId: wrong.id, slot: 0 }),
+      ...own.slice(0, -1).map((s) => att(lemma, true, 2, { itemId: s.id, slot: 0, mode: 'type-form' })),
+      att(lemma, false, 1, { itemId: wrong.id, slot: 0, mode: 'type-form' }),
     ];
     const words = wordSets(caseWords(list, NOW));
     const states = caseStates(list, NOW);
@@ -115,6 +130,6 @@ describe('«Трудные слова»: внутри слова — снача�
       const [e] = buildExercises(bank, s1, Math.random, states, undefined, words, NOW);
       expect(isSentenceExercise(e) && e.sentence.id).toBe(wrong.id);
     }
-    expect(hardWordsAvailable(bank, s1, words)).toBe(1);
+    expect(hardWordsAvailable(bank, s1, words)).toEqual({ total: 1, left: 1 });
   });
 });
