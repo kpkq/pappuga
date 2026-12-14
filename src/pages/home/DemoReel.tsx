@@ -39,6 +39,8 @@ interface DemoState {
   /** выбрано правило «Предлоги с Dopełniaczem» */
   rule: boolean;
   answered: boolean;
+  /** форма подхода, открытая кнопкой «Тренировать» из статистики (правило уже выбрано) */
+  preset: boolean;
 }
 
 interface Step {
@@ -50,11 +52,13 @@ interface Step {
   hold: number;
 }
 
-const START: DemoState = { scene: 'pick', caseD: false, rulesOpen: false, rule: false, answered: false };
+const START: DemoState = { scene: 'pick', caseD: false, rulesOpen: false, rule: false, answered: false, preset: false };
 
 /** Пример задания — настоящее предложение из банка на выбранное правило (prep_gen-001: Idę do sklepu po chleb). */
 const SAMPLE = sentences.find((x) => x.id === 'prep_gen-001');
 const RULE_ID = SAMPLE?.slots[0].rule ?? 'prep_gen';
+/** Слабое место в макете статистики — правило примера ошибки в итоге (verb_na_loc-010). */
+const WEAK_RULE = 'verb_na_loc';
 
 // /train открывается на «Падежах» с настройками по умолчанию («Выбери форму», 10 вопросов, «Умная»).
 const STEPS: Step[] = [
@@ -67,7 +71,7 @@ const STEPS: Step[] = [
   { set: { scene: 'setup' }, target: 'mode', hold: 1200 },
   { target: 'count', hold: 1000 },
   { target: 'pool', hold: 1600 },
-  { set: { scene: 'filter' }, target: 'case-D', hold: 900 },
+  { set: { scene: 'filter' }, target: 'case-D', hold: 2400 },
   { click: true, set: { caseD: true }, hold: 800 },
   { target: 'rules', hold: 800 },
   { click: true, set: { rulesOpen: true }, hold: 800 },
@@ -79,10 +83,15 @@ const STEPS: Step[] = [
   { target: 'answer', hold: 1000 },
   { click: true, set: { answered: true }, hold: 1500 },
   { target: 'rule-box', hold: 3000 },
-  { set: { scene: 'summary' }, target: 'retry', hold: 3000 },
-  { set: { scene: 'stats' }, target: 'home', hold: 900 },
-  { target: 'weak', hold: 2400 },
-  { click: true, hold: 900 },
+  { set: { scene: 'summary' }, target: 'retry', hold: 2600 },
+  { target: 'nav-stats', hold: 900 },
+  { click: true, hold: 500 },
+  { set: { scene: 'stats' }, target: 'home', hold: 800 },
+  { target: 'weak', hold: 1800 },
+  { click: true, hold: 500 },
+  // «Тренировать» открывает форму подхода с этим правилом (CasesTrain: preset из presetFromTag)
+  { set: { preset: true, rulesOpen: false }, target: 'rules', hold: 2600 },
+  { target: 'start', hold: 1400 },
 ];
 
 /** Состояние макета на шаге i — свёртка всех `set` до него (чтобы можно было прыгать по сценам). */
@@ -111,7 +120,8 @@ export function DemoReel() {
 
   const state = stateAt(i);
   const step = STEPS[i];
-  const screen = state.scene === 'pick' || state.scene === 'setup' || state.scene === 'filter' ? 'train' : state.scene;
+  const screen =
+    state.scene === 'pick' || state.scene === 'setup' || state.scene === 'filter' || state.preset ? 'train' : state.scene;
 
   // крутим, только пока макет на экране
   useEffect(() => {
@@ -167,14 +177,14 @@ export function DemoReel() {
       pl: 'Ustaw serię: tryby, liczbę pytań i jakie zadania brać',
     }),
     filter: t({
-      ru: 'Хочешь подтянуть конкретное — выбери падеж и правило',
-      pl: 'Chcesz podciągnąć coś konkretnego — wybierz przypadek i regułę',
+      ru: 'Ничего не выбрано — тренируешь всё; хочешь подтянуть конкретное — выбери падеж и правило',
+      pl: 'Nic nie wybrano — ćwiczysz wszystko; chcesz podciągnąć coś konkretnego — wybierz przypadek i regułę',
     }),
     task: t({ ru: 'Отвечай — и сразу видишь правило', pl: 'Odpowiadaj — i od razu widzisz regułę' }),
     summary: t({ ru: 'Итог: ошибки можно повторить сразу', pl: 'Podsumowanie: błędy możesz od razu powtórzyć' }),
     stats: t({
-      ru: 'В «Статистике» — слабые места: «Тренировать» откроет подход по ним',
-      pl: 'W «Statystykach» — słabe punkty: «Ćwicz» otworzy serię z nich',
+      ru: 'В «Статистике» — слабые места: «Тренировать» откроет подход с уже выбранным правилом',
+      pl: 'W «Statystykach» — słabe punkty: «Ćwicz» otworzy serię z już wybraną regułą',
     }),
   };
 
@@ -202,6 +212,7 @@ export function DemoReel() {
             ].map((n, k) => (
               <span
                 key={n.id}
+                data-demo={`nav-${n.id}`}
                 className={`${k === 0 ? 'ml-3 ' : ''}border-b-2 text-xs ${
                   (screen === 'stats') === (n.id === 'stats') && n.id !== 'rules'
                     ? 'border-brand-600 font-medium'
@@ -218,7 +229,7 @@ export function DemoReel() {
             {screen === 'train' && <TrainScene state={state} />}
             {state.scene === 'task' && <TaskScene answered={state.answered} />}
             {state.scene === 'summary' && <SummaryScene />}
-            {state.scene === 'stats' && <StatsScene />}
+            {screen === 'stats' && <StatsScene />}
           </div>
         </div>
 
@@ -279,8 +290,8 @@ const chip = (on: boolean) =>
 function TrainScene({ state }: { state: DemoState }) {
   const settings: SessionSettings = {
     ...DEFAULT_SETTINGS,
-    cases: state.caseD ? ['D'] : [],
-    rules: state.rule ? [RULE_ID] : [],
+    cases: !state.preset && state.caseD ? ['D'] : [],
+    rules: state.preset ? [WEAK_RULE] : state.rule ? [RULE_ID] : [],
   };
   // числа — настоящие, как у нового пользователя (без истории ответов)
   const counts = poolCounts(bank, settings);
@@ -306,7 +317,7 @@ function TrainScene({ state }: { state: DemoState }) {
       on: false,
     },
   ];
-  const ruleTitle = rulesById.get(RULE_ID)?.title ?? '';
+  const ruleTitle = rulesById.get(settings.rules[0] ?? '')?.title ?? '';
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-1 border-b border-slate-200">
@@ -387,6 +398,19 @@ function TrainScene({ state }: { state: DemoState }) {
         <p className="text-[10px] text-slate-500">{POOL_CHOICES.find((p) => p.id === settings.pool)?.hint}</p>
         <ProgressBar counts={counts} />
       </div>
+
+      {state.scene === 'filter' && (
+        // пометка демо, а не часть формы: в приложении её нет (там — «(ничего не выбрано — все)»)
+        <div className="flex gap-1.5 rounded-md border border-dashed border-beak-500 bg-beak-300/40 px-2 py-1.5 text-[11px] text-slate-800">
+          <span>💡</span>
+          <span>
+            {t({
+              ru: 'Ничего не выбрано в «Падежах» и «Правилах» — тренируешь все падежи и все правила. Выбери, чтобы сузить.',
+              pl: 'Nic nie wybrano w «Przypadkach» i «Regułach» — ćwiczysz wszystkie przypadki i reguły. Wybierz, żeby zawęzić.',
+            })}
+          </span>
+        </div>
+      )}
 
       <div className="space-y-1.5">
         <div className="text-xs text-slate-500">
@@ -633,7 +657,7 @@ function SummaryScene() {
  */
 function StatsScene() {
   const weak = [
-    { tag: 'rule:verb_na_loc', correct: 5, total: 11 },
+    { tag: `rule:${WEAK_RULE}`, correct: 5, total: 11 },
     { tag: 'case:C', correct: 7, total: 12 },
     { tag: `rule:${RULE_ID}`, correct: 8, total: 13 },
   ];

@@ -14,8 +14,8 @@ export function HowItWorks() {
     {
       title: t({ ru: 'Настрой подход', pl: 'Ustaw serię' }),
       text: t({
-        ru: 'Режимы, количество вопросов и какие задания брать (по умолчанию «Умная»). Хочешь подтянуть конкретное — выбери падежи и правила.',
-        pl: 'Tryby, liczba pytań i jakie zadania brać (domyślnie «Inteligentna»). Chcesz podciągnąć coś konkretnego — wybierz przypadki i reguły.',
+        ru: 'Режимы, количество вопросов и какие задания брать (по умолчанию «Умная»). Падежи и правила: ничего не выбрано — тренируешь всё, выбери нужные — чтобы подтянуть конкретное.',
+        pl: 'Tryby, liczba pytań i jakie zadania brać (domyślnie «Inteligentna»). Przypadki i reguły: nic nie wybrano — ćwiczysz wszystko, wybierz potrzebne — żeby podciągnąć coś konkretnego.',
       }),
     },
     {
