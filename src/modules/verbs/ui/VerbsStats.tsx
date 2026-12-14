@@ -226,7 +226,10 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
         title={t({ ru: 'Трудные слова', pl: 'Trudne słowa' })}
         noun={{ ru: 'глаголов', pl: 'czasowników' }}
         label={(lemma) => <b lang="pl">{lemma}</b>}
-        onTrain={() => navigate('/train/verbs', { state: { preset: { pool: 'hard', hard: false, top: 0 } } })}
+        // в карточке — трудные глаголы по всем режимам; «Тренировать (N)» — все режимы, чтобы дать те же N
+        onTrain={() =>
+          navigate('/train/verbs', { state: { preset: { pool: 'hard', hard: false, top: 0, modes: MODE_ORDER } } })
+        }
       />
 
       <Card
