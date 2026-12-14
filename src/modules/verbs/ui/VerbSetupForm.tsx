@@ -3,11 +3,11 @@ import { startOfDay } from '../../../core/srs';
 import { useMemo } from 'react';
 import { t } from '../../../core/i18n';
 import { ProgressBar } from '../../../ui/ProgressBar';
-import { HardDoneNote } from '../../../ui/HardWordsCard';
-import { hardWordCount } from '../../../core/hardWords';
+import { VerbHardNote } from './VerbHardNote';
 import { verbs } from '../data';
 import {
   filteredVerbs,
+  hardVerbsAvailable,
   MODE_ORDER,
   pickCandidates,
   progressCounts,
@@ -63,32 +63,8 @@ export function VerbSetupForm({
     for (const p of POOLS) out[p] = pickCandidates(verbs, { ...settings, pool: p }, Math.random, states, { words }).length;
     return out;
   }, [settings, states, words]);
-  // «Трудные слова»: число глаголов (не заданий); все засчитаны сегодня — плашка «второй круг»
-  const hardVerbs = useMemo(
-    () =>
-      hardWordCount(
-        pickCandidates(verbs, { ...settings, pool: 'hard' }, Math.random, states, { words }),
-        (c) => [c.verb.lemma],
-        words.hard,
-      ),
-    [settings, states, words],
-  );
-  // не засчитанные сегодня трудные глаголы в невыбранных режимах — подсказка, какие включить
-  const hardElsewhere = useMemo(() => {
-    const here = new Set(
-      pickCandidates(verbs, { ...settings, pool: 'hard' }, Math.random, states, { words }).map((c) => c.verb.lemma),
-    );
-    return MODE_ORDER.filter((m) => !settings.modes.includes(m))
-      .map((m) => {
-        const ws = new Set(
-          pickCandidates(verbs, { ...settings, modes: [m], pool: 'hard' }, Math.random, states, { words })
-            .map((c) => c.verb.lemma)
-            .filter((l) => !here.has(l) && words.hard.get(l)?.doneToday === false),
-        );
-        return { title: MODE_INFO[m].title, words: ws.size };
-      })
-      .filter((x) => x.words > 0);
-  }, [settings, states, words]);
+  // «Трудные слова» — число глаголов (не заданий)
+  const hardVerbs = useMemo(() => hardVerbsAvailable(verbs, settings, states, words), [settings, states, words]);
   const available = poolCount[settings.pool];
   const inScope = filteredVerbs(verbs, settings).length;
   const allModes = MODE_ORDER.every((m) => settings.modes.includes(m));
@@ -177,13 +153,7 @@ export function VerbSetupForm({
 
       <section className="space-y-3 rounded-lg border border-slate-200 bg-white p-4">
         <h2 className="text-sm font-medium text-slate-500">{t({ ru: 'Какие формы', pl: 'Jakie formy' })}</h2>
-        <HardDoneNote
-          total={hardVerbs.total}
-          left={hardVerbs.left}
-          elsewhere={hardElsewhere}
-          noun={{ ru: 'трудные глаголы', pl: 'trudne czasowniki' }}
-          nounGen={{ ru: 'трудных глаголов', pl: 'trudnych czasowników' }}
-        />
+        <VerbHardNote settings={settings} states={states} words={words} />
         <div className="flex flex-wrap gap-2">
           {POOLS.map((p) => (
             <button key={p} title={POOL_INFO[p].hint} className={chip(settings.pool === p)} onClick={() => set({ pool: p })}>

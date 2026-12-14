@@ -10,7 +10,7 @@ import {
   type ItemState,
   type SmartOptions,
 } from '../../core/srs';
-import { hardOrder, NO_WORDS, recoveredPicks, taskPriority, type WordSets } from '../../core/hardWords';
+import { hardOrder, hardWordCount, NO_WORDS, recoveredPicks, taskPriority, type WordSets } from '../../core/hardWords';
 import type { Attempt } from '../../core/types';
 import { checkTyped, normalize } from '../cases/answer';
 import {
@@ -611,6 +611,34 @@ export function pickCandidates(
   opts: BuildOptions = {},
 ): Candidate[] {
   return interleave(s.modes.map((m) => pickFrom(candidates(verbs, s, m), s, rng, states, opts)));
+}
+
+/** Трудные глаголы в выбранных режимах и фильтрах: всего и не засчитанных сегодня (кнопка и плашка). */
+export const hardVerbsAvailable = (verbs: Verb[], s: VerbSettings, states: StateMap, words: WordSets) =>
+  hardWordCount(
+    pickCandidates(verbs, { ...s, pool: 'hard' }, Math.random, states, { words }),
+    (c) => [c.verb.lemma],
+    words.hard,
+  );
+
+/** Невыбранные режимы, где ждут не засчитанные сегодня трудные глаголы, которых нет в выбранных. */
+export function hardVerbsElsewhere(
+  verbs: Verb[],
+  s: VerbSettings,
+  states: StateMap,
+  words: WordSets,
+): { mode: VerbMode; words: number }[] {
+  const lemmasIn = (x: VerbSettings) =>
+    pickCandidates(verbs, { ...x, pool: 'hard' }, Math.random, states, { words }).map((c) => c.verb.lemma);
+  const here = new Set(lemmasIn(s));
+  return MODE_ORDER.filter((m) => !s.modes.includes(m))
+    .map((m) => ({
+      mode: m,
+      words: new Set(
+        lemmasIn({ ...s, modes: [m] }).filter((l) => !here.has(l) && words.hard.get(l)?.doneToday === false),
+      ).size,
+    }))
+    .filter((x) => x.words > 0);
 }
 
 function pickFrom(cands: Candidate[], s: VerbSettings, rng: Rng, states: StateMap, opts: BuildOptions): Candidate[] {

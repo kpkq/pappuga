@@ -8,6 +8,7 @@ import { chunks } from '../data';
 import {
   buildChunkExercises,
   DEFAULT_CHUNK_SETTINGS,
+  hardPhrasesAvailable,
   rebuildExercises,
   type ChunkExercise,
   type ChunkSettings,
@@ -21,6 +22,7 @@ import { MatchGame } from './MatchGame';
 import { ChunkSession } from './Session';
 import { ChunkSetupForm } from './SetupForm';
 import { ChunkSummary } from './Summary';
+import { HardDoneNote } from '../../../ui/HardWordsCard';
 import { t } from '../../../core/i18n';
 
 const SETTINGS_KEY = 'plapp.chunks.settings';
@@ -234,6 +236,16 @@ export default function ChunksTrain() {
         onRepeatMistakes={(exs) => startWith(rebuildExercises(exs, Math.random, known))}
         onAgain={() => start(settings)}
         onSetup={() => setPhase({ name: 'setup' })}
+        // подход «Трудные фразы» прорешал последние на сегодня — сказать, что дальше второй круг (SPEC §8)
+        notice={
+          settings.pool === 'hard' && (
+            <HardDoneNote
+              {...hardPhrasesAvailable(chunks, settings, known, words)}
+              noun={{ ru: 'трудные фразы', pl: 'trudne zwroty' }}
+              nounGen={{ ru: 'трудных фраз', pl: 'trudnych zwrotów' }}
+            />
+          )
+        }
       />
     );
 

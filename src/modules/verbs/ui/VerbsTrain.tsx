@@ -9,6 +9,7 @@ import { useVerbProgress } from '../useVerbProgress';
 import { VerbSession } from './VerbSession';
 import { VerbSetupForm } from './VerbSetupForm';
 import { VerbSummary } from './VerbSummary';
+import { VerbHardNote } from './VerbHardNote';
 
 type Phase =
   | { name: 'setup' }
@@ -94,6 +95,8 @@ export default function VerbsTrain() {
         onRepeatMistakes={(exs) => startWith(rebuildExercises(exs, verbsByLemma))}
         onAgain={start}
         onSetup={() => setPhase({ name: 'setup' })}
+        // подход «Трудные слова» прорешал последние на сегодня — сказать, что дальше второй круг (SPEC §8)
+        notice={settings.pool === 'hard' && <VerbHardNote settings={settings} states={states} words={words} />}
       />
     );
 

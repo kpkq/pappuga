@@ -122,8 +122,8 @@ export function HardDoneNote({
   const where = elsewhere.map((e) => `«${e.title}» (${e.words})`).join(', ');
   const more = elsewhere.length
     ? t({
-        ru: ` Ещё не засчитанные ждут в других режимах: ${where} — включи их выше.`,
-        pl: ` Niezaliczone czekają w innych trybach: ${where} — włącz je wyżej.`,
+        ru: ` Ещё не засчитанные ждут в других режимах: ${where} — включи их в настройках подхода.`,
+        pl: ` Niezaliczone czekają w innych trybach: ${where} — włącz je w ustawieniach serii.`,
       })
     : '';
   if (!total)

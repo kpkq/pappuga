@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { Attempt } from '../../../core/types';
 import { isSelfAccepted, MODE_INFO, type ChunkExercise } from '../exercises';
 import { ERROR_KIND_LABELS } from '../labels';
@@ -10,12 +11,15 @@ export function ChunkSummary({
   onRepeatMistakes,
   onAgain,
   onSetup,
+  notice,
 }: {
   exercises: ChunkExercise[];
   attempts: Attempt[];
   onRepeatMistakes: (exs: ChunkExercise[]) => void;
   onAgain: () => void;
   onSetup: () => void;
+  /** Плашка под заголовком: например, «трудные слова на сегодня прорешаны» */
+  notice?: ReactNode;
 }) {
   const correct = attempts.filter((a) => a.correct).length;
   const manual = attempts.filter(isSelfAccepted).length;
@@ -25,6 +29,7 @@ export function ChunkSummary({
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">{t({ ru: 'Итог подхода', pl: 'Podsumowanie serii' })}</h1>
+      {notice}
       <div className="grid grid-cols-3 gap-3">
         <Stat label={t({ ru: 'Точность', pl: 'Trafność' })} value={`${pct}%`} />
         <Stat label={t({ ru: 'Верно', pl: 'Dobrze' })} value={`${correct} / ${attempts.length}`} />

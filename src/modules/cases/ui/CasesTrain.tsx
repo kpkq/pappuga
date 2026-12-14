@@ -23,6 +23,7 @@ import { casesPrefs, casesSmart, nearestCount } from '../prefs';
 import { Session } from './Session';
 import { SetupForm } from './SetupForm';
 import { Summary } from './Summary';
+import { CasesHardNote } from './CasesHardNote';
 import { useProgress } from '../useProgress';
 import { t } from '../../../core/i18n';
 
@@ -173,6 +174,12 @@ export default function CasesTrain() {
         onRepeatMistakes={(exs) => startWith(rebuildExercises(exs))}
         onAgain={start}
         onSetup={() => setPhase({ name: 'setup' })}
+        // подход «Трудные слова» прорешал последние на сегодня — сказать, что дальше второй круг (SPEC §8)
+        notice={
+          settings.pool === 'hard' && (
+            <CasesHardNote settings={settings} words={words} visible={casesPrefs.load().visibleModes} />
+          )
+        }
       />
     );
   }

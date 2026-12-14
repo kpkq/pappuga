@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { Attempt } from '../../../core/types';
 import { isTypoAccepted } from '../../../core/typo';
 import { t } from '../../../core/i18n';
@@ -13,12 +14,15 @@ export function VerbSummary({
   onRepeatMistakes,
   onAgain,
   onSetup,
+  notice,
 }: {
   exercises: VerbExercise[];
   attempts: Attempt[];
   onRepeatMistakes: (exs: VerbExercise[]) => void;
   onAgain: () => void;
   onSetup: () => void;
+  /** Плашка под заголовком: например, «трудные слова на сегодня прорешаны» */
+  notice?: ReactNode;
 }) {
   const correct = attempts.filter(attemptOk).length;
   const typos = attempts.filter(isTypoAccepted).length;
@@ -28,6 +32,7 @@ export function VerbSummary({
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">{t({ ru: 'Итог подхода', pl: 'Podsumowanie serii' })}</h1>
+      {notice}
       <div className="grid grid-cols-3 gap-3">
         <Stat label={t({ ru: 'Точность', pl: 'Trafność' })} value={`${pct}%`} />
         <Stat label={t({ ru: 'Верно', pl: 'Dobrze' })} value={`${correct} / ${attempts.length}`} />

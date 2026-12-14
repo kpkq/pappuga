@@ -13,7 +13,6 @@ import {
   TOP_WORDS_FILTERS,
   POOL_CHOICES,
   hardWordsAvailable,
-  hardWordsElsewhere,
   poolCounts,
   type PoolChoice,
   type SessionSettings,
@@ -24,7 +23,7 @@ import { CASE_LABELS, caseHint } from '../labels';
 import { SKILL_LABELS, skillOfMode } from '../progress';
 import { CASES, type Case } from '../types';
 import { ProgressBar } from '../../../ui/ProgressBar';
-import { HardDoneNote } from '../../../ui/HardWordsCard';
+import { CasesHardNote } from './CasesHardNote';
 import { startOfDay } from '../../../core/srs';
 import { casesPrefs, casesSmart } from '../prefs';
 import { t } from '../../../core/i18n';
@@ -65,17 +64,8 @@ export function SetupForm({
   const counts = useMemo(() => poolCounts(bank, eff, states), [eff, states]);
   const before = useMemo(() => poolCounts(bank, eff, dayStart, startOfDay(Date.now())), [eff, dayStart]);
   const poolCount = (p: PoolChoice) => countAvailable(bank, { ...eff, pool: p }, states, words);
-  // «Трудные слова» — число слов (не заданий); все засчитаны сегодня — плашка «второй круг»,
-  // не засчитанные в невыбранных режимах — подсказка, какие включить
+  // «Трудные слова» — число слов (не заданий)
   const hard = useMemo(() => hardWordsAvailable(bank, settings, words), [settings, words]);
-  const hardElsewhere = useMemo(
-    () =>
-      hardWordsElsewhere(bank, settings, words, visible).map((e) => ({
-        title: CASES_MODES.find((m) => m.id === e.mode)!.title,
-        words: e.words,
-      })),
-    [settings, words, visible],
-  );
   const sentenceMode = eff.modes.some(isSentenceMode);
   const skills = [...new Set(eff.modes.map(skillOfMode))];
   const allSelected = !settings.twoPhase && visible.every((m) => settings.modes.includes(m));
@@ -193,7 +183,7 @@ export function SetupForm({
             {t({ ru: 'прогресс', pl: 'postępy' })}: {skills.map((s) => SKILL_LABELS[s]).join(' + ')}
           </span>
         </div>
-        <HardDoneNote total={hard.total} left={hard.left} elsewhere={hardElsewhere} />
+        <CasesHardNote settings={settings} words={words} visible={visible} />
         <div className="flex flex-wrap gap-2">
           {POOL_CHOICES.map((p) => (
             <button

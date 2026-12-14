@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { attemptOk, flatAttempts, type Attempt } from '../../../core/types';
 import { rulesById } from '../data';
 import { exercisePrompt, isSentenceExercise, type CasesExercise } from '../exercises';
@@ -29,6 +30,7 @@ export function Summary({
   onRepeatMistakes,
   onAgain,
   onSetup,
+  notice,
 }: {
   exercises: CasesExercise[];
   attempts: Attempt[];
@@ -36,6 +38,8 @@ export function Summary({
   onRepeatMistakes: (exs: CasesExercise[]) => void;
   onAgain: () => void;
   onSetup: () => void;
+  /** Плашка под заголовком: например, «трудные слова на сегодня прорешаны» */
+  notice?: ReactNode;
 }) {
   // счёт — по словам: у парного задания два ответа
   const words = flatAttempts(attempts);
@@ -57,6 +61,7 @@ export function Summary({
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">{t({ ru: 'Итог подхода', pl: 'Podsumowanie serii' })}</h1>
+      {notice}
       <div className="grid grid-cols-3 gap-3">
         <Stat label={t({ ru: 'Точность', pl: 'Trafność' })} value={`${pct}%`} />
         <Stat label={t({ ru: 'Верно', pl: 'Dobrze' })} value={`${correct} / ${words.length}`} />
