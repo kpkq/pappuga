@@ -45,7 +45,7 @@ export function setLang(lang: Lang) {
 export function applyLang() {
   if (typeof document === 'undefined') return;
   document.documentElement.lang = current;
-  document.title = current === 'pl' ? 'Pappuga — polskie przypadki' : 'Pappuga — польские падежи';
+  document.title = current === 'pl' ? 'Pappuga — trener polskiego' : 'Pappuga — тренажёр польского';
 }
 
 function subscribe(cb: () => void) {
