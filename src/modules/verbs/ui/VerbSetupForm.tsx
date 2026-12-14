@@ -3,6 +3,8 @@ import { startOfDay } from '../../../core/srs';
 import { useMemo } from 'react';
 import { t } from '../../../core/i18n';
 import { ProgressBar } from '../../../ui/ProgressBar';
+import { wordsAndTasks } from '../../../ui/HardWordsCard';
+import { hardWordCount } from '../../../core/hardWords';
 import { verbs } from '../data';
 import {
   filteredVerbs,
@@ -61,6 +63,16 @@ export function VerbSetupForm({
     for (const p of POOLS) out[p] = pickCandidates(verbs, { ...settings, pool: p }, Math.random, states, { words }).length;
     return out;
   }, [settings, states, words]);
+  // «Трудные слова»: и глаголов, и заданий с ними
+  const hardVerbs = useMemo(
+    () =>
+      hardWordCount(
+        pickCandidates(verbs, { ...settings, pool: 'hard' }, Math.random, states, { words }),
+        (c) => [c.verb.lemma],
+        words.hard,
+      ),
+    [settings, states, words],
+  );
   const available = poolCount[settings.pool];
   const inScope = filteredVerbs(verbs, settings).length;
   const allModes = MODE_ORDER.every((m) => settings.modes.includes(m));
@@ -152,7 +164,15 @@ export function VerbSetupForm({
         <div className="flex flex-wrap gap-2">
           {POOLS.map((p) => (
             <button key={p} title={POOL_INFO[p].hint} className={chip(settings.pool === p)} onClick={() => set({ pool: p })}>
-              {POOL_INFO[p].title} <span className="opacity-70">{poolCount[p]}</span>
+              {POOL_INFO[p].title}{' '}
+              <span className="opacity-70">
+                {p === 'hard'
+                  ? wordsAndTasks(hardVerbs, poolCount[p], {
+                      ru: ['глагол', 'глагола', 'глаголов'],
+                      pl: ['czasownik', 'czasowniki', 'czasowników'],
+                    })
+                  : poolCount[p]}
+              </span>
             </button>
           ))}
         </div>

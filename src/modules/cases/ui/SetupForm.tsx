@@ -12,6 +12,7 @@ import {
   PAIRS_FILTER,
   TOP_WORDS_FILTERS,
   POOL_CHOICES,
+  hardWordsAvailable,
   poolCounts,
   type PoolChoice,
   type SessionSettings,
@@ -22,6 +23,7 @@ import { CASE_LABELS, caseHint } from '../labels';
 import { SKILL_LABELS, skillOfMode } from '../progress';
 import { CASES, type Case } from '../types';
 import { ProgressBar } from '../../../ui/ProgressBar';
+import { wordsAndTasks } from '../../../ui/HardWordsCard';
 import { startOfDay } from '../../../core/srs';
 import { casesPrefs, casesSmart } from '../prefs';
 import { t } from '../../../core/i18n';
@@ -62,6 +64,8 @@ export function SetupForm({
   const counts = useMemo(() => poolCounts(bank, eff, states), [eff, states]);
   const before = useMemo(() => poolCounts(bank, eff, dayStart, startOfDay(Date.now())), [eff, dayStart]);
   const poolCount = (p: PoolChoice) => countAvailable(bank, { ...eff, pool: p }, states, words);
+  // «Трудные слова»: и слов, и заданий с ними — иначе 165 заданий выглядят как 165 слов
+  const hardLabel = () => wordsAndTasks(hardWordsAvailable(bank, eff, words), poolCount('hard'));
   const sentenceMode = eff.modes.some(isSentenceMode);
   const skills = [...new Set(eff.modes.map(skillOfMode))];
   const allSelected = !settings.twoPhase && visible.every((m) => settings.modes.includes(m));
@@ -187,7 +191,7 @@ export function SetupForm({
               className={chip(settings.pool === p.id)}
               onClick={() => set({ pool: p.id })}
             >
-              {p.title} <span className="opacity-70">{poolCount(p.id)}</span>
+              {p.title} <span className="opacity-70">{p.id === 'hard' ? hardLabel() : poolCount(p.id)}</span>
             </button>
           ))}
         </div>

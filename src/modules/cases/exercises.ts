@@ -21,7 +21,15 @@ import {
   makeAdjDeclineExercise,
   makeDeclineExercise,
 } from './decline';
-import { hardOrder, hasHardWord, NO_WORDS, recoveredPicks, type WordSets } from '../../core/hardWords';
+import {
+  hardOrder,
+  hardWordCount,
+  hasHardWord,
+  NO_WORDS,
+  recoveredPicks,
+  taskPriority,
+  type WordSets,
+} from '../../core/hardWords';
 import { itemKey, skillOfMode } from './progress';
 import { candidatePronounPrompts, makePronounExercise } from './pronounExercises';
 import { slotTags } from './tags';
@@ -557,6 +565,10 @@ export function countAvailable(
   return items.size;
 }
 
+/** Сколько трудных слов в заданиях под фильтры — для кнопки «Трудные слова». */
+export const hardWordsAvailable = (bank: ContentBank, s: SessionSettings, words: WordSets): number =>
+  hardWordCount(candidates(bank, s), (c) => c.lemmas, words.hard);
+
 export { SMART_NEW_QUOTA } from '../../core/srs';
 
 /** Первые n разных заданий (одно предложение может прийти несколькими режимами). */
@@ -591,7 +603,11 @@ export function buildExercises(
   let reserved: Candidate[] = []; // идут первыми, до квоты
   if (pool === 'all') picked = shuffle(cands, rng);
   // «Трудные слова»: по кругу слов от самых трудных; отбор ниже берёт по порядку, потом перемешивает
-  else if (pool === 'hard') picked = hardOrder(cands, (c) => c.lemmas, words.hard, rng);
+  // внутри слова — сначала задания, где ошибся (SPEC §8)
+  else if (pool === 'hard')
+    picked = hardOrder(cands, (c) => c.lemmas, words.hard, rng, (c) =>
+      Math.min(...[c.key, ...(c.extraKeys ?? [])].map((k) => taskPriority(states.get(k)))),
+    );
   else {
     const groups: Record<Pool, Candidate[]> = { errors: [], due: [], new: [], rest: [] };
     for (const c of cands) groups[poolOf(candState(c, states))].push(c);

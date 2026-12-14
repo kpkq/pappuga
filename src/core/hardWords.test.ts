@@ -4,8 +4,10 @@ import {
   HARD_EXIT_DAYS,
   hardMap,
   hardOrder,
+  hardWordCount,
   RECOVERED_DAYS,
   recoveredPicks,
+  taskPriority,
   wordProgress,
   type HardMap,
 } from './hardWords';
@@ -126,5 +128,32 @@ describe('recoveredPicks', () => {
     ]);
     expect(recoveredPicks(['x1', 'a1', 'a2', 'b1', 'c1'], (s) => [s[0]], rec, 2)).toEqual(['a1', 'b1']);
     expect(recoveredPicks(['a1'], (s) => [s[0]], new Map(), 2)).toEqual([]);
+  });
+});
+
+describe('порядок внутри трудного слова', () => {
+  const st = (status: 'error' | 'learning' | 'known', lastErrorTs?: number) =>
+    ({ status, due: true, streakDays: 1, attempts: 1, firstTs: 0, lastTs: 0, ...(lastErrorTs ? { lastErrorTs } : {}) }) as const;
+
+  it('taskPriority: ошибка → была ошибка → без ошибок → выучено', () => {
+    expect(taskPriority(st('error', 1))).toBe(0);
+    expect(taskPriority(st('learning', 1))).toBe(1);
+    expect(taskPriority(undefined)).toBe(2);
+    expect(taskPriority(st('learning'))).toBe(2);
+    expect(taskPriority(st('known', 1))).toBe(3);
+  });
+
+  it('hardOrder ставит задания с ошибкой первыми внутри слова', () => {
+    const hard = hardMap(wordProgress([att('a', false, 1)], (a) => a.itemId, NOW).hard);
+    const prio: Record<string, number> = { a1: 3, a2: 0, a3: 2, a4: 1 };
+    for (let i = 0; i < 5; i++) {
+      const out = hardOrder(['a1', 'a2', 'a3', 'a4'], () => ['a'], hard, Math.random, (s) => prio[s]);
+      expect(out).toEqual(['a2', 'a4', 'a3', 'a1']);
+    }
+  });
+
+  it('hardWordCount — разные трудные слова в заданиях', () => {
+    const hard = hardMap(wordProgress([att('a', false, 1), att('b', false, 1)], (a) => a.itemId, NOW).hard);
+    expect(hardWordCount(['a', 'ab', 'c'], (s) => [...s], hard)).toBe(2);
   });
 });

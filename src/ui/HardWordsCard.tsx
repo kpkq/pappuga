@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { HARD_EXIT_DAYS, HARD_WINDOW, RECOVERED_DAYS, RECOVERED_SLOTS, type WordProgress } from '../core/hardWords';
-import { t } from '../core/i18n';
+import { t, tp } from '../core/i18n';
 import { Card } from './stats';
 
 const TOP = 10;
@@ -96,4 +96,16 @@ export function HardWordsCard({
       )}
     </Card>
   );
+}
+
+const WORD_FORMS = { ru: ['слово', 'слова', 'слов'], pl: ['słowo', 'słowa', 'słów'] } as const;
+
+/** Подпись кнопки группы «Трудные слова»: «12 слов · 165 заданий» (слов и заданий с ними под фильтры). */
+export function wordsAndTasks(
+  words: number,
+  tasks: number,
+  forms: { ru: readonly [string, string, string]; pl: readonly [string, string, string] } = WORD_FORMS,
+): string {
+  const task = tp(tasks, { ru: ['задание', 'задания', 'заданий'], pl: ['zadanie', 'zadania', 'zadań'] });
+  return `${words} ${tp(words, forms as Parameters<typeof tp>[1])} · ${tasks} ${task}`;
 }

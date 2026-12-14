@@ -1,7 +1,7 @@
 // «Трудные слова» (SPEC §8): слова, в которых ты ошибаешься сейчас, а не когда-то. Общее для модулей:
 // ядро знает только ключ слова (лемма, фраза…), его даёт модуль.
 import { shuffle, type Rng } from './random';
-import { addDays, startOfDay } from './srs';
+import { addDays, startOfDay, type ItemState } from './srs';
 import type { Attempt } from './types';
 
 /** Сколько последних ответов на слово смотреть для порядка: больше ошибок в них — раньше. */
@@ -115,11 +115,22 @@ export const hardMap = (words: HardWord[]): HardMap => new Map(words.map((w) => 
  * Подход «Трудные слова»: задания с трудными словами (keysOf — слова задания; у пары — оба).
  * Задание относится к самому трудному своему слову. Слова — по hardCompare (равные — случайно),
  * задания разных слов по кругу — чтобы одно слово с 20 предложениями не заняло весь подход.
- * Засчитанные сегодня слова — только после всех остальных.
+ * Засчитанные сегодня слова — только после всех остальных. Внутри слова — по prio (меньше — раньше;
+ * обычно taskPriority: сначала задания, где была ошибка), равные — случайно.
  */
-export function hardOrder<T>(items: T[], keysOf: (t: T) => string[], hard: HardMap, rng: Rng): T[] {
+export function hardOrder<T>(
+  items: T[],
+  keysOf: (t: T) => string[],
+  hard: HardMap,
+  rng: Rng,
+  prio: (t: T) => number = () => 0,
+): T[] {
   const byWord = new Map<string, T[]>();
-  for (const it of shuffle(items, rng)) {
+  const ranked = shuffle(items, rng)
+    .map((it) => ({ it, p: prio(it) }))
+    .sort((a, b) => a.p - b.p)
+    .map((x) => x.it);
+  for (const it of ranked) {
     const words = keysOf(it)
       .map((k) => hard.get(k))
       .filter((w): w is HardWord => !!w);
@@ -183,3 +194,21 @@ export interface WordSets {
 }
 export const NO_WORDS: WordSets = { hard: new Map(), recovered: new Map() };
 export const wordSets = (p: WordProgress): WordSets => ({ hard: hardMap(p.hard), recovered: p.recovered });
+
+/**
+ * Порядок заданий внутри трудного слова: 0 — последний ответ неверный; 1 — была ошибка, ещё не выучено;
+ * 2 — новое или изучается без ошибок; 3 — выучено. Сначала то предложение, где ошибся.
+ */
+export function taskPriority(st: ItemState | undefined): number {
+  if (!st) return 2;
+  if (st.status === 'error') return 0;
+  if (st.status === 'known') return 3;
+  return st.lastErrorTs !== undefined ? 1 : 2;
+}
+
+/** Сколько разных трудных слов в заданиях (у пары — оба слова, если оба трудные). */
+export function hardWordCount<T>(items: T[], keysOf: (t: T) => string[], hard: HardMap): number {
+  const words = new Set<string>();
+  for (const it of items) for (const k of keysOf(it)) if (hard.has(k)) words.add(k);
+  return words.size;
+}

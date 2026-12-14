@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { NO_WORDS, RECOVERED_SLOTS, wordSets } from '../../core/hardWords';
 import type { Attempt } from '../../core/types';
 import { bank } from './data';
-import { buildExercises, countAvailable, DEFAULT_SETTINGS, isSentenceExercise } from './exercises';
+import { buildExercises, countAvailable, DEFAULT_SETTINGS, hardWordsAvailable, isSentenceExercise } from './exercises';
 import { caseWords } from './hardWords';
 import { caseStates } from './prefs';
 
@@ -94,5 +94,27 @@ describe('«Умная»: недавно трудные слова', () => {
       const hits = exs.filter((e) => lemmasOf(e).some((l) => recoveredLemmas.includes(l)));
       expect(hits.length).toBeGreaterThanOrEqual(RECOVERED_SLOTS);
     }
+  });
+});
+
+describe('«Трудные слова»: внутри слова — сначала предложение с ошибкой', () => {
+  it('задание с неверным последним ответом идёт первым', () => {
+    const sentences = bank.sentences.filter((s) => s.slots.length === 1);
+    const lemma = sentences.map((s) => s.slots[0].lemma).find((l) => sentences.filter((s) => s.slots[0].lemma === l).length >= 3)!;
+    const own = sentences.filter((s) => s.slots[0].lemma === lemma);
+    const wrong = own[own.length - 1];
+    const list: Attempt[] = [
+      // остальные предложения слова решены верно, одно — с ошибкой
+      ...own.slice(0, -1).map((s) => att(lemma, true, 2, { itemId: s.id, slot: 0 })),
+      att(lemma, false, 1, { itemId: wrong.id, slot: 0 }),
+    ];
+    const words = wordSets(caseWords(list, NOW));
+    const states = caseStates(list, NOW);
+    const s1 = { ...DEFAULT_SETTINGS, modes: ['choose-form' as const], pool: 'hard' as const, count: 1 };
+    for (let i = 0; i < 5; i++) {
+      const [e] = buildExercises(bank, s1, Math.random, states, undefined, words, NOW);
+      expect(isSentenceExercise(e) && e.sentence.id).toBe(wrong.id);
+    }
+    expect(hardWordsAvailable(bank, s1, words)).toBe(1);
   });
 });

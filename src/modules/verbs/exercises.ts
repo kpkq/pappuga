@@ -10,7 +10,7 @@ import {
   type ItemState,
   type SmartOptions,
 } from '../../core/srs';
-import { hardOrder, NO_WORDS, recoveredPicks, type WordSets } from '../../core/hardWords';
+import { hardOrder, NO_WORDS, recoveredPicks, taskPriority, type WordSets } from '../../core/hardWords';
 import type { Attempt } from '../../core/types';
 import { checkTyped, normalize } from '../cases/answer';
 import {
@@ -621,7 +621,8 @@ function pickFrom(cands: Candidate[], s: VerbSettings, rng: Rng, states: StateMa
   const lemmas = (c: Candidate) => [c.verb.lemma];
   if (s.pool === 'all') return mixKinds(cands, rng);
   // «Трудные слова»: по кругу глаголов от самых трудных (SPEC §8)
-  if (s.pool === 'hard') return hardOrder(cands, lemmas, words.hard, rng);
+  // внутри глагола — сначала задания, где ошибся
+  if (s.pool === 'hard') return hardOrder(cands, lemmas, words.hard, rng, (c) => taskPriority(st(c)));
   const g: Record<'new' | 'errors' | 'due' | 'rest', Candidate[]> = { new: [], errors: [], due: [], rest: [] };
   for (const c of cands) g[poolOf(st(c))].push(c);
   const rest = [...g.rest].sort((a, b) => st(a)!.lastTs - st(b)!.lastTs);
