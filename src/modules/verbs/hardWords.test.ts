@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { NO_WORDS, RECOVERED_SLOTS, wordSets } from '../../core/hardWords';
 import type { ItemState } from '../../core/srs';
 import type { Attempt } from '../../core/types';
-import { candidates, DEFAULT_VERB_SETTINGS, HARD_MODES, MODULE, pickCandidates, stateKey, type StateMap } from './exercises';
+import { candidates, DEFAULT_VERB_SETTINGS, MODULE, pickCandidates, stateKey, type StateMap } from './exercises';
 import { verbWords } from './hardWords';
 import { JESC, PISAC, ZAMKNAC } from './testData';
 
@@ -38,12 +38,12 @@ describe('«Трудные слова» у глаголов', () => {
     expect(pickCandidates(VERBS, { ...S, pool: 'hard' }, Math.random, new Map(), { words: NO_WORDS })).toEqual([]);
   });
 
-  it('«Трудные слова» — только режимы с вводом, даже если выбран выбор формы', () => {
+  it('«Трудные слова» уважают выбранные режимы', () => {
     const words = wordSets(verbWords([att(PISAC.lemma, false, 1)], NOW));
-    const s = { ...S, modes: ['choose-form' as const, 'identify' as const], pool: 'hard' as const };
-    const got = pickCandidates(VERBS, s, Math.random, new Map(), { words, now: NOW });
+    const modes = ['choose-form', 'identify'] as const;
+    const got = pickCandidates(VERBS, { ...S, modes: [...modes], pool: 'hard' as const }, Math.random, new Map(), { words, now: NOW });
     expect(got.length).toBeGreaterThan(0);
-    for (const c of got) expect(HARD_MODES).toContain(c.mode);
+    for (const c of got) expect(modes).toContain(c.mode);
   });
 
   it(`«Умная»: недавно трудный глагол получает до ${RECOVERED_SLOTS} мест сразу после ошибок`, () => {

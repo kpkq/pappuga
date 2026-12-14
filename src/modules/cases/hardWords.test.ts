@@ -6,8 +6,8 @@ import {
   buildExercises,
   countAvailable,
   DEFAULT_SETTINGS,
-  HARD_MODES,
   hardWordsAvailable,
+  hardWordsElsewhere,
   isSentenceExercise,
 } from './exercises';
 import { caseWords } from './hardWords';
@@ -56,10 +56,24 @@ describe('группа «Трудные слова»', () => {
     for (const e of exs) expect(lemmasOf(e)).toContain(lemma);
   });
 
-  it('только режимы с вводом, какие бы ни были выбраны', () => {
-    const exs = buildExercises(bank, { ...settings, modes: ['choose-form', 'find-error'] }, Math.random, new Map(), undefined, words, NOW);
+  it('уважает выбранные режимы, как и остальные группы', () => {
+    const modes = ['choose-form', 'find-error'] as const;
+    const exs = buildExercises(bank, { ...settings, modes: [...modes] }, Math.random, new Map(), undefined, words, NOW);
     expect(exs.length).toBeGreaterThan(0);
-    for (const e of exs) expect(HARD_MODES).toContain(e.mode);
+    for (const e of exs) expect(modes).toContain(e.mode);
+  });
+
+  it('не засчитанные в невыбранных режимах — подсказка, какие включить', () => {
+    // слово только из таблиц «Просклоняй»: в предложениях его нет
+    const inSentences = new Set(bank.sentences.flatMap((x) => x.slots.map((sl) => sl.lemma)));
+    const only = bank.lexemes.find((l) => !inSentences.has(l.lemma))!;
+    const w = wordSets(caseWords([att(only.lemma, false)], NOW));
+    const s = { ...settings, modes: ['type-form' as const] };
+    expect(hardWordsAvailable(bank, s, w)).toEqual({ total: 0, left: 0 });
+    expect(hardWordsElsewhere(bank, s, w, ['type-form', 'decline', 'pronouns'])).toEqual([{ mode: 'decline', words: 1 }]);
+    // засчитанное сегодня — уже не «ждёт»
+    const done = wordSets(caseWords([att(only.lemma, false), att(only.lemma, true, 0)], NOW));
+    expect(hardWordsElsewhere(bank, s, done, ['decline'])).toEqual([]);
   });
 
   it('без трудных слов — пусто', () => {
@@ -125,7 +139,7 @@ describe('«Трудные слова»: внутри слова — снача�
     ];
     const words = wordSets(caseWords(list, NOW));
     const states = caseStates(list, NOW);
-    const s1 = { ...DEFAULT_SETTINGS, modes: ['choose-form' as const], pool: 'hard' as const, count: 1 };
+    const s1 = { ...DEFAULT_SETTINGS, modes: ['type-form' as const], pool: 'hard' as const, count: 1 };
     for (let i = 0; i < 5; i++) {
       const [e] = buildExercises(bank, s1, Math.random, states, undefined, words, NOW);
       expect(isSentenceExercise(e) && e.sentence.id).toBe(wrong.id);

@@ -73,6 +73,22 @@ export function VerbSetupForm({
       ),
     [settings, states, words],
   );
+  // не засчитанные сегодня трудные глаголы в невыбранных режимах — подсказка, какие включить
+  const hardElsewhere = useMemo(() => {
+    const here = new Set(
+      pickCandidates(verbs, { ...settings, pool: 'hard' }, Math.random, states, { words }).map((c) => c.verb.lemma),
+    );
+    return MODE_ORDER.filter((m) => !settings.modes.includes(m))
+      .map((m) => {
+        const ws = new Set(
+          pickCandidates(verbs, { ...settings, modes: [m], pool: 'hard' }, Math.random, states, { words })
+            .map((c) => c.verb.lemma)
+            .filter((l) => !here.has(l) && words.hard.get(l)?.doneToday === false),
+        );
+        return { title: MODE_INFO[m].title, words: ws.size };
+      })
+      .filter((x) => x.words > 0);
+  }, [settings, states, words]);
   const available = poolCount[settings.pool];
   const inScope = filteredVerbs(verbs, settings).length;
   const allModes = MODE_ORDER.every((m) => settings.modes.includes(m));
@@ -164,7 +180,9 @@ export function VerbSetupForm({
         <HardDoneNote
           total={hardVerbs.total}
           left={hardVerbs.left}
+          elsewhere={hardElsewhere}
           noun={{ ru: 'трудные глаголы', pl: 'trudne czasowniki' }}
+          nounGen={{ ru: 'трудных глаголов', pl: 'trudnych czasowników' }}
         />
         <div className="flex flex-wrap gap-2">
           {POOLS.map((p) => (
@@ -174,14 +192,6 @@ export function VerbSetupForm({
           ))}
         </div>
         <p className="text-xs text-slate-500">{POOL_INFO[settings.pool].hint}</p>
-        {settings.pool === 'hard' && (
-          <p className="text-xs text-slate-500">
-            {t({
-              ru: 'Только режимы с вводом — «Проспрягай», «Заполни таблицу», «В предложении», какие бы ни были выбраны выше: ошибся — напиши форму сам.',
-              pl: 'Tylko tryby z wpisywaniem — „Odmień”, „Uzupełnij tabelę”, „W zdaniu”, niezależnie od wyboru wyżej: był błąd — napisz formę sam.',
-            })}
-          </p>
-        )}
         <ProgressBar counts={counts} before={before} />
         <p className="text-xs text-slate-400">
           {t({

@@ -173,7 +173,11 @@ export function ChunkSetupForm({
 
       <section className="space-y-3 rounded-lg border border-slate-200 bg-white p-4">
         <h2 className="text-sm font-medium text-slate-500">{t({ ru: 'Какие фразы', pl: 'Jakie zwroty' })}</h2>
-        <HardDoneNote {...hardPhrasesAvailable(chunks, settings, known, words)} noun={{ ru: 'трудные фразы', pl: 'trudne zwroty' }} />
+        <HardDoneNote
+          {...hardPhrasesAvailable(chunks, settings, known, words)}
+          noun={{ ru: 'трудные фразы', pl: 'trudne zwroty' }}
+          nounGen={{ ru: 'трудных фраз', pl: 'trudnych zwrotów' }}
+        />
         <div className="flex flex-wrap gap-2">
           {POOL_CHOICES.map((p) => (
             <button key={p.id} title={p.hint} className={chip(settings.pool === p.id)} onClick={() => set({ pool: p.id })}>

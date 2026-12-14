@@ -603,13 +603,6 @@ export function buildVerbExercises(
 }
 
 /** Задания группы по порядку отбора (без обрезки по количеству) — и для счётчиков групп в форме. */
-/**
- * «Трудные слова» — только режимы с вводом, какие бы ни были выбраны: ошибся в глаголе — честная
- * проверка в том, чтобы написать форму самому, а не выбрать или узнать (SPEC §8).
- */
-export const HARD_MODES: VerbMode[] = ['conjugate', 'table', 'sentence'];
-export const poolModes = (s: VerbSettings): VerbMode[] => (s.pool === 'hard' ? HARD_MODES : s.modes);
-
 export function pickCandidates(
   verbs: Verb[],
   s: VerbSettings,
@@ -617,7 +610,7 @@ export function pickCandidates(
   states: StateMap = new Map(),
   opts: BuildOptions = {},
 ): Candidate[] {
-  return interleave(poolModes(s).map((m) => pickFrom(candidates(verbs, s, m), s, rng, states, opts)));
+  return interleave(s.modes.map((m) => pickFrom(candidates(verbs, s, m), s, rng, states, opts)));
 }
 
 function pickFrom(cands: Candidate[], s: VerbSettings, rng: Rng, states: StateMap, opts: BuildOptions): Candidate[] {
