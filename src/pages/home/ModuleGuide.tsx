@@ -16,8 +16,8 @@ const GUIDE: Record<ModuleId, { what: () => string; how: () => string; tip?: () 
     how: () => `${t({ ru: 'Режимы', pl: 'Tryby' })}: ${CASES_MODES.map((m) => `«${m.title}»`).join(', ')}.`,
     tip: () =>
       t({
-        ru: 'Для начала — «Выбери форму»: четыре варианта, печатать ничего не надо.',
-        pl: 'Na początek — «Wybierz formę»: cztery warianty, nic nie trzeba pisać.',
+        ru: 'Для начала — «Выбери форму»: четыре варианта, печатать ничего не надо. Что-то не даётся — выбери в форме подхода конкретные падежи и правила.',
+        pl: 'Na początek — «Wybierz formę»: cztery warianty, nic nie trzeba pisać. Coś nie wychodzi — wybierz w formularzu serii konkretne przypadki i reguły.',
       }),
   },
   chunks: {

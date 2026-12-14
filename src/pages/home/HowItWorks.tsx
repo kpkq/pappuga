@@ -14,20 +14,27 @@ export function HowItWorks() {
     {
       title: t({ ru: 'Настрой подход', pl: 'Ustaw serię' }),
       text: t({
-        ru: 'Режимы, количество вопросов и какие задания брать. По умолчанию — «Умная»: ошибки и повторения, но часть мест — новым.',
-        pl: 'Tryby, liczba pytań i jakie zadania brać. Domyślnie — «Inteligentna»: błędy i powtórki, ale część miejsc dla nowych.',
+        ru: 'Режимы, количество вопросов и какие задания брать (по умолчанию «Умная»). Хочешь подтянуть конкретное — выбери падежи и правила.',
+        pl: 'Tryby, liczba pytań i jakie zadania brać (domyślnie «Inteligentna»). Chcesz podciągnąć coś konkretnego — wybierz przypadki i reguły.',
       }),
     },
     {
       title: t({ ru: 'Отвечай и разбирай', pl: 'Odpowiadaj i analizuj' }),
       text: t({
-        ru: 'После каждого ответа — правильная форма и правило. Ошибки вернутся на повторение, а «Статистика» покажет слабые места.',
-        pl: 'Po każdej odpowiedzi — poprawna forma i reguła. Błędy wrócą do powtórki, a «Statystyki» pokażą słabe punkty.',
+        ru: 'После каждого ответа — правильная форма и правило. Ошибки вернутся на повторение.',
+        pl: 'Po każdej odpowiedzi — poprawna forma i reguła. Błędy wrócą do powtórki.',
+      }),
+    },
+    {
+      title: t({ ru: 'Тренируй слабые места', pl: 'Ćwicz słabe punkty' }),
+      text: t({
+        ru: '«Статистика» покажет, в каких правилах и падежах ты ошибаешься чаще всего, — и кнопкой «Тренировать» откроет форму подхода, где они уже выбраны.',
+        pl: '«Statystyki» pokażą, w których regułach i przypadkach mylisz się najczęściej — a przycisk «Ćwicz» otworzy formularz serii z nimi już wybranymi.',
       }),
     },
   ];
   return (
-    <ol className="grid gap-3 sm:grid-cols-3">
+    <ol className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
       {steps.map((s, i) => (
         <li key={i} className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="flex items-center gap-2">
@@ -58,6 +65,20 @@ export function Faq() {
       a: t({
         ru: 'Когда ответил верно 3 раза подряд в срок повторения, в разные дни. Сроки растут: у падежей — через 1, 3, 7, 14, 30 дней, у чанков — через 1, 2, 3, 5, 7. Верный ответ раньше срока не засчитывается, ошибка начинает серию заново. Порог и интервалы меняются в «Настройках».',
         pl: 'Gdy odpowiesz poprawnie 3 razy z rzędu w terminie powtórki, w różne dni. Odstępy rosną: przy przypadkach — 1, 3, 7, 14, 30 dni, przy zwrotach — 1, 2, 3, 5, 7. Poprawna odpowiedź przed terminem się nie liczy, a błąd zaczyna serię od nowa. Próg i odstępy zmienisz w «Ustawieniach».',
+      }),
+    },
+    {
+      q: t({ ru: 'Как подтянуть конкретный падеж или правило?', pl: 'Jak podciągnąć konkretny przypadek albo regułę?' }),
+      a: t({
+        ru: 'В форме подхода падежей выбери в «Падежах» один или несколько падежей (ничего не выбрано — все), потом раскрой «Правила» и отметь нужные: список сужается под выбранные падежи. Там же — «Только исключения» и ед. / мн. число. А в «Какие задания» можно взять только «Ошибки» или «Трудные слова».',
+        pl: 'W formularzu serii przypadków wybierz w «Przypadkach» jeden albo kilka (nic nie wybrano — wszystkie), potem rozwiń «Reguły» i zaznacz potrzebne: lista zawęża się do wybranych przypadków. Tam też — «Tylko wyjątki» oraz l. poj. / l. mn. A w «Jakie zadania» możesz wziąć tylko «Błędy» albo «Trudne słowa».',
+      }),
+    },
+    {
+      q: t({ ru: 'Где увидеть свои слабые места?', pl: 'Gdzie zobaczyć swoje słabe punkty?' }),
+      a: t({
+        ru: 'В «Статистике». У падежей — «Слабые места»: правила, падежи и другие категории с худшей точностью (от 5 ответов); кнопка «Тренировать» открывает форму подхода с уже выбранным правилом или падежом. Ещё там «Трудные слова», «С чем ты путаешь падежи» и точность по каждому правилу. У чанков — «Проблемные фразы» с кнопкой «Тренировать эти», у чанков и глаголов — «Трудные фразы» / «Трудные слова».',
+        pl: 'W «Statystykach». Przy przypadkach — «Słabe punkty»: reguły, przypadki i inne kategorie z najniższą trafnością (od 5 odpowiedzi); przycisk «Ćwicz» otwiera formularz serii z już wybraną regułą albo przypadkiem. Są tam też «Trudne słowa», «Z czym mylisz przypadki» i trafność dla każdej reguły. Przy zwrotach — «Problematyczne zwroty» z przyciskiem «Ćwicz te», przy zwrotach i czasownikach — «Trudne zwroty» / «Trudne słowa».',
       }),
     },
     {

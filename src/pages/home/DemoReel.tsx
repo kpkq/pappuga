@@ -1,38 +1,62 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MODULES } from '../../modules/registry';
-import { CASES_MODES, DEFAULT_SETTINGS } from '../../modules/cases/exercises';
-import { rulesById, sentences } from '../../modules/cases/data';
-import { caseName, NUMBER_LABELS, TRIGGER_LABELS } from '../../modules/cases/labels';
+import {
+  CASES_MODES,
+  countAvailable,
+  DEFAULT_SETTINGS,
+  effectiveSettings,
+  hardWordsAvailable,
+  NUMBER_FILTERS,
+  PAIRS_FILTER,
+  POOL_CHOICES,
+  poolCounts,
+  POS_FILTERS,
+  type SessionSettings,
+} from '../../modules/cases/exercises';
+import { bank, rules, rulesById, sentences } from '../../modules/cases/data';
+import { CASE_LABELS, caseName, NUMBER_LABELS, TRIGGER_LABELS } from '../../modules/cases/labels';
+import { SKILL_LABELS, skillOfMode } from '../../modules/cases/progress';
+import { tagLabel } from '../../modules/cases/statsLabels';
+import { CASES } from '../../modules/cases/types';
+import { NO_WORDS } from '../../core/hardWords';
+import { ProgressBar } from '../../ui/ProgressBar';
 import { ParrotIcon, Wordmark } from '../../ui/Brand';
 import { t } from '../../core/i18n';
 
 // Анимированный макет вместо гифки (SPEC §17): уменьшенная копия настоящих экранов, по ней ходит курсор.
-// Подписи — те же строки, что в настоящих экранах; задание, перевод, правило — из данных.
-// Это картинка: aria-hidden, без фокуса и нажатий; скринридеру — только подпись.
+// Подписи — те же строки, что в настоящих экранах; задание, перевод, правила, числа в форме подхода — из данных
+// (как у нового пользователя, без истории). Это картинка: aria-hidden, без фокуса и нажатий; скринридеру — подпись.
 
-type Scene = 'pick' | 'setup' | 'task' | 'summary';
-const SCENES: Scene[] = ['pick', 'setup', 'task', 'summary'];
+type Scene = 'pick' | 'setup' | 'filter' | 'task' | 'summary' | 'stats';
+const SCENES: Scene[] = ['pick', 'setup', 'filter', 'task', 'summary', 'stats'];
 
 interface DemoState {
   scene: Scene;
+  /** выбран падеж Dopełniacz */
+  caseD: boolean;
+  /** раскрыт список «Правила» */
+  rulesOpen: boolean;
+  /** выбрано правило «Предлоги с Dopełniaczem» */
+  rule: boolean;
   answered: boolean;
-  /** макет прокручен вниз — как если бы страницу пролистали к правилу */
-  scrolled: boolean;
 }
 
 interface Step {
   set?: Partial<DemoState>;
-  /** data-demo элемента, к которому едет курсор; без него курсор стоит на месте */
+  /** data-demo элемента, к которому едет курсор (макет «прокручивается» к нему); без него курсор стоит */
   target?: string;
   click?: boolean;
   /** сколько ждать до следующего шага, мс */
   hold: number;
 }
 
-const START: DemoState = { scene: 'pick', answered: false, scrolled: false };
+const START: DemoState = { scene: 'pick', caseD: false, rulesOpen: false, rule: false, answered: false };
 
-// /train открывается на «Падежах» с настройками по умолчанию («Выбери форму», 10 вопросов):
-// курсор показывает вкладки, режимы и число вопросов и нажимает «Начать».
+/** Пример задания — настоящее предложение из банка на выбранное правило (prep_gen-001: Idę do sklepu po chleb). */
+const SAMPLE = sentences.find((x) => x.id === 'prep_gen-001');
+const RULE_ID = SAMPLE?.slots[0].rule ?? 'prep_gen';
+
+// /train открывается на «Падежах» с настройками по умолчанию («Выбери форму», 10 вопросов, «Умная»).
 const STEPS: Step[] = [
   { set: START, target: 'home', hold: 800 },
   { target: 'tab-chunks', hold: 700 },
@@ -40,19 +64,26 @@ const STEPS: Step[] = [
   { target: 'tab-dialogs', hold: 700 },
   { target: 'tab-cases', hold: 800 },
   { click: true, hold: 600 },
-  { set: { scene: 'setup' }, target: 'mode', hold: 1100 },
+  { set: { scene: 'setup' }, target: 'mode', hold: 1200 },
   { target: 'count', hold: 1000 },
-  { target: 'start', hold: 700 },
+  { target: 'pool', hold: 1600 },
+  { set: { scene: 'filter' }, target: 'case-D', hold: 900 },
+  { click: true, set: { caseD: true }, hold: 800 },
+  { target: 'rules', hold: 800 },
+  { click: true, set: { rulesOpen: true }, hold: 800 },
+  { target: 'rule', hold: 800 },
+  { click: true, set: { rule: true }, hold: 1000 },
+  { target: 'start', hold: 800 },
   { click: true, hold: 500 },
-  { set: { scene: 'task' }, hold: 900 },
+  { set: { scene: 'task' }, target: 'home', hold: 800 },
   { target: 'answer', hold: 1000 },
   { click: true, set: { answered: true }, hold: 1500 },
-  { set: { scrolled: true }, target: 'rule', hold: 3200 },
-  { set: { scene: 'summary', scrolled: false }, target: 'retry', hold: 3200 },
+  { target: 'rule-box', hold: 3000 },
+  { set: { scene: 'summary' }, target: 'retry', hold: 3000 },
+  { set: { scene: 'stats' }, target: 'home', hold: 900 },
+  { target: 'weak', hold: 2400 },
+  { click: true, hold: 900 },
 ];
-
-/** Пример задания — настоящее предложение из банка (prep_gen-001: Idę do sklepu po chleb). */
-const SAMPLE = sentences.find((x) => x.id === 'prep_gen-001');
 
 /** Состояние макета на шаге i — свёртка всех `set` до него (чтобы можно было прыгать по сценам). */
 function stateAt(i: number): DemoState {
@@ -80,7 +111,7 @@ export function DemoReel() {
 
   const state = stateAt(i);
   const step = STEPS[i];
-  const screen = state.scene === 'pick' || state.scene === 'setup' ? 'train' : state.scene;
+  const screen = state.scene === 'pick' || state.scene === 'setup' || state.scene === 'filter' ? 'train' : state.scene;
 
   // крутим, только пока макет на экране
   useEffect(() => {
@@ -107,17 +138,22 @@ export function DemoReel() {
     const pg = page.current;
     if (!pg) return;
     const measure = () => {
-      // «прокрутка» макета — сдвиг страницы трансформацией (offsetHeight трансформацию не учитывает)
-      const shift = stateAt(i).scrolled ? Math.max(0, pg.offsetHeight - f.clientHeight) : 0;
-      setShift(shift);
       const fr = f.getBoundingClientRect();
       const pr = pg.getBoundingClientRect();
       const id = targetAt(i);
-      const el = pg.querySelector<HTMLElement>(`[data-demo="${id}"]`);
-      if (id === 'home' || !el) return setCursor({ x: fr.width * 0.82, y: fr.height * 0.82 });
+      const el = id === 'home' ? null : pg.querySelector<HTMLElement>(`[data-demo="${id}"]`);
+      if (!el) {
+        setShift(0);
+        return setCursor({ x: fr.width * 0.82, y: fr.height * 0.82 });
+      }
       const r = el.getBoundingClientRect();
-      // координата в странице макета не зависит от текущего сдвига; на экране — минус итоговый сдвиг
-      setCursor({ x: r.left - fr.left + r.width * 0.55, y: r.top - pr.top - shift + r.height * 0.6 });
+      // координата в странице макета не зависит от текущего сдвига
+      const y = r.top - pr.top + r.height * 0.6;
+      // «прокрутка» — сдвиг страницы трансформацией так, чтобы цель была видна (offsetHeight сдвиг не учитывает)
+      const max = Math.max(0, pg.offsetHeight - f.clientHeight);
+      const shift = Math.min(max, Math.max(0, y - f.clientHeight * 0.6));
+      setShift(shift);
+      setCursor({ x: r.left - fr.left + r.width * 0.55, y: y - shift });
     };
     measure();
     window.addEventListener('resize', measure);
@@ -126,9 +162,20 @@ export function DemoReel() {
 
   const captions: Record<Scene, string> = {
     pick: t({ ru: 'Выбери модуль — вкладки в «Тренировке»', pl: 'Wybierz moduł — zakładki w «Treningu»' }),
-    setup: t({ ru: 'Настрой подход: режимы и число вопросов', pl: 'Ustaw serię: tryby i liczbę pytań' }),
+    setup: t({
+      ru: 'Настрой подход: режимы, число вопросов и какие задания брать',
+      pl: 'Ustaw serię: tryby, liczbę pytań i jakie zadania brać',
+    }),
+    filter: t({
+      ru: 'Хочешь подтянуть конкретное — выбери падеж и правило',
+      pl: 'Chcesz podciągnąć coś konkretnego — wybierz przypadek i regułę',
+    }),
     task: t({ ru: 'Отвечай — и сразу видишь правило', pl: 'Odpowiadaj — i od razu widzisz regułę' }),
     summary: t({ ru: 'Итог: ошибки можно повторить сразу', pl: 'Podsumowanie: błędy możesz od razu powtórzyć' }),
+    stats: t({
+      ru: 'В «Статистике» — слабые места: «Тренировать» откроет подход по ним',
+      pl: 'W «Statystykach» — słabe punkty: «Ćwicz» otworzy serię z nich',
+    }),
   };
 
   const jump = (sc: Scene) => setI(playing ? firstStep(sc) : lastStep(sc));
@@ -148,16 +195,30 @@ export function DemoReel() {
           <div className="flex items-center gap-2 border-b border-slate-200 bg-white px-3 py-2">
             <ParrotIcon className="size-5" />
             <Wordmark className="text-sm" />
-            <span className="ml-3 border-b-2 border-brand-600 text-xs font-medium">{t({ ru: 'Тренировка', pl: 'Trening' })}</span>
-            <span className="text-xs text-slate-400">{t({ ru: 'Статистика', pl: 'Statystyki' })}</span>
-            <span className="text-xs text-slate-400">{t({ ru: 'Справочник', pl: 'Kompendium' })}</span>
+            {[
+              { id: 'train', label: t({ ru: 'Тренировка', pl: 'Trening' }) },
+              { id: 'stats', label: t({ ru: 'Статистика', pl: 'Statystyki' }) },
+              { id: 'rules', label: t({ ru: 'Справочник', pl: 'Kompendium' }) },
+            ].map((n, k) => (
+              <span
+                key={n.id}
+                className={`${k === 0 ? 'ml-3 ' : ''}border-b-2 text-xs ${
+                  (screen === 'stats') === (n.id === 'stats') && n.id !== 'rules'
+                    ? 'border-brand-600 font-medium'
+                    : 'border-transparent text-slate-400'
+                }`}
+              >
+                {n.label}
+              </span>
+            ))}
           </div>
 
-          {/* «Выбери модуль» и «Настрой подход» — один и тот же экран, меняется только подпись */}
+          {/* «Выбери модуль», «Настрой подход» и выбор правил — один и тот же экран, меняется только подпись */}
           <div key={screen} className="p-4 text-sm motion-safe:animate-fade-in">
-            {screen === 'train' && <TrainScene />}
+            {screen === 'train' && <TrainScene state={state} />}
             {state.scene === 'task' && <TaskScene answered={state.answered} />}
             {state.scene === 'summary' && <SummaryScene />}
+            {state.scene === 'stats' && <StatsScene />}
           </div>
         </div>
 
@@ -211,9 +272,41 @@ export function DemoReel() {
   );
 }
 
-/** Копия /train/cases: вкладки модулей (`ui/ModuleTabs.tsx`) и начало формы подхода (`cases/ui/SetupForm.tsx`). */
-function TrainScene() {
-  const modes = CASES_MODES.slice(0, 3);
+const chip = (on: boolean) =>
+  `rounded-full border px-2 py-0.5 text-[11px] ${on ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white text-slate-700'}`;
+
+/** Копия /train/cases: вкладки модулей (`ui/ModuleTabs.tsx`) и форма подхода (`cases/ui/SetupForm.tsx`). */
+function TrainScene({ state }: { state: DemoState }) {
+  const settings: SessionSettings = {
+    ...DEFAULT_SETTINGS,
+    cases: state.caseD ? ['D'] : [],
+    rules: state.rule ? [RULE_ID] : [],
+  };
+  // числа — настоящие, как у нового пользователя (без истории ответов)
+  const counts = poolCounts(bank, settings);
+  const poolCount = (p: SessionSettings['pool']) => countAvailable(bank, effectiveSettings({ ...settings, pool: p }));
+  const hardTotal = hardWordsAvailable(bank, settings, NO_WORDS).total;
+  const available = countAvailable(bank, settings);
+  const withData = new Set(bank.sentences.flatMap((x) => x.slots.map((sl) => sl.rule)));
+  const visibleRules = rules.filter(
+    (r) => withData.has(r.id) && (settings.cases.length === 0 || r.cases.some((c) => settings.cases.includes(c))),
+  );
+  const ruleGroups = CASES.map((c) => ({ case: c, rules: visibleRules.filter((r) => r.cases[0] === c) })).filter(
+    (g) => g.rules.length > 0,
+  );
+  const modeCards = [
+    ...CASES_MODES.map((m) => ({ id: m.id as string, title: m.title, hint: m.hint, on: settings.modes.includes(m.id) })),
+    {
+      id: 'two-phase',
+      title: t({ ru: 'Две фазы', pl: 'Dwie fazy' }),
+      hint: t({
+        ru: 'Сначала выбери форму, потом впиши сам — те же предложения',
+        pl: 'Najpierw wybierz formę, potem wpisz ją sam — te same zdania',
+      }),
+      on: false,
+    },
+  ];
+  const ruleTitle = rulesById.get(RULE_ID)?.title ?? '';
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-1 border-b border-slate-200">
@@ -231,52 +324,155 @@ function TrainScene() {
         ))}
       </div>
       <div className="text-base font-bold">{t({ ru: 'Новый подход', pl: 'Nowa seria' })}</div>
+
       <div className="space-y-1.5">
-        <div className="text-xs font-medium text-slate-500">{t({ ru: 'Режимы', pl: 'Tryby' })}</div>
-        <div className="grid grid-cols-3 gap-1.5">
-          {modes.map((m) => {
-            const on = DEFAULT_SETTINGS.modes.includes(m.id);
-            return (
+        <div className="flex items-baseline justify-between gap-2 text-xs text-slate-500">
+          <span>
+            <span className="font-medium">{t({ ru: 'Режимы', pl: 'Tryby' })}</span>{' '}
+            {t({
+              ru: '(можно несколько — будут вперемешку; «Две фазы» — отдельно)',
+              pl: '(można kilka — będą na przemian; „Dwie fazy” — osobno)',
+            })}
+          </span>
+          <span className="shrink-0 text-brand-700">{t({ ru: 'Все режимы', pl: 'Wszystkie tryby' })}</span>
+        </div>
+        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+          {modeCards.map((m) => (
+            <span
+              key={m.id}
+              data-demo={m.id === 'choose-form' ? 'mode' : undefined}
+              className={`flex gap-1.5 rounded-lg border p-2 ${m.on ? 'border-brand-600 bg-brand-50' : 'border-slate-200 bg-white'}`}
+            >
               <span
-                key={m.id}
-                data-demo={m.id === 'choose-form' ? 'mode' : undefined}
-                className={`flex gap-1.5 rounded-lg border p-2 ${on ? 'border-brand-600 bg-brand-50' : 'border-slate-200 bg-white'}`}
+                className={`mt-0.5 flex size-3.5 shrink-0 items-center justify-center rounded border text-[9px] ${
+                  m.on ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white'
+                }`}
               >
-                <span
-                  className={`mt-0.5 flex size-3.5 shrink-0 items-center justify-center rounded border text-[9px] ${
-                    on ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white'
-                  }`}
-                >
-                  {on && '✓'}
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-xs font-medium">{m.title}</span>
-                  <span className="hidden text-[10px] leading-tight text-slate-500 sm:block">{m.hint}</span>
-                </span>
+                {m.on && '✓'}
               </span>
-            );
-          })}
+              <span className="min-w-0">
+                <span className="block text-xs font-medium">{m.title}</span>
+                <span className="hidden text-[10px] leading-tight text-slate-500 sm:block">{m.hint}</span>
+              </span>
+            </span>
+          ))}
         </div>
       </div>
+
       <div className="space-y-1.5">
         <div className="text-xs font-medium text-slate-500">{t({ ru: 'Количество вопросов', pl: 'Liczba pytań' })}</div>
         <div className="flex gap-1.5">
           {[10, 20, 30].map((n) => (
-            <span
-              key={n}
-              data-demo={n === DEFAULT_SETTINGS.count ? 'count' : undefined}
-              className={`rounded-lg border px-2.5 py-1 text-xs ${
-                n === DEFAULT_SETTINGS.count ? 'border-brand-600 bg-brand-50 font-medium text-brand-800' : 'border-slate-200 bg-white text-slate-600'
-              }`}
-            >
+            <span key={n} data-demo={n === settings.count ? 'count' : undefined} className={chip(n === settings.count)}>
               {n}
             </span>
           ))}
         </div>
       </div>
-      <span data-demo="start" className="inline-block rounded-lg bg-brand-600 px-4 py-1.5 text-xs font-medium text-white">
-        {t({ ru: 'Начать', pl: 'Zacznij' })}
-      </span>
+
+      <div data-demo="pool" className="space-y-1.5 rounded-lg border border-slate-200 bg-white p-2.5">
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="text-xs font-medium text-slate-500">{t({ ru: 'Какие задания', pl: 'Jakie zadania' })}</span>
+          <span className="text-[10px] text-slate-400">
+            {t({ ru: 'прогресс', pl: 'postępy' })}: {SKILL_LABELS[skillOfMode('choose-form')]}
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-1">
+          {POOL_CHOICES.map((p) => (
+            <span key={p.id} className={chip(settings.pool === p.id)}>
+              {p.title} <span className="opacity-70">{p.id === 'hard' ? hardTotal : poolCount(p.id)}</span>
+            </span>
+          ))}
+        </div>
+        <p className="text-[10px] text-slate-500">{POOL_CHOICES.find((p) => p.id === settings.pool)?.hint}</p>
+        <ProgressBar counts={counts} />
+      </div>
+
+      <div className="space-y-1.5">
+        <div className="text-xs text-slate-500">
+          <span className="font-medium">{t({ ru: 'Падежи', pl: 'Przypadki' })}</span>{' '}
+          {t({ ru: '(ничего не выбрано — все)', pl: '(nic nie wybrano — wszystkie)' })}
+        </div>
+        <div className="flex flex-wrap gap-1">
+          {CASES.map((c) => (
+            <span key={c} data-demo={`case-${c}`} className={chip(settings.cases.includes(c))}>
+              {CASE_LABELS[c].pl}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <div className="text-xs text-slate-500">
+          <span className="font-medium">{t({ ru: 'Части речи', pl: 'Części mowy' })}</span>{' '}
+          {t({ ru: '(ничего не выбрано — все)', pl: '(nic nie wybrano — wszystkie)' })}
+        </div>
+        <div className="flex flex-wrap gap-1">
+          {[...POS_FILTERS, PAIRS_FILTER].map((p) => (
+            <span key={p.id} className={chip(false)}>
+              {p.title}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="rounded-lg border border-slate-200 bg-white">
+        <div data-demo="rules" className="flex items-center justify-between gap-2 px-2.5 py-2 text-xs">
+          <span>
+            <span className="font-medium text-slate-700">{t({ ru: 'Правила', pl: 'Reguły' })}</span>
+            <span className="text-slate-500"> · {settings.rules.length ? ruleTitle : t({ ru: 'все', pl: 'wszystkie' })}</span>
+          </span>
+          <span className={`text-slate-400 ${state.rulesOpen ? 'rotate-180' : ''}`}>▾</span>
+        </div>
+        {state.rulesOpen && (
+          <div className="space-y-2 border-t border-slate-100 px-2.5 py-2">
+            {ruleGroups.map((g) => (
+              <div key={g.case} className="space-y-1">
+                <div className="text-[10px] font-medium uppercase tracking-wide text-slate-400">{CASE_LABELS[g.case].pl}</div>
+                <div className="flex flex-wrap gap-1">
+                  {g.rules.map((r) => (
+                    <span key={r.id} data-demo={r.id === RULE_ID ? 'rule' : undefined} className={chip(settings.rules.includes(r.id))}>
+                      {r.title}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+            {settings.rules.length > 0 && (
+              <div className="text-[11px] text-slate-500">{t({ ru: 'Сбросить выбор правил', pl: 'Wyczyść wybór reguł' })}</div>
+            )}
+          </div>
+        )}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+        <span className="flex items-center gap-1.5">
+          <span className="size-3 rounded-sm border border-slate-400 bg-white" />
+          {t({ ru: 'Только исключения', pl: 'Tylko wyjątki' })}
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="text-slate-500">{t({ ru: 'Число', pl: 'Liczba' })}:</span>
+          <span className="inline-flex overflow-hidden rounded border border-slate-300">
+            {NUMBER_FILTERS.map((f) => (
+              <span key={f.id} className={`px-1.5 py-0.5 ${settings.number === f.id ? 'bg-brand-600 text-white' : 'bg-white'}`}>
+                {f.title}
+              </span>
+            ))}
+          </span>
+        </span>
+      </div>
+
+      <div className="flex items-center gap-3 border-t border-slate-200 pt-3">
+        <span data-demo="start" className="rounded-lg bg-brand-600 px-4 py-1.5 text-xs font-medium text-white">
+          {t({ ru: 'Начать', pl: 'Zacznij' })}
+        </span>
+        <span className="text-[11px] text-slate-500">
+          {t({
+            ru: `Доступно заданий: ${available}${available < settings.count ? ` — подход будет из ${available}` : ''}`,
+            pl: `Dostępnych zadań: ${available}${available < settings.count ? ` — seria będzie z ${available}` : ''}`,
+          })}
+        </span>
+      </div>
     </div>
   );
 }
@@ -369,7 +565,7 @@ function TaskScene({ answered }: { answered: boolean }) {
           </dl>
           {rule && (
             <div className="rounded bg-white/70 p-1.5">
-              <div data-demo="rule" className="font-medium">
+              <div data-demo="rule-box" className="font-medium">
                 {rule.title}
               </div>
               <p className="text-slate-600">{rule.explanation}</p>
@@ -426,6 +622,66 @@ function SummaryScene() {
           {t({ ru: 'Ещё подход', pl: 'Jeszcze jedna seria' })}
         </span>
         <span className="px-2 text-xs text-slate-600">{t({ ru: 'Другие настройки', pl: 'Inne ustawienia' })}</span>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Копия фрагмента статистики падежей (`pages/StatsPage.tsx`, `cases/ui/CasesStats.tsx`): вкладки и карточка
+ * «Слабые места». Строки — настоящие названия правил и падежей; проценты и числа ответов — пример.
+ */
+function StatsScene() {
+  const weak = [
+    { tag: 'rule:verb_na_loc', correct: 5, total: 11 },
+    { tag: 'case:C', correct: 7, total: 12 },
+    { tag: `rule:${RULE_ID}`, correct: 8, total: 13 },
+  ];
+  return (
+    <div className="space-y-3">
+      <div className="text-base font-bold">{t({ ru: 'Статистика', pl: 'Statystyki' })}</div>
+      <div className="flex flex-wrap gap-1 border-b border-slate-200">
+        {MODULES.map((m) => (
+          <span
+            key={m.id}
+            className={`-mb-px flex items-center gap-1 border-b-2 px-2.5 py-1.5 text-xs ${
+              m.id === 'cases' ? 'border-brand-600 font-medium text-slate-900' : 'border-transparent text-slate-500'
+            }`}
+          >
+            <span>{m.emoji}</span>
+            {m.title}
+          </span>
+        ))}
+      </div>
+      <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-3">
+        <div>
+          <div className="text-sm font-semibold">{t({ ru: 'Слабые места', pl: 'Słabe punkty' })}</div>
+          <div className="text-[11px] text-slate-500">
+            {t({
+              ru: 'Худшая точность среди категорий, где не меньше 5 ответов',
+              pl: 'Najniższa trafność wśród kategorii z co najmniej 5 odpowiedziami',
+            })}
+          </div>
+        </div>
+        <ul className="divide-y divide-slate-100">
+          {weak.map((w, k) => (
+            <li key={w.tag} className="flex items-center justify-between gap-3 py-1.5 text-xs">
+              <span>
+                <span className="font-medium">{tagLabel(w.tag)}</span>
+                <span className="text-slate-500">
+                  {' '}
+                  · {Math.round((w.correct / w.total) * 100)}% ({w.correct} {t({ ru: 'из', pl: 'z' })} {w.total})
+                </span>
+              </span>
+              <span
+                data-demo={k === 0 ? 'weak' : undefined}
+                className="shrink-0 rounded-lg border border-brand-600 px-2 py-0.5 text-brand-700"
+              >
+                {t({ ru: 'Тренировать', pl: 'Ćwicz' })}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
