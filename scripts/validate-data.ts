@@ -18,8 +18,8 @@ import { chunksReport, validateChunks, validateTopics } from '../src/modules/chu
 import { mainThemes } from '../src/modules/dialogs/themes';
 import type { Dialog } from '../src/modules/dialogs/types';
 import { chunksWithoutDialog, dialogsReport, validateDialogs } from '../src/modules/dialogs/validate';
-import type { Verb, VerbSentence } from '../src/modules/verbs/types';
-import { sentencesReport, validateVerbs, validateVerbSentences, verbsReport } from '../src/modules/verbs/validate';
+import type { CopulaSentence, Verb, VerbSentence } from '../src/modules/verbs/types';
+import { copulaReport, sentencesReport, validateCopula, validateVerbs, validateVerbSentences, verbsReport } from '../src/modules/verbs/validate';
 
 const dataDir = join(import.meta.dirname, '..', 'src', 'modules', 'cases', 'data');
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
@@ -50,6 +50,8 @@ const dialogs = readdirSync(dialogsDir)
 const verbs = readJson<Verb[]>(join(import.meta.dirname, '..', 'src', 'modules', 'verbs', 'data', 'verbs.json'));
 const verbSentences = readJson<VerbSentence[]>(join(import.meta.dirname, '..', 'src', 'modules', 'verbs', 'data', 'sentences.json'));
 const verbSentenceCheck = validateVerbSentences(verbSentences, verbs);
+const copula = readJson<CopulaSentence[]>(join(import.meta.dirname, '..', 'src', 'modules', 'verbs', 'data', 'copula.json'));
+const copulaCheck = validateCopula(copula);
 const themes = mainThemes([...topics].sort((a, b) => a.order - b.order), topicGroups);
 
 const results = [
@@ -65,6 +67,7 @@ const results = [
   validateDialogs(dialogs, themes, new Set(rules.map((r) => r.id)), new Set(chunks.map((c) => c.id))),
   validateVerbs(verbs),
   { errors: verbSentenceCheck.errors, warnings: [] },
+  { errors: copulaCheck.errors, warnings: [] },
 ];
 const errors = results.flatMap((r) => r.errors);
 const warnings = results.flatMap((r) => r.warnings);
@@ -91,6 +94,8 @@ if (orphans.length) {
 console.log(verbsReport(verbs));
 console.log(sentencesReport(verbSentences));
 for (const w of verbSentenceCheck.warnings) console.log(`  ⚠ ${w}`);
+console.log(copulaReport(copula));
+for (const w of copulaCheck.warnings) console.log(`  ⚠ ${w}`);
 if (warnings.length) console.log(`\nПредупреждений: ${warnings.length} (разнообразие предложений)`);
 
 if (errors.length) {

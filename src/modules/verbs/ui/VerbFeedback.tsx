@@ -1,8 +1,8 @@
 import { attemptOk, type Attempt } from '../../../core/types';
 import { t } from '../../../core/i18n';
 import { TYPO_TITLE, TYPO_TONE, TypoButton, TypoDiff, typoState } from '../../../ui/TypoAccept';
-import { cellForms, kindOf, pairOf, type AnyCell, type Kind, type VerbExercise } from '../exercises';
-import { cellLabel, cellWho, KIND_LABELS, whoText } from '../labels';
+import { cellForms, copulaOf, kindOf, pairOf, type AnyCell, type Kind, type VerbExercise } from '../exercises';
+import { cellLabel, cellWho, COPULA_RULE_INFO, KIND_LABELS, whoText } from '../labels';
 import type { Verb } from '../types';
 import { VerbTable } from './VerbTable';
 
@@ -114,7 +114,8 @@ export function VerbFeedback({
   readOnly?: boolean;
 }) {
   const kind = kindOf(ex.cell) as Kind;
-  const typo = readOnly ? null : typoState(attempt);
+  const copula = copulaOf(ex.copula);
+  const typo = readOnly || copula ? null : typoState(attempt);
   const ok = attemptOk(attempt);
   const results = [attempt, ...(attempt.parts ?? [])];
   const tone = typo ? TYPO_TONE[typo] : ok ? 'border-emerald-300 bg-emerald-50' : 'border-rose-300 bg-rose-50';
@@ -136,6 +137,21 @@ export function VerbFeedback({
         </span>
       </div>
 
+      {copula && (
+        <div className="space-y-2">
+          {!ok && (
+            <p>
+              {t({ ru: 'Правильно', pl: 'Poprawnie' })}: <b lang="pl">{copula.answer}</b>
+              <span className="text-slate-500">
+                {' '}
+                · {t({ ru: 'твой ответ', pl: 'twoja odpowiedź' })}: <s lang="pl">{attempt.given}</s>
+              </span>
+            </p>
+          )}
+          <p className="font-medium">{COPULA_RULE_INFO[copula.rule].title}</p>
+          <p className={note}>{COPULA_RULE_INFO[copula.rule].explanation}</p>
+        </div>
+      )}
       {ex.mode === 'sentence' && (
         <p className="text-sm text-slate-600">
           {t({ ru: 'Здесь нужна форма', pl: 'Tu potrzebna jest forma' })}: <b>{KIND_LABELS[kind]}</b> · <span lang="pl">{whoText(cellWho(ex.cell))}</span>{' '}
@@ -148,11 +164,7 @@ export function VerbFeedback({
           {results.some((r) => r.diacriticOnly && !r.correct) &&
             ` · ${t({ ru: 'есть ошибки только в диакритике — это тоже ошибка', pl: 'są błędy tylko w diakrytykach — to też błąd' })}`}
         </p>
-      ) : ex.mode === 'identify' ? (
-        <p>
-          <b lang="pl">{cellForms(verb, ex.cell)[0]}</b> — {t({ ru: 'это', pl: 'to' })} <b>{cellLabel(ex.cell, verb.aspect)}</b>
-        </p>
-      ) : !ok || typo ? (
+      ) : copula ? null : !ok || typo ? (
         <div className="space-y-1">
           <p>
             {t({ ru: 'Правильно', pl: 'Poprawnie' })}: <b lang="pl">{cellForms(verb, ex.cell).join(' / ')}</b>
@@ -175,7 +187,7 @@ export function VerbFeedback({
         </div>
       ) : null}
 
-      {!(ex.mode === 'table' && kind === 'imp') && (
+      {!copula && !(ex.mode === 'table' && kind === 'imp') && (
         <VerbTable
           verb={verb}
           kind={kind}
@@ -183,7 +195,7 @@ export function VerbFeedback({
           wrong={ex.mode === 'table' || ok ? undefined : (attempt.givenCategory as AnyCell | undefined)}
         />
       )}
-      <FormationNote verb={verb} kind={kind} />
+      {!copula && <FormationNote verb={verb} kind={kind} />}
     </div>
   );
 }

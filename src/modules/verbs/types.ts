@@ -65,3 +65,32 @@ export interface VerbSentence {
   /** Слова текста, по которым видно лицо, число, род и наклонение */
   clue: string[];
 }
+
+/** «jest / są» (SPEC §16.2): ответ — одна из пяти связок. */
+export const COPULA_POS = ['jest', 'są'] as const;
+export const COPULA_NEG = ['nie ma', 'nie jest', 'nie są'] as const;
+export type CopulaAnswer = (typeof COPULA_POS)[number] | (typeof COPULA_NEG)[number];
+export const COPULA_ANSWERS: readonly CopulaAnswer[] = [...COPULA_POS, ...COPULA_NEG];
+
+/** Правила-ловушки согласования (SPEC §16.2). */
+export const COPULA_RULES = ['plurale', 'ru-plural', 'num-5', 'num-2-4', 'm-pers', 'polite', 'nie-ma'] as const;
+export type CopulaRule = (typeof COPULA_RULES)[number];
+
+export interface CopulaSentence {
+  /** "cop-plurale-001" — не менять: по id ведётся статус */
+  id: string;
+  /** Текст с одним пропуском {0} */
+  text: string;
+  /** Перевод — виден сразу */
+  ru: string;
+  answer: CopulaAnswer;
+  rule: CopulaRule;
+  /** Слова текста, от которых зависит ответ, — подсвечиваются после ответа */
+  clue: string[];
+  /** «Слово» для «Трудных слов»: drzwi, zegarek, pięć, dwóch, pan */
+  word: string;
+}
+
+/** Варианты задания: утвердительное — jest / są, отрицание — nie ma / nie jest / nie są. */
+export const copulaOptions = (answer: CopulaAnswer): readonly CopulaAnswer[] =>
+  (COPULA_POS as readonly string[]).includes(answer) ? COPULA_POS : COPULA_NEG;

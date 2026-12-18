@@ -1,5 +1,6 @@
-import { registerSentences, registerVerbs } from '../exercises';
-import type { Verb, VerbSentence } from '../types';
+import { registerCopula, registerSentences, registerVerbs } from '../exercises';
+import type { CopulaSentence, Verb, VerbSentence } from '../types';
+import copulaJson from './copula.json';
 import sentencesJson from './sentences.json';
 import verbsJson from './verbs.json';
 
@@ -12,3 +13,6 @@ registerVerbs(verbs);
 
 export const verbSentences = sentencesJson as VerbSentence[];
 registerSentences(verbSentences);
+
+export const copulaSentences = copulaJson as CopulaSentence[];
+registerCopula(copulaSentences);

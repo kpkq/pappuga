@@ -1,5 +1,17 @@
 import { cellForms, KINDS, KIND_CELLS, registerVerbs, type CellId } from './exercises';
-import { COND_CELLS, IMP_CELLS, PAST_CELLS, PRES_CELLS, formsOf, type FormValue, type Verb, type VerbSentence } from './types';
+import {
+  COND_CELLS,
+  COPULA_ANSWERS,
+  COPULA_RULES,
+  IMP_CELLS,
+  PAST_CELLS,
+  PRES_CELLS,
+  formsOf,
+  type CopulaSentence,
+  type FormValue,
+  type Verb,
+  type VerbSentence,
+} from './types';
 
 export interface ValidationResult {
   errors: string[];
@@ -121,6 +133,40 @@ export function sentencesReport(sentences: VerbSentence[]): string {
     by[k] = (by[k] ?? 0) + 1;
   }
   return `Предложений с глаголами: ${sentences.length} (${Object.entries(by)
+    .map(([k, n]) => `${k}: ${n}`)
+    .join(', ')})`;
+}
+
+/** «jest / są» (SPEC §16.2): структура предложений; правильность ответа проверяет человек. */
+export function validateCopula(list: CopulaSentence[]): ValidationResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const ids = new Set<string>();
+  const texts = new Set<string>();
+  for (const x of list) {
+    const err = (m: string) => errors.push(`copula ${x.id ?? '?'}: ${m}`);
+    if (!isStr(x.id)) err('нет id');
+    else if (ids.has(x.id)) err('повтор id');
+    else ids.add(x.id);
+    if (!isStr(x.text) || (x.text.match(/\{0\}/g) ?? []).length !== 1 || /\{[1-9]\}/.test(x.text)) err('в тексте нужен ровно один пропуск {0}');
+    else if (texts.has(x.text)) err('повтор текста');
+    else texts.add(x.text);
+    if (!isStr(x.ru)) err('нет перевода');
+    if (!COPULA_ANSWERS.includes(x.answer)) err(`неизвестный ответ «${x.answer}»`);
+    if (!(COPULA_RULES as readonly string[]).includes(x.rule)) err(`неизвестное правило «${x.rule}»`);
+    if (!isStr(x.word)) err('нет word');
+    if (!Array.isArray(x.clue) || !x.clue.length) err('нет подсказок clue');
+    else if (isStr(x.text)) for (const c of x.clue) if (!hasWord(x.text, c)) err(`подсказки «${c}» нет в тексте`);
+    // связка уже стоит в тексте — задание подсказывает само себя
+    if (isStr(x.text) && /(^|[^\p{L}])(jest|są)($|[^\p{L}])/iu.test(x.text.replace('{0}', ''))) warnings.push(`copula ${x.id}: в тексте уже есть jest / są`);
+  }
+  return { errors, warnings };
+}
+
+export function copulaReport(list: CopulaSentence[]): string {
+  const by: Record<string, number> = {};
+  for (const x of list) by[x.rule] = (by[x.rule] ?? 0) + 1;
+  return `Предложений «jest / są»: ${list.length} (${Object.entries(by)
     .map(([k, n]) => `${k}: ${n}`)
     .join(', ')})`;
 }

@@ -25,9 +25,6 @@ const chip = (active: boolean) =>
     active ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400'
   }`;
 
-const card = (active: boolean) =>
-  `rounded-lg border-2 p-3 text-left transition ${active ? 'border-brand-600 bg-brand-50' : 'border-slate-200 bg-white hover:border-slate-400'}`;
-
 const POOLS: VerbPool[] = ['smart', 'new', 'errors', 'due', 'hard', 'all'];
 
 /** Виды форм — вперемешку внутри режима (SPEC §16.2). */
@@ -80,24 +77,52 @@ export function VerbSetupForm({
 
       <section className="space-y-2">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-sm font-medium text-slate-500">{t({ ru: 'Режимы', pl: 'Tryby ćwiczeń' })}</h2>
+          <h2 className="text-sm font-medium text-slate-500">
+            {t({ ru: 'Режимы', pl: 'Tryby' })}{' '}
+            <span className="font-normal">{t({ ru: '(можно несколько — будут вперемешку)', pl: '(można kilka — będą na przemian)' })}</span>
+          </h2>
           <button
-            className="text-sm text-brand-700 hover:underline"
+            className="shrink-0 text-sm text-brand-700 hover:underline"
             onClick={() => set({ modes: allModes ? [MODE_ORDER[0]] : MODE_ORDER })}
           >
-            {allModes ? t({ ru: 'Только первый', pl: 'Tylko pierwszy' }) : t({ ru: 'Все', pl: 'Wszystkie' })}
+            {allModes ? t({ ru: 'Сбросить', pl: 'Wyczyść' }) : t({ ru: 'Все режимы', pl: 'Wszystkie tryby' })}
           </button>
         </div>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {MODE_ORDER.map((m) => (
-            <button key={m} className={card(settings.modes.includes(m))} onClick={() => toggleMode(m)}>
-              <div className="font-medium">{MODE_INFO[m].title}</div>
-              <div className="text-sm text-slate-500">{MODE_INFO[m].hint}</div>
-            </button>
-          ))}
+        {/* карточки — как у падежей (cases/ui/SetupForm.tsx): галочка, название, пример */}
+        <div className="grid gap-2 sm:grid-cols-2">
+          {MODE_ORDER.map((m) => {
+            const on = settings.modes.includes(m);
+            return (
+              <button
+                key={m}
+                role="checkbox"
+                aria-checked={on}
+                onClick={() => toggleMode(m)}
+                className={`flex gap-3 rounded-lg border p-3 text-left transition ${
+                  on ? 'border-brand-600 bg-brand-50' : 'border-slate-200 bg-white hover:border-slate-300'
+                }`}
+              >
+                <span
+                  className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded border text-xs ${
+                    on ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white'
+                  }`}
+                >
+                  {on && '✓'}
+                </span>
+                <span>
+                  <span className="block font-medium" lang={m === 'copula' ? 'pl' : undefined}>
+                    {MODE_INFO[m].title}
+                  </span>
+                  <span className="block text-sm text-slate-500" lang={m === 'copula' ? 'pl' : undefined}>
+                    {MODE_INFO[m].hint}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
         </div>
         <p className="text-sm text-slate-500">
-          {t({ ru: 'Внутри режима — вперемешку:', pl: 'W każdym trybie — na przemian:' })}{' '}
+          {t({ ru: 'В режимах с формами глагола — вперемешку:', pl: 'W trybach z formami czasownika — na przemian:' })}{' '}
           {mix().map(([name, example], i) => (
             <span key={name}>
               {i > 0 && ', '}

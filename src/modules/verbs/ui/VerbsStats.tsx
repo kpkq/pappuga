@@ -14,8 +14,9 @@ import { verbWords } from '../hardWords';
 import { LevelsToolbar, MemoryHistoryCard, MemoryLevelsCard } from '../../../ui/MemoryLevels';
 import { AccuracyBars, Card, pct, StatTile } from '../../../ui/stats';
 import { verbs, verbsByLemma } from '../data';
-import { cellForms, KINDS, MODE_ORDER, sentenceOf, verbStates, type AnyCell, type VerbMode } from '../exercises';
-import { ASPECT_FULL, cellLabel, KIND_LABELS, MODE_INFO } from '../labels';
+import { cellForms, copulaOf, KINDS, MODE_ORDER, sentenceOf, verbStates, type AnyCell, type VerbMode } from '../exercises';
+import { ASPECT_FULL, cellLabel, COPULA_RULE_INFO, KIND_LABELS, MODE_INFO } from '../labels';
+import { COPULA_RULES } from '../types';
 import { confusions, modeItems, numberGender, problemForms, verbHistory, verbLevels, type VerbItem } from '../stats';
 
 const toMap = (bs: Bucket[]) => new Map(bs.map((b) => [b.key, b]));
@@ -35,7 +36,15 @@ const NUMBER_GENDER: [string, () => string][] = [
 ];
 
 /** Форма задания одной строкой: «zrobić · повелит. · wy → zróbcie» или текст предложения. */
-function FormLine({ lemma, cell, sentence }: { lemma: string; cell: string; sentence?: string }) {
+function FormLine({ lemma, cell, sentence, copula }: { lemma: string; cell: string; sentence?: string; copula?: string }) {
+  const c = copulaOf(copula);
+  if (c)
+    return (
+      <>
+        <span lang="pl">{c.text.replace('{0}', `[${c.answer}]`)}</span>
+        <span className="text-slate-500"> · {COPULA_RULE_INFO[c.rule].title}</span>
+      </>
+    );
   const verb = verbsByLemma.get(lemma);
   const s = sentenceOf(sentence);
   const right = verb ? cellForms(verb, cell as AnyCell).join(' / ') : '';
@@ -97,6 +106,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
       problems: problemForms(attempts),
       confusions: confusions(attempts),
       modes: toMap(byPrefix(attempts, 'mode')),
+      rules: toMap(byPrefix(attempts.filter((a) => a.mode === 'copula'), 'rule')),
       kinds: toMap(byPrefix(attempts, 'kind')),
       persons: toMap(byPrefix(attempts, 'person')),
       aspects: toMap(byPrefix(attempts, 'aspect')),
@@ -215,7 +225,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
         items={{
           render: (key) => {
             const it = mem.byKey.get(key);
-            return it ? <FormLine lemma={it.lemma} cell={it.cell} sentence={it.sentence} /> : key;
+            return it ? <FormLine lemma={it.lemma} cell={it.cell} sentence={it.sentence} copula={it.copula} /> : key;
           },
         }}
       />
@@ -248,7 +258,7 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
             {s.problems.map((p) => (
               <li key={p.itemId} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2 text-sm">
                 <span>
-                  <FormLine lemma={p.lemma} cell={p.cell} sentence={p.sentence} />
+                  <FormLine lemma={p.lemma} cell={p.cell} sentence={p.sentence} copula={p.copula} />
                   {p.lastWrong && (
                     <span className="block text-xs text-slate-500">
                       {t({ ru: 'последний неверный ответ', pl: 'ostatnia błędna odpowiedź' })}:{' '}
@@ -296,6 +306,12 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
       <div className="grid gap-6 md:grid-cols-2">
         <Card title={t({ ru: 'По режиму', pl: 'Według trybu ćwiczeń' })}>
           <AccuracyBars rows={MODE_ORDER.map((m) => ({ key: m, label: MODE_INFO[m].title, bucket: s.modes.get(m) }))} />
+        </Card>
+        <Card
+          title={t({ ru: 'jest / są: по правилу', pl: 'jest / są: według reguły' })}
+          hint={t({ ru: 'Какие ловушки согласования не даются.', pl: 'Które pułapki uzgodnienia sprawiają kłopot.' })}
+        >
+          <AccuracyBars rows={COPULA_RULES.map((r) => ({ key: r, label: COPULA_RULE_INFO[r].short, bucket: s.rules.get(r) }))} />
         </Card>
         <Card title={t({ ru: 'По виду формы', pl: 'Według rodzaju formy' })}>
           <AccuracyBars rows={KINDS.map((k) => ({ key: k, label: KIND_LABELS[k], bucket: s.kinds.get(k) }))} />

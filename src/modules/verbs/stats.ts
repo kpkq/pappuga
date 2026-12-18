@@ -12,10 +12,8 @@ import {
 import type { Attempt } from '../../core/types';
 import {
   candidates,
+  candKey,
   DEFAULT_VERB_SETTINGS,
-  SKILL,
-  sentenceItemId,
-  stateKey,
   verbKey,
   verbStates,
   type Candidate,
@@ -30,13 +28,16 @@ export interface VerbItem {
   lemma: string;
   cell: string;
   sentence?: string;
+  /** «jest / są»: id предложения */
+  copula?: string;
 }
 
 const itemOf = (c: Candidate): VerbItem => ({
-  key: c.sentence ? `${SKILL.sentence}|${sentenceItemId(c.sentence.id)}` : stateKey(c.mode, c.verb.lemma, c.cell),
+  key: candKey(c),
   lemma: c.verb.lemma,
   cell: c.cell,
   ...(c.sentence ? { sentence: c.sentence.id } : {}),
+  ...(c.copula ? { copula: c.copula.id } : {}),
 });
 
 /** Все задания режима — все глаголы, без фильтров формы подхода. */
@@ -101,10 +102,12 @@ export interface ProblemForm {
   cell: string;
   /** id предложения, если это задание «В предложении» */
   sentence?: string;
+  /** id предложения «jest / są» */
+  copula?: string;
   total: number;
   errors: number;
   accuracy: number;
-  /** Последний неверный ответ (у «Определи форму» — выбранная клетка) */
+  /** Последний неверный ответ */
   lastWrong?: string;
   lastWrongMode?: string;
 }
@@ -119,6 +122,7 @@ export function problemForms(attempts: Attempt[], opts: { minTotal?: number; lim
       lemma: lemmaOf(a) ?? '',
       cell: cellOf(a) ?? '',
       ...(a.itemId.startsWith('verb-sentence:') ? { sentence: a.itemId.slice('verb-sentence:'.length) } : {}),
+      ...(a.itemId.startsWith('verb-copula:') ? { copula: a.itemId.slice('verb-copula:'.length) } : {}),
       total: 0,
       errors: 0,
       accuracy: 0,

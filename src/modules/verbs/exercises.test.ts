@@ -5,16 +5,13 @@ import {
   cellForms,
   cellsOf,
   condHard,
-  confusableCells,
   DEFAULT_VERB_SETTINGS,
-  gradeChoice,
-  gradeIdentify,
   gradeTable,
   gradeTyped,
   impHard,
   isHard,
-  makeIdOptions,
-  makeOptions,
+  gradeCopula,
+  registerCopula,
   registerSentences,
   registerVerbs,
   stateKey,
@@ -25,7 +22,8 @@ import {
 import { JESC, NO_IMP, PISAC, ZAMKNAC, ZAMYKAC } from './testData';
 
 registerVerbs([PISAC, ZAMKNAC, ZAMYKAC, JESC]);
-import { validateVerbs, validateVerbSentences } from './validate';
+import { validateCopula, validateVerbs, validateVerbSentences } from './validate';
+import { copulaOptions, type CopulaSentence, type Verb } from './types';
 
 const seeded =
   (seed = 1) =>
@@ -53,10 +51,6 @@ describe('клетки', () => {
     expect(cellsOf(ZAMKNAC, ['neg'])).toEqual(['neg:2sg', 'neg:2pl']);
     expect(cellsOf(ZAMYKAC, ['neg'])).toEqual([]);
     expect(cellsOf(PISAC, ['neg'])).toEqual([]);
-  });
-  it('соседние клетки условного: другой род, мн. ч., другое лицо', () => {
-    expect(confusableCells('cond:1sg:f')).toEqual(['cond:1sg:m', 'cond:1pl:other', 'cond:2sg:f']);
-    expect(confusableCells('cond:3pl:m-pers')).toEqual(['cond:3pl:other', 'cond:3sg:m', 'cond:1pl:m-pers']);
   });
 });
 
@@ -128,35 +122,7 @@ describe('проверка ввода', () => {
   });
 });
 
-describe('«Выбери форму»', () => {
-  it('4 разных варианта, среди них ответ', () => {
-    for (const [v, cell] of [ZAMKNAC, JESC].flatMap((v) => cellsOf(v).map((c) => [v, c] as const))) {
-      const opts = makeOptions(v, cell, seeded(3));
-      expect(opts).toHaveLength(4);
-      expect(new Set(opts.map((o) => o.form)).size).toBe(4);
-      expect(opts.filter((o) => o.cell === cell)).toHaveLength(1);
-    }
-  });
-  it('выбор дистрактора пишет его клетку', () => {
-    const d = gradeChoice(PISAC, ex('imp:2sg', 'choose-form'), {
-      form: 'piszcie',
-      cell: 'imp:2pl',
-    });
-    expect(d.correct).toBe(false);
-    expect(d.givenCategory).toBe('imp:2pl');
-    expect(d.tags).toContain('skill:choice');
-  });
-});
-
-describe('«Определи форму» и «Заполни таблицу»', () => {
-  it('подписи с той же формой в варианты не берутся', () => {
-    // у pisać imp:3sg «niech pisze», pres:3sg «pisze» — разные формы, а 3sg:m / 3pl:… совпадений нет
-    for (const cell of cellsOf(PISAC, ['imp', 'cond'])) {
-      const opts = makeIdOptions(PISAC, cell, seeded(4));
-      expect(opts).toHaveLength(4);
-      expect(opts.filter((c) => gradeIdentify(PISAC, ex(cell, 'identify'), c).correct)).toEqual([cell]);
-    }
-  });
+describe('«Заполни таблицу»', () => {
   it('таблица: повелительное 5 клеток, условное одного рода 6; каждая клетка — попытка', () => {
     expect(tableCells(PISAC, 'imp:1pl')).toHaveLength(5);
     expect(tableCells(PISAC, 'cond:2pl:other')).toEqual([
@@ -199,13 +165,12 @@ describe('подбор', () => {
     expect(new Set(exs.map((e) => e.cell.split(':')[0])).size).toBe(5);
   });
   it('несколько режимов — чередуются поровну, клетка глагола не повторяется', () => {
-    const exs = buildVerbExercises([ZAMKNAC, PISAC, JESC], { ...CONJ, modes: ['conjugate', 'choose-form'], count: 30 }, seeded(5));
-    expect(exs.filter((e) => e.mode === 'conjugate')).toHaveLength(15);
-    expect(new Set(exs.map((e) => `${e.lemma}:${e.cell}`)).size).toBe(30);
+    const exs = buildVerbExercises([ZAMKNAC, PISAC, JESC], { ...CONJ, modes: ['conjugate', 'table'], count: 12 }, seeded(5));
+    // таблиц у трёх глаголов 9 — поровну по 6
+    expect(exs.filter((e) => e.mode === 'conjugate')).toHaveLength(6);
+    expect(new Set(exs.map((e) => `${e.mode}:${e.lemma}:${e.cell}`)).size).toBe(12);
   });
-  it('«Определи форму» — только повелительное и условное; «Заполни таблицу» — 3 таблицы на глагол', () => {
-    const id = buildVerbExercises([ZAMKNAC], { ...CONJ, modes: ['identify'], count: 30 }, seeded(5));
-    expect(id.every((e) => ['imp', 'cond'].includes(e.cell.split(':')[0]))).toBe(true);
+  it('«Заполни таблицу» — 3 таблицы на глагол', () => {
     const tables = buildVerbExercises([ZAMKNAC, PISAC], { ...CONJ, modes: ['table'], count: 30 }, seeded(5));
     expect(tables).toHaveLength(6);
     expect(tables.every((e) => e.table && e.table.length >= 5)).toBe(true);
@@ -289,5 +254,42 @@ describe('«В предложении»', () => {
     expect(errs.some((x) => x.includes('нет формы neg:2sg'))).toBe(true);
     expect(errs.some((x) => x.includes('«Ola»'))).toBe(true);
     registerSentences([]);
+  });
+});
+
+describe('«jest / są»', () => {
+  const BYC: Verb = { ...PISAC, lemma: 'być' };
+  const COP: CopulaSentence[] = [
+    { id: 'c1', text: 'Drzwi {0} otwarte.', ru: 'Дверь открыта.', answer: 'są', rule: 'plurale', clue: ['Drzwi'], word: 'drzwi' },
+    { id: 'c2', text: 'W pokoju {0} pięć krzeseł.', ru: 'В комнате пять стульев.', answer: 'jest', rule: 'num-5', clue: ['pięć'], word: 'pięć' },
+    { id: 'c3', text: 'Mamy {0} w domu.', ru: 'Мамы нет дома.', answer: 'nie ma', rule: 'nie-ma', clue: ['Mamy'], word: 'mama' },
+  ];
+
+  it('варианты по ответу: утвердительное — 2, отрицание — 3', () => {
+    expect(copulaOptions('są')).toEqual(['jest', 'są']);
+    expect(copulaOptions('nie ma')).toEqual(['nie ma', 'nie jest', 'nie są']);
+  });
+
+  it('подбор: все предложения, фильтры глаголов не действуют; оценка с правилом и словом', () => {
+    registerVerbs([PISAC, ZAMKNAC, ZAMYKAC, JESC, BYC]);
+    registerCopula(COP);
+    const exs = buildVerbExercises([PISAC], { ...DEFAULT_VERB_SETTINGS, modes: ['copula'], top: 25, hard: true, count: 10 }, seeded(2));
+    expect(exs.map((e) => e.copula).sort()).toEqual(['c1', 'c2', 'c3']);
+    const ex = exs.find((e) => e.copula === 'c2')!;
+    expect(ex.lemma).toBe('być');
+    const wrong = gradeCopula(ex, 'są');
+    expect(wrong).toMatchObject({ correct: false, given: 'są', expected: 'jest', givenCategory: 'są', itemId: 'verb-copula:c2' });
+    expect(wrong.tags).toEqual(expect.arrayContaining(['mode:copula', 'skill:context', 'rule:num-5', 'lemma:pięć']));
+    expect(gradeCopula(ex, 'jest').correct).toBe(true);
+    // статус — по навыку «контекст» и предложению
+    const states = verbStates([{ ...gradeCopula(ex, 'jest'), id: 'a', ts: 1, ms: 0 } as Attempt], 2);
+    expect(states.has('context|verb-copula:c2')).toBe(true);
+    registerVerbs([PISAC, ZAMKNAC, ZAMYKAC, JESC]);
+  });
+
+  it('валидатор: ответ, правило, clue', () => {
+    expect(validateCopula(COP).errors).toEqual([]);
+    const bad = [{ ...COP[0], id: 'x', answer: 'byli', rule: 'other', clue: ['Okno'] } as unknown as CopulaSentence];
+    expect(validateCopula(bad).errors).toHaveLength(3);
   });
 });

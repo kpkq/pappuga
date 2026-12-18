@@ -40,14 +40,14 @@ const GUIDE: Record<ModuleId, { what: () => string; how: () => string; tip?: () 
   verbs: {
     what: () =>
       t({
-        ru: 'Повелительное и условное наклонение — формы, которые строят неуверенно: zrób, nie zamykaj, niech pan usiądzie, zrobiłabym, gdybym miała.',
-        pl: 'Tryb rozkazujący i przypuszczający — formy, przy których łatwo się pomylić: zrób, nie zamykaj, niech pan usiądzie, zrobiłabym, gdybym miała.',
+        ru: 'Повелительное и условное наклонение — формы, которые строят неуверенно: zrób, nie zamykaj, niech pan usiądzie, zrobiłabym, gdybym miała. И jest / są там, где русское чутьё подводит: drzwi są, pięć krzeseł jest, mamy nie ma.',
+        pl: 'Tryb rozkazujący i przypuszczający — formy, przy których łatwo się pomylić: zrób, nie zamykaj, niech pan usiądzie, zrobiłabym, gdybym miała. I jest / są tam, gdzie łatwo o błąd: drzwi są, pięć krzeseł jest, mamy nie ma.',
       }),
     how: () =>
       `${t({ ru: 'Режимы', pl: 'Tryby' })}: ${MODE_ORDER.map((m) => `«${MODE_INFO[m].title}»`).join(', ')}. ` +
       t({
-        ru: 'После ответа — таблица форм этого глагола и как образуется форма.',
-        pl: 'Po odpowiedzi — tabela form tego czasownika i sposób tworzenia formy.',
+        ru: 'После ответа — таблица форм этого глагола и как образуется форма; в «jest / są» — правило.',
+        pl: 'Po odpowiedzi — tabela form tego czasownika i sposób tworzenia formy; w „jest / są” — reguła.',
       }),
   },
   dialogs: {

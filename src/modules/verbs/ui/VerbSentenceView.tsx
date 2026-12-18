@@ -32,7 +32,13 @@ const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
  * Предложение с пропуском: до ответа — черта и глагол в скобках, после — правильная форма
  * и подсвеченные слова, по которым она выбирается.
  */
-export function VerbSentenceView({ sentence, answer }: { sentence: VerbSentence; answer?: { text: string; ok: boolean } }) {
+export function VerbSentenceView({
+  sentence,
+  answer,
+}: {
+  sentence: Pick<VerbSentence, 'text' | 'ru' | 'lemma' | 'clue'>;
+  answer?: { text: string; ok: boolean };
+}) {
   const [before, after] = sentence.text.split('{0}');
   const atStart = before.trim() === '';
   const clues = !!answer;
@@ -45,7 +51,7 @@ export function VerbSentenceView({ sentence, answer }: { sentence: VerbSentence;
         ) : (
           <>
             <span className="inline-block min-w-24 border-b-2 border-slate-400 text-center">&nbsp;</span>
-            <span className="ml-1 text-lg text-slate-500">({sentence.lemma})</span>
+            {sentence.lemma && <span className="ml-1 text-lg text-slate-500">({sentence.lemma})</span>}
           </>
         )}
         {withClues(after, sentence.clue, clues, 'a')}

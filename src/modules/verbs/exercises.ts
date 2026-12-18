@@ -1,4 +1,5 @@
-// Задания модуля «Глаголы» (SPEC §16.2): клетка (повелительное, вежливое, запрет, условное, gdyby) × тип задания.
+// Задания модуля «Глаголы» (SPEC §16.2): клетка (повелительное, вежливое, запрет, условное, gdyby) × тип задания;
+// режим «jest / są» — свои предложения (copula.json).
 import type { AttemptDraft } from '../../core/session/useSession';
 import { shuffle, type Rng } from '../../core/random';
 import {
@@ -23,21 +24,24 @@ import {
   type Mood,
   type PastCell,
   type PresCell,
+  type CopulaAnswer,
+  type CopulaSentence,
   type Verb,
   type VerbSentence,
 } from './types';
 
 export const MODULE = 'verbs';
 
-export const VERB_MODES = ['conjugate', 'choose-form', 'identify', 'table', 'sentence'] as const;
+/** «Выбери форму» и «Определи форму» убраны (SPEC §16.2, этап 22b): их старые ответы в статусы не идут. */
+export const VERB_MODES = ['conjugate', 'table', 'sentence', 'copula'] as const;
 export type VerbMode = (typeof VERB_MODES)[number];
-export type Skill = 'choice' | 'input' | 'context';
+export const isVerbMode = (m: string): m is VerbMode => (VERB_MODES as readonly string[]).includes(m);
+export type Skill = 'input' | 'context';
 export const SKILL: Record<VerbMode, Skill> = {
   conjugate: 'input',
-  'choose-form': 'choice',
-  identify: 'choice',
   table: 'input',
   sentence: 'context',
+  copula: 'context',
 };
 
 /** Вид клетки: повелительное, вежливое (niech pan), запрет (nie + несов.), условное, gdyby. */
@@ -56,18 +60,19 @@ export type PolCell = (typeof POL_CELLS)[number];
 export const NEG_CELLS = ['2sg', '2pl'] as const;
 export type NegCell = (typeof NEG_CELLS)[number];
 
-/** Клетка, которую спрашиваем. */
-export type CellId = `imp:${ImpCell}` | `pol:${PolCell}` | `neg:${NegCell}` | `cond:${CondCell}` | `gdyby:${CondCell}`;
+/** Клетка, которую спрашиваем; `cop:<ответ>` — задание «jest / są» (не клетка таблицы). */
+export type CellId =
+  | `imp:${ImpCell}`
+  | `pol:${PolCell}`
+  | `neg:${NegCell}`
+  | `cond:${CondCell}`
+  | `gdyby:${CondCell}`
+  | `cop:${CopulaAnswer}`;
 /**
  * Любая клетка, включая формы только для дистракторов и «что выбрано»:
  * настоящее время, «nie + сов. вид» (предостережение, а не запрет), «gdyby + условное» (by дважды).
  */
 export type AnyCell = CellId | `pres:${PresCell}` | `negpf:${NegCell}` | `gdybyx:${CondCell}`;
-
-export interface VerbOption {
-  form: string;
-  cell: AnyCell;
-}
 
 export interface VerbExercise {
   /** Уникален в подходе */
@@ -75,14 +80,12 @@ export interface VerbExercise {
   mode: VerbMode;
   lemma: string;
   cell: CellId;
-  /** «Выбери форму»: 4 варианта, уже перемешаны */
-  options?: VerbOption[];
-  /** «Определи форму»: 4 клетки-подписи, уже перемешаны */
-  idOptions?: AnyCell[];
   /** «Заполни таблицу»: клетки по порядку (первая — cell) */
   table?: CellId[];
   /** «В предложении»: id предложения */
   sentence?: string;
+  /** «jest / są»: id предложения из copula.json */
+  copula?: string;
 }
 
 /* ---------- словарь глаголов: нужен для запрета (формы видовой пары) ---------- */
@@ -103,6 +106,18 @@ export function registerSentences(list: VerbSentence[]) {
 }
 export const sentenceOf = (id: string | undefined) => (id ? sentenceById.get(id) : undefined);
 export const sentenceItemId = (id: string) => `verb-sentence:${id}`;
+
+let copulaList: CopulaSentence[] = [];
+let copulaById = new Map<string, CopulaSentence>();
+/** Предложения «jest / są» (SPEC §16.2) — регистрирует data/index.ts, тесты — свои. */
+export function registerCopula(list: CopulaSentence[]) {
+  copulaList = list;
+  copulaById = new Map(list.map((x) => [x.id, x]));
+}
+export const copulaOf = (id: string | undefined) => (id ? copulaById.get(id) : undefined);
+export const copulaItemId = (id: string) => `verb-copula:${id}`;
+/** Глагол, к которому привязаны задания «jest / są» (в сессии нужен глагол из словаря). */
+export const COPULA_LEMMA = 'być';
 
 /* ---------- формы клеток ---------- */
 
@@ -259,77 +274,6 @@ export const verbStates = (attempts: Attempt[], now: number = Date.now()): State
 
 export const stateKey = (mode: VerbMode, lemma: string, cell: CellId) => `${SKILL[mode]}|${itemIdOf(lemma, cell)}`;
 
-/* ---------- варианты ---------- */
-
-const OTHER_PERSON: Record<string, string> = { '1': '2', '2': '1', '3': '1' };
-
-/** Типичные путаницы: соседние клетки (другое число, род, лицо) и ловушки вида задания. */
-export function confusableCells(cell: CellId): AnyCell[] {
-  const kind = kindOf(cell);
-  const r = restOf(cell);
-  if (kind === 'imp') {
-    const map: Record<ImpCell, AnyCell[]> = {
-      '2sg': ['imp:2pl', 'pres:2sg', 'imp:1pl', 'imp:3sg'],
-      '2pl': ['imp:2sg', 'pres:2pl', 'imp:1pl', 'imp:3pl'],
-      '1pl': ['pres:1pl', 'imp:2pl', 'imp:2sg', 'imp:3pl'],
-      '3sg': ['imp:3pl', 'imp:2sg', 'pres:3sg', 'imp:2pl'],
-      '3pl': ['imp:3sg', 'imp:2pl', 'pres:3pl', 'imp:1pl'],
-    };
-    return map[r as ImpCell];
-  }
-  // вежливо одному человеку — главная ловушка «wy» (zamknijcie)
-  if (kind === 'pol') return r === 'państwo' ? ['imp:2pl', 'pol:pan', 'imp:3pl'] : ['imp:2pl', 'imp:2sg', 'imp:3sg', 'pol:państwo'];
-  if (kind === 'neg') return [`negpf:${r}`, `imp:${r}`, `neg:${r === '2sg' ? '2pl' : '2sg'}`] as AnyCell[];
-  const { person, number, gender } = cellParts(cell);
-  const p2 = OTHER_PERSON[person];
-  let near: string[];
-  if (r === '3sg:n') near = ['3sg:m', '3sg:f', '3pl:other'];
-  else if (number === 'sg')
-    near = [`${person}sg:${gender === 'm' ? 'f' : 'm'}`, `${person}pl:${gender === 'm' ? 'm-pers' : 'other'}`, `${p2}sg:${gender}`];
-  else
-    near = [
-      `${person}pl:${gender === 'm-pers' ? 'other' : 'm-pers'}`,
-      `${person}sg:${gender === 'm-pers' ? 'm' : 'f'}`,
-      `${p2}pl:${gender}`,
-    ];
-  // gdyby: главная ловушка — «by» дважды (gdyby zrobiłabym) и условное без gdyby
-  if (kind === 'gdyby') return [`gdybyx:${r}`, `cond:${r}`, ...near.map((n) => `gdyby:${n}`)] as AnyCell[];
-  return near.map((n) => `cond:${n}`) as AnyCell[];
-}
-
-/** «Выбери форму»: ответ + 3 настоящие формы того же глагола из других клеток, перемешаны. */
-export function makeOptions(v: Verb, cell: CellId, rng: Rng = Math.random): VerbOption[] {
-  const right = cellForms(v, cell);
-  const taken = new Set(right.map(normalize));
-  const out: VerbOption[] = [{ form: right[0], cell }];
-  const sameKind = ALL_CELLS.filter((c) => kindOf(c) === kindOf(cell) && c !== cell);
-  for (const c of [...confusableCells(cell), ...shuffle(sameKind, rng)]) {
-    if (out.length >= 4) break;
-    const f = cellForms(v, c)[0];
-    if (!f || taken.has(normalize(f))) continue;
-    taken.add(normalize(f));
-    out.push({ form: f, cell: c });
-  }
-  return shuffle(out, rng);
-}
-
-/** «Определи форму» — только повелительное и условное: у них форма сама по себе что-то значит. */
-export const canIdentify = (cell: CellId) => kindOf(cell) === 'imp' || kindOf(cell) === 'cond';
-
-/** «Определи форму»: 4 клетки-подписи; клетки с той же формой в варианты не берутся. */
-export function makeIdOptions(v: Verb, cell: CellId, rng: Rng = Math.random): AnyCell[] {
-  const shown = new Set(cellForms(v, cell).map(normalize));
-  const out: AnyCell[] = [cell];
-  const sameMood = ALL_CELLS.filter((c) => (kindOf(c) === kindOf(cell) || (kindOf(cell) === 'imp' && kindOf(c) === 'pres')) && c !== cell);
-  for (const c of [...confusableCells(cell), ...shuffle(sameMood, rng)]) {
-    if (out.length >= 4) break;
-    const forms = cellForms(v, c);
-    if (!forms.length || forms.some((f) => shown.has(normalize(f))) || out.includes(c)) continue;
-    out.push(c);
-  }
-  return shuffle(out, rng);
-}
-
 /** «Заполни таблицу»: повелительное (5 клеток) или условное одного рода (6 клеток). */
 export function tableCells(v: Verb, cell: CellId): CellId[] {
   if (kindOf(cell) === 'imp') return KIND_CELLS.imp.filter((c) => cellForms(v, c).length);
@@ -419,17 +363,24 @@ function typedDraft(v: Verb, cell: CellId, mode: VerbMode, given: string, senten
 /** «Проспрягай»: регистр и пробелы не важны, диакритика — важна; опечатка — как у падежей (§6). */
 export const gradeTyped = (v: Verb, ex: VerbExercise, given: string): AttemptDraft => typedDraft(v, ex.cell, ex.mode, given, ex.sentence);
 
-/** «Выбери форму». */
-export function gradeChoice(v: Verb, ex: VerbExercise, option: VerbOption): AttemptDraft {
-  const correct = cellForms(v, ex.cell).some((f) => normalize(f) === normalize(option.form));
-  return draft(v, ex.cell, ex.mode, option.form, { correct }, option.cell);
-}
-
-/** «Определи форму»: верно, если у выбранной клетки та же форма. expected / given — id клеток. */
-export function gradeIdentify(v: Verb, ex: VerbExercise, chosen: AnyCell): AttemptDraft {
-  const shown = new Set(cellForms(v, ex.cell).map(normalize));
-  const correct = chosen === ex.cell || cellForms(v, chosen).some((f) => shown.has(normalize(f)));
-  return draft(v, ex.cell, ex.mode, chosen, { correct }, chosen, ex.cell);
+/**
+ * «jest / są»: верно, если выбран ответ предложения. Слово `lemma:` — `word` предложения
+ * (для «Трудных слов»); правило — `rule:`; выбранное при ошибке — givenCategory.
+ */
+export function gradeCopula(ex: VerbExercise, chosen: CopulaAnswer): AttemptDraft {
+  const c = copulaOf(ex.copula);
+  if (!c) throw new Error(`нет предложения «jest / są» ${ex.copula}`);
+  const correct = chosen === c.answer;
+  return {
+    module: MODULE,
+    mode: 'copula',
+    itemId: copulaItemId(c.id),
+    correct,
+    expected: c.answer,
+    given: chosen,
+    ...(correct ? {} : { givenCategory: chosen }),
+    tags: [`module:${MODULE}`, 'mode:copula', `skill:${SKILL.copula}`, `copula:${c.id}`, `rule:${c.rule}`, `lemma:${c.word}`],
+  };
 }
 
 /** «Заполни таблицу»: каждая клетка — своя попытка (основная — первая, остальные — parts). */
@@ -458,7 +409,7 @@ export interface VerbSettings {
 export const TOP_CHOICES = [25, 50, 100, 0];
 
 /** Порядок карточек в форме подхода. */
-export const MODE_ORDER: VerbMode[] = ['sentence', 'conjugate', 'choose-form', 'identify', 'table'];
+export const MODE_ORDER: VerbMode[] = ['sentence', 'conjugate', 'table', 'copula'];
 
 export const DEFAULT_VERB_SETTINGS: VerbSettings = {
   modes: ['sentence'],
@@ -477,11 +428,20 @@ export interface Candidate {
   mode: VerbMode;
   /** «В предложении» */
   sentence?: VerbSentence;
+  /** «jest / są» */
+  copula?: CopulaSentence;
 }
 
 /** Ключ статуса кандидата: у предложения — своё, у клетки — навык | клетка. */
-const candKey = (c: Candidate) =>
-  c.sentence ? `${SKILL.sentence}|${sentenceItemId(c.sentence.id)}` : stateKey(c.mode, c.verb.lemma, c.cell);
+export const candKey = (c: Candidate) =>
+  c.copula
+    ? `${SKILL.copula}|${copulaItemId(c.copula.id)}`
+    : c.sentence
+      ? `${SKILL.sentence}|${sentenceItemId(c.sentence.id)}`
+      : stateKey(c.mode, c.verb.lemma, c.cell);
+
+/** «Слово» задания для «Трудных слов»: глагол, у «jest / są» — word предложения. */
+export const wordOf = (c: Candidate): string => c.copula?.word ?? c.verb.lemma;
 
 /** Таблицы глагола для «Заполни таблицу»: повелительное, условное м. и ж. (по первой клетке). */
 export function tableRoots(v: Verb): CellId[] {
@@ -501,8 +461,16 @@ export function sentenceCandidates(s: Pick<VerbSettings, 'hard'>, list: VerbSent
   });
 }
 
+/** «jest / są»: все предложения — фильтры глаголов к ним не применяются. */
+export function copulaCandidates(list: CopulaSentence[] = copulaList): Candidate[] {
+  const verb = lookup.get(COPULA_LEMMA);
+  if (!verb) return [];
+  return list.map((copula) => ({ verb, cell: `cop:${copula.answer}` as CellId, mode: 'copula' as const, copula }));
+}
+
 /** Все задания одного режима под фильтры. */
 export function candidates(verbs: Verb[], s: VerbSettings, mode: VerbMode): Candidate[] {
+  if (mode === 'copula') return copulaCandidates();
   if (mode === 'sentence') return sentenceCandidates(s);
   return filteredVerbs(verbs, s).flatMap((verb): Candidate[] => {
     if (mode === 'table')
@@ -510,22 +478,21 @@ export function candidates(verbs: Verb[], s: VerbSettings, mode: VerbMode): Cand
         .filter((cell) => !s.hard || tableHard(verb, cell))
         .map((cell) => ({ verb, cell, mode }));
     return cellsOf(verb)
-      .filter((cell) => (mode !== 'identify' || canIdentify(cell)) && (!s.hard || isHard(verb, cell)))
+      .filter((cell) => !s.hard || isHard(verb, cell))
       .map((cell) => ({ verb, cell, mode }));
   });
 }
 
 let seq = 0;
-export function makeExercise(c: Candidate, rng: Rng = Math.random): VerbExercise {
+export function makeExercise(c: Candidate, _rng: Rng = Math.random): VerbExercise {
   return {
-    key: `${c.mode}:${c.sentence?.id ?? c.verb.lemma}:${c.cell}:${Date.now().toString(36)}${(seq++).toString(36)}`,
+    key: `${c.mode}:${c.copula?.id ?? c.sentence?.id ?? c.verb.lemma}:${c.cell}:${Date.now().toString(36)}${(seq++).toString(36)}`,
     mode: c.mode,
     lemma: c.verb.lemma,
     cell: c.cell,
-    ...(c.mode === 'choose-form' ? { options: makeOptions(c.verb, c.cell, rng) } : {}),
-    ...(c.mode === 'identify' ? { idOptions: makeIdOptions(c.verb, c.cell, rng) } : {}),
     ...(c.mode === 'table' ? { table: tableCells(c.verb, c.cell) } : {}),
     ...(c.sentence ? { sentence: c.sentence.id } : {}),
+    ...(c.copula ? { copula: c.copula.id } : {}),
   };
 }
 
@@ -545,19 +512,23 @@ export const KIND_WEIGHT: Record<Kind, number> = {
   gdyby: 2,
 };
 
+/** Группа для перемешивания: вид формы, у «jest / są» — правило (все правила поровну). */
+const mixGroup = (c: Candidate): string => (c.copula ? `rule:${c.copula.rule}` : kindOf(c.cell));
+const mixWeight = (g: string): number => KIND_WEIGHT[g as Kind] ?? 1;
+
 /** Перемешать так, чтобы виды форм шли по весам KIND_WEIGHT, а не по числу клеток. */
 export function mixKinds(list: Candidate[], rng: Rng = Math.random): Candidate[] {
-  const groups = new Map<Kind, Candidate[]>();
+  const groups = new Map<string, Candidate[]>();
   for (const c of shuffle(list, rng)) {
-    const k = kindOf(c.cell) as Kind;
+    const k = mixGroup(c);
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k)!.push(c);
   }
   const out: Candidate[] = [];
   while (groups.size) {
     const kinds = [...groups.keys()];
-    let x = rng() * kinds.reduce((sum, k) => sum + KIND_WEIGHT[k], 0);
-    const k = kinds.find((k) => (x -= KIND_WEIGHT[k]) < 0) ?? kinds[kinds.length - 1];
+    let x = rng() * kinds.reduce((sum, k) => sum + mixWeight(k), 0);
+    const k = kinds.find((k) => (x -= mixWeight(k)) < 0) ?? kinds[kinds.length - 1];
     const g = groups.get(k)!;
     out.push(g.pop()!);
     if (!g.length) groups.delete(k);
@@ -575,7 +546,7 @@ function interleave(lists: Candidate[][]): Candidate[] {
     lists.forEach((list, i) => {
       while (idx[i] < list.length) {
         const c = list[idx[i]++];
-        const key = c.sentence ? `s:${c.sentence.id}` : `${c.verb.lemma}:${c.cell}`;
+        const key = c.copula ? `c:${c.copula.id}` : c.sentence ? `s:${c.sentence.id}` : `${c.verb.lemma}:${c.cell}`;
         if (seen.has(key)) continue;
         seen.add(key);
         out.push(c);
@@ -617,7 +588,7 @@ export function pickCandidates(
 export const hardVerbsAvailable = (verbs: Verb[], s: VerbSettings, states: StateMap, words: WordSets) =>
   hardWordCount(
     pickCandidates(verbs, { ...s, pool: 'hard' }, Math.random, states, { words }),
-    (c) => [c.verb.lemma],
+    (c) => [wordOf(c)],
     words.hard,
   );
 
@@ -629,7 +600,7 @@ export function hardVerbsElsewhere(
   words: WordSets,
 ): { mode: VerbMode; words: number }[] {
   const lemmasIn = (x: VerbSettings) =>
-    pickCandidates(verbs, { ...x, pool: 'hard' }, Math.random, states, { words }).map((c) => c.verb.lemma);
+    pickCandidates(verbs, { ...x, pool: 'hard' }, Math.random, states, { words }).map(wordOf);
   const here = new Set(lemmasIn(s));
   return MODE_ORDER.filter((m) => !s.modes.includes(m))
     .map((m) => ({
@@ -646,7 +617,7 @@ function pickFrom(cands: Candidate[], s: VerbSettings, rng: Rng, states: StateMa
   const now = opts.now ?? Date.now();
   const st = (c: Candidate) => states.get(candKey(c));
   const words = opts.words ?? NO_WORDS;
-  const lemmas = (c: Candidate) => [c.verb.lemma];
+  const lemmas = (c: Candidate) => [wordOf(c)];
   if (s.pool === 'all') return mixKinds(cands, rng);
   // «Трудные слова»: по кругу глаголов от самых трудных (SPEC §8)
   // внутри глагола — сначала задания, где ошибся
@@ -688,8 +659,11 @@ export function rebuildExercises(exs: VerbExercise[], byLemma: Map<string, Verb>
   return shuffle(exs, rng).flatMap((e) => {
     const verb = byLemma.get(e.lemma);
     const sentence = sentenceOf(e.sentence);
-    if (e.sentence && !sentence) return [];
-    return verb ? [makeExercise({ verb, cell: e.cell, mode: e.mode, ...(sentence ? { sentence } : {}) }, rng)] : [];
+    const copula = copulaOf(e.copula);
+    if ((e.sentence && !sentence) || (e.copula && !copula) || !isVerbMode(e.mode)) return [];
+    return verb
+      ? [makeExercise({ verb, cell: e.cell, mode: e.mode, ...(sentence ? { sentence } : {}), ...(copula ? { copula } : {}) }, rng)]
+      : [];
   });
 }
 

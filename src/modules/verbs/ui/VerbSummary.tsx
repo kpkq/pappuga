@@ -4,8 +4,8 @@ import { isTypoAccepted } from '../../../core/typo';
 import { t } from '../../../core/i18n';
 import { verbsByLemma } from '../data';
 import { attemptOk } from '../../../core/types';
-import { cellForms, kindOf, type Kind, type VerbExercise } from '../exercises';
-import { cellLabel, KIND_LABELS, MODE_INFO, whoText } from '../labels';
+import { cellForms, copulaOf, kindOf, type Kind, type VerbExercise } from '../exercises';
+import { cellLabel, COPULA_RULE_INFO, KIND_LABELS, MODE_INFO, whoText } from '../labels';
 import { whoOf } from './VerbExerciseView';
 
 export function VerbSummary({
@@ -45,6 +45,21 @@ export function VerbSummary({
           <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
             {mistakes.map(({ ex, a }) => {
               const verb = verbsByLemma.get(ex.lemma);
+              const copula = copulaOf(ex.copula);
+              if (copula)
+                return (
+                  <li key={a.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3">
+                    <span>
+                      <span lang="pl">{copula.text.replace('{0}', '___')}</span>:{' '}
+                      <b lang="pl">{copula.answer}</b>{' '}
+                      <s className="text-sm text-rose-600" lang="pl">
+                        {a.given}
+                      </s>
+                      <span className="text-sm text-slate-500"> · {COPULA_RULE_INFO[copula.rule].title}</span>
+                    </span>
+                    <span className="text-xs text-slate-400">{MODE_INFO[ex.mode].title}</span>
+                  </li>
+                );
               return (
                 <li key={a.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3">
                   <span>
@@ -68,16 +83,12 @@ export function VerbSummary({
                               </span>
                             )}
                             <b lang="pl">
-                              {ex.mode === 'identify'
-                                ? cellLabel(ex.cell, verb?.aspect)
-                                : verb
-                                  ? cellForms(verb, cell).join(' / ')
-                                  : p.expected}
+                              {verb ? cellForms(verb, cell).join(' / ') : p.expected}
                             </b>{' '}
                             <s className="text-sm text-rose-600" lang="pl">
-                              {ex.mode === 'identify' ? cellLabel(p.given, verb?.aspect) : p.given}
+                              {p.given}
                             </s>
-                            {p.givenCategory && ex.mode !== 'identify' && (
+                            {p.givenCategory && (
                               <span className="text-sm text-slate-500"> · {cellLabel(p.givenCategory, verb?.aspect)}</span>
                             )}
                           </span>

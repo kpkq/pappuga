@@ -31,7 +31,6 @@ describe('статистика глаголов', () => {
   it('задания режимов: предложения, клетки, таблицы', () => {
     expect(modeItems([ZAMKNAC], 'sentence').map((x) => x.key)).toEqual(['context|verb-sentence:s1']);
     expect(modeItems([PISAC], 'table')).toHaveLength(3);
-    expect(modeItems([PISAC], 'identify').every((x) => /^(imp|cond):/.test(x.cell))).toBe(true);
   });
 
   it('уровни и динамика по навыку режима', () => {

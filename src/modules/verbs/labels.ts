@@ -1,6 +1,6 @@
 import { localized, t } from '../../core/i18n';
 import type { Kind, VerbMode } from './exercises';
-import type { Aspect, CondCell, ImpCell, Mood, PresCell } from './types';
+import type { Aspect, CondCell, CopulaRule, ImpCell, Mood, PresCell } from './types';
 
 // Подписи — на языке интерфейса (SPEC §14).
 
@@ -100,20 +100,6 @@ export const MODE_INFO: Record<VerbMode, { title: string; hint: string }> = {
       pl: 'Wpisz formę: zrobić → rozkazujący, wy → zróbcie',
     },
   }),
-  'choose-form': localized({
-    title: { ru: 'Выбери форму', pl: 'Wybierz formę' },
-    hint: {
-      ru: 'Из 4 форм того же глагола',
-      pl: 'Spośród 4 form tego samego czasownika',
-    },
-  }),
-  identify: localized({
-    title: { ru: 'Определи форму', pl: 'Rozpoznaj formę' },
-    hint: {
-      ru: 'zróbcie — что это за форма? (повелит. и условное)',
-      pl: 'zróbcie — co to za forma? (rozkazujący i przypuszczający)',
-    },
-  }),
   table: localized({
     title: { ru: 'Заполни таблицу', pl: 'Uzupełnij tabelę' },
     hint: { ru: 'Все лица сразу: повелительное или условное', pl: 'Wszystkie osoby naraz: rozkazujący albo przypuszczający' },
@@ -121,6 +107,73 @@ export const MODE_INFO: Record<VerbMode, { title: string; hint: string }> = {
   sentence: localized({
     title: { ru: 'В предложении', pl: 'W zdaniu' },
     hint: { ru: 'Пропуск в предложении: Kasiu, ___ okno! (zamknąć)', pl: 'Luka w zdaniu: Kasiu, ___ okno! (zamknąć)' },
+  }),
+  copula: localized({
+    title: { ru: 'jest / są', pl: 'jest / są' },
+    hint: {
+      ru: 'Drzwi ___ otwarte · W pokoju ___ pięć krzeseł · Mamy ___ w domu',
+      pl: 'Drzwi ___ otwarte · W pokoju ___ pięć krzeseł · Mamy ___ w domu',
+    },
+  }),
+};
+
+/** Правила «jest / są» (SPEC §16.2): название и объяснение для обратной связи. */
+export const COPULA_RULE_INFO: Record<CopulaRule, { short: string; title: string; explanation: string }> = {
+  plurale: localized({
+    short: { ru: 'только мн. ч.', pl: 'tylko lm.' },
+    title: { ru: 'Только мн. ч. по-польски', pl: 'Tylko liczba mnoga' },
+    explanation: {
+      ru: 'Это слово по-польски бывает только во множественном числе, хотя по-русски — в единственном: drzwi (дверь), urodziny (день рождения), skrzypce (скрипка), plecy (спина), organy (орган), Włochy, Węgry, Niemcy, Czechy, Katowice. Поэтому — są.',
+      pl: 'To słowo ma tylko liczbę mnogą, choć po rosyjsku jest w pojedynczej: drzwi, urodziny, skrzypce, plecy, organy, Włochy, Węgry, Niemcy, Czechy, Katowice. Dlatego — są.',
+    },
+  }),
+  'ru-plural': localized({
+    short: { ru: 'часы, ворота…', pl: 'zegarek, brama…' },
+    title: { ru: 'По-русски мн. ч., по-польски ед.', pl: 'Po rosyjsku mnoga, po polsku pojedyncza' },
+    explanation: {
+      ru: 'По-русски это слово во множественном числе, а по-польски — в единственном: zegarek (часы), brama (ворота), waga (весы), doba (сутки), rodzeństwo (братья и сёстры), pogrzeb (похороны), żłobek (ясли), śmietanka (сливки), tapeta (обои), kurs (курсы), weekend (выходные). Поэтому — jest.',
+      pl: 'Po rosyjsku to słowo jest w liczbie mnogiej, a po polsku — w pojedynczej: zegarek, brama, waga, doba, rodzeństwo, pogrzeb, żłobek, śmietanka, tapeta, kurs, weekend. Dlatego — jest.',
+    },
+  }),
+  'num-5': localized({
+    short: { ru: '5+, kilka, dużo', pl: '5+, kilka, dużo' },
+    title: { ru: '5 и больше, kilka, dużo, ile → jest', pl: '5 i więcej, kilka, dużo, ile → jest' },
+    explanation: {
+      ru: 'После числительных от 5 (pięć, sześć, dwadzieścia pięć…) и слов kilka, kilkanaście, dużo, wiele, mało, trochę, ile существительное стоит в Dopełniacz мн. ч. (pięć krzeseł), а глагол — в 3 лице ед. ч.: jest (в прошедшем — było).',
+      pl: 'Po liczebnikach od 5 (pięć, sześć, dwadzieścia pięć…) i słowach kilka, kilkanaście, dużo, wiele, mało, trochę, ile rzeczownik jest w dopełniaczu l. mn. (pięć krzeseł), a czasownik — w 3. os. l. poj.: jest (w przeszłym — było).',
+    },
+  }),
+  'num-2-4': localized({
+    short: { ru: '2–4 и 12–14', pl: '2–4 i 12–14' },
+    title: { ru: '2, 3, 4 → są, но 12–14 → jest', pl: '2, 3, 4 → są, ale 12–14 → jest' },
+    explanation: {
+      ru: 'С dwa / dwie, trzy, cztery существительное в Mianownik мн. ч. (dwa talerze), и глагол во мн. ч.: są. Так же с составными, которые кончаются на 2–4: dwadzieścia trzy samochody są. Но 12, 13, 14 (dwanaście, trzynaście, czternaście) — как 5 и больше: Dopełniacz и jest.',
+      pl: 'Z dwa / dwie, trzy, cztery rzeczownik jest w mianowniku l. mn. (dwa talerze), a czasownik w l. mn.: są. Tak samo z liczebnikami złożonymi zakończonymi na 2–4: dwadzieścia trzy samochody są. Ale 12, 13, 14 — jak 5 i więcej: dopełniacz i jest.',
+    },
+  }),
+  'm-pers': localized({
+    short: { ru: 'dwaj / dwóch', pl: 'dwaj / dwóch' },
+    title: { ru: 'Мужчины: dwaj → są, dwóch → jest', pl: 'Mężczyźni: dwaj → są, dwóch → jest' },
+    explanation: {
+      ru: 'О мужчинах можно сказать двумя способами. dwaj / trzej / czterej / obaj + Mianownik (dwaj bracia) — глагол во мн. ч.: są. dwóch / trzech / czterech / pięciu… + Dopełniacz (dwóch studentów) — глагол в ед. ч.: jest. Смотри на форму числительного.',
+      pl: 'O mężczyznach można powiedzieć na dwa sposoby. dwaj / trzej / czterej / obaj + mianownik (dwaj bracia) — czasownik w l. mn.: są. dwóch / trzech / czterech / pięciu… + dopełniacz (dwóch studentów) — czasownik w l. poj.: jest. Patrz na formę liczebnika.',
+    },
+  }),
+  polite: localized({
+    short: { ru: 'pan / Państwo', pl: 'pan / Państwo' },
+    title: { ru: 'pan / pani → jest, Państwo → są', pl: 'pan / pani → jest, Państwo → są' },
+    explanation: {
+      ru: 'Вежливое «вы» одному человеку — pan / pani с глаголом в 3 лице ед. ч.: Czy pan jest…? (а не «są», как подсказывает русское «вы»). Нескольким людям — Państwo с глаголом во мн. ч.: Państwo są.',
+      pl: 'Grzeczne „wy” do jednej osoby — pan / pani z czasownikiem w 3. os. l. poj.: Czy pan jest…? Do kilku osób — Państwo z czasownikiem w l. mn.: Państwo są.',
+    },
+  }),
+  'nie-ma': localized({
+    short: { ru: 'nie ma / nie jest', pl: 'nie ma / nie jest' },
+    title: { ru: 'Нет — nie ma', pl: 'Brak — nie ma' },
+    explanation: {
+      ru: '«Нет» (кого-то или чего-то нет где-то) — nie ma + Dopełniacz, в любом числе: Mamy nie ma w domu, nie ma kluczy. «Не такой / это не» — nie jest (ед. ч.) или nie są (мн. ч.): Ten film nie jest ciekawy, Te buty nie są wygodne.',
+      pl: 'Brak (kogoś lub czegoś gdzieś) — nie ma + dopełniacz, w każdej liczbie: Mamy nie ma w domu, nie ma kluczy. Cecha / „to nie” — nie jest (l. poj.) albo nie są (l. mn.): Ten film nie jest ciekawy, Te buty nie są wygodne.',
+    },
   }),
 };
 

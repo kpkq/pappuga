@@ -40,7 +40,7 @@ describe('«Трудные слова» у глаголов', () => {
 
   it('«Трудные слова» уважают выбранные режимы', () => {
     const words = wordSets(verbWords([att(PISAC.lemma, false, 1)], NOW));
-    const modes = ['choose-form', 'identify'] as const;
+    const modes = ['table', 'sentence'] as const;
     const got = pickCandidates(VERBS, { ...S, modes: [...modes], pool: 'hard' as const }, Math.random, new Map(), { words, now: NOW });
     expect(got.length).toBeGreaterThan(0);
     for (const c of got) expect(modes).toContain(c.mode);

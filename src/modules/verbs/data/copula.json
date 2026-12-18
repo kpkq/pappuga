@@ -1,0 +1,849 @@
+[
+  {
+    "id": "cop-plurale-001",
+    "text": "Drzwi {0} otwarte.",
+    "ru": "Дверь открыта.",
+    "answer": "są",
+    "rule": "plurale",
+    "clue": [
+      "Drzwi"
+    ],
+    "word": "drzwi"
+  },
+  {
+    "id": "cop-plurale-002",
+    "text": "Urodziny Ani {0} w sobotę.",
+    "ru": "День рождения Ани — в субботу.",
+    "answer": "są",
+    "rule": "plurale",
+    "clue": [
+      "Urodziny"
+    ],
+    "word": "urodziny"
+  },
+  {
+    "id": "cop-plurale-003",
+    "text": "Skrzypce {0} bardzo stare.",
+    "ru": "Скрипка очень старая.",
+    "answer": "są",
+    "rule": "plurale",
+    "clue": [
+      "Skrzypce"
+    ],
+    "word": "skrzypce"
+  },
+  {
+    "id": "cop-plurale-004",
+    "text": "Moje plecy {0} całe mokre.",
+    "ru": "Моя спина вся мокрая.",
+    "answer": "są",
+    "rule": "plurale",
+    "clue": [
+      "plecy"
+    ],
+    "word": "plecy"
+  },
+  {
+    "id": "cop-plurale-005",
+    "text": "Włochy {0} piękne.",
+    "ru": "Италия прекрасна.",
+    "answer": "są",
+    "rule": "plurale",
+    "clue": [
+      "Włochy"
+    ],
+    "word": "Włochy"
+  },
+  {
+    "id": "cop-plurale-006",
+    "text": "Węgry {0} blisko Polski.",
+    "ru": "Венгрия недалеко от Польши.",
+    "answer": "są",
+    "rule": "plurale",
+    "clue": [
+      "Węgry"
+    ],
+    "word": "Węgry"
+  },
+  {
+    "id": "cop-plurale-007",
+    "text": "Niemcy {0} naszym sąsiadem.",
+    "ru": "Германия — наш сосед.",
+    "answer": "są",
+    "rule": "plurale",
+    "clue": [
+      "Niemcy"
+    ],
+    "word": "Niemcy"
+  },
+  {
+    "id": "cop-plurale-008",
+    "text": "Czechy {0} małym krajem.",
+    "ru": "Чехия — небольшая страна.",
+    "answer": "są",
+    "rule": "plurale",
+    "clue": [
+      "Czechy"
+    ],
+    "word": "Czechy"
+  },
+  {
+    "id": "cop-plurale-009",
+    "text": "Katowice {0} na Śląsku.",
+    "ru": "Катовице находится в Силезии.",
+    "answer": "są",
+    "rule": "plurale",
+    "clue": [
+      "Katowice"
+    ],
+    "word": "Katowice"
+  },
+  {
+    "id": "cop-plurale-010",
+    "text": "Zaręczyny {0} w maju.",
+    "ru": "Помолвка — в мае.",
+    "answer": "są",
+    "rule": "plurale",
+    "clue": [
+      "Zaręczyny"
+    ],
+    "word": "zaręczyny"
+  },
+  {
+    "id": "cop-plurale-011",
+    "text": "Organy w tym kościele {0} zabytkowe.",
+    "ru": "Орган в этом костёле — исторический.",
+    "answer": "są",
+    "rule": "plurale",
+    "clue": [
+      "Organy"
+    ],
+    "word": "organy"
+  },
+  {
+    "id": "cop-plurale-012",
+    "text": "Drzwi {0} zamknięte, możesz wejść.",
+    "ru": "Дверь не заперта, можешь войти.",
+    "answer": "nie są",
+    "rule": "plurale",
+    "clue": [
+      "Drzwi"
+    ],
+    "word": "drzwi"
+  },
+  {
+    "id": "cop-ru-plural-001",
+    "text": "Twój zegarek {0} na półce.",
+    "ru": "Твои часы на полке.",
+    "answer": "jest",
+    "rule": "ru-plural",
+    "clue": [
+      "zegarek"
+    ],
+    "word": "zegarek"
+  },
+  {
+    "id": "cop-ru-plural-002",
+    "text": "Brama {0} otwarta.",
+    "ru": "Ворота открыты.",
+    "answer": "jest",
+    "rule": "ru-plural",
+    "clue": [
+      "Brama"
+    ],
+    "word": "brama"
+  },
+  {
+    "id": "cop-ru-plural-003",
+    "text": "Waga w łazience {0} zepsuta.",
+    "ru": "Весы в ванной сломаны.",
+    "answer": "jest",
+    "rule": "ru-plural",
+    "clue": [
+      "Waga"
+    ],
+    "word": "waga"
+  },
+  {
+    "id": "cop-ru-plural-004",
+    "text": "Dla mnie doba {0} za krótka.",
+    "ru": "Мне сутки слишком коротки.",
+    "answer": "jest",
+    "rule": "ru-plural",
+    "clue": [
+      "doba"
+    ],
+    "word": "doba"
+  },
+  {
+    "id": "cop-ru-plural-005",
+    "text": "Moje rodzeństwo {0} starsze ode mnie.",
+    "ru": "Мои братья и сёстры старше меня.",
+    "answer": "jest",
+    "rule": "ru-plural",
+    "clue": [
+      "rodzeństwo"
+    ],
+    "word": "rodzeństwo"
+  },
+  {
+    "id": "cop-ru-plural-006",
+    "text": "Pogrzeb {0} w piątek.",
+    "ru": "Похороны — в пятницу.",
+    "answer": "jest",
+    "rule": "ru-plural",
+    "clue": [
+      "Pogrzeb"
+    ],
+    "word": "pogrzeb"
+  },
+  {
+    "id": "cop-ru-plural-007",
+    "text": "Żłobek {0} blisko domu.",
+    "ru": "Ясли рядом с домом.",
+    "answer": "jest",
+    "rule": "ru-plural",
+    "clue": [
+      "Żłobek"
+    ],
+    "word": "żłobek"
+  },
+  {
+    "id": "cop-ru-plural-008",
+    "text": "Śmietanka {0} w lodówce.",
+    "ru": "Сливки в холодильнике.",
+    "answer": "jest",
+    "rule": "ru-plural",
+    "clue": [
+      "Śmietanka"
+    ],
+    "word": "śmietanka"
+  },
+  {
+    "id": "cop-ru-plural-009",
+    "text": "Tapeta w kuchni {0} nowa.",
+    "ru": "Обои на кухне новые.",
+    "answer": "jest",
+    "rule": "ru-plural",
+    "clue": [
+      "Tapeta"
+    ],
+    "word": "tapeta"
+  },
+  {
+    "id": "cop-ru-plural-010",
+    "text": "Kurs polskiego {0} wieczorem.",
+    "ru": "Курсы польского — вечером.",
+    "answer": "jest",
+    "rule": "ru-plural",
+    "clue": [
+      "Kurs"
+    ],
+    "word": "kurs"
+  },
+  {
+    "id": "cop-ru-plural-011",
+    "text": "Weekend {0} za krótki.",
+    "ru": "Выходные слишком короткие.",
+    "answer": "jest",
+    "rule": "ru-plural",
+    "clue": [
+      "Weekend"
+    ],
+    "word": "weekend"
+  },
+  {
+    "id": "cop-ru-plural-012",
+    "text": "Ten zegarek {0} mój.",
+    "ru": "Эти часы не мои.",
+    "answer": "nie jest",
+    "rule": "ru-plural",
+    "clue": [
+      "zegarek"
+    ],
+    "word": "zegarek"
+  },
+  {
+    "id": "cop-ru-plural-013",
+    "text": "W łazience {0} wagi.",
+    "ru": "В ванной нет весов.",
+    "answer": "nie ma",
+    "rule": "ru-plural",
+    "clue": [
+      "wagi"
+    ],
+    "word": "waga"
+  },
+  {
+    "id": "cop-num-5-001",
+    "text": "W pokoju {0} pięć krzeseł.",
+    "ru": "В комнате пять стульев.",
+    "answer": "jest",
+    "rule": "num-5",
+    "clue": [
+      "pięć"
+    ],
+    "word": "pięć"
+  },
+  {
+    "id": "cop-num-5-002",
+    "text": "W lodówce {0} kilka jajek.",
+    "ru": "В холодильнике несколько яиц.",
+    "answer": "jest",
+    "rule": "num-5",
+    "clue": [
+      "kilka"
+    ],
+    "word": "kilka"
+  },
+  {
+    "id": "cop-num-5-003",
+    "text": "Na ulicy {0} dużo samochodów.",
+    "ru": "На улице много машин.",
+    "answer": "jest",
+    "rule": "num-5",
+    "clue": [
+      "dużo"
+    ],
+    "word": "dużo"
+  },
+  {
+    "id": "cop-num-5-004",
+    "text": "W tym mieście {0} wiele parków.",
+    "ru": "В этом городе много парков.",
+    "answer": "jest",
+    "rule": "num-5",
+    "clue": [
+      "wiele"
+    ],
+    "word": "wiele"
+  },
+  {
+    "id": "cop-num-5-005",
+    "text": "Ile {0} osób w grupie?",
+    "ru": "Сколько человек в группе?",
+    "answer": "jest",
+    "rule": "num-5",
+    "clue": [
+      "Ile"
+    ],
+    "word": "ile"
+  },
+  {
+    "id": "cop-num-5-006",
+    "text": "Dzisiaj {0} dwadzieścia pięć stopni.",
+    "ru": "Сегодня двадцать пять градусов.",
+    "answer": "jest",
+    "rule": "num-5",
+    "clue": [
+      "pięć"
+    ],
+    "word": "pięć"
+  },
+  {
+    "id": "cop-num-5-007",
+    "text": "W klasie {0} mało dzieci.",
+    "ru": "В классе мало детей.",
+    "answer": "jest",
+    "rule": "num-5",
+    "clue": [
+      "mało"
+    ],
+    "word": "mało"
+  },
+  {
+    "id": "cop-num-5-008",
+    "text": "Na koncie {0} trochę pieniędzy.",
+    "ru": "На счёте немного денег.",
+    "answer": "jest",
+    "rule": "num-5",
+    "clue": [
+      "trochę"
+    ],
+    "word": "trochę"
+  },
+  {
+    "id": "cop-num-5-009",
+    "text": "W sklepie {0} sześć rodzajów chleba.",
+    "ru": "В магазине шесть видов хлеба.",
+    "answer": "jest",
+    "rule": "num-5",
+    "clue": [
+      "sześć"
+    ],
+    "word": "sześć"
+  },
+  {
+    "id": "cop-num-5-010",
+    "text": "W szafie {0} dziesięć par butów.",
+    "ru": "В шкафу десять пар обуви.",
+    "answer": "jest",
+    "rule": "num-5",
+    "clue": [
+      "dziesięć"
+    ],
+    "word": "dziesięć"
+  },
+  {
+    "id": "cop-num-2-4-001",
+    "text": "Na stole {0} dwa talerze.",
+    "ru": "На столе две тарелки.",
+    "answer": "są",
+    "rule": "num-2-4",
+    "clue": [
+      "dwa"
+    ],
+    "word": "dwa"
+  },
+  {
+    "id": "cop-num-2-4-002",
+    "text": "W pokoju {0} trzy okna.",
+    "ru": "В комнате три окна.",
+    "answer": "są",
+    "rule": "num-2-4",
+    "clue": [
+      "trzy"
+    ],
+    "word": "trzy"
+  },
+  {
+    "id": "cop-num-2-4-003",
+    "text": "W garażu {0} cztery rowery.",
+    "ru": "В гараже четыре велосипеда.",
+    "answer": "są",
+    "rule": "num-2-4",
+    "clue": [
+      "cztery"
+    ],
+    "word": "cztery"
+  },
+  {
+    "id": "cop-num-2-4-004",
+    "text": "W pudełku {0} dwanaście jajek.",
+    "ru": "В коробке двенадцать яиц.",
+    "answer": "jest",
+    "rule": "num-2-4",
+    "clue": [
+      "dwanaście"
+    ],
+    "word": "dwanaście"
+  },
+  {
+    "id": "cop-num-2-4-005",
+    "text": "W tej klasie {0} trzynaście ławek.",
+    "ru": "В этом классе тринадцать парт.",
+    "answer": "jest",
+    "rule": "num-2-4",
+    "clue": [
+      "trzynaście"
+    ],
+    "word": "trzynaście"
+  },
+  {
+    "id": "cop-num-2-4-006",
+    "text": "Na parkingu {0} dwadzieścia trzy samochody.",
+    "ru": "На парковке двадцать три машины.",
+    "answer": "są",
+    "rule": "num-2-4",
+    "clue": [
+      "trzy"
+    ],
+    "word": "trzy"
+  },
+  {
+    "id": "cop-num-2-4-007",
+    "text": "W tym budynku {0} czternaście pięter.",
+    "ru": "В этом здании четырнадцать этажей.",
+    "answer": "jest",
+    "rule": "num-2-4",
+    "clue": [
+      "czternaście"
+    ],
+    "word": "czternaście"
+  },
+  {
+    "id": "cop-num-2-4-008",
+    "text": "Na półce {0} dwie książki.",
+    "ru": "На полке две книги.",
+    "answer": "są",
+    "rule": "num-2-4",
+    "clue": [
+      "dwie"
+    ],
+    "word": "dwa"
+  },
+  {
+    "id": "cop-num-2-4-009",
+    "text": "W mieszkaniu {0} trzy pokoje.",
+    "ru": "В квартире три комнаты.",
+    "answer": "są",
+    "rule": "num-2-4",
+    "clue": [
+      "trzy"
+    ],
+    "word": "trzy"
+  },
+  {
+    "id": "cop-num-2-4-010",
+    "text": "W grupie {0} dwadzieścia dwie dziewczynki.",
+    "ru": "В группе двадцать две девочки.",
+    "answer": "są",
+    "rule": "num-2-4",
+    "clue": [
+      "dwie"
+    ],
+    "word": "dwa"
+  },
+  {
+    "id": "cop-m-pers-001",
+    "text": "W pokoju {0} dwóch studentów.",
+    "ru": "В комнате двое студентов.",
+    "answer": "jest",
+    "rule": "m-pers",
+    "clue": [
+      "dwóch"
+    ],
+    "word": "dwóch"
+  },
+  {
+    "id": "cop-m-pers-002",
+    "text": "Dwaj bracia {0} lekarzami.",
+    "ru": "Два брата — врачи.",
+    "answer": "są",
+    "rule": "m-pers",
+    "clue": [
+      "Dwaj"
+    ],
+    "word": "dwaj"
+  },
+  {
+    "id": "cop-m-pers-003",
+    "text": "W biurze {0} trzech nowych pracowników.",
+    "ru": "В офисе трое новых сотрудников.",
+    "answer": "jest",
+    "rule": "m-pers",
+    "clue": [
+      "trzech"
+    ],
+    "word": "trzech"
+  },
+  {
+    "id": "cop-m-pers-004",
+    "text": "Trzej panowie {0} już na miejscu.",
+    "ru": "Трое господ уже на месте.",
+    "answer": "są",
+    "rule": "m-pers",
+    "clue": [
+      "Trzej"
+    ],
+    "word": "trzej"
+  },
+  {
+    "id": "cop-m-pers-005",
+    "text": "Na boisku {0} czterech chłopców.",
+    "ru": "На поле четверо мальчиков.",
+    "answer": "jest",
+    "rule": "m-pers",
+    "clue": [
+      "czterech"
+    ],
+    "word": "czterech"
+  },
+  {
+    "id": "cop-m-pers-006",
+    "text": "Czterej policjanci {0} przed domem.",
+    "ru": "Четверо полицейских стоят перед домом.",
+    "answer": "są",
+    "rule": "m-pers",
+    "clue": [
+      "Czterej"
+    ],
+    "word": "czterej"
+  },
+  {
+    "id": "cop-m-pers-007",
+    "text": "W zespole {0} pięciu muzyków.",
+    "ru": "В группе пятеро музыкантов.",
+    "answer": "jest",
+    "rule": "m-pers",
+    "clue": [
+      "pięciu"
+    ],
+    "word": "pięciu"
+  },
+  {
+    "id": "cop-m-pers-008",
+    "text": "W szpitalu {0} dwóch lekarzy na dyżurze.",
+    "ru": "В больнице двое дежурных врачей.",
+    "answer": "jest",
+    "rule": "m-pers",
+    "clue": [
+      "dwóch"
+    ],
+    "word": "dwóch"
+  },
+  {
+    "id": "cop-m-pers-009",
+    "text": "Ilu {0} studentów w grupie?",
+    "ru": "Сколько студентов в группе?",
+    "answer": "jest",
+    "rule": "m-pers",
+    "clue": [
+      "Ilu"
+    ],
+    "word": "ilu"
+  },
+  {
+    "id": "cop-m-pers-010",
+    "text": "Obaj synowie {0} w szkole.",
+    "ru": "Оба сына в школе.",
+    "answer": "są",
+    "rule": "m-pers",
+    "clue": [
+      "Obaj"
+    ],
+    "word": "obaj"
+  },
+  {
+    "id": "cop-polite-001",
+    "text": "Czy pan {0} z Krakowa?",
+    "ru": "Вы из Кракова? (к мужчине)",
+    "answer": "jest",
+    "rule": "polite",
+    "clue": [
+      "pan"
+    ],
+    "word": "pan"
+  },
+  {
+    "id": "cop-polite-002",
+    "text": "Czy Państwo {0} gotowi?",
+    "ru": "Вы готовы? (к нескольким людям)",
+    "answer": "są",
+    "rule": "polite",
+    "clue": [
+      "Państwo"
+    ],
+    "word": "Państwo"
+  },
+  {
+    "id": "cop-polite-003",
+    "text": "Pani {0} bardzo miła.",
+    "ru": "Вы очень любезны. (к женщине)",
+    "answer": "jest",
+    "rule": "polite",
+    "clue": [
+      "Pani"
+    ],
+    "word": "pani"
+  },
+  {
+    "id": "cop-polite-004",
+    "text": "Czy Państwo {0} tu pierwszy raz?",
+    "ru": "Вы здесь впервые? (к нескольким людям)",
+    "answer": "są",
+    "rule": "polite",
+    "clue": [
+      "Państwo"
+    ],
+    "word": "Państwo"
+  },
+  {
+    "id": "cop-polite-005",
+    "text": "Czy pani {0} zadowolona z pokoju?",
+    "ru": "Вы довольны номером? (к женщине)",
+    "answer": "jest",
+    "rule": "polite",
+    "clue": [
+      "pani"
+    ],
+    "word": "pani"
+  },
+  {
+    "id": "cop-polite-006",
+    "text": "Państwo {0} zaproszeni na kolację.",
+    "ru": "Вы приглашены на ужин. (к нескольким людям)",
+    "answer": "są",
+    "rule": "polite",
+    "clue": [
+      "Państwo"
+    ],
+    "word": "Państwo"
+  },
+  {
+    "id": "cop-polite-007",
+    "text": "Czy pan {0} pewien?",
+    "ru": "Вы уверены? (к мужчине)",
+    "answer": "jest",
+    "rule": "polite",
+    "clue": [
+      "pan"
+    ],
+    "word": "pan"
+  },
+  {
+    "id": "cop-polite-008",
+    "text": "Czy pani {0} zmęczona?",
+    "ru": "Вы не устали? (к женщине)",
+    "answer": "nie jest",
+    "rule": "polite",
+    "clue": [
+      "pani"
+    ],
+    "word": "pani"
+  },
+  {
+    "id": "cop-polite-009",
+    "text": "Pana dyrektora {0} w biurze.",
+    "ru": "Господина директора нет в офисе.",
+    "answer": "nie ma",
+    "rule": "polite",
+    "clue": [
+      "Pana"
+    ],
+    "word": "pan"
+  },
+  {
+    "id": "cop-nie-ma-001",
+    "text": "Mamy {0} w domu.",
+    "ru": "Мамы нет дома.",
+    "answer": "nie ma",
+    "rule": "nie-ma",
+    "clue": [
+      "Mamy"
+    ],
+    "word": "mama"
+  },
+  {
+    "id": "cop-nie-ma-002",
+    "text": "W lodówce {0} mleka.",
+    "ru": "В холодильнике нет молока.",
+    "answer": "nie ma",
+    "rule": "nie-ma",
+    "clue": [
+      "mleka"
+    ],
+    "word": "mleko"
+  },
+  {
+    "id": "cop-nie-ma-003",
+    "text": "Ten film {0} ciekawy.",
+    "ru": "Этот фильм неинтересный.",
+    "answer": "nie jest",
+    "rule": "nie-ma",
+    "clue": [
+      "ciekawy"
+    ],
+    "word": "film"
+  },
+  {
+    "id": "cop-nie-ma-004",
+    "text": "Jutro {0} zajęć.",
+    "ru": "Завтра нет занятий.",
+    "answer": "nie ma",
+    "rule": "nie-ma",
+    "clue": [
+      "zajęć"
+    ],
+    "word": "zajęcia"
+  },
+  {
+    "id": "cop-nie-ma-005",
+    "text": "To {0} mój telefon.",
+    "ru": "Это не мой телефон.",
+    "answer": "nie jest",
+    "rule": "nie-ma",
+    "clue": [
+      "To"
+    ],
+    "word": "telefon"
+  },
+  {
+    "id": "cop-nie-ma-006",
+    "text": "Tu {0} wolnych miejsc.",
+    "ru": "Здесь нет свободных мест.",
+    "answer": "nie ma",
+    "rule": "nie-ma",
+    "clue": [
+      "miejsc"
+    ],
+    "word": "miejsce"
+  },
+  {
+    "id": "cop-nie-ma-007",
+    "text": "Te buty {0} wygodne.",
+    "ru": "Эти ботинки неудобные.",
+    "answer": "nie są",
+    "rule": "nie-ma",
+    "clue": [
+      "buty"
+    ],
+    "word": "buty"
+  },
+  {
+    "id": "cop-nie-ma-008",
+    "text": "Na stole {0} kluczy.",
+    "ru": "На столе нет ключей.",
+    "answer": "nie ma",
+    "rule": "nie-ma",
+    "clue": [
+      "kluczy"
+    ],
+    "word": "klucz"
+  },
+  {
+    "id": "cop-nie-ma-009",
+    "text": "Moich rodziców {0} w domu.",
+    "ru": "Моих родителей нет дома.",
+    "answer": "nie ma",
+    "rule": "nie-ma",
+    "clue": [
+      "rodziców"
+    ],
+    "word": "rodzice"
+  },
+  {
+    "id": "cop-nie-ma-010",
+    "text": "Szef {0} zadowolony.",
+    "ru": "Начальник недоволен.",
+    "answer": "nie jest",
+    "rule": "nie-ma",
+    "clue": [
+      "zadowolony"
+    ],
+    "word": "szef"
+  },
+  {
+    "id": "cop-nie-ma-011",
+    "text": "Twoi koledzy {0} tacy źli.",
+    "ru": "Твои коллеги не такие уж плохие.",
+    "answer": "nie są",
+    "rule": "nie-ma",
+    "clue": [
+      "koledzy"
+    ],
+    "word": "kolega"
+  },
+  {
+    "id": "cop-nie-ma-012",
+    "text": "Dzisiaj {0} problemu z parkowaniem.",
+    "ru": "Сегодня нет проблем с парковкой.",
+    "answer": "nie ma",
+    "rule": "nie-ma",
+    "clue": [
+      "problemu"
+    ],
+    "word": "problem"
+  },
+  {
+    "id": "cop-nie-ma-013",
+    "text": "Pokój {0} wolny.",
+    "ru": "Номер не свободен.",
+    "answer": "nie jest",
+    "rule": "nie-ma",
+    "clue": [
+      "wolny"
+    ],
+    "word": "pokój"
+  }
+]

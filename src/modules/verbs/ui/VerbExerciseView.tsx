@@ -6,8 +6,8 @@ import { t } from '../../../core/i18n';
 import { TypeAnswer } from '../../../ui/TypeAnswer';
 import {
   cellForms,
-  gradeChoice,
-  gradeIdentify,
+  copulaOf,
+  gradeCopula,
   gradeTable,
   gradeTyped,
   kindOf,
@@ -16,8 +16,8 @@ import {
   type Kind,
   type VerbExercise,
 } from '../exercises';
-import { ASPECT_LABELS, cellLabel, cellWho, KIND_LABELS } from '../labels';
-import type { Verb } from '../types';
+import { ASPECT_LABELS, cellWho, KIND_LABELS } from '../labels';
+import { copulaOptions, type CopulaSentence, type Verb } from '../types';
 import { VerbSentenceView } from './VerbSentenceView';
 
 /** Кто: «ja (ж.)» — для подсказки задания. */
@@ -52,7 +52,7 @@ function VerbHeading({ verb }: { verb: Verb }) {
   );
 }
 
-/** Варианты 1–4 с клавишами. */
+/** Варианты 1–N с клавишами. */
 function Options<T>({
   items,
   label,
@@ -187,7 +187,29 @@ function TableAnswer({
   );
 }
 
-/** Задание: глагол → вид задания и лицо; ввод, 4 варианта, «Определи форму» или таблица. */
+/** Предложение «jest / są» в виде предложения с пропуском (подсказки — clue). */
+export const copulaAsSentence = (c: CopulaSentence) => ({ id: c.id, text: c.text, ru: c.ru, lemma: '', cell: '', clue: c.clue });
+
+/** «jest / są»: предложение с пропуском и 2–3 варианта (клавиши 1–3). */
+function CopulaTask({ copula, ex, attempt, onAnswer }: { copula: CopulaSentence; ex: VerbExercise; attempt: Attempt | null; onAnswer: (d: AttemptDraft) => void }) {
+  const answered = attempt !== null;
+  return (
+    <div className="space-y-6">
+      <VerbSentenceView sentence={copulaAsSentence(copula)} answer={attempt ? { text: copula.answer, ok: attemptOk(attempt) } : undefined} />
+      <Options
+        items={[...copulaOptions(copula.answer)]}
+        label={(o) => o}
+        isRight={(o) => o === copula.answer}
+        isChosen={(o) => o === attempt?.given}
+        answered={answered}
+        onPick={(o) => onAnswer(gradeCopula(ex, o))}
+        lang="pl"
+      />
+    </div>
+  );
+}
+
+/** Задание: глагол → вид задания и лицо; ввод, предложение, таблица или «jest / są». */
 export function VerbExerciseView({
   ex,
   verb,
@@ -202,6 +224,9 @@ export function VerbExerciseView({
   const answered = attempt !== null;
   const kind = kindOf(ex.cell) as Kind;
 
+  const copula = copulaOf(ex.copula);
+  if (ex.mode === 'copula' && copula) return <CopulaTask copula={copula} ex={ex} attempt={attempt} onAnswer={onAnswer} />;
+
   const sentence = sentenceOf(ex.sentence);
   if (ex.mode === 'sentence' && sentence) {
     const right = cellForms(verb, ex.cell)[0];
@@ -213,31 +238,6 @@ export function VerbExerciseView({
           disabled={answered}
           state={attempt ? (attemptOk(attempt) ? 'correct' : 'wrong') : undefined}
           onSubmit={(v) => onAnswer(gradeTyped(verb, ex, v))}
-        />
-      </div>
-    );
-  }
-
-  if (ex.mode === 'identify' && ex.idOptions) {
-    const shown = cellForms(verb, ex.cell)[0];
-    return (
-      <div className="space-y-6">
-        <div className="space-y-1">
-          <p className="text-3xl font-semibold" lang="pl">
-            {shown}
-          </p>
-          <p className="text-slate-500">
-            <span lang="pl">{verb.lemma}</span> · {verb.translation} · {ASPECT_LABELS[verb.aspect]} —{' '}
-            {t({ ru: 'что это за форма?', pl: 'co to za forma?' })}
-          </p>
-        </div>
-        <Options
-          items={ex.idOptions}
-          label={(c) => cellLabel(c, verb.aspect)}
-          isRight={(c) => c === ex.cell}
-          isChosen={(c) => c === attempt?.given}
-          answered={answered}
-          onPick={(c) => onAnswer(gradeIdentify(verb, ex, c))}
         />
       </div>
     );
@@ -287,16 +287,6 @@ export function VerbExerciseView({
 
       {ex.mode === 'table' ? (
         <TableAnswer ex={ex} verb={verb} attempt={attempt} onAnswer={onAnswer} />
-      ) : ex.options ? (
-        <Options
-          items={ex.options}
-          label={(o) => o.form}
-          isRight={(o) => o.cell === ex.cell}
-          isChosen={(o) => o.form === attempt?.given}
-          answered={answered}
-          onPick={(o) => onAnswer(gradeChoice(verb, ex, o))}
-          lang="pl"
-        />
       ) : (
         <TypeAnswer
           disabled={answered}
