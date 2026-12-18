@@ -69,5 +69,25 @@
         { "form": "nowymi", "case": "N", "number": "pl" }
       ]
     }]
-  }
+  },
+  {"id": "to_jest_nom-012", "text": "To jest mój {0}.", "translation": "Это мой начальник.", "source": "llm",
+   "slots": [{"answer":"szef","lemma":"szef","case":"M","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"to jest (кто? что?)"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"szefa","case":"D","number":"sg"},{"form":"szefem","case":"N","number":"sg"},{"form":"szefowi","case":"C","number":"sg"}]}]},
+  {"id": "to_jest_nom-013", "text": "To są {0} z naszej firmy.", "translation": "Это сотрудники нашей фирмы.", "source": "llm",
+   "slots": [{"answer":"pracownicy","lemma":"pracownik","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"to są (кто? что?)"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"pracowników","case":"D","number":"pl"},{"form":"pracownikami","case":"N","number":"pl"},{"form":"pracownikom","case":"C","number":"pl"}]}]},
+  {"id": "to_jest_nom-014", "text": "To była bardzo {1} {0}.", "translation": "Это было очень долгое путешествие.", "source": "llm",
+   "slots": [{"answer":"podróż","lemma":"podróż","case":"M","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"to był (кто? что?)"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"podróży","case":"D","number":"sg"},{"form":"podróżą","case":"N","number":"sg"},{"form":"podróże","case":"M","number":"pl"}]},
+     {"answer":"długa","lemma":"długi","case":"M","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"construction","word":"to był (кто? что?)"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"długi","case":"M","number":"sg","gender":"m-inan"},{"form":"długiej","case":"D","number":"sg"},{"form":"długą","case":"N","number":"sg"}]}]},
+  {"id": "to_jest_nom-015", "text": "To jest {0} za prąd.", "translation": "Это счёт за электричество.", "source": "llm",
+   "slots": [{"answer":"rachunek","lemma":"rachunek","case":"M","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"to jest (кто? что?)"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"rachunku","case":"D","number":"sg"},{"form":"rachunkiem","case":"N","number":"sg"},{"form":"rachunkowi","case":"C","number":"sg"}]}]},
+  {"id": "to_jest_nom-016", "text": "To są {0} mojej córki.", "translation": "Это ботинки моей дочери.", "source": "llm",
+   "slots": [{"answer":"buty","lemma":"but","case":"M","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"to są (кто? что?)"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"butów","case":"D","number":"pl"},{"form":"butami","case":"N","number":"pl"},{"form":"butom","case":"C","number":"pl"}]}]},
+  {"id": "to_jest_nom-017", "text": "To jest {0} na lotnisko?", "translation": "Это автобус в аэропорт?", "source": "llm",
+   "slots": [{"answer":"autobus","lemma":"autobus","case":"M","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"to jest (кто? что?)"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"autobusu","case":"D","number":"sg"},{"form":"autobusem","case":"N","number":"sg"},{"form":"autobusowi","case":"C","number":"sg"}]}]},
+  {"id": "to_jest_nom-018", "text": "To jest {0} dla pana.", "translation": "Это посылка для вас.", "source": "llm",
+   "slots": [{"answer":"paczka","lemma":"paczka","case":"M","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"to jest (кто? что?)"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"paczki","case":"D","number":"sg"},{"form":"paczkę","case":"B","number":"sg"},{"form":"paczką","case":"N","number":"sg"}]}]},
+  {"id": "to_jest_nom-019", "text": "To jest {0} od lekarza.", "translation": "Это рецепт от врача.", "source": "llm",
+   "slots": [{"answer":"recepta","lemma":"recepta","case":"M","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"to jest (кто? что?)"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"recepty","case":"D","number":"sg"},{"form":"receptę","case":"B","number":"sg"},{"form":"receptą","case":"N","number":"sg"}]}]},
+  {"id": "to_jest_nom-020", "text": "To był {1} {0}!", "translation": "Это был отличный концерт!", "source": "llm",
+   "slots": [{"answer":"koncert","lemma":"koncert","case":"M","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"to był (кто? что?)"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"koncertu","case":"D","number":"sg"},{"form":"koncertem","case":"N","number":"sg"},{"form":"koncertowi","case":"C","number":"sg"}]},
+     {"answer":"świetny","lemma":"świetny","case":"M","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"construction","word":"to był (кто? что?)"},"rule":"to_jest_nom","exception":false,"distractors":[{"form":"świetna","case":"M","number":"sg","gender":"f"},{"form":"świetnego","case":"D","number":"sg"},{"form":"świetnym","case":"N","number":"sg"}]}]}
 ]

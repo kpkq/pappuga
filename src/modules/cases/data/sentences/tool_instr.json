@@ -41,28 +41,21 @@
    "slots": [
      {"answer": "nożem", "lemma": "nóż", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "construction", "word": "kroić (чем?)"}, "rule": "tool_instr", "exception": false, "distractors": [{"form": "nóż", "case": "M", "number": "sg"}, {"form": "nożu", "case": "Ms", "number": "sg"}, {"form": "noża", "case": "D", "number": "sg"}]},
      {"answer": "ostrym", "lemma": "ostry", "case": "N", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "construction", "word": "kroić (чем?)"}, "rule": "tool_instr", "exception": false, "distractors": [{"form": "ostrą", "case": "N", "number": "sg", "gender": "f"}, {"form": "ostry", "case": "M", "number": "sg"}, {"form": "ostrego", "case": "D", "number": "sg"}]}]},
-  {
-    "id": "tool_instr-014", "text": "Kroję mięso {1} {0}.", "translation": "Я режу мясо острым ножом.",
-    "source": "llm",
-    "slots": [{
-      "answer": "nożem", "lemma": "nóż", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun",
-      "trigger": { "type": "construction", "word": "kroić (чем?)" }, "rule": "tool_instr", "exception": false,
-      "distractors": [
-        { "form": "nożu", "case": "Ms", "number": "sg" },
-        { "form": "nóż", "case": "B", "number": "sg" },
-        { "form": "noża", "case": "D", "number": "sg" }
-      ]
-    }, {
-      "answer": "ostrym", "lemma": "ostry", "case": "N", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "construction", "word": "kroić (чем?)" }, "rule": "tool_instr", "exception": false,
-      "distractors": [
-        { "form": "ostrą", "case": "N", "number": "sg", "gender": "f" },
-        { "form": "ostry", "case": "B", "number": "sg" },
-        { "form": "ostrego", "case": "D", "number": "sg" }
-      ]
-    }]
-  },
+  {"id": "tool_instr-014", "text": "Zamieszaj herbatę {0}.", "translation": "Размешай чай ложкой.", "source": "llm",
+   "slots": [{"answer":"łyżką","lemma":"łyżka","case":"N","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"mieszać (чем?)"},"rule":"tool_instr","exception":false,"distractors":[{"form":"łyżka","case":"M","number":"sg"},{"form":"łyżkę","case":"B","number":"sg"},{"form":"łyżki","case":"D","number":"sg"}]}]},
   {"id": "tool_instr-015", "text": "Na wakacje jedziemy {0}.", "translation": "На каникулы мы едем поездом.", "source": "llm",
    "slots": [
-     {"answer": "pociągiem", "lemma": "pociąg", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "construction", "word": "jechać (чем?)"}, "rule": "tool_instr", "exception": false, "distractors": [{"form": "pociąg", "case": "M", "number": "sg"}, {"form": "pociągu", "case": "Ms", "number": "sg"}, {"form": "pociągami", "case": "N", "number": "pl"}]}]}
+     {"answer": "pociągiem", "lemma": "pociąg", "case": "N", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "construction", "word": "jechać (чем?)"}, "rule": "tool_instr", "exception": false, "distractors": [{"form": "pociąg", "case": "M", "number": "sg"}, {"form": "pociągu", "case": "Ms", "number": "sg"}, {"form": "pociągami", "case": "N", "number": "pl"}]}]},
+  {"id": "tool_instr-016", "text": "Do pracy jeżdżę {0}.", "translation": "На работу я езжу на метро.", "source": "llm",
+   "slots": [{"answer":"metrem","lemma":"metro","case":"N","number":"sg","gender":"n","pos":"noun","trigger":{"type":"construction","word":"jeździć (чем?)"},"rule":"tool_instr","exception":false,"distractors":[{"form":"metro","case":"M","number":"sg"},{"form":"metra","case":"D","number":"sg"},{"form":"metrze","case":"Ms","number":"sg"}]}]},
+  {"id": "tool_instr-017", "text": "Za taksówkę zapłaciłem {0}.", "translation": "За такси я заплатил наличными.", "source": "llm",
+   "slots": [{"answer":"gotówką","lemma":"gotówka","case":"N","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"płacić (чем?)"},"rule":"tool_instr","exception":false,"distractors":[{"form":"gotówka","case":"M","number":"sg"},{"form":"gotówkę","case":"B","number":"sg"},{"form":"gotówki","case":"D","number":"sg"}]}]},
+  {"id": "tool_instr-018", "text": "Sushi jemy {0}.", "translation": "Суши мы едим палочками.", "source": "llm",
+   "slots": [{"answer":"pałeczkami","lemma":"pałeczka","case":"N","number":"pl","gender":"f","pos":"noun","trigger":{"type":"construction","word":"jeść (чем?)"},"rule":"tool_instr","exception":false,"distractors":[{"form":"pałeczki","case":"M","number":"pl"},{"form":"pałeczek","case":"D","number":"pl"},{"form":"pałeczkach","case":"Ms","number":"pl"}]}]},
+  {"id": "tool_instr-019", "text": "Wytrzyj ręce {1} {0}.", "translation": "Вытри руки чистым полотенцем.", "source": "llm",
+   "slots": [{"answer":"ręcznikiem","lemma":"ręcznik","case":"N","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"wycierać (чем?)"},"rule":"tool_instr","exception":false,"distractors":[{"form":"ręcznik","case":"M","number":"sg"},{"form":"ręcznika","case":"D","number":"sg"},{"form":"ręczniku","case":"Ms","number":"sg"}]},
+     {"answer":"czystym","lemma":"czysty","case":"N","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"construction","word":"wycierać (чем?)"},"rule":"tool_instr","exception":false,"distractors":[{"form":"czystą","case":"N","number":"sg","gender":"f"},{"form":"czysty","case":"M","number":"sg"},{"form":"czystego","case":"D","number":"sg"}]}]},
+  {"id": "tool_instr-020", "text": "Pomalowaliśmy ściany {1} {0}.", "translation": "Мы покрасили стены белой краской.", "source": "llm",
+   "slots": [{"answer":"farbą","lemma":"farba","case":"N","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"malować (чем?)"},"rule":"tool_instr","exception":false,"distractors":[{"form":"farba","case":"M","number":"sg"},{"form":"farbę","case":"B","number":"sg"},{"form":"farby","case":"D","number":"sg"}]},
+     {"answer":"białą","lemma":"biały","case":"N","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"construction","word":"malować (чем?)"},"rule":"tool_instr","exception":false,"distractors":[{"form":"białym","case":"N","number":"sg","gender":"m-inan"},{"form":"biała","case":"M","number":"sg"},{"form":"białej","case":"D","number":"sg"}]}]}
 ]
