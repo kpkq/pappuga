@@ -4,6 +4,7 @@ import { TypeAnswer } from '../../../ui/TypeAnswer';
 import { gradeDecline } from '../decline';
 import type { DeclineExercise } from '../exercises';
 import { ADJ_COLUMN_LABELS, CASE_LABELS, GENDER_LABELS, NUMBER_LABELS } from '../labels';
+import { useNumberRetry } from '../ui/NumberRetry';
 import { t } from '../../../core/i18n';
 
 export function Decline({
@@ -16,6 +17,7 @@ export function Decline({
   onAnswer: (d: AttemptDraft) => void;
 }) {
   const c = CASE_LABELS[ex.case];
+  const retry = useNumberRetry(ex, ex.number);
   return (
     <div className="space-y-6">
       {ex.adjective && ex.column ? (
@@ -57,11 +59,12 @@ export function Decline({
         </p>
       </div>
       )}
+      {!attempt && retry.note}
       <TypeAnswer
         disabled={attempt !== null}
         state={attempt ? (attempt.correct && (attempt.parts ?? []).every((p) => p.correct) ? 'correct' : 'wrong') : undefined}
         placeholder={ex.phrase ? t({ ru: 'Введи оба слова…', pl: 'Wpisz oba słowa…' }) : undefined}
-        onSubmit={(v) => onAnswer(gradeDecline(ex, v))}
+        onSubmit={(v) => retry.guard(v, () => onAnswer(gradeDecline(ex, v)))}
       />
     </div>
   );

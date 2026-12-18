@@ -5,6 +5,7 @@ import { TypeAnswer } from '../../../ui/TypeAnswer';
 import { adjectives, lexemes } from '../data';
 import { NUMBER_LABELS } from '../labels';
 import { gradeFindError, type FindErrorExercise } from '../exercises';
+import { useNumberRetry } from '../ui/NumberRetry';
 import { t } from '../../../core/i18n';
 
 type Token = { text: string; word: boolean; isError: boolean };
@@ -39,6 +40,7 @@ export function FindError({
   const [missedIdx, setMissedIdx] = useState<number | null>(null);
   const tokens = tokenize(ex);
   const answered = attempt !== null;
+  const retry = useNumberRetry(ex, ex.slot.number);
 
   const click = (t: Token, i: number) => {
     if (answered || found) return;
@@ -99,10 +101,13 @@ export function FindError({
             <b className="text-rose-600">{ex.wrong.form}</b>.{' '}
             {t({ ru: 'Как правильно', pl: 'Jak poprawnie' })} ({NUMBER_LABELS[ex.slot.number]})?
           </p>
+          {!answered && retry.note}
           <TypeAnswer
             disabled={answered}
             state={attempt ? (attempt.correct ? 'correct' : 'wrong') : undefined}
-            onSubmit={(v) => onAnswer(gradeFindError(ex, { found: true, clicked: ex.wrong.form, typed: v }, { lexemes, adjectives }))}
+            onSubmit={(v) =>
+              retry.guard(v, () => onAnswer(gradeFindError(ex, { found: true, clicked: ex.wrong.form, typed: v }, { lexemes, adjectives })))
+            }
           />
         </div>
       )}

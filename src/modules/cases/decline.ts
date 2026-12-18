@@ -87,6 +87,18 @@ export function findCaseOfForm(lexeme: Lexeme, form: string, prefer: GNumber, ex
   return undefined;
 }
 
+/**
+ * Форма — нужного падежа, но другого числа (domy вместо dom), и не форма ни одного падежа
+ * нужного числа: тогда ясно, что перепутано именно число (§6 «Не то число»).
+ */
+export function isOtherNumberForm(lexeme: Lexeme, form: string, n: GNumber, c: Case): boolean {
+  const g = normalize(form);
+  if (!g) return false;
+  const has = (num: GNumber, cs: Case) => lexemeForms(lexeme, num, cs).some((f) => normalize(f) === g);
+  if (CASES.some((cs) => has(n, cs))) return false;
+  return NUMBERS.some((x) => x !== n && has(x, c));
+}
+
 /** Формы существительного для разбора опечатки: начало — по формам того же числа. */
 export function lexemeFormContext(lx: Lexeme, n: GNumber, extra: string[] = []): FormContext {
   return {

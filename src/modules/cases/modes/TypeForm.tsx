@@ -5,6 +5,7 @@ import { adjectives, lexemes } from '../data';
 import { gradeTypeForm, pairOrder, type TypeFormExercise } from '../exercises';
 import type { Slot } from '../types';
 import { NumberHint, SentenceView } from '../ui/SentenceView';
+import { useNumberRetry } from '../ui/NumberRetry';
 import { t } from '../../../core/i18n';
 
 /** Пропуск с леммой до ответа, после — ответ (и зачёркнутый неверный ввод). */
@@ -33,6 +34,7 @@ export function TypeForm({
   onAnswer: (d: AttemptDraft) => void;
 }) {
   const pair = ex.pair;
+  const retry = useNumberRetry(ex, ex.slot.number);
   const ok = attempt && attempt.correct && (attempt.parts ?? []).every((p) => p.correct);
   const order = pairOrder(ex);
   const lemmas = order.map((w) => (w === 'adj' ? pair!.slot.lemma : ex.slot.lemma));
@@ -57,11 +59,12 @@ export function TypeForm({
           <NumberHint number={ex.slot.number} />
         </p>
       )}
+      {!attempt && retry.note}
       <TypeAnswer
         disabled={attempt !== null}
         state={attempt ? (ok ? 'correct' : 'wrong') : undefined}
         placeholder={pair ? t({ ru: 'Введи оба слова…', pl: 'Wpisz oba słowa…' }) : undefined}
-        onSubmit={(v) => onAnswer(gradeTypeForm(ex, v, { lexemes, adjectives }))}
+        onSubmit={(v) => retry.guard(v, () => onAnswer(gradeTypeForm(ex, v, { lexemes, adjectives })))}
       />
     </div>
   );

@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { checkTyped, stripDiacritics } from './answer';
-import { candidateCells, gradeDecline, lexemeFormContext, makeDeclineExercise } from './decline';
+import { candidateCells, gradeDecline, isOtherNumberForm, lexemeFormContext, makeDeclineExercise } from './decline';
 import {
   buildExercises,
   countAvailable,
   DEFAULT_SETTINGS,
   normalizePos,
   gradeTypeForm,
+  numberSlip,
   type DeclineExercise,
   type PronounExercise,
   type TypeFormExercise,
@@ -70,6 +71,28 @@ describe('decline', () => {
     expect(gradeDecline(ex, 'przyjaciolmi')).toMatchObject({ correct: false, diacriticOnly: true });
     expect(ex.tags).toContain('exception');
     expect(ex.tags).toContain('mode:decline');
+  });
+});
+
+describe('«Не то число» — переответить (§6)', () => {
+  it('форма нужного падежа другого числа', () => {
+    expect(isOtherNumberForm(lex('kot'), 'kotami', 'sg', 'N')).toBe(true);
+    expect(isOtherNumberForm(lex('kot'), ' Kotem ', 'pl', 'N')).toBe(true);
+    // верный ответ, другой падеж, мусор — нет
+    expect(isOtherNumberForm(lex('kot'), 'kotem', 'sg', 'N')).toBe(false);
+    expect(isOtherNumberForm(lex('kot'), 'kotom', 'sg', 'N')).toBe(false);
+    expect(isOtherNumberForm(lex('kot'), 'kotx', 'sg', 'N')).toBe(false);
+    expect(isOtherNumberForm(lex('kot'), '', 'sg', 'N')).toBe(false);
+  });
+  it('форма есть и в нужном числе (okna = Р. ед. = И. мн.) — не предлагаем', () => {
+    expect(isOtherNumberForm(lex('okno'), 'okna', 'sg', 'M')).toBe(false);
+    expect(isOtherNumberForm(lex('okno'), 'oknami', 'sg', 'N')).toBe(true);
+  });
+  it('numberSlip для «Просклоняй»', () => {
+    const ex = makeDeclineExercise({ lexeme: lex('kot'), case: 'N', number: 'sg' }, 'k');
+    expect(numberSlip(ex, 'kotami')).toBe(true);
+    expect(numberSlip(ex, 'kotem')).toBe(false);
+    expect(numberSlip(ex, 'kotom')).toBe(false);
   });
 });
 

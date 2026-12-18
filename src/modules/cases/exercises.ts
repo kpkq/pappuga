@@ -17,6 +17,7 @@ import {
   findAdjCaseOfForm,
   findCaseOfForm,
   isAdjAgreementError,
+  isOtherNumberForm,
   lexemeFormContext,
   makeAdjDeclineExercise,
   makeDeclineExercise,
@@ -878,6 +879,39 @@ export function gradeFindError(
     diacriticOnly: diacriticOnly || undefined,
     typo: typo || undefined,
   };
+}
+
+/** Существительное слота введено в нужном падеже, но в другом числе (по таблице словаря, иначе по дистракторам). */
+function slotNumberSlip(slot: Slot, given: string, dict: Dictionary): boolean {
+  if (slot.pos !== 'noun') return false;
+  const lx = dict.lexemes.find((l) => l.lemma === slot.lemma);
+  if (lx) return isOtherNumberForm(lx, given, slot.number, slot.case);
+  const g = normalize(given);
+  return !!g && slot.distractors.some((d) => normalize(d.form) === g && d.case === slot.case && d.number !== slot.number);
+}
+
+/**
+ * «Не то число» (§6): существительное в ответе — форма нужного падежа, но другого числа.
+ * Тогда ответ не проверяется, а предлагается переответить. Прилагательные и местоимения — без этого.
+ */
+export function numberSlip(ex: CasesExercise, given: string, dict: Dictionary | Lexeme[] = []): boolean {
+  const d = asDict(dict);
+  switch (ex.mode) {
+    case 'type-form': {
+      if (!ex.pair) return slotNumberSlip(ex.slot, given, d);
+      const [first, second] = splitPair(given);
+      return slotNumberSlip(ex.slot, pairOrder(ex)[0] === 'adj' ? second : first, d);
+    }
+    case 'find-error':
+      return slotNumberSlip(ex.slot, given, d);
+    case 'decline': {
+      if (ex.adjective && !ex.phrase) return false;
+      const noun = ex.phrase ? given.trim().split(/\s+/).slice(1).join(' ') : given;
+      return isOtherNumberForm(ex.lexeme, noun, ex.number, ex.case);
+    }
+    default:
+      return false;
+  }
 }
 
 /** Слово-триггер без пометок в скобках: "na (куда?)" → "na". */
