@@ -58,21 +58,10 @@
       ]
     }]
   },
-  {
-    "id": "neg_genitive-005", "text": "Ona nie ma jeszcze {0}.", "translation": "У неё ещё нет детей.",
-    "source": "llm",
-    "slots": [{
-      "answer": "dzieci", "lemma": "dziecko", "case": "D", "number": "pl", "gender": "n", "pos": "noun",
-      "trigger": { "type": "negation", "word": "nie ma" }, "rule": "neg_genitive", "exception": true,
-      "exceptionNote": "dziecko, мн. ч.: dzieci, dzieci, dzieciom, dziećmi, o dzieciach (M и D мн. ч. совпадают)",
-      "distractors": [
-        { "form": "dziecko", "case": "M", "number": "sg" },
-        { "form": "dzieciom", "case": "C", "number": "pl" },
-        { "form": "dziećmi", "case": "N", "number": "pl" }
-      ]
-    }]
-  },
-  {"id":"neg_genitive-006","text":"Nie widziałem dziś twojego {0}.","translation":"Я сегодня не видел твоего пса.","source":"llm","slots":[{"answer":"psa","lemma":"pies","case":"D","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"negation","word":"nie widziałem"},"rule":"neg_genitive","exception":false,"tags":["alternation"],"distractors":[{"form":"pies","case":"M","number":"sg"},{"form":"psem","case":"N","number":"sg"},{"form":"psy","case":"M","number":"pl"}]}]},
+  {"id": "neg_genitive-005", "text": "Nie lubię {0}.", "translation": "Я не люблю пауков.", "source": "llm",
+   "slots": [{"answer":"pająków","lemma":"pająk","case":"D","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"negation","word":"nie ma"},"rule":"neg_genitive","exception":false,"distractors":[{"form":"pająki","case":"M","number":"pl"},{"form":"pająkami","case":"N","number":"pl"},{"form":"pająkom","case":"C","number":"pl"}]}]},
+  {"id": "neg_genitive-006", "text": "Nie widziałem dziś twojego {0}.", "translation": "Я сегодня не видел твоего мужа.", "source": "llm",
+   "slots": [{"answer":"męża","lemma":"mąż","case":"D","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"negation","word":"nie widziałem"},"rule":"neg_genitive","exception":true,"exceptionNote":"mąż: ą → ę в косвенных формах (męża, mężem); мн. ч. mężowie","tags":["alternation"],"distractors":[{"form":"mąż","case":"M","number":"sg"},{"form":"mężem","case":"N","number":"sg"},{"form":"mężowi","case":"C","number":"sg"}]}]},
   {"id":"neg_genitive-007","text":"Moja siostra nie lubi {1} {0}.","translation":"Моя сестра не любит больших пауков.","source":"llm","slots":[{"answer":"pająków","lemma":"pająk","case":"D","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"negation","word":"nie lubi"},"rule":"neg_genitive","exception":false,"distractors":[{"form":"pająki","case":"B","number":"pl"},{"form":"pająkami","case":"N","number":"pl"},{"form":"pająka","case":"D","number":"sg"}]},{"answer":"dużych","lemma":"duży","case":"D","number":"pl","gender":"m-anim","pos":"adj","trigger":{"type":"negation","word":"nie lubi"},"rule":"neg_genitive","exception":false,"distractors":[{"form":"dużej","case":"D","number":"sg","gender":"f"},{"form":"duże","case":"B","number":"pl"},{"form":"dużym","case":"C","number":"pl"}],"agreesWith":0}]},
   {"id":"neg_genitive-008","text":"Nie znam tych {0}.","translation":"Я не знаю этих людей.","source":"llm","slots":[{"answer":"ludzi","lemma":"człowiek","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"negation","word":"nie znam"},"rule":"neg_genitive","exception":true,"exceptionNote":"człowiek → мн. ч. ludzie (другой корень): ludzi, ludziom, ludźmi, o ludziach","distractors":[{"form":"ludzie","case":"M","number":"pl"},{"form":"ludźmi","case":"N","number":"pl"},{"form":"ludziom","case":"C","number":"pl"}]}]},
   {"id":"neg_genitive-009","text":"Nie piję {1} {0}.","translation":"Я не пью холодное молоко.","source":"llm","slots":[{"answer":"mleka","lemma":"mleko","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"negation","word":"nie piję"},"rule":"neg_genitive","exception":false,"distractors":[{"form":"mleko","case":"B","number":"sg"},{"form":"mlekiem","case":"N","number":"sg"},{"form":"mleku","case":"Ms","number":"sg"}]},{"answer":"zimnego","lemma":"zimny","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"negation","word":"nie piję"},"rule":"neg_genitive","exception":false,"distractors":[{"form":"zimnej","case":"D","number":"sg","gender":"f"},{"form":"zimne","case":"B","number":"sg"},{"form":"zimnym","case":"Ms","number":"sg"}],"agreesWith":0}]},
@@ -121,9 +110,8 @@
   {"id": "neg_genitive-018", "text": "Nie zamawialiśmy {0}.", "translation": "Мы не заказывали салат.", "source": "llm",
    "slots": [
      {"answer": "sałatki", "lemma": "sałatka", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "negation", "word": "nie zamawialiśmy"}, "rule": "neg_genitive", "exception": false, "distractors": [{"form": "sałatkę", "case": "B", "number": "sg"}, {"form": "sałatka", "case": "M", "number": "sg"}, {"form": "sałatką", "case": "N", "number": "sg"}]}]},
-  {"id": "neg_genitive-019", "text": "Mój pies nie lubi {0}.", "translation": "Моя собака не любит кошек.", "source": "llm",
-   "slots": [
-     {"answer": "kotów", "lemma": "kot", "case": "D", "number": "pl", "gender": "m-anim", "pos": "noun", "trigger": {"type": "negation", "word": "nie lubi"}, "rule": "neg_genitive", "exception": false, "distractors": [{"form": "koty", "case": "B", "number": "pl"}, {"form": "kotami", "case": "N", "number": "pl"}, {"form": "kotom", "case": "C", "number": "pl"}]}]},
+  {"id": "neg_genitive-019", "text": "Moja mama nie lubi {0}.", "translation": "Моя мама не любит мышей.", "source": "llm",
+   "slots": [{"answer":"myszy","lemma":"mysz","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"negation","word":"nie lubi"},"rule":"neg_genitive","exception":true,"exceptionNote":"mysz — ж. р. на согласную: myszy, mysz (B = M), myszą; мн. ч. myszy","distractors":[{"form":"myszami","case":"N","number":"pl"},{"form":"myszom","case":"C","number":"pl"},{"form":"myszach","case":"Ms","number":"pl"}]}]},
   {"id": "neg_genitive-020", "text": "Jeszcze nie przeczytałam tej {1} {0}.", "translation": "Я ещё не прочитала эту новую газету.", "source": "llm",
    "slots": [
      {"answer": "gazety", "lemma": "gazeta", "case": "D", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "negation", "word": "nie przeczytałam"}, "rule": "neg_genitive", "exception": false, "distractors": [{"form": "gazetę", "case": "B", "number": "sg"}, {"form": "gazeta", "case": "M", "number": "sg"}, {"form": "gazetą", "case": "N", "number": "sg"}]},

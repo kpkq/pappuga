@@ -41,32 +41,15 @@
      {"answer": "papugę", "lemma": "papuga", "case": "B", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "kupić"}, "rule": "direct_object_acc", "exception": false, "distractors": [{"form": "papugi", "case": "D", "number": "sg"}, {"form": "papuga", "case": "M", "number": "sg"}, {"form": "papugą", "case": "N", "number": "sg"}]},
      {"answer": "zieloną", "lemma": "zielony", "case": "B", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "kupić"}, "rule": "direct_object_acc", "exception": false, "distractors": [{"form": "zielony", "case": "B", "number": "sg", "gender": "m-inan"}, {"form": "zielonej", "case": "D", "number": "sg"}, {"form": "zielona", "case": "M", "number": "sg"}]}]},
   {"id":"direct_object_acc-007","text":"Czy widzisz tego {1} {0}?","translation":"Ты видишь эту чёрную птицу?","source":"llm","slots":[{"answer":"ptaka","lemma":"ptak","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"widzieć"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"ptak","case":"M","number":"sg"},{"form":"ptakiem","case":"N","number":"sg"},{"form":"ptaku","case":"Ms","number":"sg"}]},{"answer":"czarnego","lemma":"czarny","case":"B","number":"sg","gender":"m-anim","pos":"adj","trigger":{"type":"verb","word":"widzieć"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"czarną","case":"B","number":"sg","gender":"f"},{"form":"czarny","case":"M","number":"sg"},{"form":"czarnym","case":"N","number":"sg"}],"agreesWith":0}]},
-  {"id":"direct_object_acc-008","text":"Bardzo kocham moje {0}.","translation":"Я очень люблю своих детей.","source":"llm","slots":[{"answer":"dzieci","lemma":"dziecko","case":"B","number":"pl","gender":"n","pos":"noun","trigger":{"type":"verb","word":"kochać"},"rule":"direct_object_acc","exception":true,"exceptionNote":"dziecko → мн. ч. dzieci, dzieci, dzieciom, dziećmi, o dzieciach","distractors":[{"form":"dzieciom","case":"C","number":"pl"},{"form":"dziećmi","case":"N","number":"pl"},{"form":"dzieciach","case":"Ms","number":"pl"}]}]},
+  {"id": "direct_object_acc-008", "text": "Zimą karmimy {0} w parku.", "translation": "Зимой мы кормим белок в парке.", "source": "llm",
+   "slots": [{"answer":"wiewiórki","lemma":"wiewiórka","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"verb","word":"karmić"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"wiewiórek","case":"D","number":"pl"},{"form":"wiewiórkami","case":"N","number":"pl"},{"form":"wiewiórkach","case":"Ms","number":"pl"}]}]},
   {"id":"direct_object_acc-009","text":"Znam tych {0} ze szkoły.","translation":"Я знаю этих мальчиков по школе.","source":"llm","slots":[{"answer":"chłopców","lemma":"chłopiec","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"znać"},"rule":"direct_object_acc","exception":true,"exceptionNote":"chłopiec → основа chłopc-: chłopca, chłopcu; звательный chłopcze; мн. ч. chłopcy","distractors":[{"form":"chłopcy","case":"M","number":"pl"},{"form":"chłopcami","case":"N","number":"pl"},{"form":"chłopcom","case":"C","number":"pl"}]}]},
   {"id":"direct_object_acc-010","text":"Policja złapała {0}.","translation":"Полиция поймала воров.","source":"llm","slots":[{"answer":"złodziei","lemma":"złodziej","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"złapać"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"złodzieje","case":"M","number":"pl"},{"form":"złodziejami","case":"N","number":"pl"},{"form":"złodziejom","case":"C","number":"pl"}]}]},
   {"id":"direct_object_acc-011","text":"Zjadłem {0} na śniadanie.","translation":"Я съел яйцо на завтрак.","source":"llm","slots":[{"answer":"jajko","lemma":"jajko","case":"B","number":"sg","gender":"n","pos":"noun","trigger":{"type":"verb","word":"zjeść"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"jajkiem","case":"N","number":"sg"},{"form":"jajku","case":"Ms","number":"sg"},{"form":"jajek","case":"D","number":"pl"}]}]},
   {"id":"direct_object_acc-012","text":"W zoo widzieliśmy {1} {0}.","translation":"В зоопарке мы видели огромных слонов.","source":"llm","slots":[{"answer":"słonie","lemma":"słoń","case":"B","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"widzieć"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"słoni","case":"D","number":"pl"},{"form":"słoniami","case":"N","number":"pl"},{"form":"słoniom","case":"C","number":"pl"}]},{"answer":"ogromne","lemma":"ogromny","case":"B","number":"pl","gender":"m-anim","pos":"adj","trigger":{"type":"verb","word":"widzieć"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"ogromnych","case":"B","number":"pl","gender":"m-pers"},{"form":"ogromnymi","case":"N","number":"pl"},{"form":"ogromnym","case":"C","number":"pl"}],"agreesWith":0}]},
-  {
-    "id": "direct_object_acc-013", "text": "Mam {1} {0}.", "translation": "У меня чёрный кот.",
-    "source": "llm",
-    "slots": [{
-      "answer": "kota", "lemma": "kot", "case": "B", "number": "sg", "gender": "m-anim", "pos": "noun",
-      "trigger": { "type": "verb", "word": "mieć" }, "rule": "direct_object_acc", "exception": false,
-      "distractors": [
-        { "form": "kot", "case": "M", "number": "sg" },
-        { "form": "kotem", "case": "N", "number": "sg" },
-        { "form": "kocie", "case": "Ms", "number": "sg" }
-      ]
-    }, {
-      "answer": "czarnego", "lemma": "czarny", "case": "B", "number": "sg", "gender": "m-anim", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "verb", "word": "mieć" }, "rule": "direct_object_acc", "exception": false,
-      "distractors": [
-        { "form": "czarną", "case": "B", "number": "sg", "gender": "f" },
-        { "form": "czarny", "case": "M", "number": "sg" },
-        { "form": "czarnym", "case": "N", "number": "sg" }
-      ]
-    }]
-  },
+  {"id": "direct_object_acc-013", "text": "Mamy {1} {0} za domem.", "translation": "У нас за домом красивый сад.", "source": "llm",
+   "slots": [{"answer":"ogród","lemma":"ogród","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"mieć"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"ogrodu","case":"D","number":"sg"},{"form":"ogrodem","case":"N","number":"sg"},{"form":"ogrodzie","case":"Ms","number":"sg"}]},
+     {"answer":"piękny","lemma":"piękny","case":"B","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"mieć"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"piękną","case":"B","number":"sg","gender":"f"},{"form":"pięknego","case":"D","number":"sg"},{"form":"pięknym","case":"N","number":"sg"}]}]},
   {"id": "direct_object_acc-014", "text": "Codziennie rano piję {1} {0}.", "translation": "Каждое утро я пью горячий кофе.", "source": "llm",
    "slots": [
      {"answer": "kawę", "lemma": "kawa", "case": "B", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "pić"}, "rule": "direct_object_acc", "exception": false, "distractors": [{"form": "kawy", "case": "D", "number": "sg"}, {"form": "kawa", "case": "M", "number": "sg"}, {"form": "kawą", "case": "N", "number": "sg"}]},
