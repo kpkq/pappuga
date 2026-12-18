@@ -11,28 +11,9 @@
   {"id":"affected_dat-008","text":"{0} spadła podkowa.","translation":"У лошади слетела подкова.","source":"llm","slots":[{"answer":"Koniowi","lemma":"koń","case":"C","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"construction","word":"spaść (у кого?)"},"rule":"affected_dat","exception":false,"distractors":[{"form":"Koń","case":"M","number":"sg"},{"form":"Koniem","case":"N","number":"sg"},{"form":"Konia","case":"B","number":"sg"}]}]},
   {"id":"affected_dat-009","text":"Zepsuła {0} się pralka.","translation":"У нас сломалась стиральная машина.","source":"llm","slots":[{"answer":"nam","lemma":"my","case":"C","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"zepsuć się (у кого?)"},"rule":"affected_dat","exception":false,"distractors":[{"form":"nas","case":"B","number":"pl"},{"form":"nami","case":"N","number":"pl"},{"form":"my","case":"M","number":"pl"}]}]},
   {"id":"affected_dat-010","text":"{0} zepsuło się radio.","translation":"У бабушки сломалось радио.","source":"llm","slots":[{"answer":"Babci","lemma":"babcia","case":"C","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"zepsuć się (у кого?)"},"rule":"affected_dat","exception":false,"distractors":[{"form":"Babcia","case":"M","number":"sg"},{"form":"Babcię","case":"B","number":"sg"},{"form":"Babcią","case":"N","number":"sg"}]}]},
-  {
-    "id": "affected_dat-011", "text": "Wczoraj {1} {0} ukradli portfel.", "translation": "Вчера у нового соседа украли кошелёк.",
-    "source": "llm",
-    "slots": [{
-      "answer": "sąsiadowi", "lemma": "sąsiad", "case": "C", "number": "sg", "gender": "m-pers", "pos": "noun",
-      "trigger": { "type": "construction", "word": "ukraść (у кого?)" }, "rule": "affected_dat", "exception": true,
-      "exceptionNote": "sąsiad: o sąsiedzie; мн. ч. sąsiedzi (a → e), но sąsiadów, sąsiadom",
-      "distractors": [
-        { "form": "sąsiedzie", "case": "Ms", "number": "sg" },
-        { "form": "sąsiada", "case": "D", "number": "sg" },
-        { "form": "sąsiadem", "case": "N", "number": "sg" }
-      ]
-    }, {
-      "answer": "nowemu", "lemma": "nowy", "case": "C", "number": "sg", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "construction", "word": "ukraść (у кого?)" }, "rule": "affected_dat", "exception": false,
-      "distractors": [
-        { "form": "nowej", "case": "C", "number": "sg", "gender": "f" },
-        { "form": "nowym", "case": "Ms", "number": "sg" },
-        { "form": "nowego", "case": "D", "number": "sg" }
-      ]
-    }]
-  },
+  {"id": "affected_dat-011", "text": "Wczoraj {1} {0} ukradli portfel.", "translation": "Вчера у бедного соседа украли кошелёк.", "source": "llm",
+   "slots": [{"answer":"sąsiadowi","lemma":"sąsiad","case":"C","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"ukraść (у кого?)"},"rule":"affected_dat","exception":true,"exceptionNote":"sąsiad: o sąsiedzie; мн. ч. sąsiedzi (a → e), но sąsiadów, sąsiadom","distractors":[{"form":"sąsiedzie","case":"Ms","number":"sg"},{"form":"sąsiada","case":"D","number":"sg"},{"form":"sąsiadem","case":"N","number":"sg"}]},
+     {"answer":"biednemu","lemma":"biedny","case":"C","number":"sg","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"construction","word":"ukraść (у кого?)"},"rule":"affected_dat","exception":false,"distractors":[{"form":"biednej","case":"C","number":"sg","gender":"f"},{"form":"biedny","case":"M","number":"sg"},{"form":"biednego","case":"D","number":"sg"}]}]},
   {
     "id": "affected_dat-012", "text": "Naszej {1} {0} wypadł ząb.", "translation": "У нашей маленькой дочки выпал зуб.",
     "source": "llm",

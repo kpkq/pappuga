@@ -55,28 +55,9 @@
       ]
     }]
   },
-  {
-    "id": "byc_instr-004", "text": "Jesteśmy {1} {0}.", "translation": "Мы хорошие друзья.",
-    "source": "llm",
-    "slots": [{
-      "answer": "przyjaciółmi", "lemma": "przyjaciel", "case": "N", "number": "pl", "gender": "m-pers", "pos": "noun",
-      "trigger": { "type": "construction", "word": "być (кем? чем?)" }, "rule": "byc_instr", "exception": true,
-      "exceptionNote": "przyjaciel, мн. ч.: przyjaciele, przyjaciół, przyjaciołom, przyjaciółmi, o przyjaciołach",
-      "distractors": [
-        { "form": "przyjaciele", "case": "M", "number": "pl" },
-        { "form": "przyjaciół", "case": "D", "number": "pl" },
-        { "form": "przyjacielem", "case": "N", "number": "sg" }
-      ]
-    }, {
-      "answer": "dobrymi", "lemma": "dobry", "case": "N", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "construction", "word": "być (кем? чем?)" }, "rule": "byc_instr", "exception": false,
-      "distractors": [
-        { "form": "dobrym", "case": "N", "number": "sg", "gender": "m-anim" },
-        { "form": "dobrych", "case": "Ms", "number": "pl" },
-        { "form": "dobrzy", "case": "M", "number": "pl" }
-      ]
-    }]
-  },
+  {"id": "byc_instr-004", "text": "Jesteśmy {1} {0}.", "translation": "Мы близкие друзья.", "source": "llm",
+   "slots": [{"answer":"przyjaciółmi","lemma":"przyjaciel","case":"N","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"być (кем? чем?)"},"rule":"byc_instr","exception":true,"exceptionNote":"przyjaciel, мн. ч.: przyjaciele, przyjaciół, przyjaciołom, przyjaciółmi, o przyjaciołach","distractors":[{"form":"przyjaciele","case":"M","number":"pl"},{"form":"przyjaciół","case":"D","number":"pl"},{"form":"przyjacielem","case":"N","number":"sg"}]},
+     {"answer":"bliskimi","lemma":"bliski","case":"N","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"construction","word":"być (кем? чем?)"},"rule":"byc_instr","exception":false,"distractors":[{"form":"bliscy","case":"M","number":"pl"},{"form":"bliskich","case":"D","number":"pl"},{"form":"bliskim","case":"C","number":"pl"}]}]},
   {"id":"byc_instr-005","text":"Mój syn chce zostać {0}.","translation":"Мой сын хочет стать ветеринаром.","source":"llm","slots":[{"answer":"weterynarzem","lemma":"weterynarz","case":"N","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"zostać (кем? чем?)"},"rule":"byc_instr","exception":false,"distractors":[{"form":"weterynarz","case":"M","number":"sg"},{"form":"weterynarza","case":"D","number":"sg"},{"form":"weterynarzowi","case":"C","number":"sg"}]}]},
   {"id": "byc_instr-006", "text": "Świnia jest bardzo {1} {0}.", "translation": "Свинья — очень умное животное.", "source": "llm",
    "slots": [{"answer":"zwierzęciem","lemma":"zwierzę","case":"N","number":"sg","gender":"n","pos":"noun","trigger":{"type":"construction","word":"być (кем? чем?)"},"rule":"byc_instr","exception":true,"exceptionNote":"zwierzę → основа zwierzęci- / zwierzęt-: zwierzęcia, zwierzęciem; мн. ч. zwierzęta, zwierząt, zwierzętami","distractors":[{"form":"zwierzę","case":"M","number":"sg"},{"form":"zwierzęcia","case":"D","number":"sg"},{"form":"zwierzęciu","case":"Ms","number":"sg"}]},
@@ -89,10 +70,9 @@
   {"id": "byc_instr-012", "text": "Mój wujek jest {0}.", "translation": "Мой дядя — водитель.", "source": "llm",
    "slots": [
      {"answer": "kierowcą", "lemma": "kierowca", "case": "N", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "construction", "word": "być (кем? чем?)"}, "rule": "byc_instr", "exception": true, "exceptionNote": "kierowca — м. р. на -a: kierowcy, kierowcę, kierowcą; мн. ч. kierowcy, kierowców", "distractors": [{"form": "kierowca", "case": "M", "number": "sg"}, {"form": "kierowcę", "case": "B", "number": "sg"}, {"form": "kierowcy", "case": "Ms", "number": "sg"}]}]},
-  {"id": "byc_instr-013", "text": "Moja ciocia jest {1} {0}.", "translation": "Моя тётя — хорошая медсестра.", "source": "llm",
-   "slots": [
-     {"answer": "pielęgniarką", "lemma": "pielęgniarka", "case": "N", "number": "sg", "gender": "f", "pos": "noun", "trigger": {"type": "construction", "word": "być (кем? чем?)"}, "rule": "byc_instr", "exception": false, "distractors": [{"form": "pielęgniarka", "case": "M", "number": "sg"}, {"form": "pielęgniarkę", "case": "B", "number": "sg"}, {"form": "pielęgniarce", "case": "Ms", "number": "sg"}]},
-     {"answer": "dobrą", "lemma": "dobry", "case": "N", "number": "sg", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "construction", "word": "być (кем? чем?)"}, "rule": "byc_instr", "exception": false, "distractors": [{"form": "dobrym", "case": "N", "number": "sg", "gender": "m-inan"}, {"form": "dobra", "case": "M", "number": "sg"}, {"form": "dobrej", "case": "Ms", "number": "sg"}]}]},
+  {"id": "byc_instr-013", "text": "Moja ciocia jest {1} {0}.", "translation": "Моя тётя — терпеливая медсестра.", "source": "llm",
+   "slots": [{"answer":"pielęgniarką","lemma":"pielęgniarka","case":"N","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"być (кем? чем?)"},"rule":"byc_instr","exception":false,"distractors":[{"form":"pielęgniarka","case":"M","number":"sg"},{"form":"pielęgniarkę","case":"B","number":"sg"},{"form":"pielęgniarce","case":"Ms","number":"sg"}]},
+     {"answer":"cierpliwą","lemma":"cierpliwy","case":"N","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"construction","word":"być (кем? чем?)"},"rule":"byc_instr","exception":false,"distractors":[{"form":"cierpliwym","case":"N","number":"sg","gender":"m-inan"},{"form":"cierpliwa","case":"M","number":"sg"},{"form":"cierpliwej","case":"D","number":"sg"}]}]},
   {"id": "byc_instr-014", "text": "Moi sąsiedzi są {0}.", "translation": "Мои соседи — пожарные.", "source": "llm",
    "slots": [{"answer":"strażakami","lemma":"strażak","case":"N","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"być (кем? чем?)"},"rule":"byc_instr","exception":false,"distractors":[{"form":"strażacy","case":"M","number":"pl"},{"form":"strażaków","case":"B","number":"pl"},{"form":"strażakach","case":"Ms","number":"pl"}]}]},
   {"id": "byc_instr-015", "text": "Obie siostry zostały {0}.", "translation": "Обе сестры стали парикмахерами.", "source": "llm",

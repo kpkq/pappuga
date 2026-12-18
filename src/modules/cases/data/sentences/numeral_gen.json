@@ -24,18 +24,9 @@
    "slots": [{"answer": "lekarzy", "lemma": "lekarz", "case": "D", "number": "pl", "gender": "m-pers", "pos": "noun",
      "trigger": {"type": "numeral", "word": "dwóch"}, "rule": "numeral_gen", "exception": false,
      "distractors": [{"form": "lekarze", "case": "M", "number": "pl"}, {"form": "lekarzami", "case": "N", "number": "pl"}, {"form": "lekarza", "case": "D", "number": "sg"}]}]},
-  {"id": "numeral_gen-005", "text": "Mam w domu siedem {1} {0}.", "translation": "У меня дома семь старых книг.", "source": "llm",
-   "slots": [{"answer": "książek", "lemma": "książka", "case": "D", "number": "pl", "gender": "f", "pos": "noun",
-     "trigger": {"type": "numeral", "word": "siedem"}, "rule": "numeral_gen", "exception": false,
-     "distractors": [{"form": "książki", "case": "M", "number": "pl"}, {"form": "książkami", "case": "N", "number": "pl"}, {"form": "książka", "case": "M", "number": "sg"}]}, {
-      "answer": "starych", "lemma": "stary", "case": "D", "number": "pl", "gender": "f", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "numeral", "word": "siedem" }, "rule": "numeral_gen", "exception": false,
-      "distractors": [
-        { "form": "starej", "case": "D", "number": "sg", "gender": "f" },
-        { "form": "stare", "case": "B", "number": "pl" },
-        { "form": "starym", "case": "C", "number": "pl" }
-      ]
-    }]},
+  {"id": "numeral_gen-005", "text": "Mam w domu siedem {1} {0}.", "translation": "У меня дома семь толстых книг.", "source": "llm",
+   "slots": [{"answer":"książek","lemma":"książka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"numeral","word":"siedem"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"książki","case":"M","number":"pl"},{"form":"książkami","case":"N","number":"pl"},{"form":"książka","case":"M","number":"sg"}]},
+     {"answer":"grubych","lemma":"gruby","case":"D","number":"pl","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"numeral","word":"siedem"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"grube","case":"M","number":"pl"},{"form":"grubymi","case":"N","number":"pl"},{"form":"grubym","case":"C","number":"pl"}]}]},
   {"id":"numeral_gen-006","text":"Moja babcia ma pięć {0}.","translation":"У моей бабушки пять кошек.","source":"llm","slots":[{"answer":"kotów","lemma":"kot","case":"D","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"numeral","word":"pięć"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"koty","case":"M","number":"pl"},{"form":"kotami","case":"N","number":"pl"},{"form":"kota","case":"D","number":"sg"}]}]},
   {"id":"numeral_gen-007","text":"W stajni jest sześć {0}.","translation":"В конюшне шесть лошадей.","source":"llm","slots":[{"answer":"koni","lemma":"koń","case":"D","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"numeral","word":"sześć"},"rule":"numeral_gen","exception":true,"exceptionNote":"koń, мн. ч.: konie, koni (не koniów), koniom, końmi, o koniach","distractors":[{"form":"konie","case":"M","number":"pl"},{"form":"końmi","case":"N","number":"pl"},{"form":"konia","case":"D","number":"sg"}]}]},
   {"id":"numeral_gen-008","text":"Ten budynek ma osiem {0}.","translation":"В этом здании восемь этажей.","source":"llm","slots":[{"answer":"pięter","lemma":"piętro","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"numeral","word":"osiem"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"piętra","case":"M","number":"pl"},{"form":"piętrach","case":"Ms","number":"pl"},{"form":"piętrem","case":"N","number":"sg"}]}]},
@@ -62,17 +53,15 @@
       ]
     }]
   },
-  {"id": "numeral_gen-012", "text": "W ogrodzie rośnie siedem {1} {0}.", "translation": "В саду растёт семь старых деревьев.", "source": "llm",
-   "slots": [
-     {"answer": "drzew", "lemma": "drzewo", "case": "D", "number": "pl", "gender": "n", "pos": "noun", "trigger": {"type": "numeral", "word": "siedem"}, "rule": "numeral_gen", "exception": false, "distractors": [{"form": "drzewa", "case": "B", "number": "pl"}, {"form": "drzewach", "case": "Ms", "number": "pl"}, {"form": "drzewom", "case": "C", "number": "pl"}]},
-     {"answer": "starych", "lemma": "stary", "case": "D", "number": "pl", "gender": "n", "pos": "adj", "agreesWith": 0, "trigger": {"type": "numeral", "word": "siedem"}, "rule": "numeral_gen", "exception": false, "distractors": [{"form": "starej", "case": "D", "number": "sg", "gender": "f"}, {"form": "stare", "case": "B", "number": "pl"}, {"form": "starym", "case": "C", "number": "pl"}]}]},
+  {"id": "numeral_gen-012", "text": "W ogrodzie rośnie siedem {1} {0}.", "translation": "В саду растёт семь высоких деревьев.", "source": "llm",
+   "slots": [{"answer":"drzew","lemma":"drzewo","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"numeral","word":"siedem"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"drzewa","case":"B","number":"pl"},{"form":"drzewach","case":"Ms","number":"pl"},{"form":"drzewom","case":"C","number":"pl"}]},
+     {"answer":"wysokich","lemma":"wysoki","case":"D","number":"pl","gender":"n","pos":"adj","agreesWith":0,"trigger":{"type":"numeral","word":"siedem"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"wysokie","case":"M","number":"pl"},{"form":"wysokimi","case":"N","number":"pl"},{"form":"wysokim","case":"C","number":"pl"}]}]},
   {"id": "numeral_gen-013", "text": "Kupiłam sześć {0}.", "translation": "Я купила шесть яблок.", "source": "llm",
    "slots": [
      {"answer": "jabłek", "lemma": "jabłko", "case": "D", "number": "pl", "gender": "n", "pos": "noun", "trigger": {"type": "numeral", "word": "sześć"}, "rule": "numeral_gen", "exception": false, "distractors": [{"form": "jabłka", "case": "B", "number": "pl"}, {"form": "jabłkami", "case": "N", "number": "pl"}, {"form": "jabłkom", "case": "C", "number": "pl"}]}]},
-  {"id": "numeral_gen-014", "text": "Przed dworcem stoi pięć {1} {0}.", "translation": "Перед вокзалом стоят пять красных автобусов.", "source": "llm",
-   "slots": [
-     {"answer": "autobusów", "lemma": "autobus", "case": "D", "number": "pl", "gender": "m-inan", "pos": "noun", "trigger": {"type": "numeral", "word": "pięć"}, "rule": "numeral_gen", "exception": false, "distractors": [{"form": "autobusy", "case": "B", "number": "pl"}, {"form": "autobusami", "case": "N", "number": "pl"}, {"form": "autobusom", "case": "C", "number": "pl"}]},
-     {"answer": "czerwonych", "lemma": "czerwony", "case": "D", "number": "pl", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "numeral", "word": "pięć"}, "rule": "numeral_gen", "exception": false, "distractors": [{"form": "czerwonej", "case": "D", "number": "sg", "gender": "f"}, {"form": "czerwone", "case": "B", "number": "pl"}, {"form": "czerwonymi", "case": "N", "number": "pl"}]}]},
+  {"id": "numeral_gen-014", "text": "Przed dworcem stoi pięć {1} {0}.", "translation": "Перед вокзалом стоят пять пустых автобусов.", "source": "llm",
+   "slots": [{"answer":"autobusów","lemma":"autobus","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"numeral","word":"pięć"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"autobusy","case":"B","number":"pl"},{"form":"autobusami","case":"N","number":"pl"},{"form":"autobusom","case":"C","number":"pl"}]},
+     {"answer":"pustych","lemma":"pusty","case":"D","number":"pl","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"numeral","word":"pięć"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"puste","case":"M","number":"pl"},{"form":"pustymi","case":"N","number":"pl"},{"form":"pustym","case":"C","number":"pl"}]}]},
   {"id": "numeral_gen-015", "text": "Przed hotelem czeka sześć {0}.", "translation": "У гостиницы ждут шесть такси.", "source": "llm",
    "slots": [{"answer":"taksówek","lemma":"taksówka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"numeral","word":"sześć"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"taksówki","case":"M","number":"pl"},{"form":"taksówkami","case":"N","number":"pl"},{"form":"taksówkom","case":"C","number":"pl"}]}]},
   {"id": "numeral_gen-016", "text": "W tej restauracji pracuje pięciu {0}.", "translation": "В этом ресторане работают пять официантов.", "source": "llm",

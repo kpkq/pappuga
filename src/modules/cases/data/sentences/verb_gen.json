@@ -99,10 +99,9 @@
       ]
     }]
   },
-  {"id": "verb_gen-013", "text": "Szukamy {1} {0}.", "translation": "Мы ищем хорошего механика.", "source": "llm",
-   "slots": [
-     {"answer": "mechanika", "lemma": "mechanik", "case": "D", "number": "sg", "gender": "m-pers", "pos": "noun", "trigger": {"type": "verb", "word": "szukać"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "mechanik", "case": "M", "number": "sg"}, {"form": "mechanikiem", "case": "N", "number": "sg"}, {"form": "mechanikowi", "case": "C", "number": "sg"}]},
-     {"answer": "dobrego", "lemma": "dobry", "case": "D", "number": "sg", "gender": "m-pers", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "szukać"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "dobrej", "case": "D", "number": "sg", "gender": "f"}, {"form": "dobry", "case": "M", "number": "sg"}, {"form": "dobrym", "case": "N", "number": "sg"}]}]},
+  {"id": "verb_gen-013", "text": "Szukamy {1} {0}.", "translation": "Мы ищем честного механика.", "source": "llm",
+   "slots": [{"answer":"mechanika","lemma":"mechanik","case":"D","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"szukać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"mechanik","case":"M","number":"sg"},{"form":"mechanikiem","case":"N","number":"sg"},{"form":"mechanikowi","case":"C","number":"sg"}]},
+     {"answer":"uczciwego","lemma":"uczciwy","case":"D","number":"sg","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"szukać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"uczciwej","case":"D","number":"sg","gender":"f"},{"form":"uczciwy","case":"M","number":"sg"},{"form":"uczciwym","case":"N","number":"sg"}]}]},
   {"id": "verb_gen-014", "text": "Potrzebuję {0} na kaszel.", "translation": "Мне нужно лекарство от кашля.", "source": "llm",
    "slots": [
      {"answer": "lekarstwa", "lemma": "lekarstwo", "case": "D", "number": "sg", "gender": "n", "pos": "noun", "trigger": {"type": "verb", "word": "potrzebować"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "lekarstwo", "case": "B", "number": "sg"}, {"form": "lekarstwem", "case": "N", "number": "sg"}, {"form": "lekarstwu", "case": "C", "number": "sg"}]}]},

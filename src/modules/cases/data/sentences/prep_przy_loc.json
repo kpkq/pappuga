@@ -30,31 +30,12 @@
   {"id":"prep_przy_loc-008","text":"Przy {1} {0} stała ławka.","translation":"У узкой дороги стояла скамейка.","source":"llm","slots":[{"answer":"drodze","lemma":"droga","case":"Ms","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"tags":["alternation"],"distractors":[{"form":"drogę","case":"B","number":"sg"},{"form":"drogi","case":"D","number":"sg"},{"form":"drogą","case":"N","number":"sg"}]},{"answer":"wąskiej","lemma":"wąski","case":"Ms","number":"sg","gender":"f","pos":"adj","trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"distractors":[{"form":"wąskim","case":"Ms","number":"sg","gender":"m-inan"},{"form":"wąską","case":"N","number":"sg"},{"form":"wąska","case":"M","number":"sg"}],"agreesWith":0}]},
   {"id":"prep_przy_loc-009","text":"Przy {0} siedzieli turyści.","translation":"За столиками сидели туристы.","source":"llm","slots":[{"answer":"stolikach","lemma":"stolik","case":"Ms","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"distractors":[{"form":"stoliki","case":"B","number":"pl"},{"form":"stolików","case":"D","number":"pl"},{"form":"stolikami","case":"N","number":"pl"}]}]},
   {"id":"prep_przy_loc-010","text":"Przy {0} trzeba uważać.","translation":"Рядом с лошадьми нужно быть осторожным.","source":"llm","slots":[{"answer":"koniach","lemma":"koń","case":"Ms","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"distractors":[{"form":"konie","case":"B","number":"pl"},{"form":"koni","case":"D","number":"pl"},{"form":"końmi","case":"N","number":"pl"}]}]},
-  {
-    "id": "prep_przy_loc-011", "text": "Usiądźmy przy {1} {0}.", "translation": "Давай сядем за большой стол.",
-    "source": "llm",
-    "slots": [{
-      "answer": "stole", "lemma": "stół", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun",
-      "trigger": { "type": "prep", "word": "przy" }, "rule": "prep_przy_loc", "exception": false,
-      "distractors": [
-        { "form": "stołem", "case": "N", "number": "sg" },
-        { "form": "stołu", "case": "D", "number": "sg" },
-        { "form": "stołowi", "case": "C", "number": "sg" }
-      ]
-    }, {
-      "answer": "dużym", "lemma": "duży", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "prep", "word": "przy" }, "rule": "prep_przy_loc", "exception": false,
-      "distractors": [
-        { "form": "dużej", "case": "Ms", "number": "sg", "gender": "f" },
-        { "form": "dużego", "case": "D", "number": "sg" },
-        { "form": "dużemu", "case": "C", "number": "sg" }
-      ]
-    }]
-  },
-  {"id": "prep_przy_loc-012", "text": "Nie rozmawiaj przez telefon przy {1} {0}.", "translation": "Не разговаривай по телефону при новых клиентах.", "source": "llm",
-   "slots": [
-     {"answer": "klientach", "lemma": "klient", "case": "Ms", "number": "pl", "gender": "m-pers", "pos": "noun", "trigger": {"type": "prep", "word": "przy"}, "rule": "prep_przy_loc", "exception": false, "distractors": [{"form": "klientami", "case": "N", "number": "pl"}, {"form": "klientom", "case": "C", "number": "pl"}, {"form": "klientów", "case": "B", "number": "pl"}]},
-     {"answer": "nowych", "lemma": "nowy", "case": "Ms", "number": "pl", "gender": "m-pers", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "przy"}, "rule": "prep_przy_loc", "exception": false, "distractors": [{"form": "nowej", "case": "Ms", "number": "sg", "gender": "f"}, {"form": "nowymi", "case": "N", "number": "pl"}, {"form": "nowym", "case": "C", "number": "pl"}]}]},
+  {"id": "prep_przy_loc-011", "text": "Usiądźmy przy {1} {0}.", "translation": "Давай сядем за круглый стол.", "source": "llm",
+   "slots": [{"answer":"stole","lemma":"stół","case":"Ms","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"distractors":[{"form":"stołem","case":"N","number":"sg"},{"form":"stołu","case":"D","number":"sg"},{"form":"stołowi","case":"C","number":"sg"}]},
+     {"answer":"okrągłym","lemma":"okrągły","case":"Ms","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"distractors":[{"form":"okrągłej","case":"Ms","number":"sg","gender":"f"},{"form":"okrągły","case":"M","number":"sg"},{"form":"okrągłego","case":"D","number":"sg"}]}]},
+  {"id": "prep_przy_loc-012", "text": "Nie rozmawiaj przez telefon przy {1} {0}.", "translation": "Не разговаривай по телефону при важных клиентах.", "source": "llm",
+   "slots": [{"answer":"klientach","lemma":"klient","case":"Ms","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"distractors":[{"form":"klientami","case":"N","number":"pl"},{"form":"klientom","case":"C","number":"pl"},{"form":"klientów","case":"B","number":"pl"}]},
+     {"answer":"ważnych","lemma":"ważny","case":"Ms","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"distractors":[{"form":"ważni","case":"M","number":"pl"},{"form":"ważnymi","case":"N","number":"pl"},{"form":"ważnym","case":"C","number":"pl"}]}]},
   {"id": "prep_przy_loc-013", "text": "Przy {0} zawsze stoi kolejka.", "translation": "У касс всегда очередь.", "source": "llm",
    "slots": [{"answer":"kasach","lemma":"kasa","case":"Ms","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"przy"},"rule":"prep_przy_loc","exception":false,"distractors":[{"form":"kasy","case":"M","number":"pl"},{"form":"kas","case":"D","number":"pl"},{"form":"kasami","case":"N","number":"pl"}]}]},
   {"id": "prep_przy_loc-014", "text": "Szef nigdy nie krzyczy przy {0}.", "translation": "Начальник никогда не кричит при сотрудниках.", "source": "llm",

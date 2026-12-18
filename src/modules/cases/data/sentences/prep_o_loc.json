@@ -31,31 +31,12 @@
   {"id":"prep_o_loc-008","text":"Marzę o {1} {0}.","translation":"Я мечтаю о собственной квартире.","source":"llm","slots":[{"answer":"mieszkaniu","lemma":"mieszkanie","case":"Ms","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"o (о чём?)"},"rule":"prep_o_loc","exception":false,"distractors":[{"form":"mieszkanie","case":"B","number":"sg"},{"form":"mieszkania","case":"D","number":"sg"},{"form":"mieszkaniem","case":"N","number":"sg"}]},{"answer":"własnym","lemma":"własny","case":"Ms","number":"sg","gender":"n","pos":"adj","trigger":{"type":"prep","word":"o (о чём?)"},"rule":"prep_o_loc","exception":false,"distractors":[{"form":"własnej","case":"Ms","number":"sg","gender":"f"},{"form":"własnego","case":"D","number":"sg"},{"form":"własnemu","case":"C","number":"sg"}],"agreesWith":0}]},
   {"id":"prep_o_loc-009","text":"Nie zapomnij o {0}!","translation":"Не забудь о ключах!","source":"llm","slots":[{"answer":"kluczach","lemma":"klucz","case":"Ms","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"o (о чём?)"},"rule":"prep_o_loc","exception":false,"distractors":[{"form":"klucze","case":"B","number":"pl"},{"form":"kluczy","case":"D","number":"pl"},{"form":"kluczami","case":"N","number":"pl"}]}]},
   {"id":"prep_o_loc-010","text":"Wszyscy mówią o tym {1} {0}.","translation":"Все говорят об этом новом фильме.","source":"llm","slots":[{"answer":"filmie","lemma":"film","case":"Ms","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"o (о чём?)"},"rule":"prep_o_loc","exception":false,"distractors":[{"form":"film","case":"B","number":"sg"},{"form":"filmu","case":"D","number":"sg"},{"form":"filmem","case":"N","number":"sg"}]},{"answer":"nowym","lemma":"nowy","case":"Ms","number":"sg","gender":"m-inan","pos":"adj","trigger":{"type":"prep","word":"o (о чём?)"},"rule":"prep_o_loc","exception":false,"distractors":[{"form":"nowej","case":"Ms","number":"sg","gender":"f"},{"form":"nowego","case":"D","number":"sg"},{"form":"nowemu","case":"C","number":"sg"}],"agreesWith":0}]},
-  {
-    "id": "prep_o_loc-011", "text": "Myślę o {1} {0}.", "translation": "Я думаю о новой машине.",
-    "source": "llm",
-    "slots": [{
-      "answer": "samochodzie", "lemma": "samochód", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun",
-      "trigger": { "type": "prep", "word": "o (о чём?)" }, "rule": "prep_o_loc", "exception": false,
-      "distractors": [
-        { "form": "samochodem", "case": "N", "number": "sg" },
-        { "form": "samochodu", "case": "D", "number": "sg" },
-        { "form": "samochodowi", "case": "C", "number": "sg" }
-      ]
-    }, {
-      "answer": "nowym", "lemma": "nowy", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "prep", "word": "o (о чём?)" }, "rule": "prep_o_loc", "exception": false,
-      "distractors": [
-        { "form": "nowej", "case": "Ms", "number": "sg", "gender": "f" },
-        { "form": "nowego", "case": "D", "number": "sg" },
-        { "form": "nowemu", "case": "C", "number": "sg" }
-      ]
-    }]
-  },
-  {"id": "prep_o_loc-012", "text": "Długo rozmawialiśmy o {1} {0}.", "translation": "Мы долго говорили о новом фильме.", "source": "llm",
-   "slots": [
-     {"answer": "filmie", "lemma": "film", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun", "trigger": {"type": "prep", "word": "o (о чём?)"}, "rule": "prep_o_loc", "exception": false, "distractors": [{"form": "filmem", "case": "N", "number": "sg"}, {"form": "filmowi", "case": "C", "number": "sg"}, {"form": "film", "case": "B", "number": "sg"}]},
-     {"answer": "nowym", "lemma": "nowy", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0, "trigger": {"type": "prep", "word": "o (о чём?)"}, "rule": "prep_o_loc", "exception": false, "distractors": [{"form": "nowej", "case": "Ms", "number": "sg", "gender": "f"}, {"form": "nowemu", "case": "C", "number": "sg"}, {"form": "nowy", "case": "B", "number": "sg"}]}]},
+  {"id": "prep_o_loc-011", "text": "Myślę o {1} {0}.", "translation": "Я думаю о собственной машине.", "source": "llm",
+   "slots": [{"answer":"samochodzie","lemma":"samochód","case":"Ms","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"o (о чём?)"},"rule":"prep_o_loc","exception":false,"distractors":[{"form":"samochodem","case":"N","number":"sg"},{"form":"samochodu","case":"D","number":"sg"},{"form":"samochodowi","case":"C","number":"sg"}]},
+     {"answer":"własnym","lemma":"własny","case":"Ms","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"o (о чём?)"},"rule":"prep_o_loc","exception":false,"distractors":[{"form":"własnej","case":"Ms","number":"sg","gender":"f"},{"form":"własny","case":"M","number":"sg"},{"form":"własnego","case":"D","number":"sg"}]}]},
+  {"id": "prep_o_loc-012", "text": "Długo rozmawialiśmy o {1} {0}.", "translation": "Мы долго говорили об итальянском фильме.", "source": "llm",
+   "slots": [{"answer":"filmie","lemma":"film","case":"Ms","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"o (о чём?)"},"rule":"prep_o_loc","exception":false,"distractors":[{"form":"filmem","case":"N","number":"sg"},{"form":"filmowi","case":"C","number":"sg"},{"form":"film","case":"B","number":"sg"}]},
+     {"answer":"włoskim","lemma":"włoski","case":"Ms","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"o (о чём?)"},"rule":"prep_o_loc","exception":false,"distractors":[{"form":"włoskiej","case":"Ms","number":"sg","gender":"f"},{"form":"włoski","case":"M","number":"sg"},{"form":"włoskiego","case":"D","number":"sg"}]}]},
   {"id": "prep_o_loc-013", "text": "Kierowcy rozmawiają o {1} {0} benzyny.", "translation": "Водители говорят о высоких ценах на бензин.", "source": "llm",
    "slots": [{"answer":"cenach","lemma":"cena","case":"Ms","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"o (о чём?)"},"rule":"prep_o_loc","exception":false,"distractors":[{"form":"ceny","case":"M","number":"pl"},{"form":"cen","case":"D","number":"pl"},{"form":"cenami","case":"N","number":"pl"}]},
      {"answer":"wysokich","lemma":"wysoki","case":"Ms","number":"pl","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"o (о чём?)"},"rule":"prep_o_loc","exception":false,"distractors":[{"form":"wysokie","case":"M","number":"pl"},{"form":"wysokimi","case":"N","number":"pl"},{"form":"wysokim","case":"C","number":"pl"}]}]},

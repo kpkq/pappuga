@@ -3,18 +3,9 @@
    "slots": [{"answer": "pracy", "lemma": "praca", "case": "Ms", "number": "sg", "gender": "f", "pos": "noun",
      "trigger": {"type": "prep", "word": "po (после)"}, "rule": "prep_po_loc", "exception": false,
      "distractors": [{"form": "pracę", "case": "B", "number": "sg"}, {"form": "praca", "case": "M", "number": "sg"}, {"form": "pracą", "case": "N", "number": "sg"}]}]},
-  {"id": "prep_po_loc-002", "text": "Lubię spacerować po {1} {0}.", "translation": "Я люблю гулять по старому парку.", "source": "llm",
-   "slots": [{"answer": "parku", "lemma": "park", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "noun",
-     "trigger": {"type": "prep", "word": "po (по)"}, "rule": "prep_po_loc", "exception": false,
-     "distractors": [{"form": "park", "case": "B", "number": "sg"}, {"form": "parkiem", "case": "N", "number": "sg"}, {"form": "parki", "case": "M", "number": "pl"}]}, {
-      "answer": "starym", "lemma": "stary", "case": "Ms", "number": "sg", "gender": "m-inan", "pos": "adj", "agreesWith": 0,
-      "trigger": { "type": "prep", "word": "po (по)" }, "rule": "prep_po_loc", "exception": false,
-      "distractors": [
-        { "form": "starej", "case": "Ms", "number": "sg", "gender": "f" },
-        { "form": "starego", "case": "D", "number": "sg" },
-        { "form": "staremu", "case": "C", "number": "sg" }
-      ]
-    }]},
+  {"id": "prep_po_loc-002", "text": "Lubię spacerować po {1} {0}.", "translation": "Я люблю гулять по красивому парку.", "source": "llm",
+   "slots": [{"answer":"parku","lemma":"park","case":"Ms","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"po (по)"},"rule":"prep_po_loc","exception":false,"distractors":[{"form":"park","case":"B","number":"sg"},{"form":"parkiem","case":"N","number":"sg"},{"form":"parki","case":"M","number":"pl"}]},
+     {"answer":"pięknym","lemma":"piękny","case":"Ms","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"po (по)"},"rule":"prep_po_loc","exception":false,"distractors":[{"form":"pięknej","case":"Ms","number":"sg","gender":"f"},{"form":"piękny","case":"M","number":"sg"},{"form":"pięknego","case":"D","number":"sg"}]}]},
   {"id": "prep_po_loc-003", "text": "Spotkajmy się po {0}.", "translation": "Давай встретимся после урока.", "source": "llm",
    "slots": [{"answer": "lekcji", "lemma": "lekcja", "case": "Ms", "number": "sg", "gender": "f", "pos": "noun",
      "trigger": {"type": "prep", "word": "po (после)"}, "rule": "prep_po_loc", "exception": false,
