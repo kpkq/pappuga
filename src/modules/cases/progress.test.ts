@@ -112,6 +112,18 @@ describe('несколько режимов', () => {
     expect(new Set(items).size).toBe(items.length);
   });
 
+  it('все режимы: «Просклоняй» не вытесняет остальные — доля по числу режимов', () => {
+    for (let seed0 = 1; seed0 <= 5; seed0++) {
+      let seed = seed0;
+      const rng = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+      const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ALL_MODES, count: 30 }, rng);
+      expect(exs).toHaveLength(30);
+      // 6 режимов: 4 с предложениями, «Просклоняй», «Местоимения» → 30 × 1/6 = 5
+      expect(exs.filter((e) => e.mode === 'decline').length).toBeLessThanOrEqual(5);
+      expect(exs.filter((e) => isSentenceExercise(e)).length).toBeGreaterThanOrEqual(20);
+    }
+  });
+
   it('фильтр правил отключает «Просклоняй» и «Местоимения»', () => {
     const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ALL_MODES, rules: ['prep_gen'], count: 30 });
     expect(exs.every((e) => isSentenceExercise(e) && e.slot.rule === 'prep_gen')).toBe(true);

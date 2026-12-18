@@ -380,7 +380,12 @@ interface Candidate {
   builds: ((rng: Rng) => CasesExercise)[];
   /** Слова задания (у пары — оба): для «Трудных слов» */
   lemmas: string[];
+  /** Вид задания: при нескольких режимах подход делится между видами поровну по режимам */
+  kind: CandidateKind;
 }
+
+type CandidateKind = 'sentence' | 'decline' | 'pronouns';
+const kindOfMode = (m: CasesMode): CandidateKind => (m === 'decline' || m === 'pronouns' ? m : 'sentence');
 
 /** Участвует ли режим при данных фильтрах. */
 function modeAllowed(mode: CasesMode, s: SessionSettings): boolean {
@@ -403,13 +408,14 @@ function candidates(bank: ContentBank, given: SessionSettings): Candidate[] {
     lemmas: string[],
     group = item,
     extraKeys?: string[],
+    kind: CandidateKind = 'sentence',
   ) => {
     const c = byKey.get(key);
     if (c) {
       c.builds.push(build);
       if (extraKeys) c.extraKeys = [...new Set([...(c.extraKeys ?? []), ...extraKeys])];
       c.lemmas = [...new Set([...c.lemmas, ...lemmas])];
-    } else byKey.set(key, { key, item, group, builds: [build], lemmas, ...(extraKeys ? { extraKeys } : {}) });
+    } else byKey.set(key, { key, item, group, builds: [build], lemmas, kind, ...(extraKeys ? { extraKeys } : {}) });
   };
   // выбраны и существительные, и прилагательные — пара из предложения становится одним заданием
   const pairs = posAllowed(settings.pos, 'noun') && posAllowed(settings.pos, 'adj');
@@ -421,7 +427,7 @@ function candidates(bank: ContentBank, given: SessionSettings): Candidate[] {
       if (posAllowed(settings.pos, 'noun') && !onlyPairs)
         for (const c of candidateCells(bank.lexemes, settings)) {
           const itemId = `lexeme:${c.lexeme.lemma}:${c.number}:${c.case}`;
-          add(itemKey(skill, itemId), itemId, (rng) => makeDeclineExercise(c, newKey(itemId, rng)), [c.lexeme.lemma]);
+          add(itemKey(skill, itemId), itemId, (rng) => makeDeclineExercise(c, newKey(itemId, rng)), [c.lexeme.lemma], itemId, undefined, 'decline');
         }
       if (posAllowed(settings.pos, 'adj'))
         for (const g of candidateAdjGroups(bank.adjectives ?? [], settings))
@@ -430,11 +436,14 @@ function candidates(bank: ContentBank, given: SessionSettings): Candidate[] {
             g.itemId,
             (rng) => makeAdjDeclineExercise(g, bank.lexemes, rng, newKey(g.itemId, rng), pairs),
             [g.adjective.lemma],
+            g.itemId,
+            undefined,
+            'decline',
           );
     } else if (mode === 'pronouns') {
       for (const p of candidatePronounPrompts(bank.pronouns, settings)) {
         const ex = makePronounExercise(p, '');
-        add(itemKey(skill, ex.itemId), ex.itemId, (rng) => ({ ...ex, key: newKey(ex.itemId, rng) }), [p.pronoun.lemma]);
+        add(itemKey(skill, ex.itemId), ex.itemId, (rng) => ({ ...ex, key: newKey(ex.itemId, rng) }), [p.pronoun.lemma], ex.itemId, undefined, 'pronouns');
       }
     } else {
       for (const { sentence, slotIdx } of candidateSlots(bank.sentences, settings)) {
@@ -668,17 +677,39 @@ export function buildExercises(
   // одно предложение — один раз за подход, даже если выбрано несколько режимов или в нём два слота
   const seen = new Set<string>();
   const chosen: Candidate[] = [];
-  const take = (list: Candidate[], limit: number) => {
+  // Несколько видов заданий — каждому доля по числу его режимов: клеток «Просклоняй» в разы больше,
+  // чем предложений, и без квоты они вытесняли бы остальные режимы. Недобор добирается без квот.
+  const quota = kindQuotas(cands, settings, settings.count);
+  const perKind = new Map<CandidateKind, number>();
+  const take = (list: Candidate[], limit: number, capped: boolean) => {
     for (const c of list) {
       if (chosen.length >= limit) break;
       if (seen.has(c.group)) continue;
+      if (capped && (perKind.get(c.kind) ?? 0) >= (quota.get(c.kind) ?? Infinity)) continue;
       seen.add(c.group);
       chosen.push(c);
+      perKind.set(c.kind, (perKind.get(c.kind) ?? 0) + 1);
     }
   };
-  take(reserved, smartNewQuota(settings.count, smart.newQuota));
-  take(picked, settings.count);
+  take(reserved, smartNewQuota(settings.count, smart.newQuota), true);
+  take(picked, settings.count, true);
+  take(picked, settings.count, false);
   return shuffle(chosen, rng).map((c) => c.builds[Math.floor(rng() * c.builds.length)](rng));
+}
+
+/** Квоты видов заданий в подходе: доля вида = его режимы / все выбранные режимы (по видам, что есть в кандидатах). */
+function kindQuotas(cands: Candidate[], settings: SessionSettings, count: number): Map<CandidateKind, number> {
+  const present = new Set(cands.map((c) => c.kind));
+  const weight = new Map<CandidateKind, number>();
+  for (const m of settings.modes) {
+    const k = kindOfMode(m);
+    if (present.has(k)) weight.set(k, (weight.get(k) ?? 0) + 1);
+  }
+  const total = [...weight.values()].reduce((a, b) => a + b, 0);
+  const out = new Map<CandidateKind, number>();
+  if (weight.size < 2) return out;
+  for (const [k, w] of weight) out.set(k, Math.ceil((count * w) / total));
+  return out;
 }
 
 /**
