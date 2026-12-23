@@ -37,6 +37,7 @@ import { slotTags } from './tags';
 import { adjColumn } from './types';
 import type { AdjColumn, Adjective, Case, Distractor, FormVariant, Gender, GNumber, Lexeme, Pos, Pronoun, Sentence, Slot } from './types';
 import { t } from '../../core/i18n';
+import { confusionOf } from './confusions';
 
 /** Режимы на основе предложений */
 export type SentenceMode = 'choose-form' | 'choose-case' | 'type-form' | 'find-error';
@@ -392,6 +393,8 @@ interface Candidate {
   lemmas: string[];
   /** Вид задания: при нескольких режимах подход делится между видами поровну по режимам */
   kind: CandidateKind;
+  /** Сторона набора «Частая путаница» (confusions.ts); нет — набор не выбран */
+  side?: number;
 }
 
 type CandidateKind = 'sentence' | 'decline' | 'pronouns';
@@ -407,6 +410,7 @@ function modeAllowed(mode: CasesMode, s: SessionSettings): boolean {
 }
 
 function candidates(bank: ContentBank, given: SessionSettings): Candidate[] {
+  const confusion = confusionOf(given.rules);
   const onlyPairs = pairsOnlyOn(given);
   // «Словосочетания» — оба слова пары, остальные чипы не учитываются
   const settings: SessionSettings = onlyPairs ? { ...given, pos: ['noun', 'adj'] } : given;
@@ -419,13 +423,14 @@ function candidates(bank: ContentBank, given: SessionSettings): Candidate[] {
     group = item,
     extraKeys?: string[],
     kind: CandidateKind = 'sentence',
+    side?: number,
   ) => {
     const c = byKey.get(key);
     if (c) {
       c.builds.push(build);
       if (extraKeys) c.extraKeys = [...new Set([...(c.extraKeys ?? []), ...extraKeys])];
       c.lemmas = [...new Set([...c.lemmas, ...lemmas])];
-    } else byKey.set(key, { key, item, group, builds: [build], lemmas, kind, ...(extraKeys ? { extraKeys } : {}) });
+    } else byKey.set(key, { key, item, group, builds: [build], lemmas, kind, ...(extraKeys ? { extraKeys } : {}), ...(side === undefined ? {} : { side }) });
   };
   // выбраны и существительные, и прилагательные — пара из предложения становится одним заданием
   const pairs = posAllowed(settings.pos, 'noun') && posAllowed(settings.pos, 'adj');
@@ -463,20 +468,21 @@ function candidates(bank: ContentBank, given: SessionSettings): Candidate[] {
         const adjIdx = pairs && slot.pos === 'noun' ? adjSlotFor(sentence, slotIdx) : -1;
         const key = itemKey(skill, sentence.id, slotIdx);
         const item = `${sentence.id}#${slotIdx}`;
+        const side = confusion?.sideOf(slot);
         if (adjIdx < 0) {
           if (onlyPairs) continue;
-          add(key, item, (rng) => makeExercise(sentence, slotIdx, mode, rng), [slot.lemma], sentence.id);
+          add(key, item, (rng) => makeExercise(sentence, slotIdx, mode, rng), [slot.lemma], sentence.id, undefined, 'sentence', side);
           continue;
         }
         const extra = [itemKey(skill, sentence.id, adjIdx)];
         const both = [slot.lemma, sentence.slots[adjIdx].lemma];
         if (mode === 'choose-form' || mode === 'type-form')
-          add(key, item, (rng) => makePairExercise(sentence, slotIdx, adjIdx, mode, rng), both, sentence.id, extra);
+          add(key, item, (rng) => makePairExercise(sentence, slotIdx, adjIdx, mode, rng), both, sentence.id, extra, 'sentence', side);
         else if (mode === 'find-error')
           // ошибка — в одном из двух слов
-          add(key, item, (rng) => makeExercise(sentence, rng() < 0.5 ? slotIdx : adjIdx, mode, rng), both, sentence.id, extra);
+          add(key, item, (rng) => makeExercise(sentence, rng() < 0.5 ? slotIdx : adjIdx, mode, rng), both, sentence.id, extra, 'sentence', side);
         // «Определи падеж»: у пары падеж один — спрашиваем по существительному
-        else add(key, item, (rng) => makeExercise(sentence, slotIdx, mode, rng), [slot.lemma], sentence.id);
+        else add(key, item, (rng) => makeExercise(sentence, slotIdx, mode, rng), [slot.lemma], sentence.id, undefined, 'sentence', side);
       }
     }
   }
@@ -691,14 +697,20 @@ export function buildExercises(
   // чем предложений, и без квоты они вытесняли бы остальные режимы. Недобор добирается без квот.
   const quota = kindQuotas(cands, settings, settings.count);
   const perKind = new Map<CandidateKind, number>();
+  // «Частая путаница»: стороны набора — поровну (SPEC §6); недобор одной добирается из других
+  const sides = new Set(cands.flatMap((c) => (c.side === undefined ? [] : [c.side])));
+  const sideQuota = sides.size > 1 ? Math.ceil(settings.count / sides.size) : Infinity;
+  const perSide = new Map<number, number>();
   const take = (list: Candidate[], limit: number, capped: boolean) => {
     for (const c of list) {
       if (chosen.length >= limit) break;
       if (seen.has(c.group)) continue;
       if (capped && (perKind.get(c.kind) ?? 0) >= (quota.get(c.kind) ?? Infinity)) continue;
+      if (capped && c.side !== undefined && (perSide.get(c.side) ?? 0) >= sideQuota) continue;
       seen.add(c.group);
       chosen.push(c);
       perKind.set(c.kind, (perKind.get(c.kind) ?? 0) + 1);
+      if (c.side !== undefined) perSide.set(c.side, (perSide.get(c.side) ?? 0) + 1);
     }
   };
   take(reserved, smartNewQuota(settings.count, smart.newQuota), true);

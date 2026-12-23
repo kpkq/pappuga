@@ -1,5 +1,6 @@
-import { useMemo } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { bank, rules } from '../data';
+import { confusionOf, CONFUSIONS, filtersOf, focusOf, NO_FILTERS, type Focus, type FocusFilters } from '../confusions';
 import {
   ALL_MODES,
   CASES_MODES,
@@ -28,7 +29,7 @@ import { ProgressBar } from '../../../ui/ProgressBar';
 import { CasesHardNote } from './CasesHardNote';
 import { startOfDay } from '../../../core/srs';
 import { casesPrefs, casesSmart } from '../prefs';
-import { t } from '../../../core/i18n';
+import { t, tp } from '../../../core/i18n';
 
 const chip = (active: boolean) =>
   `rounded-full border px-3 py-1 text-sm transition ${
@@ -36,6 +37,20 @@ const chip = (active: boolean) =>
       ? 'border-brand-600 bg-brand-600 text-white'
       : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400'
   }`;
+
+const FOCUS_TABS: { id: Focus; title: string }[] = [
+  { id: 'all', get title() { return t({ ru: 'Всё подряд', pl: 'Wszystko' }); } },
+  { id: 'confusion', get title() { return t({ ru: 'Частая путаница', pl: 'Częste pomyłki' }); } },
+  { id: 'custom', get title() { return t({ ru: 'Свои фильтры', pl: 'Własne filtry' }); } },
+];
+
+/** Сколько предложений в каждом наборе «Частой путаницы» */
+const confusionSizes = new Map(
+  CONFUSIONS.map((c) => [c.id, bank.sentences.filter((s) => s.slots.some((sl) => c.rules.includes(sl.rule))).length]),
+);
+
+const sentencesLabel = (n: number) =>
+  `${n} ${tp(n, { ru: ['предложение', 'предложения', 'предложений'], pl: ['zdanie', 'zdania', 'zdań'] })}`;
 
 function toggle<T>(list: T[], v: T): T[] {
   return list.includes(v) ? list.filter((x) => x !== v) : [...list, v];
@@ -114,6 +129,26 @@ export function SetupForm({
   }, [settings.cases]);
 
   const set = (patch: Partial<SessionSettings>) => onChange({ ...settings, ...patch });
+
+  // «Что тренировать»: вкладка — состояние формы, а сами фильтры живут в настройках
+  const [focus, setFocus] = useState<Focus>(() => focusOf(settings));
+  const confusion = confusionOf(settings.rules);
+  /** Что было выбрано на вкладках, с которых ушли, — чтобы вернуть при возврате */
+  const kept = useRef<{ custom: FocusFilters; confusion: string[] }>({ custom: NO_FILTERS, confusion: CONFUSIONS[0].rules });
+  const pickConfusion = (r: string[]) => {
+    // наборы состоят из предложений: если таких режимов не выбрано, включаем подходящий
+    const modes = sentenceMode ? settings.modes : [visible.find((m) => m === 'type-form') ?? visible.find(isSentenceMode) ?? 'type-form'];
+    set({ ...NO_FILTERS, rules: r, modes });
+  };
+  const switchFocus = (next: Focus) => {
+    if (next === focus) return;
+    if (focus === 'custom') kept.current.custom = filtersOf(settings);
+    if (focus === 'confusion') kept.current.confusion = settings.rules;
+    setFocus(next);
+    if (next === 'all') set(NO_FILTERS);
+    else if (next === 'custom') set(kept.current.custom);
+    else pickConfusion(kept.current.confusion);
+  };
   const selectedTitles = rules.filter((r) => settings.rules.includes(r.id)).map((r) => r.title);
 
   return (
@@ -168,6 +203,238 @@ export function SetupForm({
         )}
       </section>
 
+      <section className="space-y-3">
+        <h2 className="text-sm font-medium text-slate-500">{t({ ru: 'Что тренировать', pl: 'Co ćwiczyć' })}</h2>
+        <div
+          className="grid grid-cols-3 overflow-hidden rounded-lg border border-slate-300 text-sm"
+          role="radiogroup"
+          aria-label={t({ ru: 'Что тренировать', pl: 'Co ćwiczyć' })}
+        >
+          {FOCUS_TABS.map((f) => (
+            <button
+              key={f.id}
+              role="radio"
+              aria-checked={focus === f.id}
+              onClick={() => switchFocus(f.id)}
+              className={`px-1.5 py-2 transition sm:px-3 ${
+                focus === f.id ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              {f.title}
+            </button>
+          ))}
+        </div>
+
+        {focus === 'all' && (
+          <p className="text-sm text-slate-500">
+            {t({ ru: 'Все падежи и правила вперемешку.', pl: 'Wszystkie przypadki i reguły na przemian.' })}
+          </p>
+        )}
+
+        {focus === 'confusion' && (
+          <>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" role="radiogroup" aria-label={t({ ru: 'Частая путаница', pl: 'Częste pomyłki' })}>
+              {CONFUSIONS.map((c) => (
+                <button
+                  key={c.id}
+                  role="radio"
+                  aria-checked={confusion?.id === c.id}
+                  onClick={() => pickConfusion(c.rules)}
+                  className={`flex flex-col rounded-lg border p-3 text-left transition ${
+                    confusion?.id === c.id
+                      ? 'border-brand-600 bg-brand-50'
+                      : 'border-slate-200 bg-white hover:border-slate-300'
+                  }`}
+                >
+                  <span className="font-medium leading-snug">{c.title}</span>
+                  <span className="mt-0.5 text-sm text-slate-500" lang="pl">
+                    {c.example}
+                  </span>
+                  <span className="mt-auto pt-1 text-xs text-slate-400">
+                    {sentencesLabel(confusionSizes.get(c.id) ?? 0)}
+                  </span>
+                </button>
+              ))}
+            </div>
+            {eff.modes.some((m) => !isSentenceMode(m)) && (
+              <p className="text-xs text-slate-500">
+                {t({
+                  ru: '«Просклоняй» и «Местоимения» здесь не участвуют: наборы состоят из предложений.',
+                  pl: '„Odmień” i „Zaimki” tu nie działają: zestawy składają się ze zdań.',
+                })}
+              </p>
+            )}
+          </>
+        )}
+
+        {focus === 'custom' && (
+          <div className="space-y-6 rounded-lg border border-slate-200 bg-white p-4">
+            <section className="space-y-2">
+              <h2 className="text-sm font-medium text-slate-500">
+                {t({ ru: 'Падежи', pl: 'Przypadki' })}{' '}
+                <span className="font-normal">{t({ ru: '(ничего не выбрано — все)', pl: '(nic nie wybrano — wszystkie)' })}</span>
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {CASES.map((c: Case) => (
+                  <button
+                    key={c}
+                    className={chip(settings.cases.includes(c))}
+                    onClick={() => set({ cases: toggle(settings.cases, c), rules: [] })}
+                    title={caseHint(c)}
+                  >
+                    {CASE_LABELS[c].pl}
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            {eff.modes.some((m) => m !== 'pronouns') && (
+              <section className="space-y-2">
+                <h2 className="text-sm font-medium text-slate-500">
+                  {t({ ru: 'Части речи', pl: 'Części mowy' })}{' '}
+                  <span className="font-normal">{t({ ru: '(ничего не выбрано — все)', pl: '(nic nie wybrano — wszystkie)' })}</span>
+                </h2>
+                <div className="flex flex-wrap gap-2">
+                  {POS_FILTERS.map((p) => (
+                    <button
+                      key={p.id}
+                      className={chip(!settings.pairsOnly && settings.pos.includes(p.id))}
+                      role="checkbox"
+                      aria-checked={!settings.pairsOnly && settings.pos.includes(p.id)}
+                      onClick={() =>
+                        set({ pairsOnly: false, pos: settings.pairsOnly ? [p.id] : toggle(settings.pos, p.id) })
+                      }
+                    >
+                      {p.title}
+                    </button>
+                  ))}
+                  {/* «Словосочетания» — взаимоисключающий вариант: выбор снимает остальные, и наоборот */}
+                  <button
+                    className={chip(!!settings.pairsOnly)}
+                    role="checkbox"
+                    aria-checked={!!settings.pairsOnly}
+                    onClick={() => set({ pairsOnly: !settings.pairsOnly, pos: [] })}
+                  >
+                    {PAIRS_FILTER.title}
+                  </button>
+                </div>
+                {settings.pairsOnly && (
+                  <p className="text-xs text-slate-500">
+                    {t({
+                      ru: 'Только пары: склоняешь прилагательное и существительное вместе (nowy dom → nowym domu).',
+                      pl: 'Tylko pary: odmieniasz przymiotnik i rzeczownik razem (nowy dom → nowym domu).',
+                    })}
+                  </p>
+                )}
+              </section>
+            )}
+
+            {sentenceMode && (
+              <details className="group rounded-lg border border-slate-200 bg-white" open={settings.rules.length > 0}>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">
+                  <span className="text-sm">
+                    <span className="font-medium text-slate-700">{t({ ru: 'Правила', pl: 'Reguły' })}</span>
+                    <span className="text-slate-500">
+                      {' '}
+                      ·{' '}
+                      {selectedTitles.length === 0
+                        ? t({ ru: 'все', pl: 'wszystkie' })
+                        : selectedTitles.length <= 2
+                          ? selectedTitles.join(', ')
+                          : t({ ru: `выбрано ${selectedTitles.length}`, pl: `wybrano ${selectedTitles.length}` })}
+                    </span>
+                  </span>
+                  <span className="text-slate-400 transition group-open:rotate-180">▾</span>
+                </summary>
+                <div className="space-y-4 border-t border-slate-100 px-4 py-3">
+                  {ruleGroups.map((g) => (
+                    <div key={g.case} className="space-y-1.5">
+                      <div className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                        {CASE_LABELS[g.case].pl}
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {g.rules.map((r) => (
+                          <button
+                            key={r.id}
+                            className={chip(settings.rules.includes(r.id))}
+                            onClick={() => set({ rules: toggle(settings.rules, r.id) })}
+                          >
+                            {r.title}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                  {settings.rules.length > 0 && (
+                    <button onClick={() => set({ rules: [] })} className="text-sm text-slate-500 hover:text-slate-900">
+                      {t({ ru: 'Сбросить выбор правил', pl: 'Wyczyść wybór reguł' })}
+                    </button>
+                  )}
+                </div>
+              </details>
+            )}
+
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              {eff.modes.some((m) => m !== 'pronouns') && (
+                <label className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={settings.onlyExceptions}
+                    onChange={(e) => set({ onlyExceptions: e.target.checked })}
+                    className="size-4 accent-brand-600"
+                  />
+                  {t({ ru: 'Только исключения', pl: 'Tylko wyjątki' })}
+                </label>
+              )}
+              <div className="flex items-center gap-2" role="radiogroup" aria-label={t({ ru: 'Число', pl: 'Liczba' })}>
+                <span className="text-slate-500">{t({ ru: 'Число', pl: 'Liczba' })}:</span>
+                <div className="inline-flex overflow-hidden rounded-lg border border-slate-300">
+                  {NUMBER_FILTERS.map((f) => (
+                    <button
+                      key={f.id}
+                      role="radio"
+                      aria-checked={settings.number === f.id}
+                      onClick={() => set({ number: f.id })}
+                      className={`px-3 py-1 transition ${
+                        settings.number === f.id ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-50'
+                      }`}
+                    >
+                      {f.title}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {focus !== 'confusion' && eff.modes.includes('decline') && (
+          <div className="flex items-center gap-2 text-sm" role="radiogroup" aria-label={t({ ru: 'Слова для склонения', pl: 'Słowa do odmiany' })}>
+            <span className="text-slate-500">{t({ ru: 'Слова', pl: 'Słowa' })}:</span>
+            <div className="inline-flex overflow-hidden rounded-lg border border-slate-300">
+              {TOP_WORDS_FILTERS.map((f) => (
+                <button
+                  key={f.id}
+                  role="radio"
+                  aria-checked={settings.topWords === f.id}
+                  onClick={() => set({ topWords: f.id })}
+                  title={
+                    f.id
+                      ? t({ ru: `${f.id} самых частых существительных`, pl: `${f.id} najczęstszych rzeczowników` })
+                      : t({ ru: 'Все слова, включая редкие исключения', pl: 'Wszystkie słowa, łącznie z rzadkimi wyjątkami' })
+                  }
+                  className={`px-3 py-1 transition ${
+                    settings.topWords === f.id ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  {f.title}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+
       <section className="space-y-2">
         <h2 className="text-sm font-medium text-slate-500">
           {settings.twoPhase
@@ -207,168 +474,6 @@ export function SetupForm({
         {settings.pool === 'smart' && <NewLimitNote left={casesSmart(states).newLeft} />}
         <ProgressBar counts={counts} before={before} />
       </section>
-
-      <section className="space-y-2">
-        <h2 className="text-sm font-medium text-slate-500">
-          {t({ ru: 'Падежи', pl: 'Przypadki' })}{' '}
-          <span className="font-normal">{t({ ru: '(ничего не выбрано — все)', pl: '(nic nie wybrano — wszystkie)' })}</span>
-        </h2>
-        <div className="flex flex-wrap gap-2">
-          {CASES.map((c: Case) => (
-            <button
-              key={c}
-              className={chip(settings.cases.includes(c))}
-              onClick={() => set({ cases: toggle(settings.cases, c), rules: [] })}
-              title={caseHint(c)}
-            >
-              {CASE_LABELS[c].pl}
-            </button>
-          ))}
-        </div>
-      </section>
-
-      {eff.modes.some((m) => m !== 'pronouns') && (
-        <section className="space-y-2">
-          <h2 className="text-sm font-medium text-slate-500">
-            {t({ ru: 'Части речи', pl: 'Części mowy' })}{' '}
-            <span className="font-normal">{t({ ru: '(ничего не выбрано — все)', pl: '(nic nie wybrano — wszystkie)' })}</span>
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            {POS_FILTERS.map((p) => (
-              <button
-                key={p.id}
-                className={chip(!settings.pairsOnly && settings.pos.includes(p.id))}
-                role="checkbox"
-                aria-checked={!settings.pairsOnly && settings.pos.includes(p.id)}
-                onClick={() =>
-                  set({ pairsOnly: false, pos: settings.pairsOnly ? [p.id] : toggle(settings.pos, p.id) })
-                }
-              >
-                {p.title}
-              </button>
-            ))}
-            {/* «Словосочетания» — взаимоисключающий вариант: выбор снимает остальные, и наоборот */}
-            <button
-              className={chip(!!settings.pairsOnly)}
-              role="checkbox"
-              aria-checked={!!settings.pairsOnly}
-              onClick={() => set({ pairsOnly: !settings.pairsOnly, pos: [] })}
-            >
-              {PAIRS_FILTER.title}
-            </button>
-          </div>
-          {settings.pairsOnly && (
-            <p className="text-xs text-slate-500">
-              {t({
-                ru: 'Только пары: склоняешь прилагательное и существительное вместе (nowy dom → nowym domu).',
-                pl: 'Tylko pary: odmieniasz przymiotnik i rzeczownik razem (nowy dom → nowym domu).',
-              })}
-            </p>
-          )}
-        </section>
-      )}
-
-      {sentenceMode && (
-        <details className="group rounded-lg border border-slate-200 bg-white" open={settings.rules.length > 0}>
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">
-            <span className="text-sm">
-              <span className="font-medium text-slate-700">{t({ ru: 'Правила', pl: 'Reguły' })}</span>
-              <span className="text-slate-500">
-                {' '}
-                ·{' '}
-                {selectedTitles.length === 0
-                  ? t({ ru: 'все', pl: 'wszystkie' })
-                  : selectedTitles.length <= 2
-                    ? selectedTitles.join(', ')
-                    : t({ ru: `выбрано ${selectedTitles.length}`, pl: `wybrano ${selectedTitles.length}` })}
-              </span>
-            </span>
-            <span className="text-slate-400 transition group-open:rotate-180">▾</span>
-          </summary>
-          <div className="space-y-4 border-t border-slate-100 px-4 py-3">
-            {ruleGroups.map((g) => (
-              <div key={g.case} className="space-y-1.5">
-                <div className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                  {CASE_LABELS[g.case].pl}
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {g.rules.map((r) => (
-                    <button
-                      key={r.id}
-                      className={chip(settings.rules.includes(r.id))}
-                      onClick={() => set({ rules: toggle(settings.rules, r.id) })}
-                    >
-                      {r.title}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
-            {settings.rules.length > 0 && (
-              <button onClick={() => set({ rules: [] })} className="text-sm text-slate-500 hover:text-slate-900">
-                {t({ ru: 'Сбросить выбор правил', pl: 'Wyczyść wybór reguł' })}
-              </button>
-            )}
-          </div>
-        </details>
-      )}
-
-      <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-        {eff.modes.some((m) => m !== 'pronouns') && (
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={settings.onlyExceptions}
-              onChange={(e) => set({ onlyExceptions: e.target.checked })}
-              className="size-4 accent-brand-600"
-            />
-            {t({ ru: 'Только исключения', pl: 'Tylko wyjątki' })}
-          </label>
-        )}
-        <div className="flex items-center gap-2" role="radiogroup" aria-label={t({ ru: 'Число', pl: 'Liczba' })}>
-          <span className="text-slate-500">{t({ ru: 'Число', pl: 'Liczba' })}:</span>
-          <div className="inline-flex overflow-hidden rounded-lg border border-slate-300">
-            {NUMBER_FILTERS.map((f) => (
-              <button
-                key={f.id}
-                role="radio"
-                aria-checked={settings.number === f.id}
-                onClick={() => set({ number: f.id })}
-                className={`px-3 py-1 transition ${
-                  settings.number === f.id ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-50'
-                }`}
-              >
-                {f.title}
-              </button>
-            ))}
-          </div>
-        </div>
-        {eff.modes.includes('decline') && (
-          <div className="flex items-center gap-2" role="radiogroup" aria-label={t({ ru: 'Слова для склонения', pl: 'Słowa do odmiany' })}>
-            <span className="text-slate-500">{t({ ru: 'Слова', pl: 'Słowa' })}:</span>
-            <div className="inline-flex overflow-hidden rounded-lg border border-slate-300">
-              {TOP_WORDS_FILTERS.map((f) => (
-                <button
-                  key={f.id}
-                  role="radio"
-                  aria-checked={settings.topWords === f.id}
-                  onClick={() => set({ topWords: f.id })}
-                  title={
-                    f.id
-                      ? t({ ru: `${f.id} самых частых существительных`, pl: `${f.id} najczęstszych rzeczowników` })
-                      : t({ ru: 'Все слова, включая редкие исключения', pl: 'Wszystkie słowa, łącznie z rzadkimi wyjątkami' })
-                  }
-                  className={`px-3 py-1 transition ${
-                    settings.topWords === f.id ? 'bg-brand-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-50'
-                  }`}
-                >
-                  {f.title}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
 
       <div className="flex items-center gap-4 border-t border-slate-200 pt-6">
         <button

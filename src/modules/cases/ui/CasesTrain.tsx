@@ -7,6 +7,7 @@ import {
   saveActiveSession,
   type ActiveSession,
 } from '../activeSession';
+import { focusOf } from '../confusions';
 import { bank } from '../data';
 import {
   ALL_MODES,
@@ -37,10 +38,12 @@ const SETTINGS_KEY = 'plapp.cases.settings'; // ключ от рабочего �
 function fitPrefs(s: SessionSettings): SessionSettings {
   const prefs = casesPrefs.load();
   const modes = s.modes.filter((m) => prefs.visibleModes.includes(m));
+  // в «Частой путанице» части речи не сужаем: там есть и местоимения, и числительные
+  const confusion = focusOf({ ...s, pos: [], pairsOnly: false }) === 'confusion';
   return {
     ...s,
-    pos: normalizePos(prefs.defaultPos),
-    pairsOnly: prefs.defaultPairsOnly,
+    pos: confusion ? [] : normalizePos(prefs.defaultPos),
+    pairsOnly: !confusion && prefs.defaultPairsOnly,
     modes: modes.length ? modes : [fallbackMode(prefs.visibleModes)],
     count: prefs.counts.includes(s.count) ? s.count : nearestCount(s.count, prefs.counts),
   };
