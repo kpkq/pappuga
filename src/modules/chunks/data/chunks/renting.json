@@ -136,23 +136,23 @@
     "id": "renting-007",
     "topic": "renting",
     "pl": "mieszkam na trzecim piętrze",
-    "ru": "я живу на четвёртом этаже",
+    "ru": "я живу на третьем этаже",
     "type": "collocation",
     "level": "B1",
     "variants": [
-      { "pl": "mieszkam na parterze", "ru": "я живу на первом этаже" }
+      { "pl": "mieszkam na parterze", "ru": "я живу на нижнем этаже" }
     ],
     "examples": [
-      { "text": "{0}, a windy nie ma.", "answer": "Mieszkam na trzecim piętrze", "ru": "Я живу на четвёртом этаже, а лифта нет." },
-      { "text": "Babcia {0}, to dla niej wygodne.", "answer": "mieszka na parterze", "ru": "Бабушка живёт на первом этаже, ей так удобно." }
+      { "text": "{0}, a windy nie ma.", "answer": "Mieszkam na trzecim piętrze", "ru": "Я живу на третьем этаже, а лифта нет." },
+      { "text": "Babcia {0}, to dla niej wygodne.", "answer": "mieszka na parterze", "ru": "Бабушка живёт на нижнем этаже, ей так удобно." }
     ],
     "distractors": [
-      { "text": "mieszkam na czwartym piętrze", "kind": "word" },
+      { "text": "mieszkam na trzecie piętro", "kind": "case" },
       { "text": "mieszkam na trzecim etażu", "kind": "word" },
       { "text": "mieszkam w trzecim piętrze", "kind": "prep" }
     ],
     "rules": ["location_loc"],
-    "l1Trap": "Этажи считают без первого: parter — первый этаж, pierwsze piętro — второй. Наш четвёртый этаж — trzecie piętro."
+    "l1Trap": "Этаж — piętro, а не «etaż». Номер переводи как есть: третий этаж — trzecie piętro. Нижний этаж, на уровне земли, — parter; pierwsze piętro — над ним."
   },
   {
     "id": "renting-008",
