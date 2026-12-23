@@ -23,6 +23,8 @@ import { startOfDay } from '../../../core/srs';
 import { taskHistory, taskLevels } from '../levels';
 import { casesPrefs, caseStates } from '../prefs';
 import { CASE_LABELS, POS_LABELS, TRIGGER_LABELS } from '../labels';
+import { NO_FILTERS } from '../confusions';
+import { ConfusionStatsCard } from './ConfusionStats';
 import { presetFromTag, tagLabel } from '../statsLabels';
 import { CASES, POS_LIST, TRIGGER_TYPES } from '../types';
 import { AccuracyBars, Card, pct, StatTile } from '../../../ui/stats';
@@ -291,6 +293,11 @@ function StatsView({ attempts, onReset }: { attempts: Attempt[]; onReset: () => 
           </ul>
         )}
       </Card>
+
+      <ConfusionStatsCard
+        attempts={attempts}
+        onTrain={(c) => navigate('/train/cases', { state: { preset: { ...NO_FILTERS, rules: c.rules } } })}
+      />
 
       <div className="grid gap-6 md:grid-cols-2">
         <Card title={t({ ru: 'По падежам', pl: 'Według przypadków' })}>

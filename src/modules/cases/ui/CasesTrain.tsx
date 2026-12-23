@@ -7,7 +7,7 @@ import {
   saveActiveSession,
   type ActiveSession,
 } from '../activeSession';
-import { focusOf } from '../confusions';
+import { confusionOf, focusOf } from '../confusions';
 import { bank } from '../data';
 import {
   ALL_MODES,
@@ -15,6 +15,7 @@ import {
   buildTwoPhase,
   DEFAULT_SETTINGS,
   fallbackMode,
+  isSentenceExercise,
   isSentenceMode,
   normalizePos,
   rebuildExercises,
@@ -170,6 +171,9 @@ export default function CasesTrain() {
   }
 
   if (phase.name === 'summary') {
+    // продолженный подход мог быть собран по другим настройкам — сверяем с самими заданиями
+    const set = confusionOf(settings.rules);
+    const inSet = phase.exercises.every((e) => isSentenceExercise(e) && set?.rules.includes(e.slot.rule));
     return (
       <Summary
         exercises={phase.exercises}
@@ -178,6 +182,7 @@ export default function CasesTrain() {
         onRepeatMistakes={(exs) => startWith(rebuildExercises(exs))}
         onAgain={start}
         onSetup={() => setPhase({ name: 'setup' })}
+        confusion={inSet ? set : undefined}
         // подход «Трудные слова» прорешал последние на сегодня — сказать, что дальше второй круг (SPEC §8)
         notice={
           settings.pool === 'hard' && (

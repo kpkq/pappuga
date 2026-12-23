@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react';
 import { attemptOk, flatAttempts, type Attempt } from '../../../core/types';
+import type { Confusion } from '../confusions';
 import { rulesById } from '../data';
 import { exercisePrompt, isSentenceExercise, type CasesExercise } from '../exercises';
 import { ADJ_COLUMN_LABELS, CASE_LABELS, NUMBER_LABELS } from '../labels';
 import type { Case } from '../types';
+import { ConfusionSessionNote } from './ConfusionStats';
 import { t } from '../../../core/i18n';
 
 /** Что показать в строке ошибки: подпись и было ли исключение. */
@@ -31,6 +33,7 @@ export function Summary({
   onAgain,
   onSetup,
   notice,
+  confusion,
 }: {
   exercises: CasesExercise[];
   attempts: Attempt[];
@@ -40,6 +43,8 @@ export function Summary({
   onSetup: () => void;
   /** Плашка под заголовком: например, «трудные слова на сегодня прорешаны» */
   notice?: ReactNode;
+  /** Подход был по набору «Частая путаница» — показать итог по его сторонам */
+  confusion?: Confusion;
 }) {
   // счёт — по словам: у парного задания два ответа
   const words = flatAttempts(attempts);
@@ -85,6 +90,8 @@ export function Summary({
           </p>
         </div>
       )}
+
+      {confusion && <ConfusionSessionNote confusion={confusion} attempts={attempts} />}
 
       {mistakes.length > 0 ? (
         <section className="space-y-2">
