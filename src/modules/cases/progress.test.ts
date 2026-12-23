@@ -17,6 +17,9 @@ import { normalize, stripDiacritics } from './answer';
 import { attemptKey, itemKey, skillOfMode } from './progress';
 import { bankForTest } from './testData';
 
+/** Настройки по умолчанию, но с режимом «Выбери форму» */
+const CHOOSE = { ...DEFAULT_SETTINGS, modes: ['choose-form' as const] };
+
 const bank = bankForTest();
 /**
  * Задания по предложениям — это слоты; но при всех частях речи пара «прилагательное + существительное»
@@ -65,7 +68,7 @@ describe('подбор по статусам', () => {
   const states = computeStates(attempts, attemptKey, now);
 
   it('poolCounts', () => {
-    const c = poolCounts(bank, DEFAULT_SETTINGS, states);
+    const c = poolCounts(bank, CHOOSE, states);
     expect(c).toMatchObject({ errors: 1, due: 1, rest: 1, learning: 2, new: slotCount - 3 });
   });
 
@@ -75,7 +78,7 @@ describe('подбор по статусам', () => {
   });
 
   it('умный подбор: сначала ошибка и повторение, сегодняшнее — в самом конце', () => {
-    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, count: 5 }, Math.random, states) as SentenceExercise[];
+    const exs = buildExercises(bank, { ...CHOOSE, count: 5 }, Math.random, states) as SentenceExercise[];
     const ids = exs.map((e) => e.sentence.id);
     expect(ids).toContain(s1.id);
     expect(ids).toContain(s2.id);
@@ -83,14 +86,14 @@ describe('подбор по статусам', () => {
   });
 
   it('группы «Ошибки» и «Повторение» и countAvailable', () => {
-    const errs = buildExercises(bank, { ...DEFAULT_SETTINGS, pool: 'errors' }, Math.random, states) as SentenceExercise[];
+    const errs = buildExercises(bank, { ...CHOOSE, pool: 'errors' }, Math.random, states) as SentenceExercise[];
     expect(errs.map((e) => e.sentence.id)).toEqual([s1.id]);
-    const due = buildExercises(bank, { ...DEFAULT_SETTINGS, pool: 'due' }, Math.random, states) as SentenceExercise[];
+    const due = buildExercises(bank, { ...CHOOSE, pool: 'due' }, Math.random, states) as SentenceExercise[];
     // «Повторение» — всё решённое верно: и с подошедшим сроком (s2), и решённое сегодня (s3), без ошибок
     expect(due.map((e) => e.sentence.id).sort()).toEqual([s2.id, s3.id].sort());
-    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pool: 'due' }, states)).toBe(2);
-    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pool: 'new' }, states)).toBe(slotCount - 3);
-    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pool: 'all' }, states)).toBe(slotCount);
+    expect(countAvailable(bank, { ...CHOOSE, pool: 'due' }, states)).toBe(2);
+    expect(countAvailable(bank, { ...CHOOSE, pool: 'new' }, states)).toBe(slotCount - 3);
+    expect(countAvailable(bank, { ...CHOOSE, pool: 'all' }, states)).toBe(slotCount);
   });
 
   it('у «Просклоняй» каждая клетка — отдельное задание', () => {
@@ -131,7 +134,7 @@ describe('несколько режимов', () => {
   });
 
   it('countAvailable считает предложения, а не пары «предложение × режим»', () => {
-    const one = countAvailable(bank, DEFAULT_SETTINGS);
+    const one = countAvailable(bank, CHOOSE);
     expect(countAvailable(bank, { ...DEFAULT_SETTINGS, modes: ['choose-form', 'type-form'] })).toBe(one);
   });
 });

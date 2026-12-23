@@ -25,7 +25,7 @@ export function useDueCounts(): Partial<Record<ModuleId, number>> {
   const { states: verbStates } = useVerbProgress();
 
   const cases = useMemo(() => {
-    const rec = poolCounts(bank, DEFAULT_SETTINGS, caseStates);
+    const rec = poolCounts(bank, { ...DEFAULT_SETTINGS, modes: ['choose-form'] }, caseStates);
     const prod = poolCounts(bank, { ...DEFAULT_SETTINGS, modes: ['type-form'] }, caseStates);
     return rec.errors + rec.due + prod.errors + prod.due;
   }, [caseStates]);

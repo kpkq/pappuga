@@ -13,6 +13,7 @@ import {
   buildExercises,
   buildTwoPhase,
   DEFAULT_SETTINGS,
+  fallbackMode,
   isSentenceMode,
   normalizePos,
   rebuildExercises,
@@ -40,7 +41,7 @@ function fitPrefs(s: SessionSettings): SessionSettings {
     ...s,
     pos: normalizePos(prefs.defaultPos),
     pairsOnly: prefs.defaultPairsOnly,
-    modes: modes.length ? modes : [prefs.visibleModes[0]],
+    modes: modes.length ? modes : [fallbackMode(prefs.visibleModes)],
     count: prefs.counts.includes(s.count) ? s.count : nearestCount(s.count, prefs.counts),
   };
 }
@@ -96,8 +97,8 @@ export default function CasesTrain() {
   const [settings, setSettings] = useState<SessionSettings>(() => {
     const loaded = loadSettings();
     if (!preset) return loaded;
-    // правила работают только в режимах с предложениями — если таких не выбрано, берём «Выбери форму»
-    const modes = preset.rules?.length && !loaded.modes.some(isSentenceMode) ? ['choose-form' as const] : loaded.modes;
+    // правила работают только в режимах с предложениями — если таких не выбрано, берём «Впиши форму»
+    const modes = preset.rules?.length && !loaded.modes.some(isSentenceMode) ? ['type-form' as const] : loaded.modes;
     // пресет «Тренировать это» сбрасывает фильтры; «Две фазы» остаётся, только если пресет её не отключает
     return { ...loaded, modes, cases: [], rules: [], onlyExceptions: false, pos: [], pairsOnly: false, ...preset };
   });

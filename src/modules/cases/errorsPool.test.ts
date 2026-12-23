@@ -5,6 +5,9 @@ import { bank } from './data';
 import { buildExercises, countAvailable, DEFAULT_SETTINGS, isSentenceExercise, poolCounts } from './exercises';
 import { caseStates } from './prefs';
 
+/** Настройки по умолчанию, но с режимом «Выбери форму» */
+const CHOOSE = { ...DEFAULT_SETTINGS, modes: ['choose-form' as const] };
+
 const DAY = 86_400_000;
 const NOW = new Date(2026, 10, 20, 12).getTime();
 let seq = 0;
@@ -36,7 +39,7 @@ const data = [
   att(open, 0, false, NOW - DAY),
 ];
 const states = caseStates(data, NOW);
-const settings = { ...DEFAULT_SETTINGS, pool: 'errors' as const, count: 10 };
+const settings = { ...CHOOSE, pool: 'errors' as const, count: 10 };
 
 describe('группа «Ошибки» у падежей', () => {
   it('ошибки сегодня, даже исправленные, и неисправленные', () => {
@@ -47,7 +50,7 @@ describe('группа «Ошибки» у падежей', () => {
   });
 
   it('полоска прогресса: исправленная сегодня ошибка — в «ошибках», не в «изучается»', () => {
-    const c = poolCounts(bank, DEFAULT_SETTINGS, states, NOW);
+    const c = poolCounts(bank, CHOOSE, states, NOW);
     expect(c.errors).toBe(2);
     expect(c.learning).toBe(1); // old
     expect(c.total).toBe(c.new + c.errors + c.learning + c.known);

@@ -38,6 +38,8 @@ interface DemoState {
   rulesOpen: boolean;
   /** выбрано правило «Предлоги с Dopełniaczem» */
   rule: boolean;
+  /** форма слова вписана в поле */
+  typed: boolean;
   answered: boolean;
   /** форма подхода, открытая кнопкой «Тренировать» из статистики (правило уже выбрано) */
   preset: boolean;
@@ -52,7 +54,7 @@ interface Step {
   hold: number;
 }
 
-const START: DemoState = { scene: 'pick', caseD: false, rulesOpen: false, rule: false, answered: false, preset: false };
+const START: DemoState = { scene: 'pick', caseD: false, rulesOpen: false, rule: false, typed: false, answered: false, preset: false };
 
 /** Пример задания — настоящее предложение из банка на выбранное правило (prep_gen-001: Idę do sklepu po chleb). */
 const SAMPLE = sentences.find((x) => x.id === 'prep_gen-001');
@@ -60,7 +62,7 @@ const RULE_ID = SAMPLE?.slots[0].rule ?? 'prep_gen';
 /** Слабое место в макете статистики — правило примера ошибки в итоге (verb_na_loc-010). */
 const WEAK_RULE = 'verb_na_loc';
 
-// /train открывается на «Падежах» с настройками по умолчанию («Выбери форму», 10 вопросов, «Умная»).
+// /train открывается на «Падежах» с настройками по умолчанию («Впиши форму», 10 вопросов, «Умная»).
 const STEPS: Step[] = [
   { set: START, target: 'home', hold: 800 },
   { target: 'tab-chunks', hold: 700 },
@@ -79,8 +81,8 @@ const STEPS: Step[] = [
   { click: true, set: { rule: true }, hold: 1000 },
   { target: 'start', hold: 800 },
   { click: true, hold: 500 },
-  { set: { scene: 'task' }, target: 'home', hold: 800 },
-  { target: 'answer', hold: 1000 },
+  { set: { scene: 'task' }, target: 'home', hold: 1000 },
+  { set: { typed: true }, target: 'answer', hold: 1200 },
   { click: true, set: { answered: true }, hold: 1500 },
   { target: 'rule-box', hold: 3000 },
   { set: { scene: 'summary' }, target: 'retry', hold: 2600 },
@@ -227,7 +229,7 @@ export function DemoReel() {
           {/* «Выбери модуль», «Настрой подход» и выбор правил — один и тот же экран, меняется только подпись */}
           <div key={screen} className="p-4 text-sm motion-safe:animate-fade-in">
             {screen === 'train' && <TrainScene state={state} />}
-            {state.scene === 'task' && <TaskScene answered={state.answered} />}
+            {state.scene === 'task' && <TaskScene typed={state.typed} answered={state.answered} />}
             {state.scene === 'summary' && <SummaryScene />}
             {screen === 'stats' && <StatsScene />}
           </div>
@@ -306,7 +308,7 @@ function TrainScene({ state }: { state: DemoState }) {
     (g) => g.rules.length > 0,
   );
   const modeCards = [
-    ...CASES_MODES.map((m) => ({ id: m.id as string, title: m.title, hint: m.hint, on: settings.modes.includes(m.id) })),
+    ...CASES_MODES.filter((m) => !m.extra).map((m) => ({ id: m.id as string, title: m.title, hint: m.hint, on: settings.modes.includes(m.id) })),
     {
       id: 'two-phase',
       title: t({ ru: 'Две фазы', pl: 'Dwie fazy' }),
@@ -347,11 +349,11 @@ function TrainScene({ state }: { state: DemoState }) {
           </span>
           <span className="shrink-0 text-brand-700">{t({ ru: 'Все режимы', pl: 'Wszystkie tryby' })}</span>
         </div>
-        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-1.5">
           {modeCards.map((m) => (
             <span
               key={m.id}
-              data-demo={m.id === 'choose-form' ? 'mode' : undefined}
+              data-demo={m.id === settings.modes[0] ? 'mode' : undefined}
               className={`flex gap-1.5 rounded-lg border p-2 ${m.on ? 'border-brand-600 bg-brand-50' : 'border-slate-200 bg-white'}`}
             >
               <span
@@ -367,6 +369,10 @@ function TrainScene({ state }: { state: DemoState }) {
               </span>
             </span>
           ))}
+        </div>
+        <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs">
+          <span className="font-medium text-slate-700">{t({ ru: 'Дополнительные режимы', pl: 'Dodatkowe tryby' })}</span>
+          <span className="text-slate-400">▾</span>
         </div>
       </div>
 
@@ -385,7 +391,7 @@ function TrainScene({ state }: { state: DemoState }) {
         <div className="flex items-baseline justify-between gap-2">
           <span className="text-xs font-medium text-slate-500">{t({ ru: 'Какие задания', pl: 'Jakie zadania' })}</span>
           <span className="text-[10px] text-slate-400">
-            {t({ ru: 'прогресс', pl: 'postępy' })}: {SKILL_LABELS[skillOfMode('choose-form')]}
+            {t({ ru: 'прогресс', pl: 'postępy' })}: {SKILL_LABELS[skillOfMode(settings.modes[0])]}
           </span>
         </div>
         <div className="flex flex-wrap gap-1">
@@ -501,13 +507,10 @@ function TrainScene({ state }: { state: DemoState }) {
   );
 }
 
-/** Копия задания «Выбери форму» (`cases/ui/Session.tsx`, `modes/ChooseForm.tsx`) и обратной связи (`ui/Feedback.tsx`). */
-function TaskScene({ answered }: { answered: boolean }) {
+/** Копия задания «Впиши форму» (`cases/ui/Session.tsx`, `modes/TypeForm.tsx`, `ui/TypeAnswer.tsx`) и обратной связи (`ui/Feedback.tsx`). */
+function TaskScene({ typed, answered }: { typed: boolean; answered: boolean }) {
   if (!SAMPLE) return null;
   const slot = SAMPLE.slots[0];
-  // в приложении варианты перемешаны; здесь — один из возможных порядков
-  const [d0, ...ds] = slot.distractors.map((d) => d.form);
-  const options = [d0, slot.answer, ...ds];
   const [before, after] = SAMPLE.text.split('{0}');
   const rule = rulesById.get(slot.rule);
   const trig = slot.trigger.word;
@@ -545,31 +548,28 @@ function TaskScene({ answered }: { answered: boolean }) {
         {answered ? (
           <b className="text-emerald-700">{slot.answer}</b>
         ) : (
-          <span className="inline-block w-16 border-b-2 border-slate-400">&nbsp;</span>
+          <span className="inline-block min-w-16 border-b-2 border-slate-400 text-center text-sm text-slate-400">{slot.lemma}</span>
         )}
         {after}
       </div>
       <div className="text-xs text-slate-500">
-        {t({ ru: 'Вставь нужную форму слова', pl: 'Wstaw właściwą formę słowa' })} <b>{slot.lemma}</b>
+        {t({ ru: 'Напиши нужную форму слова', pl: 'Napisz właściwą formę słowa' })} <b>{slot.lemma}</b>
         <span className="ml-1 rounded bg-slate-100 px-1 text-[10px] font-medium text-slate-600">{NUMBER_LABELS[slot.number]}</span>
       </div>
-      <div className="grid grid-cols-2 gap-1.5">
-        {options.map((o, k) => (
-          <span
-            key={o}
-            data-demo={o === slot.answer ? 'answer' : undefined}
-            className={`flex items-center gap-2 rounded-lg border-2 px-2 py-1 text-xs ${
-              !answered
-                ? 'border-slate-200 bg-white'
-                : o === slot.answer
-                  ? 'border-emerald-500 bg-emerald-50'
-                  : 'border-slate-200 bg-white opacity-50'
-            }`}
-          >
-            <span className="text-[10px] text-slate-400">{k + 1}</span>
-            {o}
-          </span>
-        ))}
+      <div className="flex gap-1.5">
+        <span
+          className={`min-w-0 flex-1 rounded-lg border-2 px-2.5 py-1 text-sm ${
+            answered ? 'border-emerald-500 bg-emerald-50' : 'border-slate-300 bg-white'
+          }`}
+        >
+          {typed || answered ? slot.answer : <span className="text-slate-400">{t({ ru: 'Введи форму…', pl: 'Wpisz formę…' })}</span>}
+        </span>
+        <span
+          data-demo="answer"
+          className={`flex items-center rounded-lg px-3 text-xs font-medium text-white ${answered ? 'bg-slate-300' : 'bg-slate-900'}`}
+        >
+          {t({ ru: 'Проверить', pl: 'Sprawdź' })}
+        </span>
       </div>
       {answered && (
         <div className="space-y-1.5 rounded-lg border border-emerald-300 bg-emerald-50 p-2.5 text-xs motion-safe:animate-fade-in">

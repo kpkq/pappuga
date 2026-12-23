@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ItemState } from '../../core/srs';
-import { buildExercises, candidateSlots, DEFAULT_SETTINGS, type SentenceExercise } from './exercises';
+import { ALL_MODES, buildExercises, candidateSlots, DEFAULT_SETTINGS, fallbackMode, splitModes, type SentenceExercise } from './exercises';
 import { casesSmart, DEFAULT_CASES_PREFS } from './prefs';
 import { itemKey } from './progress';
 import { bankForTest } from './testData';
@@ -43,5 +43,21 @@ describe('«Умная»: настройки (этап 13)', () => {
     ]);
     expect(casesSmart(today, { ...DEFAULT_CASES_PREFS, newPerDay: 5 }, now).newLeft).toBe(3);
     expect(casesSmart(today, DEFAULT_CASES_PREFS, now).newLeft).toBe(Infinity);
+  });
+});
+
+describe('основные и дополнительные режимы', () => {
+  it('«Выбери форму», «Найди ошибку» и «Просклоняй» — дополнительные', () => {
+    expect(splitModes(ALL_MODES)).toEqual({
+      main: ['choose-case', 'type-form', 'pronouns'],
+      extra: ['choose-form', 'find-error', 'decline'],
+    });
+  });
+  it('режим по умолчанию — основной', () => {
+    expect(splitModes(ALL_MODES).main).toContain(DEFAULT_SETTINGS.modes[0]);
+  });
+  it('все основные скрыты в настройках — дополнительные показаны открыто', () => {
+    expect(splitModes(['find-error', 'decline'])).toEqual({ main: ['find-error', 'decline'], extra: [] });
+    expect(fallbackMode(['find-error', 'decline'])).toBe('find-error');
   });
 });

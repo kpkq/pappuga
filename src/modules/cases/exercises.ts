@@ -42,15 +42,25 @@ import { t } from '../../core/i18n';
 export type SentenceMode = 'choose-form' | 'choose-case' | 'type-form' | 'find-error';
 export type CasesMode = SentenceMode | 'decline' | 'pronouns';
 
-export const CASES_MODES: { id: CasesMode; title: string; hint: string }[] = [
-  { id: 'choose-form', get title() { return t({ ru: 'Выбери форму', pl: 'Wybierz formę' }); }, get hint() { return t({ ru: 'Вставь правильную форму слова из 4 вариантов', pl: 'Wstaw właściwą formę słowa z 4 wariantów' }); } },
+/** extra — режим показан в свёрнутой секции «Дополнительные режимы» формы подхода (SPEC §6) */
+export const CASES_MODES: { id: CasesMode; title: string; hint: string; extra?: boolean }[] = [
+  { id: 'choose-form', extra: true, get title() { return t({ ru: 'Выбери форму', pl: 'Wybierz formę' }); }, get hint() { return t({ ru: 'Вставь правильную форму слова из 4 вариантов', pl: 'Wstaw właściwą formę słowa z 4 wariantów' }); } },
   { id: 'choose-case', get title() { return t({ ru: 'Определи падеж', pl: 'Rozpoznaj przypadek' }); }, get hint() { return t({ ru: 'Какой падеж у выделенного слова?', pl: 'W jakim przypadku jest wyróżnione słowo?' }); } },
   { id: 'type-form', get title() { return t({ ru: 'Впиши форму', pl: 'Wpisz formę' }); }, get hint() { return t({ ru: 'Напечатай форму слова в предложении сам', pl: 'Sam wpisz formę słowa w zdaniu' }); } },
-  { id: 'find-error', get title() { return t({ ru: 'Найди ошибку', pl: 'Znajdź błąd' }); }, get hint() { return t({ ru: 'Одно слово стоит в неверной форме — найди и исправь', pl: 'Jedno słowo ma złą formę — znajdź je i popraw' }); } },
-  { id: 'decline', get title() { return t({ ru: 'Просклоняй', pl: 'Odmień' }); }, get hint() { return t({ ru: 'Слово без контекста → нужный падеж и число', pl: 'Słowo bez kontekstu → właściwy przypadek i liczba' }); } },
+  { id: 'find-error', extra: true, get title() { return t({ ru: 'Найди ошибку', pl: 'Znajdź błąd' }); }, get hint() { return t({ ru: 'Одно слово стоит в неверной форме — найди и исправь', pl: 'Jedno słowo ma złą formę — znajdź je i popraw' }); } },
+  { id: 'decline', extra: true, get title() { return t({ ru: 'Просклоняй', pl: 'Odmień' }); }, get hint() { return t({ ru: 'Слово без контекста → нужный падеж и число', pl: 'Słowo bez kontekstu → właściwy przypadek i liczba' }); } },
   { id: 'pronouns', get title() { return t({ ru: 'Местоимения', pl: 'Zaimki' }); }, get hint() { return t({ ru: 'Впиши форму местоимения: mu, jemu, niego…', pl: 'Wpisz formę zaimka: mu, jemu, niego…' }); } },
 ];
 export const ALL_MODES: CasesMode[] = CASES_MODES.map((m) => m.id);
+/** Видимые режимы: основные и дополнительные (свёрнутые). Если основные все скрыты в настройках, дополнительные показываем открыто. */
+export function splitModes(visible: readonly CasesMode[]): { main: CasesMode[]; extra: CasesMode[] } {
+  const shown = CASES_MODES.filter((m) => visible.includes(m.id));
+  const main = shown.filter((m) => !m.extra).map((m) => m.id);
+  return main.length ? { main, extra: shown.filter((m) => m.extra).map((m) => m.id) } : { main: shown.map((m) => m.id), extra: [] };
+}
+/** Режим, когда выбирать не из чего: по умолчанию, а если он скрыт в настройках — первый основной. */
+export const fallbackMode = (visible: readonly CasesMode[]): CasesMode =>
+  visible.includes(DEFAULT_SETTINGS.modes[0]) ? DEFAULT_SETTINGS.modes[0] : splitModes(visible).main[0];
 
 export const isSentenceMode = (m: CasesMode): m is SentenceMode =>
   m === 'choose-form' || m === 'choose-case' || m === 'type-form' || m === 'find-error';
@@ -132,7 +142,7 @@ export const NUMBER_FILTERS: { id: NumberFilter; title: string }[] = [
 ];
 
 export const DEFAULT_SETTINGS: SessionSettings = {
-  modes: ['choose-form'],
+  modes: ['type-form'],
   count: 10,
   pool: 'smart',
   cases: [],

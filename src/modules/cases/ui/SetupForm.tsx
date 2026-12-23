@@ -5,6 +5,7 @@ import {
   CASES_MODES,
   countAvailable,
   effectiveSettings,
+  fallbackMode,
   type CasesMode,
   isSentenceMode,
   NUMBER_FILTERS,
@@ -12,6 +13,7 @@ import {
   PAIRS_FILTER,
   TOP_WORDS_FILTERS,
   POOL_CHOICES,
+  splitModes,
   hardWordsAvailable,
   poolCounts,
   type PoolChoice,
@@ -68,21 +70,26 @@ export function SetupForm({
   const hard = useMemo(() => hardWordsAvailable(bank, settings, words), [settings, words]);
   const sentenceMode = eff.modes.some(isSentenceMode);
   const skills = [...new Set(eff.modes.map(skillOfMode))];
-  const allSelected = !settings.twoPhase && visible.every((m) => settings.modes.includes(m));
+  // «Дополнительные режимы» — в свёрнутой секции; «Все режимы» — только основные, выбранные дополнительные не трогает
+  const { main, extra } = useMemo(() => splitModes(visible), [visible]);
+  const allSelected = !settings.twoPhase && main.every((m) => settings.modes.includes(m));
+  const extraOn = settings.twoPhase ? [] : extra.filter((m) => settings.modes.includes(m));
   // «Две фазы» — взаимоисключающий режим: выбор другого режима его снимает, и наоборот
   const toggleMode = (m: CasesMode) => {
     if (settings.twoPhase) return set({ twoPhase: false, modes: [m] });
     const next = toggle(settings.modes, m);
     if (next.length) set({ modes: visible.filter((x) => next.includes(x)) }); // хотя бы один режим
   };
-  const modeCards = [
-    ...CASES_MODES.filter((m) => visible.includes(m.id)).map((m) => ({
-      id: m.id as string,
+  const cardsOf = (ids: CasesMode[]): ModeCardProps[] =>
+    CASES_MODES.filter((m) => ids.includes(m.id)).map((m) => ({
+      id: m.id,
       title: m.title,
       hint: m.hint,
       on: !settings.twoPhase && settings.modes.includes(m.id),
       onClick: () => toggleMode(m.id),
-    })),
+    }));
+  const modeCards: ModeCardProps[] = [
+    ...cardsOf(main),
     {
       id: 'two-phase',
       title: t({ ru: 'Две фазы', pl: 'Dwie fazy' }),
@@ -125,40 +132,40 @@ export function SetupForm({
             </span>
           </h2>
           <button
-            onClick={() => set({ twoPhase: false, modes: allSelected ? [visible[0]] : visible })}
+            onClick={() => set({ twoPhase: false, modes: allSelected ? [fallbackMode(visible)] : visible.filter((m) => main.includes(m) || extraOn.includes(m)) })}
             className="text-sm text-brand-700 hover:underline"
           >
             {allSelected ? t({ ru: 'Сбросить', pl: 'Wyczyść' }) : t({ ru: 'Все режимы', pl: 'Wszystkie tryby' })}
           </button>
         </div>
-        <div className="grid gap-2 sm:grid-cols-3">
-          {modeCards.map((m) => {
-            const on = m.on;
-            return (
-              <button
-                key={m.id}
-                role="checkbox"
-                aria-checked={on}
-                onClick={m.onClick}
-                className={`flex gap-3 rounded-lg border p-3 text-left transition ${
-                  on ? 'border-brand-600 bg-brand-50' : 'border-slate-200 bg-white hover:border-slate-300'
-                }`}
-              >
-                <span
-                  className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded border text-xs ${
-                    on ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white'
-                  }`}
-                >
-                  {on && '✓'}
-                </span>
-                <span>
-                  <span className="block font-medium">{m.title}</span>
-                  <span className="block text-sm text-slate-500">{m.hint}</span>
-                </span>
-              </button>
-            );
-          })}
+        <div className="grid gap-2 sm:grid-cols-2">
+          {modeCards.map((m) => (
+            <ModeCard key={m.id} {...m} />
+          ))}
         </div>
+        {extra.length > 0 && (
+          <details className="group rounded-lg border border-slate-200 bg-white">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">
+              <span className="text-sm">
+                <span className="font-medium text-slate-700">
+                  {t({ ru: 'Дополнительные режимы', pl: 'Dodatkowe tryby' })}
+                </span>
+                {extraOn.length > 0 && (
+                  <span className="text-brand-700">
+                    {' '}
+                    · {t({ ru: 'выбрано', pl: 'wybrano' })}: {cardsOf(extraOn).map((m) => m.title).join(', ')}
+                  </span>
+                )}
+              </span>
+              <span className="text-slate-400 transition group-open:rotate-180">▾</span>
+            </summary>
+            <div className="grid gap-2 border-t border-slate-100 p-3 sm:grid-cols-3">
+              {cardsOf(extra).map((m) => (
+                <ModeCard key={m.id} {...m} />
+              ))}
+            </div>
+          </details>
+        )}
       </section>
 
       <section className="space-y-2">
@@ -386,6 +393,39 @@ export function SetupForm({
         </span>
       </div>
     </div>
+  );
+}
+
+interface ModeCardProps {
+  id: string;
+  title: string;
+  hint: string;
+  on: boolean;
+  onClick: () => void;
+}
+
+function ModeCard({ title, hint, on, onClick }: ModeCardProps) {
+  return (
+    <button
+      role="checkbox"
+      aria-checked={on}
+      onClick={onClick}
+      className={`flex gap-3 rounded-lg border p-3 text-left transition ${
+        on ? 'border-brand-600 bg-brand-50' : 'border-slate-200 bg-white hover:border-slate-300'
+      }`}
+    >
+      <span
+        className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded border text-xs ${
+          on ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white'
+        }`}
+      >
+        {on && '✓'}
+      </span>
+      <span>
+        <span className="block font-medium">{title}</span>
+        <span className="block text-sm text-slate-500">{hint}</span>
+      </span>
+    </button>
   );
 }
 

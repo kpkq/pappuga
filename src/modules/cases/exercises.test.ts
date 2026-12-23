@@ -16,6 +16,9 @@ import {
   type SentenceExercise,
 } from './exercises';
 
+/** Настройки по умолчанию, но с режимом «Выбери форму» */
+const CHOOSE = { ...DEFAULT_SETTINGS, modes: ['choose-form' as const] };
+
 // детерминированный генератор для повторяемых тестов
 const seeded = (seed = 1) => () => {
   seed = (seed * 16807) % 2147483647;
@@ -42,18 +45,18 @@ describe('candidateSlots', () => {
 
 describe('buildExercises', () => {
   it('не больше count и без повторов', () => {
-    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, count: 10 }, seeded()) as SentenceExercise[];
+    const exs = buildExercises(bank, { ...CHOOSE, count: 10 }, seeded()) as SentenceExercise[];
     expect(exs).toHaveLength(10);
     expect(new Set(exs.map((e) => e.sentence.id)).size).toBe(10);
   });
 
   it('если заданий меньше, чем count, — отдаёт сколько есть', () => {
-    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, count: all.length + 1000 }, seeded());
+    const exs = buildExercises(bank, { ...CHOOSE, count: all.length + 1000 }, seeded());
     expect(exs).toHaveLength(all.length);
   });
 
   it('в «Выбери форму» 4 варианта, ровно один верный, ответ среди них', () => {
-    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, count: 30 }, seeded()) as ChooseFormExercise[];
+    const exs = buildExercises(bank, { ...CHOOSE, count: 30 }, seeded()) as ChooseFormExercise[];
     for (const e of exs) {
       if (e.pairOptions) {
         // пара: 4 словосочетания, верное ровно одно
@@ -77,7 +80,7 @@ describe('buildExercises', () => {
   });
 
   it('rebuildExercises сохраняет набор заданий', () => {
-    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, count: 5 }, seeded()) as SentenceExercise[];
+    const exs = buildExercises(bank, { ...CHOOSE, count: 5 }, seeded()) as SentenceExercise[];
     const again = rebuildExercises(exs, seeded(3)) as SentenceExercise[];
     expect(again.map((e) => e.sentence.id).sort()).toEqual(exs.map((e) => e.sentence.id).sort());
   });
@@ -86,7 +89,7 @@ describe('buildExercises', () => {
 describe('оценка ответа', () => {
   it('«Выбери форму»: неверный вариант записывает падеж дистрактора', () => {
     // парные задания (прилагательное + существительное) держат варианты в pairOptions — берём одиночное
-    const e = (buildExercises(bank, { ...DEFAULT_SETTINGS, count: 30 }, seeded()) as ChooseFormExercise[]).find(
+    const e = (buildExercises(bank, { ...CHOOSE, count: 30 }, seeded()) as ChooseFormExercise[]).find(
       (x) => x.mode === 'choose-form' && !x.pair,
     )!;
     expect(e).toBeDefined();

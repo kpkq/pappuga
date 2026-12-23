@@ -13,11 +13,18 @@ const GUIDE: Record<ModuleId, { what: () => string; how: () => string; tip?: () 
         ru: 'Падежи в живых предложениях. Выбираешь или вписываешь форму слова, а после ответа видишь правило: почему здесь родительный и что его потребовало — предлог, глагол, отрицание или числительное.',
         pl: 'Przypadki w prawdziwych zdaniach. Wybierasz albo wpisujesz formę słowa, a po odpowiedzi widzisz regułę: dlaczego tu jest dopełniacz i czego wymaga — przyimka, czasownika, przeczenia czy liczebnika.',
       }),
-    how: () => `${t({ ru: 'Режимы', pl: 'Tryby' })}: ${CASES_MODES.map((m) => `«${m.title}»`).join(', ')}.`,
+    how: () => {
+      const names = (extra: boolean) =>
+        CASES_MODES.filter((m) => !!m.extra === extra).map((m) => `«${m.title}»`).join(', ');
+      return t({
+        ru: `Режимы: ${names(false)}, «Две фазы». Дополнительные: ${names(true)}.`,
+        pl: `Tryby: ${names(false)}, «Dwie fazy». Dodatkowe: ${names(true)}.`,
+      });
+    },
     tip: () =>
       t({
-        ru: 'Для начала — «Выбери форму»: четыре варианта, печатать ничего не надо. Что-то не даётся — выбери в форме подхода конкретные падежи и правила.',
-        pl: 'Na początek — «Wybierz formę»: cztery warianty, nic nie trzeba pisać. Coś nie wychodzi — wybierz w formularzu serii konkretne przypadki i reguły.',
+        ru: 'Для начала — «Две фазы»: сначала выбираешь форму из четырёх вариантов, потом вписываешь её сам в тех же предложениях. Что-то не даётся — выбери в форме подхода конкретные падежи и правила.',
+        pl: 'Na początek — «Dwie fazy»: najpierw wybierasz formę z czterech wariantów, potem wpisujesz ją sam w tych samych zdaniach. Coś nie wychodzi — wybierz w formularzu serii konkretne przypadki i reguły.',
       }),
   },
   chunks: {
