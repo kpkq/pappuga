@@ -25,5 +25,43 @@
   {"id": "numeral_collective_gen-019", "text": "Na zebranie przyszło ośmioro {0}.", "translation": "На собрание пришли восемь родителей.", "source": "llm",
    "slots": [{"answer":"rodziców","lemma":"rodzic","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"ośmioro"},"rule":"numeral_collective_gen","exception":false,"distractors":[{"form":"rodzice","case":"M","number":"pl"},{"form":"rodzicami","case":"N","number":"pl"},{"form":"rodzicom","case":"C","number":"pl"}]}]},
   {"id": "numeral_collective_gen-020", "text": "W sklepie pracuje dziewięcioro {0}.", "translation": "В магазине работают девять сотрудников.", "source": "llm",
-   "slots": [{"answer":"pracowników","lemma":"pracownik","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"dziewięcioro"},"rule":"numeral_collective_gen","exception":false,"distractors":[{"form":"pracownicy","case":"M","number":"pl"},{"form":"pracownikami","case":"N","number":"pl"},{"form":"pracownikom","case":"C","number":"pl"}]}]}
+   "slots": [{"answer":"pracowników","lemma":"pracownik","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"dziewięcioro"},"rule":"numeral_collective_gen","exception":false,"distractors":[{"form":"pracownicy","case":"M","number":"pl"},{"form":"pracownikami","case":"N","number":"pl"},{"form":"pracownikom","case":"C","number":"pl"}]}]},
+  {"id": "numeral_collective_gen-021", "text": "Babcia ma już czworo {0}.", "translation": "У бабушки уже четверо внуков.", "source": "llm",
+   "slots": [
+     {"answer":"wnuków","lemma":"wnuk","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"czworo"},"rule":"numeral_collective_gen","exception":false,"distractors":[{"form":"wnuki","case":"M","number":"pl"},{"form":"wnukami","case":"N","number":"pl"},{"form":"wnukom","case":"C","number":"pl"}]}]},
+  {"id": "numeral_collective_gen-022", "text": "Na wycieczkę pojechało ośmioro {0}.", "translation": "На экскурсию поехали восемь пенсионеров.", "source": "llm",
+   "slots": [
+     {"answer":"emerytów","lemma":"emeryt","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"ośmioro"},"rule":"numeral_collective_gen","exception":false,"distractors":[{"form":"emeryci","case":"M","number":"pl"},{"form":"emerytami","case":"N","number":"pl"},{"form":"emerytom","case":"C","number":"pl"}]}]},
+  {"id": "numeral_collective_gen-023", "text": "W konkursie bierze udział dziesięcioro {0}.", "translation": "В конкурсе участвуют десять человек.", "source": "llm",
+   "slots": [
+     {"answer":"uczestników","lemma":"uczestnik","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"dziesięcioro"},"rule":"numeral_collective_gen","exception":false,"distractors":[{"form":"uczestnicy","case":"M","number":"pl"},{"form":"uczestnikami","case":"N","number":"pl"},{"form":"uczestnikom","case":"C","number":"pl"}]}]},
+  {"id": "numeral_collective_gen-024", "text": "W kinie siedziało tylko troje {0}.", "translation": "В кинотеатре сидели только трое зрителей.", "source": "llm",
+   "slots": [
+     {"answer":"widzów","lemma":"widz","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"troje"},"rule":"numeral_collective_gen","exception":false,"distractors":[{"form":"widzowie","case":"M","number":"pl"},{"form":"widzami","case":"N","number":"pl"},{"form":"widzom","case":"C","number":"pl"}]}]},
+  {"id": "numeral_collective_gen-025", "text": "Na kursie angielskiego jest siedmioro {0}.", "translation": "На курсе английского семеро поляков.", "source": "llm",
+   "slots": [
+     {"answer":"Polaków","lemma":"Polak","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"siedmioro"},"rule":"numeral_collective_gen","exception":false,"distractors":[{"form":"Polacy","case":"M","number":"pl"},{"form":"Polakami","case":"N","number":"pl"},{"form":"Polakom","case":"C","number":"pl"}]}]},
+  {"id": "numeral_collective_gen-026", "text": "Do windy wsiadło czworo {0}.", "translation": "В лифт вошли четверо жильцов.", "source": "llm",
+   "slots": [
+     {"answer":"mieszkańców","lemma":"mieszkaniec","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"czworo"},"rule":"numeral_collective_gen","exception":false,"distractors":[{"form":"mieszkańcy","case":"M","number":"pl"},{"form":"mieszkańcami","case":"N","number":"pl"},{"form":"mieszkańcom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "numeral_collective_gen-027", "text": "Dziś w nocy dyżur ma dwoje {0}.", "translation": "Сегодня ночью дежурят два аптекаря.", "source": "llm",
+   "slots": [
+     {"answer":"aptekarzy","lemma":"aptekarz","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"dwoje"},"rule":"numeral_collective_gen","exception":false,"distractors":[{"form":"aptekarze","case":"M","number":"pl"},{"form":"aptekarzami","case":"N","number":"pl"},{"form":"aptekarzom","case":"C","number":"pl"}]}]},
+  {"id": "numeral_collective_gen-028", "text": "Ten pokój ma dwoje {0}.", "translation": "В этой комнате две двери.", "source": "llm",
+   "slots": [
+     {"answer":"drzwi","lemma":"drzwi","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"numeral","word":"dwoje"},"rule":"numeral_collective_gen","exception":true,"exceptionNote":"drzwi — только мн. ч.; считаем собирательными: dwoje, troje drzwi","distractors":[{"form":"drzwiami","case":"N","number":"pl"},{"form":"drzwiom","case":"C","number":"pl"},{"form":"drzwiach","case":"Ms","number":"pl"}]}]},
+  {"id": "numeral_collective_gen-029", "text": "Nagrody dostało pięcioro {1} {0}.", "translation": "Награды получили пятеро молодых артистов.", "source": "llm",
+   "slots": [
+     {"answer":"artystów","lemma":"artysta","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"pięcioro"},"rule":"numeral_collective_gen","exception":true,"exceptionNote":"artysta: ед. ч. как женский род (artysty, artystę), мн. ч. artyści, artystów","distractors":[{"form":"artyści","case":"M","number":"pl"},{"form":"artystami","case":"N","number":"pl"},{"form":"artystom","case":"C","number":"pl"}]},
+     {"answer":"młodych","lemma":"młody","case":"D","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"numeral","word":"pięcioro"},"rule":"numeral_collective_gen","exception":false,"distractors":[{"form":"młodego","case":"D","number":"sg","gender":"m-pers"},{"form":"młodzi","case":"M","number":"pl"},{"form":"młodymi","case":"N","number":"pl"}]}]},
+  {"id": "numeral_collective_gen-030", "text": "Przed sklepem stało sześcioro {0}.", "translation": "Перед магазином стояли шестеро велосипедистов.", "source": "llm",
+   "slots": [
+     {"answer":"rowerzystów","lemma":"rowerzysta","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"sześcioro"},"rule":"numeral_collective_gen","exception":false,"distractors":[{"form":"rowerzyści","case":"M","number":"pl"},{"form":"rowerzystami","case":"N","number":"pl"},{"form":"rowerzystom","case":"C","number":"pl"}]}]},
+  {"id": "numeral_collective_gen-031", "text": "Tę firmę założyło dwoje {0}.", "translation": "Эту фирму основали два инженера — мужчина и женщина.", "source": "llm",
+   "slots": [
+     {"answer":"inżynierów","lemma":"inżynier","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"dwoje"},"rule":"numeral_collective_gen","exception":false,"distractors":[{"form":"inżynierowie","case":"M","number":"pl"},{"form":"inżynierami","case":"N","number":"pl"},{"form":"inżynierom","case":"C","number":"pl"}]}]},
+  {"id": "numeral_collective_gen-032", "text": "W orkiestrze gra dziewięcioro {1} {0}.", "translation": "В оркестре играют девять способных музыкантов.", "source": "llm",
+   "slots": [
+     {"answer":"muzyków","lemma":"muzyk","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"dziewięcioro"},"rule":"numeral_collective_gen","exception":false,"distractors":[{"form":"muzycy","case":"M","number":"pl"},{"form":"muzykami","case":"N","number":"pl"},{"form":"muzykom","case":"C","number":"pl"}]},
+     {"answer":"zdolnych","lemma":"zdolny","case":"D","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"numeral","word":"dziewięcioro"},"rule":"numeral_collective_gen","exception":false,"distractors":[{"form":"zdolnego","case":"D","number":"sg","gender":"m-pers"},{"form":"zdolni","case":"M","number":"pl"},{"form":"zdolnymi","case":"N","number":"pl"}]}]}
 ]

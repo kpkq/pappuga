@@ -128,5 +128,55 @@
   {"id": "verb_gen-021", "text": "Nauczyciel wymaga od nas {1} {0}.", "translation": "Учитель требует от нас коротких ответов.", "source": "llm",
    "slots": [
      {"answer": "odpowiedzi", "lemma": "odpowiedź", "case": "D", "number": "pl", "gender": "f", "pos": "noun", "trigger": {"type": "verb", "word": "wymagać"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "odpowiedziami", "case": "N", "number": "pl"}, {"form": "odpowiedziom", "case": "C", "number": "pl"}, {"form": "odpowiedziach", "case": "Ms", "number": "pl"}]},
-     {"answer": "krótkich", "lemma": "krótki", "case": "D", "number": "pl", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "wymagać"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "krótkiej", "case": "D", "number": "sg", "gender": "f"}, {"form": "krótkie", "case": "B", "number": "pl"}, {"form": "krótkimi", "case": "N", "number": "pl"}]}]}
+     {"answer": "krótkich", "lemma": "krótki", "case": "D", "number": "pl", "gender": "f", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "wymagać"}, "rule": "verb_gen", "exception": false, "distractors": [{"form": "krótkiej", "case": "D", "number": "sg", "gender": "f"}, {"form": "krótkie", "case": "B", "number": "pl"}, {"form": "krótkimi", "case": "N", "number": "pl"}]}]},
+  {"id": "verb_gen-022", "text": "Nienawidzę {0}.", "translation": "Ненавижу понедельники.", "source": "llm",
+   "slots": [
+     {"answer":"poniedziałków","lemma":"poniedziałek","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"nienawidzić"},"rule":"verb_gen","exception":false,"distractors":[{"form":"poniedziałki","case":"B","number":"pl"},{"form":"poniedziałkami","case":"N","number":"pl"},{"form":"poniedziałkom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "verb_gen-023", "text": "Żołnierze bronili {0} przez tydzień.", "translation": "Солдаты защищали замок неделю.", "source": "llm",
+   "slots": [
+     {"answer":"zamku","lemma":"zamek","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"bronić"},"rule":"verb_gen","exception":false,"distractors":[{"form":"zamek","case":"B","number":"sg"},{"form":"zamkiem","case":"N","number":"sg"},{"form":"zamkowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "verb_gen-024", "text": "Nie żałuję tej {0}.", "translation": "Я не жалею об этом решении.", "source": "llm",
+   "slots": [
+     {"answer":"decyzji","lemma":"decyzja","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"żałować"},"rule":"verb_gen","exception":false,"distractors":[{"form":"decyzję","case":"B","number":"sg"},{"form":"decyzja","case":"M","number":"sg"},{"form":"decyzją","case":"N","number":"sg"}]}]},
+  {"id": "verb_gen-025", "text": "Nie dotykaj {1} {0}!", "translation": "Не трогай мокрую краску!", "source": "llm",
+   "slots": [
+     {"answer":"farby","lemma":"farba","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"dotykać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"farbę","case":"B","number":"sg"},{"form":"farba","case":"M","number":"sg"},{"form":"farbą","case":"N","number":"sg"}]},
+     {"answer":"mokrej","lemma":"mokry","case":"D","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"dotykać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"mokrego","case":"D","number":"sg","gender":"m-inan"},{"form":"mokra","case":"M","number":"sg"},{"form":"mokrą","case":"N","number":"sg"}]}]},
+  {"id": "verb_gen-026", "text": "Zapomniałam {0} i telefon się rozładował.", "translation": "Я забыла зарядку, и телефон разрядился.", "source": "llm",
+   "slots": [
+     {"answer":"ładowarki","lemma":"ładowarka","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"zapomnieć"},"rule":"verb_gen","exception":false,"distractors":[{"form":"ładowarkę","case":"B","number":"sg"},{"form":"ładowarka","case":"M","number":"sg"},{"form":"ładowarką","case":"N","number":"sg"}]}]},
+  {"id": "verb_gen-027", "text": "Spróbuj mojego {0}!", "translation": "Попробуй мой сырник!", "source": "llm",
+   "slots": [
+     {"answer":"sernika","lemma":"sernik","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"spróbować"},"rule":"verb_gen","exception":false,"distractors":[{"form":"sernik","case":"B","number":"sg"},{"form":"sernikiem","case":"N","number":"sg"},{"form":"sernikowi","case":"C","number":"sg"}]}]},
+  {"id": "verb_gen-028", "text": "Gratuluję ci {0}!", "translation": "Поздравляю тебя с повышением!", "source": "llm",
+   "slots": [
+     {"answer":"awansu","lemma":"awans","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"gratulować"},"rule":"verb_gen","exception":false,"distractors":[{"form":"awans","case":"B","number":"sg"},{"form":"awansem","case":"N","number":"sg"},{"form":"awansowi","case":"C","number":"sg"}]}]},
+  {"id": "verb_gen-029", "text": "Moja żona uczy dzieci {0}.", "translation": "Моя жена учит детей математике.", "source": "llm",
+   "slots": [
+     {"answer":"matematyki","lemma":"matematyka","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"uczyć"},"rule":"verb_gen","exception":false,"distractors":[{"form":"matematykę","case":"B","number":"sg"},{"form":"matematyka","case":"M","number":"sg"},{"form":"matematyką","case":"N","number":"sg"}]}]},
+  {"id": "verb_gen-030", "text": "Od dziecka boję się {0}.", "translation": "Я с детства боюсь уколов.", "source": "llm",
+   "slots": [
+     {"answer":"zastrzyków","lemma":"zastrzyk","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"bać się"},"rule":"verb_gen","exception":false,"distractors":[{"form":"zastrzyki","case":"B","number":"pl"},{"form":"zastrzykami","case":"N","number":"pl"},{"form":"zastrzykom","case":"C","number":"pl"}]}]},
+  {"id": "verb_gen-031", "text": "Zimą używam {1} {0}.", "translation": "Зимой я пользуюсь толстыми рукавицами.", "source": "llm",
+   "slots": [
+     {"answer":"rękawic","lemma":"rękawica","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"verb","word":"używać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"rękawice","case":"B","number":"pl"},{"form":"rękawicami","case":"N","number":"pl"},{"form":"rękawicom","case":"C","number":"pl"}]},
+     {"answer":"grubych","lemma":"gruby","case":"D","number":"pl","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"używać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"grubej","case":"D","number":"sg","gender":"f"},{"form":"grube","case":"M","number":"pl"},{"form":"grubymi","case":"N","number":"pl"}]}]},
+  {"id": "verb_gen-032", "text": "Zazdroszczę ci {0}.", "translation": "Завидую твоему отпуску.", "source": "llm",
+   "slots": [
+     {"answer":"urlopu","lemma":"urlop","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"zazdrościć"},"rule":"verb_gen","exception":false,"distractors":[{"form":"urlop","case":"B","number":"sg"},{"form":"urlopem","case":"N","number":"sg"},{"form":"urlopowi","case":"C","number":"sg"}]}]},
+  {"id": "verb_gen-033", "text": "Wieczorem spodziewamy się {0}.", "translation": "Вечером мы ждём гостей.", "source": "llm",
+   "slots": [
+     {"answer":"gości","lemma":"gość","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"spodziewać się"},"rule":"verb_gen","exception":true,"exceptionNote":"gość → мн. ч. goście, gości (не gościów)","distractors":[{"form":"goście","case":"M","number":"pl"},{"form":"gośćmi","case":"N","number":"pl"},{"form":"gościom","case":"C","number":"pl"}]}]},
+  {"id": "verb_gen-034", "text": "Pracownicy domagają się {0}.", "translation": "Работники требуют повышения зарплаты.", "source": "llm",
+   "slots": [
+     {"answer":"podwyżki","lemma":"podwyżka","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"domagać się"},"rule":"verb_gen","exception":false,"distractors":[{"form":"podwyżkę","case":"B","number":"sg"},{"form":"podwyżka","case":"M","number":"sg"},{"form":"podwyżką","case":"N","number":"sg"}]}]},
+  {"id": "verb_gen-035", "text": "Wstydzę się swojego {0}.", "translation": "Я стесняюсь своего акцента.", "source": "llm",
+   "slots": [
+     {"answer":"akcentu","lemma":"akcent","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"wstydzić się"},"rule":"verb_gen","exception":false,"distractors":[{"form":"akcent","case":"B","number":"sg"},{"form":"akcentem","case":"N","number":"sg"},{"form":"akcentowi","case":"C","number":"sg"}]}]},
+  {"id": "verb_gen-036", "text": "Regulamin zabrania {0}.", "translation": "Правила запрещают курение.", "source": "llm",
+   "slots": [
+     {"answer":"palenia","lemma":"palenie","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"verb","word":"zabraniać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"palenie","case":"B","number":"sg"},{"form":"paleniem","case":"N","number":"sg"},{"form":"paleniu","case":"C","number":"sg"}]}]},
+  {"id": "verb_gen-037", "text": "Nie nadużywaj {0}.", "translation": "Не злоупотребляй лекарствами.", "source": "llm",
+   "slots": [
+     {"answer":"leków","lemma":"lek","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"nadużywać"},"rule":"verb_gen","exception":false,"distractors":[{"form":"leki","case":"B","number":"pl"},{"form":"lekami","case":"N","number":"pl"},{"form":"lekom","case":"C","number":"pl"}]}]}
 ]

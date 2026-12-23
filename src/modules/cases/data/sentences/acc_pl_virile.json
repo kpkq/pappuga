@@ -25,5 +25,47 @@
    "slots": [{"answer":"lwy","lemma":"lew","case":"B","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"oglądać"},"rule":"acc_pl_virile","exception":false,"tags":["alternation"],"distractors":[{"form":"lwów","case":"D","number":"pl"},{"form":"lwami","case":"N","number":"pl"},{"form":"lwach","case":"Ms","number":"pl"}]}]},
   {"id": "acc_pl_virile-020", "text": "Klub kupił {1} {0}.", "translation": "Клуб купил талантливых футболистов.", "source": "llm",
    "slots": [{"answer":"piłkarzy","lemma":"piłkarz","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"kupić"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"piłkarze","case":"M","number":"pl"},{"form":"piłkarzami","case":"N","number":"pl"},{"form":"piłkarzach","case":"Ms","number":"pl"}]},
-     {"answer":"zdolnych","lemma":"zdolny","case":"B","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"kupić"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"zdolne","case":"B","number":"pl","gender":"f"},{"form":"zdolni","case":"M","number":"pl"},{"form":"zdolnymi","case":"N","number":"pl"}]}]}
+     {"answer":"zdolnych","lemma":"zdolny","case":"B","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"kupić"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"zdolne","case":"B","number":"pl","gender":"f"},{"form":"zdolni","case":"M","number":"pl"},{"form":"zdolnymi","case":"N","number":"pl"}]}]},
+  {"id": "acc_pl_virile-021", "text": "Właściciel zwolnił dwóch {0}.", "translation": "Владелец уволил двух поваров.", "source": "llm",
+   "slots": [
+     {"answer":"kucharzy","lemma":"kucharz","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"zwolnić"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"kucharze","case":"M","number":"pl"},{"form":"kucharzami","case":"N","number":"pl"},{"form":"kucharzom","case":"C","number":"pl"}]}]},
+  {"id": "acc_pl_virile-022", "text": "Kupiłam {1} {0}.", "translation": "Я купила свежие булочки.", "source": "llm",
+   "slots": [
+     {"answer":"bułki","lemma":"bułka","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"verb","word":"kupić"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"bułek","case":"D","number":"pl"},{"form":"bułkami","case":"N","number":"pl"},{"form":"bułkom","case":"C","number":"pl"}]},
+     {"answer":"świeże","lemma":"świeży","case":"B","number":"pl","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"kupić"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"świeżych","case":"B","number":"pl","gender":"m-pers"},{"form":"świeżymi","case":"N","number":"pl"},{"form":"świeżym","case":"C","number":"pl"}]}]},
+  {"id": "acc_pl_virile-023", "text": "Znam tych {0}.", "translation": "Я знаю этих музыкантов.", "source": "llm",
+   "slots": [
+     {"answer":"muzyków","lemma":"muzyk","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"znać"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"muzycy","case":"M","number":"pl"},{"form":"muzykami","case":"N","number":"pl"},{"form":"muzykom","case":"C","number":"pl"}]}]},
+  {"id": "acc_pl_virile-024", "text": "Umyj te {0}.", "translation": "Помой эти стаканы.", "source": "llm",
+   "slots": [
+     {"answer":"szklanki","lemma":"szklanka","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"verb","word":"umyć"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"szklanek","case":"D","number":"pl"},{"form":"szklankami","case":"N","number":"pl"},{"form":"szklankom","case":"C","number":"pl"}]}]},
+  {"id": "acc_pl_virile-025", "text": "Mam dwóch {1} {0}.", "translation": "У меня два младших брата.", "source": "llm",
+   "slots": [
+     {"answer":"braci","lemma":"brat","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"mieć"},"rule":"acc_pl_virile","exception":true,"exceptionNote":"brat → мн. ч. bracia, Biernik = Dopełniacz: braci","distractors":[{"form":"bracia","case":"M","number":"pl"},{"form":"braćmi","case":"N","number":"pl"},{"form":"braciom","case":"C","number":"pl"}],"tags":["alternation"]},
+     {"answer":"młodszych","lemma":"młodszy","case":"B","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"mieć"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"młodsze","case":"B","number":"pl","gender":"f"},{"form":"młodsi","case":"M","number":"pl"},{"form":"młodszymi","case":"N","number":"pl"}]}]},
+  {"id": "acc_pl_virile-026", "text": "Do obiadu lubię {1} {0}.", "translation": "К обеду я люблю свежие огурцы.", "source": "llm",
+   "slots": [
+     {"answer":"ogórki","lemma":"ogórek","case":"B","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"lubić"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"ogórków","case":"D","number":"pl"},{"form":"ogórkami","case":"N","number":"pl"},{"form":"ogórkom","case":"C","number":"pl"}],"tags":["alternation"]},
+     {"answer":"zielone","lemma":"zielony","case":"B","number":"pl","gender":"m-anim","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"lubić"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"zielonych","case":"B","number":"pl","gender":"m-pers"},{"form":"zielonymi","case":"N","number":"pl"},{"form":"zielonym","case":"C","number":"pl"}]}]},
+  {"id": "acc_pl_virile-027", "text": "Fani witali {0} na lotnisku.", "translation": "Фанаты встречали певцов в аэропорту.", "source": "llm",
+   "slots": [
+     {"answer":"piosenkarzy","lemma":"piosenkarz","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"witać"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"piosenkarze","case":"M","number":"pl"},{"form":"piosenkarzami","case":"N","number":"pl"},{"form":"piosenkarzom","case":"C","number":"pl"}]}]},
+  {"id": "acc_pl_virile-028", "text": "Na targu kupuję {0}.", "translation": "На рынке я покупаю сельдь.", "source": "llm",
+   "slots": [
+     {"answer":"śledzie","lemma":"śledź","case":"B","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"kupować"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"śledzi","case":"D","number":"pl"},{"form":"śledziami","case":"N","number":"pl"},{"form":"śledziom","case":"C","number":"pl"}]}]},
+  {"id": "acc_pl_virile-029", "text": "Burmistrz przyjął {1} {0}.", "translation": "Мэр принял иностранных гостей.", "source": "llm",
+   "slots": [
+     {"answer":"gości","lemma":"gość","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"przyjąć"},"rule":"acc_pl_virile","exception":true,"exceptionNote":"gość → мн. ч. goście, Biernik = Dopełniacz: gości","distractors":[{"form":"goście","case":"M","number":"pl"},{"form":"gośćmi","case":"N","number":"pl"},{"form":"gościom","case":"C","number":"pl"}]},
+     {"answer":"zagranicznych","lemma":"zagraniczny","case":"B","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"przyjąć"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"zagraniczne","case":"B","number":"pl","gender":"f"},{"form":"zagraniczni","case":"M","number":"pl"},{"form":"zagranicznymi","case":"N","number":"pl"}]}]},
+  {"id": "acc_pl_virile-030", "text": "Załóż {1} {0}.", "translation": "Надень тёплые носки.", "source": "llm",
+   "slots": [
+     {"answer":"skarpetki","lemma":"skarpetka","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"verb","word":"założyć"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"skarpetek","case":"D","number":"pl"},{"form":"skarpetkami","case":"N","number":"pl"},{"form":"skarpetkom","case":"C","number":"pl"}]},
+     {"answer":"ciepłe","lemma":"ciepły","case":"B","number":"pl","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"założyć"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"ciepłych","case":"B","number":"pl","gender":"m-pers"},{"form":"ciepłymi","case":"N","number":"pl"},{"form":"ciepłym","case":"C","number":"pl"}]}]},
+  {"id": "acc_pl_virile-031", "text": "Na festiwalu widziałem {1} {0}.", "translation": "На фестивале я видел известных актёров.", "source": "llm",
+   "slots": [
+     {"answer":"aktorów","lemma":"aktor","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"widzieć"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"aktorzy","case":"M","number":"pl"},{"form":"aktorami","case":"N","number":"pl"},{"form":"aktorom","case":"C","number":"pl"}]},
+     {"answer":"znanych","lemma":"znany","case":"B","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"widzieć"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"znane","case":"B","number":"pl","gender":"f"},{"form":"znani","case":"M","number":"pl"},{"form":"znanymi","case":"N","number":"pl"}]}]},
+  {"id": "acc_pl_virile-032", "text": "Przewodniczka oprowadza {0} po mieście.", "translation": "Экскурсовод водит туристов по городу.", "source": "llm",
+   "slots": [
+     {"answer":"turystów","lemma":"turysta","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"oprowadzać"},"rule":"acc_pl_virile","exception":false,"distractors":[{"form":"turyści","case":"M","number":"pl"},{"form":"turystami","case":"N","number":"pl"},{"form":"turystom","case":"C","number":"pl"}]}]}
 ]

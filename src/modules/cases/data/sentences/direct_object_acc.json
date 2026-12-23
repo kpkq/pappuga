@@ -111,5 +111,48 @@
      {"answer": "zielone", "lemma": "zielony", "case": "B", "number": "pl", "gender": "n", "pos": "adj", "agreesWith": 0, "trigger": {"type": "verb", "word": "kupić"}, "rule": "direct_object_acc", "exception": false, "distractors": [{"form": "zielonych", "case": "B", "number": "pl", "gender": "m-pers"}, {"form": "zielonymi", "case": "N", "number": "pl"}, {"form": "zielonym", "case": "C", "number": "pl"}]}]},
   {"id": "direct_object_acc-031", "text": "Szpital zatrudnił {1} {0}.", "translation": "Больница наняла опытных медсестёр.", "source": "llm",
    "slots": [{"answer":"pielęgniarki","lemma":"pielęgniarka","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"verb","word":"zatrudnić"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"pielęgniarek","case":"D","number":"pl"},{"form":"pielęgniarkami","case":"N","number":"pl"},{"form":"pielęgniarkom","case":"C","number":"pl"}]},
-     {"answer":"doświadczone","lemma":"doświadczony","case":"B","number":"pl","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"zatrudnić"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"doświadczonych","case":"B","number":"pl","gender":"m-pers"},{"form":"doświadczonymi","case":"N","number":"pl"},{"form":"doświadczonym","case":"C","number":"pl"}]}]}
+     {"answer":"doświadczone","lemma":"doświadczony","case":"B","number":"pl","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"zatrudnić"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"doświadczonych","case":"B","number":"pl","gender":"m-pers"},{"form":"doświadczonymi","case":"N","number":"pl"},{"form":"doświadczonym","case":"C","number":"pl"}]}]},
+  {"id": "direct_object_acc-032", "text": "Zarezerwowałam {0} w górach.", "translation": "Я забронировала ночлег в горах.", "source": "llm",
+   "slots": [
+     {"answer":"nocleg","lemma":"nocleg","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"zarezerwować"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"noclegu","case":"D","number":"sg"},{"form":"noclegiem","case":"N","number":"sg"},{"form":"noclegowi","case":"C","number":"sg"}]}]},
+  {"id": "direct_object_acc-033", "text": "Wynajmujemy {1} {0}.", "translation": "Мы снимаем уютную однушку.", "source": "llm",
+   "slots": [
+     {"answer":"kawalerkę","lemma":"kawalerka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"wynajmować"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"kawalerka","case":"M","number":"sg"},{"form":"kawalerki","case":"D","number":"sg"},{"form":"kawalerką","case":"N","number":"sg"}]},
+     {"answer":"przytulną","lemma":"przytulny","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"wynajmować"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"przytulny","case":"B","number":"sg","gender":"m-inan"},{"form":"przytulna","case":"M","number":"sg"},{"form":"przytulnej","case":"D","number":"sg"}]}]},
+  {"id": "direct_object_acc-034", "text": "Podpisałem dziś {0}.", "translation": "Я сегодня подписал договор.", "source": "llm",
+   "slots": [
+     {"answer":"umowę","lemma":"umowa","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"podpisać"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"umowa","case":"M","number":"sg"},{"form":"umową","case":"N","number":"sg"},{"form":"umowie","case":"C","number":"sg"}]}]},
+  {"id": "direct_object_acc-035", "text": "Włącz {0}, proszę.", "translation": "Включи стиральную машину, пожалуйста.", "source": "llm",
+   "slots": [
+     {"answer":"pralkę","lemma":"pralka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"włączyć"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"pralka","case":"M","number":"sg"},{"form":"pralką","case":"N","number":"sg"},{"form":"pralce","case":"C","number":"sg"}]}]},
+  {"id": "direct_object_acc-036", "text": "Zgubiłam gdzieś {0}.", "translation": "Я где-то потеряла серёжку.", "source": "llm",
+   "slots": [
+     {"answer":"kolczyk","lemma":"kolczyk","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"zgubić"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"kolczyka","case":"D","number":"sg"},{"form":"kolczykiem","case":"N","number":"sg"},{"form":"kolczykowi","case":"C","number":"sg"}]}]},
+  {"id": "direct_object_acc-037", "text": "Hydraulik naprawił {0}.", "translation": "Сантехник починил раковину.", "source": "llm",
+   "slots": [
+     {"answer":"zlew","lemma":"zlew","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"naprawić"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"zlewu","case":"D","number":"sg"},{"form":"zlewem","case":"N","number":"sg"},{"form":"zlewowi","case":"C","number":"sg"}]}]},
+  {"id": "direct_object_acc-038", "text": "Zaprosiłem {0} na mecz.", "translation": "Я пригласил шурина на матч.", "source": "llm",
+   "slots": [
+     {"answer":"szwagra","lemma":"szwagier","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"zaprosić"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"szwagier","case":"M","number":"sg"},{"form":"szwagrem","case":"N","number":"sg"},{"form":"szwagrowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "direct_object_acc-039", "text": "Codziennie podlewam {0}.", "translation": "Я каждый день поливаю растения.", "source": "llm",
+   "slots": [
+     {"answer":"rośliny","lemma":"roślina","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"verb","word":"podlewać"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"roślin","case":"D","number":"pl"},{"form":"roślinami","case":"N","number":"pl"},{"form":"roślinom","case":"C","number":"pl"}]}]},
+  {"id": "direct_object_acc-040", "text": "Zamówmy dziś {0}.", "translation": "Давай закажем сегодня пиццу.", "source": "llm",
+   "slots": [
+     {"answer":"pizzę","lemma":"pizza","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"zamówić"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"pizza","case":"M","number":"sg"},{"form":"pizzy","case":"D","number":"sg"},{"form":"pizzą","case":"N","number":"sg"}]}]},
+  {"id": "direct_object_acc-041", "text": "Sprawdź {1} {0} pogody.", "translation": "Проверь прогноз погоды на завтра.", "source": "llm",
+   "slots": [
+     {"answer":"prognozę","lemma":"prognoza","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"sprawdzić"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"prognoza","case":"M","number":"sg"},{"form":"prognozy","case":"D","number":"sg"},{"form":"prognozą","case":"N","number":"sg"}]},
+     {"answer":"jutrzejszą","lemma":"jutrzejszy","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"sprawdzić"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"jutrzejszy","case":"B","number":"sg","gender":"m-inan"},{"form":"jutrzejsza","case":"M","number":"sg"},{"form":"jutrzejszej","case":"D","number":"sg"}]}]},
+  {"id": "direct_object_acc-042", "text": "Firma zatrudniła {1} {0}.", "translation": "Фирма взяла на работу молодую женщину-архитектора.", "source": "llm",
+   "slots": [
+     {"answer":"architektkę","lemma":"architektka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"zatrudnić"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"architektka","case":"M","number":"sg"},{"form":"architektki","case":"D","number":"sg"},{"form":"architektką","case":"N","number":"sg"}]},
+     {"answer":"młodą","lemma":"młody","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"zatrudnić"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"młody","case":"B","number":"sg","gender":"m-inan"},{"form":"młoda","case":"M","number":"sg"},{"form":"młodej","case":"D","number":"sg"}]}]},
+  {"id": "direct_object_acc-043", "text": "W niedzielę odwiedzimy {0}.", "translation": "В воскресенье мы навестим отца.", "source": "llm",
+   "slots": [
+     {"answer":"ojca","lemma":"ojciec","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"odwiedzić"},"rule":"direct_object_acc","exception":true,"exceptionNote":"ojciec → ojca: выпадает -ie-, c вместо ć","distractors":[{"form":"ojciec","case":"M","number":"sg"},{"form":"ojcem","case":"N","number":"sg"},{"form":"ojcu","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "direct_object_acc-044", "text": "Obejrzeliśmy {1} {0}.", "translation": "Мы посмотрели скучный матч.", "source": "llm",
+   "slots": [
+     {"answer":"mecz","lemma":"mecz","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"obejrzeć"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"meczu","case":"D","number":"sg"},{"form":"meczem","case":"N","number":"sg"},{"form":"meczowi","case":"C","number":"sg"}]},
+     {"answer":"nudny","lemma":"nudny","case":"B","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"obejrzeć"},"rule":"direct_object_acc","exception":false,"distractors":[{"form":"nudną","case":"B","number":"sg","gender":"f"},{"form":"nudnego","case":"D","number":"sg"},{"form":"nudnym","case":"N","number":"sg"}]}]}
 ]

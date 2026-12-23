@@ -66,5 +66,41 @@
      {"answer":"całe","lemma":"cały","case":"B","number":"sg","gender":"n","pos":"adj","agreesWith":0,"trigger":{"type":"construction","word":"całe (как долго?)"},"rule":"time_acc","exception":false,"distractors":[{"form":"całą","case":"B","number":"sg","gender":"f"},{"form":"całego","case":"D","number":"sg"},{"form":"całym","case":"N","number":"sg"}]}]},
   {"id": "time_acc-020", "text": "Uczyłem się do egzaminu {1} {0}.", "translation": "Я всё утро готовился к экзамену.", "source": "llm",
    "slots": [{"answer":"ranek","lemma":"ranek","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"cały (как долго?)"},"rule":"time_acc","exception":false,"distractors":[{"form":"ranka","case":"D","number":"sg"},{"form":"rankiem","case":"N","number":"sg"},{"form":"ranku","case":"Ms","number":"sg"}]},
-     {"answer":"cały","lemma":"cały","case":"B","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"construction","word":"cały (как долго?)"},"rule":"time_acc","exception":false,"distractors":[{"form":"całą","case":"B","number":"sg","gender":"f"},{"form":"całego","case":"D","number":"sg"},{"form":"całym","case":"N","number":"sg"}]}]}
+     {"answer":"cały","lemma":"cały","case":"B","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"construction","word":"cały (как долго?)"},"rule":"time_acc","exception":false,"distractors":[{"form":"całą","case":"B","number":"sg","gender":"f"},{"form":"całego","case":"D","number":"sg"},{"form":"całym","case":"N","number":"sg"}]}]},
+  {"id": "time_acc-021", "text": "Co {0} płacimy czynsz.", "translation": "Каждый месяц мы платим за квартиру.", "source": "llm",
+   "slots": [
+     {"answer":"miesiąc","lemma":"miesiąc","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"co (как часто?)"},"rule":"time_acc","exception":false,"distractors":[{"form":"miesiącem","case":"N","number":"sg"},{"form":"miesiąca","case":"D","number":"sg"},{"form":"miesiącu","case":"Ms","number":"sg"}]}]},
+  {"id": "time_acc-022", "text": "Co {0} dzwonię do rodziców.", "translation": "Каждую неделю я звоню родителям.", "source": "llm",
+   "slots": [
+     {"answer":"tydzień","lemma":"tydzień","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"co (как часто?)"},"rule":"time_acc","exception":true,"exceptionNote":"tydzień → мн. ч. tygodnie, Dopełniacz tygodnia","distractors":[{"form":"tygodniem","case":"N","number":"sg"},{"form":"tygodnia","case":"D","number":"sg"},{"form":"tygodniu","case":"Ms","number":"sg"}]}]},
+  {"id": "time_acc-023", "text": "Metro jeździ co {0}.", "translation": "Метро ходит каждую минуту.", "source": "llm",
+   "slots": [
+     {"answer":"minutę","lemma":"minuta","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"co (как часто?)"},"rule":"time_acc","exception":false,"distractors":[{"form":"minutą","case":"N","number":"sg"},{"form":"minucie","case":"Ms","number":"sg"},{"form":"minuta","case":"M","number":"sg"}]}]},
+  {"id": "time_acc-024", "text": "Co {0} patrzył na telefon.", "translation": "Он каждую секунду смотрел на телефон.", "source": "llm",
+   "slots": [
+     {"answer":"sekundę","lemma":"sekunda","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"co (как часто?)"},"rule":"time_acc","exception":false,"distractors":[{"form":"sekundą","case":"N","number":"sg"},{"form":"sekundzie","case":"Ms","number":"sg"},{"form":"sekunda","case":"M","number":"sg"}]}]},
+  {"id": "time_acc-025", "text": "Całe {0} pracowałem w barze.", "translation": "Все каникулы я работал в баре.", "source": "llm",
+   "slots": [
+     {"answer":"wakacje","lemma":"wakacje","case":"B","number":"pl","gender":"n","pos":"noun","trigger":{"type":"construction","word":"całe (как долго?)"},"rule":"time_acc","exception":true,"exceptionNote":"wakacje — только мн. ч.: całe wakacje","distractors":[{"form":"wakacjami","case":"N","number":"pl"},{"form":"wakacji","case":"D","number":"pl"},{"form":"wakacjach","case":"Ms","number":"pl"}]}]},
+  {"id": "time_acc-026", "text": "Cały {0} rozmawiali przez telefon.", "translation": "Всю лекцию они говорили по телефону.", "source": "llm",
+   "slots": [
+     {"answer":"wykład","lemma":"wykład","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"cały (как долго?)"},"rule":"time_acc","exception":false,"distractors":[{"form":"wykładem","case":"N","number":"sg"},{"form":"wykładu","case":"D","number":"sg"},{"form":"wykładzie","case":"Ms","number":"sg"}]}]},
+  {"id": "time_acc-027", "text": "Cały {0} czytałam książkę.", "translation": "Весь полёт я читала книгу.", "source": "llm",
+   "slots": [
+     {"answer":"lot","lemma":"lot","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"cały (как долго?)"},"rule":"time_acc","exception":false,"distractors":[{"form":"lotem","case":"N","number":"sg"},{"form":"lotu","case":"D","number":"sg"},{"form":"locie","case":"Ms","number":"sg"}]}]},
+  {"id": "time_acc-028", "text": "Całą {0} staliśmy w kolejce.", "translation": "Весь перерыв мы простояли в очереди.", "source": "llm",
+   "slots": [
+     {"answer":"przerwę","lemma":"przerwa","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"całą (как долго?)"},"rule":"time_acc","exception":false,"distractors":[{"form":"przerwą","case":"N","number":"sg"},{"form":"przerwie","case":"Ms","number":"sg"},{"form":"przerwa","case":"M","number":"sg"}]}]},
+  {"id": "time_acc-029", "text": "Czekałem na lekarza trzy {0}.", "translation": "Я ждал врача сорок пять минут.", "source": "llm",
+   "slots": [
+     {"answer":"kwadranse","lemma":"kwadrans","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"trzy (как долго?)"},"rule":"time_acc","exception":false,"distractors":[{"form":"kwadransami","case":"N","number":"pl"},{"form":"kwadransów","case":"D","number":"pl"},{"form":"kwadransach","case":"Ms","number":"pl"}]}]},
+  {"id": "time_acc-030", "text": "Cały {0} padał deszcz.", "translation": "Весь матч шёл дождь.", "source": "llm",
+   "slots": [
+     {"answer":"mecz","lemma":"mecz","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"cały (как долго?)"},"rule":"time_acc","exception":false,"distractors":[{"form":"meczem","case":"N","number":"sg"},{"form":"meczu","case":"D","number":"sg"},{"form":"meczowi","case":"C","number":"sg"}]}]},
+  {"id": "time_acc-031", "text": "Całą {0} spałam.", "translation": "Всю поездку я спала.", "source": "llm",
+   "slots": [
+     {"answer":"podróż","lemma":"podróż","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"całą (как долго?)"},"rule":"time_acc","exception":true,"exceptionNote":"podróż — женский род на согласный: Biernik = Mianownik","distractors":[{"form":"podróżą","case":"N","number":"sg"},{"form":"podróży","case":"D","number":"sg"},{"form":"podróżami","case":"N","number":"pl"}]}]},
+  {"id": "time_acc-032", "text": "Całą {0} chodziłem na kurs polskiego.", "translation": "Всю весну я ходил на курсы польского.", "source": "llm",
+   "slots": [
+     {"answer":"wiosnę","lemma":"wiosna","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"całą (как долго?)"},"rule":"time_acc","exception":false,"distractors":[{"form":"wiosną","case":"N","number":"sg"},{"form":"wiośnie","case":"Ms","number":"sg"},{"form":"wiosna","case":"M","number":"sg"}]}]}
 ]

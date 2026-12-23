@@ -24,5 +24,40 @@
   {"id": "motion_place_acc-019", "text": "Schowałam prezent za {0}.", "translation": "Я спрятала подарок за шкаф.", "source": "llm",
    "slots": [{"answer":"szafę","lemma":"szafa","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"za (куда?)"},"rule":"motion_place_acc","exception":false,"distractors":[{"form":"szafa","case":"M","number":"sg"},{"form":"szafy","case":"D","number":"sg"},{"form":"szafą","case":"N","number":"sg"}]}]},
   {"id": "motion_place_acc-020", "text": "Babcia postawiła wazon między {0}.", "translation": "Бабушка поставила вазу между креслами.", "source": "llm",
-   "slots": [{"answer":"fotele","lemma":"fotel","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"między (куда?)"},"rule":"motion_place_acc","exception":false,"distractors":[{"form":"foteli","case":"D","number":"pl"},{"form":"fotelami","case":"N","number":"pl"},{"form":"fotelach","case":"Ms","number":"pl"}]}]}
+   "slots": [{"answer":"fotele","lemma":"fotel","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"między (куда?)"},"rule":"motion_place_acc","exception":false,"distractors":[{"form":"foteli","case":"D","number":"pl"},{"form":"fotelami","case":"N","number":"pl"},{"form":"fotelach","case":"Ms","number":"pl"}]}]},
+  {"id": "motion_place_acc-021", "text": "Statek wpłynął pod {1} {0}.", "translation": "Корабль заплыл под широкий мост.", "source": "llm",
+   "slots": [
+     {"answer":"most","lemma":"most","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"pod (куда?)"},"rule":"motion_place_acc","exception":false,"distractors":[{"form":"mostem","case":"N","number":"sg"},{"form":"mostu","case":"D","number":"sg"},{"form":"moście","case":"Ms","number":"sg"}]},
+     {"answer":"szeroki","lemma":"szeroki","case":"B","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"pod (куда?)"},"rule":"motion_place_acc","exception":false,"distractors":[{"form":"szeroką","case":"B","number":"sg","gender":"f"},{"form":"szerokiego","case":"D","number":"sg"},{"form":"szerokim","case":"N","number":"sg"}]}]},
+  {"id": "motion_place_acc-022", "text": "Przesuń krzesło pod {0}.", "translation": "Подвинь стул к стене.", "source": "llm",
+   "slots": [
+     {"answer":"ścianę","lemma":"ściana","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"pod (куда?)"},"rule":"motion_place_acc","exception":false,"distractors":[{"form":"ścianą","case":"N","number":"sg"},{"form":"ścianie","case":"Ms","number":"sg"},{"form":"ściana","case":"M","number":"sg"}]}]},
+  {"id": "motion_place_acc-023", "text": "Po alarmie wszyscy wyszli przed {0}.", "translation": "После тревоги все вышли на улицу перед зданием.", "source": "llm",
+   "slots": [
+     {"answer":"budynek","lemma":"budynek","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"przed (куда?)"},"rule":"motion_place_acc","exception":false,"distractors":[{"form":"budynkiem","case":"N","number":"sg"},{"form":"budynku","case":"D","number":"sg"},{"form":"budynkowi","case":"C","number":"sg"}]}]},
+  {"id": "motion_place_acc-024", "text": "Autokar podjechał przed {0}.", "translation": "Автобус подъехал к отелю.", "source": "llm",
+   "slots": [
+     {"answer":"hotel","lemma":"hotel","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"przed (куда?)"},"rule":"motion_place_acc","exception":false,"distractors":[{"form":"hotelem","case":"N","number":"sg"},{"form":"hotelu","case":"D","number":"sg"},{"form":"hotelowi","case":"C","number":"sg"}]}]},
+  {"id": "motion_place_acc-025", "text": "Kolczyk wpadł mi za {0}.", "translation": "Серёжка упала у меня за стиральную машину.", "source": "llm",
+   "slots": [
+     {"answer":"pralkę","lemma":"pralka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"za (куда?)"},"rule":"motion_place_acc","exception":false,"distractors":[{"form":"pralką","case":"N","number":"sg"},{"form":"pralce","case":"Ms","number":"sg"},{"form":"pralka","case":"M","number":"sg"}]}]},
+  {"id": "motion_place_acc-026", "text": "Latem jeździmy za {0}.", "translation": "Летом мы ездим за границу.", "source": "llm",
+   "slots": [
+     {"answer":"granicę","lemma":"granica","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"za (куда?)"},"rule":"motion_place_acc","exception":false,"distractors":[{"form":"granicą","case":"N","number":"sg"},{"form":"granicy","case":"D","number":"sg"},{"form":"granica","case":"M","number":"sg"}]}]},
+  {"id": "motion_place_acc-027", "text": "W styczniu lecimy nad {0}.", "translation": "В январе мы летим на океан.", "source": "llm",
+   "slots": [
+     {"answer":"ocean","lemma":"ocean","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"nad (куда?)"},"rule":"motion_place_acc","exception":false,"distractors":[{"form":"oceanem","case":"N","number":"sg"},{"form":"oceanu","case":"D","number":"sg"},{"form":"oceanie","case":"Ms","number":"sg"}]}]},
+  {"id": "motion_place_acc-028", "text": "Samolot wzniósł się nad {0}.", "translation": "Самолёт поднялся над облаками.", "source": "llm",
+   "slots": [
+     {"answer":"chmury","lemma":"chmura","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"nad (куда?)"},"rule":"motion_place_acc","exception":false,"distractors":[{"form":"chmurami","case":"N","number":"pl"},{"form":"chmur","case":"D","number":"pl"},{"form":"chmurach","case":"Ms","number":"pl"}]}]},
+  {"id": "motion_place_acc-029", "text": "Na weselu usiadł między {0}.", "translation": "На свадьбе он сел между кузинами.", "source": "llm",
+   "slots": [
+     {"answer":"kuzynki","lemma":"kuzynka","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"między (куда?)"},"rule":"motion_place_acc","exception":false,"distractors":[{"form":"kuzynkami","case":"N","number":"pl"},{"form":"kuzynek","case":"D","number":"pl"},{"form":"kuzynkach","case":"Ms","number":"pl"}]}]},
+  {"id": "motion_place_acc-030", "text": "Włóż zakładkę między {0}.", "translation": "Вложи закладку между страницами.", "source": "llm",
+   "slots": [
+     {"answer":"strony","lemma":"strona","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"między (куда?)"},"rule":"motion_place_acc","exception":false,"distractors":[{"form":"stronami","case":"N","number":"pl"},{"form":"stron","case":"D","number":"pl"},{"form":"stronach","case":"Ms","number":"pl"}]}]},
+  {"id": "motion_place_acc-031", "text": "Wsuń pudełko pod {1} {0}.", "translation": "Задвинь коробку под низкий шкафчик.", "source": "llm",
+   "slots": [
+     {"answer":"szafkę","lemma":"szafka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"pod (куда?)"},"rule":"motion_place_acc","exception":false,"distractors":[{"form":"szafką","case":"N","number":"sg"},{"form":"szafki","case":"D","number":"sg"},{"form":"szafce","case":"Ms","number":"sg"}]},
+     {"answer":"niską","lemma":"niski","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"pod (куда?)"},"rule":"motion_place_acc","exception":false,"distractors":[{"form":"niski","case":"B","number":"sg","gender":"m-inan"},{"form":"niska","case":"M","number":"sg"},{"form":"niskiej","case":"D","number":"sg"}]}]}
 ]

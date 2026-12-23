@@ -42,5 +42,40 @@
   {"id": "prep_o_acc-011", "text": "Zapytaj listonosza o {0}.", "translation": "Спроси почтальона о посылке.", "source": "llm",
    "slots": [{"answer":"paczkę","lemma":"paczka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"o (pytać o)"},"rule":"prep_o_acc","exception":false,"distractors":[{"form":"paczka","case":"M","number":"sg"},{"form":"paczki","case":"D","number":"sg"},{"form":"paczką","case":"N","number":"sg"}]}]},
   {"id": "prep_o_acc-012", "text": "Oparłem rower o {0}.", "translation": "Я прислонил велосипед к стене.", "source": "llm",
-   "slots": [{"answer":"ścianę","lemma":"ściana","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"o (oprzeć o)"},"rule":"prep_o_acc","exception":false,"distractors":[{"form":"ściana","case":"M","number":"sg"},{"form":"ściany","case":"D","number":"sg"},{"form":"ścianą","case":"N","number":"sg"}]}]}
+   "slots": [{"answer":"ścianę","lemma":"ściana","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"o (oprzeć o)"},"rule":"prep_o_acc","exception":false,"distractors":[{"form":"ściana","case":"M","number":"sg"},{"form":"ściany","case":"D","number":"sg"},{"form":"ścianą","case":"N","number":"sg"}]}]},
+  {"id": "prep_o_acc-013", "text": "Kelner zapytał nas o {0}.", "translation": "Официант спросил нас о заказе.", "source": "llm",
+   "slots": [
+     {"answer":"zamówienie","lemma":"zamówienie","case":"B","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"o (pytać o)"},"rule":"prep_o_acc","exception":false,"distractors":[{"form":"zamówieniu","case":"Ms","number":"sg"},{"form":"zamówienia","case":"D","number":"sg"},{"form":"zamówieniem","case":"N","number":"sg"}]}]},
+  {"id": "prep_o_acc-014", "text": "Od dziecka dbam o {0}.", "translation": "Я с детства забочусь о зубах.", "source": "llm",
+   "slots": [
+     {"answer":"zęby","lemma":"ząb","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"o (dbać o)"},"rule":"prep_o_acc","exception":false,"distractors":[{"form":"zębach","case":"Ms","number":"pl"},{"form":"zębów","case":"D","number":"pl"},{"form":"zębami","case":"N","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "prep_o_acc-015", "text": "Martwię się o {0} badań.", "translation": "Я волнуюсь за результаты анализов.", "source": "llm",
+   "slots": [
+     {"answer":"wyniki","lemma":"wynik","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"o (martwić się o)"},"rule":"prep_o_acc","exception":false,"distractors":[{"form":"wynikach","case":"Ms","number":"pl"},{"form":"wyników","case":"D","number":"pl"},{"form":"wynikami","case":"N","number":"pl"}]}]},
+  {"id": "prep_o_acc-016", "text": "Sąsiedzi pokłócili się o {0}.", "translation": "Соседи поссорились из-за шума.", "source": "llm",
+   "slots": [
+     {"answer":"hałas","lemma":"hałas","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"o (kłócić się o)"},"rule":"prep_o_acc","exception":false,"distractors":[{"form":"hałasie","case":"Ms","number":"sg"},{"form":"hałasu","case":"D","number":"sg"},{"form":"hałasem","case":"N","number":"sg"}]}]},
+  {"id": "prep_o_acc-017", "text": "Staramy się o {0} na mieszkanie.", "translation": "Мы пытаемся получить кредит на квартиру.", "source": "llm",
+   "slots": [
+     {"answer":"kredyt","lemma":"kredyt","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"o (starać się o)"},"rule":"prep_o_acc","exception":false,"distractors":[{"form":"kredycie","case":"Ms","number":"sg"},{"form":"kredytu","case":"D","number":"sg"},{"form":"kredytem","case":"N","number":"sg"}]}]},
+  {"id": "prep_o_acc-018", "text": "Potknąłem się o {1} {0}.", "translation": "Я споткнулся о большой камень.", "source": "llm",
+   "slots": [
+     {"answer":"kamień","lemma":"kamień","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"o (potknąć się o)"},"rule":"prep_o_acc","exception":false,"distractors":[{"form":"kamieniu","case":"Ms","number":"sg"},{"form":"kamienia","case":"D","number":"sg"},{"form":"kamieniem","case":"N","number":"sg"}]},
+     {"answer":"duży","lemma":"duży","case":"B","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"o (potknąć się o)"},"rule":"prep_o_acc","exception":false,"distractors":[{"form":"dużą","case":"B","number":"sg","gender":"f"},{"form":"dużego","case":"D","number":"sg"},{"form":"dużym","case":"N","number":"sg"}]}]},
+  {"id": "prep_o_acc-019", "text": "Poproś w sklepie o {0}.", "translation": "Попроси в магазине счёт-фактуру.", "source": "llm",
+   "slots": [
+     {"answer":"fakturę","lemma":"faktura","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"o (prosić o)"},"rule":"prep_o_acc","exception":false,"distractors":[{"form":"fakturze","case":"Ms","number":"sg"},{"form":"fakturą","case":"N","number":"sg"},{"form":"faktura","case":"M","number":"sg"}]}]},
+  {"id": "prep_o_acc-020", "text": "Ten dywan jest o {0} za długi.", "translation": "Этот ковёр на метр длиннее, чем нужно.", "source": "llm",
+   "slots": [
+     {"answer":"metr","lemma":"metr","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"o (разница)"},"rule":"prep_o_acc","exception":false,"distractors":[{"form":"metrze","case":"Ms","number":"sg"},{"form":"metra","case":"D","number":"sg"},{"form":"metrem","case":"N","number":"sg"}]}]},
+  {"id": "prep_o_acc-021", "text": "Zapytaj w recepcji o {1} {0}.", "translation": "Спроси на ресепшене про свободные номера.", "source": "llm",
+   "slots": [
+     {"answer":"pokoje","lemma":"pokój","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"o (pytać o)"},"rule":"prep_o_acc","exception":false,"distractors":[{"form":"pokojach","case":"Ms","number":"pl"},{"form":"pokojów","case":"D","number":"pl"},{"form":"pokojami","case":"N","number":"pl"}],"tags":["alternation"]},
+     {"answer":"wolne","lemma":"wolny","case":"B","number":"pl","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"o (pytać o)"},"rule":"prep_o_acc","exception":false,"distractors":[{"form":"wolnych","case":"B","number":"pl","gender":"m-pers"},{"form":"wolnymi","case":"N","number":"pl"},{"form":"wolnym","case":"C","number":"pl"}]}]},
+  {"id": "prep_o_acc-022", "text": "Bardzo martwimy się o {0}.", "translation": "Мы очень беспокоимся о бабушке с дедушкой.", "source": "llm",
+   "slots": [
+     {"answer":"dziadków","lemma":"dziadek","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"prep","word":"o (martwić się o)"},"rule":"prep_o_acc","exception":false,"distractors":[{"form":"dziadkach","case":"Ms","number":"pl"},{"form":"dziadkami","case":"N","number":"pl"},{"form":"dziadkowie","case":"M","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "prep_o_acc-023", "text": "Mąż jest zazdrosny o mojego {0}.", "translation": "Муж ревнует меня к моему коллеге.", "source": "llm",
+   "slots": [
+     {"answer":"kolegę","lemma":"kolega","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"prep","word":"o (zazdrosny o)"},"rule":"prep_o_acc","exception":true,"exceptionNote":"kolega: мужской род на -a — kolegę, но mojego","distractors":[{"form":"koledze","case":"Ms","number":"sg"},{"form":"kolegi","case":"D","number":"sg"},{"form":"kolegą","case":"N","number":"sg"}]}]}
 ]

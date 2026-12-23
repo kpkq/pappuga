@@ -59,5 +59,44 @@
    "slots": [{"answer":"pytanie","lemma":"pytanie","case":"B","number":"sg","gender":"n","pos":"noun","trigger":{"type":"verb","word":"odpowiadać na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"pytania","case":"D","number":"sg"},{"form":"pytaniem","case":"N","number":"sg"},{"form":"pytaniu","case":"Ms","number":"sg"}]}]},
   {"id": "verb_na_acc-020", "text": "Turyści narzekali na {1} {0}.", "translation": "Туристы жаловались на плохую погоду.", "source": "llm",
    "slots": [{"answer":"pogodę","lemma":"pogoda","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"narzekać na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"pogoda","case":"M","number":"sg"},{"form":"pogody","case":"D","number":"sg"},{"form":"pogodą","case":"N","number":"sg"}]},
-     {"answer":"złą","lemma":"zły","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"narzekać na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"zły","case":"B","number":"sg","gender":"m-inan"},{"form":"zła","case":"M","number":"sg"},{"form":"złej","case":"D","number":"sg"}]}]}
+     {"answer":"złą","lemma":"zły","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"narzekać na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"zły","case":"B","number":"sg","gender":"m-inan"},{"form":"zła","case":"M","number":"sg"},{"form":"złej","case":"D","number":"sg"}]}]},
+  {"id": "verb_na_acc-021", "text": "Pół biura choruje na {0}.", "translation": "Половина офиса болеет гриппом.", "source": "llm",
+   "slots": [
+     {"answer":"grypę","lemma":"grypa","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"chorować na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"grypie","case":"Ms","number":"sg"},{"form":"grypą","case":"N","number":"sg"},{"form":"grypa","case":"M","number":"sg"}]}]},
+  {"id": "verb_na_acc-022", "text": "Nie stać nas na {1} {0}.", "translation": "Мы не можем позволить себе дорогой ремонт.", "source": "llm",
+   "slots": [
+     {"answer":"remont","lemma":"remont","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"stać na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"remoncie","case":"Ms","number":"sg"},{"form":"remontu","case":"D","number":"sg"},{"form":"remontem","case":"N","number":"sg"}]},
+     {"answer":"drogi","lemma":"drogi","case":"B","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"stać na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"drogą","case":"B","number":"sg","gender":"f"},{"form":"drogiego","case":"D","number":"sg"},{"form":"drogim","case":"N","number":"sg"}]}]},
+  {"id": "verb_na_acc-023", "text": "Zasłużyłaś na {0}.", "translation": "Ты заслужила награду.", "source": "llm",
+   "slots": [
+     {"answer":"nagrodę","lemma":"nagroda","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"zasłużyć na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"nagrodzie","case":"Ms","number":"sg"},{"form":"nagrodą","case":"N","number":"sg"},{"form":"nagroda","case":"M","number":"sg"}]}]},
+  {"id": "verb_na_acc-024", "text": "Zapisałem się na {0} gotowania.", "translation": "Я записался на курсы кулинарии.", "source": "llm",
+   "slots": [
+     {"answer":"kurs","lemma":"kurs","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"zapisać się na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"kursie","case":"Ms","number":"sg"},{"form":"kursu","case":"D","number":"sg"},{"form":"kursem","case":"N","number":"sg"}]}]},
+  {"id": "verb_na_acc-025", "text": "Uważaj na {0}, są śliskie!", "translation": "Осторожно на лестнице, она скользкая!", "source": "llm",
+   "slots": [
+     {"answer":"schody","lemma":"schody","case":"B","number":"pl","gender":"n","pos":"noun","trigger":{"type":"verb","word":"uważać na"},"rule":"verb_na_acc","exception":true,"exceptionNote":"schody — только мн. ч., Biernik = Mianownik","distractors":[{"form":"schodach","case":"Ms","number":"pl"},{"form":"schodów","case":"D","number":"pl"},{"form":"schodami","case":"N","number":"pl"}]}]},
+  {"id": "verb_na_acc-026", "text": "Od tygodnia czekam na {1} {0}.", "translation": "Я уже неделю жду важную посылку.", "source": "llm",
+   "slots": [
+     {"answer":"przesyłkę","lemma":"przesyłka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"czekać na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"przesyłce","case":"Ms","number":"sg"},{"form":"przesyłki","case":"D","number":"sg"},{"form":"przesyłką","case":"N","number":"sg"}]},
+     {"answer":"ważną","lemma":"ważny","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"czekać na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"ważny","case":"B","number":"sg","gender":"m-inan"},{"form":"ważna","case":"M","number":"sg"},{"form":"ważnej","case":"D","number":"sg"}]}]},
+  {"id": "verb_na_acc-027", "text": "Moja córka jest uczulona na {0}.", "translation": "У моей дочки аллергия на орехи.", "source": "llm",
+   "slots": [
+     {"answer":"orzechy","lemma":"orzech","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"uczulony na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"orzechach","case":"Ms","number":"pl"},{"form":"orzechów","case":"D","number":"pl"},{"form":"orzechami","case":"N","number":"pl"}]}]},
+  {"id": "verb_na_acc-028", "text": "Mam ochotę na {1} {0}.", "translation": "Мне хочется холодного лимонада.", "source": "llm",
+   "slots": [
+     {"answer":"lemoniadę","lemma":"lemoniada","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"mieć ochotę na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"lemoniadzie","case":"Ms","number":"sg"},{"form":"lemoniady","case":"D","number":"sg"},{"form":"lemoniadą","case":"N","number":"sg"}]},
+     {"answer":"zimną","lemma":"zimny","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"mieć ochotę na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"zimny","case":"B","number":"sg","gender":"m-inan"},{"form":"zimna","case":"M","number":"sg"},{"form":"zimnej","case":"D","number":"sg"}]}]},
+  {"id": "verb_na_acc-029", "text": "Mama jest zła na {0}.", "translation": "Мама злится на папу.", "source": "llm",
+   "slots": [
+     {"answer":"tatę","lemma":"tata","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"zły na"},"rule":"verb_na_acc","exception":true,"exceptionNote":"tata: мужской род на -a — tatę","distractors":[{"form":"tacie","case":"Ms","number":"sg"},{"form":"taty","case":"D","number":"sg"},{"form":"tatą","case":"N","number":"sg"}]}]},
+  {"id": "verb_na_acc-030", "text": "Goście hotelu narzekali na {0}.", "translation": "Постояльцы отеля жаловались на шум.", "source": "llm",
+   "slots": [
+     {"answer":"hałas","lemma":"hałas","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"narzekać na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"hałasie","case":"Ms","number":"sg"},{"form":"hałasu","case":"D","number":"sg"},{"form":"hałasem","case":"N","number":"sg"}]}]},
+  {"id": "verb_na_acc-031", "text": "Nigdy nie głosowałem na tę {0}.", "translation": "Я никогда не голосовал за эту партию.", "source": "llm",
+   "slots": [
+     {"answer":"partię","lemma":"partia","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"głosować na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"partii","case":"Ms","number":"sg"},{"form":"partią","case":"N","number":"sg"},{"form":"partia","case":"M","number":"sg"}]}]},
+  {"id": "verb_na_acc-032", "text": "W nocy patrzyliśmy na {0}.", "translation": "Ночью мы смотрели на звёзды.", "source": "llm",
+   "slots": [
+     {"answer":"gwiazdy","lemma":"gwiazda","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"verb","word":"patrzeć na"},"rule":"verb_na_acc","exception":false,"distractors":[{"form":"gwiazdach","case":"Ms","number":"pl"},{"form":"gwiazd","case":"D","number":"pl"},{"form":"gwiazdami","case":"N","number":"pl"}]}]}
 ]

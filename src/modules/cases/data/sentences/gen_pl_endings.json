@@ -1,0 +1,78 @@
+[
+  {"id": "gen_pl_endings-001", "text": "W szafce nie ma {1} {0}.", "translation": "В шкафчике нет чистых стаканов.", "source": "llm",
+   "slots": [
+     {"answer":"szklanek","lemma":"szklanka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"negation","word":"nie ma"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"szklanki","case":"B","number":"pl"},{"form":"szklankami","case":"N","number":"pl"},{"form":"szklankom","case":"C","number":"pl"}],"tags":["alternation"]},
+     {"answer":"czystych","lemma":"czysty","case":"D","number":"pl","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"negation","word":"nie ma"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"czystej","case":"D","number":"sg","gender":"f"},{"form":"czyste","case":"M","number":"pl"},{"form":"czystymi","case":"N","number":"pl"}]}]},
+  {"id": "gen_pl_endings-002", "text": "Ten dom ma dużo {0}.", "translation": "В этом доме много окон.", "source": "llm",
+   "slots": [
+     {"answer":"okien","lemma":"okno","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"quantity","word":"dużo"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"okna","case":"B","number":"pl"},{"form":"oknami","case":"N","number":"pl"},{"form":"oknom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "gen_pl_endings-003", "text": "Zamówiliśmy pięć {0} na imprezę.", "translation": "Мы заказали пять пицц на вечеринку.", "source": "llm",
+   "slots": [
+     {"answer":"pizz","lemma":"pizza","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"numeral","word":"pięć"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"pizze","case":"B","number":"pl"},{"form":"pizzami","case":"N","number":"pl"},{"form":"pizzom","case":"C","number":"pl"}]}]},
+  {"id": "gen_pl_endings-004", "text": "Nie mam przy sobie {0}.", "translation": "У меня нет с собой монет.", "source": "llm",
+   "slots": [
+     {"answer":"monet","lemma":"moneta","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"negation","word":"nie mam"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"monetami","case":"N","number":"pl"},{"form":"monetom","case":"C","number":"pl"},{"form":"monetach","case":"Ms","number":"pl"}]}]},
+  {"id": "gen_pl_endings-005", "text": "Kup kilogram {0}.", "translation": "Купи килограмм груш.", "source": "llm",
+   "slots": [
+     {"answer":"gruszek","lemma":"gruszka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"quantity","word":"kilogram"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"gruszki","case":"B","number":"pl"},{"form":"gruszkami","case":"N","number":"pl"},{"form":"gruszkom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "gen_pl_endings-006", "text": "Wynieś worek {1} {0}.", "translation": "Вынеси мешок пустых бутылок.", "source": "llm",
+   "slots": [
+     {"answer":"butelek","lemma":"butelka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"quantity","word":"worek"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"butelki","case":"B","number":"pl"},{"form":"butelkami","case":"N","number":"pl"},{"form":"butelkom","case":"C","number":"pl"}],"tags":["alternation"]},
+     {"answer":"pustych","lemma":"pusty","case":"D","number":"pl","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"quantity","word":"worek"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"pustej","case":"D","number":"sg","gender":"f"},{"form":"puste","case":"M","number":"pl"},{"form":"pustymi","case":"N","number":"pl"}]}]},
+  {"id": "gen_pl_endings-007", "text": "Nie znoszę waszych ciągłych {0}.", "translation": "Терпеть не могу ваши постоянные ссоры.", "source": "llm",
+   "slots": [
+     {"answer":"kłótni","lemma":"kłótnia","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"negation","word":"nie znoszę"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"kłótnie","case":"B","number":"pl"},{"form":"kłótniami","case":"N","number":"pl"},{"form":"kłótniom","case":"C","number":"pl"}]}]},
+  {"id": "gen_pl_endings-008", "text": "W tym roku w lesie nie było {0}.", "translation": "В этом году в лесу не было черники.", "source": "llm",
+   "slots": [
+     {"answer":"jagód","lemma":"jagoda","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"negation","word":"nie było"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"jagodami","case":"N","number":"pl"},{"form":"jagodom","case":"C","number":"pl"},{"form":"jagodach","case":"Ms","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "gen_pl_endings-009", "text": "Zwykle nie oglądam {0}.", "translation": "Обычно я не смотрю рекламу.", "source": "llm",
+   "slots": [
+     {"answer":"reklam","lemma":"reklama","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"negation","word":"nie oglądam"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"reklamami","case":"N","number":"pl"},{"form":"reklamom","case":"C","number":"pl"},{"form":"reklamach","case":"Ms","number":"pl"}]}]},
+  {"id": "gen_pl_endings-010", "text": "Nasza firma szuka {0}.", "translation": "Наша фирма ищет переводчиков.", "source": "llm",
+   "slots": [
+     {"answer":"tłumaczy","lemma":"tłumacz","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"szukać"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"tłumacze","case":"M","number":"pl"},{"form":"tłumaczami","case":"N","number":"pl"},{"form":"tłumaczom","case":"C","number":"pl"}],"variants":["tłumaczów"]}]},
+  {"id": "gen_pl_endings-011", "text": "To wejście jest tylko dla {0}.", "translation": "Этот вход только для болельщиков.", "source": "llm",
+   "slots": [
+     {"answer":"kibiców","lemma":"kibic","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"prep","word":"dla"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"kibice","case":"M","number":"pl"},{"form":"kibicami","case":"N","number":"pl"},{"form":"kibicom","case":"C","number":"pl"}]}]},
+  {"id": "gen_pl_endings-012", "text": "Nie kupuj dziecku tylu {0}.", "translation": "Не покупай ребёнку столько игрушек.", "source": "llm",
+   "slots": [
+     {"answer":"zabawek","lemma":"zabawka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"quantity","word":"tylu"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"zabawki","case":"B","number":"pl"},{"form":"zabawkami","case":"N","number":"pl"},{"form":"zabawkom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "gen_pl_endings-013", "text": "Sałatkę robię z {1} {0}.", "translation": "Салат я делаю из молодой картошки.", "source": "llm",
+   "slots": [
+     {"answer":"ziemniaków","lemma":"ziemniak","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"z (из чего?)"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"ziemniaki","case":"B","number":"pl"},{"form":"ziemniakami","case":"N","number":"pl"},{"form":"ziemniakom","case":"C","number":"pl"}]},
+     {"answer":"młodych","lemma":"młody","case":"D","number":"pl","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"z (из чего?)"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"młodego","case":"D","number":"sg","gender":"m-inan"},{"form":"młode","case":"M","number":"pl"},{"form":"młodymi","case":"N","number":"pl"}]}]},
+  {"id": "gen_pl_endings-014", "text": "Śmietnik stoi obok {0}.", "translation": "Мусорка стоит рядом с гаражами.", "source": "llm",
+   "slots": [
+     {"answer":"garaży","lemma":"garaż","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"obok"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"garaże","case":"B","number":"pl"},{"form":"garażami","case":"N","number":"pl"},{"form":"garażom","case":"C","number":"pl"}],"variants":["garażów"]}]},
+  {"id": "gen_pl_endings-015", "text": "Bez {0} nic nie widzę.", "translation": "Без очков я ничего не вижу.", "source": "llm",
+   "slots": [
+     {"answer":"okularów","lemma":"okulary","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"prep","word":"bez"},"rule":"gen_pl_endings","exception":true,"exceptionNote":"okulary — только мн. ч.: okularów","distractors":[{"form":"okulary","case":"B","number":"pl"},{"form":"okularami","case":"N","number":"pl"},{"form":"okularom","case":"C","number":"pl"}]}]},
+  {"id": "gen_pl_endings-016", "text": "Nie mogę dopiąć tych {0}.", "translation": "Не могу застегнуть эти брюки.", "source": "llm",
+   "slots": [
+     {"answer":"spodni","lemma":"spodnie","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"negation","word":"nie mogę dopiąć"},"rule":"gen_pl_endings","exception":true,"exceptionNote":"spodnie — только мн. ч.: spodni (без окончания)","distractors":[{"form":"spodnie","case":"B","number":"pl"},{"form":"spodniami","case":"N","number":"pl"},{"form":"spodniom","case":"C","number":"pl"}]}]},
+  {"id": "gen_pl_endings-017", "text": "Proszę nie otwierać tych {0}.", "translation": "Пожалуйста, не открывайте эту дверь.", "source": "llm",
+   "slots": [
+     {"answer":"drzwi","lemma":"drzwi","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"negation","word":"nie otwierać"},"rule":"gen_pl_endings","exception":true,"exceptionNote":"drzwi — только мн. ч.; Dopełniacz совпадает с Mianownikiem: drzwi","distractors":[{"form":"drzwiami","case":"N","number":"pl"},{"form":"drzwiom","case":"C","number":"pl"},{"form":"drzwiach","case":"Ms","number":"pl"}]}]},
+  {"id": "gen_pl_endings-018", "text": "Do {0} zostały dwa tygodnie.", "translation": "До праздников осталось две недели.", "source": "llm",
+   "slots": [
+     {"answer":"świąt","lemma":"święto","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"prep","word":"do"},"rule":"gen_pl_endings","exception":true,"exceptionNote":"święto → мн. ч. święta, Dopełniacz świąt (ę → ą)","distractors":[{"form":"świętami","case":"N","number":"pl"},{"form":"świętom","case":"C","number":"pl"},{"form":"świętach","case":"Ms","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "gen_pl_endings-019", "text": "Potrzebujemy więcej {0} do pracy.", "translation": "Нам нужно больше рабочих рук.", "source": "llm",
+   "slots": [
+     {"answer":"rąk","lemma":"ręka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"quantity","word":"więcej"},"rule":"gen_pl_endings","exception":true,"exceptionNote":"ręka → мн. ч. ręce, Dopełniacz rąk (ę → ą)","distractors":[{"form":"ręce","case":"B","number":"pl"},{"form":"rękami","case":"N","number":"pl"},{"form":"rękom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "gen_pl_endings-020", "text": "Hotel zimą nie ma {0}.", "translation": "Зимой в отеле нет гостей.", "source": "llm",
+   "slots": [
+     {"answer":"gości","lemma":"gość","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"negation","word":"nie ma"},"rule":"gen_pl_endings","exception":true,"exceptionNote":"gość → мн. ч. goście, Dopełniacz gości (не gościów)","distractors":[{"form":"goście","case":"M","number":"pl"},{"form":"gośćmi","case":"N","number":"pl"},{"form":"gościom","case":"C","number":"pl"}]}]},
+  {"id": "gen_pl_endings-021", "text": "Dostałam list od {0}.", "translation": "Я получила письмо от сестёр.", "source": "llm",
+   "slots": [
+     {"answer":"sióstr","lemma":"siostra","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"od"},"rule":"gen_pl_endings","exception":true,"exceptionNote":"siostra → Dopełniacz мн. ч. sióstr (без окончания, o → ó)","distractors":[{"form":"siostrami","case":"N","number":"pl"},{"form":"siostrom","case":"C","number":"pl"},{"form":"siostrach","case":"Ms","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "gen_pl_endings-022", "text": "Zabrakło {0} dla wszystkich.", "translation": "На всех не хватило стульев.", "source": "llm",
+   "slots": [
+     {"answer":"krzeseł","lemma":"krzesło","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"verb","word":"zabraknąć"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"krzesłami","case":"N","number":"pl"},{"form":"krzesłom","case":"C","number":"pl"},{"form":"krzesłach","case":"Ms","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "gen_pl_endings-023", "text": "Szukam {1} {0} na ścianę.", "translation": "Я ищу красивые фотографии на стену.", "source": "llm",
+   "slots": [
+     {"answer":"zdjęć","lemma":"zdjęcie","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"verb","word":"szukać"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"zdjęcia","case":"B","number":"pl"},{"form":"zdjęciami","case":"N","number":"pl"},{"form":"zdjęciom","case":"C","number":"pl"}],"tags":["alternation"]},
+     {"answer":"ładnych","lemma":"ładny","case":"D","number":"pl","gender":"n","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"szukać"},"rule":"gen_pl_endings","exception":false,"distractors":[{"form":"ładnego","case":"D","number":"sg","gender":"n"},{"form":"ładne","case":"M","number":"pl"},{"form":"ładnymi","case":"N","number":"pl"}]}]},
+  {"id": "gen_pl_endings-024", "text": "W Krakowie jest wiele {0}.", "translation": "В Кракове много музеев.", "source": "llm",
+   "slots": [
+     {"answer":"muzeów","lemma":"muzeum","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"quantity","word":"wiele"},"rule":"gen_pl_endings","exception":true,"exceptionNote":"muzeum: в ед. ч. не склоняется, во мн. ч. muzea, muzeów","distractors":[{"form":"muzea","case":"B","number":"pl"},{"form":"muzeami","case":"N","number":"pl"},{"form":"muzeom","case":"C","number":"pl"}]}]}
+]

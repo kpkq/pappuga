@@ -27,5 +27,40 @@
   {"id": "prep_po_acc-019", "text": "Sąsiad poszedł do garażu po {0}.", "translation": "Сосед пошёл в гараж за стремянкой.", "source": "llm",
    "slots": [{"answer":"drabinę","lemma":"drabina","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"po (pójść po)"},"rule":"prep_po_acc","exception":false,"distractors":[{"form":"drabina","case":"M","number":"sg"},{"form":"drabiny","case":"D","number":"sg"},{"form":"drabiną","case":"N","number":"sg"}]}]},
   {"id": "prep_po_acc-020", "text": "Autobus przyjechał po {0} o ósmej.", "translation": "Автобус приехал за учениками в восемь.", "source": "llm",
-   "slots": [{"answer":"uczniów","lemma":"uczeń","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"prep","word":"po (przyjechać po)"},"rule":"prep_po_acc","exception":false,"tags":["alternation"],"distractors":[{"form":"uczniowie","case":"M","number":"pl"},{"form":"uczniami","case":"N","number":"pl"},{"form":"uczniach","case":"Ms","number":"pl"}]}]}
+   "slots": [{"answer":"uczniów","lemma":"uczeń","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"prep","word":"po (przyjechać po)"},"rule":"prep_po_acc","exception":false,"tags":["alternation"],"distractors":[{"form":"uczniowie","case":"M","number":"pl"},{"form":"uczniami","case":"N","number":"pl"},{"form":"uczniach","case":"Ms","number":"pl"}]}]},
+  {"id": "prep_po_acc-021", "text": "Wyskoczę do piekarni po {0}.", "translation": "Сбегаю в булочную за булочками.", "source": "llm",
+   "slots": [
+     {"answer":"bułki","lemma":"bułka","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"po (wyskoczyć po)"},"rule":"prep_po_acc","exception":false,"distractors":[{"form":"bułkach","case":"Ms","number":"pl"},{"form":"bułkami","case":"N","number":"pl"},{"form":"bułek","case":"D","number":"pl"}]}]},
+  {"id": "prep_po_acc-022", "text": "Idę na pocztę po {0}.", "translation": "Я иду на почту за посылкой.", "source": "llm",
+   "slots": [
+     {"answer":"przesyłkę","lemma":"przesyłka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"po (iść po)"},"rule":"prep_po_acc","exception":false,"distractors":[{"form":"przesyłce","case":"Ms","number":"sg"},{"form":"przesyłką","case":"N","number":"sg"},{"form":"przesyłka","case":"M","number":"sg"}]}]},
+  {"id": "prep_po_acc-023", "text": "Wróciłem do biura po {0}.", "translation": "Я вернулся в офис за зарядкой.", "source": "llm",
+   "slots": [
+     {"answer":"ładowarkę","lemma":"ładowarka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"po (wrócić po)"},"rule":"prep_po_acc","exception":false,"distractors":[{"form":"ładowarce","case":"Ms","number":"sg"},{"form":"ładowarką","case":"N","number":"sg"},{"form":"ładowarka","case":"M","number":"sg"}]}]},
+  {"id": "prep_po_acc-024", "text": "Zadzwońcie po {0}!", "translation": "Вызовите скорую!", "source": "llm",
+   "slots": [
+     {"answer":"karetkę","lemma":"karetka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"po (zadzwonić po)"},"rule":"prep_po_acc","exception":false,"distractors":[{"form":"karetce","case":"Ms","number":"sg"},{"form":"karetką","case":"N","number":"sg"},{"form":"karetka","case":"M","number":"sg"}]}]},
+  {"id": "prep_po_acc-025", "text": "Pojadę na stację po {0}.", "translation": "Я поеду на станцию за папой.", "source": "llm",
+   "slots": [
+     {"answer":"tatę","lemma":"tata","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"prep","word":"po (jechać po)"},"rule":"prep_po_acc","exception":true,"exceptionNote":"tata: мужской род на -a — tatę","distractors":[{"form":"tacie","case":"Ms","number":"sg"},{"form":"tatą","case":"N","number":"sg"},{"form":"taty","case":"D","number":"sg"}]}]},
+  {"id": "prep_po_acc-026", "text": "Stoimy w kolejce po {1} {0}.", "translation": "Мы стоим в очереди за новым паспортом.", "source": "llm",
+   "slots": [
+     {"answer":"paszport","lemma":"paszport","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"po (stać po)"},"rule":"prep_po_acc","exception":false,"distractors":[{"form":"paszporcie","case":"Ms","number":"sg"},{"form":"paszportem","case":"N","number":"sg"},{"form":"paszportu","case":"D","number":"sg"}]},
+     {"answer":"nowy","lemma":"nowy","case":"B","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"po (stać po)"},"rule":"prep_po_acc","exception":false,"distractors":[{"form":"nową","case":"B","number":"sg","gender":"f"},{"form":"nowego","case":"D","number":"sg"},{"form":"nowym","case":"N","number":"sg"}]}]},
+  {"id": "prep_po_acc-027", "text": "Poszła do biblioteki po {0}.", "translation": "Она пошла в библиотеку за словарями.", "source": "llm",
+   "slots": [
+     {"answer":"słowniki","lemma":"słownik","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"po (pójść po)"},"rule":"prep_po_acc","exception":false,"distractors":[{"form":"słownikach","case":"Ms","number":"pl"},{"form":"słownikami","case":"N","number":"pl"},{"form":"słowników","case":"D","number":"pl"}]}]},
+  {"id": "prep_po_acc-028", "text": "Sięgnął po {0} i wyłączył telewizor.", "translation": "Он потянулся за пультом и выключил телевизор.", "source": "llm",
+   "slots": [
+     {"answer":"pilota","lemma":"pilot","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"prep","word":"po (sięgnąć po)"},"rule":"prep_po_acc","exception":true,"exceptionNote":"pilot (пульт) — неодушевлённое, но Biernik обычно на -a: pilota; допустимо и pilot","distractors":[{"form":"pilocie","case":"Ms","number":"sg"},{"form":"pilotem","case":"N","number":"sg"},{"form":"pilotowi","case":"C","number":"sg"}],"variants":["pilot"]}]},
+  {"id": "prep_po_acc-029", "text": "Jutro przyjdę po swoje {0}.", "translation": "Завтра я приду за своими вещами.", "source": "llm",
+   "slots": [
+     {"answer":"rzeczy","lemma":"rzecz","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"po (przyjść po)"},"rule":"prep_po_acc","exception":false,"distractors":[{"form":"rzeczach","case":"Ms","number":"pl"},{"form":"rzeczami","case":"N","number":"pl"},{"form":"rzeczom","case":"C","number":"pl"}]}]},
+  {"id": "prep_po_acc-030", "text": "Skocz do piwnicy po {0}.", "translation": "Сбегай в подвал за картошкой.", "source": "llm",
+   "slots": [
+     {"answer":"ziemniaki","lemma":"ziemniak","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"po (skoczyć po)"},"rule":"prep_po_acc","exception":false,"distractors":[{"form":"ziemniakach","case":"Ms","number":"pl"},{"form":"ziemniakami","case":"N","number":"pl"},{"form":"ziemniaków","case":"D","number":"pl"}]}]},
+  {"id": "prep_po_acc-031", "text": "Szef wysłał asystentkę po {1} {0}.", "translation": "Начальник послал ассистентку за крепким кофе.", "source": "llm",
+   "slots": [
+     {"answer":"kawę","lemma":"kawa","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"po (wysłać po)"},"rule":"prep_po_acc","exception":false,"distractors":[{"form":"kawie","case":"Ms","number":"sg"},{"form":"kawą","case":"N","number":"sg"},{"form":"kawy","case":"D","number":"sg"}]},
+     {"answer":"mocną","lemma":"mocny","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"po (wysłać po)"},"rule":"prep_po_acc","exception":false,"distractors":[{"form":"mocny","case":"B","number":"sg","gender":"m-inan"},{"form":"mocna","case":"M","number":"sg"},{"form":"mocnej","case":"D","number":"sg"}]}]}
 ]

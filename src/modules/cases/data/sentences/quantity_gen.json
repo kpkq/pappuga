@@ -90,5 +90,46 @@
    "slots": [{"answer":"hoteli","lemma":"hotel","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"quantity","word":"mało"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"hotele","case":"M","number":"pl"},{"form":"hotelami","case":"N","number":"pl"},{"form":"hotelom","case":"C","number":"pl"}]},
      {"answer":"tanich","lemma":"tani","case":"D","number":"pl","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"quantity","word":"mało"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"tanie","case":"M","number":"pl"},{"form":"tanimi","case":"N","number":"pl"},{"form":"tanim","case":"C","number":"pl"}]}]},
   {"id": "quantity_gen-020", "text": "Poproszę kilogram {0}.", "translation": "Килограмм помидоров, пожалуйста.", "source": "llm",
-   "slots": [{"answer":"pomidorów","lemma":"pomidor","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"quantity","word":"kilogram"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"pomidory","case":"M","number":"pl"},{"form":"pomidorami","case":"N","number":"pl"},{"form":"pomidorom","case":"C","number":"pl"}]}]}
+   "slots": [{"answer":"pomidorów","lemma":"pomidor","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"quantity","word":"kilogram"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"pomidory","case":"M","number":"pl"},{"form":"pomidorami","case":"N","number":"pl"},{"form":"pomidorom","case":"C","number":"pl"}]}]},
+  {"id": "quantity_gen-021", "text": "Poproszę kawałek {0}.", "translation": "Кусок сырника, пожалуйста.", "source": "llm",
+   "slots": [
+     {"answer":"sernika","lemma":"sernik","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"quantity","word":"kawałek"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"sernik","case":"B","number":"sg"},{"form":"sernikiem","case":"N","number":"sg"},{"form":"sernikowi","case":"C","number":"sg"}]}]},
+  {"id": "quantity_gen-022", "text": "Kup paczkę {0}.", "translation": "Купи пачку макарон.", "source": "llm",
+   "slots": [
+     {"answer":"makaronu","lemma":"makaron","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"quantity","word":"paczkę"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"makaron","case":"B","number":"sg"},{"form":"makaronem","case":"N","number":"sg"},{"form":"makaronowi","case":"C","number":"sg"}]}]},
+  {"id": "quantity_gen-023", "text": "Mam do pana parę {0}.", "translation": "У меня к вам несколько вопросов.", "source": "llm",
+   "slots": [
+     {"answer":"pytań","lemma":"pytanie","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"quantity","word":"parę"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"pytania","case":"B","number":"pl"},{"form":"pytaniami","case":"N","number":"pl"},{"form":"pytaniom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "quantity_gen-024", "text": "W piwnicy stoi kilkanaście {0}.", "translation": "В подвале стоит десятка полтора бутылок.", "source": "llm",
+   "slots": [
+     {"answer":"butelek","lemma":"butelka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"quantity","word":"kilkanaście"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"butelki","case":"B","number":"pl"},{"form":"butelkami","case":"N","number":"pl"},{"form":"butelkom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "quantity_gen-025", "text": "Dodaj do herbaty łyżkę {0}.", "translation": "Добавь в чай ложку мёда.", "source": "llm",
+   "slots": [
+     {"answer":"miodu","lemma":"miód","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"quantity","word":"łyżkę"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"miód","case":"B","number":"sg"},{"form":"miodem","case":"N","number":"sg"},{"form":"miodowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "quantity_gen-026", "text": "W szufladzie leży mnóstwo {0}.", "translation": "В ящике лежит множество носков.", "source": "llm",
+   "slots": [
+     {"answer":"skarpetek","lemma":"skarpetka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"quantity","word":"mnóstwo"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"skarpetki","case":"B","number":"pl"},{"form":"skarpetkami","case":"N","number":"pl"},{"form":"skarpetkom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "quantity_gen-027", "text": "Na obiad zjadłem talerz {1} {0}.", "translation": "На обед я съел тарелку горячего бульона.", "source": "llm",
+   "slots": [
+     {"answer":"rosołu","lemma":"rosół","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"quantity","word":"talerz"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"rosół","case":"B","number":"sg"},{"form":"rosołem","case":"N","number":"sg"},{"form":"rosołowi","case":"C","number":"sg"}],"tags":["alternation"]},
+     {"answer":"gorącego","lemma":"gorący","case":"D","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"quantity","word":"talerz"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"gorącej","case":"D","number":"sg","gender":"f"},{"form":"gorący","case":"M","number":"sg"},{"form":"gorącym","case":"N","number":"sg"}]}]},
+  {"id": "quantity_gen-028", "text": "Wiele {0} uczy się polskiego.", "translation": "Многие люди учат польский.", "source": "llm",
+   "slots": [
+     {"answer":"osób","lemma":"osoba","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"quantity","word":"wiele"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"osoby","case":"B","number":"pl"},{"form":"osobami","case":"N","number":"pl"},{"form":"osobom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "quantity_gen-029", "text": "Mam jeszcze za mało {0}.", "translation": "У меня ещё слишком мало опыта.", "source": "llm",
+   "slots": [
+     {"answer":"doświadczenia","lemma":"doświadczenie","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"quantity","word":"mało"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"doświadczenie","case":"B","number":"sg"},{"form":"doświadczeniem","case":"N","number":"sg"},{"form":"doświadczeniu","case":"C","number":"sg"}]}]},
+  {"id": "quantity_gen-030", "text": "Kupiłam pół kilo {0}.", "translation": "Я купила полкило клубники.", "source": "llm",
+   "slots": [
+     {"answer":"truskawek","lemma":"truskawka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"quantity","word":"pół kilo"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"truskawki","case":"B","number":"pl"},{"form":"truskawkami","case":"N","number":"pl"},{"form":"truskawkom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "quantity_gen-031", "text": "Ilu masz {0}?", "translation": "Сколько у тебя братьев?", "source": "llm",
+   "slots": [
+     {"answer":"braci","lemma":"brat","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"quantity","word":"ilu"},"rule":"quantity_gen","exception":true,"exceptionNote":"brat → мн. ч. bracia, braci","distractors":[{"form":"bracia","case":"M","number":"pl"},{"form":"braćmi","case":"N","number":"pl"},{"form":"braciom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "quantity_gen-032", "text": "Do ciasta potrzebna jest kostka {0}.", "translation": "Для теста нужна пачка масла.", "source": "llm",
+   "slots": [
+     {"answer":"masła","lemma":"masło","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"quantity","word":"kostka"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"masło","case":"B","number":"sg"},{"form":"masłem","case":"N","number":"sg"},{"form":"masłu","case":"C","number":"sg"}]}]},
+  {"id": "quantity_gen-033", "text": "Jedz więcej {1} {0}.", "translation": "Ешь больше свежих фруктов.", "source": "llm",
+   "slots": [
+     {"answer":"owoców","lemma":"owoc","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"quantity","word":"więcej"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"owoce","case":"B","number":"pl"},{"form":"owocami","case":"N","number":"pl"},{"form":"owocom","case":"C","number":"pl"}]},
+     {"answer":"świeżych","lemma":"świeży","case":"D","number":"pl","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"quantity","word":"więcej"},"rule":"quantity_gen","exception":false,"distractors":[{"form":"świeżego","case":"D","number":"sg","gender":"m-inan"},{"form":"świeże","case":"M","number":"pl"},{"form":"świeżymi","case":"N","number":"pl"}]}]}
 ]

@@ -106,5 +106,41 @@
    "slots": [{"answer":"świat","lemma":"świat","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"w (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"świata","case":"D","number":"sg"},{"form":"światem","case":"N","number":"sg"},{"form":"świecie","case":"Ms","number":"sg"}]}]},
   {"id": "motion_acc-020", "text": "Rodzice pojechali w {1} {0}.", "translation": "Родители отправились в долгое путешествие.", "source": "llm",
    "slots": [{"answer":"podróż","lemma":"podróż","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"w (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"podróży","case":"D","number":"sg"},{"form":"podróżą","case":"N","number":"sg"},{"form":"podróże","case":"B","number":"pl"}]},
-     {"answer":"długą","lemma":"długi","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"w (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"długi","case":"B","number":"sg","gender":"m-inan"},{"form":"długa","case":"M","number":"sg"},{"form":"długiej","case":"D","number":"sg"}]}]}
+     {"answer":"długą","lemma":"długi","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"w (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"długi","case":"B","number":"sg","gender":"m-inan"},{"form":"długa","case":"M","number":"sg"},{"form":"długiej","case":"D","number":"sg"}]}]},
+  {"id": "motion_acc-021", "text": "W sobotę idziemy na {0}.", "translation": "В субботу мы идём на стадион.", "source": "llm",
+   "slots": [
+     {"answer":"stadion","lemma":"stadion","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"stadionie","case":"Ms","number":"sg"},{"form":"stadionu","case":"D","number":"sg"},{"form":"stadionem","case":"N","number":"sg"}]}]},
+  {"id": "motion_acc-022", "text": "Wyjdźmy na {0}.", "translation": "Давайте выйдем на террасу.", "source": "llm",
+   "slots": [
+     {"answer":"taras","lemma":"taras","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"tarasie","case":"Ms","number":"sg"},{"form":"tarasu","case":"D","number":"sg"},{"form":"tarasem","case":"N","number":"sg"}]}]},
+  {"id": "motion_acc-023", "text": "Muszę podjechać na {0} benzynową.", "translation": "Мне нужно заехать на заправку.", "source": "llm",
+   "slots": [
+     {"answer":"stację","lemma":"stacja","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"stacji","case":"Ms","number":"sg"},{"form":"stacją","case":"N","number":"sg"},{"form":"stacja","case":"M","number":"sg"}]}]},
+  {"id": "motion_acc-024", "text": "W czerwcu idę na {0} koleżanki.", "translation": "В июне я иду на свадьбу подруги.", "source": "llm",
+   "slots": [
+     {"answer":"ślub","lemma":"ślub","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"ślubie","case":"Ms","number":"sg"},{"form":"ślubu","case":"D","number":"sg"},{"form":"ślubem","case":"N","number":"sg"}]}]},
+  {"id": "motion_acc-025", "text": "Turyści weszli na {1} {0}.", "translation": "Туристы поднялись на высокую башню.", "source": "llm",
+   "slots": [
+     {"answer":"wieżę","lemma":"wieża","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"wieży","case":"Ms","number":"sg"},{"form":"wieżą","case":"N","number":"sg"},{"form":"wieża","case":"M","number":"sg"}]},
+     {"answer":"wysoką","lemma":"wysoki","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"wysoki","case":"B","number":"sg","gender":"m-inan"},{"form":"wysoka","case":"M","number":"sg"},{"form":"wysokiej","case":"D","number":"sg"}]}]},
+  {"id": "motion_acc-026", "text": "We wrześniu lecimy na {0}.", "translation": "В сентябре мы летим на Крит.", "source": "llm",
+   "slots": [
+     {"answer":"Kretę","lemma":"Kreta","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"na (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"Krecie","case":"Ms","number":"sg"},{"form":"Kretą","case":"N","number":"sg"},{"form":"Kreta","case":"M","number":"sg"}]}]},
+  {"id": "motion_acc-027", "text": "Pies pobiegł w {0}.", "translation": "Собака побежала в лес.", "source": "llm",
+   "slots": [
+     {"answer":"las","lemma":"las","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"w (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"lesie","case":"Ms","number":"sg"},{"form":"lasu","case":"D","number":"sg"},{"form":"lasem","case":"N","number":"sg"}]}]},
+  {"id": "motion_acc-028", "text": "Piłka wpadła w {0}.", "translation": "Мяч упал в кусты.", "source": "llm",
+   "slots": [
+     {"answer":"krzaki","lemma":"krzak","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"w (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"krzakach","case":"Ms","number":"pl"},{"form":"krzaków","case":"D","number":"pl"},{"form":"krzakami","case":"N","number":"pl"}]}]},
+  {"id": "motion_acc-029", "text": "Za kioskiem skręć w {1} {0}.", "translation": "За киоском поверни в узкую улочку.", "source": "llm",
+   "slots": [
+     {"answer":"uliczkę","lemma":"uliczka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"w (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"uliczce","case":"Ms","number":"sg"},{"form":"uliczki","case":"D","number":"sg"},{"form":"uliczką","case":"N","number":"sg"}]},
+     {"answer":"wąską","lemma":"wąski","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"w (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"wąski","case":"B","number":"sg","gender":"m-inan"},{"form":"wąska","case":"M","number":"sg"},{"form":"wąskiej","case":"D","number":"sg"}]}]},
+  {"id": "motion_acc-030", "text": "Wsiadłem w {1} {0}.", "translation": "Я сел не в тот трамвай.", "source": "llm",
+   "slots": [
+     {"answer":"tramwaj","lemma":"tramwaj","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"w (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"tramwaju","case":"Ms","number":"sg"},{"form":"tramwajem","case":"N","number":"sg"},{"form":"tramwajowi","case":"C","number":"sg"}]},
+     {"answer":"zły","lemma":"zły","case":"B","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"w (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"złą","case":"B","number":"sg","gender":"f"},{"form":"złego","case":"D","number":"sg"},{"form":"złym","case":"N","number":"sg"}]}]},
+  {"id": "motion_acc-031", "text": "Rakieta poleciała w {0}.", "translation": "Ракета полетела в космос.", "source": "llm",
+   "slots": [
+     {"answer":"kosmos","lemma":"kosmos","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"w (куда?)"},"rule":"motion_acc","exception":false,"distractors":[{"form":"kosmosie","case":"Ms","number":"sg"},{"form":"kosmosu","case":"D","number":"sg"},{"form":"kosmosem","case":"N","number":"sg"}]}]}
 ]

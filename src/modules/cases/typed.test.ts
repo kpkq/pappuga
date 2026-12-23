@@ -7,6 +7,7 @@ import {
   DEFAULT_SETTINGS,
   normalizePos,
   gradeTypeForm,
+  makeExercise,
   numberSlip,
   type DeclineExercise,
   type PronounExercise,
@@ -154,6 +155,36 @@ describe('type-form', () => {
   });
 });
 
+describe('варианты ответа и род у местоимений', () => {
+  const ex = (lemma: string, rule: string, answer: string) => {
+    const s = bank.sentences.find((x) => x.slots[0].rule === rule && x.slots[0].lemma === lemma && x.slots[0].answer === answer)!;
+    return makeExercise(s, 0, 'type-form', () => 0.5) as TypeFormExercise;
+  };
+
+  it('другой верный вариант из того же предложения засчитывается', () => {
+    const e = ex('banan', 'acc_inanimate_a', 'banana');
+    expect(gradeTypeForm(e, 'banana', bank.lexemes).correct).toBe(true);
+    expect(gradeTypeForm(e, 'banan', bank.lexemes).correct).toBe(true);
+    expect(gradeTypeForm(e, 'bananem', bank.lexemes)).toMatchObject({ correct: false, givenCategory: 'N' });
+    // ząb — только как в Mianowniku
+    expect(gradeTypeForm(ex('ząb', 'acc_inanimate_a', 'ząb'), 'zęba', bank.lexemes).correct).toBe(false);
+  });
+
+  it('te вместо ci, dwa вместо dwaj — ошибка рода, а не падежа', () => {
+    for (const [e, given] of [
+      [ex('ten', 'det_pl_gender', 'ci'), 'te'],
+      [ex('dwa', 'num_pl_gender', 'dwaj'), 'dwa'],
+      [ex('wysoki', 'adj_pl_gender', 'wysocy'), 'wysokie'],
+    ] as const) {
+      const a = gradeTypeForm(e, given, bank);
+      expect(a.correct).toBe(false);
+      expect(a.givenCategory).toBeUndefined();
+      expect(a.tags).toContain('error-kind:agreement');
+    }
+    expect(gradeTypeForm(ex('ten', 'det_pl_gender', 'ci'), 'tych', bank)).toMatchObject({ correct: false, givenCategory: 'D' });
+  });
+});
+
 describe('buildExercises для новых режимов', () => {
   it('decline и pronouns', () => {
     const d = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ['decline'], count: 15 }) as DeclineExercise[];
@@ -171,8 +202,10 @@ describe('buildExercises для новых режимов', () => {
     // ничего не выбрано — все слоты, в том числе числительные; пара «прил. + сущ.» — одно задание
     const paired = bank.sentences.flatMap((s) => s.slots).filter((sl) => sl.pos === 'adj' && sl.agreesWith !== undefined).length;
     expect(countAvailable(bank, DEFAULT_SETTINGS)).toBe(bank.sentences.flatMap((s) => s.slots).length - paired);
-    // сущ. + прил. — все существительные, пара — одно задание; «Только словосочетания» — только пары
-    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pos: ['noun', 'adj'] })).toBe(slotsOf(['noun']));
+    // сущ. + прил. — все существительные (пара — одно задание) и прилагательные без существительного (coś nowego);
+    // «Только словосочетания» — только пары
+    const loneAdj = slotsOf(['adj']) - paired;
+    expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pos: ['noun', 'adj'] })).toBe(slotsOf(['noun']) + loneAdj);
     expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pairsOnly: true })).toBe(paired);
     expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pos: ['adj'], pairsOnly: true })).toBe(paired);
     expect(countAvailable(bank, { ...DEFAULT_SETTINGS, pos: ['noun', 'pron'], pairsOnly: true })).toBe(paired); // чипы при «Словосочетаниях» не учитываются;

@@ -27,5 +27,42 @@
   {"id": "verb_z_gen-019", "text": "Dyrektor jest dumny ze swoich {0}.", "translation": "Директор гордится своими сотрудниками.", "source": "llm",
    "slots": [{"answer":"pracowników","lemma":"pracownik","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"z (być dumnym z)"},"rule":"verb_z_gen","exception":false,"distractors":[{"form":"pracownicy","case":"M","number":"pl"},{"form":"pracownikami","case":"N","number":"pl"},{"form":"pracownikom","case":"C","number":"pl"}]}]},
   {"id": "verb_z_gen-020", "text": "Polityk musiał się tłumaczyć ze swoich {0}.", "translation": "Политику пришлось оправдываться за свои слова.", "source": "llm",
-   "slots": [{"answer":"słów","lemma":"słowo","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"verb","word":"z (tłumaczyć się z)"},"rule":"verb_z_gen","exception":false,"distractors":[{"form":"słowa","case":"M","number":"pl"},{"form":"słowami","case":"N","number":"pl"},{"form":"słowom","case":"C","number":"pl"}]}]}
+   "slots": [{"answer":"słów","lemma":"słowo","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"verb","word":"z (tłumaczyć się z)"},"rule":"verb_z_gen","exception":false,"distractors":[{"form":"słowa","case":"M","number":"pl"},{"form":"słowami","case":"N","number":"pl"},{"form":"słowom","case":"C","number":"pl"}]}]},
+  {"id": "verb_z_gen-021", "text": "Korzystam z {0} do nauki polskiego.", "translation": "Я пользуюсь приложением для изучения польского.", "source": "llm",
+   "slots": [
+     {"answer":"aplikacji","lemma":"aplikacja","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"z (korzystać z)"},"rule":"verb_z_gen","exception":false,"distractors":[{"form":"aplikację","case":"B","number":"sg"},{"form":"aplikacja","case":"M","number":"sg"},{"form":"aplikacją","case":"N","number":"sg"}]}]},
+  {"id": "verb_z_gen-022", "text": "Koledzy śmieją się z jego {0}.", "translation": "Приятели смеются над его причёской.", "source": "llm",
+   "slots": [
+     {"answer":"fryzury","lemma":"fryzura","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"z (śmiać się z)"},"rule":"verb_z_gen","exception":false,"distractors":[{"form":"fryzurę","case":"B","number":"sg"},{"form":"fryzura","case":"M","number":"sg"},{"form":"fryzurą","case":"N","number":"sg"}]}]},
+  {"id": "verb_z_gen-023", "text": "Bardzo się cieszę z {0}.", "translation": "Я очень рад повышению.", "source": "llm",
+   "slots": [
+     {"answer":"awansu","lemma":"awans","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"z (cieszyć się z)"},"rule":"verb_z_gen","exception":false,"distractors":[{"form":"awans","case":"B","number":"sg"},{"form":"awansem","case":"N","number":"sg"},{"form":"awansowi","case":"C","number":"sg"}]}]},
+  {"id": "verb_z_gen-024", "text": "Jesteśmy dumni z naszej {0}.", "translation": "Мы гордимся нашей командой.", "source": "llm",
+   "slots": [
+     {"answer":"drużyny","lemma":"drużyna","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"z (być dumnym z)"},"rule":"verb_z_gen","exception":false,"distractors":[{"form":"drużynę","case":"B","number":"sg"},{"form":"drużyna","case":"M","number":"sg"},{"form":"drużyną","case":"N","number":"sg"}]}]},
+  {"id": "verb_z_gen-025", "text": "Zrezygnowałam z {0} tańca.", "translation": "Я отказалась от курса танцев.", "source": "llm",
+   "slots": [
+     {"answer":"kursu","lemma":"kurs","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"z (zrezygnować z)"},"rule":"verb_z_gen","exception":false,"distractors":[{"form":"kurs","case":"B","number":"sg"},{"form":"kursem","case":"N","number":"sg"},{"form":"kursowi","case":"C","number":"sg"}]}]},
+  {"id": "verb_z_gen-026", "text": "Ten region słynie z {1} {0}.", "translation": "Этот регион славится вкуснейшими сырами.", "source": "llm",
+   "slots": [
+     {"answer":"serów","lemma":"ser","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"z (słynąć z)"},"rule":"verb_z_gen","exception":false,"distractors":[{"form":"sery","case":"B","number":"pl"},{"form":"serami","case":"N","number":"pl"},{"form":"serom","case":"C","number":"pl"}]},
+     {"answer":"pysznych","lemma":"pyszny","case":"D","number":"pl","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"z (słynąć z)"},"rule":"verb_z_gen","exception":false,"distractors":[{"form":"pysznego","case":"D","number":"sg","gender":"m-inan"},{"form":"pyszne","case":"M","number":"pl"},{"form":"pysznymi","case":"N","number":"pl"}]}]},
+  {"id": "verb_z_gen-027", "text": "Nie żartuj z {0} babci.", "translation": "Не шути над суевериями бабушки.", "source": "llm",
+   "slots": [
+     {"answer":"przesądów","lemma":"przesąd","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"z (żartować z)"},"rule":"verb_z_gen","exception":false,"distractors":[{"form":"przesądy","case":"B","number":"pl"},{"form":"przesądami","case":"N","number":"pl"},{"form":"przesądom","case":"C","number":"pl"}]}]},
+  {"id": "verb_z_gen-028", "text": "Klientka nie jest zadowolona z {0}.", "translation": "Клиентка недовольна обслуживанием.", "source": "llm",
+   "slots": [
+     {"answer":"obsługi","lemma":"obsługa","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"z (zadowolony z)"},"rule":"verb_z_gen","exception":false,"distractors":[{"form":"obsługę","case":"B","number":"sg"},{"form":"obsługa","case":"M","number":"sg"},{"form":"obsługą","case":"N","number":"sg"}]}]},
+  {"id": "verb_z_gen-029", "text": "Uczeń tłumaczył się ze swojego {0}.", "translation": "Ученик оправдывался за своё поведение.", "source": "llm",
+   "slots": [
+     {"answer":"zachowania","lemma":"zachowanie","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"verb","word":"z (tłumaczyć się z)"},"rule":"verb_z_gen","exception":false,"distractors":[{"form":"zachowanie","case":"B","number":"sg"},{"form":"zachowaniem","case":"N","number":"sg"},{"form":"zachowaniu","case":"C","number":"sg"}]}]},
+  {"id": "verb_z_gen-030", "text": "Dziadek wyleczył się z {0}.", "translation": "Дедушка вылечился от гриппа.", "source": "llm",
+   "slots": [
+     {"answer":"grypy","lemma":"grypa","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"z (wyleczyć się z)"},"rule":"verb_z_gen","exception":false,"distractors":[{"form":"grypę","case":"B","number":"sg"},{"form":"grypa","case":"M","number":"sg"},{"form":"grypą","case":"N","number":"sg"}]}]},
+  {"id": "verb_z_gen-031", "text": "Ten zestaw składa się z sześciu {0}.", "translation": "Этот набор состоит из шести тарелок.", "source": "llm",
+   "slots": [
+     {"answer":"talerzy","lemma":"talerz","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"z (składać się z)"},"rule":"verb_z_gen","exception":false,"distractors":[{"form":"talerze","case":"B","number":"pl"},{"form":"talerzami","case":"N","number":"pl"},{"form":"talerzom","case":"C","number":"pl"}]}]},
+  {"id": "verb_z_gen-032", "text": "Jestem dumna z moich {0}.", "translation": "Я горжусь своими братьями.", "source": "llm",
+   "slots": [
+     {"answer":"braci","lemma":"brat","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"z (być dumnym z)"},"rule":"verb_z_gen","exception":true,"exceptionNote":"brat → мн. ч. bracia, braci","distractors":[{"form":"bracia","case":"M","number":"pl"},{"form":"braćmi","case":"N","number":"pl"},{"form":"braciom","case":"C","number":"pl"}],"tags":["alternation"]}]}
 ]

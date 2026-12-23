@@ -56,5 +56,45 @@
   {"id": "possession_gen-019", "text": "Gdzie jest gabinet {0}?", "translation": "Где кабинет директора?", "source": "llm",
    "slots": [{"answer":"dyrektora","lemma":"dyrektor","case":"D","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"gabinet (чей?)"},"rule":"possession_gen","exception":false,"distractors":[{"form":"dyrektor","case":"M","number":"sg"},{"form":"dyrektorem","case":"N","number":"sg"},{"form":"dyrektorowi","case":"C","number":"sg"}]}]},
   {"id": "possession_gen-020", "text": "Adres {0} znajdziesz w internecie.", "translation": "Адрес поликлиники ты найдёшь в интернете.", "source": "llm",
-   "slots": [{"answer":"przychodni","lemma":"przychodnia","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"adres (чего?)"},"rule":"possession_gen","exception":false,"distractors":[{"form":"przychodnia","case":"M","number":"sg"},{"form":"przychodnię","case":"B","number":"sg"},{"form":"przychodnią","case":"N","number":"sg"}]}]}
+   "slots": [{"answer":"przychodni","lemma":"przychodnia","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"adres (чего?)"},"rule":"possession_gen","exception":false,"distractors":[{"form":"przychodnia","case":"M","number":"sg"},{"form":"przychodnię","case":"B","number":"sg"},{"form":"przychodnią","case":"N","number":"sg"}]}]},
+  {"id": "possession_gen-021", "text": "Znacie już datę {0}?", "translation": "Вы уже знаете дату свадьбы?", "source": "llm",
+   "slots": [
+     {"answer":"ślubu","lemma":"ślub","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"data (чего?)"},"rule":"possession_gen","exception":false,"distractors":[{"form":"ślub","case":"B","number":"sg"},{"form":"ślubem","case":"N","number":"sg"},{"form":"ślubowi","case":"C","number":"sg"}]}]},
+  {"id": "possession_gen-022", "text": "Uwielbiam smak {0}.", "translation": "Обожаю вкус клубники.", "source": "llm",
+   "slots": [
+     {"answer":"truskawek","lemma":"truskawka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"construction","word":"smak (чего?)"},"rule":"possession_gen","exception":false,"distractors":[{"form":"truskawkami","case":"N","number":"pl"},{"form":"truskawkom","case":"C","number":"pl"},{"form":"truskawkach","case":"Ms","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "possession_gen-023", "text": "Gdzie są okulary {0}?", "translation": "Где папины очки?", "source": "llm",
+   "slots": [
+     {"answer":"taty","lemma":"tata","case":"D","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"okulary (чьи?)"},"rule":"possession_gen","exception":true,"exceptionNote":"tata: мужской род на -a, в ед. ч. склоняется как женский — taty, tatę","distractors":[{"form":"tatę","case":"B","number":"sg"},{"form":"tata","case":"M","number":"sg"},{"form":"tatą","case":"N","number":"sg"}]}]},
+  {"id": "possession_gen-024", "text": "Koniec {0} zawsze jest smutny.", "translation": "Конец каникул всегда грустный.", "source": "llm",
+   "slots": [
+     {"answer":"wakacji","lemma":"wakacje","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"construction","word":"koniec (чего?)"},"rule":"possession_gen","exception":true,"exceptionNote":"wakacje — только мн. ч.: wakacji","distractors":[{"form":"wakacje","case":"B","number":"pl"},{"form":"wakacjami","case":"N","number":"pl"},{"form":"wakacjom","case":"C","number":"pl"}]}]},
+  {"id": "possession_gen-025", "text": "Kolor {0} pasuje do kanapy.", "translation": "Цвет штор подходит к дивану.", "source": "llm",
+   "slots": [
+     {"answer":"zasłon","lemma":"zasłona","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"construction","word":"kolor (чего?)"},"rule":"possession_gen","exception":false,"distractors":[{"form":"zasłonami","case":"N","number":"pl"},{"form":"zasłonom","case":"C","number":"pl"},{"form":"zasłonach","case":"Ms","number":"pl"}]}]},
+  {"id": "possession_gen-026", "text": "Autor tej {0} mieszka w Krakowie.", "translation": "Автор этого романа живёт в Кракове.", "source": "llm",
+   "slots": [
+     {"answer":"powieści","lemma":"powieść","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"autor (чего?)"},"rule":"possession_gen","exception":false,"distractors":[{"form":"powieść","case":"B","number":"sg"},{"form":"powieścią","case":"N","number":"sg"},{"form":"powieściami","case":"N","number":"pl"}]}]},
+  {"id": "possession_gen-027", "text": "Cena {0} znowu wzrosła.", "translation": "Цена на бензин снова выросла.", "source": "llm",
+   "slots": [
+     {"answer":"benzyny","lemma":"benzyna","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"cena (чего?)"},"rule":"possession_gen","exception":false,"distractors":[{"form":"benzynę","case":"B","number":"sg"},{"form":"benzyna","case":"M","number":"sg"},{"form":"benzyną","case":"N","number":"sg"}]}]},
+  {"id": "possession_gen-028", "text": "Dach tego {0} jest zielony.", "translation": "Крыша этого костёла зелёная.", "source": "llm",
+   "slots": [
+     {"answer":"kościoła","lemma":"kościół","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"dach (чего?)"},"rule":"possession_gen","exception":false,"distractors":[{"form":"kościół","case":"B","number":"sg"},{"form":"kościołem","case":"N","number":"sg"},{"form":"kościołowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "possession_gen-029", "text": "To jest paszport mojej {0}.", "translation": "Это паспорт моей жены.", "source": "llm",
+   "slots": [
+     {"answer":"żony","lemma":"żona","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"paszport (чей?)"},"rule":"possession_gen","exception":false,"distractors":[{"form":"żonę","case":"B","number":"sg"},{"form":"żona","case":"M","number":"sg"},{"form":"żoną","case":"N","number":"sg"}]}]},
+  {"id": "possession_gen-030", "text": "Właścicielka {0} zna wszystkich klientów.", "translation": "Владелица цветочного магазина знает всех клиентов.", "source": "llm",
+   "slots": [
+     {"answer":"kwiaciarni","lemma":"kwiaciarnia","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"właścicielka (чего?)"},"rule":"possession_gen","exception":false,"distractors":[{"form":"kwiaciarnię","case":"B","number":"sg"},{"form":"kwiaciarnia","case":"M","number":"sg"},{"form":"kwiaciarnią","case":"N","number":"sg"}]}]},
+  {"id": "possession_gen-031", "text": "Rozmiar tych {0} jest za mały.", "translation": "Размер этих ботинок слишком маленький.", "source": "llm",
+   "slots": [
+     {"answer":"butów","lemma":"but","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"rozmiar (чего?)"},"rule":"possession_gen","exception":false,"distractors":[{"form":"buty","case":"B","number":"pl"},{"form":"butami","case":"N","number":"pl"},{"form":"butom","case":"C","number":"pl"}]}]},
+  {"id": "possession_gen-032", "text": "Wynik {1} {0} zaskoczył wszystkich.", "translation": "Результат вчерашнего матча всех удивил.", "source": "llm",
+   "slots": [
+     {"answer":"meczu","lemma":"mecz","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"wynik (чего?)"},"rule":"possession_gen","exception":false,"distractors":[{"form":"mecz","case":"B","number":"sg"},{"form":"meczem","case":"N","number":"sg"},{"form":"meczowi","case":"C","number":"sg"}]},
+     {"answer":"wczorajszego","lemma":"wczorajszy","case":"D","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"construction","word":"wynik (чего?)"},"rule":"possession_gen","exception":false,"distractors":[{"form":"wczorajszej","case":"D","number":"sg","gender":"f"},{"form":"wczorajszy","case":"M","number":"sg"},{"form":"wczorajszym","case":"N","number":"sg"}]}]},
+  {"id": "possession_gen-033", "text": "Znam rodziców twojego {0}.", "translation": "Я знаю родителей твоего приятеля.", "source": "llm",
+   "slots": [
+     {"answer":"kolegi","lemma":"kolega","case":"D","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"rodzice (чьи?)"},"rule":"possession_gen","exception":true,"exceptionNote":"kolega: мужской род на -a, в ед. ч. склоняется как женский — kolegi, kolegę","distractors":[{"form":"kolegę","case":"B","number":"sg"},{"form":"kolega","case":"M","number":"sg"},{"form":"kolegą","case":"N","number":"sg"}]}]}
 ]

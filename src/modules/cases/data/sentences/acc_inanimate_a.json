@@ -1,0 +1,83 @@
+[
+  {"id": "acc_inanimate_a-001", "text": "Wujek kupił sobie {1} {0}.", "translation": "Дядя купил себе подержанный «Опель».", "source": "llm",
+   "slots": [
+     {"answer":"Opla","lemma":"Opel","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"kupić"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"Opel","case":"M","number":"sg"},{"form":"Oplem","case":"N","number":"sg"},{"form":"Oplowi","case":"C","number":"sg"}],"tags":["alternation"]},
+     {"answer":"używanego","lemma":"używany","case":"B","number":"sg","gender":"m-anim","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"kupić"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"używaną","case":"B","number":"sg","gender":"f"},{"form":"używany","case":"M","number":"sg"},{"form":"używanym","case":"N","number":"sg"}]}]},
+  {"id": "acc_inanimate_a-002", "text": "Sąsiad sprzedał {1} {0}.", "translation": "Сосед продал серебристый «Фиат».", "source": "llm",
+   "slots": [
+     {"answer":"Fiata","lemma":"Fiat","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"sprzedać"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"Fiat","case":"M","number":"sg"},{"form":"Fiatem","case":"N","number":"sg"},{"form":"Fiatowi","case":"C","number":"sg"}]},
+     {"answer":"srebrnego","lemma":"srebrny","case":"B","number":"sg","gender":"m-anim","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"sprzedać"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"srebrną","case":"B","number":"sg","gender":"f"},{"form":"srebrny","case":"M","number":"sg"},{"form":"srebrnym","case":"N","number":"sg"}]}]},
+  {"id": "acc_inanimate_a-003", "text": "Na wakacje wypożyczyliśmy {0}.", "translation": "На отпуск мы взяли напрокат «Форд».", "source": "llm",
+   "slots": [
+     {"answer":"Forda","lemma":"Ford","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"wypożyczyć"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"Ford","case":"M","number":"sg"},{"form":"Fordem","case":"N","number":"sg"},{"form":"Fordowi","case":"C","number":"sg"}]}]},
+  {"id": "acc_inanimate_a-004", "text": "Szefowa zamówiła {1} {0}.", "translation": "Начальница заказала чёрный «Мерседес».", "source": "llm",
+   "slots": [
+     {"answer":"Mercedesa","lemma":"Mercedes","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"zamówić"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"Mercedes","case":"M","number":"sg"},{"form":"Mercedesem","case":"N","number":"sg"},{"form":"Mercedesowi","case":"C","number":"sg"}]},
+     {"answer":"czarnego","lemma":"czarny","case":"B","number":"sg","gender":"m-anim","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"zamówić"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"czarną","case":"B","number":"sg","gender":"f"},{"form":"czarny","case":"M","number":"sg"},{"form":"czarnym","case":"N","number":"sg"}]}]},
+  {"id": "acc_inanimate_a-005", "text": "Na urodziny dostałam {0}.", "translation": "На день рождения мне подарили «Самсунг».", "source": "llm",
+   "slots": [
+     {"answer":"Samsunga","lemma":"Samsung","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"dostać"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"Samsungiem","case":"N","number":"sg"},{"form":"Samsungowi","case":"C","number":"sg"},{"form":"Samsungu","case":"Ms","number":"sg"}],"variants":["Samsung"]}]},
+  {"id": "acc_inanimate_a-006", "text": "Pożycz mi jednego {0}.", "translation": "Одолжи мне один доллар.", "source": "llm",
+   "slots": [
+     {"answer":"dolara","lemma":"dolar","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"pożyczyć"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"dolar","case":"M","number":"sg"},{"form":"dolarem","case":"N","number":"sg"},{"form":"dolarowi","case":"C","number":"sg"}]}]},
+  {"id": "acc_inanimate_a-007", "text": "Za wejście zapłaciłem jednego {0}.", "translation": "За вход я заплатил один фунт.", "source": "llm",
+   "slots": [
+     {"answer":"funta","lemma":"funt","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"zapłacić"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"funt","case":"M","number":"sg"},{"form":"funtem","case":"N","number":"sg"},{"form":"funtowi","case":"C","number":"sg"}]}]},
+  {"id": "acc_inanimate_a-008", "text": "Znalazłam na chodniku jednego {0}.", "translation": "Я нашла на тротуаре один цент.", "source": "llm",
+   "slots": [
+     {"answer":"centa","lemma":"cent","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"znaleźć"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"cent","case":"M","number":"sg"},{"form":"centem","case":"N","number":"sg"},{"form":"centowi","case":"C","number":"sg"}]}]},
+  {"id": "acc_inanimate_a-009", "text": "Młoda para zatańczyła {1} {0}.", "translation": "Молодожёны станцевали красивый вальс.", "source": "llm",
+   "slots": [
+     {"answer":"walca","lemma":"walc","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"zatańczyć"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"walc","case":"M","number":"sg"},{"form":"walcem","case":"N","number":"sg"},{"form":"walcowi","case":"C","number":"sg"}]},
+     {"answer":"pięknego","lemma":"piękny","case":"B","number":"sg","gender":"m-anim","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"zatańczyć"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"piękną","case":"B","number":"sg","gender":"f"},{"form":"piękny","case":"M","number":"sg"},{"form":"pięknym","case":"N","number":"sg"}]}]},
+  {"id": "acc_inanimate_a-010", "text": "Na balu wszyscy tańczyli {0}.", "translation": "На балу все танцевали полонез.", "source": "llm",
+   "slots": [
+     {"answer":"poloneza","lemma":"polonez","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"tańczyć"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"polonez","case":"M","number":"sg"},{"form":"polonezem","case":"N","number":"sg"},{"form":"polonezowi","case":"C","number":"sg"}]}]},
+  {"id": "acc_inanimate_a-011", "text": "Nasz piłkarz strzelił {0} w ostatniej minucie.", "translation": "Наш футболист забил гол на последней минуте.", "source": "llm",
+   "slots": [
+     {"answer":"gola","lemma":"gol","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"strzelić"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"gol","case":"M","number":"sg"},{"form":"golem","case":"N","number":"sg"},{"form":"golowi","case":"C","number":"sg"}]}]},
+  {"id": "acc_inanimate_a-012", "text": "Dziadkowie wieczorami grają w {0}.", "translation": "Бабушка с дедушкой по вечерам играют в бридж.", "source": "llm",
+   "slots": [
+     {"answer":"brydża","lemma":"brydż","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"prep","word":"w (grać w)"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"brydż","case":"M","number":"sg"},{"form":"brydżem","case":"N","number":"sg"},{"form":"brydżowi","case":"C","number":"sg"}]}]},
+  {"id": "acc_inanimate_a-013", "text": "W piątki gramy z kolegami w {0}.", "translation": "По пятницам мы с друзьями играем в покер.", "source": "llm",
+   "slots": [
+     {"answer":"pokera","lemma":"poker","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"prep","word":"w (grać w)"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"poker","case":"M","number":"sg"},{"form":"pokerem","case":"N","number":"sg"},{"form":"pokerowi","case":"C","number":"sg"}]}]},
+  {"id": "acc_inanimate_a-014", "text": "Na śniadanie zjadłem {0}.", "translation": "На завтрак я съел банан.", "source": "llm",
+   "slots": [
+     {"answer":"banana","lemma":"banan","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"zjeść"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"bananem","case":"N","number":"sg"},{"form":"bananowi","case":"C","number":"sg"},{"form":"bananie","case":"Ms","number":"sg"}],"variants":["banan"]}]},
+  {"id": "acc_inanimate_a-015", "text": "Pokrój {0} do sałatki.", "translation": "Нарежь огурец в салат.", "source": "llm",
+   "slots": [
+     {"answer":"ogórka","lemma":"ogórek","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"pokroić"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"ogórkiem","case":"N","number":"sg"},{"form":"ogórkowi","case":"C","number":"sg"},{"form":"ogórku","case":"Ms","number":"sg"}],"variants":["ogórek"],"tags":["alternation"]}]},
+  {"id": "acc_inanimate_a-016", "text": "Kup na targu {0}.", "translation": "Купи на рынке цветную капусту.", "source": "llm",
+   "slots": [
+     {"answer":"kalafiora","lemma":"kalafior","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"kupić"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"kalafiorem","case":"N","number":"sg"},{"form":"kalafiorowi","case":"C","number":"sg"},{"form":"kalafiorze","case":"Ms","number":"sg"}],"variants":["kalafior"]}]},
+  {"id": "acc_inanimate_a-017", "text": "Na lunch zamówiłem {0}.", "translation": "На ланч я заказал гамбургер.", "source": "llm",
+   "slots": [
+     {"answer":"hamburgera","lemma":"hamburger","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"zamówić"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"hamburgerem","case":"N","number":"sg"},{"form":"hamburgerowi","case":"C","number":"sg"},{"form":"hamburgerze","case":"Ms","number":"sg"}],"variants":["hamburger"]}]},
+  {"id": "acc_inanimate_a-018", "text": "Barman zrobił mi {1} {0}.", "translation": "Бармен сделал мне цветной коктейль.", "source": "llm",
+   "slots": [
+     {"answer":"drinka","lemma":"drink","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"zrobić"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"drink","case":"M","number":"sg"},{"form":"drinkiem","case":"N","number":"sg"},{"form":"drinkowi","case":"C","number":"sg"}]},
+     {"answer":"kolorowego","lemma":"kolorowy","case":"B","number":"sg","gender":"m-anim","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"zrobić"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"kolorową","case":"B","number":"sg","gender":"f"},{"form":"kolorowy","case":"M","number":"sg"},{"form":"kolorowym","case":"N","number":"sg"}]}]},
+  {"id": "acc_inanimate_a-019", "text": "W lesie znalazłam {0}.", "translation": "В лесу я нашла белый гриб.", "source": "llm",
+   "slots": [
+     {"answer":"borowika","lemma":"borowik","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"znaleźć"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"borowikiem","case":"N","number":"sg"},{"form":"borowikowi","case":"C","number":"sg"},{"form":"borowiku","case":"Ms","number":"sg"}],"variants":["borowik"]}]},
+  {"id": "acc_inanimate_a-020", "text": "O północy otworzyliśmy {0}.", "translation": "В полночь мы открыли шампанское.", "source": "llm",
+   "slots": [
+     {"answer":"szampana","lemma":"szampan","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"otworzyć"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"szampanem","case":"N","number":"sg"},{"form":"szampanowi","case":"C","number":"sg"},{"form":"szampanie","case":"Ms","number":"sg"}],"variants":["szampan"]}]},
+  {"id": "acc_inanimate_a-021", "text": "Na dobranoc mama dała mi {0}.", "translation": "На ночь мама меня поцеловала.", "source": "llm",
+   "slots": [
+     {"answer":"buziaka","lemma":"buziak","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"dać"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"buziak","case":"M","number":"sg"},{"form":"buziakiem","case":"N","number":"sg"},{"form":"buziakowi","case":"C","number":"sg"}]}]},
+  {"id": "acc_inanimate_a-022", "text": "Zostawiłam w pociągu {0}.", "translation": "Я оставила в поезде ноутбук.", "source": "llm",
+   "slots": [
+     {"answer":"laptopa","lemma":"laptop","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"verb","word":"zostawić"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"laptopem","case":"N","number":"sg"},{"form":"laptopowi","case":"C","number":"sg"},{"form":"laptopie","case":"Ms","number":"sg"}],"variants":["laptop"]}]},
+  {"id": "acc_inanimate_a-023", "text": "Dentysta wyrwał mi {0}.", "translation": "Стоматолог вырвал мне зуб.", "source": "llm",
+   "slots": [
+     {"answer":"ząb","lemma":"ząb","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"wyrwać"},"rule":"acc_inanimate_a","exception":true,"exceptionNote":"Не все слова берут -a: части тела — как Mianownik (wyrwał ząb; «wyrwał zęba» — ошибка)","distractors":[{"form":"zęba","case":"D","number":"sg"},{"form":"zębem","case":"N","number":"sg"},{"form":"zębowi","case":"C","number":"sg"}]}]},
+  {"id": "acc_inanimate_a-024", "text": "Zawiąż {0}, bo się przewrócisz!", "translation": "Завяжи ботинок, а то упадёшь!", "source": "llm",
+   "slots": [
+     {"answer":"but","lemma":"but","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"zawiązać"},"rule":"acc_inanimate_a","exception":true,"exceptionNote":"Не все слова берут -a: одежда и обувь — как Mianownik (zawiązał but; «zawiązał buta» — ошибка)","distractors":[{"form":"buta","case":"D","number":"sg"},{"form":"butem","case":"N","number":"sg"},{"form":"butowi","case":"C","number":"sg"}]}]},
+  {"id": "acc_inanimate_a-025", "text": "Zjedliśmy cały {1} {0}.", "translation": "Мы съели весь шоколадный торт.", "source": "llm",
+   "slots": [
+     {"answer":"tort","lemma":"tort","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"zjeść"},"rule":"acc_inanimate_a","exception":true,"exceptionNote":"Не вся еда берёт -a: zjadł tort, chleb, ser («zjadł torta» — ошибка)","distractors":[{"form":"tortu","case":"D","number":"sg"},{"form":"tortem","case":"N","number":"sg"},{"form":"tortowi","case":"C","number":"sg"}]},
+     {"answer":"czekoladowy","lemma":"czekoladowy","case":"B","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"zjeść"},"rule":"acc_inanimate_a","exception":false,"distractors":[{"form":"czekoladową","case":"B","number":"sg","gender":"f"},{"form":"czekoladowego","case":"D","number":"sg"},{"form":"czekoladowym","case":"N","number":"sg"}]}]}
+]

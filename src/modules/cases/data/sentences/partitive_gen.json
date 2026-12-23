@@ -1,0 +1,58 @@
+[
+  {"id": "partitive_gen-001", "text": "Napiłbym się {1} {0}.", "translation": "Я бы выпил холодного лимонада.", "source": "llm",
+   "slots": [
+     {"answer":"lemoniady","lemma":"lemoniada","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"napić się"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"lemoniada","case":"M","number":"sg"},{"form":"lemoniadą","case":"N","number":"sg"},{"form":"lemoniadzie","case":"C","number":"sg"}]},
+     {"answer":"zimnej","lemma":"zimny","case":"D","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"napić się"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"zimnego","case":"D","number":"sg","gender":"m-inan"},{"form":"zimna","case":"M","number":"sg"},{"form":"zimną","case":"N","number":"sg"}]}]},
+  {"id": "partitive_gen-002", "text": "Usiądź, napijemy się {0}.", "translation": "Садись, выпьем компота.", "source": "llm",
+   "slots": [
+     {"answer":"kompotu","lemma":"kompot","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"napić się"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"kompotem","case":"N","number":"sg"},{"form":"kompotowi","case":"C","number":"sg"},{"form":"kompocie","case":"Ms","number":"sg"}]}]},
+  {"id": "partitive_gen-003", "text": "Może napijesz się {1} {0}?", "translation": "Может, выпьешь горячего шоколада?", "source": "llm",
+   "slots": [
+     {"answer":"czekolady","lemma":"czekolada","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"napić się"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"czekolada","case":"M","number":"sg"},{"form":"czekoladą","case":"N","number":"sg"},{"form":"czekoladzie","case":"C","number":"sg"}]},
+     {"answer":"gorącej","lemma":"gorący","case":"D","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"napić się"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"gorącego","case":"D","number":"sg","gender":"m-inan"},{"form":"gorąca","case":"M","number":"sg"},{"form":"gorącą","case":"N","number":"sg"}]}]},
+  {"id": "partitive_gen-004", "text": "Dołóż gościom {0}.", "translation": "Положи гостям ещё мяса.", "source": "llm",
+   "slots": [
+     {"answer":"mięsa","lemma":"mięso","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"verb","word":"dołożyć"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"mięsem","case":"N","number":"sg"},{"form":"mięsu","case":"C","number":"sg"},{"form":"mięsie","case":"Ms","number":"sg"}],"variants":["mięso"]}]},
+  {"id": "partitive_gen-005", "text": "Dorzuć {0} do sosu.", "translation": "Добавь в соус лука.", "source": "llm",
+   "slots": [
+     {"answer":"cebuli","lemma":"cebula","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"dorzucić"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"cebula","case":"M","number":"sg"},{"form":"cebulą","case":"N","number":"sg"},{"form":"cebulami","case":"N","number":"pl"}],"variants":["cebulę"]}]},
+  {"id": "partitive_gen-006", "text": "Dosyp {0}, ciasto jest za rzadkie.", "translation": "Подсыпь муки, тесто слишком жидкое.", "source": "llm",
+   "slots": [
+     {"answer":"mąki","lemma":"mąka","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"dosypać"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"mąka","case":"M","number":"sg"},{"form":"mąką","case":"N","number":"sg"},{"form":"mące","case":"C","number":"sg"}],"variants":["mąkę"]}]},
+  {"id": "partitive_gen-007", "text": "Nalej gościom {0}.", "translation": "Налей гостям сока.", "source": "llm",
+   "slots": [
+     {"answer":"soku","lemma":"sok","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"nalać"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"sokiem","case":"N","number":"sg"},{"form":"sokowi","case":"C","number":"sg"},{"form":"sokami","case":"N","number":"pl"}],"variants":["sok"]}]},
+  {"id": "partitive_gen-008", "text": "Dzieci najadły się {0}.", "translation": "Дети наелись клубники.", "source": "llm",
+   "slots": [
+     {"answer":"truskawek","lemma":"truskawka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"verb","word":"najeść się"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"truskawkami","case":"N","number":"pl"},{"form":"truskawkom","case":"C","number":"pl"},{"form":"truskawkach","case":"Ms","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "partitive_gen-009", "text": "Najadłem się {0} u babci.", "translation": "Я наелся пирогов у бабушки.", "source": "llm",
+   "slots": [
+     {"answer":"pierogów","lemma":"pieróg","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"najeść się"},"rule":"partitive_gen","exception":true,"exceptionNote":"pieróg → мн. ч. pierogi, pierogów (ó → o)","distractors":[{"form":"pierogami","case":"N","number":"pl"},{"form":"pierogom","case":"C","number":"pl"},{"form":"pierogach","case":"Ms","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "partitive_gen-010", "text": "Dolej {0} do wazonu.", "translation": "Долей воды в вазу.", "source": "llm",
+   "slots": [
+     {"answer":"wody","lemma":"woda","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"dolać"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"woda","case":"M","number":"sg"},{"form":"wodą","case":"N","number":"sg"},{"form":"wodzie","case":"C","number":"sg"}],"variants":["wodę"]}]},
+  {"id": "partitive_gen-011", "text": "Kup po drodze {0}.", "translation": "Купи по дороге хлеба.", "source": "llm",
+   "slots": [
+     {"answer":"chleba","lemma":"chleb","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"kupić"},"rule":"partitive_gen","exception":true,"exceptionNote":"Вещества обычно на -u (miodu, cukru, ryżu), но chleb → chleba, ser → sera","distractors":[{"form":"chlebem","case":"N","number":"sg"},{"form":"chlebowi","case":"C","number":"sg"},{"form":"chlebie","case":"Ms","number":"sg"}],"variants":["chleb"]}]},
+  {"id": "partitive_gen-012", "text": "Daj mi jeszcze {0}, proszę.", "translation": "Дай мне ещё соуса, пожалуйста.", "source": "llm",
+   "slots": [
+     {"answer":"sosu","lemma":"sos","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"dać"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"sosem","case":"N","number":"sg"},{"form":"sosowi","case":"C","number":"sg"},{"form":"sosie","case":"Ms","number":"sg"}],"variants":["sos"]}]},
+  {"id": "partitive_gen-013", "text": "Ukrój mi {0} na kanapkę.", "translation": "Отрежь мне ветчины на бутерброд.", "source": "llm",
+   "slots": [
+     {"answer":"szynki","lemma":"szynka","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"ukroić"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"szynka","case":"M","number":"sg"},{"form":"szynką","case":"N","number":"sg"},{"form":"szynce","case":"C","number":"sg"}],"variants":["szynkę"]}]},
+  {"id": "partitive_gen-014", "text": "Dolałem {0} do kosiarki.", "translation": "Я долил бензина в газонокосилку.", "source": "llm",
+   "slots": [
+     {"answer":"benzyny","lemma":"benzyna","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"dolać"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"benzyna","case":"M","number":"sg"},{"form":"benzyną","case":"N","number":"sg"},{"form":"benzynie","case":"C","number":"sg"}],"variants":["benzynę"]}]},
+  {"id": "partitive_gen-015", "text": "Nałóż sobie jeszcze {0}.", "translation": "Положи себе ещё салата.", "source": "llm",
+   "slots": [
+     {"answer":"sałatki","lemma":"sałatka","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"nałożyć"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"sałatka","case":"M","number":"sg"},{"form":"sałatką","case":"N","number":"sg"},{"form":"sałatce","case":"C","number":"sg"}],"variants":["sałatkę"]}]},
+  {"id": "partitive_gen-016", "text": "Zupa jest mdła, dodaj {0}.", "translation": "Суп пресный, добавь перца.", "source": "llm",
+   "slots": [
+     {"answer":"pieprzu","lemma":"pieprz","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"dodać"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"pieprzem","case":"N","number":"sg"},{"form":"pieprzowi","case":"C","number":"sg"},{"form":"pieprzami","case":"N","number":"pl"}],"variants":["pieprz"]}]},
+  {"id": "partitive_gen-017", "text": "Dodaj do sałatki {0}.", "translation": "Добавь в салат оливкового масла.", "source": "llm",
+   "slots": [
+     {"answer":"oliwy","lemma":"oliwa","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"dodać"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"oliwa","case":"M","number":"sg"},{"form":"oliwą","case":"N","number":"sg"},{"form":"oliwie","case":"C","number":"sg"}],"variants":["oliwę"]}]},
+  {"id": "partitive_gen-018", "text": "Dorzuć {0} do kominka.", "translation": "Подбрось дров в камин.", "source": "llm",
+   "slots": [
+     {"answer":"drewna","lemma":"drewno","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"verb","word":"dorzucić"},"rule":"partitive_gen","exception":false,"distractors":[{"form":"drewnem","case":"N","number":"sg"},{"form":"drewnu","case":"C","number":"sg"},{"form":"drewnie","case":"Ms","number":"sg"}],"variants":["drewno"]}]}
+]

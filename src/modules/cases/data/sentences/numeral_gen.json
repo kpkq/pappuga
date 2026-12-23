@@ -73,5 +73,44 @@
   {"id": "numeral_gen-019", "text": "W naszym bloku jest dwanaście {0}.", "translation": "В нашем доме двенадцать квартир.", "source": "llm",
    "slots": [{"answer":"mieszkań","lemma":"mieszkanie","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"numeral","word":"dwanaście"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"mieszkania","case":"M","number":"pl"},{"form":"mieszkaniami","case":"N","number":"pl"},{"form":"mieszkaniom","case":"C","number":"pl"}]}]},
   {"id": "numeral_gen-020", "text": "W kawiarni pracuje siedem {0}.", "translation": "В кафе работают семь официанток.", "source": "llm",
-   "slots": [{"answer":"kelnerek","lemma":"kelnerka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"numeral","word":"siedem"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"kelnerki","case":"M","number":"pl"},{"form":"kelnerkami","case":"N","number":"pl"},{"form":"kelnerkom","case":"C","number":"pl"}]}]}
+   "slots": [{"answer":"kelnerek","lemma":"kelnerka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"numeral","word":"siedem"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"kelnerki","case":"M","number":"pl"},{"form":"kelnerkami","case":"N","number":"pl"},{"form":"kelnerkom","case":"C","number":"pl"}]}]},
+  {"id": "numeral_gen-021", "text": "Na torcie jest osiem {0}.", "translation": "На торте восемь свечек.", "source": "llm",
+   "slots": [
+     {"answer":"świeczek","lemma":"świeczka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"numeral","word":"osiem"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"świeczki","case":"B","number":"pl"},{"form":"świeczkami","case":"N","number":"pl"},{"form":"świeczkom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "numeral_gen-022", "text": "Ta książka kosztuje dwadzieścia pięć {0}.", "translation": "Эта книга стоит двадцать пять долларов.", "source": "llm",
+   "slots": [
+     {"answer":"dolarów","lemma":"dolar","case":"D","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"numeral","word":"dwadzieścia pięć"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"dolary","case":"B","number":"pl"},{"form":"dolarami","case":"N","number":"pl"},{"form":"dolarom","case":"C","number":"pl"}]}]},
+  {"id": "numeral_gen-023", "text": "W naszym biurze jest pięć {0}.", "translation": "В нашем офисе пять принтеров.", "source": "llm",
+   "slots": [
+     {"answer":"drukarek","lemma":"drukarka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"numeral","word":"pięć"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"drukarki","case":"B","number":"pl"},{"form":"drukarkami","case":"N","number":"pl"},{"form":"drukarkom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "numeral_gen-024", "text": "Mój tata ma pięć {0}.", "translation": "У моего папы пять сестёр.", "source": "llm",
+   "slots": [
+     {"answer":"sióstr","lemma":"siostra","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"numeral","word":"pięć"},"rule":"numeral_gen","exception":true,"exceptionNote":"siostra → Dopełniacz мн. ч. sióstr (o → ó)","distractors":[{"form":"siostry","case":"B","number":"pl"},{"form":"siostrami","case":"N","number":"pl"},{"form":"siostrom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "numeral_gen-025", "text": "Mam dwóch {0}.", "translation": "У меня два шурина.", "source": "llm",
+   "slots": [
+     {"answer":"szwagrów","lemma":"szwagier","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"dwóch"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"szwagrowie","case":"M","number":"pl"},{"form":"szwagrami","case":"N","number":"pl"},{"form":"szwagrom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "numeral_gen-026", "text": "Przed klubem stało trzech {1} {0}.", "translation": "Перед клубом стояли три высоких охранника.", "source": "llm",
+   "slots": [
+     {"answer":"ochroniarzy","lemma":"ochroniarz","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"trzech"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"ochroniarze","case":"M","number":"pl"},{"form":"ochroniarzami","case":"N","number":"pl"},{"form":"ochroniarzom","case":"C","number":"pl"}]},
+     {"answer":"wysokich","lemma":"wysoki","case":"D","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"numeral","word":"trzech"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"wysokiego","case":"D","number":"sg","gender":"m-pers"},{"form":"wysocy","case":"M","number":"pl"},{"form":"wysokimi","case":"N","number":"pl"}]}]},
+  {"id": "numeral_gen-027", "text": "Decyzję podjęło czterech {0}.", "translation": "Решение приняли четверо судей.", "source": "llm",
+   "slots": [
+     {"answer":"sędziów","lemma":"sędzia","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"czterech"},"rule":"numeral_gen","exception":true,"exceptionNote":"sędzia: ед. ч. sędziego, мн. ч. sędziowie, sędziów","distractors":[{"form":"sędziowie","case":"M","number":"pl"},{"form":"sędziami","case":"N","number":"pl"},{"form":"sędziom","case":"C","number":"pl"}]}]},
+  {"id": "numeral_gen-028", "text": "Na urodziny kupiłam dziesięć {1} {0}.", "translation": "На день рождения я купила десять цветных шаров.", "source": "llm",
+   "slots": [
+     {"answer":"balonów","lemma":"balon","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"numeral","word":"dziesięć"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"balony","case":"B","number":"pl"},{"form":"balonami","case":"N","number":"pl"},{"form":"balonom","case":"C","number":"pl"}]},
+     {"answer":"kolorowych","lemma":"kolorowy","case":"D","number":"pl","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"numeral","word":"dziesięć"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"kolorowego","case":"D","number":"sg","gender":"m-inan"},{"form":"kolorowe","case":"M","number":"pl"},{"form":"kolorowymi","case":"N","number":"pl"}]}]},
+  {"id": "numeral_gen-029", "text": "Za kawę zapłaciłem sześć {0}.", "translation": "За кофе я заплатил шесть фунтов.", "source": "llm",
+   "slots": [
+     {"answer":"funtów","lemma":"funt","case":"D","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"numeral","word":"sześć"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"funty","case":"B","number":"pl"},{"form":"funtami","case":"N","number":"pl"},{"form":"funtom","case":"C","number":"pl"}]}]},
+  {"id": "numeral_gen-030", "text": "Przy stole stoi siedem {1} {0}.", "translation": "У стола стоят семь удобных стульев.", "source": "llm",
+   "slots": [
+     {"answer":"krzeseł","lemma":"krzesło","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"numeral","word":"siedem"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"krzesła","case":"B","number":"pl"},{"form":"krzesłami","case":"N","number":"pl"},{"form":"krzesłom","case":"C","number":"pl"}],"tags":["alternation"]},
+     {"answer":"wygodnych","lemma":"wygodny","case":"D","number":"pl","gender":"n","pos":"adj","agreesWith":0,"trigger":{"type":"numeral","word":"siedem"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"wygodnego","case":"D","number":"sg","gender":"n"},{"form":"wygodne","case":"M","number":"pl"},{"form":"wygodnymi","case":"N","number":"pl"}]}]},
+  {"id": "numeral_gen-031", "text": "Ta powieść ma trzysta {0}.", "translation": "В этом романе триста страниц.", "source": "llm",
+   "slots": [
+     {"answer":"stron","lemma":"strona","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"numeral","word":"trzysta"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"strony","case":"B","number":"pl"},{"form":"stronami","case":"N","number":"pl"},{"form":"stronom","case":"C","number":"pl"}]}]},
+  {"id": "numeral_gen-032", "text": "W drużynie gra jedenastu {0}.", "translation": "В команде играют одиннадцать игроков.", "source": "llm",
+   "slots": [
+     {"answer":"zawodników","lemma":"zawodnik","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"numeral","word":"jedenastu"},"rule":"numeral_gen","exception":false,"distractors":[{"form":"zawodnicy","case":"M","number":"pl"},{"form":"zawodnikami","case":"N","number":"pl"},{"form":"zawodnikom","case":"C","number":"pl"}]}]}
 ]

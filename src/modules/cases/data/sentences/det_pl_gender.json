@@ -1,0 +1,134 @@
+[
+  {"id": "det_pl_gender-001", "text": "Kim są {0} panowie?", "translation": "Кто эти мужчины?", "source": "llm",
+   "slots": [
+     {"answer":"ci","lemma":"ten","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"panowie"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"te","case":"M","number":"pl","gender":"f"},{"form":"tych","case":"D","number":"pl"},{"form":"tym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-002", "text": "Skąd są {0} turyści?", "translation": "Откуда эти туристы?", "source": "llm",
+   "slots": [
+     {"answer":"ci","lemma":"ten","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"turyści"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"te","case":"M","number":"pl","gender":"f"},{"form":"tych","case":"D","number":"pl"},{"form":"tym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-003", "text": "Czy {0} ludzie czekają na autobus?", "translation": "Эти люди ждут автобус?", "source": "llm",
+   "slots": [
+     {"answer":"ci","lemma":"ten","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"ludzie"},"rule":"det_pl_gender","exception":true,"exceptionNote":"ludzie — м.-личн.: ci ludzie, но te osoby","distractors":[{"form":"te","case":"M","number":"pl","gender":"f"},{"form":"tych","case":"D","number":"pl"},{"form":"tym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-004", "text": "Gdzie mieszkają {0} chłopcy?", "translation": "Где живут те мальчики?", "source": "llm",
+   "slots": [
+     {"answer":"tamci","lemma":"tamten","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"chłopcy"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"tamte","case":"M","number":"pl","gender":"f"},{"form":"tamtych","case":"D","number":"pl"},{"form":"tamtym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-005", "text": "To są {0} rodzice.", "translation": "Это мои родители.", "source": "llm",
+   "slots": [
+     {"answer":"moi","lemma":"mój","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"rodzice"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"moje","case":"M","number":"pl","gender":"f"},{"form":"moich","case":"D","number":"pl"},{"form":"moim","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-006", "text": "Czy {0} bracia też tu pracują?", "translation": "Твои братья тоже здесь работают?", "source": "llm",
+   "slots": [
+     {"answer":"twoi","lemma":"twój","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"bracia"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"twoje","case":"M","number":"pl","gender":"f"},{"form":"twoich","case":"D","number":"pl"},{"form":"twoim","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-007", "text": "Dziś przychodzą {0} znajomi.", "translation": "Сегодня приходят наши знакомые.", "source": "llm",
+   "slots": [
+     {"answer":"nasi","lemma":"nasz","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"znajomi"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"nasze","case":"M","number":"pl","gender":"f"},{"form":"naszych","case":"D","number":"pl"},{"form":"naszym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-008", "text": "Jak się czują {0} dziadkowie?", "translation": "Как себя чувствуют ваши бабушка и дедушка?", "source": "llm",
+   "slots": [
+     {"answer":"wasi","lemma":"wasz","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"dziadkowie"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"wasze","case":"M","number":"pl","gender":"f"},{"form":"waszych","case":"D","number":"pl"},{"form":"waszym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-009", "text": "Na zebranie przyszli {0} pracownicy.", "translation": "На собрание пришли все сотрудники.", "source": "llm",
+   "slots": [
+     {"answer":"wszyscy","lemma":"wszystek","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"pracownicy"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"wszystkie","case":"M","number":"pl","gender":"f"},{"form":"wszystkich","case":"D","number":"pl"},{"form":"wszystkim","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-010", "text": "Nie wiem, {0} są nowi sąsiedzi.", "translation": "Не знаю, какие новые соседи.", "source": "llm",
+   "slots": [
+     {"answer":"jacy","lemma":"jaki","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"sąsiedzi"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"jakie","case":"M","number":"pl","gender":"f"},{"form":"jakich","case":"D","number":"pl"},{"form":"jakim","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-011", "text": "Znam ludzi, {0} mówią po japońsku.", "translation": "Я знаю людей, которые говорят по-японски.", "source": "llm",
+   "slots": [
+     {"answer":"którzy","lemma":"który","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"ludzi"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"które","case":"M","number":"pl","gender":"f"},{"form":"których","case":"D","number":"pl"},{"form":"którym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-012", "text": "Mam kolegów, {0} grają w zespole.", "translation": "У меня есть приятели, которые играют в группе.", "source": "llm",
+   "slots": [
+     {"answer":"którzy","lemma":"który","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"kolegów"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"które","case":"M","number":"pl","gender":"f"},{"form":"których","case":"D","number":"pl"},{"form":"którym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-013", "text": "Dlaczego chłopcy są {0} smutni?", "translation": "Почему мальчики такие грустные?", "source": "llm",
+   "slots": [
+     {"answer":"tacy","lemma":"taki","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"chłopcy"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"takie","case":"M","number":"pl","gender":"f"},{"form":"takich","case":"D","number":"pl"},{"form":"takim","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-014", "text": "Przyszli tylko {0} goście.", "translation": "Пришли только некоторые гости.", "source": "llm",
+   "slots": [
+     {"answer":"niektórzy","lemma":"niektóry","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"goście"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"niektóre","case":"M","number":"pl","gender":"f"},{"form":"niektórych","case":"D","number":"pl"},{"form":"niektórym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-015", "text": "Chłopcy ugotowali obiad {0}.", "translation": "Мальчики сами приготовили обед.", "source": "llm",
+   "slots": [
+     {"answer":"sami","lemma":"sam","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"chłopcy"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"same","case":"M","number":"pl","gender":"f"},{"form":"samych","case":"D","number":"pl"},{"form":"samym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-016", "text": "Gdzie są {0} uczniowie?", "translation": "Где другие ученики?", "source": "llm",
+   "slots": [
+     {"answer":"inni","lemma":"inny","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"uczniowie"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"inne","case":"M","number":"pl","gender":"f"},{"form":"innych","case":"D","number":"pl"},{"form":"innym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-017", "text": "Dziś nie przyszli {0} klienci.", "translation": "Сегодня не пришли никакие клиенты.", "source": "llm",
+   "slots": [
+     {"answer":"żadni","lemma":"żaden","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"klienci"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"żadne","case":"M","number":"pl","gender":"f"},{"form":"żadnych","case":"D","number":"pl"},{"form":"żadnym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-018", "text": "To są Anna i Piotr. Skąd {0} są?", "translation": "Это Анна и Пётр. Откуда они?", "source": "llm",
+   "slots": [
+     {"answer":"oni","lemma":"on","case":"M","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"Anna i Piotr"},"rule":"det_pl_gender","exception":true,"exceptionNote":"Мужчина и женщина вместе — oni; one — только если среди них нет мужчин","distractors":[{"form":"one","case":"M","number":"pl","gender":"f"},{"form":"ich","case":"D","number":"pl"},{"form":"im","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-019", "text": "Skąd są {0} dziewczyny?", "translation": "Откуда эти девушки?", "source": "llm",
+   "slots": [
+     {"answer":"te","lemma":"ten","case":"M","number":"pl","gender":"f","pos":"pron","trigger":{"type":"construction","word":"dziewczyny"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"ci","case":"M","number":"pl","gender":"m-pers"},{"form":"tych","case":"D","number":"pl"},{"form":"tym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-020", "text": "Czyje są {0} dzieci?", "translation": "Чьи это дети?", "source": "llm",
+   "slots": [
+     {"answer":"te","lemma":"ten","case":"M","number":"pl","gender":"n","pos":"pron","trigger":{"type":"construction","word":"dzieci"},"rule":"det_pl_gender","exception":true,"exceptionNote":"dzieci — не м.-личн.: te dzieci","distractors":[{"form":"ci","case":"M","number":"pl","gender":"m-pers"},{"form":"tych","case":"D","number":"pl"},{"form":"tym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-021", "text": "Gdzie są {0} okulary?", "translation": "Где мои очки?", "source": "llm",
+   "slots": [
+     {"answer":"moje","lemma":"mój","case":"M","number":"pl","gender":"n","pos":"pron","trigger":{"type":"construction","word":"okulary"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"moi","case":"M","number":"pl","gender":"m-pers"},{"form":"moich","case":"D","number":"pl"},{"form":"moim","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-022", "text": "Czy {0} siostry mówią po angielsku?", "translation": "Твои сёстры говорят по-английски?", "source": "llm",
+   "slots": [
+     {"answer":"twoje","lemma":"twój","case":"M","number":"pl","gender":"f","pos":"pron","trigger":{"type":"construction","word":"siostry"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"twoi","case":"M","number":"pl","gender":"m-pers"},{"form":"twoich","case":"D","number":"pl"},{"form":"twoim","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-023", "text": "W ogrodzie bawią się {0} wnuczki.", "translation": "В саду играют наши внучки.", "source": "llm",
+   "slots": [
+     {"answer":"nasze","lemma":"nasz","case":"M","number":"pl","gender":"f","pos":"pron","trigger":{"type":"construction","word":"wnuczki"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"nasi","case":"M","number":"pl","gender":"m-pers"},{"form":"naszych","case":"D","number":"pl"},{"form":"naszym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-024", "text": "Ile kosztują {0} buty?", "translation": "Сколько стоят те ботинки?", "source": "llm",
+   "slots": [
+     {"answer":"tamte","lemma":"tamten","case":"M","number":"pl","gender":"m-inan","pos":"pron","trigger":{"type":"construction","word":"buty"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"tamci","case":"M","number":"pl","gender":"m-pers"},{"form":"tamtych","case":"D","number":"pl"},{"form":"tamtym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-025", "text": "Na zebranie przyszły {0} nauczycielki.", "translation": "На собрание пришли все учительницы.", "source": "llm",
+   "slots": [
+     {"answer":"wszystkie","lemma":"wszystek","case":"M","number":"pl","gender":"f","pos":"pron","trigger":{"type":"construction","word":"nauczycielki"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"wszyscy","case":"M","number":"pl","gender":"m-pers"},{"form":"wszystkich","case":"D","number":"pl"},{"form":"wszystkim","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-026", "text": "Mam koleżanki, {0} uczą się polskiego.", "translation": "У меня есть подруги, которые учат польский.", "source": "llm",
+   "slots": [
+     {"answer":"które","lemma":"który","case":"M","number":"pl","gender":"f","pos":"pron","trigger":{"type":"construction","word":"koleżanki"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"którzy","case":"M","number":"pl","gender":"m-pers"},{"form":"których","case":"D","number":"pl"},{"form":"którym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-027", "text": "Szukam spodni, {0} nie są drogie.", "translation": "Ищу брюки, которые стоят недорого.", "source": "llm",
+   "slots": [
+     {"answer":"które","lemma":"który","case":"M","number":"pl","gender":"n","pos":"pron","trigger":{"type":"construction","word":"spodni"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"którzy","case":"M","number":"pl","gender":"m-pers"},{"form":"których","case":"D","number":"pl"},{"form":"którym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-028", "text": "Czy {0} psy dużo jedzą?", "translation": "Ваши собаки много едят?", "source": "llm",
+   "slots": [
+     {"answer":"wasze","lemma":"wasz","case":"M","number":"pl","gender":"m-anim","pos":"pron","trigger":{"type":"construction","word":"psy"},"rule":"det_pl_gender","exception":true,"exceptionNote":"Животные — не м.-личн.: wasze psy","distractors":[{"form":"wasi","case":"M","number":"pl","gender":"m-pers"},{"form":"waszych","case":"D","number":"pl"},{"form":"waszym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-029", "text": "Powiedz, {0} są wasze plany na weekend.", "translation": "Скажи, какие у вас планы на выходные.", "source": "llm",
+   "slots": [
+     {"answer":"jakie","lemma":"jaki","case":"M","number":"pl","gender":"m-inan","pos":"pron","trigger":{"type":"construction","word":"plany"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"jacy","case":"M","number":"pl","gender":"m-pers"},{"form":"jakich","case":"D","number":"pl"},{"form":"jakim","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-030", "text": "Znasz Kasię i Olę? Skąd {0} są?", "translation": "Ты знаешь Касю и Олю? Откуда они?", "source": "llm",
+   "slots": [
+     {"answer":"one","lemma":"on","case":"M","number":"pl","gender":"f","pos":"pron","trigger":{"type":"construction","word":"Kasię i Olę"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"oni","case":"M","number":"pl","gender":"m-pers"},{"form":"ich","case":"D","number":"pl"},{"form":"im","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-031", "text": "Dziewczyny naprawiły rower {0}.", "translation": "Девушки сами починили велосипед.", "source": "llm",
+   "slots": [
+     {"answer":"same","lemma":"sam","case":"M","number":"pl","gender":"f","pos":"pron","trigger":{"type":"construction","word":"dziewczyny"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"sami","case":"M","number":"pl","gender":"m-pers"},{"form":"samych","case":"D","number":"pl"},{"form":"samym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-032", "text": "W niedzielę {0} sklepy są otwarte.", "translation": "В воскресенье некоторые магазины открыты.", "source": "llm",
+   "slots": [
+     {"answer":"niektóre","lemma":"niektóry","case":"M","number":"pl","gender":"m-inan","pos":"pron","trigger":{"type":"construction","word":"sklepy"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"niektórzy","case":"M","number":"pl","gender":"m-pers"},{"form":"niektórych","case":"D","number":"pl"},{"form":"niektórym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-033", "text": "Czy {0} osoby już zapłaciły?", "translation": "Эти люди уже заплатили?", "source": "llm",
+   "slots": [
+     {"answer":"te","lemma":"ten","case":"M","number":"pl","gender":"f","pos":"pron","trigger":{"type":"construction","word":"osoby"},"rule":"det_pl_gender","exception":true,"exceptionNote":"osoba — ж. р., поэтому te osoby, даже если речь о мужчинах; но ci ludzie","distractors":[{"form":"ci","case":"M","number":"pl","gender":"m-pers"},{"form":"tych","case":"D","number":"pl"},{"form":"tym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-034", "text": "Znasz {0} chłopców?", "translation": "Ты знаешь этих мальчиков?", "source": "llm",
+   "slots": [
+     {"answer":"tych","lemma":"ten","case":"B","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"chłopców"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"te","case":"B","number":"pl","gender":"f"},{"form":"ci","case":"M","number":"pl"},{"form":"tym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-035", "text": "Widziałeś dziś {0} braci?", "translation": "Ты видел сегодня моих братьев?", "source": "llm",
+   "slots": [
+     {"answer":"moich","lemma":"mój","case":"B","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"braci"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"moje","case":"B","number":"pl","gender":"f"},{"form":"moi","case":"M","number":"pl"},{"form":"moim","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-036", "text": "Zaprosiliśmy {0} sąsiadów.", "translation": "Мы пригласили всех соседей.", "source": "llm",
+   "slots": [
+     {"answer":"wszystkich","lemma":"wszystek","case":"B","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"sąsiadów"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"wszystkie","case":"B","number":"pl","gender":"f"},{"form":"wszyscy","case":"M","number":"pl"},{"form":"wszystkim","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-037", "text": "Bardzo lubię {0} kolegów.", "translation": "Мне очень нравятся твои приятели.", "source": "llm",
+   "slots": [
+     {"answer":"twoich","lemma":"twój","case":"B","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"kolegów"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"twoje","case":"B","number":"pl","gender":"f"},{"form":"twoi","case":"M","number":"pl"},{"form":"twoim","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-038", "text": "Skąd znasz {0} ludzi?", "translation": "Откуда ты знаешь тех людей?", "source": "llm",
+   "slots": [
+     {"answer":"tamtych","lemma":"tamten","case":"B","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"ludzi"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"tamte","case":"B","number":"pl","gender":"f"},{"form":"tamci","case":"M","number":"pl"},{"form":"tamtym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-039", "text": "W niedzielę odwiedzimy {0} dziadków.", "translation": "В воскресенье мы навестим наших бабушку и дедушку.", "source": "llm",
+   "slots": [
+     {"answer":"naszych","lemma":"nasz","case":"B","number":"pl","gender":"m-pers","pos":"pron","trigger":{"type":"construction","word":"dziadków"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"nasze","case":"B","number":"pl","gender":"f"},{"form":"nasi","case":"M","number":"pl"},{"form":"naszym","case":"C","number":"pl"}]}]},
+  {"id": "det_pl_gender-040", "text": "Kto kupił {0} kwiaty?", "translation": "Кто купил эти цветы?", "source": "llm",
+   "slots": [
+     {"answer":"te","lemma":"ten","case":"B","number":"pl","gender":"m-inan","pos":"pron","trigger":{"type":"construction","word":"kwiaty"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"tych","case":"B","number":"pl","gender":"m-pers"},{"form":"tym","case":"C","number":"pl"},{"form":"tymi","case":"N","number":"pl"}]}]},
+  {"id": "det_pl_gender-041", "text": "Spakuj {0} rzeczy.", "translation": "Собери свои вещи.", "source": "llm",
+   "slots": [
+     {"answer":"swoje","lemma":"swój","case":"B","number":"pl","gender":"f","pos":"pron","trigger":{"type":"construction","word":"rzeczy"},"rule":"det_pl_gender","exception":false,"distractors":[{"form":"swoich","case":"B","number":"pl","gender":"m-pers"},{"form":"swoim","case":"C","number":"pl"},{"form":"swoimi","case":"N","number":"pl"}]}]},
+  {"id": "det_pl_gender-042", "text": "Znasz {0} kobiety?", "translation": "Ты знаешь этих женщин?", "source": "llm",
+   "slots": [
+     {"answer":"te","lemma":"ten","case":"B","number":"pl","gender":"f","pos":"pron","trigger":{"type":"construction","word":"kobiety"},"rule":"det_pl_gender","exception":true,"exceptionNote":"Женщины — не м.-личн.: по-русски «этих женщин», по-польски te kobiety","distractors":[{"form":"tych","case":"B","number":"pl","gender":"m-pers"},{"form":"tym","case":"C","number":"pl"},{"form":"tymi","case":"N","number":"pl"}]}]},
+  {"id": "det_pl_gender-043", "text": "Zaprosiłam {0} koleżanki.", "translation": "Я пригласила всех подруг.", "source": "llm",
+   "slots": [
+     {"answer":"wszystkie","lemma":"wszystek","case":"B","number":"pl","gender":"f","pos":"pron","trigger":{"type":"construction","word":"koleżanki"},"rule":"det_pl_gender","exception":true,"exceptionNote":"По-русски «всех подруг», по-польски wszystkie koleżanki","distractors":[{"form":"wszystkich","case":"B","number":"pl","gender":"m-pers"},{"form":"wszystkim","case":"C","number":"pl"},{"form":"wszystkimi","case":"N","number":"pl"}]}]},
+  {"id": "det_pl_gender-044", "text": "Czasem karmię {0} koty.", "translation": "Иногда я кормлю твоих котов.", "source": "llm",
+   "slots": [
+     {"answer":"twoje","lemma":"twój","case":"B","number":"pl","gender":"m-anim","pos":"pron","trigger":{"type":"construction","word":"koty"},"rule":"det_pl_gender","exception":true,"exceptionNote":"Животные — не м.-личн.: по-русски «твоих котов», по-польски twoje koty","distractors":[{"form":"twoich","case":"B","number":"pl","gender":"m-pers"},{"form":"twoim","case":"C","number":"pl"},{"form":"twoimi","case":"N","number":"pl"}]}]}
+]

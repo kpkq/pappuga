@@ -49,6 +49,25 @@ describe('validateSentences', () => {
     expect(validateSentences([s], rules).errors.join()).toMatch(/совпадает с ответом/);
   });
 
+  it('variants: ловит повтор ответа и совпадение с дистрактором', () => {
+    const s = good();
+    s.slots[0].variants = ['kocura'];
+    expect(validateSentences([s], rules).errors).toEqual([]);
+    s.slots[0].variants = ['kota'];
+    expect(validateSentences([s], rules).errors.join()).toMatch(/совпадает с ответом/);
+    s.slots[0].variants = ['kotem'];
+    expect(validateSentences([s], rules).errors.join()).toMatch(/и верный вариант, и дистрактор/);
+  });
+
+  it('gender у дистрактора: у местоимения можно, у существительного нет', () => {
+    const s = good();
+    s.slots[0].distractors[0] = { form: 'koty', case: 'D', number: 'sg', gender: 'f' };
+    s.slots[0].distractors[2] = { form: 'kocie', case: 'Ms', number: 'sg' };
+    expect(validateSentences([s], rules).errors.join()).toMatch(/не бывает у существительного/);
+    s.slots[0].pos = 'pron';
+    expect(validateSentences([s], rules).errors).toEqual([]);
+  });
+
   it('ловит несоответствие плейсхолдеров', () => {
     const s = good();
     s.text = 'Nie mam kota.';

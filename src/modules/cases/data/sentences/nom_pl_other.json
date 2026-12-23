@@ -1,0 +1,95 @@
+[
+  {"id": "nom_pl_other-001", "text": "Moje {0} mieszkają w Gdańsku.", "translation": "Мои сёстры живут в Гданьске.", "source": "llm",
+   "slots": [
+     {"answer":"siostry","lemma":"siostra","case":"M","number":"pl","gender":"f","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":false,"distractors":[{"form":"sióstr","case":"D","number":"pl"},{"form":"siostrami","case":"N","number":"pl"},{"form":"siostrom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-002", "text": "Na scenie stoją znane {0}.", "translation": "На сцене стоят известные актрисы.", "source": "llm",
+   "slots": [
+     {"answer":"aktorki","lemma":"aktorka","case":"M","number":"pl","gender":"f","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":false,"distractors":[{"form":"aktorek","case":"D","number":"pl"},{"form":"aktorkami","case":"N","number":"pl"},{"form":"aktorkom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-003", "text": "Te {0} pracują w banku.", "translation": "Эти женщины работают в банке.", "source": "llm",
+   "slots": [
+     {"answer":"kobiety","lemma":"kobieta","case":"M","number":"pl","gender":"f","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":false,"distractors":[{"form":"kobiet","case":"D","number":"pl"},{"form":"kobietami","case":"N","number":"pl"},{"form":"kobietom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-004", "text": "Na korytarzu rozmawiają {0}.", "translation": "В коридоре разговаривают студентки.", "source": "llm",
+   "slots": [
+     {"answer":"studentki","lemma":"studentka","case":"M","number":"pl","gender":"f","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":false,"distractors":[{"form":"studentek","case":"D","number":"pl"},{"form":"studentkami","case":"N","number":"pl"},{"form":"studentkom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-005", "text": "Nasze {0} wygrały konkurs.", "translation": "Наши ученицы выиграли конкурс.", "source": "llm",
+   "slots": [
+     {"answer":"uczennice","lemma":"uczennica","case":"M","number":"pl","gender":"f","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":false,"distractors":[{"form":"uczennic","case":"D","number":"pl"},{"form":"uczennicami","case":"N","number":"pl"},{"form":"uczennicom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-006", "text": "Dwie {0} zapytały mnie o drogę.", "translation": "Две женщины спросили у меня дорогу.", "source": "llm",
+   "slots": [
+     {"answer":"panie","lemma":"pani","case":"M","number":"pl","gender":"f","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":false,"distractors":[{"form":"pań","case":"D","number":"pl"},{"form":"paniami","case":"N","number":"pl"},{"form":"paniom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-007", "text": "W lipcu {0} są krótkie.", "translation": "В июле ночи короткие.", "source": "llm",
+   "slots": [
+     {"answer":"noce","lemma":"noc","case":"M","number":"pl","gender":"f","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":true,"exceptionNote":"Ж. р. на согласный — -e или -i, надо запоминать: noce, twarze, но rzeczy, powieści","distractors":[{"form":"nocy","case":"D","number":"pl"},{"form":"nocami","case":"N","number":"pl"},{"form":"nocom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-008", "text": "Na półce stoją stare {0}.", "translation": "На полке стоят старые романы.", "source": "llm",
+   "slots": [
+     {"answer":"powieści","lemma":"powieść","case":"M","number":"pl","gender":"f","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":true,"exceptionNote":"Ж. р. на согласный — -e или -i, надо запоминать: noce, twarze, но rzeczy, powieści","distractors":[{"form":"powieściami","case":"N","number":"pl"},{"form":"powieściom","case":"C","number":"pl"},{"form":"powieściach","case":"Ms","number":"pl"}]}]},
+  {"id": "nom_pl_other-009", "text": "Na podwórku szczekają {0}.", "translation": "Во дворе лают собаки.", "source": "llm",
+   "slots": [
+     {"answer":"psy","lemma":"pies","case":"M","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":true,"exceptionNote":"Животные м. р. — не м.-личн.: te psy, dwa psy","distractors":[{"form":"psów","case":"D","number":"pl"},{"form":"psami","case":"N","number":"pl"},{"form":"psom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_other-010", "text": "Twoje {0} śpią na moim łóżku.", "translation": "Твои коты спят на моей кровати.", "source": "llm",
+   "slots": [
+     {"answer":"koty","lemma":"kot","case":"M","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":true,"exceptionNote":"Животные м. р. — не м.-личн.: te koty, dwa koty","distractors":[{"form":"kotów","case":"D","number":"pl"},{"form":"kotami","case":"N","number":"pl"},{"form":"kotom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-011", "text": "Na ścianie wiszą {0}.", "translation": "На стене висят картины.", "source": "llm",
+   "slots": [
+     {"answer":"obrazy","lemma":"obraz","case":"M","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":false,"distractors":[{"form":"obrazów","case":"D","number":"pl"},{"form":"obrazami","case":"N","number":"pl"},{"form":"obrazom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-012", "text": "W łazience wiszą czyste {0}.", "translation": "В ванной висят чистые полотенца.", "source": "llm",
+   "slots": [
+     {"answer":"ręczniki","lemma":"ręcznik","case":"M","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":false,"distractors":[{"form":"ręczników","case":"D","number":"pl"},{"form":"ręcznikami","case":"N","number":"pl"},{"form":"ręcznikom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-013", "text": "Twoje {0} leżą na stole.", "translation": "Твои ключи лежат на столе.", "source": "llm",
+   "slots": [
+     {"answer":"klucze","lemma":"klucz","case":"M","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":false,"distractors":[{"form":"kluczy","case":"D","number":"pl"},{"form":"kluczami","case":"N","number":"pl"},{"form":"kluczom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-014", "text": "W szufladzie są ostre {0}.", "translation": "В ящике острые ножи.", "source": "llm",
+   "slots": [
+     {"answer":"noże","lemma":"nóż","case":"M","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":false,"distractors":[{"form":"noży","case":"D","number":"pl"},{"form":"nożami","case":"N","number":"pl"},{"form":"nożom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_other-015", "text": "Przy plaży stoją nowe {0}.", "translation": "У пляжа стоят новые гостиницы.", "source": "llm",
+   "slots": [
+     {"answer":"hotele","lemma":"hotel","case":"M","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":false,"distractors":[{"form":"hoteli","case":"D","number":"pl"},{"form":"hotelami","case":"N","number":"pl"},{"form":"hotelom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-016", "text": "W zlewie leżą brudne {0}.", "translation": "В раковине лежат грязные тарелки.", "source": "llm",
+   "slots": [
+     {"answer":"talerze","lemma":"talerz","case":"M","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":false,"distractors":[{"form":"talerzy","case":"D","number":"pl"},{"form":"talerzami","case":"N","number":"pl"},{"form":"talerzom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-017", "text": "W styczniu {0} są krótkie.", "translation": "В январе дни короткие.", "source": "llm",
+   "slots": [
+     {"answer":"dni","lemma":"dzień","case":"M","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":true,"exceptionNote":"dzień → dni: беглое -zie-","distractors":[{"form":"dniami","case":"N","number":"pl"},{"form":"dniom","case":"C","number":"pl"},{"form":"dniach","case":"Ms","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_other-018", "text": "W tym mieście są ciekawe {0}.", "translation": "В этом городе интересные музеи.", "source": "llm",
+   "slots": [
+     {"answer":"muzea","lemma":"muzeum","case":"M","number":"pl","gender":"n","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":true,"exceptionNote":"Слова на -um: в ед. ч. не меняются, мн. ч. — muzea, muzeów","distractors":[{"form":"muzeów","case":"D","number":"pl"},{"form":"muzeami","case":"N","number":"pl"},{"form":"muzeom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-019", "text": "W salonie są duże {0}.", "translation": "В гостиной большие окна.", "source": "llm",
+   "slots": [
+     {"answer":"okna","lemma":"okno","case":"M","number":"pl","gender":"n","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":false,"distractors":[{"form":"okien","case":"D","number":"pl"},{"form":"oknami","case":"N","number":"pl"},{"form":"oknom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-020", "text": "W parku rosną stare {0}.", "translation": "В парке растут старые деревья.", "source": "llm",
+   "slots": [
+     {"answer":"drzewa","lemma":"drzewo","case":"M","number":"pl","gender":"n","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":false,"distractors":[{"form":"drzew","case":"D","number":"pl"},{"form":"drzewami","case":"N","number":"pl"},{"form":"drzewom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-021", "text": "Nasze {0} chodzą do przedszkola.", "translation": "Наши дети ходят в детский сад.", "source": "llm",
+   "slots": [
+     {"answer":"dzieci","lemma":"dziecko","case":"M","number":"pl","gender":"n","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":true,"exceptionNote":"dzieci — не м.-личн., даже если это мальчики: te dzieci, dzieci były","distractors":[{"form":"dziećmi","case":"N","number":"pl"},{"form":"dzieciom","case":"C","number":"pl"},{"form":"dzieciach","case":"Ms","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_other-022", "text": "Te {0} są bardzo popularne.", "translation": "Эти имена очень популярны.", "source": "llm",
+   "slots": [
+     {"answer":"imiona","lemma":"imię","case":"M","number":"pl","gender":"n","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":true,"exceptionNote":"imię → imiona: во мн. ч. основа на -on-","distractors":[{"form":"imion","case":"D","number":"pl"},{"form":"imionami","case":"N","number":"pl"},{"form":"imionom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-023", "text": "W tym lesie żyją dzikie {0}.", "translation": "В этом лесу живут дикие животные.", "source": "llm",
+   "slots": [
+     {"answer":"zwierzęta","lemma":"zwierzę","case":"M","number":"pl","gender":"n","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":true,"exceptionNote":"zwierzę → zwierzęta: во мн. ч. основа на -ęt-","distractors":[{"form":"zwierząt","case":"D","number":"pl"},{"form":"zwierzętami","case":"N","number":"pl"},{"form":"zwierzętom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-024", "text": "Zimą marzną mi {0}.", "translation": "Зимой у меня мёрзнут руки.", "source": "llm",
+   "slots": [
+     {"answer":"ręce","lemma":"ręka","case":"M","number":"pl","gender":"f","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":true,"exceptionNote":"ręka → ręce: особая форма мн. ч.","distractors":[{"form":"rąk","case":"D","number":"pl"},{"form":"rękami","case":"N","number":"pl"},{"form":"rękom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_other-025", "text": "Po pracy bolą mnie {0}.", "translation": "После работы у меня болят глаза.", "source": "llm",
+   "slots": [
+     {"answer":"oczy","lemma":"oko","case":"M","number":"pl","gender":"n","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":true,"exceptionNote":"oko → oczy: особая форма мн. ч.","distractors":[{"form":"oczu","case":"D","number":"pl"},{"form":"oczami","case":"N","number":"pl"},{"form":"oczom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_other-026", "text": "Po koncercie bolały mnie {0}.", "translation": "После концерта у меня болели уши.", "source": "llm",
+   "slots": [
+     {"answer":"uszy","lemma":"ucho","case":"M","number":"pl","gender":"n","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":true,"exceptionNote":"ucho → uszy: особая форма мн. ч.","distractors":[{"form":"uszu","case":"D","number":"pl"},{"form":"uszami","case":"N","number":"pl"},{"form":"uszom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_other-027", "text": "To były najlepsze {0} mojego życia.", "translation": "Это были лучшие годы моей жизни.", "source": "llm",
+   "slots": [
+     {"answer":"lata","lemma":"rok","case":"M","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"to są (кто? что?)"},"rule":"nom_pl_other","exception":true,"exceptionNote":"rok → lata: другое слово во мн. ч.","distractors":[{"form":"lat","case":"D","number":"pl"},{"form":"latami","case":"N","number":"pl"},{"form":"latom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_other-028", "text": "Na liście są trzy {0}.", "translation": "В списке три человека.", "source": "llm",
+   "slots": [
+     {"answer":"osoby","lemma":"osoba","case":"M","number":"pl","gender":"f","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":true,"exceptionNote":"osoba — ж. р., поэтому не м.-личн., даже если речь о мужчинах: te osoby były","distractors":[{"form":"osób","case":"D","number":"pl"},{"form":"osobami","case":"N","number":"pl"},{"form":"osobom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-029", "text": "Minęły dwa {0}.", "translation": "Прошло две недели.", "source": "llm",
+   "slots": [
+     {"answer":"tygodnie","lemma":"tydzień","case":"M","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":true,"exceptionNote":"tydzień → tygodnie: меняется основа","distractors":[{"form":"tygodni","case":"D","number":"pl"},{"form":"tygodniami","case":"N","number":"pl"},{"form":"tygodniom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_other-030", "text": "To są moje {0}.", "translation": "Это мои дочери.", "source": "llm",
+   "slots": [
+     {"answer":"córki","lemma":"córka","case":"M","number":"pl","gender":"f","pos":"noun","trigger":{"type":"construction","word":"to są (кто? что?)"},"rule":"nom_pl_other","exception":false,"distractors":[{"form":"córek","case":"D","number":"pl"},{"form":"córkami","case":"N","number":"pl"},{"form":"córkom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_other-031", "text": "W tym bloku mieszkają głównie {0} z dziećmi.", "translation": "В этом доме живут в основном семьи с детьми.", "source": "llm",
+   "slots": [
+     {"answer":"rodziny","lemma":"rodzina","case":"M","number":"pl","gender":"f","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_other","exception":false,"distractors":[{"form":"rodzin","case":"D","number":"pl"},{"form":"rodzinami","case":"N","number":"pl"},{"form":"rodzinom","case":"C","number":"pl"}]}]}
+]

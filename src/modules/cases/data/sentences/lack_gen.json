@@ -1,0 +1,66 @@
+[
+  {"id": "lack_gen-001", "text": "Od miesiąca brakuje mi {0}.", "translation": "Уже месяц мне не хватает сна.", "source": "llm",
+   "slots": [
+     {"answer":"snu","lemma":"sen","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"brakować"},"rule":"lack_gen","exception":true,"exceptionNote":"sen → snu: беглое e","distractors":[{"form":"sen","case":"B","number":"sg"},{"form":"snem","case":"N","number":"sg"},{"form":"snowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "lack_gen-002", "text": "W tej zupie brakuje {0}.", "translation": "В этом супе не хватает приправ.", "source": "llm",
+   "slots": [
+     {"answer":"przypraw","lemma":"przyprawa","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"verb","word":"brakować"},"rule":"lack_gen","exception":false,"distractors":[{"form":"przyprawami","case":"N","number":"pl"},{"form":"przyprawom","case":"C","number":"pl"},{"form":"przyprawach","case":"Ms","number":"pl"}]}]},
+  {"id": "lack_gen-003", "text": "Naszej firmie brakuje {1} {0}.", "translation": "Нашей фирме не хватает опытных инженеров.", "source": "llm",
+   "slots": [
+     {"answer":"inżynierów","lemma":"inżynier","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"brakować"},"rule":"lack_gen","exception":false,"distractors":[{"form":"inżynierowie","case":"M","number":"pl"},{"form":"inżynierami","case":"N","number":"pl"},{"form":"inżynierom","case":"C","number":"pl"}]},
+     {"answer":"doświadczonych","lemma":"doświadczony","case":"D","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"brakować"},"rule":"lack_gen","exception":false,"distractors":[{"form":"doświadczonego","case":"D","number":"sg","gender":"m-pers"},{"form":"doświadczeni","case":"M","number":"pl"},{"form":"doświadczonymi","case":"N","number":"pl"}]}]},
+  {"id": "lack_gen-004", "text": "W połowie drogi zabrakło nam {0}.", "translation": "На полпути у нас закончился бензин.", "source": "llm",
+   "slots": [
+     {"answer":"benzyny","lemma":"benzyna","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"zabraknąć"},"rule":"lack_gen","exception":false,"distractors":[{"form":"benzynę","case":"B","number":"sg"},{"form":"benzyna","case":"M","number":"sg"},{"form":"benzyną","case":"N","number":"sg"}]}]},
+  {"id": "lack_gen-005", "text": "W sklepie znowu zabrakło {0}.", "translation": "В магазине опять кончились дрожжи.", "source": "llm",
+   "slots": [
+     {"answer":"drożdży","lemma":"drożdże","case":"D","number":"pl","gender":"n","pos":"noun","trigger":{"type":"verb","word":"zabraknąć"},"rule":"lack_gen","exception":true,"exceptionNote":"drożdże — только мн. ч.: drożdży","distractors":[{"form":"drożdże","case":"B","number":"pl"},{"form":"drożdżami","case":"N","number":"pl"},{"form":"drożdżom","case":"C","number":"pl"}]}]},
+  {"id": "lack_gen-006", "text": "Czy wystarczy {0} dla wszystkich?", "translation": "Места хватит на всех?", "source": "llm",
+   "slots": [
+     {"answer":"miejsca","lemma":"miejsce","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"verb","word":"wystarczyć"},"rule":"lack_gen","exception":false,"distractors":[{"form":"miejsce","case":"B","number":"sg"},{"form":"miejscem","case":"N","number":"sg"},{"form":"miejscu","case":"C","number":"sg"}]}]},
+  {"id": "lack_gen-007", "text": "Nie wystarczy nam {0} na cały pokój.", "translation": "Нам не хватит краски на всю комнату.", "source": "llm",
+   "slots": [
+     {"answer":"farby","lemma":"farba","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"wystarczyć"},"rule":"lack_gen","exception":false,"distractors":[{"form":"farbę","case":"B","number":"sg"},{"form":"farba","case":"M","number":"sg"},{"form":"farbą","case":"N","number":"sg"}]}]},
+  {"id": "lack_gen-008", "text": "Starczy nam {0} do niedzieli?", "translation": "Нам хватит еды до воскресенья?", "source": "llm",
+   "slots": [
+     {"answer":"jedzenia","lemma":"jedzenie","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"verb","word":"starczyć"},"rule":"lack_gen","exception":false,"distractors":[{"form":"jedzenie","case":"B","number":"sg"},{"form":"jedzeniem","case":"N","number":"sg"},{"form":"jedzeniu","case":"C","number":"sg"}]}]},
+  {"id": "lack_gen-009", "text": "Szkoda {0} na takie rozmowy.", "translation": "Жалко тратить время на такие разговоры.", "source": "llm",
+   "slots": [
+     {"answer":"czasu","lemma":"czas","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"szkoda (чего?)"},"rule":"lack_gen","exception":false,"distractors":[{"form":"czas","case":"B","number":"sg"},{"form":"czasem","case":"N","number":"sg"},{"form":"czasowi","case":"C","number":"sg"}]}]},
+  {"id": "lack_gen-010", "text": "Szkoda mi {0} na taksówkę.", "translation": "Мне жалко денег на такси.", "source": "llm",
+   "slots": [
+     {"answer":"pieniędzy","lemma":"pieniądz","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"szkoda (чего?)"},"rule":"lack_gen","exception":true,"exceptionNote":"pieniądze → Dopełniacz pieniędzy (ą → ę)","distractors":[{"form":"pieniądze","case":"B","number":"pl"},{"form":"pieniędzmi","case":"N","number":"pl"},{"form":"pieniądzom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "lack_gen-011", "text": "Mam dość tego {0}!", "translation": "Мне надоел этот беспорядок!", "source": "llm",
+   "slots": [
+     {"answer":"bałaganu","lemma":"bałagan","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"mieć dość (чего?)"},"rule":"lack_gen","exception":false,"distractors":[{"form":"bałagan","case":"B","number":"sg"},{"form":"bałaganem","case":"N","number":"sg"},{"form":"bałaganowi","case":"C","number":"sg"}]}]},
+  {"id": "lack_gen-012", "text": "Mamy już dosyć tej {0}.", "translation": "Нам уже надоела эта зима.", "source": "llm",
+   "slots": [
+     {"answer":"zimy","lemma":"zima","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"mieć dosyć (чего?)"},"rule":"lack_gen","exception":false,"distractors":[{"form":"zimę","case":"B","number":"sg"},{"form":"zima","case":"M","number":"sg"},{"form":"zimą","case":"N","number":"sg"}]}]},
+  {"id": "lack_gen-013", "text": "W małych miastach ubywa {0}.", "translation": "В маленьких городах становится меньше жителей.", "source": "llm",
+   "slots": [
+     {"answer":"mieszkańców","lemma":"mieszkaniec","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"ubywać"},"rule":"lack_gen","exception":false,"distractors":[{"form":"mieszkańcy","case":"M","number":"pl"},{"form":"mieszkańcami","case":"N","number":"pl"},{"form":"mieszkańcom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "lack_gen-014", "text": "W Warszawie przybywa {0}.", "translation": "В Варшаве становится больше велосипедистов.", "source": "llm",
+   "slots": [
+     {"answer":"rowerzystów","lemma":"rowerzysta","case":"D","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"przybywać"},"rule":"lack_gen","exception":false,"distractors":[{"form":"rowerzyści","case":"M","number":"pl"},{"form":"rowerzystami","case":"N","number":"pl"},{"form":"rowerzystom","case":"C","number":"pl"}]}]},
+  {"id": "lack_gen-015", "text": "W pracy ciągle przybywa nam {0}.", "translation": "На работе у нас всё больше обязанностей.", "source": "llm",
+   "slots": [
+     {"answer":"obowiązków","lemma":"obowiązek","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"przybywać"},"rule":"lack_gen","exception":false,"distractors":[{"form":"obowiązki","case":"B","number":"pl"},{"form":"obowiązkami","case":"N","number":"pl"},{"form":"obowiązkom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "lack_gen-016", "text": "W mieście brakuje mi {1} {0}.", "translation": "В городе мне не хватает свежего воздуха.", "source": "llm",
+   "slots": [
+     {"answer":"powietrza","lemma":"powietrze","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"verb","word":"brakować"},"rule":"lack_gen","exception":false,"distractors":[{"form":"powietrze","case":"B","number":"sg"},{"form":"powietrzem","case":"N","number":"sg"},{"form":"powietrzu","case":"C","number":"sg"}]},
+     {"answer":"świeżego","lemma":"świeży","case":"D","number":"sg","gender":"n","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"brakować"},"rule":"lack_gen","exception":false,"distractors":[{"form":"świeżej","case":"D","number":"sg","gender":"f"},{"form":"świeże","case":"M","number":"sg"},{"form":"świeżym","case":"N","number":"sg"}]}]},
+  {"id": "lack_gen-017", "text": "W hotelu zabrakło {1} {0}.", "translation": "В отеле закончились чистые полотенца.", "source": "llm",
+   "slots": [
+     {"answer":"ręczników","lemma":"ręcznik","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"zabraknąć"},"rule":"lack_gen","exception":false,"distractors":[{"form":"ręczniki","case":"B","number":"pl"},{"form":"ręcznikami","case":"N","number":"pl"},{"form":"ręcznikom","case":"C","number":"pl"}]},
+     {"answer":"czystych","lemma":"czysty","case":"D","number":"pl","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"zabraknąć"},"rule":"lack_gen","exception":false,"distractors":[{"form":"czystego","case":"D","number":"sg","gender":"m-inan"},{"form":"czyste","case":"M","number":"pl"},{"form":"czystymi","case":"N","number":"pl"}]}]},
+  {"id": "lack_gen-018", "text": "Szkoda {1} {0} na taki deszcz.", "translation": "Жалко элегантное платье в такой дождь.", "source": "llm",
+   "slots": [
+     {"answer":"sukienki","lemma":"sukienka","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"szkoda (чего?)"},"rule":"lack_gen","exception":false,"distractors":[{"form":"sukienkę","case":"B","number":"sg"},{"form":"sukienka","case":"M","number":"sg"},{"form":"sukienką","case":"N","number":"sg"}]},
+     {"answer":"eleganckiej","lemma":"elegancki","case":"D","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"construction","word":"szkoda (чего?)"},"rule":"lack_gen","exception":false,"distractors":[{"form":"eleganckiego","case":"D","number":"sg","gender":"m-inan"},{"form":"elegancka","case":"M","number":"sg"},{"form":"elegancką","case":"N","number":"sg"}]}]},
+  {"id": "lack_gen-019", "text": "Na biurku brakuje tylko {0}.", "translation": "На столе не хватает только лампы.", "source": "llm",
+   "slots": [
+     {"answer":"lampki","lemma":"lampka","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"brakować"},"rule":"lack_gen","exception":false,"distractors":[{"form":"lampkę","case":"B","number":"sg"},{"form":"lampka","case":"M","number":"sg"},{"form":"lampką","case":"N","number":"sg"}]}]},
+  {"id": "lack_gen-020", "text": "Nie starczy mi {0} na drugi trening.", "translation": "Мне не хватит сил на вторую тренировку.", "source": "llm",
+   "slots": [
+     {"answer":"sił","lemma":"siła","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"verb","word":"starczyć"},"rule":"lack_gen","exception":false,"distractors":[{"form":"siłami","case":"N","number":"pl"},{"form":"siłom","case":"C","number":"pl"},{"form":"siłach","case":"Ms","number":"pl"}]}]}
+]

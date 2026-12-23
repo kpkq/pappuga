@@ -202,7 +202,8 @@ describe('пара «прилагательное + существительно
   it('при обеих частях речи пара — одно задание, при одной — как раньше', () => {
     const both = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ['type-form'], count: 300 }) as SentenceExercise[];
     expect(both.some((e) => e.pair)).toBe(true);
-    expect(both.every((e) => e.slot.pos !== 'adj')).toBe(true); // прилагательное — только внутри пары
+    // прилагательное при существительном — только внутри пары; отдельно — лишь coś nowego
+    expect(both.every((e) => e.slot.pos !== 'adj' || e.slot.agreesWith === undefined)).toBe(true);
     const nouns = buildExercises(bank, { ...DEFAULT_SETTINGS, modes: ['type-form'], pos: ['noun'], count: 300 }) as SentenceExercise[];
     expect(nouns.some((e) => e.pair)).toBe(false);
   });

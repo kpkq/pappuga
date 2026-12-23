@@ -1,0 +1,74 @@
+[
+  {"id": "num_pl_gender-001", "text": "W tym pokoju mieszkają {0} studenci.", "translation": "В этой комнате живут два студента.", "source": "llm",
+   "slots": [
+     {"answer":"dwaj","lemma":"dwa","case":"M","number":"pl","gender":"m-pers","pos":"num","trigger":{"type":"construction","word":"studenci"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"dwa","case":"M","number":"pl","gender":"m-inan"},{"form":"dwie","case":"M","number":"pl","gender":"f"},{"form":"dwóch","case":"D","number":"pl"}]}]},
+  {"id": "num_pl_gender-002", "text": "Przed domem bawią się {0} chłopcy.", "translation": "Перед домом играют три мальчика.", "source": "llm",
+   "slots": [
+     {"answer":"trzej","lemma":"trzy","case":"M","number":"pl","gender":"m-pers","pos":"num","trigger":{"type":"construction","word":"chłopcy"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"trzy","case":"M","number":"pl","gender":"f"},{"form":"trzech","case":"D","number":"pl"},{"form":"trzem","case":"C","number":"pl"}]}]},
+  {"id": "num_pl_gender-003", "text": "Do baru weszli {0} mężczyźni.", "translation": "В бар вошли четверо мужчин.", "source": "llm",
+   "slots": [
+     {"answer":"czterej","lemma":"cztery","case":"M","number":"pl","gender":"m-pers","pos":"num","trigger":{"type":"construction","word":"mężczyźni"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"cztery","case":"M","number":"pl","gender":"f"},{"form":"czterech","case":"D","number":"pl"},{"form":"czterem","case":"C","number":"pl"}]}]},
+  {"id": "num_pl_gender-004", "text": "Mam dwóch synów i {0} studiują.", "translation": "У меня два сына, и оба учатся в вузе.", "source": "llm",
+   "slots": [
+     {"answer":"obaj","lemma":"oba","case":"M","number":"pl","gender":"m-pers","pos":"num","trigger":{"type":"construction","word":"synów"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"oba","case":"M","number":"pl","gender":"m-inan"},{"form":"obie","case":"M","number":"pl","gender":"f"},{"form":"obu","case":"D","number":"pl"}]}]},
+  {"id": "num_pl_gender-005", "text": "Na ławce siedzą {0} kobiety.", "translation": "На скамейке сидят две женщины.", "source": "llm",
+   "slots": [
+     {"answer":"dwie","lemma":"dwa","case":"M","number":"pl","gender":"f","pos":"num","trigger":{"type":"construction","word":"kobiety"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"dwaj","case":"M","number":"pl","gender":"m-pers"},{"form":"dwa","case":"M","number":"pl","gender":"m-inan"},{"form":"dwóch","case":"D","number":"pl"}]}]},
+  {"id": "num_pl_gender-006", "text": "Na stole leżą {0} gazety.", "translation": "На столе лежат две газеты.", "source": "llm",
+   "slots": [
+     {"answer":"dwie","lemma":"dwa","case":"M","number":"pl","gender":"f","pos":"num","trigger":{"type":"construction","word":"gazety"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"dwaj","case":"M","number":"pl","gender":"m-pers"},{"form":"dwa","case":"M","number":"pl","gender":"m-inan"},{"form":"dwóch","case":"D","number":"pl"}]}]},
+  {"id": "num_pl_gender-007", "text": "W kuchni są {0} okna.", "translation": "В кухне два окна.", "source": "llm",
+   "slots": [
+     {"answer":"dwa","lemma":"dwa","case":"M","number":"pl","gender":"n","pos":"num","trigger":{"type":"construction","word":"okna"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"dwaj","case":"M","number":"pl","gender":"m-pers"},{"form":"dwie","case":"M","number":"pl","gender":"f"},{"form":"dwóch","case":"D","number":"pl"}]}]},
+  {"id": "num_pl_gender-008", "text": "Pod stołem śpią {0} koty.", "translation": "Под столом спят два кота.", "source": "llm",
+   "slots": [
+     {"answer":"dwa","lemma":"dwa","case":"M","number":"pl","gender":"m-anim","pos":"num","trigger":{"type":"construction","word":"koty"},"rule":"num_pl_gender","exception":true,"exceptionNote":"Животные — не м.-личн.: dwa koty, но dwaj bracia","distractors":[{"form":"dwaj","case":"M","number":"pl","gender":"m-pers"},{"form":"dwie","case":"M","number":"pl","gender":"f"},{"form":"dwóch","case":"D","number":"pl"}]}]},
+  {"id": "num_pl_gender-009", "text": "Na parkingu stoją {0} samochody.", "translation": "На парковке стоят три машины.", "source": "llm",
+   "slots": [
+     {"answer":"trzy","lemma":"trzy","case":"M","number":"pl","gender":"m-inan","pos":"num","trigger":{"type":"construction","word":"samochody"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"trzej","case":"M","number":"pl","gender":"m-pers"},{"form":"trzech","case":"D","number":"pl"},{"form":"trzem","case":"C","number":"pl"}]}]},
+  {"id": "num_pl_gender-010", "text": "Mam dwie siostry i {0} mieszkają w Warszawie.", "translation": "У меня две сестры, и обе живут в Варшаве.", "source": "llm",
+   "slots": [
+     {"answer":"obie","lemma":"oba","case":"M","number":"pl","gender":"f","pos":"num","trigger":{"type":"construction","word":"siostry"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"obaj","case":"M","number":"pl","gender":"m-pers"},{"form":"oba","case":"M","number":"pl","gender":"m-inan"},{"form":"obu","case":"D","number":"pl"}]}]},
+  {"id": "num_pl_gender-011", "text": "Kupiłam dwa swetry i {0} są za duże.", "translation": "Я купила два свитера, и оба велики.", "source": "llm",
+   "slots": [
+     {"answer":"oba","lemma":"oba","case":"M","number":"pl","gender":"m-inan","pos":"num","trigger":{"type":"construction","word":"swetry"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"obaj","case":"M","number":"pl","gender":"m-pers"},{"form":"obie","case":"M","number":"pl","gender":"f"},{"form":"obu","case":"D","number":"pl"}]}]},
+  {"id": "num_pl_gender-012", "text": "Na zdjęciu są {0} dziewczyny.", "translation": "На фотографии четыре девушки.", "source": "llm",
+   "slots": [
+     {"answer":"cztery","lemma":"cztery","case":"M","number":"pl","gender":"f","pos":"num","trigger":{"type":"construction","word":"dziewczyny"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"czterej","case":"M","number":"pl","gender":"m-pers"},{"form":"czterech","case":"D","number":"pl"},{"form":"czterem","case":"C","number":"pl"}]}]},
+  {"id": "num_pl_gender-013", "text": "Rano dzwonili {0} klienci.", "translation": "Утром звонили два клиента.", "source": "llm",
+   "slots": [
+     {"answer":"dwaj","lemma":"dwa","case":"M","number":"pl","gender":"m-pers","pos":"num","trigger":{"type":"construction","word":"klienci"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"dwa","case":"M","number":"pl","gender":"m-inan"},{"form":"dwie","case":"M","number":"pl","gender":"f"},{"form":"dwóch","case":"D","number":"pl"}]}]},
+  {"id": "num_pl_gender-014", "text": "W tym zespole grają {0} bracia.", "translation": "В этой группе играют три брата.", "source": "llm",
+   "slots": [
+     {"answer":"trzej","lemma":"trzy","case":"M","number":"pl","gender":"m-pers","pos":"num","trigger":{"type":"construction","word":"bracia"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"trzy","case":"M","number":"pl","gender":"f"},{"form":"trzech","case":"D","number":"pl"},{"form":"trzem","case":"C","number":"pl"}]}]},
+  {"id": "num_pl_gender-015", "text": "Mam {0} braci.", "translation": "У меня два брата.", "source": "llm",
+   "slots": [
+     {"answer":"dwóch","lemma":"dwa","case":"B","number":"pl","gender":"m-pers","pos":"num","trigger":{"type":"construction","word":"braci"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"dwa","case":"B","number":"pl","gender":"m-inan"},{"form":"dwie","case":"B","number":"pl","gender":"f"},{"form":"dwaj","case":"M","number":"pl"}],"variants":["dwu"]}]},
+  {"id": "num_pl_gender-016", "text": "Moi rodzice mają {0} córki.", "translation": "У моих родителей две дочери.", "source": "llm",
+   "slots": [
+     {"answer":"dwie","lemma":"dwa","case":"B","number":"pl","gender":"f","pos":"num","trigger":{"type":"construction","word":"córki"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"dwóch","case":"B","number":"pl","gender":"m-pers"},{"form":"dwa","case":"B","number":"pl","gender":"m-inan"},{"form":"dwom","case":"C","number":"pl"}]}]},
+  {"id": "num_pl_gender-017", "text": "Znam tu tylko {0} sąsiadów.", "translation": "Я знаю тут только трёх соседей.", "source": "llm",
+   "slots": [
+     {"answer":"trzech","lemma":"trzy","case":"B","number":"pl","gender":"m-pers","pos":"num","trigger":{"type":"construction","word":"sąsiadów"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"trzy","case":"B","number":"pl","gender":"f"},{"form":"trzej","case":"M","number":"pl"},{"form":"trzem","case":"C","number":"pl"}]}]},
+  {"id": "num_pl_gender-018", "text": "Kupiłem {0} bilety.", "translation": "Я купил три билета.", "source": "llm",
+   "slots": [
+     {"answer":"trzy","lemma":"trzy","case":"B","number":"pl","gender":"m-inan","pos":"num","trigger":{"type":"construction","word":"bilety"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"trzech","case":"B","number":"pl","gender":"m-pers"},{"form":"trzem","case":"C","number":"pl"},{"form":"trzema","case":"N","number":"pl"}]}]},
+  {"id": "num_pl_gender-019", "text": "Szef zatrudnił {0} programistów.", "translation": "Начальник нанял четырёх программистов.", "source": "llm",
+   "slots": [
+     {"answer":"czterech","lemma":"cztery","case":"B","number":"pl","gender":"m-pers","pos":"num","trigger":{"type":"construction","word":"programistów"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"cztery","case":"B","number":"pl","gender":"f"},{"form":"czterej","case":"M","number":"pl"},{"form":"czterem","case":"C","number":"pl"}]}]},
+  {"id": "num_pl_gender-020", "text": "Zamówiliśmy {0} pizze.", "translation": "Мы заказали две пиццы.", "source": "llm",
+   "slots": [
+     {"answer":"dwie","lemma":"dwa","case":"B","number":"pl","gender":"f","pos":"num","trigger":{"type":"construction","word":"pizze"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"dwóch","case":"B","number":"pl","gender":"m-pers"},{"form":"dwa","case":"B","number":"pl","gender":"m-inan"},{"form":"dwom","case":"C","number":"pl"}]}]},
+  {"id": "num_pl_gender-021", "text": "Dobrze znam {0} braci.", "translation": "Я хорошо знаю обоих братьев.", "source": "llm",
+   "slots": [
+     {"answer":"obu","lemma":"oba","case":"B","number":"pl","gender":"m-pers","pos":"num","trigger":{"type":"construction","word":"braci"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"oba","case":"B","number":"pl","gender":"m-inan"},{"form":"obie","case":"B","number":"pl","gender":"f"},{"form":"obaj","case":"M","number":"pl"}]}]},
+  {"id": "num_pl_gender-022", "text": "Umyj {0} ręce.", "translation": "Помой обе руки.", "source": "llm",
+   "slots": [
+     {"answer":"obie","lemma":"oba","case":"B","number":"pl","gender":"f","pos":"num","trigger":{"type":"construction","word":"ręce"},"rule":"num_pl_gender","exception":false,"distractors":[{"form":"obu","case":"B","number":"pl","gender":"m-pers"},{"form":"oba","case":"B","number":"pl","gender":"m-inan"},{"form":"obiema","case":"N","number":"pl"}]}]},
+  {"id": "num_pl_gender-023", "text": "Zaprosiłam {0} koleżanki.", "translation": "Я пригласила двух подруг.", "source": "llm",
+   "slots": [
+     {"answer":"dwie","lemma":"dwa","case":"B","number":"pl","gender":"f","pos":"num","trigger":{"type":"construction","word":"koleżanki"},"rule":"num_pl_gender","exception":true,"exceptionNote":"Женщины — не м.-личн.: по-русски «двух подруг», по-польски dwie koleżanki","distractors":[{"form":"dwóch","case":"B","number":"pl","gender":"m-pers"},{"form":"dwa","case":"B","number":"pl","gender":"m-inan"},{"form":"dwom","case":"C","number":"pl"}]}]},
+  {"id": "num_pl_gender-024", "text": "Sąsiadka ma {0} psy.", "translation": "У соседки две собаки.", "source": "llm",
+   "slots": [
+     {"answer":"dwa","lemma":"dwa","case":"B","number":"pl","gender":"m-anim","pos":"num","trigger":{"type":"construction","word":"psy"},"rule":"num_pl_gender","exception":true,"exceptionNote":"Животные — не м.-личн.: mam dwa psy, но mam dwóch braci","distractors":[{"form":"dwóch","case":"B","number":"pl","gender":"m-pers"},{"form":"dwie","case":"B","number":"pl","gender":"f"},{"form":"dwom","case":"C","number":"pl"}]}]}
+]

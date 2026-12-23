@@ -11488,5 +11488,1265 @@
         "W": "punktualne"
       }
     }
+  },
+  {
+    "lemma": "świeży",
+    "translation": "свежий",
+    "forms": {
+      "sg:m-anim": {
+        "M": "świeży",
+        "D": "świeżego",
+        "C": "świeżemu",
+        "B": "świeżego",
+        "N": "świeżym",
+        "Ms": "świeżym",
+        "W": "świeży"
+      },
+      "sg:m-inan": {
+        "M": "świeży",
+        "D": "świeżego",
+        "C": "świeżemu",
+        "B": "świeży",
+        "N": "świeżym",
+        "Ms": "świeżym",
+        "W": "świeży"
+      },
+      "sg:f": {
+        "M": "świeża",
+        "D": "świeżej",
+        "C": "świeżej",
+        "B": "świeżą",
+        "N": "świeżą",
+        "Ms": "świeżej",
+        "W": "świeża"
+      },
+      "sg:n": {
+        "M": "świeże",
+        "D": "świeżego",
+        "C": "świeżemu",
+        "B": "świeże",
+        "N": "świeżym",
+        "Ms": "świeżym",
+        "W": "świeże"
+      },
+      "pl:m-pers": {
+        "M": "świeży",
+        "D": "świeżych",
+        "C": "świeżym",
+        "B": "świeżych",
+        "N": "świeżymi",
+        "Ms": "świeżych",
+        "W": "świeży"
+      },
+      "pl:other": {
+        "M": "świeże",
+        "D": "świeżych",
+        "C": "świeżym",
+        "B": "świeże",
+        "N": "świeżymi",
+        "Ms": "świeżych",
+        "W": "świeże"
+      }
+    }
+  },
+  {
+    "lemma": "elegancki",
+    "translation": "элегантный",
+    "forms": {
+      "sg:m-anim": {
+        "M": "elegancki",
+        "D": "eleganckiego",
+        "C": "eleganckiemu",
+        "B": "eleganckiego",
+        "N": "eleganckim",
+        "Ms": "eleganckim",
+        "W": "elegancki"
+      },
+      "sg:m-inan": {
+        "M": "elegancki",
+        "D": "eleganckiego",
+        "C": "eleganckiemu",
+        "B": "elegancki",
+        "N": "eleganckim",
+        "Ms": "eleganckim",
+        "W": "elegancki"
+      },
+      "sg:f": {
+        "M": "elegancka",
+        "D": "eleganckiej",
+        "C": "eleganckiej",
+        "B": "elegancką",
+        "N": "elegancką",
+        "Ms": "eleganckiej",
+        "W": "elegancka"
+      },
+      "sg:n": {
+        "M": "eleganckie",
+        "D": "eleganckiego",
+        "C": "eleganckiemu",
+        "B": "eleganckie",
+        "N": "eleganckim",
+        "Ms": "eleganckim",
+        "W": "eleganckie"
+      },
+      "pl:m-pers": {
+        "M": "eleganccy",
+        "D": "eleganckich",
+        "C": "eleganckim",
+        "B": "eleganckich",
+        "N": "eleganckimi",
+        "Ms": "eleganckich",
+        "W": "eleganccy"
+      },
+      "pl:other": {
+        "M": "eleganckie",
+        "D": "eleganckich",
+        "C": "eleganckim",
+        "B": "eleganckie",
+        "N": "eleganckimi",
+        "Ms": "eleganckich",
+        "W": "eleganckie"
+      }
+    }
+  },
+  {
+    "lemma": "mroźny",
+    "translation": "морозный",
+    "forms": {
+      "sg:m-anim": {
+        "M": "mroźny",
+        "D": "mroźnego",
+        "C": "mroźnemu",
+        "B": "mroźnego",
+        "N": "mroźnym",
+        "Ms": "mroźnym",
+        "W": "mroźny"
+      },
+      "sg:m-inan": {
+        "M": "mroźny",
+        "D": "mroźnego",
+        "C": "mroźnemu",
+        "B": "mroźny",
+        "N": "mroźnym",
+        "Ms": "mroźnym",
+        "W": "mroźny"
+      },
+      "sg:f": {
+        "M": "mroźna",
+        "D": "mroźnej",
+        "C": "mroźnej",
+        "B": "mroźną",
+        "N": "mroźną",
+        "Ms": "mroźnej",
+        "W": "mroźna"
+      },
+      "sg:n": {
+        "M": "mroźne",
+        "D": "mroźnego",
+        "C": "mroźnemu",
+        "B": "mroźne",
+        "N": "mroźnym",
+        "Ms": "mroźnym",
+        "W": "mroźne"
+      },
+      "pl:m-pers": {
+        "M": "mroźni",
+        "D": "mroźnych",
+        "C": "mroźnym",
+        "B": "mroźnych",
+        "N": "mroźnymi",
+        "Ms": "mroźnych",
+        "W": "mroźni"
+      },
+      "pl:other": {
+        "M": "mroźne",
+        "D": "mroźnych",
+        "C": "mroźnym",
+        "B": "mroźne",
+        "N": "mroźnymi",
+        "Ms": "mroźnych",
+        "W": "mroźne"
+      }
+    }
+  },
+  {
+    "lemma": "podejrzany",
+    "translation": "подозрительный",
+    "forms": {
+      "sg:m-anim": {
+        "M": "podejrzany",
+        "D": "podejrzanego",
+        "C": "podejrzanemu",
+        "B": "podejrzanego",
+        "N": "podejrzanym",
+        "Ms": "podejrzanym",
+        "W": "podejrzany"
+      },
+      "sg:m-inan": {
+        "M": "podejrzany",
+        "D": "podejrzanego",
+        "C": "podejrzanemu",
+        "B": "podejrzany",
+        "N": "podejrzanym",
+        "Ms": "podejrzanym",
+        "W": "podejrzany"
+      },
+      "sg:f": {
+        "M": "podejrzana",
+        "D": "podejrzanej",
+        "C": "podejrzanej",
+        "B": "podejrzaną",
+        "N": "podejrzaną",
+        "Ms": "podejrzanej",
+        "W": "podejrzana"
+      },
+      "sg:n": {
+        "M": "podejrzane",
+        "D": "podejrzanego",
+        "C": "podejrzanemu",
+        "B": "podejrzane",
+        "N": "podejrzanym",
+        "Ms": "podejrzanym",
+        "W": "podejrzane"
+      },
+      "pl:m-pers": {
+        "M": "podejrzani",
+        "D": "podejrzanych",
+        "C": "podejrzanym",
+        "B": "podejrzanych",
+        "N": "podejrzanymi",
+        "Ms": "podejrzanych",
+        "W": "podejrzani"
+      },
+      "pl:other": {
+        "M": "podejrzane",
+        "D": "podejrzanych",
+        "C": "podejrzanym",
+        "B": "podejrzane",
+        "N": "podejrzanymi",
+        "Ms": "podejrzanych",
+        "W": "podejrzane"
+      }
+    }
+  },
+  {
+    "lemma": "pyszny",
+    "translation": "очень вкусный",
+    "forms": {
+      "sg:m-anim": {
+        "M": "pyszny",
+        "D": "pysznego",
+        "C": "pysznemu",
+        "B": "pysznego",
+        "N": "pysznym",
+        "Ms": "pysznym",
+        "W": "pyszny"
+      },
+      "sg:m-inan": {
+        "M": "pyszny",
+        "D": "pysznego",
+        "C": "pysznemu",
+        "B": "pyszny",
+        "N": "pysznym",
+        "Ms": "pysznym",
+        "W": "pyszny"
+      },
+      "sg:f": {
+        "M": "pyszna",
+        "D": "pysznej",
+        "C": "pysznej",
+        "B": "pyszną",
+        "N": "pyszną",
+        "Ms": "pysznej",
+        "W": "pyszna"
+      },
+      "sg:n": {
+        "M": "pyszne",
+        "D": "pysznego",
+        "C": "pysznemu",
+        "B": "pyszne",
+        "N": "pysznym",
+        "Ms": "pysznym",
+        "W": "pyszne"
+      },
+      "pl:m-pers": {
+        "M": "pyszni",
+        "D": "pysznych",
+        "C": "pysznym",
+        "B": "pysznych",
+        "N": "pysznymi",
+        "Ms": "pysznych",
+        "W": "pyszni"
+      },
+      "pl:other": {
+        "M": "pyszne",
+        "D": "pysznych",
+        "C": "pysznym",
+        "B": "pyszne",
+        "N": "pysznymi",
+        "Ms": "pysznych",
+        "W": "pyszne"
+      }
+    }
+  },
+  {
+    "lemma": "interesujący",
+    "translation": "интересный",
+    "forms": {
+      "sg:m-anim": {
+        "M": "interesujący",
+        "D": "interesującego",
+        "C": "interesującemu",
+        "B": "interesującego",
+        "N": "interesującym",
+        "Ms": "interesującym",
+        "W": "interesujący"
+      },
+      "sg:m-inan": {
+        "M": "interesujący",
+        "D": "interesującego",
+        "C": "interesującemu",
+        "B": "interesujący",
+        "N": "interesującym",
+        "Ms": "interesującym",
+        "W": "interesujący"
+      },
+      "sg:f": {
+        "M": "interesująca",
+        "D": "interesującej",
+        "C": "interesującej",
+        "B": "interesującą",
+        "N": "interesującą",
+        "Ms": "interesującej",
+        "W": "interesująca"
+      },
+      "sg:n": {
+        "M": "interesujące",
+        "D": "interesującego",
+        "C": "interesującemu",
+        "B": "interesujące",
+        "N": "interesującym",
+        "Ms": "interesującym",
+        "W": "interesujące"
+      },
+      "pl:m-pers": {
+        "M": "interesujący",
+        "D": "interesujących",
+        "C": "interesującym",
+        "B": "interesujących",
+        "N": "interesującymi",
+        "Ms": "interesujących",
+        "W": "interesujący"
+      },
+      "pl:other": {
+        "M": "interesujące",
+        "D": "interesujących",
+        "C": "interesującym",
+        "B": "interesujące",
+        "N": "interesującymi",
+        "Ms": "interesujących",
+        "W": "interesujące"
+      }
+    }
+  },
+  {
+    "lemma": "mokry",
+    "translation": "мокрый",
+    "forms": {
+      "sg:m-anim": {
+        "M": "mokry",
+        "D": "mokrego",
+        "C": "mokremu",
+        "B": "mokrego",
+        "N": "mokrym",
+        "Ms": "mokrym",
+        "W": "mokry"
+      },
+      "sg:m-inan": {
+        "M": "mokry",
+        "D": "mokrego",
+        "C": "mokremu",
+        "B": "mokry",
+        "N": "mokrym",
+        "Ms": "mokrym",
+        "W": "mokry"
+      },
+      "sg:f": {
+        "M": "mokra",
+        "D": "mokrej",
+        "C": "mokrej",
+        "B": "mokrą",
+        "N": "mokrą",
+        "Ms": "mokrej",
+        "W": "mokra"
+      },
+      "sg:n": {
+        "M": "mokre",
+        "D": "mokrego",
+        "C": "mokremu",
+        "B": "mokre",
+        "N": "mokrym",
+        "Ms": "mokrym",
+        "W": "mokre"
+      },
+      "pl:m-pers": {
+        "M": "mokrzy",
+        "D": "mokrych",
+        "C": "mokrym",
+        "B": "mokrych",
+        "N": "mokrymi",
+        "Ms": "mokrych",
+        "W": "mokrzy"
+      },
+      "pl:other": {
+        "M": "mokre",
+        "D": "mokrych",
+        "C": "mokrym",
+        "B": "mokre",
+        "N": "mokrymi",
+        "Ms": "mokrych",
+        "W": "mokre"
+      }
+    }
+  },
+  {
+    "lemma": "wygodny",
+    "translation": "удобный",
+    "forms": {
+      "sg:m-anim": {
+        "M": "wygodny",
+        "D": "wygodnego",
+        "C": "wygodnemu",
+        "B": "wygodnego",
+        "N": "wygodnym",
+        "Ms": "wygodnym",
+        "W": "wygodny"
+      },
+      "sg:m-inan": {
+        "M": "wygodny",
+        "D": "wygodnego",
+        "C": "wygodnemu",
+        "B": "wygodny",
+        "N": "wygodnym",
+        "Ms": "wygodnym",
+        "W": "wygodny"
+      },
+      "sg:f": {
+        "M": "wygodna",
+        "D": "wygodnej",
+        "C": "wygodnej",
+        "B": "wygodną",
+        "N": "wygodną",
+        "Ms": "wygodnej",
+        "W": "wygodna"
+      },
+      "sg:n": {
+        "M": "wygodne",
+        "D": "wygodnego",
+        "C": "wygodnemu",
+        "B": "wygodne",
+        "N": "wygodnym",
+        "Ms": "wygodnym",
+        "W": "wygodne"
+      },
+      "pl:m-pers": {
+        "M": "wygodni",
+        "D": "wygodnych",
+        "C": "wygodnym",
+        "B": "wygodnych",
+        "N": "wygodnymi",
+        "Ms": "wygodnych",
+        "W": "wygodni"
+      },
+      "pl:other": {
+        "M": "wygodne",
+        "D": "wygodnych",
+        "C": "wygodnym",
+        "B": "wygodne",
+        "N": "wygodnymi",
+        "Ms": "wygodnych",
+        "W": "wygodne"
+      }
+    }
+  },
+  {
+    "lemma": "wczorajszy",
+    "translation": "вчерашний",
+    "forms": {
+      "sg:m-anim": {
+        "M": "wczorajszy",
+        "D": "wczorajszego",
+        "C": "wczorajszemu",
+        "B": "wczorajszego",
+        "N": "wczorajszym",
+        "Ms": "wczorajszym",
+        "W": "wczorajszy"
+      },
+      "sg:m-inan": {
+        "M": "wczorajszy",
+        "D": "wczorajszego",
+        "C": "wczorajszemu",
+        "B": "wczorajszy",
+        "N": "wczorajszym",
+        "Ms": "wczorajszym",
+        "W": "wczorajszy"
+      },
+      "sg:f": {
+        "M": "wczorajsza",
+        "D": "wczorajszej",
+        "C": "wczorajszej",
+        "B": "wczorajszą",
+        "N": "wczorajszą",
+        "Ms": "wczorajszej",
+        "W": "wczorajsza"
+      },
+      "sg:n": {
+        "M": "wczorajsze",
+        "D": "wczorajszego",
+        "C": "wczorajszemu",
+        "B": "wczorajsze",
+        "N": "wczorajszym",
+        "Ms": "wczorajszym",
+        "W": "wczorajsze"
+      },
+      "pl:m-pers": {
+        "M": "wczorajsi",
+        "D": "wczorajszych",
+        "C": "wczorajszym",
+        "B": "wczorajszych",
+        "N": "wczorajszymi",
+        "Ms": "wczorajszych",
+        "W": "wczorajsi"
+      },
+      "pl:other": {
+        "M": "wczorajsze",
+        "D": "wczorajszych",
+        "C": "wczorajszym",
+        "B": "wczorajsze",
+        "N": "wczorajszymi",
+        "Ms": "wczorajszych",
+        "W": "wczorajsze"
+      }
+    }
+  },
+  {
+    "lemma": "czekoladowy",
+    "translation": "шоколадный",
+    "forms": {
+      "sg:m-anim": {
+        "M": "czekoladowy",
+        "D": "czekoladowego",
+        "C": "czekoladowemu",
+        "B": "czekoladowego",
+        "N": "czekoladowym",
+        "Ms": "czekoladowym",
+        "W": "czekoladowy"
+      },
+      "sg:m-inan": {
+        "M": "czekoladowy",
+        "D": "czekoladowego",
+        "C": "czekoladowemu",
+        "B": "czekoladowy",
+        "N": "czekoladowym",
+        "Ms": "czekoladowym",
+        "W": "czekoladowy"
+      },
+      "sg:f": {
+        "M": "czekoladowa",
+        "D": "czekoladowej",
+        "C": "czekoladowej",
+        "B": "czekoladową",
+        "N": "czekoladową",
+        "Ms": "czekoladowej",
+        "W": "czekoladowa"
+      },
+      "sg:n": {
+        "M": "czekoladowe",
+        "D": "czekoladowego",
+        "C": "czekoladowemu",
+        "B": "czekoladowe",
+        "N": "czekoladowym",
+        "Ms": "czekoladowym",
+        "W": "czekoladowe"
+      },
+      "pl:m-pers": {
+        "M": "czekoladowi",
+        "D": "czekoladowych",
+        "C": "czekoladowym",
+        "B": "czekoladowych",
+        "N": "czekoladowymi",
+        "Ms": "czekoladowych",
+        "W": "czekoladowi"
+      },
+      "pl:other": {
+        "M": "czekoladowe",
+        "D": "czekoladowych",
+        "C": "czekoladowym",
+        "B": "czekoladowe",
+        "N": "czekoladowymi",
+        "Ms": "czekoladowych",
+        "W": "czekoladowe"
+      }
+    }
+  },
+  {
+    "lemma": "znany",
+    "translation": "известный",
+    "forms": {
+      "sg:m-anim": {
+        "M": "znany",
+        "D": "znanego",
+        "C": "znanemu",
+        "B": "znanego",
+        "N": "znanym",
+        "Ms": "znanym",
+        "W": "znany"
+      },
+      "sg:m-inan": {
+        "M": "znany",
+        "D": "znanego",
+        "C": "znanemu",
+        "B": "znany",
+        "N": "znanym",
+        "Ms": "znanym",
+        "W": "znany"
+      },
+      "sg:f": {
+        "M": "znana",
+        "D": "znanej",
+        "C": "znanej",
+        "B": "znaną",
+        "N": "znaną",
+        "Ms": "znanej",
+        "W": "znana"
+      },
+      "sg:n": {
+        "M": "znane",
+        "D": "znanego",
+        "C": "znanemu",
+        "B": "znane",
+        "N": "znanym",
+        "Ms": "znanym",
+        "W": "znane"
+      },
+      "pl:m-pers": {
+        "M": "znani",
+        "D": "znanych",
+        "C": "znanym",
+        "B": "znanych",
+        "N": "znanymi",
+        "Ms": "znanych",
+        "W": "znani"
+      },
+      "pl:other": {
+        "M": "znane",
+        "D": "znanych",
+        "C": "znanym",
+        "B": "znane",
+        "N": "znanymi",
+        "Ms": "znanych",
+        "W": "znane"
+      }
+    }
+  },
+  {
+    "lemma": "jutrzejszy",
+    "translation": "завтрашний",
+    "forms": {
+      "sg:m-anim": {
+        "M": "jutrzejszy",
+        "D": "jutrzejszego",
+        "C": "jutrzejszemu",
+        "B": "jutrzejszego",
+        "N": "jutrzejszym",
+        "Ms": "jutrzejszym",
+        "W": "jutrzejszy"
+      },
+      "sg:m-inan": {
+        "M": "jutrzejszy",
+        "D": "jutrzejszego",
+        "C": "jutrzejszemu",
+        "B": "jutrzejszy",
+        "N": "jutrzejszym",
+        "Ms": "jutrzejszym",
+        "W": "jutrzejszy"
+      },
+      "sg:f": {
+        "M": "jutrzejsza",
+        "D": "jutrzejszej",
+        "C": "jutrzejszej",
+        "B": "jutrzejszą",
+        "N": "jutrzejszą",
+        "Ms": "jutrzejszej",
+        "W": "jutrzejsza"
+      },
+      "sg:n": {
+        "M": "jutrzejsze",
+        "D": "jutrzejszego",
+        "C": "jutrzejszemu",
+        "B": "jutrzejsze",
+        "N": "jutrzejszym",
+        "Ms": "jutrzejszym",
+        "W": "jutrzejsze"
+      },
+      "pl:m-pers": {
+        "M": "jutrzejsi",
+        "D": "jutrzejszych",
+        "C": "jutrzejszym",
+        "B": "jutrzejszych",
+        "N": "jutrzejszymi",
+        "Ms": "jutrzejszych",
+        "W": "jutrzejsi"
+      },
+      "pl:other": {
+        "M": "jutrzejsze",
+        "D": "jutrzejszych",
+        "C": "jutrzejszym",
+        "B": "jutrzejsze",
+        "N": "jutrzejszymi",
+        "Ms": "jutrzejszych",
+        "W": "jutrzejsze"
+      }
+    }
+  },
+  {
+    "lemma": "zagraniczny",
+    "translation": "иностранный",
+    "forms": {
+      "sg:m-anim": {
+        "M": "zagraniczny",
+        "D": "zagranicznego",
+        "C": "zagranicznemu",
+        "B": "zagranicznego",
+        "N": "zagranicznym",
+        "Ms": "zagranicznym",
+        "W": "zagraniczny"
+      },
+      "sg:m-inan": {
+        "M": "zagraniczny",
+        "D": "zagranicznego",
+        "C": "zagranicznemu",
+        "B": "zagraniczny",
+        "N": "zagranicznym",
+        "Ms": "zagranicznym",
+        "W": "zagraniczny"
+      },
+      "sg:f": {
+        "M": "zagraniczna",
+        "D": "zagranicznej",
+        "C": "zagranicznej",
+        "B": "zagraniczną",
+        "N": "zagraniczną",
+        "Ms": "zagranicznej",
+        "W": "zagraniczna"
+      },
+      "sg:n": {
+        "M": "zagraniczne",
+        "D": "zagranicznego",
+        "C": "zagranicznemu",
+        "B": "zagraniczne",
+        "N": "zagranicznym",
+        "Ms": "zagranicznym",
+        "W": "zagraniczne"
+      },
+      "pl:m-pers": {
+        "M": "zagraniczni",
+        "D": "zagranicznych",
+        "C": "zagranicznym",
+        "B": "zagranicznych",
+        "N": "zagranicznymi",
+        "Ms": "zagranicznych",
+        "W": "zagraniczni"
+      },
+      "pl:other": {
+        "M": "zagraniczne",
+        "D": "zagranicznych",
+        "C": "zagranicznym",
+        "B": "zagraniczne",
+        "N": "zagranicznymi",
+        "Ms": "zagranicznych",
+        "W": "zagraniczne"
+      }
+    }
+  },
+  {
+    "lemma": "zimowy",
+    "translation": "зимний",
+    "forms": {
+      "sg:m-anim": {
+        "M": "zimowy",
+        "D": "zimowego",
+        "C": "zimowemu",
+        "B": "zimowego",
+        "N": "zimowym",
+        "Ms": "zimowym",
+        "W": "zimowy"
+      },
+      "sg:m-inan": {
+        "M": "zimowy",
+        "D": "zimowego",
+        "C": "zimowemu",
+        "B": "zimowy",
+        "N": "zimowym",
+        "Ms": "zimowym",
+        "W": "zimowy"
+      },
+      "sg:f": {
+        "M": "zimowa",
+        "D": "zimowej",
+        "C": "zimowej",
+        "B": "zimową",
+        "N": "zimową",
+        "Ms": "zimowej",
+        "W": "zimowa"
+      },
+      "sg:n": {
+        "M": "zimowe",
+        "D": "zimowego",
+        "C": "zimowemu",
+        "B": "zimowe",
+        "N": "zimowym",
+        "Ms": "zimowym",
+        "W": "zimowe"
+      },
+      "pl:m-pers": {
+        "M": "zimowi",
+        "D": "zimowych",
+        "C": "zimowym",
+        "B": "zimowych",
+        "N": "zimowymi",
+        "Ms": "zimowych",
+        "W": "zimowi"
+      },
+      "pl:other": {
+        "M": "zimowe",
+        "D": "zimowych",
+        "C": "zimowym",
+        "B": "zimowe",
+        "N": "zimowymi",
+        "Ms": "zimowych",
+        "W": "zimowe"
+      }
+    }
+  },
+  {
+    "lemma": "deszczowy",
+    "translation": "дождливый",
+    "forms": {
+      "sg:m-anim": {
+        "M": "deszczowy",
+        "D": "deszczowego",
+        "C": "deszczowemu",
+        "B": "deszczowego",
+        "N": "deszczowym",
+        "Ms": "deszczowym",
+        "W": "deszczowy"
+      },
+      "sg:m-inan": {
+        "M": "deszczowy",
+        "D": "deszczowego",
+        "C": "deszczowemu",
+        "B": "deszczowy",
+        "N": "deszczowym",
+        "Ms": "deszczowym",
+        "W": "deszczowy"
+      },
+      "sg:f": {
+        "M": "deszczowa",
+        "D": "deszczowej",
+        "C": "deszczowej",
+        "B": "deszczową",
+        "N": "deszczową",
+        "Ms": "deszczowej",
+        "W": "deszczowa"
+      },
+      "sg:n": {
+        "M": "deszczowe",
+        "D": "deszczowego",
+        "C": "deszczowemu",
+        "B": "deszczowe",
+        "N": "deszczowym",
+        "Ms": "deszczowym",
+        "W": "deszczowe"
+      },
+      "pl:m-pers": {
+        "M": "deszczowi",
+        "D": "deszczowych",
+        "C": "deszczowym",
+        "B": "deszczowych",
+        "N": "deszczowymi",
+        "Ms": "deszczowych",
+        "W": "deszczowi"
+      },
+      "pl:other": {
+        "M": "deszczowe",
+        "D": "deszczowych",
+        "C": "deszczowym",
+        "B": "deszczowe",
+        "N": "deszczowymi",
+        "Ms": "deszczowych",
+        "W": "deszczowe"
+      }
+    }
+  },
+  {
+    "lemma": "grzeczny",
+    "translation": "воспитанный",
+    "forms": {
+      "sg:m-anim": {
+        "M": "grzeczny",
+        "D": "grzecznego",
+        "C": "grzecznemu",
+        "B": "grzecznego",
+        "N": "grzecznym",
+        "Ms": "grzecznym",
+        "W": "grzeczny"
+      },
+      "sg:m-inan": {
+        "M": "grzeczny",
+        "D": "grzecznego",
+        "C": "grzecznemu",
+        "B": "grzeczny",
+        "N": "grzecznym",
+        "Ms": "grzecznym",
+        "W": "grzeczny"
+      },
+      "sg:f": {
+        "M": "grzeczna",
+        "D": "grzecznej",
+        "C": "grzecznej",
+        "B": "grzeczną",
+        "N": "grzeczną",
+        "Ms": "grzecznej",
+        "W": "grzeczna"
+      },
+      "sg:n": {
+        "M": "grzeczne",
+        "D": "grzecznego",
+        "C": "grzecznemu",
+        "B": "grzeczne",
+        "N": "grzecznym",
+        "Ms": "grzecznym",
+        "W": "grzeczne"
+      },
+      "pl:m-pers": {
+        "M": "grzeczni",
+        "D": "grzecznych",
+        "C": "grzecznym",
+        "B": "grzecznych",
+        "N": "grzecznymi",
+        "Ms": "grzecznych",
+        "W": "grzeczni"
+      },
+      "pl:other": {
+        "M": "grzeczne",
+        "D": "grzecznych",
+        "C": "grzecznym",
+        "B": "grzeczne",
+        "N": "grzecznymi",
+        "Ms": "grzecznych",
+        "W": "grzeczne"
+      }
+    }
+  },
+  {
+    "lemma": "zadowolony",
+    "translation": "довольный",
+    "forms": {
+      "sg:m-anim": {
+        "M": "zadowolony",
+        "D": "zadowolonego",
+        "C": "zadowolonemu",
+        "B": "zadowolonego",
+        "N": "zadowolonym",
+        "Ms": "zadowolonym",
+        "W": "zadowolony"
+      },
+      "sg:m-inan": {
+        "M": "zadowolony",
+        "D": "zadowolonego",
+        "C": "zadowolonemu",
+        "B": "zadowolony",
+        "N": "zadowolonym",
+        "Ms": "zadowolonym",
+        "W": "zadowolony"
+      },
+      "sg:f": {
+        "M": "zadowolona",
+        "D": "zadowolonej",
+        "C": "zadowolonej",
+        "B": "zadowoloną",
+        "N": "zadowoloną",
+        "Ms": "zadowolonej",
+        "W": "zadowolona"
+      },
+      "sg:n": {
+        "M": "zadowolone",
+        "D": "zadowolonego",
+        "C": "zadowolonemu",
+        "B": "zadowolone",
+        "N": "zadowolonym",
+        "Ms": "zadowolonym",
+        "W": "zadowolone"
+      },
+      "pl:m-pers": {
+        "M": "zadowoleni",
+        "D": "zadowolonych",
+        "C": "zadowolonym",
+        "B": "zadowolonych",
+        "N": "zadowolonymi",
+        "Ms": "zadowolonych",
+        "W": "zadowoleni"
+      },
+      "pl:other": {
+        "M": "zadowolone",
+        "D": "zadowolonych",
+        "C": "zadowolonym",
+        "B": "zadowolone",
+        "N": "zadowolonymi",
+        "Ms": "zadowolonych",
+        "W": "zadowolone"
+      }
+    }
+  },
+  {
+    "lemma": "niemiecki",
+    "translation": "немецкий",
+    "forms": {
+      "sg:m-anim": {
+        "M": "niemiecki",
+        "D": "niemieckiego",
+        "C": "niemieckiemu",
+        "B": "niemieckiego",
+        "N": "niemieckim",
+        "Ms": "niemieckim",
+        "W": "niemiecki"
+      },
+      "sg:m-inan": {
+        "M": "niemiecki",
+        "D": "niemieckiego",
+        "C": "niemieckiemu",
+        "B": "niemiecki",
+        "N": "niemieckim",
+        "Ms": "niemieckim",
+        "W": "niemiecki"
+      },
+      "sg:f": {
+        "M": "niemiecka",
+        "D": "niemieckiej",
+        "C": "niemieckiej",
+        "B": "niemiecką",
+        "N": "niemiecką",
+        "Ms": "niemieckiej",
+        "W": "niemiecka"
+      },
+      "sg:n": {
+        "M": "niemieckie",
+        "D": "niemieckiego",
+        "C": "niemieckiemu",
+        "B": "niemieckie",
+        "N": "niemieckim",
+        "Ms": "niemieckim",
+        "W": "niemieckie"
+      },
+      "pl:m-pers": {
+        "M": "niemieccy",
+        "D": "niemieckich",
+        "C": "niemieckim",
+        "B": "niemieckich",
+        "N": "niemieckimi",
+        "Ms": "niemieckich",
+        "W": "niemieccy"
+      },
+      "pl:other": {
+        "M": "niemieckie",
+        "D": "niemieckich",
+        "C": "niemieckim",
+        "B": "niemieckie",
+        "N": "niemieckimi",
+        "Ms": "niemieckich",
+        "W": "niemieckie"
+      }
+    }
+  },
+  {
+    "lemma": "uśmiechnięty",
+    "translation": "улыбающийся",
+    "forms": {
+      "sg:m-anim": {
+        "M": "uśmiechnięty",
+        "D": "uśmiechniętego",
+        "C": "uśmiechniętemu",
+        "B": "uśmiechniętego",
+        "N": "uśmiechniętym",
+        "Ms": "uśmiechniętym",
+        "W": "uśmiechnięty"
+      },
+      "sg:m-inan": {
+        "M": "uśmiechnięty",
+        "D": "uśmiechniętego",
+        "C": "uśmiechniętemu",
+        "B": "uśmiechnięty",
+        "N": "uśmiechniętym",
+        "Ms": "uśmiechniętym",
+        "W": "uśmiechnięty"
+      },
+      "sg:f": {
+        "M": "uśmiechnięta",
+        "D": "uśmiechniętej",
+        "C": "uśmiechniętej",
+        "B": "uśmiechniętą",
+        "N": "uśmiechniętą",
+        "Ms": "uśmiechniętej",
+        "W": "uśmiechnięta"
+      },
+      "sg:n": {
+        "M": "uśmiechnięte",
+        "D": "uśmiechniętego",
+        "C": "uśmiechniętemu",
+        "B": "uśmiechnięte",
+        "N": "uśmiechniętym",
+        "Ms": "uśmiechniętym",
+        "W": "uśmiechnięte"
+      },
+      "pl:m-pers": {
+        "M": "uśmiechnięci",
+        "D": "uśmiechniętych",
+        "C": "uśmiechniętym",
+        "B": "uśmiechniętych",
+        "N": "uśmiechniętymi",
+        "Ms": "uśmiechniętych",
+        "W": "uśmiechnięci"
+      },
+      "pl:other": {
+        "M": "uśmiechnięte",
+        "D": "uśmiechniętych",
+        "C": "uśmiechniętym",
+        "B": "uśmiechnięte",
+        "N": "uśmiechniętymi",
+        "Ms": "uśmiechniętych",
+        "W": "uśmiechnięte"
+      }
+    }
+  },
+  {
+    "lemma": "pracowity",
+    "translation": "трудолюбивый",
+    "forms": {
+      "sg:m-anim": {
+        "M": "pracowity",
+        "D": "pracowitego",
+        "C": "pracowitemu",
+        "B": "pracowitego",
+        "N": "pracowitym",
+        "Ms": "pracowitym",
+        "W": "pracowity"
+      },
+      "sg:m-inan": {
+        "M": "pracowity",
+        "D": "pracowitego",
+        "C": "pracowitemu",
+        "B": "pracowity",
+        "N": "pracowitym",
+        "Ms": "pracowitym",
+        "W": "pracowity"
+      },
+      "sg:f": {
+        "M": "pracowita",
+        "D": "pracowitej",
+        "C": "pracowitej",
+        "B": "pracowitą",
+        "N": "pracowitą",
+        "Ms": "pracowitej",
+        "W": "pracowita"
+      },
+      "sg:n": {
+        "M": "pracowite",
+        "D": "pracowitego",
+        "C": "pracowitemu",
+        "B": "pracowite",
+        "N": "pracowitym",
+        "Ms": "pracowitym",
+        "W": "pracowite"
+      },
+      "pl:m-pers": {
+        "M": "pracowici",
+        "D": "pracowitych",
+        "C": "pracowitym",
+        "B": "pracowitych",
+        "N": "pracowitymi",
+        "Ms": "pracowitych",
+        "W": "pracowici"
+      },
+      "pl:other": {
+        "M": "pracowite",
+        "D": "pracowitych",
+        "C": "pracowitym",
+        "B": "pracowite",
+        "N": "pracowitymi",
+        "Ms": "pracowitych",
+        "W": "pracowite"
+      }
+    }
+  },
+  {
+    "lemma": "leniwy",
+    "translation": "ленивый",
+    "forms": {
+      "sg:m-anim": {
+        "M": "leniwy",
+        "D": "leniwego",
+        "C": "leniwemu",
+        "B": "leniwego",
+        "N": "leniwym",
+        "Ms": "leniwym",
+        "W": "leniwy"
+      },
+      "sg:m-inan": {
+        "M": "leniwy",
+        "D": "leniwego",
+        "C": "leniwemu",
+        "B": "leniwy",
+        "N": "leniwym",
+        "Ms": "leniwym",
+        "W": "leniwy"
+      },
+      "sg:f": {
+        "M": "leniwa",
+        "D": "leniwej",
+        "C": "leniwej",
+        "B": "leniwą",
+        "N": "leniwą",
+        "Ms": "leniwej",
+        "W": "leniwa"
+      },
+      "sg:n": {
+        "M": "leniwe",
+        "D": "leniwego",
+        "C": "leniwemu",
+        "B": "leniwe",
+        "N": "leniwym",
+        "Ms": "leniwym",
+        "W": "leniwe"
+      },
+      "pl:m-pers": {
+        "M": "leniwi",
+        "D": "leniwych",
+        "C": "leniwym",
+        "B": "leniwych",
+        "N": "leniwymi",
+        "Ms": "leniwych",
+        "W": "leniwi"
+      },
+      "pl:other": {
+        "M": "leniwe",
+        "D": "leniwych",
+        "C": "leniwym",
+        "B": "leniwe",
+        "N": "leniwymi",
+        "Ms": "leniwych",
+        "W": "leniwe"
+      }
+    }
   }
 ]

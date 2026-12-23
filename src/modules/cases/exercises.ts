@@ -819,8 +819,10 @@ function typedError(slot: Slot, given: string, dict: Dictionary): { givenCategor
     if (d) return { givenCategory: d.case };
     return { givenCategory: adj ? findAdjCaseOfForm(adj, given, col, slot.case) : undefined };
   }
-  const fromDistractor = slot.distractors.find((d) => normalize(d.form) === g)?.case;
-  if (fromDistractor) return { givenCategory: fromDistractor };
+  const hit = slot.distractors.find((d) => normalize(d.form) === g);
+  // te вместо ci, dwa вместо dwaj — падеж верный, не тот род
+  if (hit?.gender !== undefined && hit.case === slot.case) return { agreement: true };
+  if (hit) return { givenCategory: hit.case };
   const lx = dict.lexemes.find((l) => l.lemma === slot.lemma);
   return { givenCategory: lx ? findCaseOfForm(lx, given, slot.number, slot.case) : undefined };
 }
@@ -842,9 +844,12 @@ function slotFormContext(slot: Slot, dict: Dictionary): FormContext | undefined 
   return lx ? lexemeFormContext(lx, slot.number, distractors) : { stem: [], other: distractors };
 }
 
+/** Все верные ответы слота: основной и равноправные варианты (banana / banan). */
+export const acceptedForms = (slot: Slot): string[] => [slot.answer, ...(slot.variants ?? [])];
+
 /** Проверка введённого слова для одного слота. */
 function typedDraft(ex: SentenceExercise, slotIdx: number, slot: Slot, tags: Tag[], given: string, dict: Dictionary): AttemptDraft {
-  const { correct, diacriticOnly, typo } = checkTyped([slot.answer], given, slotFormContext(slot, dict));
+  const { correct, diacriticOnly, typo } = checkTyped(acceptedForms(slot), given, slotFormContext(slot, dict));
   const err = correct || diacriticOnly ? {} : typedError(slot, given, dict);
   return {
     module: 'cases',
@@ -898,7 +903,7 @@ export function gradeFindError(
     };
   const typed = r.typed ?? '';
   const d = asDict(dict);
-  const { correct, diacriticOnly, typo } = checkTyped([ex.slot.answer], typed, slotFormContext(ex.slot, d));
+  const { correct, diacriticOnly, typo } = checkTyped(acceptedForms(ex.slot), typed, slotFormContext(ex.slot, d));
   const err = correct || diacriticOnly ? {} : typedError(ex.slot, typed, d);
   return {
     ...draftBase(ex),

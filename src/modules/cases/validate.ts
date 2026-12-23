@@ -72,6 +72,16 @@ function validateSlot(slot: Slot, at: string, rules: Map<string, Rule>, errors: 
   }
   const forms = new Set<string>();
   const answer = slot.answer?.toLowerCase();
+  if (slot.variants !== undefined) {
+    if (!Array.isArray(slot.variants) || slot.variants.length === 0 || !slot.variants.every(isStr))
+      errors.push(`${at}: variants — непустой список форм`);
+    else
+      for (const v of slot.variants) {
+        if (v.toLowerCase() === answer) errors.push(`${at}: вариант «${v}» совпадает с ответом`);
+        if (ds.some((d) => isStr(d.form) && d.form.toLowerCase() === v.toLowerCase()))
+          errors.push(`${at}: «${v}» — и верный вариант, и дистрактор`);
+      }
+  }
   ds.forEach((d, j) => {
     const dat = `${at}.distractors[${j}]`;
     if (!isStr(d.form)) return errors.push(`${dat}: нет form`);
@@ -84,17 +94,18 @@ function validateSlot(slot: Slot, at: string, rules: Map<string, Rule>, errors: 
     if (d.variant !== undefined && !oneOf(FORM_VARIANTS, d.variant))
       errors.push(`${dat}: некорректный variant "${d.variant}"`);
     if (d.gender !== undefined) {
-      if (slot.pos !== 'adj') errors.push(`${dat}: gender у дистрактора бывает только у прилагательного`);
+      if (slot.pos === 'noun') errors.push(`${dat}: gender у дистрактора не бывает у существительного`);
       else if (!oneOf(GENDERS, d.gender)) errors.push(`${dat}: некорректный gender "${d.gender}"`);
     }
+    // прилагательное — другой столбец таблицы; местоимение и числительное (ci / te, dwaj / dwa / dwie) — другой род
     const otherColumn =
-      slot.pos === 'adj' &&
+      slot.pos !== 'noun' &&
       oneOf(GENDERS, d.gender) &&
       oneOf(GENDERS, slot.gender) &&
       oneOf(NUMBERS, d.number) &&
-      adjColumn(d.gender, d.number) !== adjColumn(slot.gender, slot.number);
+      (slot.pos === 'adj' ? adjColumn(d.gender, d.number) !== adjColumn(slot.gender, slot.number) : d.gender !== slot.gender);
     if (d.case === slot.case && d.number === slot.number && !d.variant && !otherColumn)
-      errors.push(`${dat}: тот же падеж и число, что у ответа (укажи variant, а у прилагательного — другой gender)`);
+      errors.push(`${dat}: тот же падеж и число, что у ответа (укажи variant, а если это не существительное — другой gender)`);
   });
 
   if (slot.pos === 'adj' && adjs) validateAdjSlot(slot, at, adjs, errors);
@@ -126,6 +137,8 @@ function validateAgreement(s: Sentence, at: string, errors: string[]) {
       return;
     }
     const n = slot.agreesWith;
+    // coś nowego, nic ciekawego — прилагательное без существительного
+    if (n === undefined && slot.trigger?.type === 'construction' && s.slots.length === 1) return;
     if (n === undefined || !Number.isInteger(n) || n === k || !s.slots[n])
       return errors.push(`${sat}: agreesWith должен указывать на слот существительного`);
     const noun = s.slots[n];
@@ -382,7 +395,8 @@ export function diversityWarnings(sentences: Sentence[]): string[] {
     if (!rule.startsWith('pron_')) {
       const lemmas = new Map<string, number>();
       for (const s of list) {
-        const seen = new Set(s.slots.filter((sl) => sl.pos !== 'adj').map((sl) => sl.lemma));
+        // местоимения и числительные — закрытый список слов, повтор неизбежен
+        const seen = new Set(s.slots.filter((sl) => sl.pos === 'noun').map((sl) => sl.lemma));
         for (const l of seen) lemmas.set(l, (lemmas.get(l) ?? 0) + 1);
       }
       for (const [l, n] of lemmas)

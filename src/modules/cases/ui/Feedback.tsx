@@ -26,11 +26,25 @@ const agreementNote = (given: string, noun: Slot) =>
     pl: `„${given}” — przypadek dobry, ale nie ten rodzaj lub liczba: przymiotnik uzgadnia się z „${noun.answer}” (${GENDER_LABELS[noun.gender]}, ${NUMBER_LABELS[noun.number]}).`,
   });
 
+/** То же, когда существительное не в пропуске: ci studenci, chłopcy są zmęczeni. */
+const genderNote = (given: string, slot: Slot) => {
+  // во мн. ч. важно только «мужчины или все остальные»
+  const need =
+    slot.number === 'sg'
+      ? GENDER_LABELS[slot.gender]
+      : slot.gender === 'm-pers'
+        ? t({ ru: 'лично-мужская форма (męskoosobowa)', pl: 'forma męskoosobowa' })
+        : t({ ru: 'не лично-мужская форма (niemęskoosobowa)', pl: 'forma niemęskoosobowa' });
+  return t({
+    ru: `«${given}» — падеж верный, но не тот род или число. К «${slot.trigger.word}» нужна ${need}.`,
+    pl: `„${given}” — przypadek dobry, ale nie ten rodzaj lub liczba. Do „${slot.trigger.word}” pasuje ${need}.`,
+  });
+};
+
 /** Почему неверно — для одного слова (используется и в паре). */
 function wordNote(slot: Slot, a: Attempt, noun?: Slot): string | null {
   if (a.correct) return null;
-  if (a.tags.includes('error-kind:agreement') && noun)
-    return agreementNote(a.given, noun);
+  if (a.tags.includes('error-kind:agreement')) return noun ? agreementNote(a.given, noun) : genderNote(a.given, slot);
   const near = nearNote(a);
   if (near) return near;
   const gc = a.givenCategory as Case | undefined;
@@ -162,14 +176,16 @@ export function Feedback({
 
   const noun = slot.agreesWith !== undefined ? ex.sentence.slots[slot.agreesWith] : undefined;
   const agreement = attempt.tags.includes('error-kind:agreement');
+  // ci panowie, dwaj studenci, bracia są wysocy: форму выбирает слово из текста, а не падеж
+  const agreesWithText = !noun && slot.distractors.some((d) => d.gender !== undefined && d.case === slot.case);
 
   let wrongNote: string | null = null;
   // Падеж выбран верно, но форма не та → ссылка на окончания, а не на «Когда ставить»
   let formError = false;
   if (!attempt.correct) {
-    if (agreement && noun) {
-      wrongNote = agreementNote(attempt.given, noun);
-      formError = true;
+    if (agreement && (noun || ex.mode !== 'find-error')) {
+      wrongNote = noun ? agreementNote(attempt.given, noun) : genderNote(attempt.given, slot);
+      formError = !!noun; // без пары род и есть суть правила — ссылка на ситуацию, а не на окончания
     } else if (ex.mode === 'choose-form') {
       const opt = ex.options.find((o) => o.form === attempt.given);
       formError = opt?.case === slot.case;
@@ -235,7 +251,9 @@ export function Feedback({
       <dl className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
         <dt className="text-slate-500">{t({ ru: 'Правильно', pl: 'Poprawnie' })}</dt>
         <dd>
-          <b>{slot.answer}</b> — {caseName(slot.case)}, {NUMBER_LABELS[slot.number]}
+          <b>{slot.answer}</b>
+          {slot.variants && <> {t({ ru: 'или', pl: 'albo' })} <b>{slot.variants.join(' / ')}</b></>} — {caseName(slot.case)},{' '}
+          {NUMBER_LABELS[slot.number]}
           <span className="text-slate-500"> · {t({ ru: `от «${slot.lemma}»`, pl: `od „${slot.lemma}”` })}</span>
         </dd>
         {noun && (
@@ -250,7 +268,8 @@ export function Feedback({
           <>
             <dt className="text-slate-500">{t({ ru: 'Почему', pl: 'Dlaczego' })}</dt>
             <dd>
-              {TRIGGER_LABELS[slot.trigger.type]} <mark className="rounded bg-amber-200 px-1">{slot.trigger.word}</mark>
+              {agreesWithText ? t({ ru: 'согласуется с', pl: 'uzgadnia się z' }) : TRIGGER_LABELS[slot.trigger.type]}{' '}
+              <mark className="rounded bg-amber-200 px-1">{slot.trigger.word}</mark>
             </dd>
           </>
         )}

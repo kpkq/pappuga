@@ -134,5 +134,48 @@
      {"answer":"przytulnej","lemma":"przytulny","case":"D","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"do"},"rule":"prep_gen","exception":false,"distractors":[{"form":"przytulnego","case":"D","number":"sg","gender":"m-inan"},{"form":"przytulna","case":"M","number":"sg"},{"form":"przytulną","case":"N","number":"sg"}]}]},
   {"id": "prep_gen-025", "text": "To miasto jest popularne wśród {0}.", "translation": "Этот город популярен среди студентов.", "source": "llm",
    "slots": [
-     {"answer": "studentów", "lemma": "student", "case": "D", "number": "pl", "gender": "m-pers", "pos": "noun", "trigger": {"type": "prep", "word": "wśród"}, "rule": "prep_gen", "exception": false, "distractors": [{"form": "studenci", "case": "M", "number": "pl"}, {"form": "studentami", "case": "N", "number": "pl"}, {"form": "studentom", "case": "C", "number": "pl"}]}]}
+     {"answer": "studentów", "lemma": "student", "case": "D", "number": "pl", "gender": "m-pers", "pos": "noun", "trigger": {"type": "prep", "word": "wśród"}, "rule": "prep_gen", "exception": false, "distractors": [{"form": "studenci", "case": "M", "number": "pl"}, {"form": "studentami", "case": "N", "number": "pl"}, {"form": "studentom", "case": "C", "number": "pl"}]}]},
+  {"id": "prep_gen-026", "text": "Z powodu {1} {0} odwołano loty.", "translation": "Из-за густого тумана отменили рейсы.", "source": "llm",
+   "slots": [
+     {"answer":"mgły","lemma":"mgła","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"z powodu"},"rule":"prep_gen","exception":false,"distractors":[{"form":"mgłę","case":"B","number":"sg"},{"form":"mgła","case":"M","number":"sg"},{"form":"mgłą","case":"N","number":"sg"}]},
+     {"answer":"gęstej","lemma":"gęsty","case":"D","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"z powodu"},"rule":"prep_gen","exception":false,"distractors":[{"form":"gęstego","case":"D","number":"sg","gender":"m-inan"},{"form":"gęsta","case":"M","number":"sg"},{"form":"gęstą","case":"N","number":"sg"}]}]},
+  {"id": "prep_gen-027", "text": "Z powodu {0} nie jeżdżą tramwaje.", "translation": "Из-за забастовки не ходят трамваи.", "source": "llm",
+   "slots": [
+     {"answer":"strajku","lemma":"strajk","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"z powodu"},"rule":"prep_gen","exception":false,"distractors":[{"form":"strajk","case":"B","number":"sg"},{"form":"strajkiem","case":"N","number":"sg"},{"form":"strajkowi","case":"C","number":"sg"}]}]},
+  {"id": "prep_gen-028", "text": "W ciągu {0} mam mało czasu.", "translation": "В течение недели у меня мало времени.", "source": "llm",
+   "slots": [
+     {"answer":"tygodnia","lemma":"tydzień","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"w ciągu"},"rule":"prep_gen","exception":true,"exceptionNote":"tydzień → tygodnia, мн. ч. tygodnie","distractors":[{"form":"tydzień","case":"B","number":"sg"},{"form":"tygodniem","case":"N","number":"sg"},{"form":"tygodniowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "prep_gen-029", "text": "W czasie {0} piję kawę.", "translation": "Во время перерыва я пью кофе.", "source": "llm",
+   "slots": [
+     {"answer":"przerwy","lemma":"przerwa","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"w czasie"},"rule":"prep_gen","exception":false,"distractors":[{"form":"przerwę","case":"B","number":"sg"},{"form":"przerwa","case":"M","number":"sg"},{"form":"przerwą","case":"N","number":"sg"}]}]},
+  {"id": "prep_gen-030", "text": "Wyjmij pudełko spod {0}.", "translation": "Достань коробку из-под кровати.", "source": "llm",
+   "slots": [
+     {"answer":"łóżka","lemma":"łóżko","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"spod"},"rule":"prep_gen","exception":false,"distractors":[{"form":"łóżko","case":"B","number":"sg"},{"form":"łóżkiem","case":"N","number":"sg"},{"form":"łóżku","case":"C","number":"sg"}]}]},
+  {"id": "prep_gen-031", "text": "Wczoraj wróciliśmy znad {0}.", "translation": "Вчера мы вернулись с моря.", "source": "llm",
+   "slots": [
+     {"answer":"morza","lemma":"morze","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"znad"},"rule":"prep_gen","exception":false,"distractors":[{"form":"morze","case":"B","number":"sg"},{"form":"morzem","case":"N","number":"sg"},{"form":"morzu","case":"C","number":"sg"}]}]},
+  {"id": "prep_gen-032", "text": "Słońce wyszło zza {0}.", "translation": "Солнце вышло из-за туч.", "source": "llm",
+   "slots": [
+     {"answer":"chmur","lemma":"chmura","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"zza"},"rule":"prep_gen","exception":false,"distractors":[{"form":"chmurami","case":"N","number":"pl"},{"form":"chmurom","case":"C","number":"pl"},{"form":"chmurach","case":"Ms","number":"pl"}]}]},
+  {"id": "prep_gen-033", "text": "Jestem starsza od mojego {0}.", "translation": "Я старше моего мужа.", "source": "llm",
+   "slots": [
+     {"answer":"męża","lemma":"mąż","case":"D","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"starsza od"},"rule":"prep_gen","exception":true,"exceptionNote":"mąż → męża (ą → ę)","distractors":[{"form":"mąż","case":"M","number":"sg"},{"form":"mężem","case":"N","number":"sg"},{"form":"mężowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "prep_gen-034", "text": "Ewa jest najlepsza z naszych {0}.", "translation": "Эва — лучшая из наших учениц.", "source": "llm",
+   "slots": [
+     {"answer":"uczennic","lemma":"uczennica","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"construction","word":"najlepsza z"},"rule":"prep_gen","exception":false,"distractors":[{"form":"uczennice","case":"B","number":"pl"},{"form":"uczennicami","case":"N","number":"pl"},{"form":"uczennicom","case":"C","number":"pl"}]}]},
+  {"id": "prep_gen-035", "text": "Jem wszystko oprócz {0}.", "translation": "Я ем всё, кроме оливок.", "source": "llm",
+   "slots": [
+     {"answer":"oliwek","lemma":"oliwka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"oprócz"},"rule":"prep_gen","exception":false,"distractors":[{"form":"oliwkami","case":"N","number":"pl"},{"form":"oliwkom","case":"C","number":"pl"},{"form":"oliwkach","case":"Ms","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "prep_gen-036", "text": "Według {0} trzeba dodać dwa jajka.", "translation": "По рецепту нужно добавить два яйца.", "source": "llm",
+   "slots": [
+     {"answer":"przepisu","lemma":"przepis","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"według"},"rule":"prep_gen","exception":false,"distractors":[{"form":"przepis","case":"B","number":"sg"},{"form":"przepisem","case":"N","number":"sg"},{"form":"przepisowi","case":"C","number":"sg"}]}]},
+  {"id": "prep_gen-037", "text": "Mieszkamy naprzeciwko {0}.", "translation": "Мы живём напротив ратуши.", "source": "llm",
+   "slots": [
+     {"answer":"ratusza","lemma":"ratusz","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"naprzeciwko"},"rule":"prep_gen","exception":false,"distractors":[{"form":"ratusz","case":"B","number":"sg"},{"form":"ratuszem","case":"N","number":"sg"},{"form":"ratuszowi","case":"C","number":"sg"}]}]},
+  {"id": "prep_gen-038", "text": "Wzdłuż {0} rosną róże.", "translation": "Вдоль тропинки растут розы.", "source": "llm",
+   "slots": [
+     {"answer":"ścieżki","lemma":"ścieżka","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"wzdłuż"},"rule":"prep_gen","exception":false,"distractors":[{"form":"ścieżkę","case":"B","number":"sg"},{"form":"ścieżka","case":"M","number":"sg"},{"form":"ścieżką","case":"N","number":"sg"}]}]},
+  {"id": "prep_gen-039", "text": "Politycy rozmawiali na temat {0}.", "translation": "Политики говорили на тему налогов.", "source": "llm",
+   "slots": [
+     {"answer":"podatków","lemma":"podatek","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"na temat"},"rule":"prep_gen","exception":false,"distractors":[{"form":"podatki","case":"B","number":"pl"},{"form":"podatkami","case":"N","number":"pl"},{"form":"podatkom","case":"C","number":"pl"}],"tags":["alternation"]}]}
 ]

@@ -46,8 +46,8 @@
       "ru": "Родительный",
       "questions": "kogo? czego?",
       "usage": "После отрицания, многих предлогов и глаголов, после слов количества и числительных 5+, принадлежность (чей?).",
-      "prepositions": ["do", "od", "z (откуда)", "bez", "dla", "u", "obok", "koło", "około", "podczas", "według", "wśród", "zamiast", "oprócz", "naprzeciwko", "z powodu", "w ciągu", "od (сравнение: starszy od)"],
-      "verbs": ["szukać", "potrzebować", "słuchać", "uczyć się", "bać się", "unikać", "używać", "pilnować", "życzyć (komuś czegoś)", "nienawidzić", "bronić", "żałować", "gratulować (komuś czegoś)", "korzystać z", "śmiać się z", "być dumnym z", "nie mieć / nie widzieć… (отрицание)"],
+      "prepositions": ["do", "od", "z (откуда)", "bez", "dla", "u", "obok", "koło", "około", "podczas", "według", "wśród", "zamiast", "oprócz", "naprzeciwko", "z powodu", "w ciągu", "wzdłuż", "spod / znad / zza", "od (сравнение: starszy od)"],
+      "verbs": ["szukać", "potrzebować", "słuchać", "uczyć się", "bać się", "unikać", "używać", "pilnować", "życzyć (komuś czegoś)", "nienawidzić", "bronić", "żałować", "gratulować (komuś czegoś)", "korzystać z", "śmiać się z", "być dumnym z", "napić się", "brakuje / zabrakło", "wystarczy", "szkoda", "mieć dość", "nie mieć / nie widzieć… (отрицание)"],
       "endings": {
         "m-pers": {
           "sg": [{"e": "-a", "ex": ["studenta", "brata", "lekarza"]}],
@@ -71,7 +71,7 @@
         }
       },
       "notes": [
-        "У неодушевлённых м. р. окончание -a / -u надо запоминать: domu, stołu, czasu — но klucza, komputera, chleba, zęba. Месяцы и многие города — на -a: stycznia, Krakowa.",
+        "У неодушевлённых м. р. окончание -a / -u надо запоминать: domu, stołu, czasu — но klucza, komputera, chleba, zęba. Месяцы и польские города — на -a: stycznia, Krakowa; большинство заграничных городов — на -u: Londynu, Rzymu (но Paryża).",
         "В мн. ч. ж. и ср. р. часто нулевое окончание с беглой гласной: książka → książek, okno → okien, siostra → sióstr, morze → mórz.",
         "Особые формы: dzieci, ludzi, braci, przyjaciół, księży, pieniędzy, lat, tygodni, dni, oczu, rąk.",
         "С числительными 2–4 — Mianownik (dwa koty), с 5+ — Dopełniacz (pięć kotów); лично-мужские — Dopełniacz с любым числом (dwóch studentów)."
@@ -138,7 +138,7 @@
           "pl": [{"e": "= M", "ex": ["koty", "psy", "konie"]}]
         },
         "m-inan": {
-          "sg": [{"e": "= M", "ex": ["stół", "dom", "telefon"]}],
+          "sg": [{"e": "= M", "ex": ["stół", "dom", "telefon"]}, {"e": "-a", "ex": ["Opla", "dolara", "walca"], "note": "машины, валюты, танцы, игры"}],
           "pl": [{"e": "= M", "ex": ["stoły", "klucze"]}]
         },
         "f": {
@@ -152,6 +152,8 @@
       },
       "notes": [
         "Одушевлённость: м. р. одушевлённые = Dopełniacz (widzę kota, brata), неодушевлённые = Mianownik (widzę stół).",
+        "Часть неодушевлённых м. р. получает -a, как одушевлённые: марки машин (Opla), валюты (dolara), танцы (walca), игры (brydża), papierosa, gola. У еды и техники часто верны обе формы: banan / banana, laptop / laptopa.",
+        "Особые формы ед. ч.: pani → panią, królowa → królową, sędzia → sędziego; мужчины на -a — с -ę: kolegę, artystę.",
         "Мн. ч.: только лично-мужские = Dopełniacz (widzę studentów), все остальные = Mianownik (widzę koty, kobiety).",
         "При отрицании Biernik → Dopełniacz: mam kota → nie mam kota, widzę kawę → nie widzę kawy.",
         "Куда? — w / na + Biernik; где? — w / na + Miejscownik: idę na pocztę ↔ jestem na poczcie."

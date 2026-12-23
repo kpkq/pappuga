@@ -1,0 +1,75 @@
+[
+  {"id": "acc_sg_special-001", "text": "Spotkałam w sklepie naszą {0} z przedszkola.", "translation": "Я встретила в магазине нашу воспитательницу из детского сада.", "source": "llm",
+   "slots": [
+     {"answer":"panią","lemma":"pani","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"spotkać"},"rule":"acc_sg_special","exception":true,"exceptionNote":"pani → panią: единственное (вместе с królowa → królową) слово с -ą в Bierniku","distractors":[{"form":"pani","case":"M","number":"sg"},{"form":"pań","case":"D","number":"pl"},{"form":"paniami","case":"N","number":"pl"}]}]},
+  {"id": "acc_sg_special-002", "text": "Zapytaj tę {0} o godzinę.", "translation": "Спроси у этой женщины, который час.", "source": "llm",
+   "slots": [
+     {"answer":"panią","lemma":"pani","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"zapytać"},"rule":"acc_sg_special","exception":true,"exceptionNote":"pani → panią: -ą, а не -ę","distractors":[{"form":"pani","case":"M","number":"sg"},{"form":"pań","case":"D","number":"pl"},{"form":"paniami","case":"N","number":"pl"}]}]},
+  {"id": "acc_sg_special-003", "text": "W Londynie widzieliśmy {0}.", "translation": "В Лондоне мы видели королеву.", "source": "llm",
+   "slots": [
+     {"answer":"królową","lemma":"królowa","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"widzieć"},"rule":"acc_sg_special","exception":true,"exceptionNote":"królowa → królową: склоняется как прилагательное, в Bierniku -ą, а не -ę","distractors":[{"form":"królowa","case":"M","number":"sg"},{"form":"królowej","case":"D","number":"sg"},{"form":"królowych","case":"D","number":"pl"}]}]},
+  {"id": "acc_sg_special-004", "text": "Podaj mi {0}, pomogę ci wstać.", "translation": "Дай мне руку, я помогу тебе встать.", "source": "llm",
+   "slots": [
+     {"answer":"dłoń","lemma":"dłoń","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"podać"},"rule":"acc_sg_special","exception":false,"distractors":[{"form":"dłoni","case":"D","number":"sg"},{"form":"dłonią","case":"N","number":"sg"},{"form":"dłoniami","case":"N","number":"pl"}]}]},
+  {"id": "acc_sg_special-005", "text": "Weź {1} {0} i idź spać.", "translation": "Прими горячую ванну и иди спать.", "source": "llm",
+   "slots": [
+     {"answer":"kąpiel","lemma":"kąpiel","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"wziąć"},"rule":"acc_sg_special","exception":false,"distractors":[{"form":"kąpieli","case":"D","number":"sg"},{"form":"kąpielą","case":"N","number":"sg"},{"form":"kąpiele","case":"M","number":"pl"}]},
+     {"answer":"gorącą","lemma":"gorący","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"wziąć"},"rule":"acc_sg_special","exception":false,"distractors":[{"form":"gorący","case":"B","number":"sg","gender":"m-inan"},{"form":"gorąca","case":"M","number":"sg"},{"form":"gorącej","case":"D","number":"sg"}]}]},
+  {"id": "acc_sg_special-006", "text": "Umyj {0} zimną wodą.", "translation": "Умой лицо холодной водой.", "source": "llm",
+   "slots": [
+     {"answer":"twarz","lemma":"twarz","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"umyć"},"rule":"acc_sg_special","exception":false,"distractors":[{"form":"twarzy","case":"D","number":"sg"},{"form":"twarzą","case":"N","number":"sg"},{"form":"twarzami","case":"N","number":"pl"}]}]},
+  {"id": "acc_sg_special-007", "text": "Lekarz przepisał mi {0}.", "translation": "Врач выписал мне мазь.", "source": "llm",
+   "slots": [
+     {"answer":"maść","lemma":"maść","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"przepisać"},"rule":"acc_sg_special","exception":false,"distractors":[{"form":"maścią","case":"N","number":"sg"},{"form":"maściami","case":"N","number":"pl"},{"form":"maściom","case":"C","number":"pl"}]}]},
+  {"id": "acc_sg_special-008", "text": "Czytam teraz {1} {0}.", "translation": "Я сейчас читаю интересный роман.", "source": "llm",
+   "slots": [
+     {"answer":"powieść","lemma":"powieść","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"czytać"},"rule":"acc_sg_special","exception":false,"distractors":[{"form":"powieści","case":"D","number":"sg"},{"form":"powieścią","case":"N","number":"sg"},{"form":"powieściami","case":"N","number":"pl"}]},
+     {"answer":"ciekawą","lemma":"ciekawy","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"czytać"},"rule":"acc_sg_special","exception":false,"distractors":[{"form":"ciekawy","case":"B","number":"sg","gender":"m-inan"},{"form":"ciekawa","case":"M","number":"sg"},{"form":"ciekawej","case":"D","number":"sg"}]}]},
+  {"id": "acc_sg_special-009", "text": "Pies zakopał w ogrodzie {0}.", "translation": "Собака закопала в саду кость.", "source": "llm",
+   "slots": [
+     {"answer":"kość","lemma":"kość","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"zakopać"},"rule":"acc_sg_special","exception":false,"distractors":[{"form":"kością","case":"N","number":"sg"},{"form":"kośćmi","case":"N","number":"pl"},{"form":"kościom","case":"C","number":"pl"}]}]},
+  {"id": "acc_sg_special-010", "text": "Wiatr złamał {1} {0}.", "translation": "Ветер сломал сухую ветку.", "source": "llm",
+   "slots": [
+     {"answer":"gałąź","lemma":"gałąź","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"złamać"},"rule":"acc_sg_special","exception":false,"distractors":[{"form":"gałęzi","case":"D","number":"sg"},{"form":"gałęzią","case":"N","number":"sg"},{"form":"gałęzie","case":"M","number":"pl"}]},
+     {"answer":"suchą","lemma":"suchy","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"złamać"},"rule":"acc_sg_special","exception":false,"distractors":[{"form":"suchy","case":"B","number":"sg","gender":"m-inan"},{"form":"sucha","case":"M","number":"sg"},{"form":"suchej","case":"D","number":"sg"}]}]},
+  {"id": "acc_sg_special-011", "text": "Bardzo lubię {1} {0}.", "translation": "Я очень люблю польскую осень.", "source": "llm",
+   "slots": [
+     {"answer":"jesień","lemma":"jesień","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"lubić"},"rule":"acc_sg_special","exception":false,"distractors":[{"form":"jesieni","case":"D","number":"sg"},{"form":"jesienią","case":"N","number":"sg"},{"form":"jesienie","case":"M","number":"pl"}]},
+     {"answer":"polską","lemma":"polski","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"lubić"},"rule":"acc_sg_special","exception":false,"distractors":[{"form":"polski","case":"B","number":"sg","gender":"m-inan"},{"form":"polska","case":"M","number":"sg"},{"form":"polskiej","case":"D","number":"sg"}]}]},
+  {"id": "acc_sg_special-012", "text": "Dziadek pomalował swoją {0}.", "translation": "Дедушка покрасил свою лодку.", "source": "llm",
+   "slots": [
+     {"answer":"łódź","lemma":"łódź","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"pomalować"},"rule":"acc_sg_special","exception":false,"distractors":[{"form":"łodzi","case":"D","number":"sg"},{"form":"łodzią","case":"N","number":"sg"},{"form":"łodziami","case":"N","number":"pl"}]}]},
+  {"id": "acc_sg_special-013", "text": "Znasz tego {0}?", "translation": "Ты знаешь этого артиста?", "source": "llm",
+   "slots": [
+     {"answer":"artystę","lemma":"artysta","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"znać"},"rule":"acc_sg_special","exception":true,"exceptionNote":"artysta: мужской род на -a — в ед. ч. как женский (artystę), но определение мужское: tego artystę","distractors":[{"form":"artysta","case":"M","number":"sg"},{"form":"artysty","case":"D","number":"sg"},{"form":"artystą","case":"N","number":"sg"}]}]},
+  {"id": "acc_sg_special-014", "text": "Do szkoły zaproszono {1} {0}.", "translation": "В школу пригласили известного поэта.", "source": "llm",
+   "slots": [
+     {"answer":"poetę","lemma":"poeta","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"zaprosić"},"rule":"acc_sg_special","exception":true,"exceptionNote":"poeta: мужской род на -a — в ед. ч. как женский (poetę), но определение мужское: znanego poetę","distractors":[{"form":"poeta","case":"M","number":"sg"},{"form":"poety","case":"D","number":"sg"},{"form":"poetą","case":"N","number":"sg"}]},
+     {"answer":"znanego","lemma":"znany","case":"B","number":"sg","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"zaprosić"},"rule":"acc_sg_special","exception":false,"distractors":[{"form":"znaną","case":"B","number":"sg","gender":"f"},{"form":"znany","case":"M","number":"sg"},{"form":"znanym","case":"N","number":"sg"}]}]},
+  {"id": "acc_sg_special-015", "text": "Kibice krytykowali {0}.", "translation": "Болельщики критиковали судью.", "source": "llm",
+   "slots": [
+     {"answer":"sędziego","lemma":"sędzia","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"krytykować"},"rule":"acc_sg_special","exception":true,"exceptionNote":"sędzia в ед. ч. склоняется как прилагательное: sędziego, sędziemu","distractors":[{"form":"sędzia","case":"M","number":"sg"},{"form":"sędzią","case":"N","number":"sg"},{"form":"sędziemu","case":"C","number":"sg"}],"variants":["sędzię"]}]},
+  {"id": "acc_sg_special-016", "text": "W pociągu poznałam {1} {0} z Kanady.", "translation": "В поезде я познакомилась с милым туристом из Канады.", "source": "llm",
+   "slots": [
+     {"answer":"turystę","lemma":"turysta","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"poznać"},"rule":"acc_sg_special","exception":true,"exceptionNote":"turysta: мужской род на -a — turystę, но miłego","distractors":[{"form":"turysta","case":"M","number":"sg"},{"form":"turysty","case":"D","number":"sg"},{"form":"turystą","case":"N","number":"sg"}]},
+     {"answer":"miłego","lemma":"miły","case":"B","number":"sg","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"poznać"},"rule":"acc_sg_special","exception":false,"distractors":[{"form":"miłą","case":"B","number":"sg","gender":"f"},{"form":"miły","case":"M","number":"sg"},{"form":"miłym","case":"N","number":"sg"}]}]},
+  {"id": "acc_sg_special-017", "text": "Odebrałem z lotniska {0}.", "translation": "Я встретил в аэропорту приятеля.", "source": "llm",
+   "slots": [
+     {"answer":"kolegę","lemma":"kolega","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"odebrać"},"rule":"acc_sg_special","exception":true,"exceptionNote":"kolega: мужской род на -a — kolegę, во мн. ч. kolegów","distractors":[{"form":"kolega","case":"M","number":"sg"},{"form":"kolegi","case":"D","number":"sg"},{"form":"kolegą","case":"N","number":"sg"}]}]},
+  {"id": "acc_sg_special-018", "text": "Odwiedziłam w szpitalu {0}.", "translation": "Я навестила в больнице папу.", "source": "llm",
+   "slots": [
+     {"answer":"tatę","lemma":"tata","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"odwiedzić"},"rule":"acc_sg_special","exception":true,"exceptionNote":"tata: мужской род на -a — tatę","distractors":[{"form":"tata","case":"M","number":"sg"},{"form":"taty","case":"D","number":"sg"},{"form":"tatą","case":"N","number":"sg"}]}]},
+  {"id": "acc_sg_special-019", "text": "Samochód potrącił {0}.", "translation": "Машина сбила велосипедиста.", "source": "llm",
+   "slots": [
+     {"answer":"rowerzystę","lemma":"rowerzysta","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"potrącić"},"rule":"acc_sg_special","exception":true,"exceptionNote":"rowerzysta: мужской род на -a — rowerzystę","distractors":[{"form":"rowerzysta","case":"M","number":"sg"},{"form":"rowerzysty","case":"D","number":"sg"},{"form":"rowerzystą","case":"N","number":"sg"}]}]},
+  {"id": "acc_sg_special-020", "text": "W sobotę zwiedzaliśmy {0}.", "translation": "В субботу мы осматривали музей.", "source": "llm",
+   "slots": [
+     {"answer":"muzeum","lemma":"muzeum","case":"B","number":"sg","gender":"n","pos":"noun","trigger":{"type":"verb","word":"zwiedzać"},"rule":"acc_sg_special","exception":true,"exceptionNote":"Слова на -um в ед. ч. не склоняются: muzeum, centrum","distractors":[{"form":"muzeów","case":"D","number":"pl"},{"form":"muzeami","case":"N","number":"pl"},{"form":"muzeom","case":"C","number":"pl"}]}]},
+  {"id": "acc_sg_special-021", "text": "Wpisz tutaj swoje {0}.", "translation": "Впиши сюда своё имя.", "source": "llm",
+   "slots": [
+     {"answer":"imię","lemma":"imię","case":"B","number":"sg","gender":"n","pos":"noun","trigger":{"type":"verb","word":"wpisać"},"rule":"acc_sg_special","exception":true,"exceptionNote":"imię — средний род: Biernik = Mianownik (не «imią»), Dopełniacz imienia","distractors":[{"form":"imienia","case":"D","number":"sg"},{"form":"imieniem","case":"N","number":"sg"},{"form":"imieniu","case":"C","number":"sg"}]}]},
+  {"id": "acc_sg_special-022", "text": "Moja ciotka przygarnęła {1} {0}.", "translation": "Моя тётя приютила больное животное.", "source": "llm",
+   "slots": [
+     {"answer":"zwierzę","lemma":"zwierzę","case":"B","number":"sg","gender":"n","pos":"noun","trigger":{"type":"verb","word":"przygarnąć"},"rule":"acc_sg_special","exception":true,"exceptionNote":"zwierzę — средний род: Biernik = Mianownik, Dopełniacz zwierzęcia","distractors":[{"form":"zwierzęcia","case":"D","number":"sg"},{"form":"zwierzęciem","case":"N","number":"sg"},{"form":"zwierzęciu","case":"C","number":"sg"}]},
+     {"answer":"chore","lemma":"chory","case":"B","number":"sg","gender":"n","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"przygarnąć"},"rule":"acc_sg_special","exception":false,"distractors":[{"form":"chorą","case":"B","number":"sg","gender":"f"},{"form":"chorego","case":"D","number":"sg"},{"form":"chorym","case":"N","number":"sg"}]}]}
+]

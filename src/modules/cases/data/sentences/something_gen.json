@@ -1,0 +1,56 @@
+[
+  {"id": "something_gen-001", "text": "Masz coś {0} do czytania?", "translation": "У тебя есть что-нибудь интересное почитать?", "source": "llm",
+   "slots": [
+     {"answer":"ciekawego","lemma":"ciekawy","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"coś (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"ciekawe","case":"M","number":"sg"},{"form":"ciekawym","case":"N","number":"sg"},{"form":"ciekawemu","case":"C","number":"sg"}]}]},
+  {"id": "something_gen-002", "text": "W telewizji nie ma dziś nic {0}.", "translation": "По телевизору сегодня нет ничего нового.", "source": "llm",
+   "slots": [
+     {"answer":"nowego","lemma":"nowy","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"nic (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"nowe","case":"M","number":"sg"},{"form":"nowym","case":"N","number":"sg"},{"form":"nowemu","case":"C","number":"sg"}]}]},
+  {"id": "something_gen-003", "text": "Zjadłbym coś {0}.", "translation": "Я бы съел что-нибудь сладкое.", "source": "llm",
+   "slots": [
+     {"answer":"słodkiego","lemma":"słodki","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"coś (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"słodkie","case":"M","number":"sg"},{"form":"słodkim","case":"N","number":"sg"},{"form":"słodkiemu","case":"C","number":"sg"}]}]},
+  {"id": "something_gen-004", "text": "Opowiedz mi coś {0}.", "translation": "Расскажи мне что-нибудь весёлое.", "source": "llm",
+   "slots": [
+     {"answer":"wesołego","lemma":"wesoły","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"coś (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"wesołe","case":"M","number":"sg"},{"form":"wesołym","case":"N","number":"sg"},{"form":"wesołemu","case":"C","number":"sg"}]}]},
+  {"id": "something_gen-005", "text": "Spokojnie, nie stało się nic {0}.", "translation": "Спокойно, ничего страшного не случилось.", "source": "llm",
+   "slots": [
+     {"answer":"strasznego","lemma":"straszny","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"nic (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"straszne","case":"M","number":"sg"},{"form":"strasznym","case":"N","number":"sg"},{"form":"strasznemu","case":"C","number":"sg"}]}]},
+  {"id": "something_gen-006", "text": "Kup coś {0} na kolację.", "translation": "Купи что-нибудь полезное на ужин.", "source": "llm",
+   "slots": [
+     {"answer":"zdrowego","lemma":"zdrowy","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"coś (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"zdrowe","case":"M","number":"sg"},{"form":"zdrowym","case":"N","number":"sg"},{"form":"zdrowemu","case":"C","number":"sg"}]}]},
+  {"id": "something_gen-007", "text": "Na szczęście nie kupiłam nic {0}.", "translation": "К счастью, я не купила ничего дорогого.", "source": "llm",
+   "slots": [
+     {"answer":"drogiego","lemma":"drogi","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"nic (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"drogie","case":"M","number":"sg"},{"form":"drogim","case":"N","number":"sg"},{"form":"drogiemu","case":"C","number":"sg"}]}]},
+  {"id": "something_gen-008", "text": "Policjant nie zauważył nic {0}.", "translation": "Полицейский не заметил ничего подозрительного.", "source": "llm",
+   "slots": [
+     {"answer":"podejrzanego","lemma":"podejrzany","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"nic (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"podejrzane","case":"M","number":"sg"},{"form":"podejrzanym","case":"N","number":"sg"},{"form":"podejrzanemu","case":"C","number":"sg"}]}]},
+  {"id": "something_gen-009", "text": "Na zebraniu nie mówili nic {0}.", "translation": "На собрании не говорили ничего важного.", "source": "llm",
+   "slots": [
+     {"answer":"ważnego","lemma":"ważny","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"nic (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"ważne","case":"M","number":"sg"},{"form":"ważnym","case":"N","number":"sg"},{"form":"ważnemu","case":"C","number":"sg"}]}]},
+  {"id": "something_gen-010", "text": "Na deser podali coś {0}.", "translation": "На десерт подали что-то очень вкусное.", "source": "llm",
+   "slots": [
+     {"answer":"pysznego","lemma":"pyszny","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"coś (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"pyszne","case":"M","number":"sg"},{"form":"pysznym","case":"N","number":"sg"},{"form":"pysznemu","case":"C","number":"sg"}]}]},
+  {"id": "something_gen-011", "text": "Załóż coś {0}, bo zmarzniesz.", "translation": "Надень что-нибудь тёплое, а то замёрзнешь.", "source": "llm",
+   "slots": [
+     {"answer":"ciepłego","lemma":"ciepły","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"coś (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"ciepłe","case":"M","number":"sg"},{"form":"ciepłym","case":"N","number":"sg"},{"form":"ciepłemu","case":"C","number":"sg"}]}]},
+  {"id": "something_gen-012", "text": "Nie powiedział nic {0}.", "translation": "Он не сказал ничего умного.", "source": "llm",
+   "slots": [
+     {"answer":"mądrego","lemma":"mądry","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"nic (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"mądre","case":"M","number":"sg"},{"form":"mądrym","case":"N","number":"sg"},{"form":"mądremu","case":"C","number":"sg"}]}]},
+  {"id": "something_gen-013", "text": "Chcę kupić mamie coś {0}.", "translation": "Я хочу купить маме что-нибудь красивое.", "source": "llm",
+   "slots": [
+     {"answer":"ładnego","lemma":"ładny","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"coś (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"ładne","case":"M","number":"sg"},{"form":"ładnym","case":"N","number":"sg"},{"form":"ładnemu","case":"C","number":"sg"}]}]},
+  {"id": "something_gen-014", "text": "Co {0} dziś gotujesz?", "translation": "Что вкусного ты сегодня готовишь?", "source": "llm",
+   "slots": [
+     {"answer":"dobrego","lemma":"dobry","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"co (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"dobre","case":"M","number":"sg"},{"form":"dobrym","case":"N","number":"sg"},{"form":"dobremu","case":"C","number":"sg"}]}]},
+  {"id": "something_gen-015", "text": "Co {0} jest w tej kawiarni?", "translation": "Что вкусного есть в этом кафе?", "source": "llm",
+   "slots": [
+     {"answer":"smacznego","lemma":"smaczny","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"co (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"smaczne","case":"M","number":"sg"},{"form":"smacznym","case":"N","number":"sg"},{"form":"smacznemu","case":"C","number":"sg"}]}]},
+  {"id": "something_gen-016", "text": "Wczoraj spotkało mnie coś {0}.", "translation": "Вчера со мной случилось кое-что приятное.", "source": "llm",
+   "slots": [
+     {"answer":"miłego","lemma":"miły","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"coś (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"miłe","case":"M","number":"sg"},{"form":"miłym","case":"N","number":"sg"},{"form":"miłemu","case":"C","number":"sg"}]}]},
+  {"id": "something_gen-017", "text": "Nie widzę w tym nic {0}.", "translation": "Не вижу в этом ничего смешного.", "source": "llm",
+   "slots": [
+     {"answer":"śmiesznego","lemma":"śmieszny","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"nic (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"śmieszne","case":"M","number":"sg"},{"form":"śmiesznym","case":"N","number":"sg"},{"form":"śmiesznemu","case":"C","number":"sg"}]}]},
+  {"id": "something_gen-018", "text": "Co {0} robiliście w weekend?", "translation": "Что интересного вы делали в выходные?", "source": "llm",
+   "slots": [
+     {"answer":"interesującego","lemma":"interesujący","case":"D","number":"sg","gender":"n","pos":"adj","trigger":{"type":"construction","word":"co (чего?)"},"rule":"something_gen","exception":false,"distractors":[{"form":"interesujące","case":"M","number":"sg"},{"form":"interesującym","case":"N","number":"sg"},{"form":"interesującemu","case":"C","number":"sg"}]}]}
+]

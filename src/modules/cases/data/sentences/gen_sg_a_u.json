@@ -1,0 +1,74 @@
+[
+  {"id": "gen_sg_a_u-001", "text": "Nie znoszę tego {0} za oknem.", "translation": "Терпеть не могу этот шум за окном.", "source": "llm",
+   "slots": [
+     {"answer":"hałasu","lemma":"hałas","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"negation","word":"nie znoszę"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"hałas","case":"B","number":"sg"},{"form":"hałasem","case":"N","number":"sg"},{"form":"hałasowi","case":"C","number":"sg"}]}]},
+  {"id": "gen_sg_a_u-002", "text": "Wracamy właśnie z {0}.", "translation": "Мы как раз возвращаемся из Лондона.", "source": "llm",
+   "slots": [
+     {"answer":"Londynu","lemma":"Londyn","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"z (откуда)"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"Londyn","case":"B","number":"sg"},{"form":"Londynem","case":"N","number":"sg"},{"form":"Londynowi","case":"C","number":"sg"}]}]},
+  {"id": "gen_sg_a_u-003", "text": "Jutro rano lecę do {0}.", "translation": "Завтра утром я лечу в Рим.", "source": "llm",
+   "slots": [
+     {"answer":"Rzymu","lemma":"Rzym","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"do"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"Rzym","case":"B","number":"sg"},{"form":"Rzymem","case":"N","number":"sg"},{"form":"Rzymowi","case":"C","number":"sg"}]}]},
+  {"id": "gen_sg_a_u-004", "text": "Nie słodzę, ale lubię herbatę z odrobiną {0}.", "translation": "Я не кладу сахар, но люблю чай с капелькой мёда.", "source": "llm",
+   "slots": [
+     {"answer":"miodu","lemma":"miód","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"quantity","word":"odrobina"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"miód","case":"B","number":"sg"},{"form":"miodem","case":"N","number":"sg"},{"form":"miodowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "gen_sg_a_u-005", "text": "Szukam {0} tej restauracji.", "translation": "Я ищу адрес этого ресторана.", "source": "llm",
+   "slots": [
+     {"answer":"adresu","lemma":"adres","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"szukać"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"adres","case":"B","number":"sg"},{"form":"adresem","case":"N","number":"sg"},{"form":"adresowi","case":"C","number":"sg"}]}]},
+  {"id": "gen_sg_a_u-006", "text": "Poproszę sok bez {0}.", "translation": "Сок безо льда, пожалуйста.", "source": "llm",
+   "slots": [
+     {"answer":"lodu","lemma":"lód","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"bez"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"lód","case":"B","number":"sg"},{"form":"lodem","case":"N","number":"sg"},{"form":"lodowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "gen_sg_a_u-007", "text": "W szafce nie ma już {0}.", "translation": "В шкафчике больше нет макарон.", "source": "llm",
+   "slots": [
+     {"answer":"makaronu","lemma":"makaron","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"negation","word":"nie ma"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"makaron","case":"B","number":"sg"},{"form":"makaronem","case":"N","number":"sg"},{"form":"makaronowi","case":"C","number":"sg"}]}]},
+  {"id": "gen_sg_a_u-008", "text": "Zapomniałem z domu ważnego {0}.", "translation": "Я забыл дома важный документ.", "source": "llm",
+   "slots": [
+     {"answer":"dokumentu","lemma":"dokument","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"zapomnieć"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"dokument","case":"B","number":"sg"},{"form":"dokumentem","case":"N","number":"sg"},{"form":"dokumentowi","case":"C","number":"sg"}]}]},
+  {"id": "gen_sg_a_u-009", "text": "Ten pociąg jedzie do {0}.", "translation": "Этот поезд едет в Краков.", "source": "llm",
+   "slots": [
+     {"answer":"Krakowa","lemma":"Kraków","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"do"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"Kraków","case":"B","number":"sg"},{"form":"Krakowem","case":"N","number":"sg"},{"form":"Krakowowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "gen_sg_a_u-010", "text": "Wczoraj wróciłem z {0}.", "translation": "Вчера я вернулся из Парижа.", "source": "llm",
+   "slots": [
+     {"answer":"Paryża","lemma":"Paryż","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"z (откуда)"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"Paryż","case":"B","number":"sg"},{"form":"Paryżem","case":"N","number":"sg"},{"form":"Paryżowi","case":"C","number":"sg"}]}]},
+  {"id": "gen_sg_a_u-011", "text": "Mieszkam niedaleko {0}.", "translation": "Я живу недалеко от Гданьска.", "source": "llm",
+   "slots": [
+     {"answer":"Gdańska","lemma":"Gdańsk","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"niedaleko"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"Gdańsk","case":"B","number":"sg"},{"form":"Gdańskiem","case":"N","number":"sg"},{"form":"Gdańskowi","case":"C","number":"sg"}]}]},
+  {"id": "gen_sg_a_u-012", "text": "W kuchni nie ma {1} {0}.", "translation": "На кухне нет острого ножа.", "source": "llm",
+   "slots": [
+     {"answer":"noża","lemma":"nóż","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"negation","word":"nie ma"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"nóż","case":"B","number":"sg"},{"form":"nożem","case":"N","number":"sg"},{"form":"nożowi","case":"C","number":"sg"}],"tags":["alternation"]},
+     {"answer":"ostrego","lemma":"ostry","case":"D","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"negation","word":"nie ma"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"ostrej","case":"D","number":"sg","gender":"f"},{"form":"ostry","case":"M","number":"sg"},{"form":"ostrym","case":"N","number":"sg"}]}]},
+  {"id": "gen_sg_a_u-013", "text": "Nie mogę znaleźć {0}.", "translation": "Не могу найти молоток.", "source": "llm",
+   "slots": [
+     {"answer":"młotka","lemma":"młotek","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"negation","word":"nie mogę znaleźć"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"młotek","case":"B","number":"sg"},{"form":"młotkiem","case":"N","number":"sg"},{"form":"młotkowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "gen_sg_a_u-014", "text": "W sypialni nie mamy {0}.", "translation": "У нас в спальне нет телевизора.", "source": "llm",
+   "slots": [
+     {"answer":"telewizora","lemma":"telewizor","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"negation","word":"nie mamy"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"telewizor","case":"B","number":"sg"},{"form":"telewizorem","case":"N","number":"sg"},{"form":"telewizorowi","case":"C","number":"sg"}]}]},
+  {"id": "gen_sg_a_u-015", "text": "Potrzebuję {0} i kartki.", "translation": "Мне нужны карандаш и лист бумаги.", "source": "llm",
+   "slots": [
+     {"answer":"ołówka","lemma":"ołówek","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"potrzebować"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"ołówek","case":"B","number":"sg"},{"form":"ołówkiem","case":"N","number":"sg"},{"form":"ołówkowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "gen_sg_a_u-016", "text": "W weekendy nie używam {0}.", "translation": "По выходным я не пользуюсь будильником.", "source": "llm",
+   "slots": [
+     {"answer":"budzika","lemma":"budzik","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"używać"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"budzik","case":"B","number":"sg"},{"form":"budzikiem","case":"N","number":"sg"},{"form":"budzikowi","case":"C","number":"sg"}]}]},
+  {"id": "gen_sg_a_u-017", "text": "Nie dotykaj {1} {0}!", "translation": "Не трогай горячую кастрюлю!", "source": "llm",
+   "slots": [
+     {"answer":"garnka","lemma":"garnek","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"verb","word":"dotykać"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"garnek","case":"B","number":"sg"},{"form":"garnkiem","case":"N","number":"sg"},{"form":"garnkowi","case":"C","number":"sg"}],"tags":["alternation"]},
+     {"answer":"gorącego","lemma":"gorący","case":"D","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"dotykać"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"gorącej","case":"D","number":"sg","gender":"f"},{"form":"gorący","case":"M","number":"sg"},{"form":"gorącym","case":"N","number":"sg"}]}]},
+  {"id": "gen_sg_a_u-018", "text": "Obok {0} jest duży parking.", "translation": "Рядом с костёлом есть большая парковка.", "source": "llm",
+   "slots": [
+     {"answer":"kościoła","lemma":"kościół","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"obok"},"rule":"gen_sg_a_u","exception":true,"exceptionNote":"kościół → kościoła: здания обычно на -u (domu, banku, hotelu), а здесь -a и чередование ó → o","distractors":[{"form":"kościół","case":"B","number":"sg"},{"form":"kościołem","case":"N","number":"sg"},{"form":"kościołowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "gen_sg_a_u-019", "text": "Do połowy {0} mam dużo pracy.", "translation": "До середины апреля у меня много работы.", "source": "llm",
+   "slots": [
+     {"answer":"kwietnia","lemma":"kwiecień","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"połowa (чего?)"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"kwiecień","case":"B","number":"sg"},{"form":"kwietniem","case":"N","number":"sg"},{"form":"kwietniowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "gen_sg_a_u-020", "text": "W sobotę jedziemy do {0}.", "translation": "В субботу мы едем в Сопот.", "source": "llm",
+   "slots": [
+     {"answer":"Sopotu","lemma":"Sopot","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"do"},"rule":"gen_sg_a_u","exception":true,"exceptionNote":"Польские города обычно на -a (Krakowa, Gdańska, Lublina), но Sopot → Sopotu","distractors":[{"form":"Sopot","case":"B","number":"sg"},{"form":"Sopotem","case":"N","number":"sg"},{"form":"Sopotowi","case":"C","number":"sg"}]}]},
+  {"id": "gen_sg_a_u-021", "text": "Dziadkowie wracają z {0}.", "translation": "Бабушка с дедушкой возвращаются из Белостока.", "source": "llm",
+   "slots": [
+     {"answer":"Białegostoku","lemma":"Białystok","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"z (откуда)"},"rule":"gen_sg_a_u","exception":true,"exceptionNote":"Białystok: склоняются обе части — Białegostoku, w Białymstoku","distractors":[{"form":"Białystok","case":"B","number":"sg"},{"form":"Białymstokiem","case":"N","number":"sg"},{"form":"Białemustokowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "gen_sg_a_u-022", "text": "Nie mam przy sobie {0}.", "translation": "У меня нет с собой ручки.", "source": "llm",
+   "slots": [
+     {"answer":"długopisu","lemma":"długopis","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"negation","word":"nie mam"},"rule":"gen_sg_a_u","exception":true,"exceptionNote":"Инструменты и посуда обычно на -a (noża, ołówka, młotka), но długopis → długopisu","distractors":[{"form":"długopis","case":"B","number":"sg"},{"form":"długopisem","case":"N","number":"sg"},{"form":"długopisowi","case":"C","number":"sg"}]}]},
+  {"id": "gen_sg_a_u-023", "text": "Kup bochenek {1} {0}.", "translation": "Купи буханку свежего хлеба.", "source": "llm",
+   "slots": [
+     {"answer":"chleba","lemma":"chleb","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"quantity","word":"bochenek"},"rule":"gen_sg_a_u","exception":true,"exceptionNote":"Вещества обычно на -u (miodu, cukru, ryżu), но chleb → chleba, ser → sera, owies → owsa","distractors":[{"form":"chleb","case":"B","number":"sg"},{"form":"chlebem","case":"N","number":"sg"},{"form":"chlebowi","case":"C","number":"sg"}]},
+     {"answer":"świeżego","lemma":"świeży","case":"D","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"quantity","word":"bochenek"},"rule":"gen_sg_a_u","exception":false,"distractors":[{"form":"świeżej","case":"D","number":"sg","gender":"f"},{"form":"świeży","case":"M","number":"sg"},{"form":"świeżym","case":"N","number":"sg"}]}]}
+]

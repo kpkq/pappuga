@@ -28,5 +28,38 @@
   {"id": "time_za_acc-019", "text": "Spotkamy się za {0} przed kinem.", "translation": "Встретимся через четверть часа у кинотеатра.", "source": "llm",
    "slots": [{"answer":"kwadrans","lemma":"kwadrans","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"za (через)"},"rule":"time_za_acc","exception":false,"distractors":[{"form":"kwadransa","case":"D","number":"sg"},{"form":"kwadransem","case":"N","number":"sg"},{"form":"kwadransie","case":"Ms","number":"sg"}]}]},
   {"id": "time_za_acc-020", "text": "Za {0} jadę na wymianę do Hiszpanii.", "translation": "Через семестр я еду по обмену в Испанию.", "source": "llm",
-   "slots": [{"answer":"semestr","lemma":"semestr","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"za (через)"},"rule":"time_za_acc","exception":false,"distractors":[{"form":"semestru","case":"D","number":"sg"},{"form":"semestrem","case":"N","number":"sg"},{"form":"semestrze","case":"Ms","number":"sg"}]}]}
+   "slots": [{"answer":"semestr","lemma":"semestr","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"za (через)"},"rule":"time_za_acc","exception":false,"distractors":[{"form":"semestru","case":"D","number":"sg"},{"form":"semestrem","case":"N","number":"sg"},{"form":"semestrze","case":"Ms","number":"sg"}]}]},
+  {"id": "time_za_acc-021", "text": "Za {0} to miasto będzie inne.", "translation": "Через десятилетие этот город будет другим.", "source": "llm",
+   "slots": [
+     {"answer":"dekadę","lemma":"dekada","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"za (через)"},"rule":"time_za_acc","exception":false,"distractors":[{"form":"dekadą","case":"N","number":"sg"},{"form":"dekadzie","case":"Ms","number":"sg"},{"form":"dekada","case":"M","number":"sg"}]}]},
+  {"id": "time_za_acc-022", "text": "Za {0} podpiszemy nową umowę.", "translation": "Через квартал мы подпишем новый договор.", "source": "llm",
+   "slots": [
+     {"answer":"kwartał","lemma":"kwartał","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"za (через)"},"rule":"time_za_acc","exception":false,"distractors":[{"form":"kwartałem","case":"N","number":"sg"},{"form":"kwartału","case":"D","number":"sg"},{"form":"kwartale","case":"Ms","number":"sg"}]}]},
+  {"id": "time_za_acc-023", "text": "Za dwie {0} będziemy już w domu.", "translation": "Через две ночи мы будем уже дома.", "source": "llm",
+   "slots": [
+     {"answer":"noce","lemma":"noc","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"za (через)"},"rule":"time_za_acc","exception":true,"exceptionNote":"noc — женский род на согласный: B ед. ч. noc, мн. ч. noce","distractors":[{"form":"nocami","case":"N","number":"pl"},{"form":"nocy","case":"D","number":"pl"},{"form":"nocach","case":"Ms","number":"pl"}]}]},
+  {"id": "time_za_acc-024", "text": "Kawa będzie gotowa za {0}.", "translation": "Кофе будет готов через минутку.", "source": "llm",
+   "slots": [
+     {"answer":"chwilkę","lemma":"chwilka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"za (через)"},"rule":"time_za_acc","exception":false,"distractors":[{"form":"chwilką","case":"N","number":"sg"},{"form":"chwilce","case":"Ms","number":"sg"},{"form":"chwilka","case":"M","number":"sg"}]}]},
+  {"id": "time_za_acc-025", "text": "Oddzwonię za {0}.", "translation": "Я перезвоню через минутку.", "source": "llm",
+   "slots": [
+     {"answer":"minutkę","lemma":"minutka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"za (через)"},"rule":"time_za_acc","exception":false,"distractors":[{"form":"minutką","case":"N","number":"sg"},{"form":"minutce","case":"Ms","number":"sg"},{"form":"minutka","case":"M","number":"sg"}]}]},
+  {"id": "time_za_acc-026", "text": "Za dwie {0} mamy test.", "translation": "Через два урока у нас тест.", "source": "llm",
+   "slots": [
+     {"answer":"lekcje","lemma":"lekcja","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"za (через)"},"rule":"time_za_acc","exception":false,"distractors":[{"form":"lekcjami","case":"N","number":"pl"},{"form":"lekcji","case":"D","number":"pl"},{"form":"lekcjach","case":"Ms","number":"pl"}]}]},
+  {"id": "time_za_acc-027", "text": "Wysiadamy za dwa {0}.", "translation": "Мы выходим через две остановки.", "source": "llm",
+   "slots": [
+     {"answer":"przystanki","lemma":"przystanek","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"za (через)"},"rule":"time_za_acc","exception":false,"distractors":[{"form":"przystankami","case":"N","number":"pl"},{"form":"przystanków","case":"D","number":"pl"},{"form":"przystankach","case":"Ms","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "time_za_acc-028", "text": "Ten dom zbudowano {0} temu.", "translation": "Этот дом построили век назад.", "source": "llm",
+   "slots": [
+     {"answer":"wiek","lemma":"wiek","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"temu (назад)"},"rule":"time_za_acc","exception":false,"distractors":[{"form":"wiekiem","case":"N","number":"sg"},{"form":"wieku","case":"D","number":"sg"},{"form":"wiekowi","case":"C","number":"sg"}]}]},
+  {"id": "time_za_acc-029", "text": "Dwie {0} temu spadło dużo śniegu.", "translation": "Две зимы назад выпало много снега.", "source": "llm",
+   "slots": [
+     {"answer":"zimy","lemma":"zima","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"prep","word":"temu (назад)"},"rule":"time_za_acc","exception":false,"distractors":[{"form":"zimami","case":"N","number":"pl"},{"form":"zim","case":"D","number":"pl"},{"form":"zimach","case":"Ms","number":"pl"}]}]},
+  {"id": "time_za_acc-030", "text": "Byliśmy tam dwa {0} temu.", "translation": "Мы были там два уикенда назад.", "source": "llm",
+   "slots": [
+     {"answer":"weekendy","lemma":"weekend","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"temu (назад)"},"rule":"time_za_acc","exception":false,"distractors":[{"form":"weekendami","case":"N","number":"pl"},{"form":"weekendów","case":"D","number":"pl"},{"form":"weekendach","case":"Ms","number":"pl"}]}]},
+  {"id": "time_za_acc-031", "text": "Obiad będzie za {0}.", "translation": "Обед будет через часик.", "source": "llm",
+   "slots": [
+     {"answer":"godzinkę","lemma":"godzinka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"za (через)"},"rule":"time_za_acc","exception":false,"distractors":[{"form":"godzinką","case":"N","number":"sg"},{"form":"godzince","case":"Ms","number":"sg"},{"form":"godzinka","case":"M","number":"sg"}]}]}
 ]

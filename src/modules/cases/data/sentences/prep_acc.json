@@ -84,5 +84,44 @@
    "slots": [{"answer":"weekend","lemma":"weekend","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"na (на срок)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"weekendu","case":"D","number":"sg"},{"form":"weekendem","case":"N","number":"sg"},{"form":"weekendzie","case":"Ms","number":"sg"}]}]},
   {"id": "prep_acc-028", "text": "Dziękuję za {1} {0}.", "translation": "Спасибо за вкусный ужин.", "source": "llm",
    "slots": [{"answer":"kolację","lemma":"kolacja","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"za (за что?)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"kolacja","case":"M","number":"sg"},{"form":"kolacji","case":"D","number":"sg"},{"form":"kolacją","case":"N","number":"sg"}]},
-     {"answer":"smaczną","lemma":"smaczny","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"za (за что?)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"smaczny","case":"B","number":"sg","gender":"m-inan"},{"form":"smaczna","case":"M","number":"sg"},{"form":"smacznej","case":"D","number":"sg"}]}]}
+     {"answer":"smaczną","lemma":"smaczny","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"za (за что?)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"smaczny","case":"B","number":"sg","gender":"m-inan"},{"form":"smaczna","case":"M","number":"sg"},{"form":"smacznej","case":"D","number":"sg"}]}]},
+  {"id": "prep_acc-029", "text": "Mam katar przez {0}.", "translation": "У меня насморк из-за кондиционера.", "source": "llm",
+   "slots": [
+     {"answer":"klimatyzację","lemma":"klimatyzacja","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"przez (из-за)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"klimatyzacja","case":"M","number":"sg"},{"form":"klimatyzacji","case":"D","number":"sg"},{"form":"klimatyzacją","case":"N","number":"sg"}]}]},
+  {"id": "prep_acc-030", "text": "Ile zapłaciłaś za {0}?", "translation": "Сколько ты заплатила за парковку?", "source": "llm",
+   "slots": [
+     {"answer":"parking","lemma":"parking","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"za (płacić za)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"parkingu","case":"D","number":"sg"},{"form":"parkingiem","case":"N","number":"sg"},{"form":"parkingowi","case":"C","number":"sg"}]}]},
+  {"id": "prep_acc-031", "text": "Przepraszam za {0}.", "translation": "Извините за беспорядок.", "source": "llm",
+   "slots": [
+     {"answer":"bałagan","lemma":"bałagan","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"za (za co?)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"bałaganu","case":"D","number":"sg"},{"form":"bałaganem","case":"N","number":"sg"},{"form":"bałaganowi","case":"C","number":"sg"}]}]},
+  {"id": "prep_acc-032", "text": "Wszyscy uważają go za {1} {0}.", "translation": "Все считают его отличным актёром.", "source": "llm",
+   "slots": [
+     {"answer":"aktora","lemma":"aktor","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"prep","word":"za (uważać za)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"aktor","case":"M","number":"sg"},{"form":"aktorem","case":"N","number":"sg"},{"form":"aktorowi","case":"C","number":"sg"}]},
+     {"answer":"świetnego","lemma":"świetny","case":"B","number":"sg","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"za (uważać za)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"świetną","case":"B","number":"sg","gender":"f"},{"form":"świetny","case":"M","number":"sg"},{"form":"świetnym","case":"N","number":"sg"}]}]},
+  {"id": "prep_acc-033", "text": "Moja kuzynka wyszła za mąż za {0}.", "translation": "Моя кузина вышла замуж за итальянца.", "source": "llm",
+   "slots": [
+     {"answer":"Włocha","lemma":"Włoch","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"prep","word":"za (wyjść za mąż za)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"Włoch","case":"M","number":"sg"},{"form":"Włochem","case":"N","number":"sg"},{"form":"Włochowi","case":"C","number":"sg"}]}]},
+  {"id": "prep_acc-034", "text": "Zimą chłopcy grają w {0}.", "translation": "Зимой мальчики играют в хоккей.", "source": "llm",
+   "slots": [
+     {"answer":"hokeja","lemma":"hokej","case":"B","number":"sg","gender":"m-anim","pos":"noun","trigger":{"type":"prep","word":"w (grać w)"},"rule":"prep_acc","exception":true,"exceptionNote":"Названия игр обычно с -a, как одушевлённые: grać w hokeja, w tenisa, w brydża","distractors":[{"form":"hokejem","case":"N","number":"sg"},{"form":"hokejowi","case":"C","number":"sg"},{"form":"hokeju","case":"Ms","number":"sg"}],"variants":["hokej"]}]},
+  {"id": "prep_acc-035", "text": "Dziadek nauczył mnie grać w {0}.", "translation": "Дедушка научил меня играть в шахматы.", "source": "llm",
+   "slots": [
+     {"answer":"szachy","lemma":"szachy","case":"B","number":"pl","gender":"n","pos":"noun","trigger":{"type":"prep","word":"w (grać w)"},"rule":"prep_acc","exception":true,"exceptionNote":"szachy — только мн. ч., Biernik = Mianownik","distractors":[{"form":"szachów","case":"D","number":"pl"},{"form":"szachami","case":"N","number":"pl"},{"form":"szachom","case":"C","number":"pl"}]}]},
+  {"id": "prep_acc-036", "text": "Zgubiliśmy się przez {1} {0}.", "translation": "Мы заблудились из-за густого тумана.", "source": "llm",
+   "slots": [
+     {"answer":"mgłę","lemma":"mgła","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"przez (из-за)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"mgła","case":"M","number":"sg"},{"form":"mgły","case":"D","number":"sg"},{"form":"mgłą","case":"N","number":"sg"}]},
+     {"answer":"gęstą","lemma":"gęsty","case":"B","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"przez (из-за)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"gęsty","case":"B","number":"sg","gender":"m-inan"},{"form":"gęsta","case":"M","number":"sg"},{"form":"gęstej","case":"D","number":"sg"}]}]},
+  {"id": "prep_acc-037", "text": "Potrzebujemy pokoju na jedną {0}.", "translation": "Нам нужен номер на одну ночь.", "source": "llm",
+   "slots": [
+     {"answer":"noc","lemma":"noc","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"prep","word":"na (на срок)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"nocy","case":"D","number":"sg"},{"form":"nocą","case":"N","number":"sg"},{"form":"nocami","case":"N","number":"pl"}]}]},
+  {"id": "prep_acc-038", "text": "Moja babcia wierzy w {0}.", "translation": "Моя бабушка верит в гороскопы.", "source": "llm",
+   "slots": [
+     {"answer":"horoskopy","lemma":"horoskop","case":"B","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"w (wierzyć w)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"horoskopów","case":"D","number":"pl"},{"form":"horoskopami","case":"N","number":"pl"},{"form":"horoskopom","case":"C","number":"pl"}]}]},
+  {"id": "prep_acc-039", "text": "Autobus jedzie przez {1} {0}.", "translation": "Автобус едет через длинный мост.", "source": "llm",
+   "slots": [
+     {"answer":"most","lemma":"most","case":"B","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"prep","word":"przez (через)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"mostu","case":"D","number":"sg"},{"form":"mostem","case":"N","number":"sg"},{"form":"mostowi","case":"C","number":"sg"}]},
+     {"answer":"długi","lemma":"długi","case":"B","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"prep","word":"przez (через)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"długą","case":"B","number":"sg","gender":"f"},{"form":"długiego","case":"D","number":"sg"},{"form":"długim","case":"N","number":"sg"}]}]},
+  {"id": "prep_acc-040", "text": "Dziękuję za {0}.", "translation": "Спасибо за приглашение.", "source": "llm",
+   "slots": [
+     {"answer":"zaproszenie","lemma":"zaproszenie","case":"B","number":"sg","gender":"n","pos":"noun","trigger":{"type":"prep","word":"za (за что?)"},"rule":"prep_acc","exception":false,"distractors":[{"form":"zaproszeniem","case":"N","number":"sg"},{"form":"zaproszeniu","case":"C","number":"sg"},{"form":"zaproszeń","case":"D","number":"pl"}]}]}
 ]

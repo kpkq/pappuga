@@ -92,6 +92,7 @@ interface Slot {
   exception: boolean;      // форма нерегулярная / исключение
   exceptionNote?: string;  // "ksiądz → księdza, мн. księża"
   distractors: Distractor[];  // 3 неправильных варианта
+  variants?: string[];     // другие верные ответы в этом же предложении: banana / banan, chleba / chleb. При вводе засчитываются
   tags?: string[];         // доп. теги: "alternation" (ręka→ręce, miasto→mieście) и т.п.
 }
 
@@ -99,6 +100,7 @@ interface Distractor {
   form: string;            // "kotem"
   case: Case;              // какому падежу соответствует эта форма
   number: GNumber;
+  gender?: Gender;         // не у существительных: форма другого рода (te вместо ci) — ошибка согласования, а не падежа
 }
 
 interface Rule {
@@ -175,19 +177,30 @@ interface Attempt {
 **Mianownik**
 - `subject_nom` — подлежащее
 - `to_jest_nom` — «to jest / to są» + M
+- `nom_pl_virile` — М. мн. ч. męskoosobowy: studenci, sąsiedzi, Polacy, aktorzy / lekarze, Amerykanie / panowie, synowie; особые: bracia, ludzie, księża, te chłopaki
+- `nom_pl_other` — М. мн. ч. niemęskoosobowy: kobiety, psy, klucze, okna, muzea; особые: dzieci, osoby (даже о мужчинах), ręce, oczy, uszy, lata
+- `adj_pl_gender` — прилагательное во мн. ч.: dobrzy / dobre, wysocy / wysokie, zmęczeni / zmęczone; при существительном и после być; мужчина и женщина вместе — м.-личн.
+- `det_pl_gender` (M, B) — ci / te, moi / moje, wszyscy / wszystkie, którzy / które, oni / one; Biernik tych / te
+- `num_pl_gender` (M, B) — dwaj / dwa / dwie, trzej / trzy, czterej / cztery, obaj / oba / obie; Biernik dwóch / dwa / dwie
 - `numeral_2_4_nom` — 2–4 (и 22–24…) + M мн. (trzy książki, dwaj bracia)
 
 **Dopełniacz**
 - `neg_genitive` — отрицание при переходном глаголе (nie mam kota)
 - `nie_ma_gen` — отсутствие: nie ma / nie było / nie będzie + D (mamy nie ma w domu)
-- `prep_gen` — do, bez, dla, od, z (откуда), u, obok, koło, podczas, według, wśród, zamiast, oprócz, naprzeciwko, niedaleko; составные: z powodu, w ciągu, w czasie, na temat; od при сравнении (starszy od brata)
+- `lack_gen` — brakuje, zabrakło, wystarczy, starczy, ubywa, przybywa, szkoda, mieć dość + D
+- `prep_gen` — do, bez, dla, od, z (откуда), u, obok, koło, podczas, według, wśród, zamiast, oprócz, naprzeciwko, niedaleko; wzdłuż, spod, znad, zza; составные: z powodu, w ciągu, w czasie, na temat; od при сравнении (starszy od brata), z в превосходной степени (najlepsza z uczennic)
 - `verb_gen` — szukać, potrzebować, słuchać, uczyć się, bać się, unikać, używać, pilnować, życzyć; **ловушки (в русском — В. п. или предлог):** nienawidzić (ненавидеть что), bronić (защищать кого), żałować (жалеть о чём), dotknąć (трогать что), zapomnieć (забыть что), spróbować (попробовать что), gratulować komuś czegoś (поздравлять кого с чем), uczyć kogoś czegoś (учить кого чему)
 - `verb_z_gen` — z + D при глаголах, где в русском другой падеж или предлог: korzystać z (пользоваться чем), śmiać się z (смеяться над), cieszyć się z (радоваться чему), być dumnym z (гордиться кем), rezygnować z (отказываться от), żartować z (шутить над), słynąć z (славиться чем)
+- `partitive_gen` — часть вещества: nalej herbaty, kup chleba, napić się wody; Biernik часто тоже верен (`variants`), поэтому ловушкой он не бывает
 - `numeral_collective_gen` — собирательные dwoje, troje, czworo, pięcioro… + D мн. (dwoje dzieci, troje dzieci, pięcioro rodzeństwa); в русском — «двое детей», но формы и сфера другие (дети, люди разного пола, парные предметы: dwoje drzwi)
 - `quantity_gen` — dużo, mało, trochę, ile, kilka + D; szklanka wody
 - `numeral_gen` — числительные 5+ → D мн. (pięć kotów), кроме составных на 2–4 (dwadzieścia dwa koty); męskoosobowe с любым числительным (dwóch studentów)
 - `possession_gen` — принадлежность (dom brata)
 - `date_gen` — даты (piątego maja; месяц всегда в D: trzeci maja)
+- `time_gen` — когда? без предлога: każdego dnia, zeszłego lata, pewnego wieczoru
+- `something_gen` — coś nowego, nic ciekawego, co dobrego? (прилагательное без существительного)
+- `gen_sg_a_u` — окончание -a / -u у неодушевлённых м. р.: noża, Krakowa — cukru, Londynu; исключения chleba, długopisu, Sopotu
+- `gen_pl_endings` — D мн. ч.: -ów, -y / -i, без окончания (szklanek, okien, rąk)
 
 **Celownik**
 - `verb_dat` — pomagać, dziękować, dawać, wierzyć, ufać, podobać się
@@ -197,13 +210,15 @@ interface Attempt {
 
 **Biernik**
 - `direct_object_acc` — прямое дополнение (widzę kota)
+- `acc_inanimate_a` — неодушевлённые м. р. с -a: марки машин, валюты, танцы, игры, papierosa, gola (только -a); еда, грибы, техника — обе формы (banan / banana, laptop / laptopa — `variants`); wyrwać ząb, zawiązać but, zjeść tort — без -a
+- `acc_sg_special` — особые формы ед. ч.: panią, królową; noc, twarz; kolegę, artystę, sędziego; muzeum, imię
 - `motion_acc` — w/na + B — направление (idę na pocztę)
 - `acc_pl_virile` — В. мн. ч.: мужчины = D (widzę studentów, znam tych chłopców), всё остальное, **в том числе животные**, = M (widzę koty, karmię psy, kupiłam jabłka). Ловушка: по-русски «вижу котов»
 - `prep_acc` — przez (через; из-за: przez ciebie się spóźniłem; в течение: przez tydzień), za (за что: dziękuję za, płacić za, przepraszać za; считать кем: uważam go za przyjaciela), na (срок: na tydzień), w (grać w, wierzyć w)
 - `prep_o_acc` — o + B (в русском — «о чём» с П. п. или другой предлог): prosić o, pytać o, martwić się o, dbać o, chodzi o, walczyć o, starać się o, kłócić się o, troszczyć się o; о касании: oprzeć się o ścianę, uderzyć się o stół; разница: o dwa lata starszy, o rozmiar mniejszy, droższy o sto złotych
 - `prep_po_acc` — po + B = «за кем / за чем» (сходить и принести): idę po chleb, przyjadę po ciebie, poszedł po lekarza
 - `motion_place_acc` — nad, pod, przed, za, między + B — направление (куда?): jedziemy nad morze, kot wszedł pod łóżko, wyjdź przed dom, schował się za drzewo, wpadł między krzesła
-- `time_acc` — длительность (cały dzień, całą sobotę)
+- `time_acc` — длительность (cały dzień, całą sobotę); co + B — как часто (co tydzień)
 - `verb_na_acc` — глаголы с na + B (czekać na, patrzeć na, liczyć na, uważać na, zgadzać się na); **ловушки:** chorować / zachorować na (болеть чем: choruje na grypę), głosować na (голосовать за), zasłużyć na (заслужить что), narzekać na, być złym na, stać kogoś na (nie stać mnie na samochód)
 - `boli_acc` — boli mnie, interesuje mnie + B
 - `time_w_acc` — w + день недели (w poniedziałek)
@@ -377,7 +392,7 @@ przyjaciel (przyjaciele, przyjaciół), ksiądz (księdza, księża, księży), 
    - ответы — прежде всего из частотных лексем (`rank` в `lexemes.json`) и бытовой лексики взрослого (urząd, lekarz, mieszkanie, praca, sklep, transport, время); животные — источник m-anim, но не больше ~15% слотов правила, экзотику (słoń, kleszcz, chomik) не множить;
    - для правил с вариантами (`motion_acc`: w / na; `state_dat`: zimno, dobrze, słabo, głupio, trudno, wygodnie…) — варианты примерно поровну;
    - сначала ловушки, где польский расходится с русским, потом совпадающие случаи.
-   Валидатор в отчёте предупреждает (не ошибка) о превышении первых двух порогов (`diversityWarnings`): лемма считается по существительным и местоимениям (без прилагательных, без правил `pron_*`), триггер — по предложениям, начиная с 6 предложений в правиле. Если вариантов триггера у правила всего k = 2–4, порог — 1,5/k (w / na поровну — норма, 14 из 16 на «na» — нет).
+   Валидатор в отчёте предупреждает (не ошибка) о превышении первых двух порогов (`diversityWarnings`): лемма считается только по существительным (прилагательные не в счёт, местоимения и числительные — закрытый список, повтор неизбежен; без правил `pron_*`), триггер — по предложениям, начиная с 6 предложений в правиле. Если вариантов триггера у правила всего k = 2–4, порог — 1,5/k (w / na поровну — норма, 14 из 16 на «na» — нет).
    Новое правило без предложений допустимо: в форме подхода его нет, в справочнике — «0 заданий» без кнопки тренировки.
 2. `npm run validate` — валидатор.
 3. Отметки ручной проверки нет (поле `verified` убрано у предложений, чанков и диалогов): качество держится на правилах генерации, формах из словарей и валидаторе.
@@ -531,6 +546,16 @@ przyjaciel (przyjaciele, przyjaciół), ksiądz (księdza, księża, księży), 
 - тег `alternation` — у ответа с чередованием в основе (lew → lwy, mąż → męża, uczeń → uczniów).
 
 Чистка старых предложений ✅: в 44 предложениях частые прилагательные (nowy, stary, dobry, mały, duży, czerwony) заменены другими по смыслу — существительное, его ловушки и id не меняются, меняются только прилагательное и перевод (+20 прилагательных из Викисловаря: doświadczony, prywatny, przytulny, uczciwy, młodszy…); пятёрка самых частых прилагательных — 24 % слотов (было 45 %). Предупреждений о разнообразии в `npm run validate` нет: переписаны 10 предложений (boleć → denerwować / dziwić / fascynować / swędzić — список глаголов в правиле `boli_acc` расширен; rok, czekać na, обращения). Все ответы-существительные сверены со словарём; две ловушки не по таблице исправлены. Без таблицы в словаре остались 5 лемм: stajnia (в Викисловаре неполное мн. ч.), zakupy и korepetycje (только мн. ч. — словарь пока требует ед. ч.), zalecenie (в Викисловаре только ед. ч.), Boże Narodzenie (словосочетание).
+
+*20f — полнота Dopełniacza и Biernika.* ✅ Сверка каталога с PWN и учебными списками: не хватало 8 правил — `lack_gen`, `partitive_gen`, `something_gen`, `time_gen`, `gen_sg_a_u`, `gen_pl_endings`, `acc_inanimate_a`, `acc_sg_special`. +431 предложение: 18–25 на каждое новое правило и 10–16 на каждое старое правило этих двух падежей, в основном с новыми словами, часть — исключения. +201 существительное и 15 прилагательных из Викисловаря. Решения:
+- `Slot.variants` — равноправные ответы в одном предложении. Формы, которые словарь даёт в одной клетке (wieczoru / wieczora), попадают туда автоматически; ловушкой вариант быть не может (валидатор).
+- Прилагательное без `agreesWith` — только при триггере `construction` и единственном слоте (coś nowego, chłopcy są zmęczeni).
+- banan: в Викисловаре Biernik только «banan», PWN признаёт обе формы нормой — в словаре обе. Samsung в Викисловаре нет: формы из словаря PWN и sjp.pl. Названия марок — с большой буквы (орфография 2026 г.).
+- Слова только во мн. ч. (okulary, spodnie, drzwi, wakacje…) — без таблицы в словаре, как zakupy.
+
+*20g — męskoosobowy / niemęskoosobowy.* ✅ 5 правил: `nom_pl_virile`, `nom_pl_other`, `adj_pl_gender`, `det_pl_gender`, `num_pl_gender`; +184 предложения (Biernik мн. ч. существительных был раньше — `acc_pl_virile`). Местоимения и числительные — слоты `pos: pron / num` с формами из Викисловаря (таблицы и «Aneks:Język polski - zaimki»), в `adjectives.json` их нет, «Просклоняй» их не спрашивает. Форма другого рода — `gender` у дистрактора, тег `error-kind:agreement`, в матрицу путаницы падежей не идёт. Прошедшее время (byli / były, zrobili / zrobiły) — в модуле «Глаголы», вместе с прошедшим временем (§16.4, «Позже»).
+
+Итого 1544 предложения, 60 правил.
 
 Перекос старых данных: dziecko / pies / kot / koń стояли в 58 предложениях (8,5 %). ✅ Оставлено по одному предложению на каждую трудную форму (dzieci, dziećmi, dzieckiem, dzieciach, psa, psem, psów, kotów, koni, koniowi…), 32 предложения переписаны на другие слова с тем же правилом — **id сохранены**, история ответов не теряется.
 

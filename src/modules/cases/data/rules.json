@@ -14,11 +14,46 @@
     "examples": ["To jest mój przyjaciel.", "To są moje książki."]
   },
   {
+    "id": "nom_pl_virile",
+    "cases": ["M"],
+    "title": "Mianownik мн. ч.: мужчины (męskoosobowy) — studenci, lekarze, panowie",
+    "explanation": "Слова, которые называют мужчин или смешанную группу, во мн. ч. имеют особые окончания. -i / -y с чередованием согласной: student → studenci, sąsiad → sąsiedzi, turysta → turyści, Włoch → Włosi, aktor → aktorzy, Polak → Polacy, kolega → koledzy, Niemiec → Niemcy. -e после мягких и шипящих и у слов на -anin: lekarz → lekarze, kibic → kibice, Amerykanin → Amerykanie. -owie — часто у родственников, титулов и коротких слов: synowie, panowie, widzowie, szefowie. Особые: brat → bracia, człowiek → ludzie, ksiądz → księża, przyjaciel → przyjaciele. Исключение: chłopak → chłopaki, и всё вокруг — как у вещей: te chłopaki były.",
+    "examples": ["Studenci czekają.", "To są moi sąsiedzi.", "Lekarze pracują w nocy.", "Moi synowie są w szkole."]
+  },
+  {
+    "id": "nom_pl_other",
+    "cases": ["M"],
+    "title": "Mianownik мн. ч.: все остальные (niemęskoosobowy) — kobiety, psy, dzieci",
+    "explanation": "Женщины, дети, животные и вещи — одна группа, niemęskoosobowy. М. и ж. р. — -y / -i (obrazy, psy, siostry, książki) или -e после мягких и шипящих (klucze, konie, ulice, noce). У части слов ж. р. на согласный — -y / -i: rzeczy, powieści. Ср. р. — -a: okna, muzea, imiona, zwierzęta. Особые: dziecko → dzieci, ręka → ręce, oko → oczy, ucho → uszy, dzień → dni, tydzień → tygodnie, rok → lata. Ловушки: dzieci и osoby — всегда сюда, даже если это мальчики или мужчины.",
+    "examples": ["Moje siostry pracują.", "Psy szczekają.", "Dzieci śpią.", "Klucze leżą na stole."]
+  },
+  {
+    "id": "adj_pl_gender",
+    "cases": ["M"],
+    "title": "Прилагательное во мн. ч.: dobrzy chłopcy, но dobre dziewczyny",
+    "explanation": "В Mianowniku мн. ч. у прилагательных две формы. К мужчинам и смешанным группам — -i / -y с чередованием: miły → mili, młody → młodzi, bogaty → bogaci, wysoki → wysocy, drogi → drodzy, dobry → dobrzy, duży → duzi, polski → polscy, zmęczony → zmęczeni, wesoły → weseli. Ко всем остальным (женщины, дети, животные, вещи) — -e: miłe, młode, wysokie, duże, zmęczone. Так же после być: bracia są wysocy, siostry są wysokie. Мужчина и женщина вместе — как мужчины: Anna i Marek są szczęśliwi, państwo są gotowi. По-русски форма одна на всех («высокие»), отсюда ошибки.",
+    "examples": ["Moi bracia są wysocy.", "Moje siostry są wysokie.", "To są dobrzy ludzie.", "Dzieci są grzeczne."]
+  },
+  {
+    "id": "det_pl_gender",
+    "cases": ["M", "B"],
+    "title": "ci / te, moi / moje, którzy / które, oni / one",
+    "explanation": "Местоимения во мн. ч. тоже различают мужчин и всех остальных. Mianownik: ci, tamci, moi, twoi, nasi, wasi, wszyscy, którzy, jacy, tacy, inni, sami, niektórzy, żadni, oni — для мужчин и смешанных групп; te, tamte, moje, twoje, nasze, wasze, wszystkie, które, jakie, takie, inne, same, niektóre, żadne, one — для женщин, детей, животных и вещей. Biernik: мужчины — как Dopełniacz (znam tych chłopców, moich braci), остальные — как Mianownik (znam te kobiety, twoje koty). wszyscy и wszystkie — формы слова wszystek, которое в ед. ч. почти не употребляется.",
+    "examples": ["Ci panowie czekają.", "Te panie czekają.", "Znam tych ludzi.", "Znam te dziewczyny."]
+  },
+  {
     "id": "numeral_2_4_nom",
     "cases": ["M"],
     "title": "2, 3, 4 → Mianownik мн. ч.",
     "explanation": "После dwa/dwie, trzy, cztery (и составных на 2–4: 22–24, 32–34…) существительное стоит в Mianowniku мн. ч., а глагол — во мн. ч.: leżą trzy książki, dwadzieścia cztery osoby. С 5 и больше — уже Dopełniacz (pięć książek). Лично-мужские — два варианта: dwaj/trzej/czterej + Mianownik (dwaj bracia mieszkają) или dwóch/trzech/czterech + Dopełniacz (dwóch braci mieszka). В роли прямого дополнения форма та же: mam dwa koty (Biernik совпадает с Mianownikiem).",
     "examples": ["Na stole leżą trzy książki.", "Dwie kobiety czekają na autobus.", "Dwaj bracia mieszkają w Krakowie."]
+  },
+  {
+    "id": "num_pl_gender",
+    "cases": ["M", "B"],
+    "title": "dwaj / dwa / dwie, trzej / trzy, obaj / oba / obie",
+    "explanation": "Mianownik: с мужчинами — dwaj, trzej, czterej, obaj (dwaj studenci; можно и dwóch studentów — тогда Dopełniacz и глагол в ед. ч.). Женский род — dwie, obie (dwie kobiety, dwie książki). Всё остальное — dwa, oba (dwa koty, dwa okna). trzy и cztery — для всех, кроме мужчин. Biernik: мужчины — dwóch, trzech, czterech, obu (mam dwóch braci), остальные — как Mianownik (mam dwie siostry, dwa psy). Числа для смешанных групп и детей — dwoje, troje — отдельное правило.",
+    "examples": ["Dwaj bracia mieszkają razem.", "Dwie siostry mieszkają razem.", "Mam dwóch braci.", "Mam dwa psy."]
   },
   {
     "id": "neg_genitive",
@@ -35,25 +70,39 @@
     "examples": ["Mamy nie ma w domu.", "Wczoraj nie było prądu.", "Jutro nie będzie lekcji."]
   },
   {
+    "id": "lack_gen",
+    "cases": ["D"],
+    "title": "Не хватает, хватит, жаль, надоело → Dopełniacz",
+    "explanation": "Безличные выражения о нехватке и количестве требуют Dopełniacza: brakuje (не хватает), zabrakło (не хватило, закончилось), wystarczy и starczy (хватит), ubywa (становится меньше), przybywa (прибавляется), szkoda (жаль), mieć dość / dosyć (быть сытым по горло). Глагол в прошедшем времени — в форме ср. р.: zabrakło chleba. В русском почти всегда так же («не хватает времени»), но есть ловушка: mam dość tej pracy — «мне надоела эта работа».",
+    "examples": ["Brakuje mi czasu.", "W sklepie zabrakło chleba.", "Szkoda pieniędzy.", "Mam dość tej pogody."]
+  },
+  {
     "id": "prep_gen",
     "cases": ["D"],
     "title": "Предлоги с Dopełniaczem",
-    "explanation": "Всегда с Dopełniaczem: do, bez, dla, od, z (откуда), u, obok, koło, podczas, według, wśród, zamiast, oprócz, naprzeciwko, niedaleko. Составные: z powodu, w ciągu, w czasie, na temat. od при сравнении: starszy od brata.",
+    "explanation": "Всегда с Dopełniaczem: do, bez, dla, od, z (откуда), u, obok, koło, podczas, według, wśród, zamiast, oprócz, naprzeciwko, niedaleko, wzdłuż, spod (из-под), znad (от, с берега), zza (из-за). Составные: z powodu, w ciągu, w czasie, na temat. od при сравнении: starszy od brata; в превосходной степени — z: najlepsza z uczennic.",
     "examples": ["Idę do sklepu.", "Kawa bez cukru.", "Prezent dla mamy."]
   },
   {
     "id": "verb_gen",
     "cases": ["D"],
     "title": "Глаголы с Dopełniaczem",
-    "explanation": "Ряд глаголов управляет Dopełniaczem: szukać, potrzebować, słuchać, uczyć się, bać się, unikać, używać, pilnować, życzyć (komuś czegoś), spodziewać się. В русском многие из них требуют винительного — отсюда частые ошибки: nienawidzić (ненавидеть что), bronić (защищать кого), żałować (жалеть о чём), dotknąć (трогать что), zapomnieć (забыть что), spróbować (попробовать что), gratulować komuś czegoś (поздравлять кого с чем), uczyć kogoś czegoś (учить кого чему).",
+    "explanation": "Ряд глаголов управляет Dopełniaczem: szukać, potrzebować, słuchać, uczyć się, bać się, unikać, używać, pilnować, życzyć (komuś czegoś), spodziewać się. В русском многие из них требуют винительного — отсюда частые ошибки: nienawidzić (ненавидеть что), bronić (защищать кого), żałować (жалеть о чём), dotknąć (трогать что), zapomnieć (забыть что), spróbować (попробовать что), gratulować komuś czegoś (поздравлять кого с чем), uczyć kogoś czegoś (учить кого чему), zazdrościć komuś czegoś (завидовать чему), domagać się (требовать), wstydzić się (стыдиться), zabraniać (запрещать), nadużywać (злоупотреблять).",
     "examples": ["Szukam klucza.", "Słucham muzyki.", "Uczę się polskiego."]
   },
   {
     "id": "verb_z_gen",
     "cases": ["D"],
     "title": "Глаголы с «z» + Dopełniacz",
-    "explanation": "Ряд глаголов требует z + Dopełniacz там, где в русском другой падеж или предлог: korzystać z (пользоваться чем), śmiać się z (смеяться над), cieszyć się z (радоваться чему), być dumnym z (гордиться кем), rezygnować z (отказываться от), żartować z (шутить над), słynąć z (славиться чем).",
+    "explanation": "Ряд глаголов требует z + Dopełniacz там, где в русском другой падеж или предлог: korzystać z (пользоваться чем), śmiać się z (смеяться над), cieszyć się z (радоваться чему), być dumnym z (гордиться кем), rezygnować z (отказываться от), żartować z (шутить над), słynąć z (славиться чем), wyleczyć się z (вылечиться от), składać się z (состоять из), tłumaczyć się z (оправдываться за).",
     "examples": ["Korzystam z internetu.", "Nie śmiej się ze mnie!", "Jestem dumny z syna."]
+  },
+  {
+    "id": "partitive_gen",
+    "cases": ["D"],
+    "title": "Немного чего-то (часть) → Dopełniacz",
+    "explanation": "Если речь о неопределённом количестве вещества или еды, дополнение стоит в Dopełniaczu, как русское «налей чаю», «купи хлеба»: nalej herbaty, dodaj mąki, ukrój szynki. Глаголы napić się и najeść się требуют Dopełniacza всегда: napić się wody, najeść się pierogów. Если имеется в виду всё целиком или известное количество, — Biernik: wypij mleko (всё, что в стакане), kup chleb (буханку). Поэтому во многих предложениях верны обе формы, разница только в смысле.",
+    "examples": ["Napijesz się herbaty?", "Nalej mi soku.", "Dodaj mąki.", "Kup chleba."]
   },
   {
     "id": "quantity_gen",
@@ -77,6 +126,13 @@
     "examples": ["Mamy dwoje dzieci.", "Na spotkanie przyszło pięcioro studentów."]
   },
   {
+    "id": "something_gen",
+    "cases": ["D"],
+    "title": "coś nowego, nic ciekawego → Dopełniacz",
+    "explanation": "После coś, nic и вопросительного co прилагательное стоит в Dopełniaczu ед. ч. ср. р. (-ego): coś nowego, nic ciekawego, co dobrego? По-русски «что-то новое», «ничего нового» — отсюда ошибка «coś nowe». С ktoś и nikt иначе: прилагательное согласуется — ktoś miły.",
+    "examples": ["Masz coś słodkiego?", "Nie ma nic nowego.", "Co ciekawego robiłeś?"]
+  },
+  {
     "id": "possession_gen",
     "cases": ["D"],
     "title": "Принадлежность → Dopełniacz",
@@ -89,6 +145,27 @@
     "title": "Даты → Dopełniacz",
     "explanation": "Когда? — порядковое числительное в Dopełniaczu: piątego maja, pierwszego stycznia. Месяц в дате всегда в Dopełniaczu, даже когда числительное в Mianowniku: Dziś jest trzeci maja. Как в русском: «пятого мая», «сегодня третье мая».",
     "examples": ["Urodziłem się piątego maja.", "Dziś jest trzeci maja."]
+  },
+  {
+    "id": "time_gen",
+    "cases": ["D"],
+    "title": "Когда? каждый день, прошлым летом → Dopełniacz",
+    "explanation": "Время без предлога, если при нём есть определение (każdy, pewien, ten, tamten, zeszły, ubiegły, ostatni, następny), — в Dopełniaczu: każdego dnia, pewnego wieczoru, zeszłego lata, tej nocy. По-русски «каждый день» — винительный, «прошлым летом» — творительный, «однажды вечером». Сравни: сколько времени? — Biernik (cały dzień). С предлогом — своё правило: w zeszłym roku (Ms), w każdą sobotę (B).",
+    "examples": ["Każdego dnia biegam.", "Pewnego dnia zadzwonił telefon.", "Zeszłego lata byliśmy nad morzem."]
+  },
+  {
+    "id": "gen_sg_a_u",
+    "cases": ["D"],
+    "title": "Окончание -a или -u у неодушевлённых м. р.",
+    "explanation": "У неодушевлённых существительных м. р. в Dopełniaczu ед. ч. бывает -a или -u. Это тенденции, а не строгое правило. Чаще -a: инструменты, посуда, многие предметы (noża, młotka, garnka, ołówka, telewizora), месяцы (stycznia), польские города (Krakowa, Gdańska). Чаще -u: вещества и еда (cukru, miodu, makaronu), абстрактные слова (czasu, hałasu), здания и места (domu, parku), многие заимствования (adresu, dokumentu), большинство заграничных городов (Londynu, Rzymu). Исключения запоминай: chleba, sera, kościoła, Paryża, Berlina — но długopisu, Sopotu, Białegostoku. Одушевлённые — всегда -a (kota, brata), кроме wołu и bawołu.",
+    "examples": ["Nie mam noża.", "Wracam z Krakowa.", "Szukam adresu.", "Kawa bez cukru."]
+  },
+  {
+    "id": "gen_pl_endings",
+    "cases": ["D"],
+    "title": "Dopełniacz мн. ч.: -ów, -y / -i или без окончания",
+    "explanation": "М. р.: после твёрдой согласной и обычно после c — -ów (kibiców, ziemniaków, chłopców), после мягкой и шипящей обычно -y / -i (lekarzy, talerzy, gości, nauczycieli); у части слов верны обе формы: garaży / garażów, tłumaczy / tłumaczów. Ж. и ср. р.: чаще без окончания, нередко с беглой e или чередованием ó, ą: szklanka → szklanek, okno → okien, siostra → sióstr, święto → świąt; у части слов ж. р. — -y / -i: rzeczy, kłótni. Слова на -um — -ów: muzeów. Особые: rąk, oczu, pieniędzy, ludzi, dzieci. По-русски логика похожа, но окончания часто не совпадают: зрителей — widzów.",
+    "examples": ["Nie mam czystych szklanek.", "Ten dom ma dużo okien.", "Szukamy tłumaczy.", "Nie mam okularów."]
   },
   {
     "id": "verb_dat",
@@ -126,10 +203,24 @@
     "examples": ["Widzę kota.", "Czytam książkę.", "Kocham mamę."]
   },
   {
+    "id": "acc_inanimate_a",
+    "cases": ["B"],
+    "title": "Biernik на -a у неодушевлённых: Opla, dolara, banana",
+    "explanation": "Обычно у неодушевлённых м. р. Biernik = Mianownik (mam dom, telefon), но некоторые группы склоняются как одушевлённые и получают -a. Только -a: марки машин (kupić Opla, Fiata), валюты (dolara, funta), танцы (tańczyć walca, poloneza), многие игры (grać w brydża, pokera, tenisa), а также papierosa, gola, drinka, buziaka. Обе формы допустимы у многих названий еды, грибов и техники: banan / banana, ogórek / ogórka, hamburger / hamburgera, laptop / laptopa, Samsung / Samsunga; у техники форма на -a — более разговорная. На остальные слова -a не распространяй — это ошибка: wyrwać ząb, zawiązać but, zjeść tort. С 2026 года названия марок пишутся с большой буквы и тогда, когда речь о самом изделии: kupiłem Opla.",
+    "examples": ["Kupiłem Opla.", "Pożycz mi dolara.", "Zjadłem banana / banan.", "Gramy w brydża."]
+  },
+  {
+    "id": "acc_sg_special",
+    "cases": ["B"],
+    "title": "Biernik ед. ч.: особые формы (panią, noc, kolegę)",
+    "explanation": "Ж. р. на гласную обычно получает -ę (kawę, mamę), но: pani → panią и królowa → królową (-ą); слова ж. р. на согласную не меняются: noc, twarz, powieść, maść. Мужчины на -a склоняются в ед. ч. как женские слова: kolegę, tatę, artystę, turystę; sędzia → sędziego (реже sędzię). Прилагательное при них — мужское: znanego poetę. Ср. р. всегда как в Mianowniku, в том числе слова на -um и -ę: muzeum, imię, zwierzę.",
+    "examples": ["Znam tę panią.", "Umyj twarz.", "Spotkałem kolegę.", "Zwiedzamy muzeum."]
+  },
+  {
     "id": "acc_pl_virile",
     "cases": ["B"],
     "title": "Biernik мн. ч.: мужчины = Dopełniacz, остальные = Mianownik",
-    "explanation": "Во мн. ч. одушевлённость в польском — только у лично-мужских существительных: widzę studentów, znam tych chłopców (Biernik = Dopełniacz). Всё остальное, в том числе животные, — как Mianownik: widzę koty, karmię psy, znam te dziewczyny. Ловушка: по-русски «вижу котов», а по-польски widzę koty.",
+    "explanation": "Во мн. ч. одушевлённость в польском — только у лично-мужских существительных: widzę studentów, znam tych chłopców (Biernik = Dopełniacz). Всё остальное, в том числе животные, — как Mianownik: widzę koty, karmię psy, znam te dziewczyny. Ловушка: по-русски «вижу котов», а по-польски widzę koty. Формы ci / te, dwaj / dwa — отдельные правила.",
     "examples": ["Widzę koty na dachu.", "Znam tych studentów.", "Karmię psy sąsiada."]
   },
   {
@@ -171,7 +262,7 @@
     "id": "time_acc",
     "cases": ["B"],
     "title": "Длительность → Biernik",
-    "explanation": "Как долго? — Biernik без предлога: cały dzień, całą sobotę, godzinę, rok. Повторение обычно выражают иначе: w każdą sobotę (w + Biernik), co tydzień, każdego dnia (Dopełniacz).",
+    "explanation": "Как долго? — Biernik без предлога: cały dzień, całą sobotę, godzinę, rok. Повторение обычно выражают иначе: w każdą sobotę (w + Biernik), co + Biernik (co tydzień, co miesiąc, co minutę), każdego dnia (Dopełniacz).",
     "examples": ["Pracowałem cały dzień.", "Czekałem na ciebie godzinę."]
   },
   {
@@ -185,7 +276,7 @@
     "id": "boli_acc",
     "cases": ["B"],
     "title": "«Boli mnie», «interesuje mnie» → Biernik",
-    "explanation": "С глаголами boleć, swędzić, interesować, fascynować, obchodzić, martwić, cieszyć, dziwić, denerwować человек, которого это касается, стоит в Bierniku: boli mnie głowa, interesuje go historia, to mnie nie obchodzi. В русском — «у меня болит», «мне интересно», отсюда типичная ошибка «boli mi».",
+    "explanation": "С глаголами boleć, swędzić, interesować, fascynować, obchodzić, martwić, cieszyć, dziwić, denerwować, nudzić, śmieszyć человек, которого это касается, стоит в Bierniku: boli mnie głowa, interesuje go historia, to mnie nie obchodzi. В русском — «у меня болит», «мне интересно», отсюда типичная ошибка «boli mi».",
     "examples": ["Boli mnie głowa.", "Czy pana boli ząb?", "Interesuje go historia."]
   },
   {

@@ -324,7 +324,11 @@
         "z powodu",
         "w ciągu",
         "w czasie",
-        "na temat"
+        "na temat",
+        "wzdłuż",
+        "spod",
+        "znad",
+        "zza"
       ]
     },
     {
@@ -387,6 +391,77 @@
           "rule": "to_jest_nom"
         },
         {
+          "id": "m-pl-virile",
+          "signal": "Мн. ч.: мужчины и смешанные группы (męskoosobowy)",
+          "explanation": "Особые окончания с чередованием: studenci, sąsiedzi, Polacy, aktorzy; -e: lekarze, nauczyciele; -owie: panowie, synowie. Исключения: bracia, ludzie, księża; te chłopaki — как у вещей.",
+          "examples": [
+            {
+              "pl": "Studenci czekają na wykład.",
+              "ru": "Студенты ждут лекцию."
+            },
+            {
+              "pl": "Moi sąsiedzi są mili.",
+              "ru": "Мои соседи приятные."
+            }
+          ],
+          "rule": "nom_pl_virile",
+          "trap": true
+        },
+        {
+          "id": "m-pl-other",
+          "signal": "Мн. ч.: женщины, дети, животные, вещи (niemęskoosobowy)",
+          "explanation": "-y / -i, -e, у ср. р. -a: kobiety, psy, klucze, okna. dzieci и osoby — тоже сюда, даже если речь о мальчиках или мужчинах.",
+          "examples": [
+            {
+              "pl": "Moje siostry są w domu.",
+              "ru": "Мои сёстры дома."
+            },
+            {
+              "pl": "Dzieci śpią.",
+              "ru": "Дети спят."
+            }
+          ],
+          "rule": "nom_pl_other"
+        },
+        {
+          "id": "m-pl-adj",
+          "signal": "Прилагательное во мн. ч.: dobrzy или dobre?",
+          "explanation": "К мужчинам и смешанным группам — dobrzy, mili, wysocy, zmęczeni; ко всем остальным — dobre, miłe, wysokie, zmęczone. По-русски форма одна.",
+          "examples": [
+            {
+              "pl": "Moi bracia są wysocy.",
+              "ru": "Мои братья высокие."
+            },
+            {
+              "pl": "Moje siostry są wysokie.",
+              "ru": "Мои сёстры высокие."
+            },
+            {
+              "pl": "Anna i Marek są zmęczeni.",
+              "ru": "Анна и Марек устали."
+            }
+          ],
+          "rule": "adj_pl_gender",
+          "trap": true
+        },
+        {
+          "id": "m-pl-det",
+          "signal": "ci или te? moi или moje? którzy или które?",
+          "explanation": "Мужчины и смешанные группы — ci, moi, nasi, wszyscy, którzy, oni. Все остальные — te, moje, nasze, wszystkie, które, one.",
+          "examples": [
+            {
+              "pl": "Ci panowie są z Krakowa.",
+              "ru": "Эти мужчины из Кракова."
+            },
+            {
+              "pl": "Te panie są z Krakowa.",
+              "ru": "Эти женщины из Кракова."
+            }
+          ],
+          "rule": "det_pl_gender",
+          "trap": true
+        },
+        {
           "id": "m-numeral-2-4",
           "signal": "2, 3, 4 (и 22–24, 32–34…) + существительное",
           "explanation": "После dwa / dwie, trzy, cztery — Mianownik мн. ч., глагол тоже во мн. ч. По-русски здесь родительный ед. ч. («три книги»), по-польски — именительный мн. ч. Мужчины: dwaj / trzej / czterej + Mianownik или dwóch / trzech / czterech + Dopełniacz.",
@@ -405,6 +480,27 @@
             }
           ],
           "rule": "numeral_2_4_nom",
+          "trap": true
+        },
+        {
+          "id": "m-num-gender",
+          "signal": "dwaj, dwa или dwie?",
+          "explanation": "Мужчины — dwaj, trzej, czterej, obaj; ж. р. — dwie, obie; остальные — dwa, oba; trzy и cztery — для всех, кроме мужчин.",
+          "examples": [
+            {
+              "pl": "Dwaj studenci czekają.",
+              "ru": "Два студента ждут."
+            },
+            {
+              "pl": "Dwie kobiety czekają.",
+              "ru": "Две женщины ждут."
+            },
+            {
+              "pl": "Dwa koty śpią.",
+              "ru": "Два кота спят."
+            }
+          ],
+          "rule": "num_pl_gender",
           "trap": true
         },
         {
@@ -481,6 +577,26 @@
           "rule": "nie_ma_gen"
         },
         {
+          "id": "d-lack",
+          "signal": "Не хватает, хватит, жаль, надоело: brakuje, wystarczy, szkoda, mam dość",
+          "explanation": "Безличные brakuje, zabrakło, wystarczy, starczy, ubywa, przybywa, а также szkoda и mieć dość — с Dopełniaczem. Почти как в русском «не хватает времени», но mam dość pracy — «мне надоела работа».",
+          "examples": [
+            {
+              "pl": "Brakuje mi czasu.",
+              "ru": "Мне не хватает времени."
+            },
+            {
+              "pl": "Szkoda pieniędzy.",
+              "ru": "Жалко денег."
+            },
+            {
+              "pl": "Mam dość tej pogody.",
+              "ru": "Мне надоела эта погода."
+            }
+          ],
+          "rule": "lack_gen"
+        },
+        {
           "id": "d-do",
           "signal": "do + куда? (в здание, город, страну, к человеку)",
           "explanation": "Направление «в / к» чаще всего — do + Dopełniacz. По-русски «к врачу» — дательный, «в школу» — винительный, а по-польски оба — Dopełniacz. На мероприятия и в открытые места — na + Biernik (na koncert, na pocztę).",
@@ -506,8 +622,8 @@
         },
         {
           "id": "d-from",
-          "signal": "z / od + откуда?",
-          "explanation": "z — изнутри, из места (z pracy, z Polski); od — от человека или от точки (od mamy, od rana). Оба — Dopełniacz. Не путай с z = «с кем»: там Narzędnik.",
+          "signal": "z / od, spod, znad, zza + откуда?",
+          "explanation": "z — изнутри, из места (z pracy, z Polski); od — от человека или от точки (od mamy, od rana). Оба — Dopełniacz. Не путай с z = «с кем»: там Narzędnik. Сложные предлоги: spod (из-под), znad (от, с берега: znad morza), zza (из-за).",
           "examples": [
             {
               "pl": "Wracam z pracy o szóstej.",
@@ -521,7 +637,10 @@
           "rule": "prep_gen",
           "triggers": [
             "z",
-            "od"
+            "od",
+            "spod",
+            "znad",
+            "zza"
           ]
         },
         {
@@ -555,7 +674,10 @@
             "zamiast",
             "oprócz",
             "według",
-            "wśród"
+            "wśród",
+            "wzdłuż",
+            "z powodu",
+            "na temat"
           ]
         },
         {
@@ -586,7 +708,7 @@
         {
           "id": "d-od-compare",
           "signal": "Сравнение с od: starszy od…, wyższy od…",
-          "explanation": "od при сравнении — Dopełniacz, как русское «старше брата». Вариант с niż — падеж сравниваемого (обычно Mianownik).",
+          "explanation": "od при сравнении — Dopełniacz, как русское «старше брата». Вариант с niż — падеж сравниваемого (обычно Mianownik). В превосходной степени «лучшая из» — najlepsza z + Dopełniacz.",
           "examples": [
             {
               "pl": "Mój brat jest starszy ode mnie.",
@@ -597,7 +719,11 @@
               "ru": "Я выше отца."
             }
           ],
-          "rule": "prep_gen"
+          "rule": "prep_gen",
+          "triggers": [
+            "starsza od",
+            "najlepsza z"
+          ]
         },
         {
           "id": "d-verbs",
@@ -698,6 +824,23 @@
           "rule": "numeral_collective_gen"
         },
         {
+          "id": "d-something",
+          "signal": "coś, nic, co + прилагательное",
+          "explanation": "Прилагательное после coś, nic, co — в Dopełniaczu на -ego. По-русски «что-то новое» — отсюда ошибка «coś nowe».",
+          "examples": [
+            {
+              "pl": "Kup coś słodkiego.",
+              "ru": "Купи что-нибудь сладкое."
+            },
+            {
+              "pl": "Nic nowego.",
+              "ru": "Ничего нового."
+            }
+          ],
+          "rule": "something_gen",
+          "trap": true
+        },
+        {
           "id": "d-possession",
           "signal": "Чей? Чего? — принадлежность и часть целого",
           "explanation": "Как в русском: samochód brata, koniec filmu, środek miasta. Слово «хозяина» стоит после того, чем он владеет.",
@@ -730,6 +873,23 @@
           "rule": "date_gen"
         },
         {
+          "id": "d-time-when",
+          "signal": "Когда? без предлога: każdego dnia, zeszłego lata",
+          "explanation": "Время с определением (każdy, pewien, ten, zeszły, ostatni, następny) без предлога — Dopełniacz. По-русски — «каждый день», «прошлым летом». Длительность — Biernik: cały dzień.",
+          "examples": [
+            {
+              "pl": "Każdego dnia biegam.",
+              "ru": "Я бегаю каждый день."
+            },
+            {
+              "pl": "Zeszłego lata byliśmy w Grecji.",
+              "ru": "Прошлым летом мы были в Греции."
+            }
+          ],
+          "rule": "time_gen",
+          "trap": true
+        },
+        {
           "id": "d-partitive",
           "signal": "Немного чего-то (часть): napić się, dodać, nalać",
           "explanation": "Когда речь о части вещества, а не о всём — Dopełniacz, как русское «выпьешь чаю?». Целое — Biernik: wypiję herbatę (всю чашку).",
@@ -742,7 +902,41 @@
               "pl": "Dodaj soli.",
               "ru": "Добавь соли."
             }
-          ]
+          ],
+          "rule": "partitive_gen"
+        },
+        {
+          "id": "d-ending-sg",
+          "signal": "Форма: -a или -u у неодушевлённых м. р.",
+          "explanation": "Чаще -a: инструменты и предметы, месяцы, польские города (noża, stycznia, Krakowa). Чаще -u: вещества, абстрактные слова, здания, большинство заграничных городов (cukru, czasu, domu, Londynu). Это тенденции: chleba, но długopisu.",
+          "examples": [
+            {
+              "pl": "Nie mam noża.",
+              "ru": "У меня нет ножа."
+            },
+            {
+              "pl": "Wracam z Londynu.",
+              "ru": "Я возвращаюсь из Лондона."
+            }
+          ],
+          "rule": "gen_sg_a_u",
+          "trap": true
+        },
+        {
+          "id": "d-ending-pl",
+          "signal": "Форма: Dopełniacz мн. ч.",
+          "explanation": "М. р. — -ów или -y / -i (kibiców, lekarzy). Ж. и ср. р. — чаще без окончания, с беглой e или чередованием (szklanek, okien, rąk), у части слов ж. р. — -y / -i (rzeczy, kłótni).",
+          "examples": [
+            {
+              "pl": "Nie ma czystych szklanek.",
+              "ru": "Нет чистых стаканов."
+            },
+            {
+              "pl": "Ten dom ma dużo okien.",
+              "ru": "В этом доме много окон."
+            }
+          ],
+          "rule": "gen_pl_endings"
         }
       ]
     },
@@ -876,6 +1070,43 @@
           "rule": "direct_object_acc"
         },
         {
+          "id": "b-inanimate-a",
+          "signal": "Марки машин, валюты, танцы, игры, еда: Biernik на -a",
+          "explanation": "Неодушевлённые, но склоняются как одушевлённые: kupić Opla, pożyczyć dolara, tańczyć walca, strzelić gola. У еды и техники часто верны обе формы: banan / banana, laptop / laptopa. Но wyrwać ząb, zjeść tort — без -a.",
+          "examples": [
+            {
+              "pl": "Kupiłem Opla.",
+              "ru": "Я купил «Опель»."
+            },
+            {
+              "pl": "Zjadłem banana.",
+              "ru": "Я съел банан."
+            },
+            {
+              "pl": "Pożycz mi dolara.",
+              "ru": "Одолжи мне доллар."
+            }
+          ],
+          "rule": "acc_inanimate_a",
+          "trap": true
+        },
+        {
+          "id": "b-special-sg",
+          "signal": "Особые формы ед. ч.: panią, noc, kolegę, muzeum",
+          "explanation": "pani → panią, królowa → królową; ж. р. на согласную не меняется (noc, twarz); мужчины на -a — с -ę (kolegę, artystę), sędzia → sędziego; ср. р. — как Mianownik (muzeum, imię).",
+          "examples": [
+            {
+              "pl": "Znam tę panią.",
+              "ru": "Я знаю эту женщину."
+            },
+            {
+              "pl": "Spotkałem kolegę.",
+              "ru": "Я встретил приятеля."
+            }
+          ],
+          "rule": "acc_sg_special"
+        },
+        {
           "id": "b-plural",
           "signal": "Biernik мн. ч.: мужчины или все остальные?",
           "explanation": "Мужчины — как Dopełniacz (znam tych studentów). Всё остальное, в том числе животные, — как Mianownik (karmię psy). По-русски «кормлю собак», «вижу котов» — по-польски psy, koty.",
@@ -894,6 +1125,40 @@
             }
           ],
           "rule": "acc_pl_virile",
+          "trap": true
+        },
+        {
+          "id": "b-pl-det",
+          "signal": "tych или te? moich или moje?",
+          "explanation": "К мужчинам — tych, moich, wszystkich (znam tych ludzi); к женщинам, детям, животным и вещам — te, moje, wszystkie. По-русски «этих женщин», «моих котов» — по-польски te kobiety, moje koty.",
+          "examples": [
+            {
+              "pl": "Znam tych chłopców.",
+              "ru": "Я знаю этих мальчиков."
+            },
+            {
+              "pl": "Znam te kobiety.",
+              "ru": "Я знаю этих женщин."
+            }
+          ],
+          "rule": "det_pl_gender",
+          "trap": true
+        },
+        {
+          "id": "b-num-gender",
+          "signal": "dwóch, dwa или dwie?",
+          "explanation": "Мужчины — dwóch, trzech, czterech, obu; остальные — как в Mianowniku: dwie siostry, dwa psy, trzy bilety. По-русски «двух подруг» — по-польски dwie koleżanki.",
+          "examples": [
+            {
+              "pl": "Mam dwóch braci.",
+              "ru": "У меня два брата."
+            },
+            {
+              "pl": "Mam dwie siostry.",
+              "ru": "У меня две сестры."
+            }
+          ],
+          "rule": "num_pl_gender",
           "trap": true
         },
         {
@@ -1120,8 +1385,8 @@
         },
         {
           "id": "b-duration",
-          "signal": "Сколько времени? (без предлога)",
-          "explanation": "Длительность без предлога — Biernik, как русское «весь день», «целую субботу».",
+          "signal": "Сколько времени? Как часто? (cały dzień, co tydzień)",
+          "explanation": "Длительность без предлога — Biernik, как русское «весь день», «целую субботу». Повторение — co + Biernik: co tydzień, co miesiąc.",
           "examples": [
             {
               "pl": "Czekałem cały dzień.",

@@ -36,5 +36,39 @@
   {"id": "boli_acc-019", "text": "Nowy grafik bardzo interesuje {0}.", "translation": "Новый график очень интересует официанток.", "source": "llm",
    "slots": [{"answer":"kelnerki","lemma":"kelnerka","case":"B","number":"pl","gender":"f","pos":"noun","trigger":{"type":"verb","word":"interesować"},"rule":"boli_acc","exception":false,"distractors":[{"form":"kelnerek","case":"D","number":"pl"},{"form":"kelnerkami","case":"N","number":"pl"},{"form":"kelnerkach","case":"Ms","number":"pl"}]}]},
   {"id": "boli_acc-020", "text": "Wyniki sprzedaży bardzo martwią {0}.", "translation": "Результаты продаж очень беспокоят начальника.", "source": "llm",
-   "slots": [{"answer":"kierownika","lemma":"kierownik","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"martwić"},"rule":"boli_acc","exception":false,"distractors":[{"form":"kierownik","case":"M","number":"sg"},{"form":"kierownikiem","case":"N","number":"sg"},{"form":"kierowniku","case":"Ms","number":"sg"}]}]}
+   "slots": [{"answer":"kierownika","lemma":"kierownik","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"martwić"},"rule":"boli_acc","exception":false,"distractors":[{"form":"kierownik","case":"M","number":"sg"},{"form":"kierownikiem","case":"N","number":"sg"},{"form":"kierowniku","case":"Ms","number":"sg"}]}]},
+  {"id": "boli_acc-021", "text": "Od wczoraj {0} bolą plecy.", "translation": "Со вчерашнего дня у папы болит спина.", "source": "llm",
+   "slots": [
+     {"answer":"tatę","lemma":"tata","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"boleć"},"rule":"boli_acc","exception":true,"exceptionNote":"tata: мужской род на -a — tatę","distractors":[{"form":"tacie","case":"C","number":"sg"},{"form":"tata","case":"M","number":"sg"},{"form":"tatą","case":"N","number":"sg"}]}]},
+  {"id": "boli_acc-022", "text": "Czy {0} boli gardło?", "translation": "У вас болит горло?", "source": "llm",
+   "slots": [
+     {"answer":"panią","lemma":"pani","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"boleć"},"rule":"boli_acc","exception":true,"exceptionNote":"pani → panią: -ą, а не -ę","distractors":[{"form":"pani","case":"C","number":"sg"},{"form":"paniom","case":"C","number":"pl"},{"form":"paniami","case":"N","number":"pl"}]}]},
+  {"id": "boli_acc-023", "text": "Ta oferta interesuje {0}.", "translation": "Это предложение интересует инвесторов.", "source": "llm",
+   "slots": [
+     {"answer":"inwestorów","lemma":"inwestor","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"interesować"},"rule":"boli_acc","exception":false,"distractors":[{"form":"inwestorom","case":"C","number":"pl"},{"form":"inwestorzy","case":"M","number":"pl"},{"form":"inwestorami","case":"N","number":"pl"}]}]},
+  {"id": "boli_acc-024", "text": "Wysokie ceny zdziwiły {0}.", "translation": "Высокие цены удивили гостей.", "source": "llm",
+   "slots": [
+     {"answer":"gości","lemma":"gość","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"dziwić"},"rule":"boli_acc","exception":true,"exceptionNote":"gość → мн. ч. goście, Biernik = Dopełniacz: gości","distractors":[{"form":"gościom","case":"C","number":"pl"},{"form":"goście","case":"M","number":"pl"},{"form":"gośćmi","case":"N","number":"pl"}]}]},
+  {"id": "boli_acc-025", "text": "Hałas z baru denerwuje {0}.", "translation": "Шум из бара раздражает жильцов.", "source": "llm",
+   "slots": [
+     {"answer":"mieszkańców","lemma":"mieszkaniec","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"denerwować"},"rule":"boli_acc","exception":false,"distractors":[{"form":"mieszkańcom","case":"C","number":"pl"},{"form":"mieszkańcy","case":"M","number":"pl"},{"form":"mieszkańcami","case":"N","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "boli_acc-026", "text": "Matematyka nudzi mojego {0}.", "translation": "Моему сыну скучно на математике.", "source": "llm",
+   "slots": [
+     {"answer":"syna","lemma":"syn","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"nudzić"},"rule":"boli_acc","exception":false,"distractors":[{"form":"synowi","case":"C","number":"sg"},{"form":"syn","case":"M","number":"sg"},{"form":"synem","case":"N","number":"sg"}]}]},
+  {"id": "boli_acc-027", "text": "Kosmos fascynuje {0}.", "translation": "Космос увлекает учёных.", "source": "llm",
+   "slots": [
+     {"answer":"naukowców","lemma":"naukowiec","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"fascynować"},"rule":"boli_acc","exception":false,"distractors":[{"form":"naukowcom","case":"C","number":"pl"},{"form":"naukowcy","case":"M","number":"pl"},{"form":"naukowcami","case":"N","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "boli_acc-028", "text": "Prezent bardzo ucieszył {0}.", "translation": "Подарок очень обрадовал юбиляршу.", "source": "llm",
+   "slots": [
+     {"answer":"jubilatkę","lemma":"jubilatka","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"cieszyć"},"rule":"boli_acc","exception":false,"distractors":[{"form":"jubilatce","case":"C","number":"sg"},{"form":"jubilatka","case":"M","number":"sg"},{"form":"jubilatką","case":"N","number":"sg"}]}]},
+  {"id": "boli_acc-029", "text": "Porażka zmartwiła {1} {0}.", "translation": "Поражение огорчило верных болельщиков.", "source": "llm",
+   "slots": [
+     {"answer":"kibiców","lemma":"kibic","case":"B","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"martwić"},"rule":"boli_acc","exception":false,"distractors":[{"form":"kibicom","case":"C","number":"pl"},{"form":"kibice","case":"M","number":"pl"},{"form":"kibicami","case":"N","number":"pl"}]},
+     {"answer":"wiernych","lemma":"wierny","case":"B","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"verb","word":"martwić"},"rule":"boli_acc","exception":false,"distractors":[{"form":"wierne","case":"B","number":"pl","gender":"f"},{"form":"wierni","case":"M","number":"pl"},{"form":"wiernymi","case":"N","number":"pl"}]}]},
+  {"id": "boli_acc-030", "text": "Jego żarty śmieszą całą {0}.", "translation": "Его шутки смешат весь класс.", "source": "llm",
+   "slots": [
+     {"answer":"klasę","lemma":"klasa","case":"B","number":"sg","gender":"f","pos":"noun","trigger":{"type":"verb","word":"śmieszyć"},"rule":"boli_acc","exception":false,"distractors":[{"form":"klasie","case":"C","number":"sg"},{"form":"klasa","case":"M","number":"sg"},{"form":"klasą","case":"N","number":"sg"}]}]},
+  {"id": "boli_acc-031", "text": "Rachunki obchodzą tylko {0}.", "translation": "Счета волнуют только владельца.", "source": "llm",
+   "slots": [
+     {"answer":"właściciela","lemma":"właściciel","case":"B","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"verb","word":"obchodzić"},"rule":"boli_acc","exception":false,"distractors":[{"form":"właścicielowi","case":"C","number":"sg"},{"form":"właściciel","case":"M","number":"sg"},{"form":"właścicielem","case":"N","number":"sg"}]}]}
 ]

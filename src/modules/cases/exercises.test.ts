@@ -48,7 +48,7 @@ describe('buildExercises', () => {
   });
 
   it('если заданий меньше, чем count, — отдаёт сколько есть', () => {
-    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, count: 1000 }, seeded());
+    const exs = buildExercises(bank, { ...DEFAULT_SETTINGS, count: all.length + 1000 }, seeded());
     expect(exs).toHaveLength(all.length);
   });
 
@@ -161,9 +161,10 @@ describe('«Умная»: квота новых', () => {
   });
 
   it('новых меньше квоты — свободные места отдаются ошибкам', () => {
-    // новыми оставляем только 2 пропуска
-    const states = new Map(slots.slice(2).map((sl) => [keyOf(sl), errorState] as const));
-    const newItems = new Set(slots.slice(0, 2).map((sl) => `${sl.sentence.id}#${sl.slotIdx}`));
+    // новыми оставляем только 2 пропуска — из разных предложений: одно предложение бывает в подходе один раз
+    const fresh = slots.filter(({ sentence }) => sentence.slots.length === 1).slice(0, 2);
+    const states = new Map(slots.filter((sl) => !fresh.includes(sl)).map((sl) => [keyOf(sl), errorState] as const));
+    const newItems = new Set(fresh.map((sl) => `${sl.sentence.id}#${sl.slotIdx}`));
     const exs = buildExercises(bank, settings, seeded(), states) as SentenceExercise[];
     expect(exs).toHaveLength(10);
     expect(exs.filter((e) => newItems.has(itemOf(e)))).toHaveLength(2);

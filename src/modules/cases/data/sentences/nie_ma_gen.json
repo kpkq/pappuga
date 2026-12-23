@@ -74,5 +74,38 @@
    "slots": [{"answer":"taksówek","lemma":"taksówka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"negation","word":"nie było"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"taksówki","case":"M","number":"pl"},{"form":"taksówkami","case":"N","number":"pl"},{"form":"taksówkom","case":"C","number":"pl"}]}]},
   {"id": "nie_ma_gen-020", "text": "W tej dzielnicy nie było {1} {0}.", "translation": "В этом районе не было приличной поликлиники.", "source": "llm",
    "slots": [{"answer":"przychodni","lemma":"przychodnia","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"negation","word":"nie było"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"przychodnia","case":"M","number":"sg"},{"form":"przychodnię","case":"B","number":"sg"},{"form":"przychodnią","case":"N","number":"sg"}]},
-     {"answer":"porządnej","lemma":"porządny","case":"D","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"negation","word":"nie było"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"porządnego","case":"D","number":"sg","gender":"m-inan"},{"form":"porządna","case":"M","number":"sg"},{"form":"porządną","case":"N","number":"sg"}]}]}
+     {"answer":"porządnej","lemma":"porządny","case":"D","number":"sg","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"negation","word":"nie było"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"porządnego","case":"D","number":"sg","gender":"m-inan"},{"form":"porządna","case":"M","number":"sg"},{"form":"porządną","case":"N","number":"sg"}]}]},
+  {"id": "nie_ma_gen-021", "text": "W łazience nie ma {0}.", "translation": "В ванной нет мыла.", "source": "llm",
+   "slots": [
+     {"answer":"mydła","lemma":"mydło","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"negation","word":"nie ma"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"mydło","case":"B","number":"sg"},{"form":"mydłem","case":"N","number":"sg"},{"form":"mydłu","case":"C","number":"sg"}]}]},
+  {"id": "nie_ma_gen-022", "text": "W starym mieszkaniu nie było {0}.", "translation": "В старой квартире не было отопления.", "source": "llm",
+   "slots": [
+     {"answer":"ogrzewania","lemma":"ogrzewanie","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"negation","word":"nie było"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"ogrzewanie","case":"B","number":"sg"},{"form":"ogrzewaniem","case":"N","number":"sg"},{"form":"ogrzewaniu","case":"C","number":"sg"}]}]},
+  {"id": "nie_ma_gen-023", "text": "Jutro nie będzie {0}.", "translation": "Завтра не будет лекции.", "source": "llm",
+   "slots": [
+     {"answer":"wykładu","lemma":"wykład","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"negation","word":"nie będzie"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"wykład","case":"B","number":"sg"},{"form":"wykładem","case":"N","number":"sg"},{"form":"wykładowi","case":"C","number":"sg"}]}]},
+  {"id": "nie_ma_gen-024", "text": "W piwnicy nie ma {0}.", "translation": "В подвале нет связи.", "source": "llm",
+   "slots": [
+     {"answer":"zasięgu","lemma":"zasięg","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"negation","word":"nie ma"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"zasięg","case":"B","number":"sg"},{"form":"zasięgiem","case":"N","number":"sg"},{"form":"zasięgowi","case":"C","number":"sg"}]}]},
+  {"id": "nie_ma_gen-025", "text": "W nowym mieszkaniu nie ma jeszcze {0}.", "translation": "В новой квартире ещё нет мебели.", "source": "llm",
+   "slots": [
+     {"answer":"mebli","lemma":"mebel","case":"D","number":"pl","gender":"m-inan","pos":"noun","trigger":{"type":"negation","word":"nie ma"},"rule":"nie_ma_gen","exception":true,"exceptionNote":"mebel → мн. ч. meble, mebli (беглое e)","distractors":[{"form":"meble","case":"B","number":"pl"},{"form":"meblami","case":"N","number":"pl"},{"form":"meblom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nie_ma_gen-026", "text": "Od północy nie będzie {0}.", "translation": "С полуночи не будет газа.", "source": "llm",
+   "slots": [
+     {"answer":"gazu","lemma":"gaz","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"negation","word":"nie będzie"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"gaz","case":"B","number":"sg"},{"form":"gazem","case":"N","number":"sg"},{"form":"gazowi","case":"C","number":"sg"}]}]},
+  {"id": "nie_ma_gen-027", "text": "W aptece nie było tej {0}.", "translation": "В аптеке не было этой мази.", "source": "llm",
+   "slots": [
+     {"answer":"maści","lemma":"maść","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"negation","word":"nie było"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"maść","case":"B","number":"sg"},{"form":"maścią","case":"N","number":"sg"},{"form":"maściami","case":"N","number":"pl"}]}]},
+  {"id": "nie_ma_gen-028", "text": "Na stole nie ma {0}.", "translation": "На столе нет салфеток.", "source": "llm",
+   "slots": [
+     {"answer":"serwetek","lemma":"serwetka","case":"D","number":"pl","gender":"f","pos":"noun","trigger":{"type":"negation","word":"nie ma"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"serwetkami","case":"N","number":"pl"},{"form":"serwetkom","case":"C","number":"pl"},{"form":"serwetkach","case":"Ms","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nie_ma_gen-029", "text": "Wczoraj nie było {0}.", "translation": "Вчера не было тренировки.", "source": "llm",
+   "slots": [
+     {"answer":"treningu","lemma":"trening","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"negation","word":"nie było"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"trening","case":"B","number":"sg"},{"form":"treningiem","case":"N","number":"sg"},{"form":"treningowi","case":"C","number":"sg"}]}]},
+  {"id": "nie_ma_gen-030", "text": "W tym roku nie będzie {0}.", "translation": "В этом году не будет премии.", "source": "llm",
+   "slots": [
+     {"answer":"premii","lemma":"premia","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"negation","word":"nie będzie"},"rule":"nie_ma_gen","exception":false,"distractors":[{"form":"premię","case":"B","number":"sg"},{"form":"premia","case":"M","number":"sg"},{"form":"premią","case":"N","number":"sg"}]}]},
+  {"id": "nie_ma_gen-031", "text": "Mojego {0} nie ma dziś w pracy.", "translation": "Моего коллеги сегодня нет на работе.", "source": "llm",
+   "slots": [
+     {"answer":"kolegi","lemma":"kolega","case":"D","number":"sg","gender":"m-pers","pos":"noun","trigger":{"type":"negation","word":"nie ma"},"rule":"nie_ma_gen","exception":true,"exceptionNote":"kolega: мужской род на -a, в ед. ч. склоняется как женский — kolegi, kolegę","distractors":[{"form":"kolegę","case":"B","number":"sg"},{"form":"kolega","case":"M","number":"sg"},{"form":"kolegą","case":"N","number":"sg"}]}]}
 ]

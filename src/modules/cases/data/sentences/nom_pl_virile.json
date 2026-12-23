@@ -1,0 +1,107 @@
+[
+  {"id": "nom_pl_virile-001", "text": "Na wykład przyszli wszyscy {0}.", "translation": "На лекцию пришли все студенты.", "source": "llm",
+   "slots": [
+     {"answer":"studenci","lemma":"student","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"studentów","case":"D","number":"pl"},{"form":"studentami","case":"N","number":"pl"},{"form":"studentom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-002", "text": "Moi {0} mają duży ogród.", "translation": "У моих соседей большой сад.", "source": "llm",
+   "slots": [
+     {"answer":"sąsiedzi","lemma":"sąsiad","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":true,"exceptionNote":"sąsiad → sąsiedzi: a → e и d → dzi","distractors":[{"form":"sąsiadów","case":"D","number":"pl"},{"form":"sąsiadami","case":"N","number":"pl"},{"form":"sąsiadom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-003", "text": "Zadowoleni {0} wracają do tego sklepu.", "translation": "Довольные клиенты возвращаются в этот магазин.", "source": "llm",
+   "slots": [
+     {"answer":"klienci","lemma":"klient","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"klientów","case":"D","number":"pl"},{"form":"klientami","case":"N","number":"pl"},{"form":"klientom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-004", "text": "W tym domu mieszkają znani {0}.", "translation": "В этом доме живут известные артисты.", "source": "llm",
+   "slots": [
+     {"answer":"artyści","lemma":"artysta","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"artystów","case":"D","number":"pl"},{"form":"artystami","case":"N","number":"pl"},{"form":"artystom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-005", "text": "Ten dom zaprojektowali młodzi {0}.", "translation": "Этот дом спроектировали молодые архитекторы.", "source": "llm",
+   "slots": [
+     {"answer":"architekci","lemma":"architekt","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"architektów","case":"D","number":"pl"},{"form":"architektami","case":"N","number":"pl"},{"form":"architektom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-006", "text": "Do pensjonatu przyjechali {0}.", "translation": "В пансионат приехали шведы.", "source": "llm",
+   "slots": [
+     {"answer":"Szwedzi","lemma":"Szwed","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"Szwedów","case":"D","number":"pl"},{"form":"Szwedami","case":"N","number":"pl"},{"form":"Szwedom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_virile-007", "text": "Przy sąsiednim stoliku siedzą {0}.", "translation": "За соседним столиком сидят французы.", "source": "llm",
+   "slots": [
+     {"answer":"Francuzi","lemma":"Francuz","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"Francuzów","case":"D","number":"pl"},{"form":"Francuzami","case":"N","number":"pl"},{"form":"Francuzom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_virile-008", "text": "W tej pizzerii pracują prawdziwi {0}.", "translation": "В этой пиццерии работают настоящие итальянцы.", "source": "llm",
+   "slots": [
+     {"answer":"Włosi","lemma":"Włoch","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":true,"exceptionNote":"ch → si: Włoch → Włosi, Czech → Czesi","distractors":[{"form":"Włochów","case":"D","number":"pl"},{"form":"Włochami","case":"N","number":"pl"},{"form":"Włochom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-009", "text": "Obok nas mieszkają {0}.", "translation": "Рядом с нами живут чехи.", "source": "llm",
+   "slots": [
+     {"answer":"Czesi","lemma":"Czech","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":true,"exceptionNote":"ch → si: Czech → Czesi, Włoch → Włosi","distractors":[{"form":"Czechów","case":"D","number":"pl"},{"form":"Czechami","case":"N","number":"pl"},{"form":"Czechom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-010", "text": "Ci {0} czekają na dyrektora.", "translation": "Эти мужчины ждут директора.", "source": "llm",
+   "slots": [
+     {"answer":"mężczyźni","lemma":"mężczyzna","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":true,"exceptionNote":"mężczyzna → mężczyźni: zn → źn","distractors":[{"form":"mężczyzn","case":"D","number":"pl"},{"form":"mężczyznami","case":"N","number":"pl"},{"form":"mężczyznom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-011", "text": "Na scenę wyszli {0}.", "translation": "На сцену вышли актёры.", "source": "llm",
+   "slots": [
+     {"answer":"aktorzy","lemma":"aktor","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"aktorów","case":"D","number":"pl"},{"form":"aktorami","case":"N","number":"pl"},{"form":"aktorom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-012", "text": "Podobno {0} piją dużo herbaty.", "translation": "Говорят, поляки пьют много чая.", "source": "llm",
+   "slots": [
+     {"answer":"Polacy","lemma":"Polak","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"Polaków","case":"D","number":"pl"},{"form":"Polakami","case":"N","number":"pl"},{"form":"Polakom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-013", "text": "W tej firmie pracują dobrzy {0}.", "translation": "В этой фирме работают хорошие юристы.", "source": "llm",
+   "slots": [
+     {"answer":"prawnicy","lemma":"prawnik","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"prawników","case":"D","number":"pl"},{"form":"prawnikami","case":"N","number":"pl"},{"form":"prawnikom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-014", "text": "Ten hotel kupili {0}.", "translation": "Эту гостиницу купили немцы.", "source": "llm",
+   "slots": [
+     {"answer":"Niemcy","lemma":"Niemiec","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"Niemców","case":"D","number":"pl"},{"form":"Niemcami","case":"N","number":"pl"},{"form":"Niemcom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-015", "text": "To są moi {0} z liceum.", "translation": "Это мои приятели из лицея.", "source": "llm",
+   "slots": [
+     {"answer":"koledzy","lemma":"kolega","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"to są (кто? что?)"},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"kolegów","case":"D","number":"pl"},{"form":"kolegami","case":"N","number":"pl"},{"form":"kolegom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-016", "text": "W tym szpitalu pracują świetni {0}.", "translation": "В этой больнице работают отличные хирурги.", "source": "llm",
+   "slots": [
+     {"answer":"chirurdzy","lemma":"chirurg","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"chirurgów","case":"D","number":"pl"},{"form":"chirurgami","case":"N","number":"pl"},{"form":"chirurgom","case":"C","number":"pl"}],"variants":["chirurgowie"],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-017", "text": "Rano przyszli {0} z telewizji.", "translation": "Утром пришли журналисты с телевидения.", "source": "llm",
+   "slots": [
+     {"answer":"dziennikarze","lemma":"dziennikarz","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"dziennikarzy","case":"D","number":"pl"},{"form":"dziennikarzami","case":"N","number":"pl"},{"form":"dziennikarzom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_virile-018", "text": "W tej szkole uczą świetni {0}.", "translation": "В этой школе преподают отличные учителя.", "source": "llm",
+   "slots": [
+     {"answer":"nauczyciele","lemma":"nauczyciel","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"nauczycieli","case":"D","number":"pl"},{"form":"nauczycielami","case":"N","number":"pl"},{"form":"nauczycielom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_virile-019", "text": "Na stadion weszli {0}.", "translation": "На стадион вошли болельщики.", "source": "llm",
+   "slots": [
+     {"answer":"kibice","lemma":"kibic","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"kibiców","case":"D","number":"pl"},{"form":"kibicami","case":"N","number":"pl"},{"form":"kibicom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_virile-020", "text": "Do baru weszli głośni {0}.", "translation": "В бар вошли шумные испанцы.", "source": "llm",
+   "slots": [
+     {"answer":"Hiszpanie","lemma":"Hiszpan","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":true,"exceptionNote":"Hiszpan → Hiszpanie, как Amerykanin → Amerykanie: окончание -e","distractors":[{"form":"Hiszpanów","case":"D","number":"pl"},{"form":"Hiszpanami","case":"N","number":"pl"},{"form":"Hiszpanom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_virile-021", "text": "W hostelu mieszkają {0}.", "translation": "В хостеле живут американцы.", "source": "llm",
+   "slots": [
+     {"answer":"Amerykanie","lemma":"Amerykanin","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":true,"exceptionNote":"-anin → -anie: Amerykanin → Amerykanie, Rosjanin → Rosjanie","distractors":[{"form":"Amerykanów","case":"D","number":"pl"},{"form":"Amerykanami","case":"N","number":"pl"},{"form":"Amerykanom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-022", "text": "Ci {0} szukają dworca.", "translation": "Эти господа ищут вокзал.", "source": "llm",
+   "slots": [
+     {"answer":"panowie","lemma":"pan","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"panów","case":"D","number":"pl"},{"form":"panami","case":"N","number":"pl"},{"form":"panom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_virile-023", "text": "Moi {0} chodzą do liceum.", "translation": "Мои сыновья учатся в лицее.", "source": "llm",
+   "slots": [
+     {"answer":"synowie","lemma":"syn","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"synów","case":"D","number":"pl"},{"form":"synami","case":"N","number":"pl"},{"form":"synom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_virile-024", "text": "Nasi {0} są na urlopie.", "translation": "Наши начальники в отпуске.", "source": "llm",
+   "slots": [
+     {"answer":"szefowie","lemma":"szef","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"szefów","case":"D","number":"pl"},{"form":"szefami","case":"N","number":"pl"},{"form":"szefom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_virile-025", "text": "Wszyscy {0} głośno się śmiali.", "translation": "Все зрители громко смеялись.", "source": "llm",
+   "slots": [
+     {"answer":"widzowie","lemma":"widz","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"widzów","case":"D","number":"pl"},{"form":"widzami","case":"N","number":"pl"},{"form":"widzom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_virile-026", "text": "Ich {0} pracują za granicą.", "translation": "Их мужья работают за границей.", "source": "llm",
+   "slots": [
+     {"answer":"mężowie","lemma":"mąż","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"mężów","case":"D","number":"pl"},{"form":"mężami","case":"N","number":"pl"},{"form":"mężom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-027", "text": "W kolejce stoją zmęczeni {0}.", "translation": "В очереди стоят уставшие люди.", "source": "llm",
+   "slots": [
+     {"answer":"ludzie","lemma":"człowiek","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":true,"exceptionNote":"człowiek → ludzie: другое слово во мн. ч.","distractors":[{"form":"ludzi","case":"D","number":"pl"},{"form":"ludźmi","case":"N","number":"pl"},{"form":"ludziom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-028", "text": "To są bracia mojego taty, moi {0}.", "translation": "Это братья моего папы, мои дяди.", "source": "llm",
+   "slots": [
+     {"answer":"wujkowie","lemma":"wujek","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"to są (кто? что?)"},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"wujków","case":"D","number":"pl"},{"form":"wujkami","case":"N","number":"pl"},{"form":"wujkom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-029", "text": "Moi {0} mieszkają w Londynie.", "translation": "Мои братья живут в Лондоне.", "source": "llm",
+   "slots": [
+     {"answer":"bracia","lemma":"brat","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":true,"exceptionNote":"brat → bracia: особая форма мн. ч.","distractors":[{"form":"braci","case":"D","number":"pl"},{"form":"braćmi","case":"N","number":"pl"},{"form":"braciom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-030", "text": "Przed kościołem rozmawiają dwaj {0}.", "translation": "Перед костёлом разговаривают два священника.", "source": "llm",
+   "slots": [
+     {"answer":"księża","lemma":"ksiądz","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":true,"exceptionNote":"ksiądz → księża: особая форма мн. ч.","distractors":[{"form":"księży","case":"D","number":"pl"},{"form":"księżmi","case":"N","number":"pl"},{"form":"księżom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-031", "text": "To są moi najlepsi {0}.", "translation": "Это мои лучшие друзья.", "source": "llm",
+   "slots": [
+     {"answer":"przyjaciele","lemma":"przyjaciel","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"to są (кто? что?)"},"rule":"nom_pl_virile","exception":true,"exceptionNote":"przyjaciel → przyjaciele, но в косвенных падежах przyjaciół, przyjaciołom","distractors":[{"form":"przyjaciół","case":"D","number":"pl"},{"form":"przyjaciółmi","case":"N","number":"pl"},{"form":"przyjaciołom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_virile-032", "text": "Na przerwie {0} grają w piłkę.", "translation": "На перемене ученики играют в мяч.", "source": "llm",
+   "slots": [
+     {"answer":"uczniowie","lemma":"uczeń","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"uczniów","case":"D","number":"pl"},{"form":"uczniami","case":"N","number":"pl"},{"form":"uczniom","case":"C","number":"pl"}],"tags":["alternation"]}]},
+  {"id": "nom_pl_virile-033", "text": "Na wesele przyjechali wszyscy {0}.", "translation": "На свадьбу приехали все родственники.", "source": "llm",
+   "slots": [
+     {"answer":"krewni","lemma":"krewny","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":true,"exceptionNote":"krewny и znajomy склоняются как прилагательные: krewni, znajomi","distractors":[{"form":"krewnych","case":"D","number":"pl"},{"form":"krewnymi","case":"N","number":"pl"},{"form":"krewnym","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_virile-034", "text": "Te {0} codziennie grają w piłkę.", "translation": "Эти парни каждый день играют в футбол.", "source": "llm",
+   "slots": [
+     {"answer":"chłopaki","lemma":"chłopak","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":true,"exceptionNote":"chłopak → chłopaki: слово м.-личн., но форма мн. ч. — как у вещей (te chłopaki)","distractors":[{"form":"chłopaków","case":"D","number":"pl"},{"form":"chłopakami","case":"N","number":"pl"},{"form":"chłopakom","case":"C","number":"pl"}]}]},
+  {"id": "nom_pl_virile-035", "text": "Nasi {0} mieszkają na wsi.", "translation": "Наши бабушка и дедушка живут в деревне.", "source": "llm",
+   "slots": [
+     {"answer":"dziadkowie","lemma":"dziadek","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"nom_pl_virile","exception":false,"distractors":[{"form":"dziadków","case":"D","number":"pl"},{"form":"dziadkami","case":"N","number":"pl"},{"form":"dziadkom","case":"C","number":"pl"}],"tags":["alternation"]}]}
+]

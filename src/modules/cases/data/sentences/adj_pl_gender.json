@@ -1,0 +1,168 @@
+[
+  {"id": "adj_pl_gender-001", "text": "Moi bracia są bardzo {0}.", "translation": "Мои братья очень высокие.", "source": "llm",
+   "slots": [
+     {"answer":"wysocy","lemma":"wysoki","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"bracia"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"wysokie","case":"M","number":"pl","gender":"f"},{"form":"wysoki","case":"M","number":"sg"},{"form":"wysokich","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-002", "text": "Nasi sąsiedzi są {0}.", "translation": "Наши соседи приятные.", "source": "llm",
+   "slots": [
+     {"answer":"mili","lemma":"miły","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"sąsiedzi"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"miłe","case":"M","number":"pl","gender":"f"},{"form":"miły","case":"M","number":"sg"},{"form":"miłych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-003", "text": "Po meczu chłopcy byli {0}.", "translation": "После матча мальчики были уставшие.", "source": "llm",
+   "slots": [
+     {"answer":"zmęczeni","lemma":"zmęczony","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"chłopcy"},"rule":"adj_pl_gender","exception":true,"exceptionNote":"-ony → -eni: zmęczony → zmęczeni, zadowolony → zadowoleni","distractors":[{"form":"zmęczone","case":"M","number":"pl","gender":"f"},{"form":"zmęczony","case":"M","number":"sg"},{"form":"zmęczonych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-004", "text": "Rodzice są ze mnie {0}.", "translation": "Родители гордятся мной.", "source": "llm",
+   "slots": [
+     {"answer":"dumni","lemma":"dumny","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"rodzice"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"dumne","case":"M","number":"pl","gender":"f"},{"form":"dumny","case":"M","number":"sg"},{"form":"dumnych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-005", "text": "Czy państwo są już {0}?", "translation": "Вы уже готовы? (к мужчине и женщине)", "source": "llm",
+   "slots": [
+     {"answer":"gotowi","lemma":"gotowy","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"państwo"},"rule":"adj_pl_gender","exception":true,"exceptionNote":"państwo о людях — м.-личн.: państwo są gotowi, państwo byli","distractors":[{"form":"gotowe","case":"M","number":"pl","gender":"f"},{"form":"gotowy","case":"M","number":"sg"},{"form":"gotowych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-006", "text": "Kibice byli bardzo {0}.", "translation": "Болельщики были очень шумные.", "source": "llm",
+   "slots": [
+     {"answer":"głośni","lemma":"głośny","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"kibice"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"głośne","case":"M","number":"pl","gender":"f"},{"form":"głośny","case":"M","number":"sg"},{"form":"głośnych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-007", "text": "Moi synowie są już {0}.", "translation": "Мои сыновья уже большие.", "source": "llm",
+   "slots": [
+     {"answer":"duzi","lemma":"duży","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"synowie"},"rule":"adj_pl_gender","exception":true,"exceptionNote":"duży → duzi: ż → z","distractors":[{"form":"duże","case":"M","number":"pl","gender":"f"},{"form":"duży","case":"M","number":"sg"},{"form":"dużych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-008", "text": "Ci piosenkarze są bardzo {0}.", "translation": "Эти певцы очень известные.", "source": "llm",
+   "slots": [
+     {"answer":"znani","lemma":"znany","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"piosenkarze"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"znane","case":"M","number":"pl","gender":"f"},{"form":"znany","case":"M","number":"sg"},{"form":"znanych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-009", "text": "Moi dziadkowie nie są jeszcze {0}.", "translation": "Мои бабушка и дедушка ещё не старые.", "source": "llm",
+   "slots": [
+     {"answer":"starzy","lemma":"stary","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"dziadkowie"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"stare","case":"M","number":"pl","gender":"f"},{"form":"stary","case":"M","number":"sg"},{"form":"starych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-010", "text": "Dzisiaj wszyscy są {0}.", "translation": "Сегодня все весёлые.", "source": "llm",
+   "slots": [
+     {"answer":"weseli","lemma":"wesoły","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"wszyscy"},"rule":"adj_pl_gender","exception":true,"exceptionNote":"wesoły → weseli: o → e","distractors":[{"form":"wesołe","case":"M","number":"pl","gender":"f"},{"form":"wesoły","case":"M","number":"sg"},{"form":"wesołych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-011", "text": "Nasi pracownicy są {0}.", "translation": "Наши сотрудники трудолюбивые.", "source": "llm",
+   "slots": [
+     {"answer":"pracowici","lemma":"pracowity","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"pracownicy"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"pracowite","case":"M","number":"pl","gender":"f"},{"form":"pracowity","case":"M","number":"sg"},{"form":"pracowitych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-012", "text": "Ci politycy są bardzo {0}.", "translation": "Эти политики очень богатые.", "source": "llm",
+   "slots": [
+     {"answer":"bogaci","lemma":"bogaty","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"politycy"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"bogate","case":"M","number":"pl","gender":"f"},{"form":"bogaty","case":"M","number":"sg"},{"form":"bogatych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-013", "text": "Anna i Marek są {0}.", "translation": "Анна и Марек счастливы.", "source": "llm",
+   "slots": [
+     {"answer":"szczęśliwi","lemma":"szczęśliwy","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"Anna i Marek"},"rule":"adj_pl_gender","exception":true,"exceptionNote":"Мужчина и женщина вместе — м.-личн.: Anna i Marek są szczęśliwi, oni","distractors":[{"form":"szczęśliwe","case":"M","number":"pl","gender":"f"},{"form":"szczęśliwy","case":"M","number":"sg"},{"form":"szczęśliwych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-014", "text": "Lekarze byli wczoraj bardzo {0}.", "translation": "Врачи вчера были очень заняты.", "source": "llm",
+   "slots": [
+     {"answer":"zajęci","lemma":"zajęty","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"lekarze"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"zajęte","case":"M","number":"pl","gender":"f"},{"form":"zajęty","case":"M","number":"sg"},{"form":"zajętych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-015", "text": "Kelnerzy w tym barze są {0}.", "translation": "Официанты в этом баре вежливые.", "source": "llm",
+   "slots": [
+     {"answer":"uprzejmi","lemma":"uprzejmy","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"kelnerzy"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"uprzejme","case":"M","number":"pl","gender":"f"},{"form":"uprzejmy","case":"M","number":"sg"},{"form":"uprzejmych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-016", "text": "Chłopcy, dlaczego jesteście tacy {0}?", "translation": "Мальчики, почему вы такие грустные?", "source": "llm",
+   "slots": [
+     {"answer":"smutni","lemma":"smutny","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"chłopcy"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"smutne","case":"M","number":"pl","gender":"f"},{"form":"smutny","case":"M","number":"sg"},{"form":"smutnych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-017", "text": "Moi rodzice są jeszcze {0}.", "translation": "Мои родители ещё молодые.", "source": "llm",
+   "slots": [
+     {"answer":"młodzi","lemma":"młody","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"rodzice"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"młode","case":"M","number":"pl","gender":"f"},{"form":"młody","case":"M","number":"sg"},{"form":"młodych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-018", "text": "Panowie, jesteście {0}?", "translation": "Господа, вы голодные?", "source": "llm",
+   "slots": [
+     {"answer":"głodni","lemma":"głodny","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"panowie"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"głodne","case":"M","number":"pl","gender":"f"},{"form":"głodny","case":"M","number":"sg"},{"form":"głodnych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-019", "text": "Goście byli {0} z obsługi.", "translation": "Гости были довольны обслуживанием.", "source": "llm",
+   "slots": [
+     {"answer":"zadowoleni","lemma":"zadowolony","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"goście"},"rule":"adj_pl_gender","exception":true,"exceptionNote":"-ony → -eni: zadowolony → zadowoleni, zmęczony → zmęczeni","distractors":[{"form":"zadowolone","case":"M","number":"pl","gender":"f"},{"form":"zadowolony","case":"M","number":"sg"},{"form":"zadowolonych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-020", "text": "Państwo Nowakowie są bardzo {0}.", "translation": "Супруги Новак очень симпатичные.", "source": "llm",
+   "slots": [
+     {"answer":"sympatyczni","lemma":"sympatyczny","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"państwo Nowakowie"},"rule":"adj_pl_gender","exception":true,"exceptionNote":"Супружеская пара — м.-личн.: państwo Nowakowie są sympatyczni","distractors":[{"form":"sympatyczne","case":"M","number":"pl","gender":"f"},{"form":"sympatyczny","case":"M","number":"sg"},{"form":"sympatycznych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-021", "text": "Tata i mama są {0}.", "translation": "Папа и мама болеют.", "source": "llm",
+   "slots": [
+     {"answer":"chorzy","lemma":"chory","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"tata i mama"},"rule":"adj_pl_gender","exception":true,"exceptionNote":"Мужчина и женщина вместе — м.-личн.: tata i mama są chorzy","distractors":[{"form":"chore","case":"M","number":"pl","gender":"f"},{"form":"chory","case":"M","number":"sg"},{"form":"chorych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-022", "text": "Ludzie nie są {0}.", "translation": "Люди не злые.", "source": "llm",
+   "slots": [
+     {"answer":"źli","lemma":"zły","case":"M","number":"pl","gender":"m-pers","pos":"adj","trigger":{"type":"construction","word":"ludzie"},"rule":"adj_pl_gender","exception":true,"exceptionNote":"zły → źli","distractors":[{"form":"złe","case":"M","number":"pl","gender":"f"},{"form":"zły","case":"M","number":"sg"},{"form":"złych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-023", "text": "Moje siostry są bardzo {0}.", "translation": "Мои сёстры очень высокие.", "source": "llm",
+   "slots": [
+     {"answer":"wysokie","lemma":"wysoki","case":"M","number":"pl","gender":"f","pos":"adj","trigger":{"type":"construction","word":"siostry"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"wysocy","case":"M","number":"pl","gender":"m-pers"},{"form":"wysoka","case":"M","number":"sg"},{"form":"wysokich","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-024", "text": "Po wycieczce dziewczynki były {0}.", "translation": "После экскурсии девочки были уставшие.", "source": "llm",
+   "slots": [
+     {"answer":"zmęczone","lemma":"zmęczony","case":"M","number":"pl","gender":"f","pos":"adj","trigger":{"type":"construction","word":"dziewczynki"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"zmęczeni","case":"M","number":"pl","gender":"m-pers"},{"form":"zmęczona","case":"M","number":"sg"},{"form":"zmęczonych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-025", "text": "Wasze dzieci są już {0}.", "translation": "Ваши дети уже большие.", "source": "llm",
+   "slots": [
+     {"answer":"duże","lemma":"duży","case":"M","number":"pl","gender":"n","pos":"adj","trigger":{"type":"construction","word":"dzieci"},"rule":"adj_pl_gender","exception":true,"exceptionNote":"dzieci — не м.-личн.: dzieci są duże","distractors":[{"form":"duzi","case":"M","number":"pl","gender":"m-pers"},{"form":"dużych","case":"D","number":"pl"},{"form":"dużymi","case":"N","number":"pl"}]}]},
+  {"id": "adj_pl_gender-026", "text": "Te buty są za {0}.", "translation": "Эти ботинки малы.", "source": "llm",
+   "slots": [
+     {"answer":"małe","lemma":"mały","case":"M","number":"pl","gender":"m-inan","pos":"adj","trigger":{"type":"construction","word":"buty"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"mali","case":"M","number":"pl","gender":"m-pers"},{"form":"mały","case":"M","number":"sg"},{"form":"małych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-027", "text": "Te koty są bardzo {0}.", "translation": "Эти коты очень спокойные.", "source": "llm",
+   "slots": [
+     {"answer":"spokojne","lemma":"spokojny","case":"M","number":"pl","gender":"m-anim","pos":"adj","trigger":{"type":"construction","word":"koty"},"rule":"adj_pl_gender","exception":true,"exceptionNote":"Животные — не м.-личн.: koty są spokojne","distractors":[{"form":"spokojni","case":"M","number":"pl","gender":"m-pers"},{"form":"spokojny","case":"M","number":"sg"},{"form":"spokojnych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-028", "text": "Koleżanki z pracy są bardzo {0}.", "translation": "Коллеги (женщины) с работы очень симпатичные.", "source": "llm",
+   "slots": [
+     {"answer":"sympatyczne","lemma":"sympatyczny","case":"M","number":"pl","gender":"f","pos":"adj","trigger":{"type":"construction","word":"koleżanki"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"sympatyczni","case":"M","number":"pl","gender":"m-pers"},{"form":"sympatyczna","case":"M","number":"sg"},{"form":"sympatycznych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-029", "text": "Te osoby są bardzo {0}.", "translation": "Эти люди очень богатые.", "source": "llm",
+   "slots": [
+     {"answer":"bogate","lemma":"bogaty","case":"M","number":"pl","gender":"f","pos":"adj","trigger":{"type":"construction","word":"osoby"},"rule":"adj_pl_gender","exception":true,"exceptionNote":"osoba — ж. р., поэтому не м.-личн., даже если речь о мужчинах","distractors":[{"form":"bogaci","case":"M","number":"pl","gender":"m-pers"},{"form":"bogata","case":"M","number":"sg"},{"form":"bogatych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-030", "text": "Mama i babcia są {0} z prezentu.", "translation": "Мама и бабушка довольны подарком.", "source": "llm",
+   "slots": [
+     {"answer":"zadowolone","lemma":"zadowolony","case":"M","number":"pl","gender":"f","pos":"adj","trigger":{"type":"construction","word":"mama i babcia"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"zadowoleni","case":"M","number":"pl","gender":"m-pers"},{"form":"zadowolona","case":"M","number":"sg"},{"form":"zadowolonych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-031", "text": "Wszystkie okna były {0}.", "translation": "Все окна были открыты.", "source": "llm",
+   "slots": [
+     {"answer":"otwarte","lemma":"otwarty","case":"M","number":"pl","gender":"n","pos":"adj","trigger":{"type":"construction","word":"okna"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"otwarci","case":"M","number":"pl","gender":"m-pers"},{"form":"otwartych","case":"D","number":"pl"},{"form":"otwartymi","case":"N","number":"pl"}]}]},
+  {"id": "adj_pl_gender-032", "text": "Córki są ze mnie {0}.", "translation": "Дочери гордятся мной.", "source": "llm",
+   "slots": [
+     {"answer":"dumne","lemma":"dumny","case":"M","number":"pl","gender":"f","pos":"adj","trigger":{"type":"construction","word":"córki"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"dumni","case":"M","number":"pl","gender":"m-pers"},{"form":"dumna","case":"M","number":"sg"},{"form":"dumnych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-033", "text": "Czy panie są już {0}?", "translation": "Вы уже готовы? (к женщинам)", "source": "llm",
+   "slots": [
+     {"answer":"gotowe","lemma":"gotowy","case":"M","number":"pl","gender":"f","pos":"adj","trigger":{"type":"construction","word":"panie"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"gotowi","case":"M","number":"pl","gender":"m-pers"},{"form":"gotowa","case":"M","number":"sg"},{"form":"gotowych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-034", "text": "Dlaczego drzwi są {0}?", "translation": "Почему дверь закрыта?", "source": "llm",
+   "slots": [
+     {"answer":"zamknięte","lemma":"zamknięty","case":"M","number":"pl","gender":"n","pos":"adj","trigger":{"type":"construction","word":"drzwi"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"zamknięci","case":"M","number":"pl","gender":"m-pers"},{"form":"zamkniętych","case":"D","number":"pl"},{"form":"zamkniętymi","case":"N","number":"pl"}]}]},
+  {"id": "adj_pl_gender-035", "text": "Przyszli do nas {1} {0}.", "translation": "К нам пришли новые соседи.", "source": "llm",
+   "slots": [
+     {"answer":"sąsiedzi","lemma":"sąsiad","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"sąsiadów","case":"D","number":"pl"},{"form":"sąsiadami","case":"N","number":"pl"},{"form":"sąsiadom","case":"C","number":"pl"}],"tags":["alternation"]},
+     {"answer":"nowi","lemma":"nowy","case":"M","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"nowe","case":"M","number":"pl","gender":"f"},{"form":"nowy","case":"M","number":"sg"},{"form":"nowych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-036", "text": "W tym biurze pracują {1} {0}.", "translation": "В этом офисе работают молодые юристы.", "source": "llm",
+   "slots": [
+     {"answer":"prawnicy","lemma":"prawnik","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"prawników","case":"D","number":"pl"},{"form":"prawnikami","case":"N","number":"pl"},{"form":"prawnikom","case":"C","number":"pl"}],"tags":["alternation"]},
+     {"answer":"młodzi","lemma":"młody","case":"M","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"młode","case":"M","number":"pl","gender":"f"},{"form":"młody","case":"M","number":"sg"},{"form":"młodych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-037", "text": "Na lotnisku czekali {1} {0}.", "translation": "В аэропорту ждали иностранные журналисты.", "source": "llm",
+   "slots": [
+     {"answer":"dziennikarze","lemma":"dziennikarz","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"dziennikarzy","case":"D","number":"pl"},{"form":"dziennikarzami","case":"N","number":"pl"},{"form":"dziennikarzom","case":"C","number":"pl"}]},
+     {"answer":"zagraniczni","lemma":"zagraniczny","case":"M","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"zagraniczne","case":"M","number":"pl","gender":"f"},{"form":"zagraniczny","case":"M","number":"sg"},{"form":"zagranicznych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-038", "text": "W naszej klasie są {1} {0}.", "translation": "В нашем классе способные ученики.", "source": "llm",
+   "slots": [
+     {"answer":"uczniowie","lemma":"uczeń","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"uczniów","case":"D","number":"pl"},{"form":"uczniami","case":"N","number":"pl"},{"form":"uczniom","case":"C","number":"pl"}],"tags":["alternation"]},
+     {"answer":"zdolni","lemma":"zdolny","case":"M","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"zdolne","case":"M","number":"pl","gender":"f"},{"form":"zdolny","case":"M","number":"sg"},{"form":"zdolnych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-039", "text": "Medale zdobyli {1} {0}.", "translation": "Медали завоевали польские спортсмены.", "source": "llm",
+   "slots": [
+     {"answer":"sportowcy","lemma":"sportowiec","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"sportowców","case":"D","number":"pl"},{"form":"sportowcami","case":"N","number":"pl"},{"form":"sportowcom","case":"C","number":"pl"}],"tags":["alternation"]},
+     {"answer":"polscy","lemma":"polski","case":"M","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"polskie","case":"M","number":"pl","gender":"f"},{"form":"polski","case":"M","number":"sg"},{"form":"polskich","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-040", "text": "Do hotelu przyjechali {1} {0}.", "translation": "В гостиницу приехали немецкие туристы.", "source": "llm",
+   "slots": [
+     {"answer":"turyści","lemma":"turysta","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"turystów","case":"D","number":"pl"},{"form":"turystami","case":"N","number":"pl"},{"form":"turystom","case":"C","number":"pl"}],"tags":["alternation"]},
+     {"answer":"niemieccy","lemma":"niemiecki","case":"M","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"niemieckie","case":"M","number":"pl","gender":"f"},{"form":"niemiecki","case":"M","number":"sg"},{"form":"niemieckich","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-041", "text": "W tej restauracji pracują {1} {0}.", "translation": "В этом ресторане работают итальянские повара.", "source": "llm",
+   "slots": [
+     {"answer":"kucharze","lemma":"kucharz","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"kucharzy","case":"D","number":"pl"},{"form":"kucharzami","case":"N","number":"pl"},{"form":"kucharzom","case":"C","number":"pl"}]},
+     {"answer":"włoscy","lemma":"włoski","case":"M","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"włoskie","case":"M","number":"pl","gender":"f"},{"form":"włoski","case":"M","number":"sg"},{"form":"włoskich","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-042", "text": "To są {1} {0}.", "translation": "Это хорошие люди.", "source": "llm",
+   "slots": [
+     {"answer":"ludzie","lemma":"człowiek","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"construction","word":"to są (кто? что?)"},"rule":"adj_pl_gender","exception":true,"exceptionNote":"człowiek → ludzie: другое слово во мн. ч., м.-личн.","distractors":[{"form":"ludzi","case":"D","number":"pl"},{"form":"ludźmi","case":"N","number":"pl"},{"form":"ludziom","case":"C","number":"pl"}],"tags":["alternation"]},
+     {"answer":"dobrzy","lemma":"dobry","case":"M","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"construction","word":"to są (кто? что?)"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"dobre","case":"M","number":"pl","gender":"f"},{"form":"dobry","case":"M","number":"sg"},{"form":"dobrych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-043", "text": "W tym filmie grają {1} {0}.", "translation": "В этом фильме играют красивые актёры.", "source": "llm",
+   "slots": [
+     {"answer":"aktorzy","lemma":"aktor","case":"M","number":"pl","gender":"m-pers","pos":"noun","trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"aktorów","case":"D","number":"pl"},{"form":"aktorami","case":"N","number":"pl"},{"form":"aktorom","case":"C","number":"pl"}],"tags":["alternation"]},
+     {"answer":"przystojni","lemma":"przystojny","case":"M","number":"pl","gender":"m-pers","pos":"adj","agreesWith":0,"trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"przystojne","case":"M","number":"pl","gender":"f"},{"form":"przystojny","case":"M","number":"sg"},{"form":"przystojnych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-044", "text": "W szpitalu pracują {1} {0}.", "translation": "В больнице работают опытные врачи (женщины).", "source": "llm",
+   "slots": [
+     {"answer":"lekarki","lemma":"lekarka","case":"M","number":"pl","gender":"f","pos":"noun","trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"lekarek","case":"D","number":"pl"},{"form":"lekarkami","case":"N","number":"pl"},{"form":"lekarkom","case":"C","number":"pl"}]},
+     {"answer":"doświadczone","lemma":"doświadczony","case":"M","number":"pl","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"doświadczeni","case":"M","number":"pl","gender":"m-pers"},{"form":"doświadczona","case":"M","number":"sg"},{"form":"doświadczonych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-045", "text": "Na trzecim piętrze mieszkają {1} {0}.", "translation": "На третьем этаже живут приятные соседки.", "source": "llm",
+   "slots": [
+     {"answer":"sąsiadki","lemma":"sąsiadka","case":"M","number":"pl","gender":"f","pos":"noun","trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"sąsiadek","case":"D","number":"pl"},{"form":"sąsiadkami","case":"N","number":"pl"},{"form":"sąsiadkom","case":"C","number":"pl"}]},
+     {"answer":"miłe","lemma":"miły","case":"M","number":"pl","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"mili","case":"M","number":"pl","gender":"m-pers"},{"form":"miła","case":"M","number":"sg"},{"form":"miłych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-046", "text": "Na półce stoją {1} {0}.", "translation": "На полке стоят польские книги.", "source": "llm",
+   "slots": [
+     {"answer":"książki","lemma":"książka","case":"M","number":"pl","gender":"f","pos":"noun","trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"książek","case":"D","number":"pl"},{"form":"książkami","case":"N","number":"pl"},{"form":"książkom","case":"C","number":"pl"}]},
+     {"answer":"polskie","lemma":"polski","case":"M","number":"pl","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"polscy","case":"M","number":"pl","gender":"m-pers"},{"form":"polska","case":"M","number":"sg"},{"form":"polskich","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-047", "text": "Za domem rosną {1} {0}.", "translation": "За домом растут высокие деревья.", "source": "llm",
+   "slots": [
+     {"answer":"drzewa","lemma":"drzewo","case":"M","number":"pl","gender":"n","pos":"noun","trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"drzew","case":"D","number":"pl"},{"form":"drzewami","case":"N","number":"pl"},{"form":"drzewom","case":"C","number":"pl"}]},
+     {"answer":"wysokie","lemma":"wysoki","case":"M","number":"pl","gender":"n","pos":"adj","agreesWith":0,"trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"wysocy","case":"M","number":"pl","gender":"m-pers"},{"form":"wysokich","case":"D","number":"pl"},{"form":"wysokimi","case":"N","number":"pl"}]}]},
+  {"id": "adj_pl_gender-048", "text": "To są bardzo {1} {0}.", "translation": "Это очень воспитанные дети.", "source": "llm",
+   "slots": [
+     {"answer":"dzieci","lemma":"dziecko","case":"M","number":"pl","gender":"n","pos":"noun","trigger":{"type":"construction","word":"to są (кто? что?)"},"rule":"adj_pl_gender","exception":true,"exceptionNote":"dzieci — не м.-личн.: grzeczne dzieci","distractors":[{"form":"dziećmi","case":"N","number":"pl"},{"form":"dzieciom","case":"C","number":"pl"},{"form":"dzieciach","case":"Ms","number":"pl"}],"tags":["alternation"]},
+     {"answer":"grzeczne","lemma":"grzeczny","case":"M","number":"pl","gender":"n","pos":"adj","agreesWith":0,"trigger":{"type":"construction","word":"to są (кто? что?)"},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"grzeczni","case":"M","number":"pl","gender":"m-pers"},{"form":"grzecznych","case":"D","number":"pl"},{"form":"grzecznymi","case":"N","number":"pl"}]}]},
+  {"id": "adj_pl_gender-049", "text": "W recepcji pracują {1} {0}.", "translation": "На ресепшене работают улыбчивые студентки.", "source": "llm",
+   "slots": [
+     {"answer":"studentki","lemma":"studentka","case":"M","number":"pl","gender":"f","pos":"noun","trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"studentek","case":"D","number":"pl"},{"form":"studentkami","case":"N","number":"pl"},{"form":"studentkom","case":"C","number":"pl"}]},
+     {"answer":"uśmiechnięte","lemma":"uśmiechnięty","case":"M","number":"pl","gender":"f","pos":"adj","agreesWith":0,"trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"uśmiechnięci","case":"M","number":"pl","gender":"m-pers"},{"form":"uśmiechnięta","case":"M","number":"sg"},{"form":"uśmiechniętych","case":"D","number":"pl"}]}]},
+  {"id": "adj_pl_gender-050", "text": "U babci mieszkają dwa {1} {0}.", "translation": "У бабушки живут два ленивых кота.", "source": "llm",
+   "slots": [
+     {"answer":"koty","lemma":"kot","case":"M","number":"pl","gender":"m-anim","pos":"noun","trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":true,"exceptionNote":"Животные — не м.-личн.: leniwe koty","distractors":[{"form":"kotów","case":"D","number":"pl"},{"form":"kotami","case":"N","number":"pl"},{"form":"kotom","case":"C","number":"pl"}]},
+     {"answer":"leniwe","lemma":"leniwy","case":"M","number":"pl","gender":"m-anim","pos":"adj","agreesWith":0,"trigger":{"type":"none","word":""},"rule":"adj_pl_gender","exception":false,"distractors":[{"form":"leniwi","case":"M","number":"pl","gender":"m-pers"},{"form":"leniwy","case":"M","number":"sg"},{"form":"leniwych","case":"D","number":"pl"}]}]}
+]

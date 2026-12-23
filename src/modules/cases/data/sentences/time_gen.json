@@ -1,0 +1,57 @@
+[
+  {"id": "time_gen-001", "text": "Każdego {0} biegam w parku.", "translation": "Каждое утро я бегаю в парке.", "source": "llm",
+   "slots": [
+     {"answer":"ranka","lemma":"ranek","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"każdego (когда?)"},"rule":"time_gen","exception":false,"distractors":[{"form":"ranek","case":"B","number":"sg"},{"form":"rankiem","case":"N","number":"sg"},{"form":"rankowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "time_gen-002", "text": "Pewnego {0} wszystko zrozumiesz.", "translation": "Однажды ты всё поймёшь.", "source": "llm",
+   "slots": [
+     {"answer":"dnia","lemma":"dzień","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"pewnego (когда?)"},"rule":"time_gen","exception":true,"exceptionNote":"dzień → dnia: беглое e","distractors":[{"form":"dzień","case":"B","number":"sg"},{"form":"dniem","case":"N","number":"sg"},{"form":"dniowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "time_gen-003", "text": "Zeszłego {0} byliśmy w Grecji.", "translation": "Прошлым летом мы были в Греции.", "source": "llm",
+   "slots": [
+     {"answer":"lata","lemma":"lato","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"construction","word":"zeszłego (когда?)"},"rule":"time_gen","exception":false,"distractors":[{"form":"lato","case":"B","number":"sg"},{"form":"latem","case":"N","number":"sg"},{"form":"latu","case":"C","number":"sg"}]}]},
+  {"id": "time_gen-004", "text": "Tego {0} zostaliśmy w domu.", "translation": "В тот вечер мы остались дома.", "source": "llm",
+   "slots": [
+     {"answer":"wieczoru","lemma":"wieczór","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"tego (когда?)"},"rule":"time_gen","exception":false,"distractors":[{"form":"wieczór","case":"B","number":"sg"},{"form":"wieczorem","case":"N","number":"sg"},{"form":"wieczorowi","case":"C","number":"sg"}],"variants":["wieczora"],"tags":["alternation"]}]},
+  {"id": "time_gen-005", "text": "Zeszłej {0} nauczyłam się jeździć na nartach.", "translation": "Прошлой зимой я научилась кататься на лыжах.", "source": "llm",
+   "slots": [
+     {"answer":"zimy","lemma":"zima","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"zeszłej (когда?)"},"rule":"time_gen","exception":false,"distractors":[{"form":"zimę","case":"B","number":"sg"},{"form":"zima","case":"M","number":"sg"},{"form":"zimą","case":"N","number":"sg"}]}]},
+  {"id": "time_gen-006", "text": "Następnego {0} pojechaliśmy dalej.", "translation": "На следующий день мы поехали дальше.", "source": "llm",
+   "slots": [
+     {"answer":"dnia","lemma":"dzień","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"następnego (когда?)"},"rule":"time_gen","exception":true,"exceptionNote":"dzień → dnia: беглое e","distractors":[{"form":"dzień","case":"B","number":"sg"},{"form":"dniem","case":"N","number":"sg"},{"form":"dniowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "time_gen-007", "text": "Ubiegłej {0} była burza.", "translation": "Прошлой ночью была гроза.", "source": "llm",
+   "slots": [
+     {"answer":"nocy","lemma":"noc","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"ubiegłej (когда?)"},"rule":"time_gen","exception":false,"distractors":[{"form":"noc","case":"B","number":"sg"},{"form":"nocą","case":"N","number":"sg"},{"form":"noce","case":"B","number":"pl"}]}]},
+  {"id": "time_gen-008", "text": "Tej {0} ciągle pada.", "translation": "Этой осенью постоянно идёт дождь.", "source": "llm",
+   "slots": [
+     {"answer":"jesieni","lemma":"jesień","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"tej (когда?)"},"rule":"time_gen","exception":false,"distractors":[{"form":"jesień","case":"B","number":"sg"},{"form":"jesienią","case":"N","number":"sg"},{"form":"jesienie","case":"B","number":"pl"}]}]},
+  {"id": "time_gen-009", "text": "Każdej {0} chodzimy na targ.", "translation": "Каждую субботу мы ходим на рынок.", "source": "llm",
+   "slots": [
+     {"answer":"soboty","lemma":"sobota","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"każdej (когда?)"},"rule":"time_gen","exception":false,"distractors":[{"form":"sobotę","case":"B","number":"sg"},{"form":"sobota","case":"M","number":"sg"},{"form":"sobotą","case":"N","number":"sg"}]}]},
+  {"id": "time_gen-010", "text": "Tego {0} nikt nie pracował.", "translation": "В тот день после обеда никто не работал.", "source": "llm",
+   "slots": [
+     {"answer":"popołudnia","lemma":"popołudnie","case":"D","number":"sg","gender":"n","pos":"noun","trigger":{"type":"construction","word":"tego (когда?)"},"rule":"time_gen","exception":false,"distractors":[{"form":"popołudnie","case":"B","number":"sg"},{"form":"popołudniem","case":"N","number":"sg"},{"form":"popołudniu","case":"C","number":"sg"}]}]},
+  {"id": "time_gen-011", "text": "Każdego {0} odkładam trochę pieniędzy.", "translation": "Каждый месяц я откладываю немного денег.", "source": "llm",
+   "slots": [
+     {"answer":"miesiąca","lemma":"miesiąc","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"każdego (когда?)"},"rule":"time_gen","exception":false,"distractors":[{"form":"miesiąc","case":"B","number":"sg"},{"form":"miesiącem","case":"N","number":"sg"},{"form":"miesiącowi","case":"C","number":"sg"}]}]},
+  {"id": "time_gen-012", "text": "Każdego {0} jeździmy w góry.", "translation": "Каждый год мы ездим в горы.", "source": "llm",
+   "slots": [
+     {"answer":"roku","lemma":"rok","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"każdego (когда?)"},"rule":"time_gen","exception":true,"exceptionNote":"rok → roku, мн. ч. lata, lat","distractors":[{"form":"rok","case":"B","number":"sg"},{"form":"rokiem","case":"N","number":"sg"},{"form":"rokowi","case":"C","number":"sg"}]}]},
+  {"id": "time_gen-013", "text": "Ostatniej {0} źle spałam.", "translation": "Прошлой ночью я плохо спала.", "source": "llm",
+   "slots": [
+     {"answer":"nocy","lemma":"noc","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"ostatniej (когда?)"},"rule":"time_gen","exception":false,"distractors":[{"form":"noc","case":"B","number":"sg"},{"form":"nocą","case":"N","number":"sg"},{"form":"noce","case":"B","number":"pl"}]}]},
+  {"id": "time_gen-014", "text": "Tamtej {0} poznałam męża.", "translation": "Той весной я познакомилась с мужем.", "source": "llm",
+   "slots": [
+     {"answer":"wiosny","lemma":"wiosna","case":"D","number":"sg","gender":"f","pos":"noun","trigger":{"type":"construction","word":"tamtej (когда?)"},"rule":"time_gen","exception":false,"distractors":[{"form":"wiosnę","case":"B","number":"sg"},{"form":"wiosna","case":"M","number":"sg"},{"form":"wiosną","case":"N","number":"sg"}]}]},
+  {"id": "time_gen-015", "text": "Pewnego {0} zadzwonił do mnie dawny kolega.", "translation": "Как-то вечером мне позвонил давний приятель.", "source": "llm",
+   "slots": [
+     {"answer":"wieczoru","lemma":"wieczór","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"pewnego (когда?)"},"rule":"time_gen","exception":false,"distractors":[{"form":"wieczór","case":"B","number":"sg"},{"form":"wieczorem","case":"N","number":"sg"},{"form":"wieczorowi","case":"C","number":"sg"}],"variants":["wieczora"],"tags":["alternation"]}]},
+  {"id": "time_gen-016", "text": "Tego {0} nie jadę na urlop.", "translation": "В этом году я не еду в отпуск.", "source": "llm",
+   "slots": [
+     {"answer":"roku","lemma":"rok","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"tego (когда?)"},"rule":"time_gen","exception":true,"exceptionNote":"rok → roku, мн. ч. lata, lat","distractors":[{"form":"rok","case":"B","number":"sg"},{"form":"rokiem","case":"N","number":"sg"},{"form":"rokowi","case":"C","number":"sg"}]}]},
+  {"id": "time_gen-017", "text": "Następnego {0} obudził nas deszcz.", "translation": "На следующее утро нас разбудил дождь.", "source": "llm",
+   "slots": [
+     {"answer":"ranka","lemma":"ranek","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"następnego (когда?)"},"rule":"time_gen","exception":false,"distractors":[{"form":"ranek","case":"B","number":"sg"},{"form":"rankiem","case":"N","number":"sg"},{"form":"rankowi","case":"C","number":"sg"}],"tags":["alternation"]}]},
+  {"id": "time_gen-018", "text": "Tego {1} {0} samochód nie zapalił.", "translation": "В то морозное утро машина не завелась.", "source": "llm",
+   "slots": [
+     {"answer":"poranka","lemma":"poranek","case":"D","number":"sg","gender":"m-inan","pos":"noun","trigger":{"type":"construction","word":"tego (когда?)"},"rule":"time_gen","exception":false,"distractors":[{"form":"poranek","case":"B","number":"sg"},{"form":"porankiem","case":"N","number":"sg"},{"form":"porankowi","case":"C","number":"sg"}],"variants":["poranku"],"tags":["alternation"]},
+     {"answer":"mroźnego","lemma":"mroźny","case":"D","number":"sg","gender":"m-inan","pos":"adj","agreesWith":0,"trigger":{"type":"construction","word":"tego (когда?)"},"rule":"time_gen","exception":false,"distractors":[{"form":"mroźnej","case":"D","number":"sg","gender":"f"},{"form":"mroźny","case":"M","number":"sg"},{"form":"mroźnym","case":"N","number":"sg"}]}]}
+]
